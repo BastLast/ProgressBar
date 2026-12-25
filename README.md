@@ -32,6 +32,9 @@ Au tout premier lancement, Android affiche une bulle « Plein écran » par-dess
 
 ## Ajouter un niveau
 
-1. Une classe `LevelN` qui étend `Level` (ou `SensorLevel`) : `filled` remplit la barre, et 100 ouvre le niveau suivant.
-2. Son écran `activity_levelN.xml` et sa ligne dans `AndroidManifest.xml`.
-3. Son nom à la fin de `LEVELS`, et ses capteurs dans `NEEDED_SENSORS`.
+1. Une classe `LevelN` dans `levels/`, qui étend `Level`, `SensorLevel` ou `SwipeLevel`. `filled` remplit la barre, 100 fait gagner, `fail()` la vide en la secouant.
+2. Ce qui va sous la barre : un layout (`controls`) ou un symbole (`sign`). Le reste de l'écran est commun à tous les niveaux.
+3. Sa ligne dans `AndroidManifest.xml`, son nom à la fin de `LEVELS` et, s'il en faut, ses capteurs dans `NEEDED_SENSORS`.
+4. Son indice, en français et en anglais, à la fin de `hints`.
+
+Un bon niveau se comprend en essayant, se gagne en moins de dix secondes une fois compris, et ne ressemble à aucun autre.

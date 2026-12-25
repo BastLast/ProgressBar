@@ -14,7 +14,7 @@ play() {
 	local number=$1; shift
 	$ADB shell am force-stop $PKG
 	$ADB shell "run-as $PKG sh -c 'mkdir -p files; printf $number > files/save'"
-	rest; $ADB shell am start -n "$PKG/.Level$number" > /dev/null 2>&1; sleep 2
+	rest; $ADB shell am start -n "$PKG/.levels.Level$number" > /dev/null 2>&1; sleep 2
 	"$@"; sleep 1
 	if [ "$(level)" = "$((number + 1))" ]; then echo "level $number: won"; else echo "level $number: LOST ($(level))"; failed=1; fi
 }

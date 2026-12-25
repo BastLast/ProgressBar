@@ -13,6 +13,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
 import androidx.test.runner.lifecycle.Stage
+import com.bastlast.progressbar.levels.LEVELS
+import com.bastlast.progressbar.levels.Level17
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -28,7 +30,7 @@ class PlayTest {
     private val context = instrumentation.targetContext
 
     private fun open(level: Int): Activity {
-        Progress.save(context, level)
+        context.openFileOutput("save", 0).use { it.write(level.toString().toByteArray()) }
         val intent = Progress.screenOf(context, level).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
         context.startActivity(intent)
         val limit = SystemClock.uptimeMillis() + 10_000
@@ -56,7 +58,7 @@ class PlayTest {
         return value as T
     }
 
-    private fun Activity.filled() = onScreen { findViewById<ProgressBar>(R.id.progress_horizontal).progress }
+    private fun Activity.filled() = onScreen { findViewById<ProgressBar>(R.id.bar).progress }
 
     private fun Activity.at(id: Int): Pair<Float, Float> = onScreen {
         val area = Rect()
@@ -104,10 +106,10 @@ class PlayTest {
 
     private fun assertWon(level: Int) {
         val limit = SystemClock.uptimeMillis() + 4_000
-        while (Progress.currentLevel(context) != level + 1 && SystemClock.uptimeMillis() < limit) {
+        while (Progress.reached(context) != level + 1 && SystemClock.uptimeMillis() < limit) {
             rest(50)
         }
-        assertEquals("level $level", level + 1, Progress.currentLevel(context))
+        assertEquals("level $level", level + 1, Progress.reached(context))
     }
 
     private fun play(level: Int, moves: Activity.() -> Unit) {
@@ -117,26 +119,26 @@ class PlayTest {
 
     @Test fun level01() = play(1) { repeat(5) { tap(at(R.id.button)) } }
 
-    @Test fun level02() = play(2) { repeat(5) { tap(at(R.id.button3)); tap(at(R.id.button4)) } }
+    @Test fun level02() = play(2) { repeat(4) { tap(at(R.id.left)); tap(at(R.id.right)) } }
 
     @Test fun level03() = play(3) { repeat(7) { tap(at(R.id.button)); rest(1_100) } }
 
     @Test fun level03_tooFast() {
         open(3).run {
             repeat(4) { tap(at(R.id.button)) }
-            assertTrue(filled() <= 15)
+            assertTrue(filled() <= 20)
         }
     }
 
-    @Test fun level04() = play(4) { repeat(7) { swipeAcross(true) } }
+    @Test fun level04() = play(4) { repeat(5) { swipeAcross(true); rest(200) } }
 
-    @Test fun level05() = play(5) { at(R.id.button).let { button -> repeat(40) { if (!isFinishing) tap(button) } } }
+    @Test fun level05() = play(5) { at(R.id.button).let { button -> repeat(60) { if (!isFinishing) tap(button) } } }
 
-    @Test fun level07() = play(7) { tap(at(R.id.button2)); tap(at(R.id.button6)); tap(at(R.id.button6)) }
+    @Test fun level07() = play(7) { tap(at(R.id.number42)); tap(at(R.id.number29)); tap(at(R.id.number29)) }
 
     @Test fun level08() = play(8) {
-        val area = onScreen { IntArray(2).also { findViewById<View>(R.id.seek_bar).getLocationOnScreen(it) } }
-        val bar = onScreen { findViewById<android.widget.SeekBar>(R.id.seek_bar) }
+        val area = onScreen { IntArray(2).also { findViewById<View>(R.id.slider).getLocationOnScreen(it) } }
+        val bar = onScreen { findViewById<android.widget.SeekBar>(R.id.slider) }
         val start = area[0] + bar.paddingLeft
         val y = area[1] + bar.height / 2f
         val x = start + (bar.width - bar.paddingLeft - bar.paddingRight) * 0.804f
@@ -150,9 +152,9 @@ class PlayTest {
 
     @Test fun level09() = play(9) { repeat(25) { if (!isFinishing) tap(at(R.id.button)) } }
 
-    @Test fun level10() = play(10) { repeat(10) { swipeAcross(it % 2 == 0) } }
+    @Test fun level10() = play(10) { repeat(6) { swipeAcross(it % 2 == 0) } }
 
-    @Test fun level12() = play(12) { repeat(5) { tap(at(R.id.button), heldFor = 700) } }
+    @Test fun level12() = play(12) { tap(at(R.id.button), heldFor = 3_600) }
 
     /** Turns each digit all the way round and keeps the place where the bar was the fullest. */
     @Test fun level13() = play(13) {
@@ -167,7 +169,7 @@ class PlayTest {
         }
     }
 
-    @Test fun level15() = play(15) { repeat(5) { if (!isFinishing) { tap(at(R.id.button4)); repeat(2) { if (!isFinishing) tap(at(R.id.button3)) } } } }
+    @Test fun level15() = play(15) { repeat(5) { if (!isFinishing) { tap(at(R.id.right)); repeat(2) { if (!isFinishing) tap(at(R.id.left)) } } } }
 
     @Test fun level16() {
         shell("settings put system screen_brightness_mode 0")
@@ -177,7 +179,7 @@ class PlayTest {
     }
 
     @Test fun level17() = play(17) {
-        repeat(10) { instrumentation.sendKeyDownUpSync(KeyEvent.KEYCODE_VOLUME_UP) }
+        repeat(7) { instrumentation.sendKeyDownUpSync(KeyEvent.KEYCODE_VOLUME_UP) }
     }
 
     @Test fun level19() = play(19) { repeat(7) { tap(at(R.id.number)) } }
@@ -185,7 +187,7 @@ class PlayTest {
     @Test fun level20() = play(20) {
         rest(2_000)
         tap(at(R.id.button))
-        assertTrue(filled() < 10)
+        assertTrue(filled() < 15)
         rest(12_500)
     }
 
@@ -259,8 +261,17 @@ class PlayTest {
         }
     }
 
+    @Test fun playingAnOldLevelAgainKeepsTheLaterOnes() {
+        Progress.unlock(context, 1)
+        open(12)
+        Progress.unlock(context, 3)
+        assertEquals(12, Progress.reached(context))
+    }
+
+    @Test fun aLevelCanBeSkipped() = play(6) { onScreen { findViewById<View>(R.id.help).performClick(); (this as com.bastlast.progressbar.levels.Level).skip(findViewById(R.id.hint)) } }
+
     @Test fun aSaveOfTheOldVersionGoesOnWithTheNewLevels() {
         context.openFileOutput("save", 0).use { it.write("17".toByteArray()) }
-        assertEquals(Level17::class.java.name, Progress.screenOf(context, Progress.currentLevel(context)).component?.className)
+        assertEquals(Level17::class.java.name, Progress.screenOf(context, Progress.reached(context)).component?.className)
     }
 }

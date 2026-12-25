@@ -14,7 +14,7 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/NoActionBar">
+        android:theme="@style/Game">
         <!-- Large screens keep the landscape the levels are drawn for -->
         <property
             android:name="android.window.PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY"
@@ -30,37 +30,38 @@
         </activity>
         <activity android:name=".MainActivity" android:screenOrientation="landscape" />
         <activity android:name=".About" android:screenOrientation="landscape" />
-        <activity android:name=".Tempend" android:screenOrientation="landscape" />
-        <activity android:name=".Level1" android:screenOrientation="landscape" />
-        <activity android:name=".Level2" android:screenOrientation="landscape" />
-        <activity android:name=".Level3" android:screenOrientation="landscape" />
-        <activity android:name=".Level4" android:screenOrientation="landscape" />
-        <activity android:name=".Level5" android:screenOrientation="landscape" />
-        <activity android:name=".Level6" android:screenOrientation="landscape" />
-        <activity android:name=".Level7" android:screenOrientation="landscape" />
-        <activity android:name=".Level8" android:screenOrientation="landscape" />
-        <activity android:name=".Level9" android:screenOrientation="landscape" />
-        <activity android:name=".Level10" android:screenOrientation="landscape" />
-        <activity android:name=".Level11" android:screenOrientation="landscape" />
-        <activity android:name=".Level12" android:screenOrientation="landscape" />
-        <activity android:name=".Level13" android:screenOrientation="landscape" />
-        <activity android:name=".Level14" android:screenOrientation="landscape" />
-        <activity android:name=".Level15" android:screenOrientation="landscape" />
-        <activity android:name=".Level16" android:screenOrientation="landscape" />
-        <activity android:name=".Level17" android:screenOrientation="landscape" />
-        <activity android:name=".Level18" android:screenOrientation="landscape" />
-        <activity android:name=".Level19" android:screenOrientation="landscape" />
-        <activity android:name=".Level20" android:screenOrientation="landscape" />
-        <activity android:name=".Level21" android:screenOrientation="landscape" />
-        <activity android:name=".Level22" android:screenOrientation="landscape" />
-        <activity android:name=".Level23" android:screenOrientation="landscape" />
-        <activity android:name=".Level24" android:screenOrientation="landscape" />
-        <activity android:name=".Level25" android:screenOrientation="landscape" />
-        <activity android:name=".Level26" android:screenOrientation="landscape" />
-        <activity android:name=".Level27" android:screenOrientation="landscape" />
-        <activity android:name=".Level28" android:screenOrientation="landscape" />
-        <activity android:name=".Level29" android:screenOrientation="landscape" />
-        <activity android:name=".Level30" android:screenOrientation="landscape" />
+        <activity android:name=".LevelChoice" android:screenOrientation="landscape" />
+        <activity android:name=".TheEnd" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level1" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level2" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level3" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level4" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level5" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level6" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level7" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level8" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level9" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level10" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level11" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level12" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level13" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level14" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level15" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level16" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level17" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level18" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level19" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level20" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level21" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level22" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level23" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level24" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level25" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level26" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level27" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level28" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level29" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level30" android:screenOrientation="landscape" />
     </application>
 
 </manifest>

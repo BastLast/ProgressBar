@@ -1,29 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">ProgressBar</string>
-    <string name="Tuto">Information</string>
-    <string name="about">Fill the progressbar to get to the next level. Each progressbar is controlled differently.</string>
-    <string name="avis">Rate the app</string>
-    <string name="infobutton">info</string>
-    <string name="reset">Reset</string>
-    <string name="restart">Restart</string>
-    <string name="returnbutton">Back</string>
-    <string name="startbutton">Play</string>
-    <string name="tempend">Thank you for playing! New levels are coming soon!</string>
     <string name="title">Progressbar</string>
-    <string name="warning">Starting a new game will delete your progression</string>
-    <string name="sign17_description">Music note</string>
-    <string name="sign22_description">Two arrows moving apart</string>
-    <string name="sign29_description">It is asleep</string>
-    <string name="sign30_description">A plane</string>
-    <string name="plug_description">A plug</string>
-    <string name="swipe_description">Swipe</string>
-    <string name="sign21_description">A sensor</string>
+    <string name="play">Play</string>
+    <string name="levels">Levels</string>
+    <string name="explain">Info</string>
+    <string name="back">Back</string>
+    <string name="rules">Fill the bar to reach the next level. It fills differently every time: it is up to you to find out how, with your fingers or with the phone.\n\nStuck? A “?” appears after 30 seconds.</string>
+    <string name="the_end">Well done, every bar is full!\nThank you for playing. More levels will come.</string>
+    <string name="play_again">Play a level again</string>
+    <string name="rate">Rate the game</string>
+    <string name="help">A hint</string>
+    <string name="skip">Skip this level ›</string>
+    <string name="slider">A slider</string>
+    <string name="plug">A power plug</string>
+    <string name="swipe">A ball in its slide</string>
     <string name="north">N</string>
     <string name="south">S</string>
-    <string name="north_description">A point of the compass</string>
-    <string name="sign25_description">A turning arrow</string>
     <string name="same_author">From the same maker</string>
     <string name="crownicles">Crownicles, a medieval adventure game</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
+
+    <!-- One per level, in their order -->
+    <string-array name="hints">
+        <item>Just the button.</item>
+        <item>Never the same one twice in a row.</item>
+        <item>Patience: wait for the button to light up again.</item>
+        <item>Slide your finger to the right.</item>
+        <item>Faster!</item>
+        <item>The bar likes the dark.</item>
+        <item>You have to land exactly on 100.</item>
+        <item>The end of the slider is not the right place.</item>
+        <item>Catch it.</item>
+        <item>Once to the right, once to the left.</item>
+        <item>Stand the phone up.</item>
+        <item>Press, and do not let go.</item>
+        <item>One digit at a time: the bar tells you when you are getting warmer.</item>
+        <item>Plug it in, then unplug it.</item>
+        <item>Once on the right, twice on the left.</item>
+        <item>This screen is rather dark.</item>
+        <item>The buttons on the side of the phone.</item>
+        <item>It is shaking. Are you?</item>
+        <item>There is no button. Or is there?</item>
+        <item>What if you did nothing?</item>
+        <item>Pass your hand over the screen, several times.</item>
+        <item>Stretch, with two fingers.</item>
+        <item>N is for north.</item>
+        <item>You need both hands.</item>
+        <item>Lay it on the table and spin it all the way round.</item>
+        <item>Watch, then repeat.</item>
+        <item>Seen from the other side, this number reads right.</item>
+        <item>Lay it perfectly flat.</item>
+        <item>Let it sleep for a while: turn the screen off.</item>
+        <item>Ready for take-off? Look in the quick settings.</item>
+    </string-array>
 </resources>
