@@ -1,0 +1,19 @@
+Progressbar
+---
+Une barre, 30 façons de la remplir : un casse-tête à résoudre avec les mains.
+---
+Une barre à remplir. C'est tout. Sauf qu'elle se remplit autrement à chaque niveau, et que personne ne vous dit comment.
+
+Il faudra appuyer, bien sûr. Mais aussi secouer, incliner, retourner, éteindre, brancher, orienter… ou ne rien faire du tout. Votre téléphone est la manette.
+
+• 30 niveaux, chacun avec sa propre idée
+• Des énigmes qui utilisent la boussole, le gyroscope, la lumière ou la batterie
+• Un indice quand vous séchez, et la possibilité de passer un niveau
+• Tous vos niveaux préférés à rejouer
+• Sans compte, sans connexion, sans autorisation à accorder et sans collecte de données
+
+Si votre téléphone n'a pas un capteur, le niveau qui s'en sert est sauté.
+
+Une idée de niveau ? Venez la proposer sur Discord : discord.gg/SQqX39r
+
+Éléments graphiques d'origine : busybox11

@@ -1,0 +1,7 @@
+Almost seven years later, the big update!
+• 14 new levels, 30 in all, many of them played with the phone's sensors
+• Redesigned levels and animations throughout
+• A hint when you are stuck, and a way to skip a level
+• A screen to play your favourite levels again
+• Works on recent phones
+Your progress is kept.

@@ -1,0 +1,19 @@
+Progressbar
+---
+One bar, 30 ways to fill it: a hands-on puzzle game.
+---
+A bar to fill. That's it. Except that it fills differently on every level, and nobody tells you how.
+
+You will have to press, of course. But also shake, tilt, turn over, switch off, plug in, point… or do nothing at all. Your phone is the controller.
+
+• 30 levels, each with an idea of its own
+• Puzzles that use the compass, the gyroscope, the light or the battery
+• A hint when you are stuck, and a way to skip a level
+• All your favourite levels to play again
+• No account, no connection, no permission to grant and no data collected
+
+If your phone lacks a sensor, the level that needs it is skipped.
+
+Got an idea for a level? Come and share it on Discord: discord.gg/SQqX39r
+
+Original artwork: busybox11
