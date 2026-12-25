@@ -1,61 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="com.bastlast.progressbar.MainActivity">
-
+    android:gravity="center"
+    android:orientation="vertical"
+    android:paddingHorizontal="48dp"
+    android:paddingVertical="12dp">
 
     <TextView
-        android:id="@+id/Titre"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="16dp"
-        android:layout_marginBottom="16dp"
+        android:gravity="center"
         android:text="@string/title"
-        android:textColor="@color/colorAccent"
-        android:textSize="100sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@+id/startbutton"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.496"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.168" />
+        android:textColor="@color/white"
+        android:textSize="88sp"
+        android:textStyle="bold" />
 
-    <Button
-        android:id="@+id/startbutton"
-        style="@style/Widget.AppCompat.Button.Colored"
+    <!-- How far the player is in the whole game -->
+    <ProgressBar
+        android:id="@+id/game"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="420dp"
+        android:layout_height="14dp"
+        android:contentDescription="@string/levels"
+        android:max="1000" />
+
+    <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="204dp"
-        android:layout_marginBottom="16dp"
-        android:onClick="gotoLevel1"
-        android:text="@string/startbutton"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.876" />
+        android:layout_marginTop="24dp"
+        android:divider="@drawable/gap"
+        android:orientation="horizontal"
+        android:showDividers="middle">
 
-    <Button
-        android:id="@+id/infobutton"
-        style="@style/Widget.AppCompat.Button.Colored"
+        <Button
+            style="@style/Key"
+            android:onClick="play"
+            android:text="@string/play" />
+
+        <Button
+            style="@style/Key"
+            android:onClick="chooseLevel"
+            android:text="@string/levels" />
+
+        <Button
+            style="@style/Key"
+            android:onClick="explain"
+            android:text="@string/explain" />
+    </LinearLayout>
+
+    <include
+        layout="@layout/crownicles"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="16dp"
-        android:onClick="goabout"
-        android:text="@string/infobutton"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.348"
-        app:layout_constraintStart_toEndOf="@+id/startbutton"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.876" />
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+        android:layout_marginTop="28dp" />
+</LinearLayout>

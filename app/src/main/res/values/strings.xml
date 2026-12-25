@@ -1,45 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">ProgressBar</string>
     <string name="title">Progressbar</string>
-    <string name="startbutton">Jouer</string>
-    <string name="level1" translatable="false">1</string>
-    <string name="level2" translatable="false">2</string>
-    <string name="add" translatable="false">+</string>
-    <string name="halfadd" translatable="false">-</string>
-    <string name="verticalhalfadd" translatable="false">|</string>
-    <string name="level3" translatable="false">3</string>
-    <string name="level4" translatable="false">4</string>
-    <string name="level5" translatable="false">5</string>
-    <string name="level6" translatable="false">6</string>
-    <string name="reset">Réinitialiser</string>
-    <string name="level7" translatable="false">7</string>
-    <string name="b1" translatable="false">58</string>
-    <string name="b2" translatable="false">29</string>
-    <string name="b3" translatable="false">42</string>
-    <string name="b4" translatable="false">4</string>
-    <string name="level8" translatable="false">8</string>
-    <string name="level9" translatable="false">9</string>
-    <string name="level10" translatable="false">10</string>
-    <string name="tempend">Merci d\'avoir essayé ma petite application ! Des nouveaux niveaux arrivent bientôt !</string>
-    <string name="level11" translatable="false">11</string>
-    <string name="level13" translatable="false">13</string>
-    <string name="infobutton">tuto</string>
-    <string name="about">Remplissez la barre de progression pour parvenir au niveau suivant. Chaque barre de progression se contrôle différemment.</string>
-    <string name="Tuto">Mini-Tuto</string>
-    <string name="returnbutton">Retour</string>
-    <string name="restart">Recommencer du début</string>
-    <string name="warning">Recommencer une partie supprimera votre sauvegarde !</string>
-    <string name="avis">Noter l\'application</string>
-    <string name="level12" translatable="false">12</string>
-    <string name="letter1" translatable="false">A</string>
-    <string name="letter2" translatable="false">B</string>
-    <string name="letter3" translatable="false">E</string>
-    <string name="letter4" translatable="false">F</string>
-    <string name="letter5" translatable="false">M</string>
-    <string name="letter6" translatable="false">N</string>
-    <string name="a_qr_code">a qr code</string>
-    <string name="level14" translatable="false">14</string>
-    <string name="level15">15</string>
-    <string name="halfhalfadd">--</string>
-    <string name="level16">16</string>
+    <string name="play">Jouer</string>
+    <string name="levels">Niveaux</string>
+    <string name="explain">Tuto</string>
+    <string name="back">Retour</string>
+    <string name="rules">Remplissez la barre pour passer au niveau suivant. Elle se remplit chaque fois autrement : à vous de trouver comment, avec les doigts ou avec le téléphone.\n\nVous séchez ? Un « ? » apparaît au bout de 30 secondes.</string>
+    <string name="the_end">Bravo, toutes les barres sont pleines !\nMerci d\'avoir joué. D\'autres niveaux arriveront.</string>
+    <string name="play_again">Rejouer un niveau</string>
+    <string name="rate">Noter le jeu</string>
+    <string name="help">Un indice</string>
+    <string name="skip">Passer ce niveau ›</string>
+    <string name="slider">Un curseur</string>
+    <string name="plug">Une prise électrique</string>
+    <string name="swipe">Une bille dans sa glissière</string>
+    <string name="north">N</string>
+    <string name="south">S</string>
+    <string name="same_author">Du même créateur</string>
+    <string name="crownicles">Crownicles, un jeu d\'aventure médiéval</string>
+    <string name="crownicles_url">https://crownicles.com/</string>
+
+    <!-- One per level, in their order -->
+    <string-array name="hints">
+        <item>Le bouton, tout simplement.</item>
+        <item>Jamais deux fois de suite le même.</item>
+        <item>Patience : attendez que le bouton se rallume.</item>
+        <item>Faites glisser votre doigt vers la droite.</item>
+        <item>Plus vite !</item>
+        <item>La barre aime le noir.</item>
+        <item>Il faut tomber pile sur 100.</item>
+        <item>Le bout du curseur n\'est pas le bon endroit.</item>
+        <item>Attrapez-le.</item>
+        <item>Un coup à droite, un coup à gauche.</item>
+        <item>Redressez le téléphone.</item>
+        <item>Appuyez, et ne lâchez plus.</item>
+        <item>Un chiffre à la fois : la barre dit si vous chauffez.</item>
+        <item>Branchez-le, puis débranchez-le.</item>
+        <item>Une fois à droite, deux fois à gauche.</item>
+        <item>Il fait sombre, sur cet écran.</item>
+        <item>Les boutons sur le côté du téléphone.</item>
+        <item>Il tremble. Et vous ?</item>
+        <item>Il n\'y a pas de bouton. Vraiment ?</item>
+        <item>Et si vous ne faisiez rien ?</item>
+        <item>Passez la main au-dessus de l\'écran, plusieurs fois.</item>
+        <item>Étirez, avec deux doigts.</item>
+        <item>N comme nord.</item>
+        <item>Il faut deux mains.</item>
+        <item>Posez-le sur la table et faites-lui faire un tour.</item>
+        <item>Regardez, puis répétez.</item>
+        <item>Vu de l\'autre côté, ce nombre est à l\'endroit.</item>
+        <item>Posez-le bien à plat.</item>
+        <item>Laissez-le dormir un peu : éteignez l\'écran.</item>
+        <item>Prêt pour le décollage ? Regardez dans les réglages rapides.</item>
+    </string-array>
 </resources>
