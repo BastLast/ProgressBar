@@ -1,62 +1,32 @@
 package com.bastlast.progressbar
 
+import android.annotation.SuppressLint
+import android.content.Context
 import android.view.GestureDetector
 import android.view.MotionEvent
 import android.view.View
 import kotlin.math.abs
 
-open class OnSwipeTouchListener : View.OnTouchListener {
+/** Tells a swipe to the right from one to the left. */
+class OnSwipeTouchListener(context: Context, private val onSwipe: (toTheRight: Boolean) -> Unit) : View.OnTouchListener {
+    private val detector = GestureDetector(context, object : GestureDetector.SimpleOnGestureListener() {
+        override fun onDown(e: MotionEvent): Boolean = true
 
-    private val gestureDetector = GestureDetector(GestureListener())
-
-    fun onTouch(event: MotionEvent): Boolean {
-        return gestureDetector.onTouchEvent(event)
-    }
-
-    private inner class GestureListener : GestureDetector.SimpleOnGestureListener() {
-
-        private val SWIPETHRESHOLD = 100
-        private val SWIPEVELOCITYTHRESHOLD = 100
-
-        override fun onDown(e: MotionEvent): Boolean {
-            return true
-        }
-
-        override fun onSingleTapConfirmed(e: MotionEvent): Boolean {
-            onTouch(e)
-            return true
-        }
-
-
-        override fun onFling(e1: MotionEvent, e2: MotionEvent, velocityX: Float, velocityY: Float): Boolean {
-            val result = false
-            try {
-                val diffY = e2.y - e1.y
-                val diffX = e2.x - e1.x
-                if (abs(diffX) > abs(diffY)) {
-                    if (abs(diffX) > SWIPETHRESHOLD && abs(velocityX) > SWIPEVELOCITYTHRESHOLD) {
-                        if (diffX > 0) {
-                            onSwipeRight()
-                        } else {
-                            onSwipeLeft()
-                        }
-                    }
-                }
-            } catch (exception: Exception) {
-                exception.printStackTrace()
+        override fun onFling(e1: MotionEvent?, e2: MotionEvent, velocityX: Float, velocityY: Float): Boolean {
+            val start = e1 ?: return false
+            val x = e2.x - start.x
+            if (abs(x) <= abs(e2.y - start.y) || abs(x) <= THRESHOLD || abs(velocityX) <= THRESHOLD) {
+                return false
             }
-
-            return result
+            onSwipe(x > 0)
+            return true
         }
+    })
+
+    @SuppressLint("ClickableViewAccessibility")
+    override fun onTouch(v: View, event: MotionEvent): Boolean = detector.onTouchEvent(event)
+
+    private companion object {
+        const val THRESHOLD = 100
     }
-
-    override fun onTouch(v: View, event: MotionEvent): Boolean {
-        return gestureDetector.onTouchEvent(event)
-    }
-
-    open fun onSwipeRight() {
-    }
-
-    open fun onSwipeLeft() {}
-
 }

@@ -2,7 +2,6 @@
 <resources>
     <string name="app_name">ProgressBar</string>
     <string name="Tuto">Information</string>
-    <string name="a_qr_code">a qr code</string>
     <string name="about">Fill the progressbar to get to the next level. Each progressbar is controlled differently.</string>
     <string name="avis">Rate the app</string>
     <string name="infobutton">info</string>
@@ -10,10 +9,21 @@
     <string name="restart">Restart</string>
     <string name="returnbutton">Back</string>
     <string name="startbutton">Play</string>
-    <string name="tempend">Thank you for playing ! New levels are comming soon !</string>
+    <string name="tempend">Thank you for playing! New levels are coming soon!</string>
     <string name="title">Progressbar</string>
     <string name="warning">Starting a new game will delete your progression</string>
-    <string name="level15">15</string>
-    <string name="halfhalfadd">--</string>
-    <string name="level16">16</string>
+    <string name="sign17_description">Music note</string>
+    <string name="sign22_description">Two arrows moving apart</string>
+    <string name="sign29_description">It is asleep</string>
+    <string name="sign30_description">A plane</string>
+    <string name="plug_description">A plug</string>
+    <string name="swipe_description">Swipe</string>
+    <string name="sign21_description">A sensor</string>
+    <string name="north">N</string>
+    <string name="south">S</string>
+    <string name="north_description">A point of the compass</string>
+    <string name="sign25_description">A turning arrow</string>
+    <string name="same_author">From the same maker</string>
+    <string name="crownicles">Crownicles, a medieval adventure game</string>
+    <string name="crownicles_url">https://crownicles.com/en/</string>
 </resources>

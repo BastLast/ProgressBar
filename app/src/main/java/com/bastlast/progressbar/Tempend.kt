@@ -1,56 +1,23 @@
 package com.bastlast.progressbar
 
-import androidx.appcompat.app.AppCompatActivity
-import android.os.Bundle
-import android.content.Intent
 import android.content.ActivityNotFoundException
-import android.content.Context
-import androidx.core.app.ComponentActivity
-import androidx.core.app.ComponentActivity.ExtraData
-import androidx.core.content.ContextCompat.getSystemService
-import android.icu.lang.UCharacter.GraphemeClusterBreak.T
-import android.net.Uri
+import android.content.Intent
 import android.view.View
-import java.io.FileOutputStream
+import androidx.core.net.toUri
 
-
-class Tempend : AppCompatActivity() {
-
+/** Shown once every level is done. */
+class Tempend : Screen(R.layout.activity_tempend) {
     fun rate(view: View) {
         try {
-            startActivity(
-                Intent(
-                    Intent.ACTION_VIEW,
-                    Uri.parse("market://details?id=$packageName")
-                )
-            )
-        } catch (e: ActivityNotFoundException) {
-            startActivity(
-                Intent(
-                    Intent.ACTION_VIEW,
-                    Uri.parse("http://play.google.com/store/apps/details?id=$packageName")
-                )
-            )
+            startActivity(Intent(Intent.ACTION_VIEW, "market://details?id=$packageName".toUri()))
+        } catch (_: ActivityNotFoundException) {
+            startActivity(Intent(Intent.ACTION_VIEW, "https://play.google.com/store/apps/details?id=$packageName".toUri()))
         }
     }
 
     fun restart(view: View) {
-        val file= "save"
-        val data = "1"
-        val fileOutputStream: FileOutputStream
-        try {
-            fileOutputStream = openFileOutput(file, Context.MODE_PRIVATE)
-            fileOutputStream.write(data.toByteArray())
-        }catch (e: Exception){
-            e.printStackTrace()
-        }
-        val level1Intent = Intent(applicationContext, Level1::class.java)
-        startActivity(level1Intent)
+        Progress.save(this, 1)
+        startActivity(Progress.screenOf(this, 1))
         finish()
-    }
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_tempend)
     }
 }

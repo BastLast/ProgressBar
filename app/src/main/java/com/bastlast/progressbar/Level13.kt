@@ -1,94 +1,41 @@
 package com.bastlast.progressbar
 
-import android.annotation.SuppressLint
-import android.content.Context
-import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.View
-import kotlinx.android.synthetic.main.activity_level1.*
-import kotlinx.android.synthetic.main.activity_level12.*
-import kotlinx.android.synthetic.main.activity_level13.*
-import kotlinx.android.synthetic.main.activity_level13.progress_horizontal
-import java.io.FileOutputStream
+import android.widget.Button
+import kotlin.math.abs
+import kotlin.math.min
+import kotlin.random.Random
 
-class Level13 : AppCompatActivity() {
-    private var id = 0
-    private var success = true
+/** Open the padlock: the closer its three digits are to the code, the fuller the bar. */
+class Level13 : Level(R.layout.activity_level13) {
+    private val digits by lazy { listOf(R.id.digit1, R.id.digit2, R.id.digit3).map { findViewById<Button>(it) } }
+
+    /** Never a digit already in place, so that each of them has to be found. */
+    private val code = List(3) { Random.nextInt(2, DIGITS - 1) }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_level13)
+        compare()
     }
 
-    fun bpressed(view: View) {
-        progressvisualy()
-        success = id == 17
-        testReset(view)
+    fun turn(view: View) {
+        val digit = view as Button
+        digit.text = ((digit.text.toString().toInt() + 1) % DIGITS).toString()
+        compare()
     }
 
-    fun otherpressed(view: View) {
-        progressvisualy()
-        success = false
-        testReset(view)
-    }
-
-    private fun testReset(view: View) {
-        if (id >= 100) {
-            success = true
-            reset(view)
+    /** On a padlock 9 is next to 0, so no digit is ever further than half a turn away. */
+    private fun compare() {
+        val away = digits.zip(code).sumOf { (digit, right) ->
+            val gap = abs(digit.text.toString().toInt() - right)
+            min(gap, DIGITS - gap)
         }
+        filled = FULL - away * FULL / FURTHEST
     }
 
-    fun apressed(view: View) {
-        progressvisualy()
-        if (!(id == 34 || id == 68)) {
-            success = false
-            testReset(view)
-        }
-
-    }
-
-    fun npressed(view: View) {
-        progressvisualy()
-        if (!(id == 51 || id == 85)) {
-            success = false
-            testReset(view)
-        }
-
-    }
-
-    private fun progressvisualy() {
-        id += 17
-        progress_horizontal.setProgress(id, true)
-    }
-
-    fun epressed(view: View) {
-        if (id == 85 && success) {
-            gotoLevel14()
-        } else {
-            progressvisualy()
-            testReset(view)
-        }
-    }
-
-
-    fun reset(view: View) {
-        id = 0
-        progress_horizontal.setProgress(id, true)
-    }
-
-    private fun gotoLevel14() {
-        val file = "save"
-        val data = "14"
-        val fileOutputStream: FileOutputStream
-        try {
-            fileOutputStream = openFileOutput(file, Context.MODE_PRIVATE)
-            fileOutputStream.write(data.toByteArray())
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-        val level14Intent = Intent(applicationContext, Level14::class.java)
-        startActivity(level14Intent)
-        finish()
+    private companion object {
+        const val DIGITS = 10
+        const val FURTHEST = 3 * DIGITS / 2
     }
 }

@@ -23,8 +23,9 @@
 
     <TextView
         android:id="@+id/explanation"
-        android:layout_width="530dp"
-        android:layout_height="101dp"
+        android:layout_width="0dp"
+        app:layout_constraintWidth_percent="0.8"
+        android:layout_height="wrap_content"
         android:gravity="center"
         android:textColor="@color/colorAccent"
         android:text="@string/about"

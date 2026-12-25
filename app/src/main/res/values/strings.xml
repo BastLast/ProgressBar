@@ -31,15 +31,28 @@
     <string name="warning">Recommencer une partie supprimera votre sauvegarde !</string>
     <string name="avis">Noter l\'application</string>
     <string name="level12" translatable="false">12</string>
-    <string name="letter1" translatable="false">A</string>
-    <string name="letter2" translatable="false">B</string>
-    <string name="letter3" translatable="false">E</string>
-    <string name="letter4" translatable="false">F</string>
-    <string name="letter5" translatable="false">M</string>
-    <string name="letter6" translatable="false">N</string>
-    <string name="a_qr_code">a qr code</string>
     <string name="level14" translatable="false">14</string>
-    <string name="level15">15</string>
-    <string name="halfhalfadd">--</string>
-    <string name="level16">16</string>
+    <string name="level15" translatable="false">15</string>
+    <string name="halfhalfadd" translatable="false">--</string>
+    <string name="level16" translatable="false">16</string>
+    <string name="sign17" translatable="false">♪</string>
+    <string name="sign17_description">Note de musique</string>
+    <string name="sign22" translatable="false">←    →</string>
+    <string name="sign22_description">Deux flèches qui s\'écartent</string>
+    <string name="sign29" translatable="false">z z z</string>
+    <string name="sign29_description">Il dort</string>
+    <string name="sign30" translatable="false">✈\uFE0E</string>
+    <string name="sign30_description">Un avion</string>
+    <string name="plug_description">Une prise électrique</string>
+    <string name="swipe_description">Glissez le doigt</string>
+    <string name="sign21" translatable="false">◉</string>
+    <string name="sign21_description">Un capteur</string>
+    <string name="north">N</string>
+    <string name="south">S</string>
+    <string name="north_description">Un point cardinal</string>
+    <string name="sign25" translatable="false">↻</string>
+    <string name="sign25_description">Une flèche qui tourne</string>
+    <string name="same_author">Du même créateur</string>
+    <string name="crownicles">Crownicles, un jeu d\'aventure médiéval</string>
+    <string name="crownicles_url">https://crownicles.com/</string>
 </resources>

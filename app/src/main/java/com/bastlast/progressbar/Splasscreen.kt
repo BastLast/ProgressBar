@@ -1,47 +1,34 @@
 package com.bastlast.progressbar
 
+import android.animation.ObjectAnimator
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.os.Handler
-import kotlinx.android.synthetic.main.activity_splasscreen.*
+import android.widget.ProgressBar
+import androidx.core.animation.doOnEnd
 
-class Splasscreen : AppCompatActivity() {
-
-    private val splashTime = 500L // 1 seconds
-    private lateinit var myHandler: Handler
+class Splasscreen : Screen(R.layout.activity_splasscreen) {
+    private var animation: ObjectAnimator? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_splasscreen)
-        var id = 0
-        Thread(Runnable
-        {
-            while (id <= 100) {
-                progress_horizontal.setProgress(id)
-                try {
-                    Thread.sleep(5)
-                } catch (e: InterruptedException) {
-                    e.printStackTrace()
-                }
-                id++
+        animation = ObjectAnimator.ofInt(findViewById<ProgressBar>(R.id.progress_horizontal), "progress", 0, Level.FULL).apply {
+            duration = FILLING_MS
+            doOnEnd {
+                startActivity(Intent(this@Splasscreen, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
+                finish()
             }
-        }).start()
-
-        myHandler = Handler()
-        myHandler.postDelayed({
-            goToMainActivity()
-        }, splashTime)
+            start()
+        }
     }
 
-    private fun goToMainActivity() {
-        val mainActivityIntent = Intent(applicationContext, MainActivity::class.java)
-        mainActivityIntent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
-        startActivity(mainActivityIntent)
-        finish()
+    override fun onDestroy() {
+        // Left before the bar is full: the menu must not open by itself later
+        animation?.removeAllListeners()
+        animation?.cancel()
+        super.onDestroy()
     }
 
-
-
+    private companion object {
+        const val FILLING_MS = 500L
+    }
 }
-

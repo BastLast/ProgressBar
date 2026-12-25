@@ -1,35 +1,48 @@
-apply plugin: 'com.android.application'
-
-apply plugin: 'kotlin-android'
-
-apply plugin: 'kotlin-android-extensions'
+plugins {
+    id 'com.android.application'
+}
 
 android {
-    compileSdkVersion 29
-    buildToolsVersion "29.0.2"
+    namespace = 'com.bastlast.progressbar'
+    compileSdk = 36
     defaultConfig {
-        applicationId "com.bastlast.progressbar"
-        minSdkVersion 24
-        targetSdkVersion 29
-        versionCode 8
-        versionName "0.0.8"
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        applicationId = 'com.bastlast.progressbar'
+        minSdk = 24
+        targetSdk = 36
+        versionCode = 9
+        versionName = '1.0.0'
+        testInstrumentationRunner = 'androidx.test.runner.AndroidJUnitRunner'
+    }
+    // The upload key stays out of the repository: its place and passwords are in ~/.gradle/gradle.properties
+    signingConfigs {
+        if (project.hasProperty('PROGRESSBAR_UPLOAD_STORE_FILE')) {
+            upload {
+                storeFile = file(PROGRESSBAR_UPLOAD_STORE_FILE)
+                storePassword = PROGRESSBAR_UPLOAD_STORE_PASSWORD
+                keyAlias = PROGRESSBAR_UPLOAD_KEY_ALIAS
+                keyPassword = PROGRESSBAR_UPLOAD_KEY_PASSWORD
+            }
+        }
     }
     buildTypes {
         release {
-            minifyEnabled false
+            signingConfig = signingConfigs.findByName('upload')
+            minifyEnabled = true
+            shrinkResources = true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 }
 
 dependencies {
-    implementation fileTree(dir: 'libs', include: ['*.jar'])
-    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
-    implementation 'androidx.appcompat:appcompat:1.0.2'
-    implementation 'androidx.core:core-ktx:1.0.2'
-    implementation 'androidx.constraintlayout:constraintlayout:1.1.3'
-    testImplementation 'junit:junit:4.12'
-    androidTestImplementation 'androidx.test.ext:junit:1.1.0'
-    androidTestImplementation 'androidx.test.espresso:espresso-core:3.1.1'
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'androidx.core:core-ktx:1.17.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.1'
+    androidTestImplementation 'androidx.test.ext:junit:1.3.0'
+    androidTestImplementation 'androidx.test:core:1.7.0'
+    androidTestImplementation 'androidx.test:runner:1.7.0'
 }
