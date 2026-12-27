@@ -2,11 +2,27 @@ package com.bastlast.progressbar
 
 import android.animation.ObjectAnimator
 import android.content.Intent
+import android.os.Bundle
 import android.view.View
+import android.view.ViewGroup
 import android.widget.ProgressBar
+import androidx.core.view.children
 import com.bastlast.progressbar.levels.LEVELS
 
 class MainActivity : Screen(R.layout.activity_main) {
+    /** The buttons, then the card, rise one after the other; only once, not each time the menu comes back. */
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (savedInstanceState != null) {
+            return
+        }
+        (findViewById<ViewGroup>(R.id.buttons).children + findViewById<View>(R.id.crownicles)).forEachIndexed { index, view ->
+            view.alpha = 0f
+            view.translationY = RISE_PX
+            view.animate().alpha(1f).translationY(0f).setStartDelay(index * CASCADE_MS).duration = RISE_MS
+        }
+    }
+
     override fun onResume() {
         super.onResume()
         val bar = findViewById<ProgressBar>(R.id.game)
@@ -28,5 +44,8 @@ class MainActivity : Screen(R.layout.activity_main) {
 
     private companion object {
         const val FILLING_MS = 700L
+        const val RISE_PX = 36f
+        const val RISE_MS = 280L
+        const val CASCADE_MS = 70L
     }
 }

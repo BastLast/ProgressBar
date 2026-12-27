@@ -1,9 +1,9 @@
 package com.bastlast.progressbar.levels
 
-import android.animation.ObjectAnimator
-import android.animation.ValueAnimator
 import android.hardware.Sensor
 import android.hardware.SensorEvent
+import android.os.Bundle
+import android.view.View
 import kotlin.math.sqrt
 
 /**
@@ -14,22 +14,9 @@ class Level36 : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private var lastEvent = 0L
     private var fallen = 0L
 
-    private val floating by lazy {
-        ObjectAnimator.ofFloat(number, "rotation", -TILT, TILT).apply {
-            duration = FLOATING_MS
-            repeatCount = ValueAnimator.INFINITE
-            repeatMode = ValueAnimator.REVERSE
-        }
-    }
-
-    override fun onResume() {
-        super.onResume()
-        floating.start()
-    }
-
-    override fun onPause() {
-        super.onPause()
-        floating.cancel()
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        idle(number, View.ROTATION, FLOATING_MS, 0f, TILT, 0f, -TILT, 0f)
     }
 
     override fun onSensorChanged(event: SensorEvent) {
@@ -47,6 +34,6 @@ class Level36 : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         const val FALL_MS = 300L
         const val LONGEST_STEP_MS = 40L
         const val TILT = 8f
-        const val FLOATING_MS = 1_400L
+        const val FLOATING_MS = 2_800L
     }
 }

@@ -1,14 +1,18 @@
 package com.bastlast.progressbar.levels
 
+import android.animation.ObjectAnimator
+import android.animation.ValueAnimator
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.util.Property
 import android.view.HapticFeedbackConstants
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.AccelerateInterpolator
 import android.view.animation.CycleInterpolator
 import android.view.animation.DecelerateInterpolator
+import android.view.animation.LinearInterpolator
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.annotation.LayoutRes
@@ -26,6 +30,7 @@ import com.bastlast.progressbar.Screen
 abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:StringRes private val sign: Int = 0) : Screen(R.layout.activity_level) {
     private val handler = Handler(Looper.getMainLooper())
     private val repeated = mutableListOf<Runnable>()
+    private val idles = mutableListOf<ObjectAnimator>()
     private var won = false
 
     protected val bar: ProgressBar by lazy { findViewById(R.id.bar) }
@@ -39,7 +44,11 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
             if (won) {
                 return
             }
+            val before = field
             field = value.coerceIn(0, FULL)
+            if (field - before >= FELT_STEP) {
+                swell()
+            }
             bar.setProgress(field, true)
             if (field == FULL) {
                 win()
@@ -105,6 +114,27 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
             .withEndAction { bar.translationX = 0f }
     }
 
+    /** The bar thickens for an instant when it takes a step; what fills it little by little leaves it still. */
+    private fun swell() {
+        ObjectAnimator.ofFloat(bar, View.SCALE_Y, 1f, SWOLLEN, 1f).setDuration(SWELL_MS).start()
+    }
+
+    /**
+     * A slow movement repeated while the level is on screen, to hint at the gesture. The [values] start and end
+     * at rest, so that it never jumps.
+     */
+    protected fun idle(view: View, property: Property<View, Float>, milliseconds: Long, vararg values: Float) {
+        idles += ObjectAnimator.ofFloat(view, property, *values).apply {
+            duration = milliseconds
+            startDelay = ENTRANCE_MS
+            interpolator = LinearInterpolator()
+            repeatCount = ValueAnimator.INFINITE
+        }
+    }
+
+    protected fun idleSign(property: Property<View, Float>, milliseconds: Long, vararg values: Float) =
+        idle(findViewById(R.id.sign), property, milliseconds, *values)
+
     /** Runs an action regularly, only while the level is on screen. */
     protected fun every(milliseconds: Long, action: () -> Unit) {
         repeated += object : Runnable {
@@ -128,19 +158,31 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
             return
         }
         repeated.forEach(handler::post)
-        after(HELP_AFTER_MS) { findViewById<View>(R.id.help).isVisible = true }
+        idles.forEach(ObjectAnimator::start)
+        after(HELP_AFTER_MS) { appear(findViewById(R.id.help)) }
     }
 
     override fun onPause() {
         super.onPause()
         handler.removeCallbacksAndMessages(null)
+        idles.forEach(ObjectAnimator::cancel)
     }
 
     /** A player who has searched for a while is offered a clue, then the way out. */
     fun help(view: View) {
         view.isVisible = false
         findViewById<TextView>(R.id.hint).text = resources.getStringArray(R.array.hints)[index - 1]
-        findViewById<View>(R.id.hints).isVisible = true
+        appear(findViewById(R.id.hints))
+    }
+
+    private fun appear(view: View) {
+        if (view.isVisible) {
+            return
+        }
+        view.isVisible = true
+        view.alpha = 0f
+        view.translationY = -ENTRANCE_PX
+        view.animate().alpha(1f).translationY(0f).duration = ENTRANCE_MS
     }
 
     fun skip(view: View) {
@@ -152,6 +194,10 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         won = true
         Progress.unlock(this, index + 1)
         bar.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+        listOf(View.SCALE_X, View.SCALE_Y).forEach {
+            val size = it.get(number)
+            ObjectAnimator.ofFloat(number, it, size, size * HOP, size).setDuration(FILLING_MS).start()
+        }
         centreCurtainOnBar()
         curtain.scaleX = bar.width.toFloat() / curtain.width.coerceAtLeast(1)
         curtain.scaleY = bar.height.toFloat() / curtain.height.coerceAtLeast(1)
@@ -176,6 +222,10 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         private const val ENTRANCE_PX = 36f
         private const val SHAKE_PX = 24f
         private const val SHAKE_MS = 280L
+        private const val FELT_STEP = 5
+        private const val SWOLLEN = 2.2f
+        private const val SWELL_MS = 200L
+        private const val HOP = 1.15f
         private const val HELP_AFTER_MS = 30_000L
     }
 }

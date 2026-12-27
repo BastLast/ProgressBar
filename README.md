@@ -30,6 +30,10 @@ Ceux à capteurs par un script qui bouge l'émulateur (image « Google APIs ») 
 
 Au tout premier lancement, Android affiche une bulle « Plein écran » par-dessus le jeu : la valider avant de lancer les tests.
 
+## Images de la fiche
+
+`python3 store/source/make.py` redessine les images du Play Store à partir de vrais écrans du jeu (il faut Google Chrome).
+
 ## Ajouter un niveau
 
 1. Une classe `LevelN` dans `levels/`, qui étend `Level`, `SensorLevel` ou `SwipeLevel`. `filled` remplit la barre, 100 fait gagner, `fail()` la vide en la secouant.

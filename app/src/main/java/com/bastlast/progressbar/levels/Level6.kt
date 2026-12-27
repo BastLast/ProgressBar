@@ -2,12 +2,19 @@ package com.bastlast.progressbar.levels
 
 import android.hardware.Sensor
 import android.hardware.SensorEvent
+import android.os.Bundle
+import android.view.View
 import com.bastlast.progressbar.R
 
 /** Put the phone in the dark. */
 class Level6 : SensorLevel(Sensor.TYPE_LIGHT, sign = R.string.sign6) {
     /** The light the darkness is compared with: the first one measured. */
     private var brightest = 0
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        idleSign(View.ROTATION, 4_000, 0f, 10f, 0f, -10f, 0f)
+    }
 
     override fun onSensorChanged(event: SensorEvent) {
         val now = event.values[0].toInt()
