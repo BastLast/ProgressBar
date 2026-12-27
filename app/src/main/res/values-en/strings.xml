@@ -14,6 +14,8 @@
     <string name="slider">A slider</string>
     <string name="plug">A power plug</string>
     <string name="swipe">A ball in its slide</string>
+    <string name="frame">A frame to fill</string>
+    <string name="leave">Leave</string>
     <string name="north">N</string>
     <string name="south">S</string>
     <string name="same_author">From the same maker</string>
@@ -52,5 +54,11 @@
         <item>Lay it perfectly flat.</item>
         <item>Let it sleep for a while: turn the screen off.</item>
         <item>Ready for take-off? Look in the quick settings.</item>
+        <item>Copy, paste.</item>
+        <item>The bar follows the seconds. Press when the minute strikes.</item>
+        <item>Go back, without fear.</item>
+        <item>Already full? It is lying. Push it back to the start.</item>
+        <item>Hold it in your hand, close your eyes, then repeat.</item>
+        <item>In the air, it weighs nothing. Tiny throws are enough, over a cushion.</item>
     </string-array>
 </resources>

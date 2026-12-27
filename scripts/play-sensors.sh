@@ -28,6 +28,7 @@ compass() { for field in 30:0:-40 0:30:-40 -30:0:-40 0:-30:-40; do sensor magnet
 spin() { sensor gyroscope 0:0:-3.2; sleep 2.6; sensor gyroscope 0:0:0; }
 face_down() { sensor acceleration 0:0:-9.81; sleep 3; }
 flat() { sensor acceleration 2:2:9; sleep 1; sensor acceleration 0:0:9.81; sleep 4; }
+throws() { for _ in 1 2 3; do sensor acceleration 0:0:0; sleep 0.25; sensor acceleration 0:0:9.81; sleep 0.5; done; }
 
 play 6 dark
 play 11 tilt
@@ -38,5 +39,6 @@ play 23 compass
 play 25 spin
 play 27 face_down
 play 28 flat
+play 36 throws
 rest
 exit $failed

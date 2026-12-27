@@ -1,5 +1,6 @@
 package com.bastlast.progressbar
 
+import android.accessibilityservice.AccessibilityService
 import android.app.Activity
 import android.content.Intent
 import android.graphics.Rect
@@ -9,14 +10,18 @@ import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
 import android.widget.ProgressBar
+import android.widget.TextView
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
 import androidx.test.runner.lifecycle.Stage
 import com.bastlast.progressbar.levels.LEVELS
 import com.bastlast.progressbar.levels.Level17
+import com.bastlast.progressbar.levels.Level35
+import com.bastlast.progressbar.levels.isPlayableOn
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -251,6 +256,72 @@ class PlayTest {
             rest(800)
         } finally {
             shell("cmd connectivity airplane-mode disable")
+        }
+    }
+
+    /** The menu of the phone cannot be reached from here: its two actions are called on what a long press selects. */
+    @Test fun level31() = play(31) {
+        tap(at(R.id.piece), heldFor = 900)
+        rest(500)
+        val piece = onScreen { findViewById<TextView>(R.id.piece).run { hasSelection().also { onTextContextMenuItem(android.R.id.copy) } } }
+        assertTrue("a long press selects the piece", piece)
+        tap(at(R.id.frame))
+        repeat(20) { if (!isFinishing) { onScreen { findViewById<TextView>(R.id.frame).onTextContextMenuItem(android.R.id.paste) }; rest(150) } }
+    }
+
+    @Test fun level32() = play(32) {
+        waitForSecond(20)
+        tap(at(R.id.button))
+        assertEquals(32, Progress.reached(context))
+        waitForSecond(0)
+        tap(at(R.id.button))
+    }
+
+    private fun waitForSecond(second: Long) {
+        while (System.currentTimeMillis() / 1_000 % 60 != second) {
+            rest(20)
+        }
+    }
+
+    @Test fun level33() = play(33) { repeat(5) { instrumentation.uiAutomation.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK); rest(400) } }
+
+    @Test fun level33_canBeLeft() {
+        open(33).run {
+            tap(at(R.id.way_out))
+            rest(500)
+            assertTrue(isFinishing)
+        }
+        assertEquals(33, Progress.reached(context))
+    }
+
+    @Test fun level34() = play(34) {
+        val (middle, y) = at(R.id.bar)
+        val half = onScreen { findViewById<View>(R.id.bar).width } / 2f
+        swipe(middle + half to y, middle to y)
+        rest(600)
+        assertEquals("let go halfway, the bar fills again", 100, filled())
+        swipe(middle + half to y, middle - half to y)
+    }
+
+    @Test fun level35() {
+        assumeTrue("this phone does not vibrate", Level35::class.java.isPlayableOn(context))
+        play(35) {
+            this as Level35
+            listen()
+            tap(at(R.id.button), heldFor = if (message[0]) 60 else 500)
+            assertEquals("a mistake wins nothing", 0, filled())
+            repeat(3) {
+                listen()
+                message.forEach { long -> tap(at(R.id.button), heldFor = if (long) 500 else 60); rest(100) }
+            }
+        }
+    }
+
+    private fun Level35.listen() {
+        val limit = SystemClock.uptimeMillis() + 8_000
+        rest(50)
+        while (!listening && SystemClock.uptimeMillis() < limit) {
+            rest(20)
         }
     }
 

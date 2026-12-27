@@ -14,6 +14,8 @@
     <string name="slider">Un curseur</string>
     <string name="plug">Une prise électrique</string>
     <string name="swipe">Une bille dans sa glissière</string>
+    <string name="frame">Un cadre à remplir</string>
+    <string name="leave">Quitter</string>
     <string name="north">N</string>
     <string name="south">S</string>
     <string name="same_author">Du même créateur</string>
@@ -52,5 +54,11 @@
         <item>Posez-le bien à plat.</item>
         <item>Laissez-le dormir un peu : éteignez l\'écran.</item>
         <item>Prêt pour le décollage ? Regardez dans les réglages rapides.</item>
+        <item>Copier, coller.</item>
+        <item>La barre suit les secondes. Appuyez quand la minute sonne.</item>
+        <item>Revenez en arrière, sans crainte.</item>
+        <item>Elle est déjà pleine ? Elle ment. Repoussez-la jusqu\'au début.</item>
+        <item>Tenez-le bien en main, fermez les yeux, puis répétez.</item>
+        <item>En l\'air, il ne pèse plus rien. De tout petits lancers suffisent, au-dessus d\'un coussin.</item>
     </string-array>
 </resources>

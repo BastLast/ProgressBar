@@ -22,4 +22,6 @@
     <string name="sign25" translatable="false">↻</string>
     <string name="sign29" translatable="false">z z z</string>
     <string name="sign30" translatable="false">✈\uFE0E</string>
+    <string name="sign33" translatable="false">↩\uFE0E</string>
+    <string name="piece" translatable="false">█████</string>
 </resources>

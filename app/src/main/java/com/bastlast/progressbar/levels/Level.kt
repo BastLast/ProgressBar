@@ -94,11 +94,15 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
             return
         }
         if (filled > 0) {
-            bar.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
-            bar.animate().translationX(SHAKE_PX).setInterpolator(CycleInterpolator(3f)).setDuration(SHAKE_MS)
-                .withEndAction { bar.translationX = 0f }
+            shake()
         }
         filled = 0
+    }
+
+    protected fun shake() {
+        bar.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+        bar.animate().translationX(SHAKE_PX).setInterpolator(CycleInterpolator(3f)).setDuration(SHAKE_MS)
+            .withEndAction { bar.translationX = 0f }
     }
 
     /** Runs an action regularly, only while the level is on screen. */
