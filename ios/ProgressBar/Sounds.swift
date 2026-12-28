@@ -1,0 +1,166 @@
+import AVFoundation
+import UIKit
+
+/// The noises of the game, from the files of `Resources/Sounds`: a copy of `sound/`, whose README tells when each is
+/// heard and how loud. They are quiet when the phone is, mix with the
+/// music the player listens to, and no level needs them.
+final class Sounds {
+    enum Name: String, CaseIterable {
+        case press, step, win, fail, skip, token, achievement, hint, menu
+
+        var volume: Float {
+            switch self {
+            case .press, .menu: return 0.35
+            case .hint: return 0.45
+            case .step, .fail, .skip: return 0.5
+            case .token: return 0.6
+            case .win, .achievement: return 0.7
+            }
+        }
+    }
+
+    /// The own noises of some levels.
+    enum Noise: String, CaseIterable {
+        case knock = "level_38_knock", slice = "level_43_slice", drop = "level_53_drop", net = "level_60_net"
+        case ring = "level_61_ring", peel = "level_63_peel", click = "level_65_click", purr = "level_97_purr"
+
+        var volume: Float {
+            switch self {
+            case .knock: return 0.7
+            case .slice, .click: return 0.5
+            case .drop: return 0.4
+            case .net: return 0.55
+            case .ring, .peel: return 0.45
+            case .purr: return 0.6
+            }
+        }
+    }
+
+    static let shared = Sounds()
+
+    /// How loud the level on screen lets each noise be, from 0 to 1; nil outside of the levels.
+    var level: ((Name) -> Float)?
+
+    #if DEBUG
+    /// What a test listens to.
+    var onPlay: ((String) -> Void)? { didSet { lastPlayed = [:] } }
+    var isRunning: Bool { engine.isRunning }
+    #endif
+
+    private let store: UserDefaults
+    private let engine = AVAudioEngine()
+    private let format = AVAudioFormat(standardFormatWithSampleRate: 44_100, channels: 1)!
+    /// Enough for what follows closely; the oldest gives way.
+    private var voices: [(player: AVAudioPlayerNode, pitch: AVAudioUnitVarispeed)] = []
+    private var turn = 0
+    private var buffers: [String: AVAudioPCMBuffer?] = [:]
+    private var lastPlayed: [String: CFTimeInterval] = [:]
+
+    init(store: UserDefaults = .standard) {
+        self.store = store
+        let centre = NotificationCenter.default
+        // Nothing is heard once off the screen
+        centre.addObserver(self, selector: #selector(hush), name: UIApplication.didEnterBackgroundNotification, object: nil)
+        centre.addObserver(self, selector: #selector(hush), name: AVAudioSession.interruptionNotification, object: nil)
+        centre.addObserver(self, selector: #selector(rebuilt), name: .AVAudioEngineConfigurationChange, object: engine)
+    }
+
+    /// On until the player turns it off.
+    var isOn: Bool {
+        get { store.object(forKey: "sound") as? Bool ?? true }
+        set { store.set(newValue, forKey: "sound"); if !newValue { hush() } }
+    }
+
+    func play(_ name: Name, share: Float = 1, degree: Int = 0) {
+        let volume = name.volume * share * (level?(name) ?? 1)
+        play(file: name.rawValue, volume, degree, every: name == .step ? 0.09 : 0.04)
+    }
+
+    func play(_ noise: Noise, degree: Int = 0) { play(file: noise.rawValue, noise.volume, degree, every: noise == .purr || noise == .ring ? 0.28 : 0.09) }
+
+    /// A finger on a button.
+    @objc func touched() { play(level == nil ? .menu : .press) }
+
+    /// Which of the seven notes a bar this full sings; the eighth is that of `win`.
+    static func degree(_ filled: Double) -> Int { Int(filled * 7 / 100).clamped(0, 6) }
+
+    /// Played faster, so higher, along a major scale.
+    static func rate(_ degree: Int) -> Float { pow(2, [0, 2, 4, 5, 7, 9, 11][degree.clamped(0, 6)] / 12) }
+
+    private func play(file: String, _ volume: Float, _ degree: Int, every pause: Double) {
+        let now = CACurrentMediaTime()
+        guard isOn, volume > 0, now - (lastPlayed[file] ?? 0) >= pause else { return }
+        #if DEBUG
+        onPlay?(file)
+        #endif
+        guard UIApplication.shared.applicationState == .active, let buffer = buffer(file), start() else { return }
+        lastPlayed[file] = now
+        turn = (turn + 1) % voices.count
+        let voice = voices[turn]
+        voice.player.stop()
+        voice.player.volume = volume
+        voice.pitch.rate = Sounds.rate(degree)
+        voice.player.scheduleBuffer(buffer)
+        voice.player.play()
+    }
+
+    private func start() -> Bool {
+        if voices.isEmpty {
+            for _ in 0..<6 {
+                let voice = (player: AVAudioPlayerNode(), pitch: AVAudioUnitVarispeed())
+                engine.attach(voice.player)
+                engine.attach(voice.pitch)
+                voices.append(voice)
+            }
+            connect()
+        }
+        if engine.isRunning { return true }
+        // Ambient: silent with the switch on the side, and whoever plays music keeps it
+        try? AVAudioSession.sharedInstance().setCategory(.ambient)
+        try? AVAudioSession.sharedInstance().setActive(true)
+        try? engine.start()
+        return engine.isRunning
+    }
+
+    private func connect() {
+        for voice in voices {
+            engine.connect(voice.player, to: voice.pitch, format: format)
+            engine.connect(voice.pitch, to: engine.mainMixerNode, format: format)
+        }
+    }
+
+    /// Headphones came or went.
+    @objc private func rebuilt() { DispatchQueue.main.async { if !self.voices.isEmpty { self.connect() } } }
+
+    @objc private func hush() {
+        DispatchQueue.main.async {
+            self.voices.forEach { $0.player.stop() }
+            self.engine.pause()
+        }
+    }
+
+    /// Read once, and brought to the one format of the voices; a file that is not there makes no noise.
+    private func buffer(_ file: String) -> AVAudioPCMBuffer? {
+        if let known = buffers[file] { return known }
+        let read = load(file)
+        buffers[file] = .some(read)
+        return read
+    }
+
+    func load(_ file: String) -> AVAudioPCMBuffer? {
+        guard let url = Bundle.main.url(forResource: file, withExtension: "wav"), let source = try? AVAudioFile(forReading: url),
+              let raw = AVAudioPCMBuffer(pcmFormat: source.processingFormat, frameCapacity: AVAudioFrameCount(source.length)),
+              (try? source.read(into: raw)) != nil else { return nil }
+        if source.processingFormat == format { return raw }
+        let room = AVAudioFrameCount(Double(source.length) * format.sampleRate / source.processingFormat.sampleRate) + 1024
+        guard let converter = AVAudioConverter(from: source.processingFormat, to: format),
+              let turned = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: room) else { return nil }
+        var isGiven = false
+        converter.convert(to: turned, error: nil) { _, status in
+            status.pointee = isGiven ? .endOfStream : .haveData
+            defer { isGiven = true }
+            return isGiven ? nil : raw
+        }
+        return turned.frameLength > 0 ? turned : nil
+    }
+}

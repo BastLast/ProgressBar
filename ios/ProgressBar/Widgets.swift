@@ -185,6 +185,7 @@ final class Key: UIControl {
         accessibilityLabel = title
         isExclusiveTouch = false
         addTarget(self, action: #selector(pressed), for: .touchUpInside)
+        addTarget(Sounds.shared, action: #selector(Sounds.touched), for: .touchDown)
     }
 
     required init?(coder: NSCoder) { nil }

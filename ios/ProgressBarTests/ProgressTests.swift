@@ -161,7 +161,7 @@ final class OrderTests: XCTestCase {
             for birth in Levels.order {
                 for rank in 1...Levels.hints(birth) { XCTAssertNotNil(texts["hint_\(birth)_\(rank)"], "\(language) \(birth)") }
             }
-            XCTAssertTrue(try XCTUnwrap(texts["tokens"]).contains("%d"), language)
+            XCTAssertTrue(try XCTUnwrap(texts["tokens"]).contains("%1$d"), language)
         }
     }
 }

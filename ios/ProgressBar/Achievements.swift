@@ -129,6 +129,7 @@ final class Achievements {
             guard !due.isEmpty else { return }
             let shares = Dictionary(uniqueKeysWithValues: due.map { ($0.0.id, Double($0.1) / Double($0.0.steps) * 100) })
             centre.give(shares) { [self] given in
+                if given && shares.values.contains(100) { Sounds.shared.play(.achievement) }
                 if given { for (achievement, steps) in due { sent[achievement] = max(steps, sent[achievement] ?? 0) } }
             }
         }

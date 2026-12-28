@@ -95,6 +95,7 @@ final class BackSign: UIControl {
         named("back")
         onPress = { [unowned screen] in screen.game.menu() }
         addTarget(self, action: #selector(pressed), for: .touchUpInside)
+        addTarget(Sounds.shared, action: #selector(Sounds.touched), for: .touchDown)
     }
 
     required init?(coder: NSCoder) { nil }
@@ -114,6 +115,7 @@ private final class Tile: UIControl {
         accessibilityTraits = .button
         accessibilityLabel = title
         addTarget(self, action: #selector(pressed), for: .touchUpInside)
+        addTarget(Sounds.shared, action: #selector(Sounds.touched), for: .touchDown)
     }
 
     required init?(coder: NSCoder) { nil }
@@ -143,7 +145,7 @@ final class Settings: Screen, UITextFieldDelegate {
     override func opened() {
         let y = H / 2
         title(text("look"), 36, W / 2, y - 164)
-        showGameCentre()
+        showSwitches()
         row(Look.allCases.map(preview), gap: 16, y: y - 56)
         count = words("", 16, W / 2, y + 52)
         write()
@@ -153,45 +155,35 @@ final class Settings: Screen, UITextFieldDelegate {
         ], gap: 20, y: y + 112)
     }
 
-    // MARK: Game Center
+    // MARK: Sound and Game Center
 
-    private let gameCentre = UISwitch()
-    private var list: UIView?
+    private let sound = UISwitch(), gameCentre = UISwitch()
 
-    /// On the sides of the title, as on Android.
-    private func showGameCentre() {
-        let y = H / 2 - 164, right = W / 2 + 292, name = Text("Game Center", Fonts.medium(14), paint.ink).fit()
-        gameCentre.isOn = game.achievements.isOn
-        gameCentre.onTintColor = game.progress.look == .full ? paint.ink : paint.fill
-        gameCentre.accessibilityLabel = "Game Center"
-        gameCentre.named("gamecentre")
-        gameCentre.addTarget(self, action: #selector(switched), for: .valueChanged)
-        gameCentre.sizeToFit()
-        add(gameCentre, right - gameCentre.bounds.width / 2, y)
-        add(name, right - gameCentre.bounds.width - 10 - name.bounds.width / 2, y)
-        showList()
-    }
-
-    private func showList() {
-        list?.removeFromSuperview()
-        guard game.achievements.isOn else { return }
-        let words = Text(text("achievements"), Fonts.medium(16), paint.ink).fit(), link = Link().sized(words.bounds.width, 48)
-        link.addSubview(words)
-        words.at(link.bounds.midX, 24)
-        link.isAccessibilityElement = true
-        link.accessibilityTraits = .button
-        link.accessibilityLabel = words.text
-        link.named("achievements")
-        link.onPress = { [unowned self] in self.game.achievements.list(from: self.game) { [weak self] in self?.connected($0) } }
-        list = add(link, W / 2 - 292 + words.bounds.width / 2, H / 2 - 164)
-    }
-
-    @objc private func switched() {
-        guard gameCentre.isOn else {
-            game.achievements.turnOff()
-            showList()
-            return
+    /// On the sides of the title. The list of achievements is in the menu.
+    private func showSwitches() {
+        let y = H / 2 - 164
+        for (toggle, name, isOn, end) in [(sound, text("sound"), Sounds.shared.isOn, -1), (gameCentre, "Game Center", game.achievements.isOn, 1)] as [(UISwitch, String, Bool, CGFloat)] {
+            let words = Text(name, Fonts.medium(14), paint.ink).fit()
+            toggle.isOn = isOn
+            toggle.onTintColor = game.progress.look == .full ? paint.ink : paint.fill
+            toggle.accessibilityLabel = name
+            toggle.sizeToFit()
+            let wide = toggle.bounds.width
+            add(toggle, W / 2 + end * (292 - wide / 2), y)
+            add(words, W / 2 + end * (292 - wide - 10 - words.bounds.width / 2), y)
+            words.isAccessibilityElement = false
         }
+        sound.named("sound").addTarget(self, action: #selector(soundSwitched), for: .valueChanged)
+        gameCentre.named("gamecentre").addTarget(self, action: #selector(gameCentreSwitched), for: .valueChanged)
+    }
+
+    @objc private func soundSwitched() {
+        Sounds.shared.isOn = sound.isOn
+        Sounds.shared.play(.menu)
+    }
+
+    @objc private func gameCentreSwitched() {
+        guard gameCentre.isOn else { game.achievements.turnOff(); return }
         // It waits where the player put it while Apple is being asked
         game.achievements.turnOn(from: game) { [weak self] in self?.connected($0) }
     }
@@ -199,7 +191,6 @@ final class Settings: Screen, UITextFieldDelegate {
     private func connected(_ isConnected: Bool) {
         guard superview != nil else { return }
         gameCentre.setOn(game.achievements.isOn, animated: true)
-        showList()
         if !isConnected { ask(text("game_center_silent"), [key("OK", "ok") { [unowned self] in self.dismissQuestion() }]) }
     }
 
@@ -287,32 +278,32 @@ final class Settings: Screen, UITextFieldDelegate {
         switch game.progress.enter(code: field.text ?? "") {
         case .wrong:
             field.shakeSideways()
+            Sounds.shared.play(.fail)
             UINotificationFeedbackGenerator().notificationOccurred(.error)
         case .used, .right:
             let used = field.text != nil && count.text?.contains("\(game.progress.tokens)") == true
             dismissQuestion()
             write()
+            if !used { Sounds.shared.play(.token) }
             game.achievements.send()
             count.beat(1.3, 0.5)
-            ask(text(used ? "code_used" : "code_right"), [key("OK", "ok") { [unowned self] in self.dismissQuestion() }])
+            ask(text(used ? "code_used" : "code_good"), [key("OK", "ok") { [unowned self] in self.dismissQuestion() }])
         }
     }
 }
 
-private final class Link: UIControl {
-    var onPress: (() -> Void)? { didSet { addTarget(self, action: #selector(pressed), for: .touchUpInside) } }
-    @objc private func pressed() { onPress?() }
-    override func accessibilityActivate() -> Bool { onPress?(); return true }
-}
-
 private final class LookChoice: UIControl {
-    var onPress: (() -> Void)? { didSet { addTarget(self, action: #selector(pressed), for: .touchUpInside) } }
+    var onPress: (() -> Void)? { didSet {
+        addTarget(self, action: #selector(pressed), for: .touchUpInside)
+        addTarget(Sounds.shared, action: #selector(Sounds.touched), for: .touchDown)
+    }  }
     @objc private func pressed() { onPress?() }
 }
 
 /// Shown once every level is done.
 final class TheEnd: Screen {
     override func opened() {
+        Sounds.shared.play(.achievement)
         let bars = UIView(), columns = 10, rows = (Levels.order.count + columns - 1) / columns
         let words = Text(text("the_end"), Fonts.heavy(24), paint.ink).fit(W - 110)
         bars.sized(CGFloat(columns) * 60, CGFloat(rows) * 14)

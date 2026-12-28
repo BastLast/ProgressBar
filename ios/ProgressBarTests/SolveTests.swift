@@ -325,6 +325,39 @@ final class SolveTests: XCTestCase {
         XCTAssertEqual(game.achievements.steps(.mistakes), 1)
     }
 
+    // MARK: Sound
+
+    private func heard(_ birth: Int, _ play: () -> Void) -> [String] {
+        open(birth)
+        var files: [String] = []
+        Sounds.shared.onPlay = { files.append($0) }
+        play()
+        Sounds.shared.onPlay = nil
+        return files
+    }
+
+    /// None may help, disturb what the phone feels, or be loud against an ear.
+    func testTheLevelsThatKeepQuiet() {
+        XCTAssertEqual(heard(17) { solve(17) }, ["win"])
+        XCTAssertEqual(level.loudness(of: .win), 0.25)
+        XCTAssertEqual(Set(heard(61) { solve(61) }), ["level_61_ring", "win"])
+        XCTAssertEqual(level.loudness(of: .win), 0.25)
+        XCTAssertEqual(Set(heard(38) { solve(38) }), ["level_38_knock", "win"])
+        XCTAssertFalse(heard(35) { solve(35) }.contains("press"))
+        XCTAssertEqual(heard(20) { wait(9) }, ["win"])
+    }
+
+    func testWhatIsHeardInALevel() {
+        XCTAssertEqual(heard(5) { wait(3) }, [])
+        XCTAssertEqual(heard(1) { wait(0.1); press("key") }, ["press", "step"])
+        XCTAssertEqual(heard(7) { wait(0.1); press("key58"); press("key58") }.last, "fail")
+        XCTAssertEqual(heard(13) {}, [])
+        // Little by little: one note after the other, never the same twice
+        XCTAssertLessThanOrEqual(heard(12) { solve(12) }.filter { $0 == "step" }.count, 6)
+        XCTAssertFalse(heard(53) { solve(53) }.contains("step"))
+        XCTAssertTrue(heard(97) { solve(97) }.contains("win"))
+    }
+
     // MARK: Clues and the way out
 
     func testCluesComeOneAfterTheOther() {

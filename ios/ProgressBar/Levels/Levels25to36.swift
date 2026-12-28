@@ -18,6 +18,10 @@ final class Level25: Level {
 
 /// Repeat what the squares play: three of them, then four, then five. A mistake only costs the current one.
 final class Level26: Level {
+    /// The squares are the notes here.
+    override func loudness(of sound: Sounds.Name) -> Float { sound == .press ? 0 : 1 }
+    override func step(_ degree: Int, _ share: Float) {}
+
     private var squares: [Key] = []
     private(set) var melody: [Int] = []
     private(set) var isListening = false
@@ -42,6 +46,7 @@ final class Level26: Level {
 
     private func flash(_ square: Int) {
         squares[square].alpha = 1
+        Sounds.shared.play(.step, degree: square * 2)
         after(0.35) { [unowned self] in self.squares[square].alpha = 0.3 }
     }
 
@@ -260,6 +265,9 @@ final class Level34: Level {
 /// Send back the short and long signals of the phone: three of them, then four, then five. Only the hand can
 /// tell them apart; the button blinks along on a device that cannot vibrate, or once a clue was asked for.
 final class Level35: Level {
+    /// Only the hand listens.
+    override func loudness(of sound: Sounds.Name) -> Float { sound == .press ? 0 : 1 }
+
     private static let short = 0.09, long = 0.5, gap = 0.3, silence = 4.0
     private lazy var button = key("+", "key") {}
     private var engine: CHHapticEngine?
@@ -278,7 +286,7 @@ final class Level35: Level {
         add(button, W / 2, below)
         button.addTarget(self, action: #selector(pressed), for: .touchDown)
         button.addTarget(self, action: #selector(released), for: [.touchUpInside, .touchUpOutside])
-        if canVibrate { engine = try? CHHapticEngine() }
+        if canVibrate { engine = try? CHHapticEngine(); engine?.playsHapticsOnly = true }
         message = newMessage()
         send()
     }

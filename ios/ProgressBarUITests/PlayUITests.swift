@@ -170,13 +170,13 @@ final class SystemTests: Player {
     func testTheSecretCodeAndTheLooks() {
         launch()
         app.buttons["settings"].firstMatch.tap()
-        XCTAssertEqual(app.staticTexts["tokens"].label, "Tokens to skip a level: 1")
+        XCTAssertEqual(app.staticTexts["tokens"].label, "Tokens: 1")
         app.buttons["code"].tap()
         let field = app.textFields["field"]
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         field.typeText("FZBYE ifea\n")
         app.buttons["ok"].tap()
-        XCTAssertEqual(app.staticTexts["tokens"].label, "Tokens to skip a level: 2")
+        XCTAssertEqual(app.staticTexts["tokens"].label, "Tokens: 2")
         app.buttons["look_full"].tap()
         XCTAssertTrue(app.buttons["look_full"].isSelected)
     }
