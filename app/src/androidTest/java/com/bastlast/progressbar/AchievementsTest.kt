@@ -1,0 +1,385 @@
+package com.bastlast.progressbar
+
+import android.app.Activity
+import android.content.Context
+import android.content.Intent
+import android.graphics.Rect
+import android.os.SystemClock
+import android.view.MotionEvent
+import android.view.View
+import android.view.ViewGroup
+import android.widget.TextView
+import androidx.appcompat.widget.SwitchCompat
+import androidx.core.view.children
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.bastlast.progressbar.levels.LEVELS
+import com.bastlast.progressbar.levels.Level
+import com.bastlast.progressbar.levels.Level97
+import com.bastlast.progressbar.levels.birth
+import com.bastlast.progressbar.levels.isPlayableOn
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/** What the game counts, and when it tells Google, which a fake one stands for. */
+@RunWith(AndroidJUnit4::class)
+class AchievementsTest : Player() {
+    private class FakeGames(var accepts: Boolean = true) : Games {
+        val given = mutableListOf<Pair<Achievement, Int>>()
+        var connections = 0
+        var isOnline = true
+
+        override fun isHere(context: Context) = true
+
+        override fun connect(activity: Activity, asking: Boolean, answer: (Boolean) -> Unit) {
+            connections++
+            answer(accepts)
+        }
+
+        override fun give(activity: Activity, achievement: Achievement, steps: Int, answer: (Boolean) -> Unit) {
+            given += achievement to steps
+            answer(isOnline)
+        }
+
+        override fun list(activity: Activity, answer: (Intent?) -> Unit) = answer(null)
+    }
+
+    private val games = FakeGames()
+
+    @Before fun forgetEverything() {
+        Achievements.games = games
+        Look.choose(context, Look.COLOUR)
+        listOf("done", "skipped", "save").forEach(context::deleteFile)
+        listOf("achievements", "tokens", "patience").forEach { context.getSharedPreferences(it, 0).edit().clear().commit() }
+    }
+
+    @After fun giveGoogleBack() {
+        onScreen { Achievements.turnOff(context) }
+        Achievements.games = GooglePlayGames
+        Look.choose(context, Look.entries.first())
+    }
+
+    private fun steps(achievement: Achievement) = Achievements.steps(context, achievement)
+
+    private fun assertEarned(achievement: Achievement) = assertEquals("$achievement", achievement.steps, steps(achievement))
+
+    private fun assertNotEarned(achievement: Achievement) = assertTrue("$achievement", steps(achievement) < achievement.steps)
+
+    /** What a level does once its bar is full. */
+    private fun win(birth: Int, look: Look = Look.COLOUR, hinted: Boolean = false, seconds: Int = 0, now: Long = 0) {
+        Achievements.win(context, birth, look, hinted, seconds, now)
+        Progress.win(context, birth)
+    }
+
+    private fun births(count: Int) = LEVELS.take(count).map { it.birth }
+
+    @Test fun nothingIsEarnedAtFirst() = Achievement.entries.forEach { assertEquals("$it", 0, steps(it)) }
+
+    @Test fun theLevelsWonAreCountedOnce() {
+        val milestones = mapOf(1 to Achievement.FIRST_DROP, 5 to Achievement.HANDFUL, 10 to Achievement.RISING, 25 to Achievement.QUARTER, 50 to Achievement.HALF)
+        births(50).forEachIndexed { index, birth ->
+            milestones[index + 1]?.let(::assertNotEarned)
+            repeat(2) { win(birth) }
+            milestones[index + 1]?.let(::assertEarned)
+        }
+        assertEquals(1, steps(Achievement.FIRST_DROP))
+    }
+
+    @Test fun passingOverALevelIsNotWinning() {
+        LEVELS.forEach { Progress.skip(context, it.birth, Payment.FREE) }
+        assertEquals(0, steps(Achievement.FIRST_DROP))
+        assertEquals(0, steps(Achievement.BRIM))
+    }
+
+    @Test fun everyBarIsFullOnceWonAllThatThisPhonePlays() {
+        val playable = LEVELS.filter { it.isPlayableOn(context) }.map { it.birth }
+        playable.dropLast(1).forEach { win(it) }
+        Progress.skip(context, playable.last(), Payment.TOKEN)
+        assertNotEarned(Achievement.BRIM)
+        win(playable.last())
+        assertEarned(Achievement.BRIM)
+        context.deleteFile("done")
+        assertEarned(Achievement.BRIM)
+    }
+
+    @Test fun aLevelIsWonInEachLook() {
+        win(1, Look.COLOUR)
+        win(2, Look.COLOUR)
+        win(1, Look.MONO)
+        assertEquals(2, steps(Achievement.OUTFITS))
+        win(1, Look.FULL)
+        assertEarned(Achievement.OUTFITS)
+    }
+
+    @Test fun tenLevelsInARowWithoutAHint() {
+        births(9).forEach { win(it) }
+        win(LEVELS[0].birth)
+        assertNotEarned(Achievement.NO_NET)
+        Achievements.readHint(context)
+        births(9).forEach { win(it) }
+        assertNotEarned(Achievement.NO_NET)
+        win(LEVELS[9].birth)
+        assertEarned(Achievement.NO_NET)
+        Achievements.readHint(context)
+        assertEarned(Achievement.NO_NET)
+        assertNotEarned(Achievement.HIGH_WIRE)
+    }
+
+    @Test fun aLevelWonThanksToAHintDoesNotStartARow() {
+        Achievements.readHint(context)
+        win(LEVELS[0].birth, hinted = true)
+        births(10).drop(1).forEach { win(it) }
+        assertNotEarned(Achievement.NO_NET)
+        win(LEVELS[0].birth)
+        assertEarned(Achievement.NO_NET)
+    }
+
+    @Test fun twentyFiveLevelsInARowWithoutAHint() {
+        births(24).forEach { win(it) }
+        assertNotEarned(Achievement.HIGH_WIRE)
+        win(LEVELS[24].birth)
+        assertEarned(Achievement.HIGH_WIRE)
+    }
+
+    @Test fun tenLevelsInTenMinutes() {
+        val minute = 60_000L
+        // One too many minutes from the first to the last, and one level twice
+        births(10).forEachIndexed { index, birth -> win(birth, now = index * 11 * minute / 9) }
+        repeat(3) { win(LEVELS[9].birth, now = 11 * minute) }
+        assertNotEarned(Achievement.QUICK)
+        births(10).forEachIndexed { index, birth -> win(birth, now = 60 * minute + index * minute) }
+        assertEarned(Achievement.QUICK)
+    }
+
+    @Test fun aClockPutBackDoesNotHelp() {
+        births(9).forEach { win(it, now = 1_000_000_000) }
+        win(LEVELS[9].birth, now = 0)
+        assertNotEarned(Achievement.QUICK)
+    }
+
+    @Test fun wonAfterTenMinutes() {
+        win(1, seconds = 599)
+        assertNotEarned(Achievement.STUBBORN)
+        win(1, seconds = 600)
+        assertEarned(Achievement.STUBBORN)
+    }
+
+    @Test fun wonAfterHavingLeftIt() {
+        Achievements.open(context, 1)
+        win(1)
+        Achievements.open(context, 1)
+        win(1)
+        assertNotEarned(Achievement.REMATCH)
+        Achievements.open(context, 2)
+        Achievements.open(context, 2)
+        assertNotEarned(Achievement.REMATCH)
+        win(2)
+        assertEarned(Achievement.REMATCH)
+    }
+
+    @Test fun leavingTheLevelThatSleepsIsNoRematch() {
+        repeat(2) { Achievements.open(context, 29) }
+        win(29)
+        assertNotEarned(Achievement.REMATCH)
+    }
+
+    @Test fun oneHundredMistakes() {
+        repeat(99) { Achievements.mistake(context) }
+        assertEquals(99, steps(Achievement.MISTAKES))
+        repeat(2) { Achievements.mistake(context) }
+        assertEarned(Achievement.MISTAKES)
+    }
+
+    @Test fun tenLevelsPlayedAgain() {
+        births(10).forEach { win(it) }
+        assertEquals(0, steps(Achievement.FOR_FUN))
+        births(9).forEach { win(it) }
+        win(LEVELS[0].birth)
+        assertEquals(9, steps(Achievement.FOR_FUN))
+        win(LEVELS[9].birth)
+        assertEarned(Achievement.FOR_FUN)
+    }
+
+    @Test fun theCodeOfCrownicles() {
+        Tokens.enter(context, "crownicles")
+        assertNotEarned(Achievement.GOOD_COMPANY)
+        Tokens.enter(context, "fzbyeifea")
+        assertEarned(Achievement.GOOD_COMPANY)
+    }
+
+    // The levels themselves
+
+    private fun Activity.press(id: Int) = onScreen { findViewById<View>(id).performClick() }
+
+    @Test fun aMistakeIsCountedOnceAndOnlyWhenTheBarSuffers() {
+        open(2).run {
+            tap(at(R.id.left))
+            tap(at(R.id.left))
+            assertEquals(1, steps(Achievement.MISTAKES))
+            // Already empty: neither emptied nor shaken
+            tap(at(R.id.left))
+        }
+        assertEquals(1, steps(Achievement.MISTAKES))
+        assertNotEarned(Achievement.NUDGE)
+    }
+
+    @Test fun theFirstHintIsRead() {
+        open(1).run { onScreen { (this as Level).help(View(this)) } }
+        assertEarned(Achievement.NUDGE)
+    }
+
+    @Test fun aLevelLeftThenWonIsARematch() {
+        open(1)
+        play(1) { repeat(5) { tap(at(R.id.button)) } }
+        assertEarned(Achievement.REMATCH)
+        assertTrue(steps(Achievement.OUTFITS) == 1)
+    }
+
+    @Test fun theLevelWhereNothingIsToBeDoneIsWonWithoutATouch() {
+        play(20) { rest(9_500) }
+        assertEarned(Achievement.COOL_HEAD)
+    }
+
+    @Test fun oneTouchIsTooMany() {
+        play(20) { rest(500); tap(at(R.id.button)); rest(9_500) }
+        assertNotEarned(Achievement.COOL_HEAD)
+    }
+
+    private fun Activity.slice(place: Float) {
+        val area = onScreen { IntArray(3).also { findViewById<View>(R.id.bar).run { getLocationOnScreen(it); it[2] = width } } }
+        tap(area[0] + area[2] * place to at(R.id.bar).second)
+    }
+
+    @Test fun oneCutIsEnough() {
+        play(43) { slice(0.625f) }
+        assertEarned(Achievement.STEADY_HAND)
+    }
+
+    @Test fun twoCutsAreTooMany() {
+        play(43) { slice(0.85f); rest(300); slice(0.625f) }
+        assertNotEarned(Achievement.STEADY_HAND)
+    }
+
+    @Test fun theCatIsStroked() {
+        open(97).run {
+            val cat = onScreen { (this as Level97).run { scene.toScreen(x, y - 40) } }
+            val down = SystemClock.uptimeMillis()
+            fun stroke(milliseconds: Int) {
+                send(MotionEvent.ACTION_DOWN, down, cat)
+                val limit = SystemClock.uptimeMillis() + milliseconds
+                var side = 1
+                while (SystemClock.uptimeMillis() < limit) {
+                    side = -side
+                    send(MotionEvent.ACTION_MOVE, down, cat.first + side * 30 to cat.second)
+                    rest(50)
+                }
+                send(MotionEvent.ACTION_UP, down, cat)
+            }
+            stroke(2_000)
+            rest(1_200)
+            assertNotEarned(Achievement.PURR)
+            stroke(4_000)
+        }
+        assertEarned(Achievement.PURR)
+        assertFalse(hasWon(97))
+    }
+
+    // Google Play Games
+
+    private fun settings() = open(Intent(context, Settings::class.java))
+
+    @Test fun nothingIsSentWhileItIsOff() {
+        assertFalse(Achievements.isOn(context))
+        play(1) { repeat(5) { tap(at(R.id.button)) } }
+        rest(1_500)
+        settings().run {
+            assertFalse(onScreen { findViewById<SwitchCompat>(R.id.play_games).isChecked })
+            assertFalse(onScreen { findViewById<View>(R.id.achievements).isShown })
+        }
+        assertEquals(0, games.connections)
+        assertTrue(games.given.isEmpty())
+    }
+
+    @Test fun allThatIsDueIsSentWhenItIsTurnedOnThenOnlyWhatIsNew() {
+        births(7).forEach { win(it) }
+        Achievements.mistake(context)
+        settings().run {
+            press(R.id.play_games)
+            assertTrue(onScreen { findViewById<View>(R.id.achievements).isShown })
+        }
+        assertEquals(
+            setOf(Achievement.FIRST_DROP to 1, Achievement.HANDFUL to 5, Achievement.RISING to 7, Achievement.QUARTER to 7, Achievement.HALF to 7, Achievement.OUTFITS to 1, Achievement.MISTAKES to 1),
+            games.given.toSet()
+        )
+        games.given.clear()
+        settings()
+        assertTrue("told once", games.given.isEmpty())
+        Achievements.mistake(context)
+        settings()
+        assertEquals(listOf(Achievement.MISTAKES to 2), games.given)
+    }
+
+    @Test fun whatDidNotGetThroughIsSentAgain() {
+        Achievements.mistake(context)
+        games.isOnline = false
+        settings().press(R.id.play_games)
+        games.isOnline = true
+        games.given.clear()
+        settings()
+        assertEquals(listOf(Achievement.MISTAKES to 1), games.given)
+    }
+
+    @Test fun turnedOffAgainNothingIsSent() {
+        settings().run {
+            press(R.id.play_games)
+            press(R.id.play_games)
+            assertFalse(onScreen { findViewById<View>(R.id.achievements).isShown })
+        }
+        val connections = games.connections
+        Achievements.mistake(context)
+        settings()
+        assertEquals(connections, games.connections)
+    }
+
+    @Test fun refusedByGoogleOrByThePlayerItStaysOff() {
+        games.accepts = false
+        Achievements.mistake(context)
+        settings().run {
+            press(R.id.play_games)
+            assertFalse(onScreen { findViewById<SwitchCompat>(R.id.play_games).isChecked })
+        }
+        assertFalse(Achievements.isOn(context))
+        assertTrue(games.given.isEmpty())
+    }
+
+    /** Before the import in the Play Console, the identifiers are empty. */
+    @Test fun anAchievementGoogleDoesNotKnowIsLeftAlone() {
+        val unknown = Achievement.entries.firstOrNull { context.getString(it.id).isEmpty() } ?: return
+        var isGiven = true
+        settings().let { onScreen { GooglePlayGames.give(it, unknown, 1) { given -> isGiven = given } } }
+        assertFalse(isGiven)
+    }
+
+    @Test fun theSettingsAreWhollyOnScreen() {
+        for (look in Look.entries) {
+            Look.choose(context, look)
+            settings().run {
+                if (onScreen { !findViewById<SwitchCompat>(R.id.play_games).isChecked }) press(R.id.play_games)
+                rest(300)
+                onScreen {
+                    val looks = findViewById<ViewGroup>(R.id.looks).children.flatMap { sequenceOf(it.findViewById<View>(R.id.preview), it.findViewById(R.id.name)) }
+                    for (view in looks + listOf(R.id.play_games, R.id.achievements, R.id.tokens, R.id.code).map { findViewById(it) }) {
+                        val name = "${resources.getResourceEntryName(view.id)} in $look"
+                        val seen = Rect().also(view::getGlobalVisibleRect)
+                        assertTrue(name, view.isShown && seen.width() == view.width && seen.height() == view.height)
+                        if (view is TextView) assertTrue(name, view.lineCount == 1 && view.layout.height <= view.height)
+                    }
+                }
+            }
+        }
+    }
+}
