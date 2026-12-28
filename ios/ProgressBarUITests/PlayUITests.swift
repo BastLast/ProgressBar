@@ -145,7 +145,11 @@ final class ReturnTests: Player {
     private func assertOnItsSide(_ way: String) {
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10), way)
         sleep(2)
-        let screen = XCUIScreen.main.screenshot().image.size
+        let picture = XCUIScreen.main.screenshot(), screen = picture.image.size
+        let kept = XCTAttachment(screenshot: picture)
+        kept.name = way
+        kept.lifetime = .keepAlways
+        add(kept)
         XCTAssertGreaterThan(screen.width, screen.height, way)
     }
 
@@ -188,6 +192,20 @@ final class ReturnTests: Player {
         sleep(1)
         app.activate()
         assertOnItsSide("app switcher")
+    }
+
+    /// Asleep in the hand of the player: the screen of a locked iPhone stands upright.
+    func testFromTheLockScreen() {
+        open(14)
+        let press = NSSelectorFromString("pressLockButton")
+        XCUIDevice.shared.perform(press)
+        sleep(3)
+        XCUIDevice.shared.press(.home)
+        sleep(1)
+        system.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.98)).press(forDuration: 0.05, thenDragTo: system.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.2)))
+        sleep(2)
+        app.activate()
+        assertOnItsSide("lock screen")
     }
 
     /// Whichever level follows, once back.

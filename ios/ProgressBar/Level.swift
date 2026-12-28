@@ -200,7 +200,8 @@ class Level: Screen {
             clock.backgroundColor = paint.ground
             clock.textAlignment = .center
             clock.isAccessibilityElement = false
-            add(clock.sized(78, 18).named("clock"), W / 2, 13).layer.zPosition = 60
+            // Beside the way back, where no level writes its number
+            add(clock.sized(78, 18).named("clock"), 102, 14).layer.zPosition = 60
         }
         curtain.isUserInteractionEnabled = false
         curtain.isHidden = true

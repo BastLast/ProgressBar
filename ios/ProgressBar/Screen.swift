@@ -276,7 +276,10 @@ final class Game: UIViewController {
     @objc private func step(_ link: CADisplayLink) {
         let dt = last == 0 ? 0 : min(0.05, link.timestamp - last)
         last = link.timestamp
-        if UIApplication.shared.applicationState == .active { screen?.advance(dt) }
+        if UIApplication.shared.applicationState == .active {
+            screen?.advance(dt)
+            settle(dt)
+        }
     }
 
     // MARK: Going from one screen to another
@@ -290,8 +293,8 @@ final class Game: UIViewController {
         setNeedsStatusBarAppearanceUpdate()
         setNeedsUpdateOfHomeIndicatorAutoHidden()
         setNeedsUpdateOfScreenEdgesDeferringSystemGestures()
-        if #available(iOS 16, *) { setNeedsUpdateOfSupportedInterfaceOrientations() }
-        if #available(iOS 26, *) { setNeedsUpdateOfPrefersInterfaceOrientationLocked() }
+        settled = 0
+        updateSides()
         next.opened()
         // What was achieved on the screen before
         achievements.send()
@@ -339,38 +342,49 @@ final class Game: UIViewController {
     override var prefersHomeIndicatorAutoHidden: Bool { true }
     override var preferredScreenEdgesDeferringSystemGestures: UIRectEdge { (screen as? Level)?.edges ?? [] }
 
-    /// Left for another app. Coming back to a locked screen, the phone would stay upright with the game lying on it,
-    /// and the bar of the system on the wrong edge: until it is back, nothing is locked.
-    private var isAway = false {
-        didSet {
-            if #available(iOS 16, *) { setNeedsUpdateOfSupportedInterfaceOrientations() }
-            if #available(iOS 26, *) { setNeedsUpdateOfPrefersInterfaceOrientationLocked() }
-        }
+    /// Since the screen changed, or the game was found again. Asked to keep to one side too soon, an iPhone stays
+    /// upright around a game that lies on its side, with its bar and its keyboard on the wrong edge.
+    private var settled = 0.0 {
+        didSet { if (settled > Game.settling) != (oldValue > Game.settling) { updateSides() } }
+    }
+    private static let settling = 1.5
+
+    private func settle(_ dt: Double) { if settled <= Game.settling { settled += dt } }
+
+    /// Whether the screen must not turn with the phone: only where turning it is the level.
+    private var keepsItsSide: Bool { (screen as? Level)?.usesMotion == true && settled > Game.settling }
+
+    private func updateSides() {
+        if #available(iOS 16, *) { setNeedsUpdateOfSupportedInterfaceOrientations() }
+        if #available(iOS 26, *) { setNeedsUpdateOfPrefersInterfaceOrientationLocked() }
     }
 
     /// A level played by turning the phone should not turn with it; where the system lets it, `Motion.held` copes.
     override var supportedInterfaceOrientations: UIInterfaceOrientationMask {
         // There an iPad no longer keeps to one side: the canvas makes do with any
         if #available(iOS 26, *), traitCollection.userInterfaceIdiom == .pad { return .all }
-        guard screen is Level, !isAway, let now = view.window?.windowScene?.interfaceOrientation else { return .landscape }
+        guard keepsItsSide, let now = view.window?.windowScene?.interfaceOrientation else { return .landscape }
         return now == .landscapeLeft ? .landscapeLeft : now == .landscapeRight ? .landscapeRight : .landscape
     }
 
     @available(iOS 26, *)
     override var prefersInterfaceOrientationLocked: Bool {
         // Never on an iPhone, which would then take itself for upright: allowing a single side is enough there
-        traitCollection.userInterfaceIdiom == .pad && screen is Level && !isAway
+        #if DEBUG
+        if UserDefaults.standard.bool(forKey: "upright") { return screen is Level }
+        #endif
+        return traitCollection.userInterfaceIdiom == .pad && keepsItsSide
     }
 
     @objc private func slept() {
-        isAway = true
+        settled = 0
         leftAt = Date()
         run.save()
         (screen as? Level)?.slept()
     }
 
     @objc private func woke() {
-        isAway = false
+        settled = 0
         last = 0
         if let leftAt { (screen as? Level)?.woke(after: Date().timeIntervalSince(leftAt)) }
         leftAt = nil
