@@ -143,8 +143,8 @@
 "hint_80_2" = "Incline o celular devagar até as peças se alinharem.";
 "hint_81_1" = "Tem certeza de que está do lado certo?";
 "hint_81_2" = "Vire e tente de novo. E depois mais uma vez.";
-"hint_82_1" = "Ela não é pequena. Está longe.";
-"hint_82_2" = "Deslize-a na sua direção, ao longo da estrada.";
+"hint_82_1" = "Ela não virá até você.";
+"hint_82_2" = "Puxe a estrada na sua direção, várias vezes: quem se move é você.";
 "hint_83_1" = "O botão não está no jogo.";
 "hint_83_2" = "Mantenha pressionado o ícone do jogo, na tela inicial.";
 "hint_84_1" = "Pedir ajuda não é vergonha nenhuma.";
@@ -170,8 +170,8 @@
 "hint_93_2" = "Siga a marca de dedo em um só traço.";
 "hint_94_1" = "A luz não mostra tudo.";
 "hint_94_2" = "Apague-a e toque no que brilha.";
-"hint_95_1" = "Existem dois tipos de pessoas.";
-"hint_95_2" = "Aperte desde o fundo do tubo até a tampa.";
+"hint_95_1" = "Não sai nada? Olhe a outra ponta.";
+"hint_95_2" = "Tire a tampa e aperte desde o fundo do tubo até a abertura.";
 "hint_96_1" = "O que sobra importa mais do que o que você despeja.";
 "hint_96_2" = "Encha o copo pequeno. O que sobra no grande vai para a barra.";
 "hint_97_1" = "Não se tira um gato do lugar.";
@@ -252,7 +252,7 @@
 "scene79" = "Uma barra que vibra como uma corda";
 "scene80" = "Seis pedaços de barra flutuando em profundidades diferentes";
 "scene81" = "Um pen drive diante da entrada";
-"scene82" = "Uma estrada até o horizonte, uma barra minúscula lá no fim, e faixas largas em primeiro plano";
+"scene82" = "Uma estrada ladeada de árvores até o horizonte, uma barra minúscula lá no fim, e faixas largas em primeiro plano";
 "scene83" = "O ícone do jogo, e um dedo que o mantém pressionado";
 "scene85" = "1 por cento, e dois zeros grandes";
 "scene86" = "Uma garrafa aberta, em pé embaixo da barra, com um resto de molho no fundo";
@@ -264,7 +264,7 @@
 "scene92" = "A barra se enche em ritmo constante, depois passa por trás de uma parede que esconde sua segunda metade";
 "scene93" = "Nove pontos, e uma leve marca de dedo que passa por alguns deles";
 "scene94" = "Um cômodo claro com um interruptor, e uma estrela de plástico pálido na parede";
-"scene95" = "Um tubo de pasta de dente cheio, deitado, sem a tampa";
+"scene95" = "Um tubo de pasta de dente cheio, deitado, com a tampa";
 "scene96" = "Um copo cheio de cinco partes, um copo vazio de três, e uma barra de duas";
 "scene97" = "Um gato dormindo sobre a barra";
 "scene98" = "Um botão já apertado, preso no seu encaixe";

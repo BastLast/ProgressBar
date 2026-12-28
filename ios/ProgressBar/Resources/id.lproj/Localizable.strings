@@ -143,8 +143,8 @@
 "hint_80_2" = "Miringkan ponsel pelan-pelan sampai potongannya sejajar.";
 "hint_81_1" = "Yakin sudah benar sisinya?";
 "hint_81_2" = "Balik dan coba lagi. Lalu sekali lagi.";
-"hint_82_1" = "Ia tidak kecil. Ia jauh.";
-"hint_82_2" = "Geser ke arahmu, menyusuri jalan.";
+"hint_82_1" = "Ia tidak akan datang kepadamu.";
+"hint_82_2" = "Tarik jalannya ke arahmu, berulang-ulang: kamulah yang bergerak.";
 "hint_83_1" = "Tombolnya tidak ada di dalam game.";
 "hint_83_2" = "Tekan lama ikon game ini di layar utama.";
 "hint_84_1" = "Minta bantuan itu tidak memalukan.";
@@ -170,8 +170,8 @@
 "hint_93_2" = "Ikuti bekas jarinya dalam satu gerakan.";
 "hint_94_1" = "Cahaya tidak memperlihatkan semuanya.";
 "hint_94_2" = "Matikan, lalu sentuh yang berpendar.";
-"hint_95_1" = "Ada dua jenis orang.";
-"hint_95_2" = "Pencet dari pangkal tube sampai ke tutupnya.";
+"hint_95_1" = "Tidak ada yang keluar? Lihat ujung satunya.";
+"hint_95_2" = "Lepas tutupnya, lalu pencet dari pangkal tube sampai ke lubangnya.";
 "hint_96_1" = "Yang tersisa lebih penting daripada yang dituang.";
 "hint_96_2" = "Isi gelas kecil. Sisa di gelas besar masuk ke bar.";
 "hint_97_1" = "Kucing tidak bisa dipindahkan.";
@@ -252,7 +252,7 @@
 "scene79" = "Bar yang bergetar seperti senar";
 "scene80" = "Enam potongan bar yang melayang di kedalaman berbeda";
 "scene81" = "Diska USB di depan colokannya";
-"scene82" = "Jalan sampai ke cakrawala, bar mungil di ujungnya, dan garis putus-putus lebar di latar depan";
+"scene82" = "Jalan yang diapit pepohonan sampai ke cakrawala, bar mungil di ujungnya, dan garis putus-putus lebar di latar depan";
 "scene83" = "Ikon permainan, dan jari yang menekannya lama";
 "scene85" = "1 persen, dan dua angka nol besar";
 "scene86" = "Botol terbuka yang berdiri di bawah bar, dengan sisa saus di dasarnya";
@@ -264,7 +264,7 @@
 "scene92" = "Bar terisi dengan laju tetap, lalu masuk ke balik dinding yang menyembunyikan paruh keduanya";
 "scene93" = "Sembilan titik, dan bekas jari samar yang melewati beberapa di antaranya";
 "scene94" = "Ruangan terang dengan sakelar lampu, dan bintang plastik pucat di dinding";
-"scene95" = "Tabung pasta gigi penuh yang tergeletak, tanpa tutup";
+"scene95" = "Tabung pasta gigi penuh yang tergeletak, dengan tutup terpasang";
 "scene96" = "Gelas penuh berisi lima bagian, gelas kosong untuk tiga bagian, dan bar untuk dua bagian";
 "scene97" = "Kucing yang tidur di atas bar";
 "scene98" = "Tombol yang sudah tertekan, tersangkut di rumahnya";

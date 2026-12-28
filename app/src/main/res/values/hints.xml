@@ -194,8 +194,8 @@
         <item>Tilt the phone gently until the pieces line up.</item>
     </string-array>
     <string-array name="hints_82">
-        <item>It is not small. It is far away.</item>
-        <item>Slide it towards you, along the road.</item>
+        <item>It will not come to you.</item>
+        <item>Pull the road towards you, again and again: you are the one who moves.</item>
     </string-array>
     <string-array name="hints_83">
         <item>The button is not in the game.</item>
@@ -238,8 +238,8 @@
         <item>Switch it off, then touch what glows.</item>
     </string-array>
     <string-array name="hints_95">
-        <item>There are two kinds of people.</item>
-        <item>Squeeze from the bottom of the tube, up to the cap.</item>
+        <item>Nothing comes out? Look at the other end.</item>
+        <item>Take the cap off, then press from the very bottom of the tube up to the opening.</item>
     </string-array>
     <string-array name="hints_96">
         <item>What is left matters more than what you pour.</item>

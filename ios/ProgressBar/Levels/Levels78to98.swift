@@ -1,49 +1,54 @@
 import UIKit
 
-/// The bar is not small, it is far: bring it closer along the road.
+/// The bar is not small, it is far away, and it will not come: it gives a little and springs back. The player goes to
+/// it, by pulling the road towards oneself, stroke after stroke, until the bar is as wide as the dashes.
 final class Level82: Level {
+    /// How far the bar is at first, the unit being the distance from the eye to the dashed outline: what lies twice as
+    /// far is seen twice as small.
+    private static let far: CGFloat = 18
+    /// Above this size, the road stays under the finger.
+    private static let steady: CGFloat = 0.35
+    private static let fastest: CGFloat = 4
+    private static let sight: CGFloat = 26, trees = 38
+
     private let far = UIView(), grip = Grip(), slot = Shape()
-    private var x: CGFloat = 0, y: CGFloat = 0, isHere = false
+    private lazy var marks = Shape(fill: paint.mid)
+    private lazy var woods = Shape(fill: paint.mid)
+    /// How far the player went along the road, and how fast.
+    private var way: CGFloat = 0, speed: CGFloat = 0, last: CGFloat = 0
+    /// Where the finger last was on the road, and for how long it left it alone.
+    private var held: CGFloat?, alone: CGFloat = 0
+    /// Where the finger took the bar, and how much the bar gives.
+    private var taken = CGPoint.zero, pull = CGPoint.zero
+    private var isHere = false
     private var horizon: CGFloat { (H * 0.325).rounded() }
     private var near: CGFloat { H - 50 }
-    private var start: CGFloat { horizon + (near - horizon) * 0.055 }
+    private var half: CGFloat { barWidth / 2 + 16 }
+    /// The size of what is cut by the bottom of the screen.
+    private var nearest: CGFloat { (H - horizon) / (near - horizon) }
+    /// The size of the bar, 1 being its real one.
+    private var size: CGFloat { 1 / (Level82.far - way) }
     override var overflow: CGRect { far.frame }
+
+    /// Where is what lies on the ground, by its size and how far aside it is.
+    private func spot(_ size: CGFloat, _ side: CGFloat) -> CGPoint { CGPoint(x: W / 2 + side * size, y: horizon + (near - horizon) * size) }
 
     override func build() {
         bar.isHidden = true
         number.at(barLeft + number.bounds.width / 2, barY / 2 + 2)
-        let deep = near - horizon, half = barWidth / 2 + 16
-        func place(_ depth: CGFloat, _ side: CGFloat) -> CGPoint { CGPoint(x: W / 2 + side * depth, y: horizon + deep * depth) }
-        let road = Shape(fill: paint.track), dashes = Shape(fill: paint.ground), posts = Shape(fill: paint.line), sky = Shape(stroke: paint.mid, width: 3)
+        let road = Shape(fill: paint.track), sky = Shape(stroke: paint.mid, width: 3)
         road.draw { path in
             path.move(to: CGPoint(x: self.W / 2 - 4, y: self.horizon))
             path.addLine(to: CGPoint(x: self.W / 2 + 4, y: self.horizon))
-            path.addLine(to: place(1.5, half))
-            path.addLine(to: place(1.5, -half))
+            path.addLine(to: self.spot(1.5, self.half))
+            path.addLine(to: self.spot(1.5, -self.half))
             path.close()
-        }
-        dashes.draw { path in
-            for (a, b) in [(0.09, 0.13), (0.18, 0.25), (0.34, 0.46), (0.6, 0.79), (1.1, 1.4)] as [(CGFloat, CGFloat)] {
-                path.move(to: place(a, -7))
-                path.addLine(to: place(a, 7))
-                path.addLine(to: place(b, 7))
-                path.addLine(to: place(b, -7))
-                path.close()
-            }
-        }
-        posts.draw { path in
-            for depth in [0.1, 0.17, 0.29, 0.49, 0.8] as [CGFloat] {
-                for side in [-1, 1] as [CGFloat] {
-                    let foot = place(depth, side * (half + 26)), size = 84 * depth
-                    path.append(UIBezierPath(roundedRect: CGRect(x: foot.x - size * 0.07, y: foot.y - size, width: size * 0.14, height: size), cornerRadius: size * 0.07))
-                }
-            }
         }
         sky.draw { path in
             path.move(to: CGPoint(x: -10, y: self.horizon))
             path.addLine(to: CGPoint(x: self.W + 10, y: self.horizon))
         }
-        for part in [road, dashes, posts, sky] { add(part, 0, 0) }
+        for part in [road, marks, sky, woods] { add(part, 0, 0) }
         slot.shape.fillColor = nil
         slot.shape.strokeColor = paint.ink.cgColor
         slot.shape.lineWidth = 3
@@ -52,54 +57,99 @@ final class Level82: Level {
         add(slot, W / 2, near)
         far.backgroundColor = paint.fill
         far.isUserInteractionEnabled = false
+        // A thin blank all around, against the marks of the road
+        far.layer.borderColor = paint.track.cgColor
         addSubview(far)
         grip.named("far")
         grip.isAccessibilityElement = true
-        x = W / 2
-        y = start
         lay()
         addSubview(grip)
-        // Set from the opening, not to sing as a step
-        filled = Double(size) * 99
-        grip.onMove = { [unowned self] centre, finger in
-            guard !self.isHere else { return }
-            self.y = centre.y.clamped(self.start, self.near)
-            // Sideways, it keeps to its road
-            let slack = 8 + 60 * self.size
-            self.x = centre.x.clamped(self.W / 2 - slack, self.W / 2 + slack)
-            if max(centre.y, finger.y) > self.near - 12 { self.arrive() }
-        }
-        grip.onEnd = { [unowned self] _, _, moved in if !moved && !self.isHere { self.far.hop(8, 0.3) } }
+        grip.onStart = { [unowned self] in self.taken = $0 }
+        grip.onMove = { [unowned self] _, finger in self.pull = CGPoint(x: self.give(finger.x - self.taken.x), y: self.give(finger.y - self.taken.y)) }
+        grip.onEnd = { [unowned self] _, _, moved in if moved && !self.isHere { self.shake(self.far) } }
     }
 
-    private var size: CGFloat { (y - horizon) / (near - horizon) }
+    /// However hard it is pulled, the bar only gives so much.
+    private func give(_ pulled: CGFloat) -> CGFloat { 16 * (1 - exp(-abs(pulled) / 50)) * (pulled < 0 ? -1 : 1) }
 
-    private func arrive() {
-        isHere = true
-        tap(.medium)
-        after(0.3) { [unowned self] in self.filled = 100 }
+    /// How far is the road under the finger, for it to stay there while it is pulled. By the horizon, where a hair is a
+    /// mile, it does not follow as fast.
+    private func distance(_ finger: CGFloat) -> CGFloat {
+        let size = (finger - horizon) / (near - horizon), steady = Level82.steady
+        return size > steady ? 1 / size : (2 - size / steady) / steady
     }
 
-    /// What is close by is only the mark of where it goes.
-    override func down(_ p: CGPoint) { if abs(p.y - near) < 48 { slot.beat(1.03) } }
+    override func down(_ p: CGPoint) { if p.y > horizon { held = p.y } }
 
-    private func lay() {
-        let high = 5 + 22 * size
-        far.sized(barWidth * size, high).at(x, y)
-        far.layer.cornerRadius = high / 2
-        grip.sized(max(130, barWidth * size), 90).at(x, y)
+    override func move(_ p: CGPoint) {
+        guard let from = held, !isHere else { return }
+        way = (way + distance(from) - distance(p.y)).clamped(0, Level82.far - 1)
+        held = p.y
     }
+
+    override func up(_ p: CGPoint) { held = nil }
 
     override func tick(_ dt: Double) {
+        let dt = CGFloat(dt)
         if isHere {
-            y += (near - y) * CGFloat(min(1, dt * 18))
-            x += (W / 2 - x) * CGFloat(min(1, dt * 18))
-        } else if !grip.isHeld {
-            y += (start + CGFloat(max(0, sin(time * 2.4))) * 7 - y) * CGFloat(min(1, dt * 4))
-            x += (W / 2 - x) * CGFloat(min(1, dt * 5))
+            way += (Level82.far - 1 - way) * min(1, dt * 18)
+        } else if held != nil {
+            alone = 0
+            speed += (((way - last) / max(dt, 0.001)).clamped(-Level82.fastest, Level82.fastest) - speed) * min(1, dt * 18)
+        } else {
+            // It keeps rolling a little; left alone for long, it slowly rolls back
+            alone += dt
+            speed += ((alone > 5 ? -0.4 : 0) - speed) * min(1, dt * 3.5)
+            way = (way + speed * dt).clamped(0, Level82.far - 1)
+        }
+        last = way
+        if !grip.isHeld || isHere {
+            pull.x -= pull.x * min(1, dt * 14)
+            pull.y -= pull.y * min(1, dt * 14)
         }
         lay()
-        filled = Double(size) * 99
+        filled = min(0.99, Double(way / (Level82.far - 1))) * 100
+        if size > 0.96 && !isHere {
+            isHere = true
+            tap(.medium)
+            after(0.3) { [unowned self] in self.filled = 100 }
+        }
+    }
+
+    private func lay() {
+        let high = 5 + 22 * size, middle = spot(size, 0), wide = max(40, barWidth * size)
+        far.layer.borderWidth = 3
+        far.sized(wide + 6, high + 6).at(middle.x + pull.x, middle.y + pull.y)
+        far.layer.cornerRadius = high / 2 + 3
+        grip.sized(wide + 56, 60).at(middle.x, middle.y)
+        marks.draw(drawMarks)
+        woods.draw { path in for tree in 0...Level82.trees { self.draw(tree, path) } }
+    }
+
+    /// Marks as long as one another, that slide by.
+    private func drawMarks(_ path: UIBezierPath) {
+        var away = 0.3 - way.truncatingRemainder(dividingBy: 1)
+        while away < Level82.sight {
+            defer { away += 1 }
+            let end = away + 0.4
+            guard end > 0, 1 / end < nearest else { continue }
+            let close = away > 1 / nearest ? 1 / away : nearest
+            path.move(to: spot(1 / end, -8))
+            path.addLine(to: spot(1 / end, 8))
+            path.addLine(to: spot(close, 8))
+            path.addLine(to: spot(close, -8))
+            path.close()
+        }
+    }
+
+    /// Trees on both sides, no two at the same distance.
+    private func draw(_ tree: Int, _ path: UIBezierPath) {
+        let away = CGFloat(Level82.trees - tree) * 1.1 + 0.75 - way
+        guard away > 0.45, away < Level82.sight else { return }
+        let foot = spot(1 / away, (tree % 2 == 0 ? -1 : 1) * (half + 40 + CGFloat(tree * 37 % 60)))
+        let high = CGFloat(66 + tree * 53 % 40) / away, trunk = 9 / away
+        path.append(UIBezierPath(rect: CGRect(x: foot.x - trunk / 2, y: foot.y - high, width: trunk, height: high)))
+        path.append(UIBezierPath(ovalIn: CGRect(x: foot.x - high * 0.3, y: foot.y - high * 1.5, width: high * 0.6, height: high * 1.05)))
     }
 }
 
@@ -478,7 +528,8 @@ final class Level94: Level {
     }
 }
 
-/// There are those who squeeze the tube in its middle, and those who begin at the end.
+/// A tube of toothpaste, its cap still on: nothing comes out until it is pulled away, or unscrewed with two taps. Then
+/// there are those who squeeze the tube in its middle, and those who begin at the end.
 final class Level95: Level {
     private let tube = Shape(), paste = Shape(), worm = Shape(), stripe = Shape(), ends = Shape()
     private let drawing = UIView()
@@ -486,6 +537,15 @@ final class Level95: Level {
     private var swell = [CGFloat](repeating: 1, count: parts)
     /// Where the finger landed along the tube and how far it went, from 0 to 1, and how much is out.
     private var from: CGFloat?, reached: CGFloat = 0, out: CGFloat = 0, isEmpty = false
+    /// On the neck, then in the hand or falling, then on the floor.
+    private enum Stopper { case on, off, down }
+    private var cap = Stopper.on
+    private let lid = UIView(), ridges = Shape(), grip = Grip()
+    /// Where the middle of its open side is, seen from its place on the neck, how it leans, and how fast it falls.
+    private var away = CGPoint.zero, lean: CGFloat = 0, fall: CGFloat = 0
+    /// How far it is unscrewed, one tap being enough to loosen it, and how hard the paste pushes on it, from 0 to 1.
+    private var turn: CGFloat = 0, isLoose = false, push: CGFloat = 0
+    private var taken = CGPoint.zero
     private var left: CGFloat { W * 0.131 }
     private var long: CGFloat { W * 0.56 }
     private var y: CGFloat { below + 12 }
@@ -501,7 +561,7 @@ final class Level95: Level {
         ends.shape.lineWidth = 4
         ends.draw { path in
             path.append(UIBezierPath(roundedRect: CGRect(x: self.left - 16, y: self.y - 54, width: 16, height: 108), cornerRadius: 3))
-            path.append(UIBezierPath(roundedRect: CGRect(x: self.left + self.long, y: self.y - 30, width: 26, height: 60), cornerRadius: 4))
+            path.append(UIBezierPath(roundedRect: CGRect(x: self.left + self.long, y: self.y - 20, width: 26, height: 40), cornerRadius: 4))
         }
         for (part, color, width) in [(worm, paint.fill, 30), (stripe, paint.onFill, 4)] as [(Shape, UIColor, CGFloat)] {
             part.shape.fillColor = nil
@@ -510,7 +570,79 @@ final class Level95: Level {
         }
         for part in [worm, stripe, tube, paste, ends] { drawing.addSubview(part) }
         add(drawing, 0, 0)
+        buildCap()
         tick(0)
+    }
+
+    /// Wide where it is open, with ridges all around. Its middle is that of its open side.
+    private func buildCap() {
+        let body = Shape(fill: paint.ink, stroke: paint.ink, width: 6), blank = Shape(stroke: paint.ground, width: 12)
+        for part in [blank, body] {
+            part.draw { path in
+                path.move(to: CGPoint(x: 3, y: -35))
+                for (x, y) in [(14, -35), (59, -27), (59, 27), (14, 35), (3, 35)] as [(CGFloat, CGFloat)] { path.addLine(to: CGPoint(x: x, y: y)) }
+                path.close()
+            }
+        }
+        ridges.shape.strokeColor = paint.ground.cgColor
+        ridges.shape.lineWidth = 2.5
+        for part in [blank, body, ridges] { lid.addSubview(part) }
+        lid.isUserInteractionEnabled = false
+        add(lid, 0, 0)
+        grip.named("cap")
+        add(grip.sized(106, 144), left + long + 49, y)
+        grip.onStart = { [unowned self] in self.taken = $0 }
+        grip.onMove = { [unowned self] _, finger in self.pull(finger - self.taken) }
+        grip.onEnd = { [unowned self] _, _, _ in
+            defer { self.grip.isUserInteractionEnabled = self.cap == .on }
+            // Let go before it came off: a mere tap turns it, and the second one is enough
+            guard self.cap == .on, hypot(self.away.x, self.away.y) <= 3 else { return }
+            if self.isLoose { self.uncap() } else { Sounds.shared.play(.click); self.tap() }
+            self.isLoose = true
+        }
+    }
+
+    /// The cap holds a little, then comes with the finger.
+    private func pull(_ by: CGPoint) {
+        if cap == .on && max(by.x, abs(by.y)) > 30 { uncap() }
+        away = cap == .on ? CGPoint(x: max(0, by.x) * 0.3, y: by.y * 0.1) : CGPoint(x: max(12, by.x), y: by.y)
+    }
+
+    private func uncap() {
+        cap = .off
+        Sounds.shared.play(.click)
+        tap()
+    }
+
+    /// Once off, it falls beside the tube and stands there on its open side.
+    private func moveCap(_ dt: CGFloat) {
+        turn += ((isLoose || cap != .on ? 1 : 0) - turn) * min(1, dt * 10)
+        if cap == .on && !grip.isHeld {
+            away.x -= away.x * min(1, dt * 12)
+            away.y -= away.y * min(1, dt * 12)
+        } else if cap == .off && !grip.isHeld {
+            let floor = H - 8 - y
+            fall += 1500 * dt
+            away.x += (away.x.clamped(70, barLeft + barWidth - left - long - 40) - away.x) * min(1, dt * 9)
+            away.y = min(floor, away.y + fall * dt)
+            lean += (-.pi / 2 - lean) * min(1, dt * 11)
+            if away.y == floor && lean < -1.55 { cap = .down; lean = -.pi / 2 }
+        }
+        // It trembles when the paste pushes, and once unscrewed it lets a little of the neck be seen
+        let tremble = sin(CGFloat(time) * 75) * push * 3.5
+        lid.at(left + long + away.x + turn * 7 + push * 3, y + away.y + tremble)
+        lid.transform = CGAffineTransform(rotationAngle: lean + tremble * 0.014)
+        ridges.draw { path in
+            // They slide when it turns
+            for ridge in -4...4 {
+                let round = (CGFloat(ridge) + self.turn * 0.5) * 0.42
+                guard abs(round) < 1.5 else { continue }
+                path.move(to: CGPoint(x: 18, y: sin(round) * 32))
+                path.addLine(to: CGPoint(x: 56, y: sin(round) * 25))
+            }
+            path.move(to: CGPoint(x: 10, y: -33))
+            path.addLine(to: CGPoint(x: 10, y: 33))
+        }
     }
 
     private func along(_ p: CGPoint) -> CGFloat { ((p.x - left) / long).clamped(0, 1) }
@@ -535,7 +667,10 @@ final class Level95: Level {
     }
 
     override func tick(_ dt: Double) {
-        if let from { out = max(0, reached - from) } else { out = max(0, out - CGFloat(dt) * 1.8) }
+        let pressed = max(0, reached - (from ?? reached))
+        push += ((cap == .on ? pressed : 0) - push) * CGFloat(min(1, dt * 14))
+        moveCap(CGFloat(dt))
+        if cap == .on { out = 0 } else if from != nil { out = pressed } else { out = max(0, out - CGFloat(dt) * 1.8) }
         let count = Level95.parts
         for index in 0..<count {
             let u = (CGFloat(index) + 0.5) / CGFloat(count)
@@ -544,6 +679,8 @@ final class Level95: Level {
                 // What is behind the finger only goes and swells the end
                 goal = u < from ? 1.08 + 0.24 * min(1, out * 4) : u < reached ? 0.12 : 1
                 if abs(u - reached) < 0.05 { goal = 0.3 }
+                // Under the cap, the paste comes back behind the finger, and swells what is ahead
+                if cap == .on { goal = abs(u - reached) < 0.07 ? 0.45 : 1 + 0.35 * push }
             } else if time.truncatingRemainder(dividingBy: 4) > 3.4 && u < 0.2 {
                 goal = 1.12
             }

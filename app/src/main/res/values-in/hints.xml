@@ -194,8 +194,8 @@
         <item>Miringkan ponsel pelan-pelan sampai potongannya sejajar.</item>
     </string-array>
     <string-array name="hints_82">
-        <item>Ia tidak kecil. Ia jauh.</item>
-        <item>Geser ke arahmu, menyusuri jalan.</item>
+        <item>Ia tidak akan datang kepadamu.</item>
+        <item>Tarik jalannya ke arahmu, berulang-ulang: kamulah yang bergerak.</item>
     </string-array>
     <string-array name="hints_83">
         <item>Tombolnya tidak ada di dalam game.</item>
@@ -238,8 +238,8 @@
         <item>Matikan, lalu sentuh yang berpendar.</item>
     </string-array>
     <string-array name="hints_95">
-        <item>Ada dua jenis orang.</item>
-        <item>Pencet dari pangkal tube sampai ke tutupnya.</item>
+        <item>Tidak ada yang keluar? Lihat ujung satunya.</item>
+        <item>Lepas tutupnya, lalu pencet dari pangkal tube sampai ke lubangnya.</item>
     </string-array>
     <string-array name="hints_96">
         <item>Yang tersisa lebih penting daripada yang dituang.</item>

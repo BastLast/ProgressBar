@@ -176,11 +176,37 @@ class LevelsFTest : Player() {
 
     @Test fun level94_inTheLight() = mistake(94) { repeat(3) { index -> star(index) } }
 
-    @Test fun level95() = win(95) { drag(-285f to 118f, 145f to 118f, steps = 30) }
+    /** Two taps on the cap of the tube. */
+    private fun Activity.unscrew() = repeat(2) {
+        press(on(170f, 118f))
+        live(400)
+    }
+
+    @Test fun level95() = win(95) {
+        drag(170f to 118f, 260f to 60f)
+        live(1_000)
+        drag(-285f to 118f, 145f to 118f, steps = 30)
+    }
+
+    @Test fun level95_unscrewed() = win(95) {
+        unscrew()
+        drag(-285f to 118f, 145f to 118f, steps = 30)
+    }
+
+    @Test fun level95_withItsCap() = mistake(95) {
+        repeat(2) {
+            drag(-285f to 118f, 130f to 118f, steps = 30)
+            assertEquals("nothing comes out", 0, filled())
+            live(600)
+            // Loose is not off
+            if (it == 0) press(on(170f, 118f))
+        }
+    }
 
     @Test fun level95_fromTheMiddle() = mistake(95, highest = 99) {
+        unscrew()
         repeat(2) {
-            drag(-60f to 118f, 160f to 118f)
+            drag(-60f to 118f, 125f to 118f)
             live(900)
         }
         drag(-285f to 118f, 60f to 118f)

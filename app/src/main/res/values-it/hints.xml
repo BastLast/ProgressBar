@@ -194,8 +194,8 @@
         <item>Inclina piano il telefono finché i pezzi non si allineano.</item>
     </string-array>
     <string-array name="hints_82">
-        <item>Non è piccola. È lontana.</item>
-        <item>Falla scorrere verso di te, lungo la strada.</item>
+        <item>Non verrà da te.</item>
+        <item>Tira la strada verso di te, ancora e ancora: sei tu che ti muovi.</item>
     </string-array>
     <string-array name="hints_83">
         <item>Il pulsante non è nel gioco.</item>
@@ -238,8 +238,8 @@
         <item>Spegnila, poi tocca ciò che brilla.</item>
     </string-array>
     <string-array name="hints_95">
-        <item>Esistono due tipi di persone.</item>
-        <item>Premi dal fondo del tubetto, fino al tappo.</item>
+        <item>Non esce niente? Guarda dall’altra parte.</item>
+        <item>Togli il tappo, poi premi dal fondo del tubetto fino all’apertura.</item>
     </string-array>
     <string-array name="hints_96">
         <item>Quello che resta conta più di quello che versi.</item>

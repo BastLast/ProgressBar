@@ -122,15 +122,36 @@ class LevelsETest : Player() {
         drag(-300f to 0f, 300f to 0f)
     }
 
-    @Test fun level82() = play(82) { drag(0f to -16f, 0f to bottom) }
+    /** Pulls the road towards oneself, beside the bar, until it is won. */
+    private fun Activity.pullRoad(times: Int) {
+        for (stroke in 1..times) if (!hasWon(82)) drag(150f to 20f, 150f to bottom - 15)
+    }
 
-    @Test fun level82_sideways() = mistake(82, highest = 20) {
+    @Test fun level82() = play(82) { pullRoad(10) }
+
+    @Test fun level82_upwards() = play(82) {
+        pullRoad(2)
+        rest(800)
+        val before = filled()
+        // Not from the very edge, which belongs to Android
+        drag(-200f to bottom - 60, -200f to 20f)
+        assertTrue("it goes back", filled() < before)
+        pullRoad(10)
+    }
+
+    @Test fun level82_draggingTheBar() = mistake(82) {
+        repeat(5) { drag(0f to -16f, 0f to bottom - 15) }
         drag(0f to -16f, 300f to -16f)
-        drag(0f to -16f, -300f to -16f)
         repeat(3) { press(on(0f, -16f)) }
-        // Let go halfway, it goes back
-        drag(0f to -16f, 0f to 80f)
-        rest(1_500)
+    }
+
+    @Test fun level82_leftAlone() = mistake(82, highest = 60) {
+        pullRoad(2)
+        rest(500)
+        val before = filled()
+        assertTrue("filled $before", before > 10)
+        rest(9_000)
+        assertTrue("it rolls back", filled() < before)
     }
 
     private fun shortcuts() = ShortcutManagerCompat.getDynamicShortcuts(context)

@@ -143,8 +143,8 @@
 "hint_80_2" = "Parçalar hizalanana kadar telefonu yavaşça eğ.";
 "hint_81_1" = "Doğru taktığına emin misin?";
 "hint_81_2" = "Çevir ve yeniden dene. Sonra bir kez daha.";
-"hint_82_1" = "Küçük değil. Uzakta.";
-"hint_82_2" = "Onu yol boyunca kendine doğru kaydır.";
+"hint_82_1" = "O sana gelmeyecek.";
+"hint_82_2" = "Yolu tekrar tekrar kendine doğru çek: hareket eden sensin.";
 "hint_83_1" = "Düğme oyunun içinde değil.";
 "hint_83_2" = "Ana ekranda oyunun simgesine uzun bas.";
 "hint_84_1" = "Yardım istemek ayıp değil.";
@@ -170,8 +170,8 @@
 "hint_93_2" = "Parmak izini tek çizgide takip et.";
 "hint_94_1" = "Işık her şeyi göstermez.";
 "hint_94_2" = "Işığı kapat, sonra parlayana dokun.";
-"hint_95_1" = "İki tür insan vardır.";
-"hint_95_2" = "Tüpü dibinden sık, kapağa kadar.";
+"hint_95_1" = "Hiçbir şey çıkmıyor mu? Öbür uca bak.";
+"hint_95_2" = "Kapağı çıkar, sonra tüpü en dibinden ağzına kadar sık.";
 "hint_96_1" = "Kalan, döktüğünden daha önemli.";
 "hint_96_2" = "Küçük bardağı doldur. Büyükte kalan çubuğa gider.";
 "hint_97_1" = "Bir kedi yerinden kaldırılmaz.";
@@ -252,7 +252,7 @@
 "scene79" = "Tel gibi titreşen bir çubuk";
 "scene80" = "Farklı derinliklerde süzülen altı çubuk parçası";
 "scene81" = "Yuvasının önünde bir USB bellek";
-"scene82" = "Ufka uzanan bir yol, en ucunda minicik bir çubuk ve ön planda geniş kesik çizgiler";
+"scene82" = "Ufka uzanan ağaçlı bir yol, en ucunda minicik bir çubuk ve ön planda geniş kesik çizgiler";
 "scene83" = "Oyunun simgesi ve ona uzun süre basan bir parmak";
 "scene85" = "Yüzde 1 ve iki büyük sıfır";
 "scene86" = "Çubuğun altında dik duran, dibinde biraz sos kalmış açık bir şişe";
@@ -264,7 +264,7 @@
 "scene92" = "Çubuk sabit bir hızla doluyor, sonra ikinci yarısını gizleyen bir duvarın arkasına geçiyor";
 "scene93" = "Dokuz nokta ve bazılarının üstünden geçen silik bir parmak izi";
 "scene94" = "Işık düğmesi olan aydınlık bir oda ve duvarda soluk renkli plastik bir yıldız";
-"scene95" = "Yatık duran, kapağı açık, dolu bir diş macunu tüpü";
+"scene95" = "Yatık duran, kapağı takılı, dolu bir diş macunu tüpü";
 "scene96" = "Beş birimlik dolu bir bardak, üç birimlik boş bir bardak ve iki birimlik bir çubuk";
 "scene97" = "Çubuğun üstünde uyuyan bir kedi";
 "scene98" = "Zaten basılmış, yuvasına sıkışmış bir düğme";

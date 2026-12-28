@@ -8,11 +8,31 @@ extension SolveTests {
         drag([from] + places.map { at(level.barLeft + $0 * level.barWidth, from.y) }, in: 0.4 * Double(places.count))
     }
 
+    /// Pulls the road towards oneself, that many times.
+    func pullRoad(_ times: Int) {
+        let H = level.H
+        for _ in 0..<times { drag([at(level.W * 0.7, H * 0.45), at(level.W * 0.7, H - 30)], in: 0.35); wait(0.2) }
+    }
+
+    private var tubeY: CGFloat { level.below + 12 }
+
+    /// Squeezes the tube, from there to there along the width of the screen.
+    private func squeeze(_ from: CGFloat, _ to: CGFloat, up: Bool = true) {
+        drag([at(level.W * from, tubeY), at(level.W * to, tubeY)], in: 0.8, up: up)
+    }
+
     func solveD(_ birth: Int) -> Bool {
         let l = level, W = l.W, H = l.H
         switch birth {
         case 78: zip([0.6, 0.35, 0.95, 0.68, 1.05])
-        case 82: drag([middle("far"), at(W / 2, H - 50)], in: 0.6); wait(0.6)
+        case 82:
+            pullRoad(2)
+            XCTAssertFalse(isWon)
+            // Upwards, it goes back
+            let before = l.filled
+            drag([at(W * 0.3, H - 40), at(W * 0.3, H * 0.6)]); wait(0.5)
+            XCTAssertLessThan(l.filled, before)
+            pullRoad(6); wait(0.6)
         case 88:
             press("key")
             XCTAssertFalse(isWon)
@@ -24,7 +44,12 @@ extension SolveTests {
             // Either way round
             drag((W > 800 ? level.pattern.reversed() : level.pattern).map(level.spot), in: 1); wait(0.6)
         case 94: wait(0.5); press("switch"); for index in 0..<3 { wait(0.3); press("star\(index)") }; wait(0.6)
-        case 95: drag([at(W * 0.131 + 10, l.below + 12), at(W * 0.7, l.below + 12)], in: 0.8, up: false); wait(0.6)
+        case 95:
+            // Pulled off, or unscrewed
+            let cap = middle("cap")
+            if W > 800 { drag([cap, at(cap.x + 80, cap.y + 40)]) } else { tap(cap); wait(0.5); tap(cap) }
+            wait(1)
+            squeeze(0.145, 0.7, up: false); wait(0.6)
         case 96:
             // Dragged, then touched
             drag([middle("glass5"), middle("glass3")]); wait(1)
@@ -38,11 +63,29 @@ extension SolveTests {
     var mistakesD: [Int: () -> Void] {
         [
             78: { for _ in 0..<4 { self.zip([1.1]) } },
-            82: { let p = self.middle("far"); for side in [-1, 1] as [CGFloat] { self.drag([p, self.at(p.x + 260 * side, p.y)]); self.wait(1) } },
+            82: {
+                // The bar does not come, however long it is dragged
+                let p = self.middle("far"), H = self.level.H
+                for _ in 0..<12 { self.drag([p, self.at(p.x, H - 40)], in: 0.5); self.wait(0.3) }
+                XCTAssertEqual(self.level.filled, 0)
+                // Left alone, the road rolls back
+                self.pullRoad(2)
+                let far = self.level.filled
+                self.wait(10)
+                XCTAssertLessThan(self.level.filled, far)
+            },
             88: { for _ in 0..<60 { self.press("key"); self.wait(0.05) } },
             93: { let level = self.level as! Level93; for _ in 0..<4 { self.drag([0, 1, 2, 5, 8].map(level.spot)); self.wait(0.5) } },
             94: { for turn in 0..<9 { self.press("star\(turn % 3)"); self.wait(0.3) } },
-            95: { for _ in 0..<3 { let y = self.level.below + 12, W = self.level.W; self.drag([self.at(W * 0.4, y), self.at(W * 0.75, y)]); self.wait(1) } },
+            95: {
+                // The cap is on, then loose; and off, but squeezed from the middle
+                for _ in 0..<3 { self.squeeze(0.145, 0.68); XCTAssertEqual(self.level.filled, 0); self.wait(1) }
+                self.press("cap"); self.wait(0.5)
+                self.squeeze(0.145, 0.68); self.wait(1)
+                XCTAssertEqual(self.level.filled, 0)
+                self.press("cap"); self.wait(1)
+                for _ in 0..<3 { self.squeeze(0.4, 0.75); self.wait(1) }
+            },
             96: { self.drag([self.middle("glass5"), self.middle("tank")]); self.wait(1.5); self.press("glass5"); self.press("glass3"); self.wait(1); self.press("glass3"); self.press("tank"); self.wait(1.5) },
             98: { for _ in 0..<9 { self.press("key"); self.wait(0.2) } }
         ]

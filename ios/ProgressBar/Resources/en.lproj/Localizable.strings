@@ -143,8 +143,8 @@
 "hint_80_2" = "Tilt the phone gently until the pieces line up.";
 "hint_81_1" = "Sure you had it the right way up?";
 "hint_81_2" = "Flip it and try again. Then once more.";
-"hint_82_1" = "It is not small. It is far away.";
-"hint_82_2" = "Slide it towards you, along the road.";
+"hint_82_1" = "It will not come to you.";
+"hint_82_2" = "Pull the road towards you, again and again: you are the one who moves.";
 "hint_83_1" = "The button is not in the game.";
 "hint_83_2" = "Long-press the icon of the game, on the home screen.";
 "hint_84_1" = "There is no shame in asking for help.";
@@ -170,8 +170,8 @@
 "hint_93_2" = "Follow the finger mark in one stroke.";
 "hint_94_1" = "Light does not show everything.";
 "hint_94_2" = "Switch it off, then touch what glows.";
-"hint_95_1" = "There are two kinds of people.";
-"hint_95_2" = "Squeeze from the bottom of the tube, up to the cap.";
+"hint_95_1" = "Nothing comes out? Look at the other end.";
+"hint_95_2" = "Take the cap off, then press from the very bottom of the tube up to the opening.";
 "hint_96_1" = "What is left matters more than what you pour.";
 "hint_96_2" = "Fill the small glass. What stays in the big one goes into the bar.";
 "hint_97_1" = "You do not move a cat.";
@@ -252,7 +252,7 @@
 "scene79" = "A bar that vibrates like a string";
 "scene80" = "Six pieces of a bar floating at different depths";
 "scene81" = "A USB key in front of its socket";
-"scene82" = "A road to the horizon, a tiny bar at the far end of it, and wide dashes in the foreground";
+"scene82" = "A road lined with trees, to the horizon, a tiny bar at the far end of it, and wide dashes in the foreground";
 "scene83" = "The icon of the game, and a finger pressing it for a long time";
 "scene85" = "1 percent, and two large zeros";
 "scene86" = "An open bottle standing under the bar, with some sauce left at the bottom";
@@ -264,7 +264,7 @@
 "scene92" = "The bar fills at a steady pace, then goes behind a wall that hides its second half";
 "scene93" = "Nine dots, and a faint finger mark running over some of them";
 "scene94" = "A bright room with a light switch, and a pale plastic star on the wall";
-"scene95" = "A full tube of toothpaste lying down, its cap off";
+"scene95" = "A full tube of toothpaste lying down, its cap on";
 "scene96" = "A full glass of five parts, an empty glass of three, and a bar of two";
 "scene97" = "A cat sleeping on the bar";
 "scene98" = "A button already pressed, stuck in its housing";

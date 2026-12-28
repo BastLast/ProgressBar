@@ -194,8 +194,8 @@
         <item>Inclinez doucement le téléphone jusqu\'à ce que les morceaux s\'alignent.</item>
     </string-array>
     <string-array name="hints_82">
-        <item>Elle n\'est pas petite. Elle est loin.</item>
-        <item>Faites-la glisser vers vous, le long de la route.</item>
+        <item>Elle ne viendra pas à vous.</item>
+        <item>Tirez la route vers vous, encore et encore : c\'est vous qui avancez.</item>
     </string-array>
     <string-array name="hints_83">
         <item>Le bouton n\'est pas dans le jeu.</item>
@@ -238,8 +238,8 @@
         <item>Éteignez, puis touchez ce qui brille.</item>
     </string-array>
     <string-array name="hints_95">
-        <item>Il y a deux sortes de gens.</item>
-        <item>Pressez depuis le fond du tube, jusqu\'au bouchon.</item>
+        <item>Rien ne sort ? Regardez à l\'autre bout.</item>
+        <item>Retirez le bouchon, puis pressez depuis le fond du tube, jusqu\'à l\'ouverture.</item>
     </string-array>
     <string-array name="hints_96">
         <item>Ce qui reste compte plus que ce qu\'on verse.</item>

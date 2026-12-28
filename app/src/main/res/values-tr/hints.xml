@@ -194,8 +194,8 @@
         <item>Parçalar hizalanana kadar telefonu yavaşça eğ.</item>
     </string-array>
     <string-array name="hints_82">
-        <item>Küçük değil. Uzakta.</item>
-        <item>Onu yol boyunca kendine doğru kaydır.</item>
+        <item>O sana gelmeyecek.</item>
+        <item>Yolu tekrar tekrar kendine doğru çek: hareket eden sensin.</item>
     </string-array>
     <string-array name="hints_83">
         <item>Düğme oyunun içinde değil.</item>
@@ -238,8 +238,8 @@
         <item>Işığı kapat, sonra parlayana dokun.</item>
     </string-array>
     <string-array name="hints_95">
-        <item>İki tür insan vardır.</item>
-        <item>Tüpü dibinden sık, kapağa kadar.</item>
+        <item>Hiçbir şey çıkmıyor mu? Öbür uca bak.</item>
+        <item>Kapağı çıkar, sonra tüpü en dibinden ağzına kadar sık.</item>
     </string-array>
     <string-array name="hints_96">
         <item>Kalan, döktüğünden daha önemli.</item>

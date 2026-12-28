@@ -143,8 +143,8 @@
 "hint_80_2" = "Neige das Handy sanft, bis die Teile auf einer Linie liegen.";
 "hint_81_1" = "Sicher, dass er richtig herum ist?";
 "hint_81_2" = "Dreh ihn um und versuch es noch mal. Und dann noch einmal.";
-"hint_82_1" = "Er ist nicht klein. Er ist weit weg.";
-"hint_82_2" = "Zieh ihn zu dir, die Straße entlang.";
+"hint_82_1" = "Er kommt nicht zu dir.";
+"hint_82_2" = "Zieh die Straße zu dir, immer wieder: Du bist es, der sich bewegt.";
 "hint_83_1" = "Der Knopf ist nicht im Spiel.";
 "hint_83_2" = "Halte das Symbol des Spiels auf dem Startbildschirm gedrückt.";
 "hint_84_1" = "Um Hilfe zu bitten ist keine Schande.";
@@ -170,8 +170,8 @@
 "hint_93_2" = "Folge der Fingerspur in einem Zug.";
 "hint_94_1" = "Licht zeigt nicht alles.";
 "hint_94_2" = "Schalte es aus und berühre dann, was leuchtet.";
-"hint_95_1" = "Es gibt zwei Arten von Menschen.";
-"hint_95_2" = "Drück vom Ende der Tube bis zum Deckel.";
+"hint_95_1" = "Es kommt nichts raus? Schau ans andere Ende.";
+"hint_95_2" = "Nimm den Deckel ab, dann drück vom Ende der Tube bis zur Öffnung.";
 "hint_96_1" = "Was übrig bleibt, zählt mehr als das, was du gießt.";
 "hint_96_2" = "Füll das kleine Glas. Der Rest im großen kommt in den Balken.";
 "hint_97_1" = "Eine Katze schiebt man nicht weg.";
@@ -252,7 +252,7 @@
 "scene79" = "Ein Balken, der wie eine Saite schwingt";
 "scene80" = "Sechs Balkenstücke, die in unterschiedlicher Tiefe schweben";
 "scene81" = "Ein USB-Stecker vor seiner Buchse";
-"scene82" = "Eine Straße bis zum Horizont, ganz hinten ein winziger Balken und vorne breite Striche";
+"scene82" = "Eine von Bäumen gesäumte Straße bis zum Horizont, ganz hinten ein winziger Balken und vorne breite Striche";
 "scene83" = "Das Symbol des Spiels und ein Finger, der lange darauf drückt";
 "scene85" = "1 Prozent und zwei große Nullen";
 "scene86" = "Eine offene Flasche, die unter dem Balken steht, mit einem Rest Soße am Boden";
@@ -264,7 +264,7 @@
 "scene92" = "Der Balken füllt sich gleichmäßig und verschwindet dann hinter einer Wand, die seine zweite Hälfte verdeckt";
 "scene93" = "Neun Punkte und eine schwache Fingerspur, die über einige davon läuft";
 "scene94" = "Ein heller Raum mit einem Lichtschalter und ein blasser Plastikstern an der Wand";
-"scene95" = "Eine volle Zahnpastatube, liegend, ohne Deckel";
+"scene95" = "Eine volle Zahnpastatube, liegend, mit Deckel";
 "scene96" = "Ein volles Glas mit fünf Teilen, ein leeres mit drei und ein Balken mit zwei";
 "scene97" = "Eine Katze schläft auf dem Balken";
 "scene98" = "Ein schon gedrückter Knopf, der in seiner Fassung klemmt";
