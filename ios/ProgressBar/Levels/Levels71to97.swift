@@ -456,27 +456,24 @@ final class Level91: Level {
 
 /// A cat sleeps on the bar. One does not move a cat, one makes it want to come: wiggle a finger further away.
 final class Level97: Level {
-    private let cat = UIView(), light = UIView().sized(16, 16)
-    private var parts: [Shape] = []
+    private lazy var cat = Cat(paint)
+    private let light = Shape()
     private var at = CGPoint.zero, finger: CGPoint?
-    private var awake = 0.0, wiggled: CGFloat = 0, face: CGFloat = 1, purr = 0.0
+    private var awake = 0.0, wiggled: CGFloat = 0, purr = 0.0, to: CGFloat = 1, leap: CGFloat = 0
     /// Seconds it was stroked while asleep, and since the finger last moved on it.
     private var stroked = 0.0, stroking = 1.0
-    private var line: CGFloat { H - 104 }
+    private var line: CGFloat { H - 84 }
+    /// From its middle to its paws.
     private let shift: CGFloat = 34
 
     override func build() {
         bar.center.y = line
-        at = CGPoint(x: W / 2, y: line - shift)
-        cat.isUserInteractionEnabled = false
-        cat.isAccessibilityElement = true
-        cat.accessibilityLabel = "🐈"
+        at = CGPoint(x: W / 2, y: line - 5 - shift)
         addSubview(cat)
-        for _ in 0..<4 { let part = Shape(); cat.addSubview(part); parts.append(part) }
-        light.backgroundColor = paint.fill
-        light.layer.cornerRadius = 8
-        light.layer.borderColor = paint.ink.cgColor
-        light.layer.borderWidth = 2
+        light.shape.fillColor = paint.fill.cgColor
+        light.shape.strokeColor = paint.fill.withAlphaComponent(0.25).cgColor
+        light.shape.lineWidth = 16
+        light.draw { $0.append(UIBezierPath(ovalIn: CGRect(x: -8, y: -8, width: 16, height: 16))) }
         light.isUserInteractionEnabled = false
         light.isHidden = true
         addSubview(light)
@@ -490,7 +487,7 @@ final class Level97: Level {
         if isOnCat(p) { tap(.soft) }
     }
 
-    private func isOnCat(_ p: CGPoint) -> Bool { abs(p.x - at.x) < 86 && abs(p.y - at.y) < 46 }
+    private func isOnCat(_ p: CGPoint) -> Bool { abs(p.x - at.x) < 116 && p.y > at.y - 68 && p.y < at.y + shift + 14 }
 
     override func move(_ p: CGPoint) {
         guard let before = finger else { return }
@@ -512,83 +509,41 @@ final class Level97: Level {
             if stroked >= 5 { game.achievements.earn(.purr) }
         }
         light.isHidden = finger == nil
+        cat.up = (cat.up + CGFloat(awake > 0 ? dt : -dt) / 0.45).clamped(0, 1)
+        var speed: CGFloat = 0
         if let finger {
             light.center = finger
-            let to = CGPoint(x: finger.x - at.x, y: finger.y - 16 - at.y), far = hypot(to.x, to.y)
-            // It stops with its nose on the light, not its belly
-            if awake > 0 && hypot(to.x / 2.2, to.y) > 44 {
-                let speed = min(340, far * 2.6) * CGFloat(dt)
-                at = CGPoint(x: (at.x + to.x / far * speed).clamped(84, W - 84), y: (at.y + to.y / far * speed).clamped(60, H - 34))
-                if abs(to.x) > 12 { face = to.x > 0 ? 1 : -1 }
+            let way = CGPoint(x: finger.x - at.x, y: finger.y - at.y), far = hypot(way.x, way.y)
+            // It gets up first, and stops with its nose on the light, not its belly
+            if awake > 0 && cat.up == 1 && hypot(way.x / 2.2, way.y) > 44 {
+                speed = min(340, 110 + far * 1.6)
+                let step = speed * CGFloat(dt)
+                at = CGPoint(x: (at.x + way.x / far * step).clamped(100, W - 100), y: (at.y + way.y / far * step).clamped(112, H - 48))
+                if abs(way.x) > 24 { to = way.x > 0 ? 1 : -1 }
+                // Up and down it leaps rather than walks
+                leap += CGFloat(dt) * 2.2 * abs(way.y) / far
             }
         }
+        let bound = leap.truncatingRemainder(dividingBy: 1)
+        if speed == 0 { leap = bound > 0.06 && bound < 0.94 ? leap + CGFloat(dt) * 3 : 0 }
+        let soon = CGFloat(1 - exp(-dt * 12))
+        cat.face += (to - cat.face) * soon
+        cat.hurry += (speed / 340 - cat.hurry) * soon
+        cat.walked += speed * CGFloat(dt)
         // Heavy as it is, the bar only fills once it is off
-        let isOnBar = abs(at.y + shift - line) < 48
         filled += dt * (isOnBar ? -60 : 75)
         lay()
     }
 
+    private var isOnBar: Bool { abs(at.y + shift - line) < 48 }
+
     private func lay() {
-        cat.center = at
-        cat.transform = .init(scaleX: face, y: 1)
-        let breath = CGFloat(sin(time * 2)) * 2, sleeps = awake <= 0
-        let tail = CGFloat(sin(time * (sleeps ? 1.5 : 7))) * 12
-        let (far, body, head, lines) = (parts[0], parts[1], parts[2], parts[3])
-        far.shape.fillColor = nil
-        far.shape.strokeColor = paint.mid.cgColor
-        far.shape.lineWidth = 12
-        body.shape.fillColor = paint.mid.cgColor
-        head.shape.fillColor = paint.pale.cgColor
-        lines.shape.fillColor = nil
-        lines.shape.strokeColor = paint.ground.cgColor
-        lines.shape.lineWidth = 3
-        func triangle(_ path: UIBezierPath, _ a: (CGFloat, CGFloat), _ b: (CGFloat, CGFloat), _ c: (CGFloat, CGFloat)) {
-            path.move(to: CGPoint(x: a.0, y: a.1))
-            path.addLine(to: CGPoint(x: b.0, y: b.1))
-            path.addLine(to: CGPoint(x: c.0, y: c.1))
-            path.close()
-        }
-        if sleeps {
-            far.draw { path in
-                path.move(to: CGPoint(x: -72, y: 16))
-                path.addQuadCurve(to: CGPoint(x: 38, y: 27), controlPoint: CGPoint(x: -10, y: 42 + tail / 4))
-            }
-            body.draw { $0.append(UIBezierPath(ovalIn: CGRect(x: -82, y: -28 - breath, width: 164, height: 60 + breath))) }
-            head.draw { path in
-                path.append(UIBezierPath(ovalIn: CGRect(x: 27, y: -20, width: 52, height: 50)))
-                triangle(path, (32, -8), (36, -34), (54, -16))
-                triangle(path, (54, -17), (72, -33), (75, -6))
-            }
-            lines.draw { path in
-                for x in [42, 60] as [CGFloat] {
-                    path.move(to: CGPoint(x: x - 1, y: 4))
-                    path.addQuadCurve(to: CGPoint(x: x + 9, y: 4), controlPoint: CGPoint(x: x + 4, y: 11))
-                }
-                path.move(to: CGPoint(x: 51, y: 15))
-                path.addLine(to: CGPoint(x: 55, y: 15))
-            }
-        } else {
-            far.draw { path in
-                path.move(to: CGPoint(x: -54, y: 0))
-                path.addQuadCurve(to: CGPoint(x: -84, y: -50 + tail), controlPoint: CGPoint(x: -96, y: -18))
-                for (x, y) in [(-40, 14), (-20, 18), (30, 18), (46, 14)] as [(CGFloat, CGFloat)] {
-                    path.move(to: CGPoint(x: x, y: y))
-                    path.addLine(to: CGPoint(x: x, y: 32))
-                }
-            }
-            body.draw { $0.append(UIBezierPath(ovalIn: CGRect(x: -62, y: -20, width: 124, height: 48))) }
-            head.draw { path in
-                path.append(UIBezierPath(ovalIn: CGRect(x: 36, y: -40, width: 52, height: 50)))
-                triangle(path, (42, -26), (44, -56), (62, -37))
-                triangle(path, (62, -37), (80, -56), (84, -26))
-            }
-            lines.draw { path in
-                for x in [53, 71] as [CGFloat] {
-                    let to = self.finger.map { atan2($0.y - self.at.y + 16, ($0.x - self.at.x) * self.face - x) } ?? 0
-                    path.append(UIBezierPath(ovalIn: CGRect(x: x - 6, y: -24, width: 12, height: 12)))
-                    path.append(UIBezierPath(ovalIn: CGRect(x: x - 1.5 + cos(to) * 3, y: -19.5 + sin(to) * 3, width: 3, height: 3)))
-                }
-            }
-        }
+        cat.time = CGFloat(time)
+        cat.isAwake = awake > 0
+        cat.isPurring = awake <= 0 && stroking < 0.6 && time > 0.6
+        cat.leap = sin(leap.truncatingRemainder(dividingBy: 1) * .pi) * 34
+        cat.hasShadow = !isOnBar
+        cat.target = finger.map { CGPoint(x: $0.x - at.x, y: $0.y - at.y - shift) }
+        cat.stand(at: CGPoint(x: at.x, y: at.y + shift))
     }
 }

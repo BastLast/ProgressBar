@@ -18,12 +18,7 @@ final class Level78: Level {
     override func build() {
         number.at(barLeft + number.bounds.width / 2, barY / 2 + 2)
         bar.center.y = y(362)
-        let pipe = [p(c - 2, 294), p(c - 2, 325), p(W + 30, 325)]
-        for (color, width) in [(paint.line, 40), (paint.ground, 28)] as [(UIColor, CGFloat)] {
-            let part = line(pipe, color, width)
-            part.shape.lineCap = .butt
-            add(part, 0, 0)
-        }
+        let wall = paint.ink.over(paint.ground, 0.62), pipe = [p(c - 2, 290), p(c - 2, 315), p(W + 30, 315)]
         let around = (y(152) - 14, y(152) + 26)
         for (index, side) in [-58, 58].enumerated() {
             let x = c + CGFloat(side), leak = leaks[index]
@@ -31,38 +26,45 @@ final class Level78: Level {
         }
         let slope = { [c, mouth] (x: CGFloat) -> CGFloat in 267 + (c - 44 - x) / (c - 78 - mouth) * 73 }
         trace(run, [p(c, 112), p(c - 6, 218), p(c - 64, slope(c - 64) - 14), p(mouth + 40, slope(mouth + 40) - 14), p(mouth + 17, 338), p(mouth + 17, 360)], 18)
-        grate.shape.strokeColor = paint.mid.cgColor
-        grate.shape.lineWidth = 5
+        grate.shape.strokeColor = wall.cgColor
+        grate.shape.lineWidth = 4
         grate.draw { path in
-            path.move(to: self.p(self.c - 24, 298))
-            path.addLine(to: self.p(self.c + 20, 298))
-            for tooth in [-17, -2, 13] as [CGFloat] {
-                path.move(to: self.p(self.c + tooth, 298))
-                path.addLine(to: CGPoint(x: self.c + tooth, y: self.y(298) + 13))
+            path.move(to: self.p(self.c - 44, 298))
+            path.addLine(to: self.p(self.c + 42, 298))
+            for tooth in 1...4 {
+                let x = self.c - 44 + 86 * CGFloat(tooth) / 5
+                path.move(to: CGPoint(x: x, y: self.y(298) - 6))
+                path.addLine(to: CGPoint(x: x, y: self.y(298) + 6))
             }
         }
         add(grate, 0, 0)
+        // A rock with its edges, set apart from the pin by the ground
         stone.shape.fillColor = paint.mid.cgColor
-        stone.shape.strokeColor = paint.ink.cgColor
-        stone.shape.lineWidth = 4
+        stone.shape.strokeColor = paint.ground.cgColor
+        stone.shape.lineWidth = 3
         stone.draw { path in
-            path.move(to: CGPoint(x: -42, y: 6))
-            path.addCurve(to: CGPoint(x: 4, y: -29), controlPoint1: CGPoint(x: -44, y: -18), controlPoint2: CGPoint(x: -22, y: -29))
-            path.addCurve(to: CGPoint(x: 42, y: 4), controlPoint1: CGPoint(x: 28, y: -29), controlPoint2: CGPoint(x: 42, y: -16))
-            path.addCurve(to: CGPoint(x: -2, y: 29), controlPoint1: CGPoint(x: 42, y: 24), controlPoint2: CGPoint(x: 22, y: 29))
-            path.addCurve(to: CGPoint(x: -42, y: 6), controlPoint1: CGPoint(x: -28, y: 29), controlPoint2: CGPoint(x: -41, y: 24))
+            for (index, corner) in ([(-40, 11), (-44, -8), (-26, -28), (8, -31), (36, -19), (44, 6), (30, 27), (-22, 28)] as [(CGFloat, CGFloat)]).enumerated() {
+                let point = CGPoint(x: corner.0, y: corner.1)
+                if index == 0 { path.move(to: point) } else { path.addLine(to: point) }
+            }
             path.close()
-            path.move(to: CGPoint(x: -18, y: -10))
-            path.addLine(to: CGPoint(x: -6, y: -16))
-            path.move(to: CGPoint(x: 12, y: 10))
-            path.addLine(to: CGPoint(x: 20, y: 5))
         }
+        let edges = Shape(stroke: paint.ink.over(paint.ground, 0.25), width: 3)
+        edges.draw { path in
+            for ridge in [[(-24, -26), (-12, -6), (10, -2), (35, -18)], [(-12, -6), (-20, 26)]] as [[(CGFloat, CGFloat)]] {
+                path.move(to: CGPoint(x: ridge[0].0, y: ridge[0].1))
+                for corner in ridge.dropFirst() { path.addLine(to: CGPoint(x: corner.0, y: corner.1)) }
+            }
+        }
+        stone.addSubview(edges)
         water.shape.fillColor = paint.fill.cgColor
         add(water, 0, 0)
         add(stone, c - 1, y(152))
-        for wall in [[p(c - 80, 14), p(c - 80, 196), p(mouth, 272), p(mouth, 344)], [p(c + 80, 14), p(c + 80, 236), p(c + 42, 246)], [p(c - 44, 267), p(mouth + 34, 340)]] {
-            add(line(wall, paint.pale, 6), 0, 0)
-        }
+        // The well, open below on the left; its floor on each side of the hole, then the sewer
+        let well = [p(c - 80, -10), p(c - 80, 196), p(mouth, 272), p(mouth, 344)]
+        let right = [p(c + 80, -10), p(c + 80, 236), p(c + 42, 246), p(c + 42, 298), p(W + 30, 298)]
+        let left = [p(mouth + 34, 340), p(c - 44, 267), p(c - 44, 332), p(W + 30, 332)]
+        for side in [well, right, left] { add(line(side, wall, 5), 0, 0) }
         set(waterPin, "waterPin", 88) { [unowned self] in
             self.isWaterOut = true
             self.flow = 0
