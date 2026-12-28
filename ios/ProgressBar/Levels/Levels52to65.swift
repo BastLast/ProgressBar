@@ -6,6 +6,7 @@ final class Level52: Level {
     private var values = [0, 0]
     private var changed = 0.0, isWaiting = false
     private var frames: [UIView] = []
+    private let lock = UIView(), shackle = Shape()
 
     override func build() {
         number.isHidden = true
@@ -14,52 +15,75 @@ final class Level52: Level {
             frames.append(box)
             add(box, W / 2 + (CGFloat(index) - 0.5) * 96, barY / 2 + 2)
         }
-        let shackle = Shape(stroke: paint.mid, width: 9)
+        add(lock.sized(184, 158), W / 2, below)
+        shackle.shape.fillColor = nil
+        shackle.shape.strokeColor = paint.ink.cgColor
+        shackle.shape.lineWidth = 12
         shackle.draw { path in
-            path.move(to: CGPoint(x: -44, y: 0))
-            path.addLine(to: CGPoint(x: -44, y: -20))
-            path.addArc(withCenter: CGPoint(x: 0, y: -20), radius: 44, startAngle: .pi, endAngle: 0, clockwise: true)
-            path.addLine(to: CGPoint(x: 44, y: 0))
+            path.move(to: CGPoint(x: -32, y: 40))
+            path.addLine(to: CGPoint(x: -32, y: 0))
+            path.addArc(withCenter: .zero, radius: 32, startAngle: .pi, endAngle: 0, clockwise: true)
+            path.addLine(to: CGPoint(x: 32, y: 40))
         }
-        add(shackle, W / 2, below - 26)
+        lock.addSubview(shackle)
+        shackle.at(92, 38)
+        let body = UIView(frame: CGRect(x: 0, y: 58, width: 184, height: 100))
+        body.backgroundColor = paint.fill
+        body.layer.cornerRadius = 28
+        lock.addSubview(body)
         digits = values.indices.map { index in
-            let digit = Key("0", paint, size: 44).named("digit\(index)")
-            digit.sized(84, 92)
+            let digit = Key("0", paint, size: 42).named("digit\(index)")
+            digit.sized(74, 76)
             digit.backgroundColor = paint.ground
             digit.label.textColor = paint.ink
             digit.layer.borderColor = paint.ink.cgColor
-            digit.layer.borderWidth = 2
+            digit.layer.borderWidth = 3
             digit.layer.cornerRadius = 16
             digit.onPress = { [unowned self, unowned digit] in
                 self.values[index] = (self.values[index] + 1) % 10
                 digit.title = String(self.values[index])
+                self.roll(digit.label)
                 self.changed = self.time
                 self.isWaiting = true
             }
-            return add(digit, W / 2 + (CGFloat(index) - 0.5) * 96, below + 20)
+            body.addSubview(digit)
+            return digit.at(92 + (CGFloat(index) - 0.5) * 86, 50)
         }
     }
 
-    /// Drawn exactly as the digits of the padlock.
+    /// Framed as the digits of the padlock.
     private func framed(_ digit: String) -> UIView {
-        let box = UIView().sized(84, 92)
+        let box = UIView().sized(86, 98)
         box.isUserInteractionEnabled = false
         box.layer.borderColor = paint.ink.cgColor
-        box.layer.borderWidth = 2
+        box.layer.borderWidth = 3
         box.layer.cornerRadius = 16
-        let label = Text(digit, Fonts.heavy(64), paint.ink).fit()
+        let label = Text(digit, Fonts.heavy(100), paint.ink).fit()
         box.addSubview(label)
-        label.at(42, 46)
+        label.at(43, 49)
         return box
+    }
+
+    /// The new digit settles from below.
+    private func roll(_ label: Text) {
+        let roll = CABasicAnimation(keyPath: "transform.translation.y")
+        roll.fromValue = 14
+        roll.duration = 0.12
+        label.layer.add(roll, forKey: "roll")
     }
 
     override func tick(_ dt: Double) {
         guard isWaiting else { return }
         let isRight = values.map(String.init).joined() == String(place)
-        if isRight && time - changed > 0.2 { filled = 100 }
+        if isRight && time - changed > 0.2 {
+            UIView.animate(withDuration: 0.18) { self.shackle.center.y -= 18 }
+            filled = 100
+        }
         if !isRight && time - changed > 1.5 {
             isWaiting = false
-            (digits as [UIView] + frames).forEach { shake($0) }
+            // The shackle holds, and the number moves with the padlock: they go together
+            shackle.hop(8)
+            ([lock] + frames).forEach { shake($0) }
         }
     }
 }
@@ -451,40 +475,105 @@ final class Level61: Level {
     /// The end is only murmured: an ear is there.
     override func loudness(of sound: Sounds.Name) -> Float { sound == .win ? 0.25 : 0 }
 
-    private let phone = Shape(), waves = Shape()
+    private let handset = Shape()
+    private var waves: [Shape] = []
+    /// How long the handset still has to fall back, from 1 to 0.
+    private var lifted = 0.0
     private var first: SIMD3<Double>?, up = SIMD3<Double>(0, 0.5, 0.87)
     private var standing: Standing?, raised = 0.0
-    private var near = 0.0, upright = 0.0, ring = 0.6, dropped = 0.0
+    private var near = 0.0, upright = 0.0, ring = 0.6
+    /// Where the telephone stands.
+    private var ground: CGFloat { below + 46 }
     override var usesMotion: Bool { true }
 
     override func build() {
-        let sign = symbol("phone.fill", 78, paint.fill)
-        add(sign, W / 2, below)
-        idle(sign) { [unowned self] _ in .init(rotationAngle: self.isRinging ? CGFloat(sin(self.time * 50)) * 0.12 : 0) }
-        waves.shape.strokeColor = paint.ink.cgColor
-        waves.shape.fillColor = nil
-        waves.shape.lineWidth = 5
-        waves.draw { path in
-            for side in [0, CGFloat.pi] {
-                for radius in [66, 84] as [CGFloat] {
-                    path.move(to: CGPoint(x: cos(side - 0.45) * radius, y: sin(side - 0.45) * radius))
-                    path.addArc(withCenter: .zero, radius: radius, startAngle: side - 0.45, endAngle: side + 0.45, clockwise: true)
-                }
-            }
-        }
-        add(waves, W / 2, below)
-        phoneSign = sign
+        waves = (0..<4).map { _ in add(Shape(stroke: paint.ink, width: 5), W / 2, ground - 58) }
+        waves.forEach { $0.shape.fillColor = nil }
+        add(telephone(), W / 2, ground)
+        // Edged with the ground, to stand out from the telephone where both have one colour
+        handset.shape.strokeColor = paint.ground.cgColor
+        handset.shape.lineWidth = 10
+        handset.draw(outline)
+        let inside = Shape(fill: paint.fill)
+        inside.draw(outline)
+        handset.addSubview(inside)
+        add(handset, W / 2, ground - 78)
         game.sensors.watchProximity(true)
     }
 
-    private var phoneSign: UIView?
+    /// An old one, with its dial. Its origin is the middle of its foot.
+    private func telephone() -> UIView {
+        let body = Shape(fill: paint.ink), hooks = Shape(stroke: paint.ink, width: 9), dial = Shape(fill: paint.ground), holes = Shape(fill: paint.ink)
+        func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x, y: y) }
+        func dot(_ path: UIBezierPath, _ centre: CGPoint, _ radius: CGFloat) {
+            path.append(UIBezierPath(ovalIn: CGRect(x: centre.x - radius, y: centre.y - radius, width: radius * 2, height: radius * 2)))
+        }
+        body.draw { path in
+            path.move(to: p(-34, -66))
+            path.addLine(to: p(34, -66))
+            path.addCurve(to: p(72, -16), controlPoint1: p(48, -66), controlPoint2: p(50, -46))
+            path.addCurve(to: p(62, 0), controlPoint1: p(80, -4), controlPoint2: p(74, 0))
+            path.addLine(to: p(-62, 0))
+            path.addCurve(to: p(-72, -16), controlPoint1: p(-74, 0), controlPoint2: p(-80, -4))
+            path.addCurve(to: p(-34, -66), controlPoint1: p(-50, -46), controlPoint2: p(-48, -66))
+            path.close()
+        }
+        hooks.draw { path in
+            for side in [-1, 1] as [CGFloat] {
+                path.move(to: p(side * 26, -66))
+                path.addLine(to: p(side * 32, -76))
+            }
+        }
+        dial.draw { dot($0, p(0, -31), 25) }
+        holes.draw { path in
+            dot(path, p(0, -31), 8)
+            for hole in 0...8 {
+                let angle = (CGFloat(hole) * 34 + 40) * .pi / 180
+                dot(path, p(cos(angle) * 17, -31 + sin(angle) * 17), 3.4)
+            }
+        }
+        for part in [hooks, dial, holes] { body.addSubview(part) }
+        return body
+    }
+
+    /// The handset, around the middle of its handle.
+    private func outline(_ path: UIBezierPath) {
+        func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x, y: y) }
+        path.move(to: p(-88, 14))
+        path.addCurve(to: p(0, -36), controlPoint1: p(-94, -34), controlPoint2: p(-46, -36))
+        path.addCurve(to: p(88, 14), controlPoint1: p(46, -36), controlPoint2: p(94, -34))
+        path.addQuadCurve(to: p(80, 21), controlPoint: p(87, 21))
+        path.addLine(to: p(54, 21))
+        path.addQuadCurve(to: p(46, 14), controlPoint: p(47, 21))
+        path.addCurve(to: p(0, -8), controlPoint1: p(44, -6), controlPoint2: p(30, -8))
+        path.addCurve(to: p(-46, 14), controlPoint1: p(-30, -8), controlPoint2: p(-44, -6))
+        path.addQuadCurve(to: p(-54, 21), controlPoint: p(-47, 21))
+        path.addLine(to: p(-80, 21))
+        path.addQuadCurve(to: p(-88, 14), controlPoint: p(-87, 21))
+        path.close()
+    }
+
     /// Twice, then a silence.
-    private var isRinging: Bool { let beat = time.truncatingRemainder(dividingBy: 3); return beat < 0.6 || (beat > 0.9 && beat < 1.5) }
+    private var isRinging: Bool { let beat = time.truncatingRemainder(dividingBy: 3); return lifted == 0 && (beat < 0.6 || (beat > 0.9 && beat < 1.5)) }
+
+    /// The handset jumps on its hooks, and the noise spreads on both sides.
+    private func drawRinging() {
+        let high = CGFloat(sin(lifted * .pi)), jump = isRinging ? CGFloat(abs(sin(time * 40))) * 4 : 0
+        handset.transform = CGAffineTransform(translationX: high * 14, y: -high * 34 - jump).rotated(by: isRinging ? CGFloat(sin(time * 47)) * 0.087 : high * -0.24)
+        for (index, wave) in waves.enumerated() {
+            wave.isHidden = !isRinging
+            guard isRinging else { continue }
+            let away = 104 + CGFloat(index / 2) * 20 + CGFloat((time * 60).truncatingRemainder(dividingBy: 20)), start: CGFloat = index % 2 == 0 ? -0.45 : .pi - 0.45
+            wave.alpha = 1 - (away - 104) / 40
+            wave.draw { $0.addArc(withCenter: .zero, radius: away, startAngle: start, endAngle: start + 0.9, clockwise: true) }
+        }
+    }
 
     override func closed() { super.closed(); game.sensors.watchProximity(false) }
 
     override func down(_ p: CGPoint) {
-        if p.distance(to: CGPoint(x: W / 2, y: below)) < 90 { phoneSign?.hop(40, 0.5) }
+        // Picked up with a finger, the handset falls back
+        if lifted == 0 && abs(p.x - W / 2) < 104 && p.y > ground - 128 && p.y < ground + 14 { lifted = 1 }
     }
 
     override func moved(_ motion: Motion, _ dt: Double) {
@@ -494,7 +583,8 @@ final class Level61: Level {
     }
 
     override func tick(_ dt: Double) {
-        waves.alpha = isRinging ? 1 : 0.15
+        lifted = max(0, lifted - dt / 0.7)
+        drawRinging()
         ring -= dt
         if ring <= 0 && isRinging && !game.sensors.isNear { ring = 0.12; tap(.heavy) }
         guard let first else {

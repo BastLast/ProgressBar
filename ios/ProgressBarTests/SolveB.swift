@@ -55,7 +55,7 @@ extension SolveTests {
             68: { self.popAll(); self.popAll(); self.wait(3) },
             70: {
                 // Lying across the column, then standing beside it
-                let level = self.level as! Level70, side = (level.W / 2 - level.well) / 1.5, piece = self.middle("piece")
+                let level = self.level as! Level70, side = (level.well - level.W / 2) / 2.5, piece = self.middle("piece")
                 self.drag([piece, self.at(level.well, piece.y + 40)]); self.wait(1.5)
                 self.press("piece"); self.wait(0.5)
                 let standing = self.middle("piece")

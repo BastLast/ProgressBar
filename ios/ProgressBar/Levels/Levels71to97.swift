@@ -181,7 +181,8 @@ final class Level73: Level {
 
 /// A USB plug never goes in the first time, nor the second: turn it once more, and it does.
 final class Level81: Level {
-    private let plug = Grip(), socket = UIView(), inner = UIView()
+    /// The key is a body 160 long, then its metal; it is held by the middle of both.
+    private let plug = Grip(), key = UIView(), socket = UIView(), inner = UIView()
     private var turns = 0, failed: [Int: Int] = [:]
     private var home: CGFloat = 0, stop: CGFloat = 0
     override var overflow: CGRect { socket.frame }
@@ -189,60 +190,119 @@ final class Level81: Level {
     override func build() {
         bar.isHidden = true
         let y = barY + 46, left = W * 0.52
-        socket.frame = CGRect(x: left, y: y - 45, width: barLeft + barWidth - left, height: 90)
-        socket.backgroundColor = paint.track
-        socket.layer.borderColor = paint.mid.cgColor
-        socket.layer.borderWidth = 5
-        socket.layer.cornerRadius = 22
-        socket.layer.maskedCorners = [.layerMaxXMinYCorner, .layerMaxXMaxYCorner]
-        socket.clipsToBounds = true
-        socket.isUserInteractionEnabled = false
-        inner.backgroundColor = paint.fill
-        inner.frame = CGRect(x: 0, y: 0, width: 0, height: 90)
-        socket.addSubview(inner)
-        addSubview(socket)
         plug.sized(226, 84).named("plug")
-        let body = UIView(frame: CGRect(x: 0, y: 0, width: 150, height: 84))
-        body.backgroundColor = paint.fill
-        body.layer.cornerRadius = 16
-        let metal = UIView(frame: CGRect(x: 150, y: 11, width: 76, height: 62))
+        key.frame = plug.bounds
+        key.isUserInteractionEnabled = false
+        plug.addSubview(key)
+        let metal = UIView(frame: CGRect(x: 154, y: 19, width: 72, height: 46)), body = UIView(frame: CGRect(x: 0, y: 6, width: 160, height: 72))
         metal.backgroundColor = paint.pale
-        metal.layer.borderColor = paint.ground.cgColor
-        metal.layer.borderWidth = 2
-        // Told apart by its holes and its mark, on one side only
-        for hole in [CGRect(x: 24, y: 12, width: 14, height: 14), CGRect(x: 24, y: 36, width: 14, height: 14)] {
-            let view = UIView(frame: hole)
+        metal.layer.cornerRadius = 4
+        for hole in [13, 35] as [CGFloat] {
+            let view = UIView().sized(11, 10).at(35, hole - 1)
             view.backgroundColor = paint.ground
             metal.addSubview(view)
         }
-        let mark = symbol("arrow.triangle.branch", 26, paint.onFill)
-        body.addSubview(mark)
-        mark.at(72, 42)
-        for part in [body, metal] { part.isUserInteractionEnabled = false; plug.addSubview(part) }
-        var depth = CATransform3DIdentity
-        depth.m34 = -1 / 700
-        plug.layer.sublayerTransform = depth
+        body.backgroundColor = paint.fill
+        body.layer.cornerRadius = 16
+        let ring = Shape(fill: paint.ground)
+        ring.draw { $0.append(UIBezierPath(ovalIn: CGRect(x: 12, y: 30, width: 12, height: 12))) }
+        body.addSubview(ring)
+        // Told apart by its sign on one side, by the seam of its metal and its ridges on the other
+        let sign = trident(), seam = UIView(frame: CGRect(x: 6, y: 22, width: 64, height: 2)), ridges = Shape(stroke: paint.onFill, width: 4)
+        seam.backgroundColor = paint.ground
+        ridges.draw { path in
+            for ridge in 0...3 {
+                path.move(to: CGPoint(x: 4 + ridge * 13, y: -16))
+                path.addLine(to: CGPoint(x: 4 + ridge * 13, y: 16))
+            }
+        }
+        metal.addSubview(seam)
+        for mark in [sign, ridges] { body.addSubview(mark); mark.at(80, 36) }
+        for part in [seam, ridges] { part.isHidden = true }
+        key.addSubview(metal)
+        key.addSubview(body)
         home = barLeft + 113
-        stop = left - 113 + 16
+        stop = left - 113
         add(plug, home, y)
+        // Over the key, which slides into it
+        drawSocket(CGRect(x: left + 14, y: y - 46, width: barLeft + barWidth - left - 14, height: 92))
         plug.isAccessibilityElement = true
         plug.accessibilityLabel = text("plug")
         plug.onMove = { [unowned self] centre, _ in
             self.plug.center.x = centre.x.clamped(self.home - 20, self.stop)
         }
         plug.onEnd = { [unowned self] centre, _, moved in
-            if moved { self.push(centre.x) } else { self.turn(body, metal, mark) }
+            if moved { self.push(centre.x) } else { self.turn([sign], [seam, ridges]) }
+        }
+        // After two failures the key fidgets, as if to ask for one more try
+        idle(key) { [unowned self] t in
+            let isBegging = self.failed.count == 2 && self.turns == self.failed.values.max() && !self.plug.isHeld && self.plug.isUserInteractionEnabled
+            return .init(rotationAngle: isBegging ? CGFloat(max(0, sin(t * 2.4) - 0.6) * sin(t * 42)) * 0.157 : 0)
         }
     }
 
-    private func turn(_ parts: UIView...) {
+    /// The sign of USB, around the middle of the body.
+    private func trident() -> Shape {
+        let branches = Shape(stroke: paint.onFill, width: 4), ends = Shape(fill: paint.onFill)
+        func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x, y: y) }
+        branches.shape.fillColor = nil
+        branches.draw { path in
+            for line in [[p(-26, 0), p(48, 0)], [p(-10, 0), p(4, -14), p(20, -14)], [p(4, 0), p(18, 14), p(30, 14)]] {
+                path.move(to: line[0])
+                line.dropFirst().forEach(path.addLine)
+            }
+        }
+        ends.draw { path in
+            path.append(UIBezierPath(ovalIn: CGRect(x: -35, y: -7, width: 14, height: 14)))
+            path.append(UIBezierPath(ovalIn: CGRect(x: 17, y: -19, width: 10, height: 10)))
+            path.append(UIBezierPath(rect: CGRect(x: 28, y: 9, width: 10, height: 10)))
+            path.move(to: p(46, -8))
+            path.addLine(to: p(60, 0))
+            path.addLine(to: p(46, 8))
+            path.close()
+        }
+        branches.addSubview(ends)
+        return branches
+    }
+
+    /// Round at its far end, with a mouth where the key goes in.
+    private func drawSocket(_ frame: CGRect) {
+        socket.frame = frame
+        socket.isUserInteractionEnabled = false
+        let wide = frame.width, high = frame.height, outline = UIBezierPath()
+        outline.move(to: CGPoint(x: 10, y: 0))
+        outline.addArc(withCenter: CGPoint(x: wide - 24, y: 24), radius: 24, startAngle: -.pi / 2, endAngle: 0, clockwise: true)
+        outline.addArc(withCenter: CGPoint(x: wide - 24, y: high - 24), radius: 24, startAngle: 0, endAngle: .pi / 2, clockwise: true)
+        outline.addArc(withCenter: CGPoint(x: 10, y: high - 10), radius: 10, startAngle: .pi / 2, endAngle: .pi, clockwise: true)
+        outline.addArc(withCenter: CGPoint(x: 10, y: 10), radius: 10, startAngle: .pi, endAngle: .pi * 1.5, clockwise: true)
+        outline.close()
+        let inside = UIView(frame: socket.bounds), mask = CAShapeLayer(), edge = Shape(stroke: paint.mid, width: 4)
+        mask.path = outline.cgPath
+        inside.layer.mask = mask
+        inside.backgroundColor = paint.track
+        inner.backgroundColor = paint.fill
+        inner.frame = CGRect(x: 0, y: 0, width: 0, height: high)
+        inside.addSubview(inner)
+        edge.shape.fillColor = nil
+        edge.draw { $0.append(outline) }
+        let mouth = UIView(frame: CGRect(x: -18, y: 10, width: 20, height: 72)), slit = UIView(frame: CGRect(x: 0, y: 11, width: 8, height: 50))
+        mouth.backgroundColor = paint.mid
+        mouth.layer.cornerRadius = 6
+        slit.backgroundColor = paint.ground
+        slit.layer.cornerRadius = 3
+        mouth.addSubview(slit)
+        for part in [inside, edge, mouth] { socket.addSubview(part) }
+        addSubview(socket)
+    }
+
+    private func turn(_ front: [UIView], _ back: [UIView]) {
         turns += 1
         tap()
         UIView.animate(withDuration: 0.15, delay: 0, options: .curveEaseIn, animations: {
             self.plug.transform = .init(scaleX: 1, y: 0.05)
         }, completion: { _ in
-            parts[2].isHidden = self.turns % 2 == 1
-            parts[1].subviews.forEach { $0.isHidden = self.turns % 2 == 1 }
+            front.forEach { $0.isHidden = self.turns % 2 == 1 }
+            back.forEach { $0.isHidden = self.turns % 2 == 0 }
             UIView.animate(withDuration: 0.15) { self.plug.transform = .identity }
         })
     }
@@ -260,7 +320,7 @@ final class Level81: Level {
         plug.isUserInteractionEnabled = false
         tap(.heavy)
         UIView.animate(withDuration: 0.35) {
-            self.plug.center.x = self.stop + 62
+            self.plug.center.x = self.stop + 66
             self.inner.frame.size.width = self.socket.bounds.width
         }
         after(0.4) { [unowned self] in self.filled = 100 }
@@ -390,66 +450,135 @@ final class Level90: SwipeLevel {
 
 /// The bar is a knotted lace: pulling on a loop tightens it, pulling on an end undoes it.
 final class Level91: Level {
-    private let lace = Shape(), knot = Shape()
-    private var tight: CGFloat = 0, free: CGFloat = 0, isOpen = false
-    private var from: (point: CGPoint, end: Bool)?
-    private var middle: CGFloat { barY + 66 }
-    private var low: CGFloat { barY + 150 }
+    private enum Part { case leftEnd, rightEnd, leftLoop, rightLoop }
+
+    private let bow = UIView(), knot = Shape(), folds = Shape(), strain = Shape()
+    /// The ends then the loops, from the left: each is edged with the ground, to tell what passes over from what passes under.
+    private var laces: [(edge: Shape, inside: Shape)] = [], tips: [Shape] = []
+    private var tight: CGFloat = 0, drawnTight: CGFloat = 0, squeeze: CGFloat = 0, free: CGFloat = 0, isOpen = false
+    private var held: Part?, from = CGPoint.zero, pull = CGPoint.zero
+    private var middle: CGFloat { barY + 92 }
+    private var low: CGFloat { barY + 152 }
+    /// How far the ends are from the knot, on each side.
+    private let far: CGFloat = 205
     override var overflow: CGRect { bar.frame }
 
     override func build() {
         bar.isHidden = true
-        lace.shape.strokeColor = paint.fill.cgColor
-        lace.shape.fillColor = nil
+        bow.isUserInteractionEnabled = false
+        add(bow, 0, 0)
+        for index in 0..<4 {
+            let edge = Shape(stroke: paint.ground, width: 23), inside = Shape(stroke: paint.fill, width: 16)
+            for lace in [edge, inside] { lace.shape.fillColor = nil; bow.addSubview(lace) }
+            laces.append((edge, inside))
+            guard index < 2 else { continue }
+            // The hard tip of a lace
+            let tip = Shape(fill: paint.onFill)
+            tip.draw { $0.append(UIBezierPath(ovalIn: CGRect(x: -5, y: -5, width: 10, height: 10))) }
+            tips.append(tip)
+            bow.addSubview(tip)
+        }
         knot.shape.fillColor = paint.fill.cgColor
         knot.shape.strokeColor = paint.ground.cgColor
-        knot.shape.lineWidth = 3
-        add(lace, 0, 0)
-        add(knot, 0, 0)
+        knot.shape.lineWidth = 4
+        folds.shape.strokeColor = paint.onFill.cgColor
+        folds.shape.lineWidth = 2.5
+        strain.shape.strokeColor = paint.ink.cgColor
+        strain.shape.lineWidth = 4
+        for part in [knot, folds, strain] { bow.addSubview(part) }
         lay()
     }
 
     override func down(_ p: CGPoint) {
-        let ends = [CGPoint(x: W / 2 - 210, y: low), CGPoint(x: W / 2 + 210, y: low)]
-        if ends.contains(where: { $0.distance(to: p) < 84 }) { from = (p, true) } else { from = p.distance(to: CGPoint(x: W / 2, y: middle)) < 190 ? (p, false) : nil }
+        let isLeft = p.x < W / 2
+        from = p
+        if p.distance(to: CGPoint(x: W / 2 + (isLeft ? -far : far), y: low)) < 84 {
+            held = isLeft ? .leftEnd : .rightEnd
+        } else {
+            held = p.y > barY - 40 && p.distance(to: CGPoint(x: W / 2, y: middle)) < 225 ? (isLeft ? .leftLoop : .rightLoop) : nil
+        }
     }
 
     override func move(_ p: CGPoint) {
-        guard let from, !isOpen else { return }
-        let far = p.distance(to: from.point)
-        if from.end && far > 60 { isOpen = true; tap(.medium) }
-        if !from.end && far > 40 {
+        guard let held, !isOpen else { return }
+        let isEnd = held == .leftEnd || held == .rightEnd, length = p.distance(to: from)
+        pull = p - from
+        if isEnd && length > 60 { isOpen = true; tap(.medium) }
+        if !isEnd && length > 40 {
             tight = min(1, tight + 0.34)
-            self.from = nil
-            shake(knot)
-            lace.shakeSideways(6)
+            squeeze = 1
+            self.held = nil
+            shake(bow)
         }
     }
 
-    override func up(_ p: CGPoint) { from = nil }
+    override func up(_ p: CGPoint) { held = nil }
 
     override func tick(_ dt: Double) {
+        drawnTight += (tight - drawnTight) * CGFloat(1 - exp(-dt * 14))
+        squeeze = max(0, squeeze - CGFloat(dt) * 2.5)
         if isOpen { free = min(1, free + CGFloat(dt) * 2.4) }
+        // What was pulled springs back
+        if held == nil || isOpen { let left = CGFloat(exp(-dt * 16)); pull = CGPoint(x: pull.x * left, y: pull.y * left) }
         lay()
-        if free == 1 { bar.isHidden = false; bar.set(100, animated: false); lace.isHidden = true; knot.isHidden = true; filled = 100 }
+        if free == 1 { bar.isHidden = false; bar.set(100, animated: false); bow.isHidden = true; filled = 100 }
     }
 
+    /// How far this part is drawn after the finger.
+    private func pulled(_ part: Part, _ share: CGFloat) -> CGPoint { held == part ? CGPoint(x: pull.x * share, y: pull.y * share) : .zero }
+
     private func lay() {
-        let q = 1 - free, wide = 150 * q * (1 - tight * 0.45), high = 95 * q * (1 - tight * 0.3)
-        let y = middle + (barY - middle) * free, sway = CGFloat(sin(time * 3)) * 6 * q, c = W / 2
-        let reach = 210 + (barWidth / 2 - 8 - 210) * free, end = low + (barY - low) * free, bend = middle + 40 + (barY - middle - 40) * free
-        lace.shape.lineWidth = 13 + free * 3
-        lace.draw { path in
-            path.move(to: CGPoint(x: c - reach, y: end + sway))
-            path.addQuadCurve(to: CGPoint(x: c, y: y), controlPoint: CGPoint(x: c - 90 - 60 * self.free, y: bend))
-            path.addCurve(to: CGPoint(x: c, y: y), controlPoint1: CGPoint(x: c - wide, y: y - high * 1.6), controlPoint2: CGPoint(x: c - wide * 1.7, y: y + high * 0.5))
-            path.addCurve(to: CGPoint(x: c, y: y), controlPoint1: CGPoint(x: c + wide * 1.7, y: y + high * 0.5), controlPoint2: CGPoint(x: c + wide, y: y - high * 1.6))
-            path.addQuadCurve(to: CGPoint(x: c + reach, y: end - sway), controlPoint: CGPoint(x: c + 90 + 60 * self.free, y: bend))
+        let tied = 1 - free * free * (3 - 2 * free), straight = 1 - tied, reach = barWidth / 2
+        let c = W / 2 + sin(squeeze * 25) * squeeze * 4 * tied, y = barY + (middle - barY) * tied
+        let long = (1 - drawnTight * 0.42) * tied, high = (1 - drawnTight * 0.3) * tied, breath = CGFloat(sin(time * 1.6)) * 2
+        for (index, side) in [-1, 1].enumerated() as EnumeratedSequence<[CGFloat]> {
+            func p(_ x: CGFloat, _ below: CGFloat, _ by: CGPoint = .zero) -> CGPoint { CGPoint(x: c + side * x + by.x, y: y + below + by.y) }
+            let drawn = pulled(index == 0 ? .leftEnd : .rightEnd, 0.8)
+            let wag = CGFloat(sin(time * 3 + Double(side))) * 5 * tied
+            let end = CGPoint(x: W / 2 + side * (far * tied + (reach - 8) * straight) + drawn.x, y: barY + (low - barY) * tied + wag + drawn.y)
+            draw(index, tied) { path in
+                path.move(to: p(0, 0))
+                path.addCurve(to: end, controlPoint1: p(30 + 100 * straight, 52 * tied), controlPoint2: p(self.far * 0.55 * tied + reach * 0.6 * straight, 104 * tied))
+            }
+            tips[index].center = end
+            tips[index].alpha = tied
+            let by = pulled(index == 0 ? .leftLoop : .rightLoop, 0.7)
+            draw(index + 2, tied) { path in
+                path.move(to: p(0, 0))
+                path.addCurve(to: p(206 * long, -26 * high, by), controlPoint1: p(70 * long, -112 * high), controlPoint2: p(236 * long, -118 * high + breath, by))
+                path.addCurve(to: p(0, 0), controlPoint1: p(186 * long, 38 * high, by), controlPoint2: p(80 * long, 26 * high))
+            }
         }
-        let size = (40 - tight * 12) * q
-        knot.draw { path in
-            guard size > 2 else { return }
-            path.append(UIBezierPath(roundedRect: CGRect(x: c - size / 2, y: y - size / 2, width: size, height: size), cornerRadius: 8))
+        drawKnot(CGPoint(x: c, y: y), tied)
+    }
+
+    private func draw(_ index: Int, _ tied: CGFloat, _ build: (UIBezierPath) -> Void) {
+        laces[index].edge.draw(build)
+        laces[index].edge.isHidden = tied < 0.05
+        laces[index].inside.draw(build)
+    }
+
+    private func drawKnot(_ at: CGPoint, _ tied: CGFloat) {
+        let wide = (24 - drawnTight * 7) * tied, high = (21 - drawnTight * 6) * tied
+        for part in [knot, folds, strain] { part.isHidden = tied < 0.05; part.center = at }
+        // Its edge is half inside
+        knot.draw { $0.append(UIBezierPath(roundedRect: CGRect(x: -wide - 2, y: -high - 2, width: wide * 2 + 4, height: high * 2 + 4), cornerRadius: min(14, high * 0.75))) }
+        // Closer together when it is tight
+        folds.draw { path in
+            for fold in [-0.36, 0.36] as [CGFloat] {
+                path.move(to: CGPoint(x: fold * wide - 2, y: -high * 0.55))
+                path.addLine(to: CGPoint(x: fold * wide + 2, y: high * 0.55))
+            }
+        }
+        strain.alpha = squeeze
+        strain.draw { path in
+            for side in [-1, 1] as [CGFloat] {
+                for line in [-1, 0, 1] as [CGFloat] {
+                    let start = wide + 14 + (1 - self.squeeze) * 12
+                    path.move(to: CGPoint(x: line * 14, y: side * start))
+                    path.addLine(to: CGPoint(x: line * 20, y: side * (start + 10)))
+                }
+            }
         }
     }
 }

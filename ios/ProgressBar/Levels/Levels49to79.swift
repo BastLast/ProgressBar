@@ -618,48 +618,66 @@ final class Level68: Level {
 /// The bar is the piece that the bricks were waiting for.
 final class Level70: Level {
     private enum State { case hovering, falling, down }
-    private static let gap = 3
-    private let piece = Grip()
+    private static let gap = 7
+    /// Seconds the full rows light up, then between two rows, between two bricks, and in the air.
+    private static let flash = 0.22, betweenRows = 0.17, betweenBricks = 0.012, flight = 0.28
+    private let piece = Grip(), landing = Shape()
+    /// By rows from the top. Those of the empty column only show once the piece is there.
     private var bricks: [[UIView]] = []
-    private var side: CGFloat = 34, state = State.hovering, isUp = false
+    private var side: CGFloat = 32, state = State.hovering, isUp = false
     private var x: CGFloat = 0, y: CGFloat = 0, goal = CGPoint.zero, start = CGPoint.zero
     private var angle: CGFloat = 0, spin: CGFloat = 0, squash: CGFloat = 0, spring: CGFloat = 0, speed: CGFloat = 0
+    private var cleared: Double?, rows = 0
 
     private var left: CGFloat { W / 2 - side * 5 }
-    private var ground: CGFloat { H - 28 }
+    private var ground: CGFloat { barY + side * 5.56 }
     private var top: CGFloat { ground - side * 4 }
-    private var above: CGFloat { top - side * 2 - 14 }
+    private var above: CGFloat { barY - side * 1.375 }
     /// The middle of the empty column.
     var well: CGFloat { left + (CGFloat(Level70.gap) + 0.5) * side }
-
-    override var overflow: CGRect { piece.convert(bar.frame, to: self) }
+    /// Where the piece would stop if it was let go.
+    private var rest: CGFloat { isUp ? (goal.x == well ? ground : top) - side * 2 : top - side / 2 }
 
     override func build() {
-        side = ((H - 60) / 10).clamped(34, 42)
-        number.font = Fonts.heavy(72)
-        number.fit().at((48 + left) / 2, H * 0.42)
-        let walls = Shape(stroke: paint.line, width: 4)
+        side = (H * 0.08).clamped(32, 42)
+        number.at(barLeft + number.bounds.width / 2, barY / 2 + 2)
+        // The piece is the bar: that of every level only comes back to be filled
+        bar.alpha = 0
+        let walls = Shape(stroke: paint.ink.over(paint.ground, 0.45), width: 4)
         walls.draw { path in
-            path.move(to: CGPoint(x: self.left - 5, y: self.top - 16))
-            path.addLine(to: CGPoint(x: self.left - 5, y: self.ground + 4))
-            path.addLine(to: CGPoint(x: self.left + self.side * 10 + 5, y: self.ground + 4))
-            path.addLine(to: CGPoint(x: self.left + self.side * 10 + 5, y: self.top - 16))
+            path.move(to: CGPoint(x: self.left - 5, y: self.top - 34))
+            path.addLine(to: CGPoint(x: self.left - 5, y: self.ground + 5))
+            path.addLine(to: CGPoint(x: self.left + self.side * 10 + 5, y: self.ground + 5))
+            path.addLine(to: CGPoint(x: self.left + self.side * 10 + 5, y: self.top - 34))
         }
         addSubview(walls)
         bricks = (0..<4).map { row in
-            (0..<10).filter { $0 != Level70.gap }.map { column in
-                let brick = UIView().sized(side - 4, side - 4)
+            (0..<10).map { column in
+                let brick = UIView().sized(side - 3, side - 3), home = home(row, column)
                 brick.isUserInteractionEnabled = false
-                brick.backgroundColor = paint.mid
-                brick.layer.cornerRadius = 6
-                return add(brick, left + (CGFloat(column) + 0.5) * side, ground - (CGFloat(row) + 0.5) * side)
+                brick.isHidden = column == Level70.gap
+                brick.backgroundColor = paint.ink.over(paint.ground, 0.38)
+                brick.layer.cornerRadius = 5
+                return add(brick, home.x, home.y)
             }
         }
+        landing.shape.fillColor = nil
+        landing.shape.strokeColor = paint.ink.over(paint.ground, 0.8).cgColor
+        landing.shape.lineWidth = 2.5
+        landing.shape.lineDashPattern = [7, 7]
+        add(landing, 0, 0)
         piece.sized(side * 4 + 24, 68).named("piece")
-        piece.addSubview(bar)
-        bar.sized(side * 4 - 4, side - 4).at(piece.bounds.midX, piece.bounds.midY)
-        bar.layer.borderColor = paint.ink.cgColor
-        bar.layer.borderWidth = 3
+        piece.isAccessibilityElement = true
+        piece.accessibilityValue = bar.accessibilityValue
+        // Edged with the ground, to stand out from the bricks where both have one colour
+        for (color, edge) in [(paint.ground, 1.5), (paint.fill, -1.5)] as [(UIColor, CGFloat)] {
+            let block = UIView().sized(side * 4 + edge * 2, side + edge * 2)
+            block.backgroundColor = color
+            block.layer.cornerRadius = block.bounds.height / 2
+            block.isUserInteractionEnabled = false
+            piece.addSubview(block)
+            block.at(piece.bounds.midX, piece.bounds.midY)
+        }
         goal = CGPoint(x: column(W / 2), y: above)
         x = goal.x
         y = goal.y
@@ -673,6 +691,8 @@ final class Level70: Level {
         }
     }
 
+    private func home(_ row: Int, _ column: Int) -> CGPoint { CGPoint(x: left + (CGFloat(column) + 0.5) * side, y: top + (CGFloat(row) + 0.5) * side) }
+
     /// The middle of the columns that the piece would take there.
     private func column(_ x: CGFloat) -> CGFloat {
         let half: CGFloat = isUp ? 0.5 : 2
@@ -681,7 +701,8 @@ final class Level70: Level {
 
     private func turn() {
         isUp.toggle()
-        goal = CGPoint(x: column(x), y: above)
+        // Between two columns, always the one on the right
+        goal = CGPoint(x: column(goal.x + 1), y: above)
         Sounds.shared.play(.press)
         tap(.medium)
     }
@@ -706,6 +727,7 @@ final class Level70: Level {
     override func down(_ p: CGPoint) { if state == .hovering { spin -= 4 } }
 
     override func tick(_ dt: Double) {
+        if let cleared { clear(time - cleared); return }
         for _ in 0..<3 {
             let step = CGFloat(dt / 3)
             switch state {
@@ -717,8 +739,7 @@ final class Level70: Level {
             case .falling:
                 speed += 5200 * step
                 y += speed * step
-                let end = isUp ? (x == well ? ground : top) - side * 2 : top - side / 2
-                if y >= end { y = end; land() }
+                if y >= rest { y = rest; land() }
             case .down: break
             }
             spring += -squash * 1100 * step - spring * 24 * step
@@ -729,6 +750,15 @@ final class Level70: Level {
         let bob = state == .hovering && !piece.isHeld ? CGFloat(sin(time * 2.6)) * 3 : 0
         piece.center = CGPoint(x: x, y: y + bob + squash * side * (isUp ? 2 : 0.5))
         piece.transform = CGAffineTransform(rotationAngle: angle + lift).concatenating(.init(scaleX: 1 + squash * 0.5, y: 1 - squash))
+        showLanding()
+    }
+
+    private func showLanding() {
+        landing.isHidden = !piece.isHeld || state != .hovering
+        guard !landing.isHidden else { return }
+        let half = CGSize(width: side * (isUp ? 0.5 : 2) - 3, height: side * (isUp ? 2 : 0.5) - 3)
+        landing.shape.lineDashPhase = -CGFloat(time * 20)
+        landing.draw { $0.append(UIBezierPath(roundedRect: CGRect(x: self.goal.x - half.width, y: self.rest - half.height, width: half.width * 2, height: half.height * 2), cornerRadius: 8)) }
     }
 
     private func land() {
@@ -743,37 +773,34 @@ final class Level70: Level {
             }
             return
         }
-        spring = 11
         tap(.heavy)
-        piece.isUserInteractionEnabled = false
-        bricks.joined().forEach { $0.hop(5, 0.2) }
-        for row in 0..<4 {
-            after(0.2 + Double(row) * 0.17) { [unowned self] in
-                for brick in self.bricks[row] { brick.backgroundColor = self.paint.ink; brick.transform = .init(scaleX: 1.12, y: 1.12) }
-            }
-            after(0.28 + Double(row) * 0.17) { [unowned self] in
-                self.bricks[row].forEach(self.fling)
-                self.tap(.medium)
-                self.number.beat(1.08, 0.14)
-                self.filled = Double(row + 1) * 25
-            }
-        }
+        cleared = time
+        // It breaks into the bricks that were missing
+        piece.isHidden = true
+        landing.isHidden = true
+        for brick in bricks.joined() { brick.isHidden = false; brick.backgroundColor = paint.fill }
+        UIView.animate(withDuration: 0.2) { self.bar.alpha = 1 }
     }
 
-    /// Thrown up and away from the bar, by an animation: the last row still flies once the level is won.
-    private func fling(_ brick: UIView) {
-        let from = brick.center, away = (from.x - well) * .random(in: 0.7...1.5), path = UIBezierPath()
-        path.move(to: from)
-        path.addQuadCurve(to: CGPoint(x: from.x + away, y: H + 60), controlPoint: CGPoint(x: from.x + away * 0.4, y: from.y - .random(in: 160...340)))
-        let flight = CAKeyframeAnimation(keyPath: "position"), roll = CABasicAnimation(keyPath: "transform.rotation"), both = CAAnimationGroup()
-        flight.path = path.cgPath
-        flight.calculationMode = .paced
-        roll.fromValue = 0
-        roll.toValue = CGFloat.random(in: -7...7)
-        both.animations = [flight, roll]
-        both.duration = .random(in: 0.55...0.75)
-        brick.layer.add(both, forKey: "fling")
-        brick.center = CGPoint(x: from.x + away, y: H + 60)
+    /// The full rows light up together, then leave for the bar from the top, the nearest to its start first.
+    private func clear(_ since: Double) {
+        let swell = 1 + 0.14 * CGFloat(sin(min(1, since / Level70.flash) * .pi))
+        for (row, line) in bricks.enumerated() {
+            for (column, brick) in line.enumerated() {
+                let begun = Level70.flash + Double(row) * Level70.betweenRows + Double(column) * Level70.betweenBricks
+                let share = CGFloat(max(0, (since - begun) / Level70.flight)), way = share * share, from = home(row, column)
+                let end = barLeft + barWidth * (CGFloat(row) + (CGFloat(column) + 0.5) / 10) / 4
+                brick.isHidden = share >= 1
+                brick.center = CGPoint(x: from.x + (end - from.x) * way, y: from.y + (barY - from.y) * way)
+                brick.transform = CGAffineTransform(scaleX: swell, y: swell).scaledBy(x: 1 - way * 0.55, y: 1 - way * 0.55)
+            }
+        }
+        let arrived = bricks.filter { $0.allSatisfy(\.isHidden) }.count
+        guard arrived > rows else { return }
+        rows = arrived
+        tap(.medium)
+        number.beat(1.08, 0.14)
+        filled = Double(rows) * 25
     }
 }
 
@@ -866,56 +893,57 @@ final class Level75: Level {
 
 /// The third padlock with a code has none: it was never closed.
 final class Level76: Level {
-    private static let half: CGFloat = 58
+    /// From the middle of the shackle to each of its legs.
+    private static let leg: CGFloat = 58
     private let shackle = Shape(), grip = Grip(), lock = UIView()
     private var values = [0, 0, 0, 0]
     private var from = CGPoint.zero, open: CGFloat = 0, lean: CGFloat = 0, kick = 0.0, isOpen = false
-    private var top: CGFloat = 0
 
     override func build() {
-        bar.center.y = min(barY, H - 244)
-        number.center.y = bar.center.y / 2 + 2
-        top = bar.center.y + (H - bar.center.y - 192) / 2 + 4
-        let half = Level76.half
+        // Higher than usual, for a padlock this large
+        bar.center.y = (H * 0.26).rounded()
+        number.font = Fonts.heavy(64)
+        number.fit().at(W / 2, bar.center.y / 2 + 4)
+        let leg = Level76.leg, middle = bar.center.y + 186 + (H - 400) * 0.35, top = middle - 49
         shackle.shape.fillColor = nil
-        shackle.shape.strokeColor = paint.mid.cgColor
+        shackle.shape.strokeColor = paint.ink.cgColor
         shackle.shape.lineWidth = 20
-        // One leg goes into the body, the other stops short of it: the day is seen between them
+        shackle.shape.lineCap = .butt
+        // It turns around the leg that goes into the body. The other one stops short of it: the day is seen between them
         shackle.draw { path in
-            path.move(to: CGPoint(x: 0, y: 66))
-            path.addLine(to: .zero)
-            path.addArc(withCenter: CGPoint(x: half, y: 0), radius: half, startAngle: .pi, endAngle: 0, clockwise: true)
-            path.addLine(to: CGPoint(x: half * 2, y: 12))
+            path.move(to: CGPoint(x: 0, y: 49))
+            path.addLine(to: CGPoint(x: 0, y: -39))
+            path.addArc(withCenter: CGPoint(x: leg, y: -39), radius: leg, startAngle: .pi, endAngle: 0, clockwise: true)
+            path.addLine(to: CGPoint(x: leg * 2, y: -21))
         }
-        add(shackle, W / 2 - half, top + 68)
-        add(lock.sized(330, 84), W / 2, top + 150)
-        lock.backgroundColor = paint.track
-        lock.layer.borderColor = paint.mid.cgColor
-        lock.layer.borderWidth = 4
-        lock.layer.cornerRadius = 20
+        add(shackle, W / 2 - leg, top)
+        add(lock.sized(330, 98), W / 2, middle)
+        lock.backgroundColor = paint.fill
+        lock.layer.cornerRadius = 26
         let hole = Shape(fill: paint.ground)
-        hole.draw { $0.append(UIBezierPath(roundedRect: CGRect(x: -14, y: -1, width: 28, height: 9), byRoundingCorners: [.bottomLeft, .bottomRight], cornerRadii: CGSize(width: 7, height: 7))) }
+        hole.draw { $0.append(UIBezierPath(roundedRect: CGRect(x: -15, y: -1, width: 30, height: 10), byRoundingCorners: [.bottomLeft, .bottomRight], cornerRadii: CGSize(width: 7, height: 7))) }
         lock.addSubview(hole)
-        hole.at(165 + half, 0)
+        hole.at(165 + leg, 0)
         for index in values.indices {
-            let digit = Key("0", paint, size: 36).named("digit\(index)")
-            digit.sized(62, 60)
-            digit.backgroundColor = paint.ground
-            digit.label.textColor = paint.ink
-            digit.layer.borderColor = paint.ink.cgColor
-            digit.layer.borderWidth = 2
-            digit.layer.cornerRadius = 14
+            let digit = wheel().named("digit\(index)"), before = Text("0", Fonts.heavy(40), paint.ink).fit()
+            // The digit that leaves while the next one rolls in
+            before.alpha = 0
+            digit.addSubview(before)
+            before.at(31, 34)
             digit.onPress = { [unowned self, unowned digit] in
+                before.set(digit.title)
+                before.fit()
                 self.values[index] = (self.values[index] + 1) % 10
                 digit.title = String(self.values[index])
-                digit.label.hop(-14, 0.2)
+                self.roll(digit.label, from: 64, to: 0)
+                self.roll(before, from: 0, to: -64)
                 self.kick = 1
             }
             lock.addSubview(digit)
-            digit.at(165 + (CGFloat(index) - 1.5) * 76, 44)
+            digit.at(165 + (CGFloat(index) - 1.5) * 76, 49)
         }
-        grip.sized(230, 112).named("shackle")
-        add(grip, W / 2, top + 50)
+        grip.sized(216, 128).named("shackle")
+        add(grip, W / 2, top - 64)
         grip.onStart = { [unowned self] in self.from = $0 }
         grip.onMove = { [unowned self] _, finger in self.pull(finger - self.from) }
         grip.onEnd = { [unowned self] _, _, moved in
@@ -924,6 +952,29 @@ final class Level76: Level {
             // Pushed in, it does not hold
             if self.open < -0.3 { self.kick = 1.6; self.tap(.medium); Sounds.shared.play(.click) }
         }
+    }
+
+    private func wheel() -> Key {
+        let digit = Key("0", paint, size: 40)
+        digit.sized(62, 68)
+        digit.backgroundColor = paint.ground
+        digit.label.textColor = paint.ink
+        digit.layer.borderColor = paint.ink.cgColor
+        digit.layer.borderWidth = 3
+        digit.layer.cornerRadius = 15
+        digit.clipsToBounds = true
+        return digit
+    }
+
+    private func roll(_ label: Text, from: CGFloat, to: CGFloat) {
+        let roll = CABasicAnimation(keyPath: "transform.translation.y"), show = CABasicAnimation(keyPath: "opacity"), both = CAAnimationGroup()
+        roll.fromValue = from
+        roll.toValue = to
+        show.fromValue = 1
+        show.toValue = 1
+        both.animations = [roll, show]
+        both.duration = 0.14
+        label.layer.add(both, forKey: "roll")
     }
 
     private func pull(_ by: CGPoint) {
@@ -947,10 +998,11 @@ final class Level76: Level {
             open -= open * CGFloat(min(1, dt * 18))
             lean -= lean * CGFloat(min(1, dt * 18))
         }
+        // Left alone, it sways on its only leg
         let isFree = !grip.isHeld && !isOpen
-        let float = (isFree ? max(0, sin(time * 1.8)) * 5 : 0) + abs(sin(time * 24)) * kick * 8
-        let turn = max(0, open - 1) * -0.55 + (isOpen ? 0 : lean + CGFloat(sin(time * 31) * kick) * 0.03)
-        shackle.transform = CGAffineTransform(translationX: 0, y: min(1, open) * -38 - CGFloat(float)).rotated(by: turn)
+        let sway = isFree ? max(0, sin(time * 1.8)) * 0.028 + sin(time * 26) * kick * 0.052 : 0, rattle = isFree ? abs(sin(time * 24)) * kick * 5 : 0
+        let turn = max(0, open - 1) * -0.55 + (isOpen ? 0 : lean) - CGFloat(sway)
+        shackle.transform = CGAffineTransform(translationX: 0, y: min(1, open) * -26 - CGFloat(rattle)).rotated(by: turn)
     }
 }
 
