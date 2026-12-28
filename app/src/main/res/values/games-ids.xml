@@ -7,23 +7,23 @@
 <resources>
     <string name="app_id" translatable="false">656281208407</string>
 
-    <string name="achievement_first_drop" translatable="false"></string>
-    <string name="achievement_a_handful" translatable="false"></string>
-    <string name="achievement_on_the_rise" translatable="false"></string>
-    <string name="achievement_a_little_nudge" translatable="false"></string>
-    <string name="achievement_change_of_outfit" translatable="false"></string>
-    <string name="achievement_a_quarter_full" translatable="false"></string>
-    <string name="achievement_half_full" translatable="false"></string>
-    <string name="achievement_full_to_the_brim" translatable="false"></string>
-    <string name="achievement_no_safety_net" translatable="false"></string>
-    <string name="achievement_high_wire" translatable="false"></string>
-    <string name="achievement_against_the_clock" translatable="false"></string>
-    <string name="achievement_stubborn" translatable="false"></string>
-    <string name="achievement_rematch" translatable="false"></string>
-    <string name="achievement_practice_makes_perfect" translatable="false"></string>
-    <string name="achievement_just_for_fun" translatable="false"></string>
-    <string name="achievement_cool_head" translatable="false"></string>
-    <string name="achievement_steady_hand" translatable="false"></string>
-    <string name="achievement_purr" translatable="false"></string>
-    <string name="achievement_in_good_company" translatable="false"></string>
+    <string name="achievement_first_drop" translatable="false">CgkI14yi64wTEAIQCg</string>
+    <string name="achievement_a_handful" translatable="false">CgkI14yi64wTEAIQBA</string>
+    <string name="achievement_on_the_rise" translatable="false">CgkI14yi64wTEAIQEg</string>
+    <string name="achievement_a_little_nudge" translatable="false">CgkI14yi64wTEAIQBQ</string>
+    <string name="achievement_change_of_outfit" translatable="false">CgkI14yi64wTEAIQDg</string>
+    <string name="achievement_a_quarter_full" translatable="false">CgkI14yi64wTEAIQBg</string>
+    <string name="achievement_half_full" translatable="false">CgkI14yi64wTEAIQEA</string>
+    <string name="achievement_full_to_the_brim" translatable="false">CgkI14yi64wTEAIQEw</string>
+    <string name="achievement_no_safety_net" translatable="false">CgkI14yi64wTEAIQCw</string>
+    <string name="achievement_high_wire" translatable="false">CgkI14yi64wTEAIQAQ</string>
+    <string name="achievement_against_the_clock" translatable="false">CgkI14yi64wTEAIQAw</string>
+    <string name="achievement_stubborn" translatable="false">CgkI14yi64wTEAIQEQ</string>
+    <string name="achievement_rematch" translatable="false">CgkI14yi64wTEAIQDA</string>
+    <string name="achievement_practice_makes_perfect" translatable="false">CgkI14yi64wTEAIQBw</string>
+    <string name="achievement_just_for_fun" translatable="false">CgkI14yi64wTEAIQDQ</string>
+    <string name="achievement_cool_head" translatable="false">CgkI14yi64wTEAIQDw</string>
+    <string name="achievement_steady_hand" translatable="false">CgkI14yi64wTEAIQCA</string>
+    <string name="achievement_purr" translatable="false">CgkI14yi64wTEAIQAg</string>
+    <string name="achievement_in_good_company" translatable="false">CgkI14yi64wTEAIQCQ</string>
 </resources>
