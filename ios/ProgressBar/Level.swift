@@ -59,6 +59,12 @@ class Level: Screen {
     func loudness(of sound: Sounds.Name) -> Float { 1 }
     /// Which text tells the clue of this rank, from 1.
     func hint(_ rank: Int) -> String { "hint_\(birth)_\(rank)" }
+    /// How long someone searches before being offered a clue.
+    var patience: Double { 30 }
+    /// Whether reading a clue is help: not where asking for it is the level.
+    var isClueHelp: Bool { true }
+    /// How long the win lasts before the next level.
+    var ending: Double { 0.56 }
     /// What covers the screen once the level is won: the bar, unless it is hidden.
     var overflow: CGRect { bar.frame }
 
@@ -133,14 +139,14 @@ class Level: Screen {
     /// A slow movement of a view, to hint at the gesture.
     func idle(_ view: UIView, _ move: @escaping (Double) -> CGAffineTransform) { idles.append((view, move)) }
 
-    private var ending = 0.0
+    private var wonFor = 0.0
     private var step = 0
 
     override func advance(_ dt: Double) {
         if isWon {
-            ending += dt
-            if step == 0 && ending >= 0.26 { step = 1; overflowScreen() }
-            if step == 1 && ending >= 0.56 { step = 2; game.play(game.progress.afterWinning(birth, isFirst: isFirstWin), from: paint.fill) }
+            wonFor += dt
+            if step == 0 && wonFor >= 0.26 { step = 1; overflowScreen() }
+            if step == 1 && wonFor >= ending { step = 2; game.play(game.progress.afterWinning(birth, isFirst: isFirstWin), from: paint.fill) }
             return
         }
         if watchSearch(dt) || question != nil { return }
@@ -150,7 +156,7 @@ class Level: Screen {
         waiting.removeAll { $0.at <= time }
         for one in due where !isWon { one.action() }
         if !isWon { tick(dt) }
-        if time > 30 && helpSign == nil && !isWon { offerHelp() }
+        if time > patience && helpSign == nil && !isWon { offerHelp() }
     }
 
     // MARK: Coming and going
@@ -217,7 +223,7 @@ class Level: Screen {
         Sounds.shared.play(.win)
         // Then the token comes back
         if game.progress.skipped[birth] == .token { DispatchQueue.main.asyncAfter(deadline: .now() + 0.55) { Sounds.shared.play(.token) } }
-        game.achievements.win(birth, hinted: rank > 0, searched: game.progress.searched(birth))
+        game.achievements.win(birth, hinted: isClueHelp && rank > 0, searched: game.progress.searched(birth))
         isFirstWin = !game.progress.won.contains(birth)
         game.progress.win(birth)
         tap(.heavy)
@@ -225,7 +231,8 @@ class Level: Screen {
         number.beat(1.15, 0.26)
     }
 
-    private func overflowScreen() {
+    /// The bar covers the screen, by the curtain or as the level draws it.
+    func overflowScreen() {
         curtain.backgroundColor = paint.fill
         curtain.frame = overflow
         curtain.layer.cornerRadius = 8
@@ -301,9 +308,10 @@ class Level: Screen {
         UIView.animate(withDuration: 0.32, delay: 0, options: .allowUserInteraction) { sign.alpha = 1 }
     }
 
-    private func help() {
+    /// Shows the next clue.
+    func help() {
         rank += 1
-        game.achievements.readHint()
+        if isClueHelp { game.achievements.readHint() }
         Sounds.shared.play(.hint)
         clues?.removeFromSuperview()
         helpSign?.isHidden = true

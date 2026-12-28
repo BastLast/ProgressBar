@@ -4,14 +4,14 @@ import XCTest
 /// Plays every level, with a hand and a phone that are not real but go through the same code: its own clock, so
 /// that the sixty of them take a few seconds.
 final class SolveTests: XCTestCase {
-    private var window: GameWindow!
-    private var game: Game!
-    private var sensors: FakeSensors!
+    var window: GameWindow!
+    var game: Game!
+    var sensors: FakeSensors!
     private var clock = 1000.0
-    private var hold = Motion()
-    private var level: Level { game.screen as! Level }
+    var hold = Motion()
+    var level: Level { game.screen as! Level }
 
-    private func open(_ birth: Int, size: CGSize = CGSize(width: 667, height: 375)) {
+    func open(_ birth: Int, size: CGSize = CGSize(width: 667, height: 375)) {
         UserDefaults().removePersistentDomain(forName: "solve")
         sensors = FakeSensors()
         hold = Motion()
@@ -27,10 +27,10 @@ final class SolveTests: XCTestCase {
         sensors.stopMotion()
     }
 
-    private var isWon: Bool { game.progress.won.count == 1 }
+    var isWon: Bool { game.progress.won.count == 1 }
 
     /// Lets the time pass, the phone held as `hold` says or as told at each instant.
-    private func wait(_ seconds: Double, _ how: ((Double) -> Motion)? = nil) {
+    func wait(_ seconds: Double, _ how: ((Double) -> Motion)? = nil) {
         var time = 0.0
         while time < seconds - 0.001 && !isWon {
             time += 1.0 / 60
@@ -40,10 +40,10 @@ final class SolveTests: XCTestCase {
         }
     }
 
-    private func at(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x, y: y) }
+    func at(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x, y: y) }
 
     /// A finger along these points, on whatever lies under the first one.
-    private func drag(_ points: [CGPoint], in seconds: Double = 0.2, up: Bool = true) {
+    func drag(_ points: [CGPoint], in seconds: Double = 0.2, up: Bool = true) {
         guard !isWon, let start = points.first, let end = points.last else { return }
         level.touched(start)
         var hit = level.hitTest(start, with: nil)
@@ -63,7 +63,7 @@ final class SolveTests: XCTestCase {
         if let grip { grip.end(end, clock) } else if isFree { level.up(end) }
     }
 
-    private func tap(_ p: CGPoint) {
+    func tap(_ p: CGPoint) {
         guard !isWon else { return }
         level.touched(p)
         var hit = level.hitTest(p, with: nil)
@@ -73,7 +73,7 @@ final class SolveTests: XCTestCase {
         else { level.down(p); level.up(p) }
     }
 
-    private func find(_ name: String) -> UIView {
+    func find(_ name: String) -> UIView {
         func search(_ view: UIView) -> UIView? {
             if view.accessibilityIdentifier == name { return view }
             for child in view.subviews { if let found = search(child) { return found } }
@@ -82,10 +82,10 @@ final class SolveTests: XCTestCase {
         return search(level)!
     }
 
-    private func middle(_ name: String) -> CGPoint { let view = find(name); return view.superview!.convert(view.center, to: level) }
-    private func press(_ name: String) { tap(middle(name)) }
-    private func swipe(_ dx: CGFloat) { let y = level.H - 60; drag([at(level.W / 2 - dx / 2, y), at(level.W / 2 + dx / 2, y)]) }
-    private func held(_ x: Double, _ y: Double, _ z: Double) -> Motion { Motion(up: [x, y, z], force: [x, y, z]) }
+    func middle(_ name: String) -> CGPoint { let view = find(name); return view.superview!.convert(view.center, to: level) }
+    func press(_ name: String) { tap(middle(name)) }
+    func swipe(_ dx: CGFloat) { let y = level.H - 60; drag([at(level.W / 2 - dx / 2, y), at(level.W / 2 + dx / 2, y)]) }
+    func held(_ x: Double, _ y: Double, _ z: Double) -> Motion { Motion(up: [x, y, z], force: [x, y, z]) }
 
     // MARK: How each level is won
 
@@ -233,7 +233,7 @@ final class SolveTests: XCTestCase {
             let y = H - 138
             drag([at(W / 2 + 150, y), at(W / 2 + 200, y - 30), at(W / 2 + 150, y - 60), at(W / 2 + 200, y - 90), at(W / 2 + 150, y - 130),
                   at(W / 2 + 200, 80), at(W / 2 + 140, 60), at(W / 2 + 200, 80), at(W / 2 + 140, 60), at(W / 2 + 200, 80)], in: 5)
-        default: XCTFail("No one knows how to win \(birth)")
+        default: if !solveA(birth) && !solveB(birth) && !solveC(birth) && !solveD(birth) && !solveE(birth) { XCTFail("No one knows how to win \(birth)") }
         }
     }
 
@@ -328,7 +328,7 @@ final class SolveTests: XCTestCase {
             90: { for _ in 0..<5 { self.swipe(200); self.wait(5) } },
             91: { for _ in 0..<6 { let p = self.at(self.level.W / 2 - 90, self.level.barY + 60); self.drag([p, self.at(p.x - 90, p.y)]) } }
         ]
-        for (birth, mistake) in wrongs {
+        for (birth, mistake) in [wrongs, mistakesA, mistakesB, mistakesC, mistakesD, mistakesE].flatMap({ $0 }) {
             open(birth)
             mistake()
             XCTAssertFalse(isWon, "\(birth)")
