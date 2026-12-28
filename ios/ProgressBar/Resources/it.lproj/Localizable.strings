@@ -76,7 +76,8 @@
 "hint_63_2" = "Tira l’angolo sollevato e stacca il foglio.";
 "hint_65_1" = "Il tuo dito non è la freccia.";
 "hint_65_2" = "Scorri per muovere la freccia, tocca per fare clic.";
-"hint_6_1" = "Alla barra piace il buio. Il tuo telefono ha una modalità scura.";
+"hint_6_1" = "Questo cerchio mezzo scuro si trova anche altrove nel telefono.";
+"hint_6_2" = "Nel Centro di Controllo, tieni premuta la luminosità, poi cambia la modalità scura.";
 "hint_71_1" = "È il numero giusto?";
 "hint_71_2" = "Scambia le due cifre.";
 "hint_72_1" = "Non farti vedere.";

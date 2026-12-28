@@ -76,7 +76,8 @@
 "hint_63_2" = "Puxe o canto levantado e descole a folha.";
 "hint_65_1" = "Seu dedo não é a seta.";
 "hint_65_2" = "Deslize para mover a seta, toque para clicar.";
-"hint_6_1" = "A barra gosta do escuro. Seu celular tem um modo escuro.";
+"hint_6_1" = "Este círculo meio escuro também está em outro lugar do celular.";
+"hint_6_2" = "Na Central de Controle, segure o brilho e troque o Modo Escuro.";
 "hint_71_1" = "Esse é o número certo?";
 "hint_71_2" = "Troque os dois algarismos de lugar.";
 "hint_72_1" = "Ninguém pode ver você.";

@@ -44,6 +44,33 @@ final class ProgressTests: XCTestCase {
         XCTAssertEqual(moved.after(1), 5)
     }
 
+    /// The dark mode went from the 6th place to the 36th, and the lace the other way.
+    func testAGameUnderWayWhenTwoLevelsSwapPlaces() {
+        let before = (1...12).filter { $0 != 11 && $0 != 12 }
+        func after(_ won: [Int], skipped: String = "") -> Progress {
+            UserDefaults().removePersistentDomain(forName: "tests")
+            store.set(won.map(String.init).joined(separator: ","), forKey: "done")
+            store.set(skipped, forKey: "skipped")
+            return progress(Levels.order)
+        }
+        // Stopped on the dark mode: the lace is there instead
+        XCTAssertEqual(after([1, 2, 3, 4, 5]).current, 91)
+        // It was passed over with the token: that is not forgotten, and winning it still gives it back
+        let skipped = after([1, 2, 3, 4, 5], skipped: "6:TOKEN")
+        XCTAssertEqual(skipped.tokens, 0)
+        XCTAssertTrue(skipped.isOpen(6))
+        skipped.win(6)
+        XCTAssertEqual(skipped.tokens, 1)
+        // Further on, nothing won is lost: the lace is played, then the game goes on where it was
+        let further = after(before + [18, 19])
+        XCTAssertEqual(further.won, Set(before + [18, 19]))
+        XCTAssertTrue((before + [18, 19]).allSatisfy(further.isOpen))
+        XCTAssertEqual(further.current, 91)
+        further.win(91)
+        XCTAssertEqual(further.afterWinning(91, isFirst: true), 37)
+        XCTAssertEqual(further.afterWinning(91, isFirst: false), 7)
+    }
+
     func testTheEnd() {
         order.forEach(progress().win)
         XCTAssertNil(progress().current)
@@ -131,7 +158,7 @@ final class OrderTests: XCTestCase {
     func testSixtyLevelsEachWithItsOwnNumber() {
         XCTAssertEqual(Levels.order.count, 60)
         XCTAssertEqual(Set(Levels.order).count, 60)
-        XCTAssertEqual(Array(Levels.order.prefix(12)), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 18, 19])
+        XCTAssertEqual(Array(Levels.order.prefix(12)), [1, 2, 3, 4, 5, 91, 7, 8, 9, 10, 18, 19])
         for birth in Levels.order { XCTAssertEqual(Levels.birth(Levels.type(birth)!), birth) }
     }
 

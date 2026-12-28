@@ -76,7 +76,8 @@
 "hint_63_2" = "Zieh an der abstehenden Ecke und löse das Blatt ab.";
 "hint_65_1" = "Dein Finger ist nicht der Pfeil.";
 "hint_65_2" = "Wische, um den Pfeil zu bewegen, tippe zum Klicken.";
-"hint_6_1" = "Der Balken mag es dunkel. Dein Handy hat einen Dunkelmodus.";
+"hint_6_1" = "Diesen halb dunklen Kreis gibt es auch anderswo in deinem Handy.";
+"hint_6_2" = "Halte im Kontrollzentrum den Helligkeitsregler gedrückt und schalte den Dunkelmodus um.";
 "hint_71_1" = "Ist das die richtige Nummer?";
 "hint_71_2" = "Vertausche die beiden Ziffern.";
 "hint_72_1" = "Lass dich nicht erwischen.";

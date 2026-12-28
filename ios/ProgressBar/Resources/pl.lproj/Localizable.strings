@@ -76,7 +76,8 @@
 "hint_63_2" = "Pociągnij za odstający róg i odklej kartkę.";
 "hint_65_1" = "Twój palec to nie strzałka.";
 "hint_65_2" = "Przesuwaj, by ruszać strzałką, dotknij, by kliknąć.";
-"hint_6_1" = "Pasek lubi ciemność. Twój telefon ma tryb ciemny.";
+"hint_6_1" = "To w połowie ciemne kółko jest też gdzie indziej w telefonie.";
+"hint_6_2" = "W Centrum sterowania przytrzymaj suwak jasności i przełącz tryb ciemny.";
 "hint_71_1" = "Czy to właściwy numer?";
 "hint_71_2" = "Zamień cyfry miejscami.";
 "hint_72_1" = "Nie daj się zobaczyć.";

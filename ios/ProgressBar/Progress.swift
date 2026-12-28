@@ -56,6 +56,10 @@ final class Progress {
         return isOpen(next) ? next : current
     }
 
+    /// What follows a win: the first time, where the player had got to, even when a level was won out of its turn;
+    /// playing old ones again, the next one.
+    func afterWinning(_ birth: Int, isFirst: Bool) -> Int? { isFirst ? current : after(birth) }
+
     /// How much of what this phone can play is won, from 0 to 1.
     var share: Double {
         let possible = order.filter(playable)

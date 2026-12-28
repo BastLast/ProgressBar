@@ -76,7 +76,8 @@
 "hint_63_2" = "Kalkık köşeden çek ve kâğıdı sök.";
 "hint_65_1" = "Parmağın ok değil.";
 "hint_65_2" = "Oku hareket ettirmek için kaydır, tıklamak için dokun.";
-"hint_6_1" = "Çubuk karanlığı sever. Telefonunun karanlık modu var.";
+"hint_6_1" = "Yarısı karanlık bu daire telefonunun başka bir yerinde de var.";
+"hint_6_2" = "Denetim Merkezi’nde parlaklığı basılı tut, sonra Koyu Görünüm’ü değiştir.";
 "hint_71_1" = "Doğru numara bu mu?";
 "hint_71_2" = "İki rakamın yerini değiştir.";
 "hint_72_1" = "Kimse seni görmesin.";

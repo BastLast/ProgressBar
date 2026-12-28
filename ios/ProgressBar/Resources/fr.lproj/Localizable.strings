@@ -76,7 +76,8 @@
 "hint_63_2" = "Tirez sur le coin qui rebique et décollez la feuille.";
 "hint_65_1" = "Votre doigt n'est pas la flèche.";
 "hint_65_2" = "Glissez pour déplacer la flèche, touchez pour cliquer.";
-"hint_6_1" = "La barre aime le noir. Votre téléphone a un mode sombre.";
+"hint_6_1" = "Ce rond à moitié sombre existe ailleurs, dans votre téléphone.";
+"hint_6_2" = "Dans le centre de contrôle, maintenez la luminosité, puis changez le mode sombre.";
 "hint_71_1" = "Est-ce le bon numéro ?";
 "hint_71_2" = "Échangez les deux chiffres.";
 "hint_72_1" = "Il ne faut pas être vu.";

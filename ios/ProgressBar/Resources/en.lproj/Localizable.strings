@@ -76,7 +76,8 @@
 "hint_63_2" = "Pull the corner that curls up and peel the sheet off.";
 "hint_65_1" = "Your finger is not the arrow.";
 "hint_65_2" = "Slide to move the arrow, tap to click.";
-"hint_6_1" = "The bar likes the dark. Your phone has a dark mode.";
+"hint_6_1" = "This circle, half dark, is somewhere else in your phone.";
+"hint_6_2" = "In Control Center, hold the brightness slider, then switch dark mode on or off.";
 "hint_71_1" = "Is that the right number?";
 "hint_71_2" = "Swap the two digits.";
 "hint_72_1" = "Do not get caught.";

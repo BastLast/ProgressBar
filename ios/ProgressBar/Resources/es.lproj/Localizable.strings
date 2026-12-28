@@ -76,7 +76,8 @@
 "hint_63_2" = "Tira de la esquina levantada y despega la hoja.";
 "hint_65_1" = "Tu dedo no es la flecha.";
 "hint_65_2" = "Desliza para mover la flecha, toca para hacer clic.";
-"hint_6_1" = "A la barra le gusta la oscuridad. Tu móvil tiene un modo oscuro.";
+"hint_6_1" = "Este círculo medio oscuro está en otro sitio de tu móvil.";
+"hint_6_2" = "En el Centro de control, mantén pulsado el brillo y cambia el modo oscuro.";
 "hint_71_1" = "¿Es el número correcto?";
 "hint_71_2" = "Intercambia las dos cifras.";
 "hint_72_1" = "Que no te vean.";

@@ -11,6 +11,7 @@ class Level: Screen {
     private let colourWon: UIColor?
     private let curtain = UIView()
     private(set) var isWon = false
+    private var isFirstWin = true
     /// How long the level has been played, questions and naps apart.
     private(set) var time = 0.0
     private var lastMistake = -1.0
@@ -139,7 +140,7 @@ class Level: Screen {
         if isWon {
             ending += dt
             if step == 0 && ending >= 0.26 { step = 1; overflowScreen() }
-            if step == 1 && ending >= 0.56 { step = 2; game.play(game.progress.after(birth), from: paint.fill) }
+            if step == 1 && ending >= 0.56 { step = 2; game.play(game.progress.afterWinning(birth, isFirst: isFirstWin), from: paint.fill) }
             return
         }
         if watchSearch(dt) || question != nil { return }
@@ -212,6 +213,7 @@ class Level: Screen {
         // Then the token comes back
         if game.progress.skipped[birth] == .token { DispatchQueue.main.asyncAfter(deadline: .now() + 0.55) { Sounds.shared.play(.token) } }
         game.achievements.win(birth, hinted: rank > 0, searched: game.progress.searched(birth))
+        isFirstWin = !game.progress.won.contains(birth)
         game.progress.win(birth)
         tap(.heavy)
         bar.set(100)

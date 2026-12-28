@@ -54,13 +54,14 @@ Les fichiers de `Resources/Sounds` sont une copie de ceux de `sound/`, dont le R
 
 ## Les niveaux, comparés à Android
 
-Même ordre et mêmes numéros de naissance que `LEVELS`, sauf deux niveaux remplacés.
+Même ordre et mêmes numéros de naissance que `LEVELS`, sauf deux niveaux remplacés et deux qui échangent leurs places.
 
 | Place | Naissance | Sur iPhone |
 |---|---|---|
 | 39 | 30 Décollage | **remplacé par le 73, Exprès** : rien ne permet de lire le mode avion |
 | 57 | 69 La lampe | **remplacé par le 90, Le tour du monde** : lire la lampe passe par l'appareil photo, donc par une autorisation |
-| 6 | 6 Le noir | le capteur de lumière est interdit aux jeux : il faut passer le téléphone en **mode sombre** (ou en sortir) |
+| 6 | 91 Le lacet | échange de place avec le 6 : un joueur a trouvé le mode sombre bien trop obscur à cet endroit |
+| 36 | 6 Le noir | le capteur de lumière est interdit aux jeux : il faut passer le téléphone en **mode sombre** (ou en sortir) |
 | 14 | 17 Volume | arriver au volume maximum gagne : au-delà, iOS ne signale plus les appuis |
 | 28 | 42 La barre cachée | la barre d'état n'existe pas en paysage : c'est **celle du jeu** qui descend du bord supérieur |
 | 29 | 21 La main au-dessus | capteur de proximité, **ou** la main qui balaie l'écran |
