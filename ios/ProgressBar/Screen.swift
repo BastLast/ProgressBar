@@ -357,7 +357,10 @@ final class Game: UIViewController {
     }
 
     @available(iOS 26, *)
-    override var prefersInterfaceOrientationLocked: Bool { screen is Level && !isAway }
+    override var prefersInterfaceOrientationLocked: Bool {
+        // Never on an iPhone, which would then take itself for upright: allowing a single side is enough there
+        traitCollection.userInterfaceIdiom == .pad && screen is Level && !isAway
+    }
 
     @objc private func slept() {
         isAway = true

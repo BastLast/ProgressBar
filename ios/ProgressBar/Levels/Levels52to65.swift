@@ -178,12 +178,12 @@ final class Level54: Level {
     private func findCamera() {
         let insets = window?.safeAreaInsets ?? .zero, inset = max(insets.left, insets.right)
         let onTheLeft = window?.windowScene?.interfaceOrientation != .landscapeLeft
-        // Only when the canvas goes as far as the screen does
-        let isWide = abs(whole.width - W) < 1, isIsland = isWide && inset >= 51, isNotch = isWide && inset >= 40 && !isIsland
+        // Only when the canvas goes as far as the screen does, or nearly: some iPhones have a few points more
+        let isWide = abs(whole.width - W) < 12, isIsland = isWide && inset >= 51, isNotch = isWide && inset >= 40 && !isIsland
         let deep = isIsland ? inset - 29 : isNotch ? 16 : 0
         let long: CGFloat = isIsland ? 126 : isNotch ? 160 : 0, thick: CGFloat = isIsland ? 37 : isNotch ? 32 : 44
         let isReal = isIsland || isNotch, x = isReal ? deep / zoom : 46, size = isReal ? zoom : 1
-        hole = CGPoint(x: onTheLeft ? x : W - x, y: H / 2)
+        hole = CGPoint(x: !isReal ? (onTheLeft ? x : W - x) : onTheLeft ? whole.minX + x : whole.maxX - x, y: H / 2)
         let half = CGSize(width: (thick / 2 + 7) / size, height: (max(long, thick) / 2 + 7) / size)
         radius = half.width
         halo.shape.strokeColor = paint.fill.cgColor

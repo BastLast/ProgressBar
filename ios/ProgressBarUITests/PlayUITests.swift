@@ -120,19 +120,69 @@ final class PhoneTests: Player {
     func test61() { play(61, "ear") }
 }
 
-/// Left for another app in the middle of a level, then found again.
+/// Left in the middle of a level, in every way there is, then found again on its side.
 final class ReturnTests: Player {
-    func testTheGameComesBackOnItsSide() throws {
-        try XCTSkipIf(UIDevice.current.userInterfaceIdiom == .pad)
+    override func setUpWithError() throws { try XCTSkipIf(UIDevice.current.userInterfaceIdiom == .pad) }
+
+    private let system = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+
+    private func assertOnItsSide(_ way: String) {
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10), way)
+        sleep(2)
+        let screen = XCUIScreen.main.screenshot().image.size
+        XCTAssertGreaterThan(screen.width, screen.height, way)
+    }
+
+    func testFromAnotherApp() {
         open(14)
         let other = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
         other.launch()
         XCTAssertTrue(other.wait(for: .runningForeground, timeout: 10))
+        sleep(1)
         app.activate()
-        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
+        assertOnItsSide("another app")
+    }
+
+    func testFromTheHomeScreen() {
+        open(14)
+        XCUIDevice.shared.press(.home)
         sleep(2)
-        let screen = XCUIScreen.main.screenshot().image.size
-        XCTAssertGreaterThan(screen.width, screen.height)
+        app.activate()
+        assertOnItsSide("home screen")
+    }
+
+    /// The game is only covered, and never goes to the background.
+    func testFromTheControlCentre() {
+        open(14)
+        let edge = system.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.01))
+        edge.press(forDuration: 0.05, thenDragTo: system.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.7)))
+        sleep(2)
+        system.coordinate(withNormalizedOffset: CGVector(dx: 0.05, dy: 0.95)).tap()
+        sleep(1)
+        app.activate()
+        assertOnItsSide("control centre")
+    }
+
+    func testFromTheAppSwitcher() {
+        open(14)
+        let low = system.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.995))
+        for _ in 0..<2 { low.press(forDuration: 0.1, thenDragTo: system.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)), withVelocity: .slow, thenHoldForDuration: 1) }
+        sleep(1)
+        system.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        sleep(1)
+        app.activate()
+        assertOnItsSide("app switcher")
+    }
+
+    /// Whichever level follows, once back.
+    func testTheNextLevelToo() {
+        open(1)
+        XCUIDevice.shared.press(.home)
+        sleep(1)
+        app.activate()
+        sleep(2)
+        for _ in 0..<5 { app.buttons["key"].tap() }
+        assertOnItsSide("next level")
     }
 }
 
