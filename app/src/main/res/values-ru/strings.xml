@@ -9,6 +9,7 @@
     <string name="skip">Пропустить уровень ›</string>
     <string name="play_again">Сыграть уровень снова</string>
     <string name="rate">Оценить игру</string>
+    <string name="ask_stars">Осталась ещё одна полоска:\n★★★★★\nПоставите мне 5 звёзд?</string>
     <string name="look">Стиль</string>
     <string name="look_colour">Свой цвет у уровня</string>
     <string name="look_mono">Чёрно-белый</string>

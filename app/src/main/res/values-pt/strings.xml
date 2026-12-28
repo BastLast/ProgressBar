@@ -9,6 +9,7 @@
     <string name="skip">Pular este nível ›</string>
     <string name="play_again">Jogar um nível de novo</string>
     <string name="rate">Avaliar o jogo</string>
+    <string name="ask_stars">Falta encher mais uma barra:\n★★★★★\nVocê me dá 5 estrelas?</string>
     <string name="look">Estilo</string>
     <string name="look_colour">Uma cor por nível</string>
     <string name="look_mono">Preto e branco</string>

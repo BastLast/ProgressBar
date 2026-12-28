@@ -9,6 +9,7 @@
     <string name="skip">跳过本关 ›</string>
     <string name="play_again">重玩一关</string>
     <string name="rate">给游戏评分</string>
+    <string name="ask_stars">还有最后一条要填满：\n★★★★★\n能给我五颗星吗？</string>
     <string name="look">风格</string>
     <string name="look_colour">每关一种颜色</string>
     <string name="look_mono">黑白</string>

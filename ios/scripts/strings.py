@@ -14,8 +14,9 @@ from pathlib import Path
 IOS = Path(__file__).resolve().parent.parent
 ANDROID = IOS.parent / 'app/src/main/res'
 FILES = ('strings.xml', 'hints.xml', 'tokens.xml', 'scenes.xml')
-# What only the Android game says: nobody played before on an iPhone, and the flashlight cannot be read there
-LEFT_OUT = {'start_over', 'start_over_title', 'start_over_go', 'more_help', 'scene69', 'hint_30_1', 'hint_69_1', 'hint_69_2'}
+# What only the Android game says: nobody played before on an iPhone, the flashlight cannot be read there, and Apple
+# only lets its own words ask for stars
+LEFT_OUT = {'ask_stars', 'start_over', 'start_over_title', 'start_over_go', 'more_help', 'scene69', 'hint_30_1', 'hint_69_1', 'hint_69_2'}
 # The languages Android spells its own way
 CODES = {'in': 'id', 'zh': 'zh-Hans'}
 

@@ -9,6 +9,7 @@
     <string name="skip">Saltar este nivel ›</string>
     <string name="play_again">Repetir un nivel</string>
     <string name="rate">Valorar el juego</string>
+    <string name="ask_stars">Queda una barra por llenar:\n★★★★★\n¿Me regalas 5 estrellas?</string>
     <string name="look">Estilo</string>
     <string name="look_colour">Un color por nivel</string>
     <string name="look_mono">Blanco y negro</string>

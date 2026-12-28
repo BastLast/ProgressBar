@@ -14,6 +14,7 @@
     <string name="the_end">Well done, every bar is full!\nThank you for playing. More levels will come.</string>
     <string name="play_again">Play a level again</string>
     <string name="rate">Rate the game</string>
+    <string name="ask_stars">One more bar to fill:\n★★★★★\nWill you give me 5 stars?</string>
     <string name="help">A hint</string>
     <string name="skip">Skip this level ›</string>
     <string name="slider">A slider</string>

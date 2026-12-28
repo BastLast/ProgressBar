@@ -237,6 +237,21 @@ class PlayTest : Player() {
         assertEquals(TheEnd::class.java, open(Progress.resume(context)).javaClass)
     }
 
+    @Test fun theEndAsksForStarsOnce() {
+        context.getSharedPreferences("end", 0).edit().clear().commit()
+        reach(null)
+        fun asks(end: Activity) = onScreen { end.findViewById<View>(R.id.question)?.isShown == true }
+        val first = open(Intent(context, TheEnd::class.java))
+        assertTrue("not before the bars are full", !asks(first))
+        rest(5_000)
+        assertTrue(asks(first))
+        onScreen { first.findViewById<View>(R.id.no).performClick() }
+        assertTrue(!asks(first))
+        val second = open(Intent(context, TheEnd::class.java))
+        rest(5_000)
+        assertTrue("only once", !asks(second))
+    }
+
     @Test fun theLevelsThatPlayWithTheirNumberHaveTheRightOne() {
         fun place(birth: Int) = (LEVELS.indexOfFirst { it.birth == birth } + 1).toString()
         assertTrue('0' in place(60))

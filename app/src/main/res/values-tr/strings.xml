@@ -9,6 +9,7 @@
     <string name="skip">Bu bölümü geç ›</string>
     <string name="play_again">Bir bölümü yeniden oyna</string>
     <string name="rate">Oyunu değerlendir</string>
+    <string name="ask_stars">Dolacak bir çubuk daha var:\n★★★★★\nBana 5 yıldız verir misin?</string>
     <string name="look">Stil</string>
     <string name="look_colour">Her bölüme bir renk</string>
     <string name="look_mono">Siyah beyaz</string>

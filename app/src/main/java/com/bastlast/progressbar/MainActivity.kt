@@ -5,7 +5,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
-import android.widget.FrameLayout
 import android.widget.ProgressBar
 import androidx.core.view.children
 import com.bastlast.progressbar.levels.LEVELS
@@ -47,14 +46,7 @@ class MainActivity : Screen(R.layout.activity_main) {
     override fun onPostResume() {
         super.onPostResume()
         if (Achievements.mustOffer(this)) {
-            val veil = FrameLayout(this).apply {
-                id = R.id.question
-                setBackgroundColor(VEIL)
-                isClickable = true
-                layoutInflater.inflate(R.layout.question, this)
-            }
-            addContentView(veil, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
-            offerAchievements(veil)
+            offerAchievements(veil())
         }
     }
 
@@ -80,6 +72,5 @@ class MainActivity : Screen(R.layout.activity_main) {
         const val RISE_MS = 280L
         const val CASCADE_MS = 70L
         const val DIM = 0.3f
-        const val VEIL = 0x99000000.toInt()
     }
 }

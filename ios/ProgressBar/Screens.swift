@@ -1,3 +1,4 @@
+import StoreKit
 import UIKit
 
 /// A bar that fills, and the game opens.
@@ -342,5 +343,9 @@ final class TheEnd: Screen {
         row(keys, gap: 28, y: y + 32)
         _ = cards(y: y + 64 + 22 + 27)
         add(BackSign(self), 34, 34)
+        // Apple writes the question, and decides whether to ask it
+        DispatchQueue.main.asyncAfter(deadline: .now() + Double(Levels.order.count) * 0.02 + 0.95) { [weak self] in
+            if let scene = self?.window?.windowScene { SKStoreReviewController.requestReview(in: scene) }
+        }
     }
 }

@@ -9,6 +9,7 @@
     <string name="skip">Dit level overslaan ›</string>
     <string name="play_again">Level opnieuw spelen</string>
     <string name="rate">Beoordeel het spel</string>
+    <string name="ask_stars">Nog één balk te vullen:\n★★★★★\nGeef je me 5 sterren?</string>
     <string name="look">Stijl</string>
     <string name="look_colour">Een kleur per level</string>
     <string name="look_mono">Zwart-wit</string>

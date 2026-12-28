@@ -9,6 +9,7 @@
     <string name="skip">Lewati level ini ›</string>
     <string name="play_again">Main ulang satu level</string>
     <string name="rate">Beri nilai</string>
+    <string name="ask_stars">Masih ada satu bilah lagi:\n★★★★★\nMau memberiku 5 bintang?</string>
     <string name="look">Gaya</string>
     <string name="look_colour">Satu warna per level</string>
     <string name="look_mono">Hitam putih</string>

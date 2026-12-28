@@ -7,10 +7,12 @@ import android.os.Bundle
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.LayoutRes
+import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.net.toUri
 import androidx.core.view.WindowCompat
@@ -103,7 +105,24 @@ abstract class Screen(@LayoutRes private val layout: Int) : AppCompatActivity() 
     /** Tells of Google Play Games in this [box], once; nothing starts unless the player says yes. */
     protected fun offerAchievements(box: View) {
         Achievements.offered(this)
-        box.findViewById<TextView>(R.id.question_text).setText(R.string.offer_achievements)
+        ask(box, R.string.offer_achievements) {
+            Achievements.turnOn(this) { connected ->
+                if (connected) countAchievements() else sayGoogleIsSilent()
+            }
+        }
+    }
+
+    /** What a question is asked in, over a screen that has no place for one. */
+    protected fun veil(): View = FrameLayout(this).apply {
+        id = R.id.question
+        setBackgroundColor(VEIL)
+        isClickable = true
+        layoutInflater.inflate(R.layout.question, this)
+        addContentView(this, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+    }
+
+    protected fun ask(box: View, @StringRes question: Int, agreed: () -> Unit) {
+        box.findViewById<TextView>(R.id.question_text).setText(question)
         box.findViewById<TextView>(R.id.no).apply {
             setText(R.string.offer_no)
             setOnClickListener { box.isVisible = false }
@@ -113,9 +132,7 @@ abstract class Screen(@LayoutRes private val layout: Int) : AppCompatActivity() 
             isVisible = true
             setOnClickListener {
                 box.isVisible = false
-                Achievements.turnOn(this@Screen) { connected ->
-                    if (connected) countAchievements() else sayGoogleIsSilent()
-                }
+                agreed()
             }
         }
         box.isVisible = true
@@ -159,5 +176,9 @@ abstract class Screen(@LayoutRes private val layout: Int) : AppCompatActivity() 
                 hide(WindowInsetsCompat.Type.systemBars())
             }
         }
+    }
+
+    private companion object {
+        const val VEIL = 0x99000000.toInt()
     }
 }

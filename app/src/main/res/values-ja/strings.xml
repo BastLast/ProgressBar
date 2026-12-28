@@ -9,6 +9,7 @@
     <string name="skip">このレベルをとばす ›</string>
     <string name="play_again">レベルをもう一度遊ぶ</string>
     <string name="rate">ゲームを評価する</string>
+    <string name="ask_stars">あと1本、満たしたいバーがあります：\n★★★★★\n星5つをいただけますか？</string>
     <string name="look">スタイル</string>
     <string name="look_colour">レベルごとの色</string>
     <string name="look_mono">白黒</string>
