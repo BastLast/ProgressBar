@@ -11,6 +11,7 @@ import androidx.core.view.isVisible
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.levels.Level
 import com.bastlast.progressbar.levels.Level77
+import com.bastlast.progressbar.levels.Level78
 import com.bastlast.progressbar.levels.Level84
 import com.bastlast.progressbar.levels.hints
 import org.junit.Assert.assertEquals
@@ -86,25 +87,28 @@ class LevelsETest : Player() {
         press(on(if (x > 0) -250f else 250f, 105f), heldFor = 1_500)
     }
 
-    private fun Activity.pull(pin: Float) = press(on(-132f, pin))
+    /** Takes the slider of the zip to these places, from 0 to 1, without letting it go. */
+    private fun Activity.zip(vararg places: Float) {
+        val level = this as Level78
+        val reach = onScreen { level.scene.reach }
+        val start = onScreen { level.sliderX }
+        val path = (listOf(start) + places.map { (it * 2 - 1) * reach }).map { on(it, 20f) }
+        val down = SystemClock.uptimeMillis()
+        send(MotionEvent.ACTION_DOWN, down, path[0])
+        for ((from, to) in path.zipWithNext()) for (step in 1..STEPS) {
+            send(MotionEvent.ACTION_MOVE, down, from.first + (to.first - from.first) * step / STEPS to from.second)
+            rest(16)
+        }
+        send(MotionEvent.ACTION_UP, down, path.last())
+        rest(50)
+    }
 
     @Test fun level78() = play(78) {
-        // A first try the wrong way does not prevent it
-        pull(WATER)
-        rest(5_000)
-        assertFalse(hasWon(78))
-        pull(STONE)
-        rest(700)
-        pull(WATER)
-        rest(4_000)
+        val back = Level78.BACK + 0.04f
+        zip(0.6f, Level78.THREADS[0] - back, 0.9f, Level78.THREADS[1] - back, 1.05f)
     }
 
-    @Test fun level78_waterFirst() = mistake(78) {
-        pull(WATER)
-        // Too late for the stone
-        pull(STONE)
-        rest(5_000)
-    }
+    @Test fun level78_pulledHarder() = mistake(78, highest = 47) { repeat(4) { zip(1.1f) } }
 
     @Test fun level79() = play(79) { drag(40f to 0f, 60f to bottom * 0.75f) }
 
@@ -231,7 +235,5 @@ class LevelsETest : Player() {
 
     private companion object {
         const val STEPS = 8
-        const val WATER = -262f
-        const val STONE = -152f
     }
 }

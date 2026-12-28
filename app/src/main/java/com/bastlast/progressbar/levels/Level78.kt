@@ -2,241 +2,232 @@ package com.bastlast.progressbar.levels
 
 import android.graphics.Canvas
 import android.graphics.Path
-import android.graphics.PathMeasure
 import android.graphics.PointF
 import android.os.Bundle
+import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
+import androidx.annotation.VisibleForTesting
 import androidx.constraintlayout.widget.ConstraintLayout
-import androidx.constraintlayout.widget.ConstraintLayout.LayoutParams.UNSET
+import androidx.core.graphics.withRotation
 import androidx.core.graphics.withTranslation
+import androidx.core.view.isInvisible
 import androidx.core.view.updateLayoutParams
 import com.bastlast.progressbar.R
+import com.bastlast.progressbar.Sound
 import kotlin.math.abs
-import kotlin.math.max
-import kotlin.math.min
+import kotlin.math.exp
 import kotlin.math.sin
 
 /**
- * Water and a stone, each on its pin, above a floor that slopes down to the bar but has a hole in it. Pull the pin of
- * the stone first: it plugs the hole.
+ * The bar is a zip, to be closed. It bites a thread on the way, twice: pulling harder does nothing, it has to go
+ * back a little first, as on a coat.
  */
 class Level78 : Level() {
-    private val scene: Scene by lazy { Scene(this, R.string.scene78, step = ::step, draw = { paint() }, touch = ::touch) }
+    @VisibleForTesting
+    internal val scene: Scene by lazy { Scene(this, R.string.scene78, step = ::step, draw = { paint() }, touch = ::touch) }
 
-    private var waterFree = false
-    private var stoneFree = false
+    /** Where the slider is, from 0 on the left to 1. */
+    @VisibleForTesting
+    internal var place = START
+        private set
 
-    /** How far each pin is out, from 0 to 1. */
-    private var waterPin = 0f
-    private var stonePin = 0f
-    private var stoneY = STONE_Y
-    private var stoneSpeed = 0f
+    /** How many threads are behind, and whether the next one is bitten. */
+    private var freed = 0
 
-    /** How far the head and the tail of the water have run, and how much is left above. */
-    private var head = 0f
-    private var tail = 0f
-    private var tank = 1f
+    @VisibleForTesting
+    internal var isStuck = false
+        private set
 
-    /** Whether the hole was plugged when the water was let go. */
-    private var plugged = false
-    private val course by lazy { PathMeasure(Path().apply {
-        moveTo(-10f, WATER_PIN)
-        lineTo(-10f, -165f)
-        quadTo(-22f, -146f, -70f, floor(-70f) - 9)
-        lineTo(-292f, floor(-292f) - 9)
-        quadTo(-318f, floor(-292f) - 2, -322f, 0f)
-    }, false) }
-    private val drain by lazy { PathMeasure(Path().apply {
-        moveTo(-10f, WATER_PIN)
-        // Around the stone, still on its pin
-        cubicTo(-10f, -225f, 54f, -240f, 54f, -190f)
-        cubicTo(54f, -130f, -10f, -130f, -10f, -80f)
-        lineTo(-10f, -62f)
-        quadTo(-10f, -42f, 14f, -42f)
-        lineTo(scene.edges.right + 20, -42f)
-    }, false) }
+    /** Where the finger took it, or null. */
+    private var held: Float? = null
+
+    /** How hard it is pulled while stuck, from 0 to 1, and whether that was already felt as a mistake. */
+    private var strain = 0f
+    private var isHurt = false
+
+    /** How far its tab leans behind the movement, and the last tooth heard. */
+    private var lean = 0f
+    private var last = START
+    private var tooth = 0
+
+    /** Seconds since the thread sprang out. */
+    private var sprung = 9f
+
+    private val x get() = (place * 2 - 1) * scene.reach
+
+    @VisibleForTesting
+    internal val sliderX get() = x
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val dp = resources.displayMetrics.density
-        bar.updateLayoutParams<ConstraintLayout.LayoutParams> {
-            topToTop = UNSET
-            bottomMargin = (52 * dp).toInt()
-        }
-        number.updateLayoutParams<ConstraintLayout.LayoutParams> {
-            startToStart = R.id.bar
-            endToEnd = UNSET
-            verticalBias = 0.08f
-        }
+        bar.isInvisible = true
+        // Lower than usual, for the open zip not to touch the number
+        bar.updateLayoutParams<ConstraintLayout.LayoutParams> { verticalBias = 0.54f }
         scene
     }
 
-    /** The height of the sloping floor. */
-    private fun floor(x: Float) = -112 + (WALL_RIGHT - x) * 0.22f
+    /** The zip has a noise of its own. */
+    override fun play(sound: Sound, speed: Float, share: Float) {
+        if (sound != Sound.STEP) super.play(sound, speed, share)
+    }
 
     private fun touch(action: Int, finger: PointF) {
-        if (action != MotionEvent.ACTION_DOWN || waterFree || abs(finger.x - RING_X) > GRIP_X) {
+        when (action) {
+            MotionEvent.ACTION_DOWN -> held = (finger.x - x).takeIf { abs(it) < GRIP && finger.y > -GRIP && finger.y < TAB + GRIP }
+            MotionEvent.ACTION_MOVE -> held?.let { drag(((finger.x - it) / scene.reach + 1) / 2) }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                held = null
+                strain = 0f
+                isHurt = false
+            }
+        }
+    }
+
+    private fun drag(goal: Float) {
+        if (filled == FULL) {
             return
         }
-        if (abs(finger.y - WATER_PIN) < GRIP_Y) {
-            waterFree = true
-            plugged = stoneFree
-        } else if (abs(finger.y - STONE_PIN) < GRIP_Y) {
-            stoneFree = true
+        val thread = THREADS.getOrNull(freed)
+        if (isStuck && thread != null && goal < thread - BACK) {
+            // Far enough: the thread springs out
+            isStuck = false
+            freed++
+            sprung = 0f
+            strain = 0f
+            isHurt = false
+            play(Sound.PEEL, 1.8f)
+            scene.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
         }
+        val limit = THREADS.getOrNull(freed) ?: 1f
+        if (goal > limit && freed < THREADS.size) {
+            if (!isStuck) {
+                isStuck = true
+                play(Sound.KNOCK, 1.5f)
+                scene.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+            }
+            strain = ((goal - limit) / FORCED).coerceIn(0f, 1f)
+            if (strain == 1f && !isHurt) {
+                isHurt = true
+                shake()
+            }
+        } else {
+            strain = 0f
+            if (goal < limit - 0.02f) isHurt = false
+        }
+        place = goal.coerceIn(START, limit)
+        val teeth = (place * scene.reach * 2 / TOOTH).toInt()
+        if (teeth / 3 != tooth / 3) play(Sound.CLICK, if (place > last) 1.7f else 1.4f, 0.35f)
+        tooth = teeth
+        filled = if (place > 0.985f) FULL else (place * FULL).toInt()
     }
 
     private fun step(seconds: Float) {
-        waterPin = waterPin.towards(if (waterFree) 1f else 0f, 12f, seconds)
-        stonePin = stonePin.towards(if (stoneFree) 1f else 0f, 12f, seconds)
-        if (stoneFree && stoneY < PLUG_Y) {
-            stoneSpeed += 1_500 * seconds
-            stoneY += stoneSpeed * seconds
-            if (stoneY >= PLUG_Y) {
-                stoneY = PLUG_Y
-                // One small bounce
-                if (stoneSpeed > 200) {
-                    stoneSpeed *= -0.2f
-                    stoneY -= 1
-                }
-            }
-        }
-        if (waterFree) {
-            run(seconds)
-        } else {
-            tank = min(1f, tank + seconds * 2.5f)
-        }
+        sprung += seconds
+        val speed = (place - last) / seconds.coerceAtLeast(0.001f)
+        last = place
+        lean = lean.towards((speed * 60).coerceIn(-50f, 50f) - strain * 24, 10f, seconds)
     }
 
-    private fun run(seconds: Float) {
-        val way = if (plugged) course else drain
-        head = min(way.length, head + SPEED * seconds)
-        tank = max(0f, tank - seconds / EMPTYING_SECONDS)
-        if (tank == 0f) tail += SPEED * seconds
-        val isOver = tail >= way.length
-        if (plugged && head == way.length) {
-            // The bar rises with what reaches it, however much is still on its way
-            val before = way.length / SPEED - 0.05f
-            val poured = (1 - tank) * EMPTYING_SECONDS + tail / SPEED - before
-            filled = if (isOver) FULL else (poured / EMPTYING_SECONDS * FULL).toInt().coerceIn(0, FULL - 1)
-        }
-        if (!plugged && isOver) {
-            shake()
-            waterFree = false
-            head = 0f
-            tail = 0f
-        }
-    }
+    /** How far each side is from the middle, there. */
+    private fun gap(there: Float) = if (there <= x) 0f else OPEN * (1 - exp(-(there - x) / 110)) * (1 - 0.25f * strain)
 
     private fun Canvas.paint() {
-        water()
-        stone()
-        walls()
-        pin(WATER_PIN, waterPin)
-        pin(STONE_PIN, stonePin)
+        val reach = scene.reach
+        // What is closed is the bar
+        if (x > -reach) {
+            drawLine(-reach + WIDE / 2, 0f, x.coerceAtLeast(-reach + WIDE / 2), 0f, scene.line(scene.fill, WIDE))
+        }
+        if (filled < FULL) {
+            sides()
+            teeth()
+            thread()
+            slider()
+        }
     }
 
-    private fun Canvas.water() {
-        if (tank > 0) {
-            val top = WATER_PIN - 8 - 56 * tank
-            val surface = Path().apply {
-                moveTo(WALL_LEFT, WATER_PIN)
-                lineTo(WALL_LEFT, top)
-                for (i in 0..8) {
-                    val x = WALL_LEFT + (WALL_RIGHT - WALL_LEFT) * i / 8
-                    lineTo(x, top + sin(scene.time * 3 + i * 1.1f) * 3)
+    private fun Canvas.sides() {
+        for (side in listOf(-1, 1)) {
+            val tape = Path().apply {
+                moveTo(x, side * WIDE / 4)
+                var there = x
+                while (there < reach()) {
+                    there = (there + 12).coerceAtMost(reach())
+                    lineTo(there, side * (gap(there) + WIDE / 4))
                 }
-                lineTo(WALL_RIGHT, WATER_PIN)
-                close()
             }
-            drawPath(surface, scene.solid(scene.fill))
-        }
-        if (head > tail) {
-            val stream = Path()
-            (if (plugged) course else drain).getSegment(tail, head, stream, true)
-            drawPath(stream, scene.line(scene.fill, 16f + sin(scene.time * 30) * 1.5f))
+            drawPath(tape, scene.line(scene.shade(0.28f), WIDE / 2 + 3))
         }
     }
 
-    private fun Canvas.stone() = withTranslation(-10f, stoneY) {
-        val shape = Path().apply {
-            moveTo(-40f, 12f)
-            lineTo(-45f, -8f)
-            lineTo(-26f, -29f)
-            lineTo(8f, -32f)
-            lineTo(37f, -20f)
-            lineTo(45f, 6f)
-            lineTo(30f, 28f)
-            lineTo(-22f, 30f)
-            close()
-        }
-        drawPath(shape, scene.line(scene.ground, 12f))
-        drawPath(shape, scene.solid(scene.shade(0.5f)))
-        drawPath(shape, scene.line(scene.shade(0.5f), 5f))
-        val edges = Path().apply {
-            moveTo(-24f, -27f)
-            lineTo(-12f, -6f)
-            lineTo(10f, -2f)
-            lineTo(36f, -18f)
-            moveTo(-12f, -6f)
-            lineTo(-20f, 28f)
-        }
-        drawPath(edges, scene.line(scene.shade(0.25f), 3f))
-    }
+    private fun reach() = scene.reach - 6
 
-    private fun Canvas.walls() {
-        val wall = scene.shade(0.62f)
-        val lines = Path().apply {
-            // The well, open below on the left
-            moveTo(WALL_LEFT, scene.edges.top)
-            lineTo(WALL_LEFT, -138f)
-            lineTo(-250f, -104f)
-            moveTo(WALL_RIGHT, scene.edges.top)
-            lineTo(WALL_RIGHT, floor(WALL_RIGHT))
-            // The floor on each side of the hole, then the sewer
-            lineTo(HOLE_RIGHT, floor(HOLE_RIGHT))
-            lineTo(HOLE_RIGHT, -60f)
-            lineTo(scene.edges.right, -60f)
-            moveTo(-300f, floor(-300f))
-            lineTo(HOLE_LEFT, floor(HOLE_LEFT))
-            lineTo(HOLE_LEFT, -24f)
-            lineTo(scene.edges.right, -24f)
-        }
-        drawPath(lines, scene.line(wall, 5f))
-        // Its grate
-        drawLine(HOLE_LEFT, -60f, HOLE_RIGHT, -60f, scene.line(wall, 4f))
-        for (i in 1..4) {
-            val x = HOLE_LEFT + (HOLE_RIGHT - HOLE_LEFT) * i / 5
-            drawLine(x, -66f, x, -54f, scene.line(wall, 4f))
+    /** One side then the other, as they bite. */
+    private fun Canvas.teeth() {
+        var there = -scene.reach + 12
+        var side = 1
+        while (there < reach()) {
+            if (there < x) {
+                drawLine(there, side * 5f, there, side * -2f, scene.line(scene.ground.faded(0.55f), 3.5f))
+            } else {
+                val y = side * gap(there)
+                drawLine(there, y, there, y - side * 6, scene.line(scene.shade(0.85f), 4.5f))
+            }
+            there += TOOTH
+            side = -side
         }
     }
 
-    /** Its ring stands out of the well on the left, away from the clues. */
-    private fun Canvas.pin(y: Float, out: Float) {
-        if (out > 0.98f) {
+    /** Seen once it is bitten; then it flies off. */
+    private fun Canvas.thread() {
+        val seen = if (isStuck) 1f else 1 - sprung / 0.5f
+        if (seen <= 0) {
             return
         }
-        withTranslation(-out * 260, y) {
-            for ((colour, more) in listOf(scene.ground to 8f, scene.ink to 0f)) {
-                drawLine(RING_X + 20, 0f, WALL_RIGHT + 12, 0f, scene.line(colour.faded(1 - out), 11 + more))
-                drawCircle(RING_X, 0f, 20f, scene.line(colour.faded(1 - out), 7 + more))
-            }
+        val at = (THREADS[if (isStuck) freed else freed - 1] * 2 - 1) * scene.reach
+        val fly = if (isStuck) 0f else (1 - seen) * 60
+        val curl = Path().apply {
+            moveTo(at + 6, -4f)
+            cubicTo(at + 22 + strain * 10, -30f, at + 44, -4f, at + 40, -34f)
+            cubicTo(at + 38, -52f, at + 58, -52f, at + 62, -40f)
         }
+        withTranslation(fly * 0.5f, -fly) { drawPath(curl, scene.line(scene.ink.faded(seen), 3f)) }
     }
 
-    private companion object {
-        const val WALL_LEFT = -90f
-        const val WALL_RIGHT = 70f
-        const val WATER_PIN = -262f
-        const val STONE_PIN = -152f
-        const val STONE_Y = -194f
-        const val PLUG_Y = -112f
-        const val HOLE_LEFT = -46f
-        const val HOLE_RIGHT = 26f
-        const val RING_X = -132f
-        const val GRIP_X = 62f
-        const val GRIP_Y = 52f
-        const val SPEED = 800f
-        const val EMPTYING_SECONDS = 0.9f
+    private fun Canvas.slider() = withTranslation(x + sin(scene.time * 60) * strain * 2.5f, 0f) {
+        val body = Path().apply {
+            moveTo(-20f, -10f)
+            lineTo(8f, -19f)
+            quadTo(20f, -20f, 20f, -10f)
+            lineTo(20f, 10f)
+            quadTo(20f, 20f, 8f, 19f)
+            lineTo(-20f, 10f)
+            close()
+        }
+        withRotation(lean + sin(scene.time * 2.2f) * 2, 2f, 4f) {
+            drawRoundRect(-9f, 0f, 13f, TAB, 11f, 11f, scene.line(scene.ground, 12f))
+            drawRoundRect(-9f, 0f, 13f, TAB, 11f, 11f, scene.line(scene.ink, 6f))
+        }
+        drawPath(body, scene.line(scene.ground, 10f))
+        drawPath(body, scene.solid(scene.ink))
+        drawPath(body, scene.line(scene.ink, 4f))
+        drawLine(-6f, 0f, 8f, 0f, scene.line(scene.ground, 4f))
+    }
+
+    internal companion object {
+        private const val START = 0.03f
+
+        @VisibleForTesting
+        val THREADS = listOf(0.47f, 0.8f)
+
+        /** How far to go back for the thread to come out, and how much further to pull for nothing. */
+        @VisibleForTesting
+        const val BACK = 0.08f
+        private const val FORCED = 0.12f
+
+        private const val WIDE = 16f
+        private const val OPEN = 46f
+        private const val TOOTH = 13f
+        private const val TAB = 58f
+        private const val GRIP = 44f
     }
 }

@@ -134,8 +134,8 @@
 "hint_76_2" = "Ele não está trancado: puxe a haste.";
 "hint_77_1" = "Há um botão. Você não o vê.";
 "hint_77_2" = "Passeie com o dedo: quanto mais rápido pulsa, mais perto está.";
-"hint_78_1" = "Para onde vai a água?";
-"hint_78_2" = "Primeiro a pedra, depois a água.";
+"hint_78_1" = "Emperrou. Como todos os outros.";
+"hint_78_2" = "Volte um pouco e siga em frente.";
 "hint_79_1" = "Ela é elástica.";
 "hint_79_2" = "Puxe a barra para baixo o máximo que puder e solte.";
 "hint_7_1" = "É preciso chegar exatamente a 100.";
@@ -248,7 +248,7 @@
 "scene75" = "Parece o fim do jogo, mas uma das barrinhas não está cheia";
 "scene76" = "Um cadeado grande de quatro algarismos; dá para ver luz sob a sua haste";
 "scene77" = "Nada embaixo da barra, que bate uma vez como um coração";
-"scene78" = "Água presa por um pino, uma pedra presa por outro e, embaixo, uma rampa que leva à barra, mas com um buraco";
+"scene78" = "Um zíper aberto no lugar da barra, com o cursor na ponta esquerda";
 "scene79" = "Uma barra que vibra como uma corda";
 "scene80" = "Seis pedaços de barra flutuando em profundidades diferentes";
 "scene81" = "Um pen drive diante da entrada";

@@ -134,8 +134,8 @@
 "hint_76_2" = "No está cerrado: tira del arco.";
 "hint_77_1" = "Hay un botón. No lo ves.";
 "hint_77_2" = "Pasea el dedo: cuanto más rápido late, más cerca está.";
-"hint_78_1" = "¿Adónde irá el agua?";
-"hint_78_2" = "Primero la piedra, luego el agua.";
+"hint_78_1" = "Se atasca. Como todas.";
+"hint_78_2" = "Retrocede un poco y sigue.";
 "hint_79_1" = "Es elástica.";
 "hint_79_2" = "Tira de la barra hacia abajo todo lo que puedas y suelta.";
 "hint_7_1" = "Hay que llegar a 100 exactos.";
@@ -248,7 +248,7 @@
 "scene75" = "Parece el final del juego, pero una de las barras pequeñas no está llena";
 "scene76" = "Un candado grande de cuatro cifras; se ve luz bajo su arco";
 "scene77" = "Nada bajo la barra, que late una vez como un corazón";
-"scene78" = "Agua retenida por un pasador, una piedra retenida por otro y, debajo, una pendiente que lleva a la barra, pero con un agujero";
+"scene78" = "Una cremallera abierta en lugar de la barra, con el cursor en el extremo izquierdo";
 "scene79" = "Una barra que vibra como una cuerda";
 "scene80" = "Seis trozos de barra que flotan a distintas profundidades";
 "scene81" = "Una llave USB delante de su puerto";

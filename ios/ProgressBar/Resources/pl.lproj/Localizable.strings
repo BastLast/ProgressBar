@@ -134,8 +134,8 @@
 "hint_76_2" = "Nie jest zamknięta: pociągnij za pałąk.";
 "hint_77_1" = "Jest tu przycisk. Nie widać go.";
 "hint_77_2" = "Wódź palcem: im szybciej bije, tym jest bliżej.";
-"hint_78_1" = "Dokąd popłynie woda?";
-"hint_78_2" = "Najpierw kamień, potem woda.";
+"hint_78_1" = "Zacina się. Jak każdy.";
+"hint_78_2" = "Cofnij trochę i jedź dalej.";
 "hint_79_1" = "Jest rozciągliwy.";
 "hint_79_2" = "Pociągnij pasek w dół, jak najdalej, i puść.";
 "hint_7_1" = "Trzeba trafić dokładnie w 100.";
@@ -248,7 +248,7 @@
 "scene75" = "Wygląda to na koniec gry, ale jeden z małych pasków nie jest pełny";
 "scene76" = "Duża kłódka z czterema cyframi; pod jej pałąkiem widać światło";
 "scene77" = "Nic pod paskiem, który uderza raz jak serce";
-"scene78" = "Woda zatrzymana przez zawleczkę, kamień zatrzymany przez drugą, a niżej pochylnia prowadząca do paska, ale z dziurą";
+"scene78" = "Otwarty zamek błyskawiczny zamiast paska, z suwakiem na lewym końcu";
 "scene79" = "Pasek, który drga jak struna";
 "scene80" = "Sześć kawałków paska unoszących się na różnych głębokościach";
 "scene81" = "Wtyczka USB przed gniazdem";

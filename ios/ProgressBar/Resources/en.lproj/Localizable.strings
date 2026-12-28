@@ -134,8 +134,8 @@
 "hint_76_2" = "It is not locked: pull on the shackle.";
 "hint_77_1" = "There is a button. You cannot see it.";
 "hint_77_2" = "Move your finger around: the faster it beats, the closer it is.";
-"hint_78_1" = "Where will the water go?";
-"hint_78_2" = "The stone first, then the water.";
+"hint_78_1" = "It bites. They all do.";
+"hint_78_2" = "Pull back a little, then on.";
 "hint_79_1" = "It is stretchy.";
 "hint_79_2" = "Pull the bar down as far as you can, then let go.";
 "hint_7_1" = "You have to land exactly on 100.";
@@ -248,7 +248,7 @@
 "scene75" = "It looks like the end of the game, but one of the small bars is not full";
 "scene76" = "A large padlock with four digits; daylight shows under its shackle";
 "scene77" = "Nothing under the bar, which beats once like a heart";
-"scene78" = "Water held by a pin, a stone held by another one, and below them a slope that leads to the bar, with a hole in it";
+"scene78" = "A zip instead of the bar, open, with its slider at the left end";
 "scene79" = "A bar that vibrates like a string";
 "scene80" = "Six pieces of a bar floating at different depths";
 "scene81" = "A USB key in front of its socket";

@@ -134,8 +134,8 @@
 "hint_76_2" = "Non è chiuso: tira l’arco.";
 "hint_77_1" = "C’è un pulsante. Non lo vedi.";
 "hint_77_2" = "Muovi il dito in giro: più batte veloce, più è vicino.";
-"hint_78_1" = "Dove andrà l’acqua?";
-"hint_78_2" = "Prima la pietra, poi l’acqua.";
+"hint_78_1" = "Si inceppa. Come tutte le altre.";
+"hint_78_2" = "Torna un po’ indietro, poi riparti.";
 "hint_79_1" = "È elastica.";
 "hint_79_2" = "Tira la barra in basso il più possibile, poi lascia.";
 "hint_7_1" = "Bisogna arrivare esattamente a 100.";
@@ -248,7 +248,7 @@
 "scene75" = "Sembra la fine del gioco, ma una delle piccole barre non è piena";
 "scene76" = "Un grosso lucchetto a quattro cifre; si vede la luce sotto il suo arco";
 "scene77" = "Niente sotto la barra, che batte una volta come un cuore";
-"scene78" = "Dell’acqua trattenuta da un perno, una pietra trattenuta da un altro e, sotto, una discesa che porta alla barra, ma con un buco";
+"scene78" = "Una cerniera aperta al posto della barra, con il cursore all’estremità sinistra";
 "scene79" = "Una barra che vibra come una corda";
 "scene80" = "Sei pezzi di barra che galleggiano a profondità diverse";
 "scene81" = "Una chiavetta USB davanti alla sua presa";

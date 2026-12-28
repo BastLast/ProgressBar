@@ -134,8 +134,8 @@
 "hint_76_2" = "Het zit niet dicht: trek aan de beugel.";
 "hint_77_1" = "Er is een knop. Je ziet hem niet.";
 "hint_77_2" = "Beweeg je vinger rond: hoe sneller het klopt, hoe dichterbij.";
-"hint_78_1" = "Waar gaat het water heen?";
-"hint_78_2" = "Eerst de steen, dan het water.";
+"hint_78_1" = "Hij hapert. Dat doen ze allemaal.";
+"hint_78_2" = "Een stukje terug, dan weer verder.";
 "hint_79_1" = "Hij is rekbaar.";
 "hint_79_2" = "Trek de balk zo ver mogelijk omlaag en laat los.";
 "hint_7_1" = "Je moet precies op 100 uitkomen.";
@@ -248,7 +248,7 @@
 "scene75" = "Het lijkt het einde van het spel, maar een van de kleine balken is niet vol";
 "scene76" = "Een groot hangslot met vier cijfers; onder de beugel schijnt licht door";
 "scene77" = "Niets onder de balk, die één keer klopt als een hart";
-"scene78" = "Water tegengehouden door een pin, een steen tegengehouden door een andere, en daaronder een helling die naar de balk leidt, maar met een gat erin";
+"scene78" = "Een open rits in plaats van de balk, met de schuiver aan het linkeruiteinde";
 "scene79" = "Een balk die trilt als een snaar";
 "scene80" = "Zes stukken balk die op verschillende dieptes zweven";
 "scene81" = "Een USB-stick voor zijn poort";

@@ -134,8 +134,8 @@
 "hint_76_2" = "Il n'est pas fermé : tirez sur l'anse.";
 "hint_77_1" = "Il y a un bouton. Vous ne le voyez pas.";
 "hint_77_2" = "Promenez le doigt : plus ça bat vite, plus il est près.";
-"hint_78_1" = "Où va partir l'eau ?";
-"hint_78_2" = "La pierre d'abord, l'eau ensuite.";
+"hint_78_1" = "Elle coince. Comme toutes les autres.";
+"hint_78_2" = "Reculez un peu, puis repartez.";
 "hint_79_1" = "Elle est souple.";
 "hint_79_2" = "Tirez la barre vers le bas, le plus loin possible, puis lâchez.";
 "hint_7_1" = "Il faut tomber pile sur 100.";
@@ -248,7 +248,7 @@
 "scene75" = "On dirait la fin du jeu, mais une des petites barres n'est pas pleine";
 "scene76" = "Un gros cadenas à quatre chiffres ; on voit le jour sous son anse";
 "scene77" = "Rien sous la barre, qui bat une fois comme un cœur";
-"scene78" = "De l'eau retenue par une goupille, une pierre retenue par une autre et, dessous, une pente qui mène à la barre, mais percée d'un trou";
+"scene78" = "Une fermeture éclair à la place de la barre, ouverte, son curseur au bout gauche";
 "scene79" = "Une barre qui vibre comme une corde";
 "scene80" = "Six morceaux de barre qui flottent à des profondeurs différentes";
 "scene81" = "Une clé USB devant sa prise";

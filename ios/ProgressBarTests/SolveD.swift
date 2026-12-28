@@ -2,10 +2,16 @@ import XCTest
 @testable import ProgressBar
 
 extension SolveTests {
+    /// Takes the slider of the zip to these places without letting it go.
+    private func zip(_ places: [CGFloat]) {
+        let level = level as! Level78, from = level.slider
+        drag([from] + places.map { at(level.barLeft + $0 * level.barWidth, from.y) }, in: 0.4 * Double(places.count))
+    }
+
     func solveD(_ birth: Int) -> Bool {
         let l = level, W = l.W, H = l.H
         switch birth {
-        case 78: press("stonePin"); wait(0.6); press("waterPin"); wait(2)
+        case 78: zip([0.6, 0.35, 0.95, 0.68, 1.05])
         case 82: drag([middle("far"), at(W / 2, H - 50)], in: 0.6); wait(0.6)
         case 88:
             press("key")
@@ -31,7 +37,7 @@ extension SolveTests {
 
     var mistakesD: [Int: () -> Void] {
         [
-            78: { for _ in 0..<3 { self.press("waterPin"); self.wait(2) } },
+            78: { for _ in 0..<4 { self.zip([1.1]) } },
             82: { let p = self.middle("far"); for side in [-1, 1] as [CGFloat] { self.drag([p, self.at(p.x + 260 * side, p.y)]); self.wait(1) } },
             88: { for _ in 0..<60 { self.press("key"); self.wait(0.05) } },
             93: { let level = self.level as! Level93; for _ in 0..<4 { self.drag([0, 1, 2, 5, 8].map(level.spot)); self.wait(0.5) } },

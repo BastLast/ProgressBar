@@ -182,8 +182,8 @@
         <item>Parmağını gezdir: ne kadar hızlı atarsa o kadar yakındır.</item>
     </string-array>
     <string-array name="hints_78">
-        <item>Su nereye gidecek?</item>
-        <item>Önce taş, sonra su.</item>
+        <item>Takılıyor. Hepsi takılır.</item>
+        <item>Biraz geri çek, sonra devam et.</item>
     </string-array>
     <string-array name="hints_79">
         <item>Esnek bir şey bu.</item>

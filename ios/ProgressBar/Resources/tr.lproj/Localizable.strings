@@ -134,8 +134,8 @@
 "hint_76_2" = "Kilitli değil: halkasından çek.";
 "hint_77_1" = "Bir düğme var. Onu göremiyorsun.";
 "hint_77_2" = "Parmağını gezdir: ne kadar hızlı atarsa o kadar yakındır.";
-"hint_78_1" = "Su nereye gidecek?";
-"hint_78_2" = "Önce taş, sonra su.";
+"hint_78_1" = "Takılıyor. Hepsi takılır.";
+"hint_78_2" = "Biraz geri çek, sonra devam et.";
 "hint_79_1" = "Esnek bir şey bu.";
 "hint_79_2" = "Çubuğu çekebildiğin kadar aşağı çek, sonra bırak.";
 "hint_7_1" = "Tam 100’e ulaşmalısın.";
@@ -248,7 +248,7 @@
 "scene75" = "Oyunun sonu gibi görünüyor ama küçük çubuklardan biri dolu değil";
 "scene76" = "Dört rakamlı büyük bir asma kilit; halkasının altından ışık görünüyor";
 "scene77" = "Çubuğun altında hiçbir şey yok; çubuk bir kez kalp gibi atıyor";
-"scene78" = "Bir pimin tuttuğu su, başka bir pimin tuttuğu taş ve altlarında çubuğa inen ama ortasında delik olan bir yokuş";
+"scene78" = "Çubuğun yerinde açık bir fermuar, sürgüsü sol uçta";
 "scene79" = "Tel gibi titreşen bir çubuk";
 "scene80" = "Farklı derinliklerde süzülen altı çubuk parçası";
 "scene81" = "Yuvasının önünde bir USB bellek";

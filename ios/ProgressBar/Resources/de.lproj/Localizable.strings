@@ -134,8 +134,8 @@
 "hint_76_2" = "Es ist nicht zu: Zieh am Bügel.";
 "hint_77_1" = "Da ist ein Knopf. Du siehst ihn nicht.";
 "hint_77_2" = "Bewege den Finger: Je schneller es pocht, desto näher ist er.";
-"hint_78_1" = "Wohin läuft das Wasser?";
-"hint_78_2" = "Erst der Stein, dann das Wasser.";
+"hint_78_1" = "Er klemmt. Wie alle anderen auch.";
+"hint_78_2" = "Ein Stück zurück, dann weiter.";
 "hint_79_1" = "Er ist dehnbar.";
 "hint_79_2" = "Zieh den Balken so weit wie möglich nach unten und lass los.";
 "hint_7_1" = "Du musst genau auf 100 kommen.";
@@ -248,7 +248,7 @@
 "scene75" = "Es sieht aus wie das Ende des Spiels, aber einer der kleinen Balken ist nicht voll";
 "scene76" = "Ein großes Vorhängeschloss mit vier Ziffern; unter seinem Bügel scheint Licht durch";
 "scene77" = "Nichts unter dem Balken, der einmal schlägt wie ein Herz";
-"scene78" = "Wasser, von einem Stift gehalten, ein Stein, von einem anderen gehalten, und darunter eine Schräge, die zum Balken führt, aber ein Loch hat";
+"scene78" = "Ein offener Reißverschluss anstelle des Balkens, der Schieber am linken Ende";
 "scene79" = "Ein Balken, der wie eine Saite schwingt";
 "scene80" = "Sechs Balkenstücke, die in unterschiedlicher Tiefe schweben";
 "scene81" = "Ein USB-Stecker vor seiner Buchse";
