@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Passing over a level, and starting over -->
+<resources>
+    <string name="more_help">もう一つヒント ›</string>
+    <string name="skip_for_a_token">トークンを1枚使ってスキップしますか？\n残りトークン：%1$d</string>
+    <string name="skip_for_free">このレベルをスキップしますか？今回は無料です。</string>
+    <string name="skip_yes">スキップ</string>
+    <string name="keep_searching">もう少し考える</string>
+    <string name="no_token">トークンがありません！スキップしたレベルをクリアすると、1枚戻ってきます。</string>
+    <string name="stuck">もしかして、行き詰まり？</string>
+    <string name="tokens">トークン：%1$d</string>
+    <string name="code">コードは？</string>
+    <string name="code_good">トークンを1枚獲得！</string>
+    <string name="code_used">使用済みです</string>
+    <string name="start_over_title">ぜんぶ入れ替えました</string>
+    <string name="start_over">新しいレベルがたくさん増え、以前のレベルも大きく変わったため、これまでの進み具合は意味がなくなってしまいました。みんな最初からスタートです！\n\nおわびに、レベルをスキップできるトークンをもう1枚どうぞ。</string>
+    <string name="start_over_go">はじめる</string>
+</resources>

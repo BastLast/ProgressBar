@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The two clues of the levels born after the 36th: where to look, then what to do -->
+<resources>
+    <string-array name="hints_37">
+        <item>이 막대에는 뭔가 빠져 있어요.</item>
+        <item>버튼을 구멍으로 끌어다 놓으세요.</item>
+    </string-array>
+    <string-array name="hints_38">
+        <item>누가 노크해요. 대답해 주세요.</item>
+        <item>휴대폰 뒷면을 세 번 두드리세요.</item>
+    </string-array>
+    <string-array name="hints_41">
+        <item>새고 있어요.</item>
+        <item>구멍을 손가락으로 1초 동안 막고, 다음 구멍도 막으세요.</item>
+    </string-array>
+    <string-array name="hints_42">
+        <item>이 게임은 처음부터 막대 하나를 숨기고 있어요.</item>
+        <item>화면 위쪽 끝에서 아래로 쓸어내리세요.</item>
+    </string-array>
+    <string-array name="hints_43">
+        <item>막대가 너무 긴 거라면요?</item>
+        <item>채워진 부분이 끝나는 곳을 손가락으로 자르세요.</item>
+    </string-array>
+    <string-array name="hints_44">
+        <item>이 숫자, 꽤 무거워요.</item>
+        <item>숫자를 막대 반대쪽 끝으로 옮기세요.</item>
+    </string-array>
+    <string-array name="hints_46">
+        <item>쉿. 잠들고 있어요.</item>
+        <item>휴대폰을 아주 천천히 좌우로 흔들어 주세요.</item>
+    </string-array>
+    <string-array name="hints_50">
+        <item>모래가 아래에 있어요.</item>
+        <item>휴대폰을 위아래로 뒤집고 기다리세요.</item>
+    </string-array>
+    <string-array name="hints_52">
+        <item>비밀번호가 바로 눈앞에 있어요.</item>
+        <item>이 레벨의 번호예요.</item>
+    </string-array>
+    <string-array name="hints_53">
+        <item>비가 오는데 막대는 젖지 않아요.</item>
+        <item>우산을 뒤집으세요. 위로 당기면 돼요.</item>
+    </string-array>
+    <string-array name="hints_54">
+        <item>굴러가요. 그리고 화면에 구멍이 있어요.</item>
+        <item>휴대폰을 기울여 구슬을 카메라로 굴리세요.</item>
+    </string-array>
+    <string-array name="hints_58">
+        <item>이 시계는 틀렸어요.</item>
+        <item>지금 시각으로 맞추세요.</item>
+    </string-array>
+    <string-array name="hints_60">
+        <item>공 하나, 그물 하나…</item>
+        <item>공을 0 안으로 던지세요.</item>
+    </string-array>
+    <string-array name="hints_61">
+        <item>전화 왔어요.</item>
+        <item>휴대폰을 귀에 대세요.</item>
+    </string-array>
+    <string-array name="hints_62">
+        <item>버튼이 물속에 있어요. 정말요?</item>
+        <item>비친 모습일 뿐이에요. 원래 있어야 할 위쪽을 누르세요.</item>
+    </string-array>
+    <string-array name="hints_63">
+        <item>구석을 살펴보세요.</item>
+        <item>들린 모서리를 당겨 종이를 떼어 내세요.</item>
+    </string-array>
+    <string-array name="hints_65">
+        <item>손가락은 화살표가 아니에요.</item>
+        <item>밀어서 화살표를 움직이고, 톡 쳐서 클릭하세요.</item>
+    </string-array>
+    <string-array name="hints_69">
+        <item>여긴 너무 깜깜해요.</item>
+        <item>휴대폰 손전등을 켜세요.</item>
+    </string-array>
+    <string-array name="hints_71">
+        <item>이 번호가 맞나요?</item>
+        <item>두 숫자의 자리를 바꾸세요.</item>
+    </string-array>
+    <string-array name="hints_72">
+        <item>들키면 안 돼요.</item>
+        <item>눈이 감겼을 때 움직이고, 뜨는 순간 멈추세요.</item>
+    </string-array>
+    <string-array name="hints_81">
+        <item>제대로 꽂은 거 맞아요?</item>
+        <item>뒤집어서 다시 해 보세요. 그리고 한 번 더.</item>
+    </string-array>
+    <string-array name="hints_85">
+        <item>0은 아무 가치가 없어요. 뭐, 자리에 따라 다르지만요.</item>
+        <item>0 두 개를 1의 오른쪽에 놓으세요.</item>
+    </string-array>
+    <string-array name="hints_91">
+        <item>당길수록 더 꽉 조여요.</item>
+        <item>고리 말고 끝을 당기세요.</item>
+    </string-array>
+    <string-array name="hints_97">
+        <item>고양이는 옮길 수 없어요.</item>
+        <item>조금 떨어진 곳에서 손가락을 움직이면 쫓아올 거예요.</item>
+    </string-array>
+</resources>

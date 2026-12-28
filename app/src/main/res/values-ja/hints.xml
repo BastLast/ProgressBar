@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The two clues of the levels born after the 36th: where to look, then what to do -->
+<resources>
+    <string-array name="hints_37">
+        <item>このバーには何かが足りません。</item>
+        <item>ボタンを穴までドラッグしましょう。</item>
+    </string-array>
+    <string-array name="hints_38">
+        <item>誰かがノックしています。返事をして。</item>
+        <item>スマホの背面を3回ノックしましょう。</item>
+    </string-array>
+    <string-array name="hints_41">
+        <item>もれています。</item>
+        <item>穴を指で1秒ふさいで、次の穴も同じように。</item>
+    </string-array>
+    <string-array name="hints_42">
+        <item>このゲームは最初からバーを一つ隠しています。</item>
+        <item>画面の上端から下にスワイプしましょう。</item>
+    </string-array>
+    <string-array name="hints_43">
+        <item>もしバーが長すぎるとしたら？</item>
+        <item>中身が終わるところで、バーを指で切りましょう。</item>
+    </string-array>
+    <string-array name="hints_44">
+        <item>この数字、かなり重いです。</item>
+        <item>数字をバーの反対側まで運びましょう。</item>
+    </string-array>
+    <string-array name="hints_46">
+        <item>しーっ。眠りかけています。</item>
+        <item>スマホをゆっくり、左右にゆらしましょう。</item>
+    </string-array>
+    <string-array name="hints_50">
+        <item>砂は下にあります。</item>
+        <item>スマホを上下さかさまにして、待ちましょう。</item>
+    </string-array>
+    <string-array name="hints_52">
+        <item>暗証番号は目の前にあります。</item>
+        <item>このレベルの番号です。</item>
+    </string-array>
+    <string-array name="hints_53">
+        <item>雨なのに、バーは濡れません。</item>
+        <item>傘を裏返しましょう。上に引っぱって。</item>
+    </string-array>
+    <string-array name="hints_54">
+        <item>転がります。そして画面には穴が一つ。</item>
+        <item>スマホを傾けて、玉をカメラまで転がしましょう。</item>
+    </string-array>
+    <string-array name="hints_58">
+        <item>この時計、合っていません。</item>
+        <item>今の時刻に合わせましょう。</item>
+    </string-array>
+    <string-array name="hints_60">
+        <item>ボールと、ネット…</item>
+        <item>ボールをゼロの中に投げ入れましょう。</item>
+    </string-array>
+    <string-array name="hints_61">
+        <item>あなたにです。</item>
+        <item>スマホを耳に当てましょう。</item>
+    </string-array>
+    <string-array name="hints_62">
+        <item>ボタンは水の中。本当に？</item>
+        <item>それは映った影です。本物があるはずの、上を押して。</item>
+    </string-array>
+    <string-array name="hints_63">
+        <item>すみっこを見てみましょう。</item>
+        <item>めくれた角を引っぱって、シートをはがしましょう。</item>
+    </string-array>
+    <string-array name="hints_65">
+        <item>あなたの指は矢印ではありません。</item>
+        <item>スライドで矢印を動かし、タップでクリック。</item>
+    </string-array>
+    <string-array name="hints_69">
+        <item>ここは真っ暗です。</item>
+        <item>スマホのライトをつけましょう。</item>
+    </string-array>
+    <string-array name="hints_71">
+        <item>その番号、合っていますか？</item>
+        <item>二つの数字を入れ替えましょう。</item>
+    </string-array>
+    <string-array name="hints_72">
+        <item>見つからないように。</item>
+        <item>目が閉じている間に進み、開いたらすぐ止まりましょう。</item>
+    </string-array>
+    <string-array name="hints_81">
+        <item>本当に向きは合っていますか？</item>
+        <item>裏返してもう一度。それから、さらにもう一度。</item>
+    </string-array>
+    <string-array name="hints_85">
+        <item>ゼロに価値はありません。場所によりますが。</item>
+        <item>二つのゼロを1の右に置きましょう。</item>
+    </string-array>
+    <string-array name="hints_91">
+        <item>引っぱるほど、固くなります。</item>
+        <item>輪ではなく、端を引っぱりましょう。</item>
+    </string-array>
+    <string-array name="hints_97">
+        <item>猫は動かせません。</item>
+        <item>少し離れたところで指を動かすと、追いかけてきます。</item>
+    </string-array>
+</resources>

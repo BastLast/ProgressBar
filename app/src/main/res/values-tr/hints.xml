@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The two clues of the levels born after the 36th: where to look, then what to do -->
+<resources>
+    <string-array name="hints_37">
+        <item>Bu çubukta bir şey eksik.</item>
+        <item>Düğmeyi boşluğa sürükle.</item>
+    </string-array>
+    <string-array name="hints_38">
+        <item>Biri kapıyı çalıyor. Cevap ver.</item>
+        <item>Telefonun arkasına üç kez vur.</item>
+    </string-array>
+    <string-array name="hints_41">
+        <item>Su sızdırıyor.</item>
+        <item>Deliği parmağınla bir saniye kapat, sonra diğerlerini.</item>
+    </string-array>
+    <string-array name="hints_42">
+        <item>Oyun baştan beri senden bir çubuk saklıyor.</item>
+        <item>Ekranın üst kenarından aşağı kaydır.</item>
+    </string-array>
+    <string-array name="hints_43">
+        <item>Ya çubuk fazla uzunsa?</item>
+        <item>Çubuğu parmağınla kes, tam dolu kısmın bittiği yerden.</item>
+    </string-array>
+    <string-array name="hints_44">
+        <item>Bu sayı epey ağır.</item>
+        <item>Sayıyı çubuğun öbür ucuna taşı.</item>
+    </string-array>
+    <string-array name="hints_46">
+        <item>Şşş. Uykuya dalıyor.</item>
+        <item>Telefonu yavaşça bir yandan öbür yana salla.</item>
+    </string-array>
+    <string-array name="hints_50">
+        <item>Kum aşağıda.</item>
+        <item>Telefonu baş aşağı çevir ve bekle.</item>
+    </string-array>
+    <string-array name="hints_52">
+        <item>Kod gözünün önünde.</item>
+        <item>Bölümün numarası.</item>
+    </string-array>
+    <string-array name="hints_53">
+        <item>Yağmur yağıyor ama çubuk kuru kalıyor.</item>
+        <item>Şemsiyeyi ters çevir: yukarı doğru çek.</item>
+    </string-array>
+    <string-array name="hints_54">
+        <item>Yuvarlanıyor. Ve ekranında bir delik var.</item>
+        <item>Telefonu eğerek bilyeyi kameraya götür.</item>
+    </string-array>
+    <string-array name="hints_58">
+        <item>Bu saat yanlış.</item>
+        <item>Şu an saat kaçsa ona ayarla.</item>
+    </string-array>
+    <string-array name="hints_60">
+        <item>Bir top, bir file…</item>
+        <item>Topu sıfırın içine at.</item>
+    </string-array>
+    <string-array name="hints_61">
+        <item>Sana geliyor.</item>
+        <item>Telefonu kulağına götür.</item>
+    </string-array>
+    <string-array name="hints_62">
+        <item>Düğme suyun içinde. Gerçekten mi?</item>
+        <item>O sadece yansıması: yukarıya, olması gereken yere bas.</item>
+    </string-array>
+    <string-array name="hints_63">
+        <item>Köşelere bak.</item>
+        <item>Kalkık köşeden çek ve kâğıdı sök.</item>
+    </string-array>
+    <string-array name="hints_65">
+        <item>Parmağın ok değil.</item>
+        <item>Oku hareket ettirmek için kaydır, tıklamak için dokun.</item>
+    </string-array>
+    <string-array name="hints_69">
+        <item>Burası zifiri karanlık.</item>
+        <item>Telefonunun fenerini aç.</item>
+    </string-array>
+    <string-array name="hints_71">
+        <item>Doğru numara bu mu?</item>
+        <item>İki rakamın yerini değiştir.</item>
+    </string-array>
+    <string-array name="hints_72">
+        <item>Kimse seni görmesin.</item>
+        <item>Göz kapalıyken ilerle, açılır açılmaz dur.</item>
+    </string-array>
+    <string-array name="hints_81">
+        <item>Doğru taktığına emin misin?</item>
+        <item>Çevir ve yeniden dene. Sonra bir kez daha.</item>
+    </string-array>
+    <string-array name="hints_85">
+        <item>Sıfırın değeri yoktur. Yani, yerine bağlı.</item>
+        <item>İki sıfırı 1’in sağına koy.</item>
+    </string-array>
+    <string-array name="hints_91">
+        <item>Çektikçe daha çok sıkılıyor.</item>
+        <item>Bir ucundan çek, halkasından değil.</item>
+    </string-array>
+    <string-array name="hints_97">
+        <item>Bir kedi yerinden kaldırılmaz.</item>
+        <item>Parmağını biraz uzakta oynat: onu yakalamaya gelir.</item>
+    </string-array>
+</resources>

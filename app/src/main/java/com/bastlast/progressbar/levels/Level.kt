@@ -2,6 +2,10 @@ package com.bastlast.progressbar.levels
 
 import android.animation.ObjectAnimator
 import android.animation.ValueAnimator
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -17,12 +21,19 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.annotation.LayoutRes
 import androidx.annotation.StringRes
+import androidx.core.content.getSystemService
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnLayout
 import androidx.core.view.isVisible
+import com.bastlast.progressbar.Patience
+import com.bastlast.progressbar.Payment
 import com.bastlast.progressbar.Progress
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.Screen
+import com.bastlast.progressbar.Tokens
 import com.bastlast.progressbar.paint
+import kotlin.math.abs
 
 /**
  * A level: one progress bar, and its own way of filling it. Under the bar come its [controls], or a [sign]
@@ -33,6 +44,13 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     private val repeated = mutableListOf<Runnable>()
     private val idles = mutableListOf<ObjectAnimator>()
     private var won = false
+    private val patience by lazy { Patience(this, javaClass.birth) }
+    private var moved: SensorEventListener? = null
+    private val question: View by lazy { findViewById(R.id.question) }
+    private var clues = 0
+
+    /** While the player is being asked something, the level holds its breath. */
+    private val asking get() = question.isVisible
 
     protected val bar: ProgressBar by lazy { findViewById(R.id.bar) }
     private val curtain: View by lazy { findViewById(R.id.curtain) }
@@ -44,7 +62,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     /** How full the bar is; reaching 100 wins the level. */
     protected var filled = 0
         set(value) {
-            if (won) {
+            if (won || asking) {
                 return
             }
             val before = field
@@ -103,7 +121,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
 
     /** Empties the bar with a shake, so a mistake is felt as one. */
     protected fun fail() {
-        if (won) {
+        if (won || asking) {
             return
         }
         if (filled > 0) {
@@ -163,19 +181,60 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         }
         repeated.forEach(handler::post)
         idles.forEach(ObjectAnimator::start)
-        after(HELP_AFTER_MS) { appear(findViewById(R.id.help)) }
+        after(HELP_AFTER_MS) { if (clues == 0) appear(findViewById(R.id.help)) }
+        patience.stir()
+        after(SECOND_MS, ::waitWithThem)
+        listenToMoves()
+    }
+
+    private fun waitWithThem() {
+        patience.tick()
+        if (patience.isOver && !patience.asked && patience.untouchedFor > CALM_MS && hasWindowFocus() && !isBehind()) {
+            patience.asked = true
+            ask(getString(R.string.stuck) + "\n" + skipQuestion(), ::passOver)
+        }
+        if (!won) {
+            after(SECOND_MS, ::waitWithThem)
+        }
+    }
+
+    /** A phone held in the hand never lies perfectly still. */
+    private fun listenToMoves() {
+        val sensors = getSystemService<SensorManager>() ?: return
+        val sensor = sensors.getDefaultSensor(Sensor.TYPE_ACCELEROMETER) ?: return
+        moved = object : SensorEventListener {
+            private var last = FloatArray(3)
+
+            override fun onSensorChanged(event: SensorEvent) {
+                if (last.indices.any { abs(event.values[it] - last[it]) > MOVED }) {
+                    last = event.values.clone()
+                    patience.move()
+                }
+            }
+
+            override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
+        }.also { sensors.registerListener(it, sensor, SensorManager.SENSOR_DELAY_NORMAL) }
+    }
+
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        patience.stir()
     }
 
     override fun onPause() {
         super.onPause()
         handler.removeCallbacksAndMessages(null)
         idles.forEach(ObjectAnimator::cancel)
+        patience.save()
+        moved?.let { getSystemService<SensorManager>()?.unregisterListener(it) }
     }
 
-    /** A player who has searched for a while is offered a clue, then the way out. */
+    /** A player who has searched for a while is offered a clue, then a plainer one, and the way out. */
     fun help(view: View) {
-        view.isVisible = false
-        findViewById<TextView>(R.id.hint).text = javaClass.hints(this).first()
+        val hints = javaClass.hints(this)
+        findViewById<TextView>(R.id.hint).text = hints[clues++]
+        findViewById<View>(R.id.more).isVisible = clues < hints.size
+        findViewById<View>(R.id.help).isVisible = false
         appear(findViewById(R.id.hints))
     }
 
@@ -189,14 +248,55 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         view.animate().alpha(1f).translationY(0f).duration = ENTRANCE_MS
     }
 
-    fun skip(view: View) {
-        filled = FULL
+    /** Won or passed over already: there is nothing left to pay. */
+    private fun isBehind() = javaClass.birth in Progress.won(this) || javaClass.birth in Progress.skipped(this)
+
+    fun skip(view: View) = when {
+        won || asking -> Unit
+        isBehind() -> leave()
+        Tokens.left(this) > 0 || patience.isOver -> ask(skipQuestion(), ::passOver)
+        else -> ask(getString(R.string.no_token), null)
+    }
+
+    private fun skipQuestion() = Tokens.left(this).let { if (it > 0) getString(R.string.skip_for_a_token, it) else getString(R.string.skip_for_free) }
+
+    private fun passOver() {
+        val payment = if (Tokens.left(this) > 0) Payment.TOKEN else Payment.FREE
+        if (payment == Payment.TOKEN) {
+            Tokens.spend(this)
+        }
+        Progress.skip(this, javaClass.birth, payment)
+        leave()
+    }
+
+    /** Asked within the level: a window of its own would bring the bars of Android back. */
+    private fun ask(text: String, yes: (() -> Unit)?) {
+        currentFocus?.let {
+            it.clearFocus()
+            WindowCompat.getInsetsController(window, it).hide(WindowInsetsCompat.Type.ime())
+        }
+        findViewById<TextView>(R.id.question_text).text = text
+        findViewById<View>(R.id.yes).apply {
+            isVisible = yes != null
+            setOnClickListener {
+                question.isVisible = false
+                yes?.invoke()
+            }
+        }
+        findViewById<View>(R.id.no).setOnClickListener { question.isVisible = false }
+        appear(question)
     }
 
     /** The full bar is the reward of the game: it is given time to be seen, then overflows. */
     private fun win() {
-        won = true
         Progress.win(this, javaClass.birth)
+        Tokens.giveBack(this, javaClass.birth)
+        leave()
+    }
+
+    private fun leave() {
+        won = true
+        bar.setProgress(FULL, true)
         bar.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
         listOf(View.SCALE_X, View.SCALE_Y).forEach {
             val size = it.get(number)
@@ -233,5 +333,8 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         private const val SWELL_MS = 200L
         private const val HOP = 1.15f
         private const val HELP_AFTER_MS = 30_000L
+        private const val SECOND_MS = 1_000L
+        private const val CALM_MS = 3_000L
+        private const val MOVED = 0.5f
     }
 }

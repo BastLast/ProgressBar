@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Passing over a level, and starting over -->
+<resources>
+    <string name="more_help">Outra dica ›</string>
+    <string name="skip_for_a_token">Pular este nível por uma ficha?\nFichas restantes: %1$d</string>
+    <string name="skip_for_free">Pular este nível? É por nossa conta.</string>
+    <string name="skip_yes">Pular</string>
+    <string name="keep_searching">Vou continuar</string>
+    <string name="no_token">Acabaram as fichas! Volte e vença um nível pulado: ele devolve a dele.</string>
+    <string name="stuck">Ei, travou?</string>
+    <string name="tokens">Fichas: %1$d</string>
+    <string name="code">Um código?</string>
+    <string name="code_good">Mais uma ficha!</string>
+    <string name="code_used">Já usado</string>
+    <string name="start_over_title">Mudamos tudo de lugar</string>
+    <string name="start_over">Níveis novos por toda parte, e os antigos tão refeitos que seu progresso já não queria dizer nada. Todo mundo recomeça do zero!\n\nPara compensar, aqui está mais uma ficha para pular um nível.</string>
+    <string name="start_over_go">Vamos lá</string>
+</resources>

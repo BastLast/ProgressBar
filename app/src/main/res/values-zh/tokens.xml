@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Passing over a level, and starting over -->
+<resources>
+    <string name="more_help">再来一条提示 ›</string>
+    <string name="skip_for_a_token">用一枚代币跳过本关？\n剩余代币：%1$d</string>
+    <string name="skip_for_free">跳过本关？这次免费。</string>
+    <string name="skip_yes">跳过</string>
+    <string name="keep_searching">我再想想</string>
+    <string name="no_token">代币用完了！回去通过一个跳过的关卡，就能拿回那枚代币。</string>
+    <string name="stuck">嘿，卡住了吗？</string>
+    <string name="tokens">代币：%1$d</string>
+    <string name="code">有代码吗？</string>
+    <string name="code_good">多了一枚代币！</string>
+    <string name="code_used">已经用过了</string>
+    <string name="start_over_title">我们把一切都打乱了</string>
+    <string name="start_over">到处都是新关卡，旧关卡也大变样，原来的进度已经没有意义了。大家一起从头开始！\n\n作为补偿，再送你一枚可以跳过关卡的代币。</string>
+    <string name="start_over_go">出发</string>
+</resources>

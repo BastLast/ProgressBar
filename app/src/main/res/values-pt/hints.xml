@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The two clues of the levels born after the 36th: where to look, then what to do -->
+<resources>
+    <string-array name="hints_37">
+        <item>Falta alguma coisa nesta barra.</item>
+        <item>Arraste o botão até o buraco.</item>
+    </string-array>
+    <string-array name="hints_38">
+        <item>Estão batendo. Responda.</item>
+        <item>Dê três batidinhas nas costas do celular.</item>
+    </string-array>
+    <string-array name="hints_41">
+        <item>Está vazando.</item>
+        <item>Tape o buraco com o dedo por um segundo, depois os seguintes.</item>
+    </string-array>
+    <string-array name="hints_42">
+        <item>O jogo esconde uma barra de você desde o começo.</item>
+        <item>Deslize para baixo a partir da borda de cima da tela.</item>
+    </string-array>
+    <string-array name="hints_43">
+        <item>E se a barra fosse comprida demais?</item>
+        <item>Corte a barra com o dedo, bem onde termina a parte cheia.</item>
+    </string-array>
+    <string-array name="hints_44">
+        <item>Esse número pesa bastante.</item>
+        <item>Leve o número até a outra ponta da barra.</item>
+    </string-array>
+    <string-array name="hints_46">
+        <item>Psiu. Ela está dormindo.</item>
+        <item>Balance o celular bem devagar, de um lado para o outro.</item>
+    </string-array>
+    <string-array name="hints_50">
+        <item>A areia está embaixo.</item>
+        <item>Vire o celular de cabeça para baixo e espere.</item>
+    </string-array>
+    <string-array name="hints_52">
+        <item>O código está bem na sua frente.</item>
+        <item>É o número do nível.</item>
+    </string-array>
+    <string-array name="hints_53">
+        <item>Está chovendo, e a barra continua seca.</item>
+        <item>Vire o guarda-chuva do avesso: puxe-o para cima.</item>
+    </string-array>
+    <string-array name="hints_54">
+        <item>Ela rola. E há um buraco na sua tela.</item>
+        <item>Incline o celular para levar a bolinha até a câmera.</item>
+    </string-array>
+    <string-array name="hints_58">
+        <item>Este relógio está errado.</item>
+        <item>Acerte-o com a hora de agora.</item>
+    </string-array>
+    <string-array name="hints_60">
+        <item>Uma bola, uma rede…</item>
+        <item>Jogue a bola dentro do zero.</item>
+    </string-array>
+    <string-array name="hints_61">
+        <item>É para você.</item>
+        <item>Leve o celular ao ouvido.</item>
+    </string-array>
+    <string-array name="hints_62">
+        <item>O botão está na água. Será mesmo?</item>
+        <item>É só o reflexo: aperte em cima, onde ele deveria estar.</item>
+    </string-array>
+    <string-array name="hints_63">
+        <item>Olhe nos cantos.</item>
+        <item>Puxe o canto levantado e descole a folha.</item>
+    </string-array>
+    <string-array name="hints_65">
+        <item>Seu dedo não é a seta.</item>
+        <item>Deslize para mover a seta, toque para clicar.</item>
+    </string-array>
+    <string-array name="hints_69">
+        <item>Não dá para ver nada aqui.</item>
+        <item>Acenda a lanterna do celular.</item>
+    </string-array>
+    <string-array name="hints_71">
+        <item>Esse é o número certo?</item>
+        <item>Troque os dois algarismos de lugar.</item>
+    </string-array>
+    <string-array name="hints_72">
+        <item>Ninguém pode ver você.</item>
+        <item>Avance com o olho fechado e pare assim que ele abrir.</item>
+    </string-array>
+    <string-array name="hints_81">
+        <item>Tem certeza de que está do lado certo?</item>
+        <item>Vire e tente de novo. E depois mais uma vez.</item>
+    </string-array>
+    <string-array name="hints_85">
+        <item>Um zero não vale nada. Bem, depende de onde.</item>
+        <item>Coloque os dois zeros à direita do 1.</item>
+    </string-array>
+    <string-array name="hints_91">
+        <item>Quanto mais você puxa, mais aperta.</item>
+        <item>Puxe uma ponta, não uma alça.</item>
+    </string-array>
+    <string-array name="hints_97">
+        <item>Não se tira um gato do lugar.</item>
+        <item>Mexa o dedo um pouco mais longe: ele virá caçá-lo.</item>
+    </string-array>
+</resources>

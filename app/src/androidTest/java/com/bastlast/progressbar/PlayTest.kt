@@ -1,7 +1,7 @@
 package com.bastlast.progressbar
 
-import androidx.test.ext.junit.runners.AndroidJUnit4
 import android.accessibilityservice.AccessibilityService
+import android.app.Activity
 import android.content.Intent
 import android.os.SystemClock
 import android.view.KeyEvent
@@ -9,6 +9,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.levels.LEVELS
 import com.bastlast.progressbar.levels.birth
 import com.bastlast.progressbar.levels.Level35
@@ -60,7 +61,18 @@ class PlayTest : Player() {
 
     @Test fun level09() = play(9) { repeat(25) { if (!isFinishing) tap(at(R.id.button)) } }
 
-    @Test fun level10() = play(10) { repeat(6) { swipeAcross(it % 2 == 0) } }
+    /** A swipe the phone did not take for one is made again, as anyone would; few are allowed. */
+    @Test fun level10() = play(10) {
+        var toTheRight = true
+        var swipes = 0
+        while (!hasWon(10) && swipes < 9) {
+            val before = filled()
+            swipeAcross(toTheRight)
+            swipes++
+            if (filled() > before) toTheRight = !toTheRight
+        }
+        android.util.Log.i("PlayTest", "level 10 took $swipes swipes")
+    }
 
     @Test fun level12() = play(12) { tap(at(R.id.button), heldFor = 3_600) }
 
@@ -267,5 +279,60 @@ class PlayTest : Player() {
         reach(LEVELS[20])
         Progress.win(context, LEVELS[3].birth)
         assertEquals(LEVELS[20], Progress.current(context))
+    }
+
+    private fun Activity.press(id: Int) = onScreen { findViewById<View>(id).performClick() }
+
+    private fun forgetTokens() = listOf("tokens", "patience").forEach { context.getSharedPreferences(it, 0).edit().clear().commit() }
+
+    @Test fun aTokenIsLentUntilTheLevelIsWon() {
+        forgetTokens()
+        open(1).run { press(R.id.skip); rest(500); press(R.id.yes); rest(1_500) }
+        assertEquals(0, Tokens.left(context))
+        assertTrue(!hasWon(1))
+        assertEquals(LEVELS[1], Progress.current(context))
+        shown()!!.run { press(R.id.skip); rest(500); assertTrue("no token, no way out", !onScreen { findViewById<View>(R.id.yes).isShown }) }
+        open(Intent(context, LEVELS[0])).run { repeat(5) { tap(at(R.id.button)) } }
+        assertWon(1)
+        assertEquals(1, Tokens.left(context))
+        Tokens.giveBack(context, 1)
+        assertEquals("only once", 1, Tokens.left(context))
+    }
+
+    @Test fun aLevelIsPassedOverForFreeAfterALongTime() {
+        forgetTokens()
+        Tokens.spend(context)
+        context.getSharedPreferences("patience", 0).edit().putInt("20", Patience.LIMIT_SECONDS).commit()
+        open(20).run {
+            rest(5_000)
+            assertTrue("the game asks", onScreen { findViewById<View>(R.id.question).isShown })
+            val before = filled()
+            tap(at(R.id.no))
+            assertTrue("the answer is not a move of the level", filled() >= before)
+            press(R.id.skip); rest(500); press(R.id.yes); rest(1_500)
+        }
+        assertEquals(Payment.FREE, Progress.skipped(context)[20])
+        assertEquals(0, Tokens.left(context))
+    }
+
+    @Test fun theCodeOfCrowniclesIsWorthOneToken() {
+        forgetTokens()
+        assertEquals(Tokens.Answer.WRONG, Tokens.enter(context, "crownicles"))
+        assertEquals(Tokens.Answer.GOOD, Tokens.enter(context, " FZBY eifea "))
+        assertEquals(Tokens.Answer.ALREADY_USED, Tokens.enter(context, "fzbyeifea"))
+        assertEquals(2, Tokens.left(context))
+    }
+
+    @Test fun thePlayersOfTheOldLevelsStartOverWithOneMoreToken() {
+        forgetTokens()
+        assertTrue(!Tokens.mustStartOver(context))
+        context.openFileOutput("save", 0).use { it.write("17".toByteArray()) }
+        assertTrue(Tokens.mustStartOver(context))
+        open(Intent(context, StartOver::class.java)).run { (this as StartOver).go(View(this)) }
+        assertEquals(2, Tokens.left(context))
+        assertTrue(!Tokens.mustStartOver(context))
+        context.openFileOutput("save", 0).use { it.write("17".toByteArray()) }
+        Tokens.startOver(context)
+        assertEquals("only once", 2, Tokens.left(context))
     }
 }

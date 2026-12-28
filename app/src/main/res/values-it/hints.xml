@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The two clues of the levels born after the 36th: where to look, then what to do -->
+<resources>
+    <string-array name="hints_37">
+        <item>A questa barra manca qualcosa.</item>
+        <item>Trascina il pulsante nel buco.</item>
+    </string-array>
+    <string-array name="hints_38">
+        <item>Bussano. Rispondi.</item>
+        <item>Bussa tre volte sul retro del telefono.</item>
+    </string-array>
+    <string-array name="hints_41">
+        <item>Perde.</item>
+        <item>Tappa il buco con il dito per un secondo, poi i successivi.</item>
+    </string-array>
+    <string-array name="hints_42">
+        <item>Il gioco ti nasconde una barra dall’inizio.</item>
+        <item>Scorri verso il basso dal bordo superiore dello schermo.</item>
+    </string-array>
+    <string-array name="hints_43">
+        <item>E se la barra fosse troppo lunga?</item>
+        <item>Taglia la barra con il dito, proprio dove finisce la parte piena.</item>
+    </string-array>
+    <string-array name="hints_44">
+        <item>Quel numero è bello pesante.</item>
+        <item>Porta il numero all’altra estremità della barra.</item>
+    </string-array>
+    <string-array name="hints_46">
+        <item>Sst. Si sta addormentando.</item>
+        <item>Culla il telefono piano piano, da un lato all’altro.</item>
+    </string-array>
+    <string-array name="hints_50">
+        <item>La sabbia è in basso.</item>
+        <item>Capovolgi il telefono e aspetta.</item>
+    </string-array>
+    <string-array name="hints_52">
+        <item>Hai il codice sotto gli occhi.</item>
+        <item>È il numero del livello.</item>
+    </string-array>
+    <string-array name="hints_53">
+        <item>Piove, e la barra resta asciutta.</item>
+        <item>Rovescia l’ombrello: tiralo verso l’alto.</item>
+    </string-array>
+    <string-array name="hints_54">
+        <item>Rotola. E c’è un buco nel tuo schermo.</item>
+        <item>Inclina il telefono per portare la biglia nella fotocamera.</item>
+    </string-array>
+    <string-array name="hints_58">
+        <item>Questo orologio non è giusto.</item>
+        <item>Mettilo sull’ora di adesso.</item>
+    </string-array>
+    <string-array name="hints_60">
+        <item>Un pallone, una rete…</item>
+        <item>Lancia il pallone dentro lo zero.</item>
+    </string-array>
+    <string-array name="hints_61">
+        <item>È per te.</item>
+        <item>Porta il telefono all’orecchio.</item>
+    </string-array>
+    <string-array name="hints_62">
+        <item>Il pulsante è nell’acqua. Davvero?</item>
+        <item>È solo il suo riflesso: premi sopra, dove dovrebbe essere.</item>
+    </string-array>
+    <string-array name="hints_63">
+        <item>Guarda negli angoli.</item>
+        <item>Tira l’angolo sollevato e stacca il foglio.</item>
+    </string-array>
+    <string-array name="hints_65">
+        <item>Il tuo dito non è la freccia.</item>
+        <item>Scorri per muovere la freccia, tocca per fare clic.</item>
+    </string-array>
+    <string-array name="hints_69">
+        <item>Qui non si vede niente.</item>
+        <item>Accendi la torcia del telefono.</item>
+    </string-array>
+    <string-array name="hints_71">
+        <item>È il numero giusto?</item>
+        <item>Scambia le due cifre.</item>
+    </string-array>
+    <string-array name="hints_72">
+        <item>Non farti vedere.</item>
+        <item>Avanza quando l’occhio è chiuso, fermati appena si apre.</item>
+    </string-array>
+    <string-array name="hints_81">
+        <item>Sicuro che sia dal lato giusto?</item>
+        <item>Girala e riprova. Poi ancora una volta.</item>
+    </string-array>
+    <string-array name="hints_85">
+        <item>Uno zero non vale niente. Beh, dipende da dove.</item>
+        <item>Metti i due zeri a destra dell’1.</item>
+    </string-array>
+    <string-array name="hints_91">
+        <item>Più tiri, più si stringe.</item>
+        <item>Tira un capo, non un’asola.</item>
+    </string-array>
+    <string-array name="hints_97">
+        <item>Un gatto non si sposta.</item>
+        <item>Muovi il dito un po’ più in là: verrà a cacciarlo.</item>
+    </string-array>
+</resources>

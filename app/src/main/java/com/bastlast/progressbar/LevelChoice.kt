@@ -5,8 +5,9 @@ import android.os.Bundle
 import android.widget.GridLayout
 import android.widget.TextView
 import com.bastlast.progressbar.levels.LEVELS
+import com.bastlast.progressbar.levels.birth
 
-/** Every level, to play one again; those not reached yet stay dim. */
+/** Every level, to play one again; those passed over are paler, those not reached yet dim. */
 class LevelChoice : Screen(R.layout.activity_level_choice) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -25,10 +26,15 @@ class LevelChoice : Screen(R.layout.activity_level_choice) {
     override fun onResume() {
         super.onResume()
         val grid = findViewById<GridLayout>(R.id.levels)
+        val skipped = Progress.skipped(this).keys - Progress.won(this)
         LEVELS.forEachIndexed { index, screen ->
             grid.getChildAt(index).apply {
                 isEnabled = Progress.isOpen(this@LevelChoice, screen)
-                alpha = if (isEnabled) 1f else 0.25f
+                alpha = when {
+                    !isEnabled -> 0.25f
+                    screen.birth in skipped -> 0.6f
+                    else -> 1f
+                }
                 setOnClickListener { startActivity(Intent(this@LevelChoice, screen)) }
             }
         }

@@ -3,7 +3,12 @@ package com.bastlast.progressbar
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.CycleInterpolator
+import android.widget.EditText
 import android.widget.TextView
+import androidx.annotation.StringRes
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 
 /** Where the player chooses how the game looks: each look is shown as a small level painted with it. */
 class Settings : Screen(R.layout.activity_settings) {
@@ -21,6 +26,34 @@ class Settings : Screen(R.layout.activity_settings) {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        countTokens()
+        findViewById<EditText>(R.id.code).setOnEditorActionListener { field, _, _ ->
+            when (Tokens.enter(this, field.text.toString())) {
+                Tokens.Answer.GOOD -> {
+                    countTokens()
+                    answer(field, R.string.code_good)
+                }
+                Tokens.Answer.ALREADY_USED -> answer(field, R.string.code_used)
+                Tokens.Answer.WRONG -> field.animate().translationX(SHAKE_PX).setInterpolator(CycleInterpolator(3f)).setDuration(SHAKE_MS)
+                    .withEndAction { field.translationX = 0f }
+            }
+            true
+        }
+    }
+
+    private fun countTokens() {
+        findViewById<TextView>(R.id.tokens).text = getString(R.string.tokens, Tokens.left(this))
+    }
+
+    private fun answer(field: TextView, @StringRes text: Int) {
+        field.text = ""
+        field.setHint(text)
+        field.clearFocus()
+        WindowCompat.getInsetsController(window, field).hide(WindowInsetsCompat.Type.ime())
+    }
+
     private fun choose(choice: Look) {
         if (choice != look) {
             Look.choose(this, choice)
@@ -35,5 +68,7 @@ class Settings : Screen(R.layout.activity_settings) {
     private companion object {
         /** The level whose colour the previews wear, which is not that of this screen. */
         const val PREVIEWED = 36
+        const val SHAKE_PX = 24f
+        const val SHAKE_MS = 280L
     }
 }

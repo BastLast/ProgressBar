@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The two clues of the levels born after the 36th: where to look, then what to do -->
+<resources>
+    <string-array name="hints_37">
+        <item>Temu paskowi czegoś brakuje.</item>
+        <item>Przeciągnij przycisk do dziury.</item>
+    </string-array>
+    <string-array name="hints_38">
+        <item>Ktoś puka. Odpowiedz.</item>
+        <item>Zapukaj trzy razy w tył telefonu.</item>
+    </string-array>
+    <string-array name="hints_41">
+        <item>Przecieka.</item>
+        <item>Zatkaj dziurę palcem na sekundę, a potem kolejne.</item>
+    </string-array>
+    <string-array name="hints_42">
+        <item>Gra od początku ukrywa przed tobą pewien pasek.</item>
+        <item>Przesuń palcem w dół od górnej krawędzi ekranu.</item>
+    </string-array>
+    <string-array name="hints_43">
+        <item>A może ten pasek jest za długi?</item>
+        <item>Przetnij pasek palcem, dokładnie tam, gdzie kończy się wypełnienie.</item>
+    </string-array>
+    <string-array name="hints_44">
+        <item>Ta liczba sporo waży.</item>
+        <item>Przenieś liczbę na drugi koniec paska.</item>
+    </string-array>
+    <string-array name="hints_46">
+        <item>Cii. Zasypia.</item>
+        <item>Kołysz telefonem bardzo delikatnie, z boku na bok.</item>
+    </string-array>
+    <string-array name="hints_50">
+        <item>Piasek jest na dole.</item>
+        <item>Odwróć telefon do góry nogami i poczekaj.</item>
+    </string-array>
+    <string-array name="hints_52">
+        <item>Kod masz przed oczami.</item>
+        <item>To numer poziomu.</item>
+    </string-array>
+    <string-array name="hints_53">
+        <item>Pada, a pasek jest suchy.</item>
+        <item>Wywiń parasol na drugą stronę: pociągnij go w górę.</item>
+    </string-array>
+    <string-array name="hints_54">
+        <item>Toczy się. A w ekranie jest dziura.</item>
+        <item>Przechyl telefon, żeby kulka wpadła do obiektywu.</item>
+    </string-array>
+    <string-array name="hints_58">
+        <item>Ten zegar źle chodzi.</item>
+        <item>Ustaw godzinę, która jest teraz.</item>
+    </string-array>
+    <string-array name="hints_60">
+        <item>Piłka, siatka…</item>
+        <item>Wrzuć piłkę do zera.</item>
+    </string-array>
+    <string-array name="hints_61">
+        <item>To do ciebie.</item>
+        <item>Przyłóż telefon do ucha.</item>
+    </string-array>
+    <string-array name="hints_62">
+        <item>Przycisk jest w wodzie. Na pewno?</item>
+        <item>To tylko odbicie: naciśnij wyżej, tam gdzie powinien być.</item>
+    </string-array>
+    <string-array name="hints_63">
+        <item>Zajrzyj w rogi.</item>
+        <item>Pociągnij za odstający róg i odklej kartkę.</item>
+    </string-array>
+    <string-array name="hints_65">
+        <item>Twój palec to nie strzałka.</item>
+        <item>Przesuwaj, by ruszać strzałką, dotknij, by kliknąć.</item>
+    </string-array>
+    <string-array name="hints_69">
+        <item>Nic tu nie widać.</item>
+        <item>Włącz latarkę w telefonie.</item>
+    </string-array>
+    <string-array name="hints_71">
+        <item>Czy to właściwy numer?</item>
+        <item>Zamień cyfry miejscami.</item>
+    </string-array>
+    <string-array name="hints_72">
+        <item>Nie daj się zobaczyć.</item>
+        <item>Idź, gdy oko jest zamknięte, stań, gdy tylko się otworzy.</item>
+    </string-array>
+    <string-array name="hints_81">
+        <item>Na pewno dobrą stroną?</item>
+        <item>Odwróć i spróbuj znowu. A potem jeszcze raz.</item>
+    </string-array>
+    <string-array name="hints_85">
+        <item>Zero nic nie jest warte. No, zależy gdzie.</item>
+        <item>Postaw oba zera na prawo od 1.</item>
+    </string-array>
+    <string-array name="hints_91">
+        <item>Im mocniej ciągniesz, tym bardziej się zaciska.</item>
+        <item>Pociągnij za koniec, nie za pętlę.</item>
+    </string-array>
+    <string-array name="hints_97">
+        <item>Kota się nie przestawia.</item>
+        <item>Poruszaj palcem trochę dalej: przyjdzie na niego zapolować.</item>
+    </string-array>
+</resources>

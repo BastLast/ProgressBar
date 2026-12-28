@@ -15,7 +15,7 @@ class Splasscreen : Screen(R.layout.activity_splash) {
         animation = ObjectAnimator.ofInt(findViewById<ProgressBar>(R.id.bar), "progress", 0, FULL).apply {
             duration = FILLING_MS
             doOnEnd {
-                startActivity(Intent(this@Splasscreen, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
+                startActivity(Intent(this@Splasscreen, if (Tokens.mustStartOver(this@Splasscreen)) StartOver::class.java else MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
                 finish()
             }
             start()

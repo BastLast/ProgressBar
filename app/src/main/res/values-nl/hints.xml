@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The two clues of the levels born after the 36th: where to look, then what to do -->
+<resources>
+    <string-array name="hints_37">
+        <item>Er ontbreekt iets aan deze balk.</item>
+        <item>Sleep de knop in het gat.</item>
+    </string-array>
+    <string-array name="hints_38">
+        <item>Er wordt geklopt. Geef antwoord.</item>
+        <item>Klop drie keer op de achterkant van de telefoon.</item>
+    </string-array>
+    <string-array name="hints_41">
+        <item>Hij lekt.</item>
+        <item>Houd je vinger een seconde op het gat, en dan op de volgende.</item>
+    </string-array>
+    <string-array name="hints_42">
+        <item>Het spel verbergt al de hele tijd een balk voor je.</item>
+        <item>Veeg omlaag vanaf de bovenrand van het scherm.</item>
+    </string-array>
+    <string-array name="hints_43">
+        <item>En als de balk nu te lang was?</item>
+        <item>Snijd de balk met je vinger door, precies waar het volle deel eindigt.</item>
+    </string-array>
+    <string-array name="hints_44">
+        <item>Dat getal is behoorlijk zwaar.</item>
+        <item>Draag het getal naar het andere eind van de balk.</item>
+    </string-array>
+    <string-array name="hints_46">
+        <item>Sst. Hij valt in slaap.</item>
+        <item>Wieg de telefoon heel zachtjes heen en weer.</item>
+    </string-array>
+    <string-array name="hints_50">
+        <item>Het zand ligt onderin.</item>
+        <item>Zet de telefoon op zijn kop en wacht.</item>
+    </string-array>
+    <string-array name="hints_52">
+        <item>Je hebt de code voor je neus.</item>
+        <item>Het is het nummer van het level.</item>
+    </string-array>
+    <string-array name="hints_53">
+        <item>Het regent, en de balk blijft droog.</item>
+        <item>Klap de paraplu om: trek hem omhoog.</item>
+    </string-array>
+    <string-array name="hints_54">
+        <item>Hij rolt. En er zit een gat in je scherm.</item>
+        <item>Kantel de telefoon om de knikker in de camera te rollen.</item>
+    </string-array>
+    <string-array name="hints_58">
+        <item>Deze klok loopt niet gelijk.</item>
+        <item>Zet hem op de tijd van nu.</item>
+    </string-array>
+    <string-array name="hints_60">
+        <item>Een bal, een net…</item>
+        <item>Gooi de bal in de nul.</item>
+    </string-array>
+    <string-array name="hints_61">
+        <item>Het is voor jou.</item>
+        <item>Houd de telefoon aan je oor.</item>
+    </string-array>
+    <string-array name="hints_62">
+        <item>De knop ligt in het water. Echt?</item>
+        <item>Dat is alleen zijn spiegelbeeld: druk erboven, waar hij zou moeten zijn.</item>
+    </string-array>
+    <string-array name="hints_63">
+        <item>Kijk in de hoeken.</item>
+        <item>Trek aan de omgekrulde hoek en haal het vel eraf.</item>
+    </string-array>
+    <string-array name="hints_65">
+        <item>Je vinger is niet de pijl.</item>
+        <item>Veeg om de pijl te bewegen, tik om te klikken.</item>
+    </string-array>
+    <string-array name="hints_69">
+        <item>Je ziet hier niets.</item>
+        <item>Zet de zaklamp van je telefoon aan.</item>
+    </string-array>
+    <string-array name="hints_71">
+        <item>Is dat het juiste nummer?</item>
+        <item>Verwissel de twee cijfers.</item>
+    </string-array>
+    <string-array name="hints_72">
+        <item>Laat je niet zien.</item>
+        <item>Ga vooruit als het oog dicht is, stop zodra het opengaat.</item>
+    </string-array>
+    <string-array name="hints_81">
+        <item>Weet je zeker dat hij goed zit?</item>
+        <item>Draai hem om en probeer opnieuw. En daarna nog een keer.</item>
+    </string-array>
+    <string-array name="hints_85">
+        <item>Een nul is niets waard. Nou ja, hangt ervan af waar.</item>
+        <item>Zet de twee nullen rechts van de 1.</item>
+    </string-array>
+    <string-array name="hints_91">
+        <item>Hoe meer je trekt, hoe strakker hij zit.</item>
+        <item>Trek aan een uiteinde, niet aan een lus.</item>
+    </string-array>
+    <string-array name="hints_97">
+        <item>Een kat verplaats je niet.</item>
+        <item>Beweeg je vinger iets verderop: hij komt erop jagen.</item>
+    </string-array>
+</resources>
