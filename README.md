@@ -42,7 +42,7 @@ La police est [Inter](https://github.com/rsms/inter), sous licence SIL Open Font
 
 ## Succès Google Play Games
 
-Le jeu compte les succès sur le téléphone (`Achievements.kt`). La bibliothèque de Google ne démarre que si le joueur l'allume dans les réglages (`GooglePlayGames.kt`) : son démarrage automatique est retiré du manifeste. Une erreur, c'est `shake()`, que `fail()` appelle si la barre n'est pas vide. Import dans la Play Console et données collectées : [store/succes](store/succes/README.md).
+Le jeu compte les succès sur le téléphone (`Achievements.kt`). La bibliothèque de Google ne démarre que si le joueur touche la carte du menu ou de l'écran de fin, ou l'interrupteur des réglages (`GooglePlayGames.kt`) : son démarrage automatique est retiré du manifeste. Une erreur, c'est `shake()`, que `fail()` appelle si la barre n'est pas vide. Import dans la Play Console et données collectées : [store/succes](store/succes/README.md).
 
 ## Ajouter un niveau
 

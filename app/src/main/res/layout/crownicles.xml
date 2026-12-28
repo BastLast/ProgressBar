@@ -41,6 +41,6 @@
             android:background="@android:color/transparent"
             android:text="@string/crownicles"
             android:textColor="?attr/ink"
-            android:textSize="15sp" />
+            android:textSize="13sp" />
     </LinearLayout>
 </LinearLayout>

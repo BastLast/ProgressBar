@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Google Play Games, in the settings -->
+<!-- Google Play Games, in the menu, at the end and in the settings -->
 <resources>
     <string name="achievements">Erfolge ›</string>
+    <string name="achievements_count">Erfolge %1$d/%2$d ›</string>
     <string name="play_games_silent">Keine Verbindung zu Google Play Spiele</string>
 </resources>

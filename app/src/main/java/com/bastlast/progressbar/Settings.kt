@@ -1,14 +1,11 @@
 package com.bastlast.progressbar
 
-import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.CycleInterpolator
 import android.widget.EditText
 import android.widget.TextView
-import android.widget.Toast
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
 import androidx.appcompat.widget.SwitchCompat
 import androidx.core.view.WindowCompat
@@ -18,8 +15,6 @@ import androidx.core.view.isVisible
 
 /** Where the player chooses how the game looks: each look is shown as a small level painted with it. */
 class Settings : Screen(R.layout.activity_settings) {
-    private val list = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {}
-
     /** Google is being asked: the switch waits where the player put it. */
     private var connecting = false
 
@@ -80,10 +75,6 @@ class Settings : Screen(R.layout.activity_settings) {
         Achievements.turnOn(this) { connected -> connected(connected) }
     }
 
-    fun listAchievements(view: View) = Achievements.list(this) { screen: Intent? ->
-        if (screen == null) connected(false) else list.launch(screen)
-    }
-
     private fun connected(isConnected: Boolean) {
         connecting = false
         if (isDestroyed) {
@@ -91,7 +82,7 @@ class Settings : Screen(R.layout.activity_settings) {
         }
         showAchievements()
         if (!isConnected) {
-            Toast.makeText(this, R.string.play_games_silent, Toast.LENGTH_SHORT).show()
+            sayGoogleIsSilent()
         }
     }
 

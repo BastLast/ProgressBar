@@ -32,8 +32,10 @@ class AchievementsTest : Player() {
         val given = mutableListOf<Pair<Achievement, Int>>()
         var connections = 0
         var isOnline = true
+        var lists = 0
+        var isHere = true
 
-        override fun isHere(context: Context) = true
+        override fun isHere(context: Context) = isHere
 
         override fun connect(activity: Activity, asking: Boolean, answer: (Boolean) -> Unit) {
             connections++
@@ -45,7 +47,10 @@ class AchievementsTest : Player() {
             answer(isOnline)
         }
 
-        override fun list(activity: Activity, answer: (Intent?) -> Unit) = answer(null)
+        override fun list(activity: Activity, answer: (Intent?) -> Unit) {
+            lists++
+            answer(null)
+        }
     }
 
     private val games = FakeGames()
@@ -356,12 +361,63 @@ class AchievementsTest : Player() {
         assertTrue(games.given.isEmpty())
     }
 
+    private fun Activity.count() = onScreen { findViewById<TextView>(R.id.achievements_count).text.toString() }
+
+    @Test fun theCardCountsOnThePhoneAndTurnsItOnWhenTouched() {
+        win(1)
+        for (screen in listOf(MainActivity::class.java, TheEnd::class.java)) {
+            open(Intent(context, screen)).run { assertTrue(count(), "1/19" in count()) }
+        }
+        assertEquals("only counted", 0, games.connections)
+        open(Intent(context, MainActivity::class.java)).press(R.id.achievements_card)
+        assertTrue(Achievements.isOn(context))
+        assertTrue(Achievement.FIRST_DROP to 1 in games.given)
+        assertEquals(1, games.lists)
+    }
+
+    @Test fun theCardRefusedLeavesItOff() {
+        games.accepts = false
+        open(Intent(context, MainActivity::class.java)).run {
+            press(R.id.achievements_card)
+            assertTrue("it can be tried again", onScreen { findViewById<View>(R.id.achievements_card).isEnabled })
+        }
+        assertFalse(Achievements.isOn(context))
+        assertEquals(0, games.lists)
+    }
+
+    @Test fun withoutGoogleThereIsNoCard() {
+        games.isHere = false
+        open(Intent(context, MainActivity::class.java)).run {
+            assertFalse(onScreen { findViewById<View>(R.id.achievements_card).isShown })
+            assertTrue(onScreen { findViewById<View>(R.id.crownicles).isShown })
+        }
+    }
+
     /** Before the import in the Play Console, the identifiers are empty. */
     @Test fun anAchievementGoogleDoesNotKnowIsLeftAlone() {
         val unknown = Achievement.entries.firstOrNull { context.getString(it.id).isEmpty() } ?: return
         var isGiven = true
         settings().let { onScreen { GooglePlayGames.give(it, unknown, 1) { given -> isGiven = given } } }
         assertFalse(isGiven)
+    }
+
+    @Test fun theCardsAreWhollyOnScreen() {
+        for (screen in listOf(MainActivity::class.java, TheEnd::class.java)) {
+            open(Intent(context, screen)).run {
+                rest(800)
+                onScreen {
+                    for (id in listOf(R.id.achievements_card, R.id.achievements_count, R.id.crownicles)) {
+                        val view = findViewById<View>(id)
+                        val name = "${resources.getResourceEntryName(id)} in ${screen.simpleName}"
+                        val seen = Rect().also(view::getGlobalVisibleRect)
+                        assertTrue(name, view.isShown && seen.width() == view.width && seen.height() == view.height)
+                        // As tall as its picture and its margins, neither squeezed nor on two lines
+                        if (view is ViewGroup) assertTrue(name, view.height >= 52 * resources.displayMetrics.density - 1)
+                        if (view is TextView) assertEquals(name, 1, view.lineCount)
+                    }
+                }
+            }
+        }
     }
 
     @Test fun theSettingsAreWhollyOnScreen() {

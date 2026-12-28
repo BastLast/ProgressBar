@@ -34,8 +34,8 @@ enum class Achievement(@param:StringRes val id: Int, val steps: Int = 1) {
 }
 
 /**
- * Counts on the phone what the player achieves, whether or not Google Play Games is on. It is off until chosen in
- * the settings, and nothing of Google starts before; once on, all that is due is sent, however old.
+ * Counts on the phone what the player achieves, whether or not Google Play Games is on. It is off until chosen,
+ * in the settings or by opening the list, and nothing of Google starts before; once on, all that is due is sent, however old.
  */
 object Achievements {
     private const val FILE = "achievements"
@@ -135,6 +135,8 @@ object Achievements {
         else -> if (achievement.name in context.all(EARNED)) 1 else 0
     }.coerceAtMost(achievement.steps)
 
+    fun countEarned(context: Context): Int = Achievement.entries.count { steps(context, it) == it.steps }
+
     fun canBeOn(context: Context): Boolean = games.isHere(context)
 
     fun isOn(context: Context): Boolean = kept(context).getBoolean(ON, false)
@@ -165,9 +167,10 @@ object Achievements {
         }
     }
 
-    /** The list of Google; null when it cannot be had. */
-    fun list(activity: Activity, answer: (Intent?) -> Unit) = games.connect(activity, asking = true) { connected ->
-        if (connected) games.list(activity, answer) else answer(null)
+    /** The list of Google, for which it is turned on if it was not; null when it cannot be had. */
+    fun list(activity: Activity, answer: (Intent?) -> Unit) {
+        val open = { connected: Boolean -> if (connected) games.list(activity, answer) else answer(null) }
+        if (isOn(activity)) games.connect(activity, asking = true, open) else turnOn(activity, open)
     }
 }
 

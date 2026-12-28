@@ -12,13 +12,13 @@ import com.bastlast.progressbar.levels.birth
 import com.bastlast.progressbar.levels.isPlayableOn
 
 class MainActivity : Screen(R.layout.activity_main) {
-    /** The buttons, then the card, rise one after the other; only once, not each time the menu comes back. */
+    /** The buttons, then the cards, rise one after the other; only once, not each time the menu comes back. */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (savedInstanceState != null) {
             return
         }
-        (findViewById<ViewGroup>(R.id.buttons).children + findViewById<View>(R.id.crownicles)).forEachIndexed { index, view ->
+        (findViewById<ViewGroup>(R.id.buttons).children + findViewById<View>(R.id.cards)).forEachIndexed { index, view ->
             view.alpha = 0f
             view.translationY = RISE_PX
             view.animate().alpha(1f).translationY(0f).setStartDelay(index * CASCADE_MS).duration = RISE_MS
