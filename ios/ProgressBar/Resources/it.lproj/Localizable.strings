@@ -81,7 +81,7 @@
 "hint_50_2" = "Capovolgi il telefono e aspetta.";
 "hint_51_1" = "Dov’è finita la barra?";
 "hint_51_2" = "Disegnala, da un punto all’altro, senza alzare il dito.";
-"hint_52_1" = "Hai il codice sotto gli occhi.";
+"hint_52_1" = "Hai il codice sotto gli occhi. C’era in ogni livello.";
 "hint_52_2" = "È il numero del livello.";
 "hint_53_1" = "Piove, e la barra resta asciutta.";
 "hint_53_2" = "Rovescia l’ombrello: tiralo verso l’alto.";
@@ -130,8 +130,8 @@
 "hint_74_2" = "Alza il telefono verso il soffitto, poi premi il pulsante.";
 "hint_75_1" = "Finito? Le barre sono davvero tutte piene?";
 "hint_75_2" = "Tocca la barra che non è piena.";
-"hint_76_1" = "Hai guardato bene questo lucchetto?";
-"hint_76_2" = "Non è chiuso: tira l’arco.";
+"hint_76_1" = "Cerchi il codice. Ma ce n’è uno?";
+"hint_76_2" = "Non è chiuso: tira l’arco verso l’alto.";
 "hint_77_1" = "C’è un pulsante. Non lo vedi.";
 "hint_77_2" = "Muovi il dito in giro: più batte veloce, più è vicino.";
 "hint_78_1" = "Si inceppa. Come tutte le altre.";
@@ -246,7 +246,7 @@
 "scene72" = "Una biglia all’inizio della barra, e un occhio che la guarda";
 "scene74" = "Un muro che si muove con il telefono, e una freccia verso ciò che non si vede";
 "scene75" = "Sembra la fine del gioco, ma una delle piccole barre non è piena";
-"scene76" = "Un grosso lucchetto a quattro cifre; si vede la luce sotto il suo arco";
+"scene76" = "Un grosso lucchetto a quattro cifre";
 "scene77" = "Niente sotto la barra, che batte una volta come un cuore";
 "scene78" = "Una cerniera aperta al posto della barra, con il cursore all’estremità sinistra";
 "scene79" = "Una barra che vibra come una corda";

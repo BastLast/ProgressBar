@@ -34,7 +34,7 @@
         <item>Tournez le téléphone, le haut en bas, et attendez.</item>
     </string-array>
     <string-array name="hints_52">
-        <item>Vous avez le code sous les yeux.</item>
+        <item>Vous avez le code sous les yeux. Il était dans chaque niveau.</item>
         <item>C\'est le numéro du niveau.</item>
     </string-array>
     <string-array name="hints_53">
@@ -174,8 +174,8 @@
         <item>Touchez la barre qui n\'est pas pleine.</item>
     </string-array>
     <string-array name="hints_76">
-        <item>Vous avez bien regardé ce cadenas ?</item>
-        <item>Il n\'est pas fermé : tirez sur l\'anse.</item>
+        <item>Vous cherchez le code. Y en a-t-il un ?</item>
+        <item>Il n\'est pas fermé : tirez l\'anse vers le haut.</item>
     </string-array>
     <string-array name="hints_77">
         <item>Il y a un bouton. Vous ne le voyez pas.</item>

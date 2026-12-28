@@ -81,7 +81,7 @@
 "hint_50_2" = "Zet de telefoon op zijn kop en wacht.";
 "hint_51_1" = "Waar is de balk gebleven?";
 "hint_51_2" = "Teken hem, van punt naar punt, zonder je vinger op te tillen.";
-"hint_52_1" = "Je hebt de code voor je neus.";
+"hint_52_1" = "Je hebt de code voor je neus. Hij stond in elk level.";
 "hint_52_2" = "Het is het nummer van het level.";
 "hint_53_1" = "Het regent, en de balk blijft droog.";
 "hint_53_2" = "Klap de paraplu om: trek hem omhoog.";
@@ -130,8 +130,8 @@
 "hint_74_2" = "Til de telefoon naar het plafond en druk dan op de knop.";
 "hint_75_1" = "Klaar? Zijn echt alle balken vol?";
 "hint_75_2" = "Tik op de balk die niet vol is.";
-"hint_76_1" = "Heb je dit slot wel goed bekeken?";
-"hint_76_2" = "Het zit niet dicht: trek aan de beugel.";
+"hint_76_1" = "Je zoekt de code. Is er wel een?";
+"hint_76_2" = "Het zit niet dicht: trek de beugel omhoog.";
 "hint_77_1" = "Er is een knop. Je ziet hem niet.";
 "hint_77_2" = "Beweeg je vinger rond: hoe sneller het klopt, hoe dichterbij.";
 "hint_78_1" = "Hij hapert. Dat doen ze allemaal.";
@@ -246,7 +246,7 @@
 "scene72" = "Een knikker aan het begin van de balk, en een oog dat ernaar kijkt";
 "scene74" = "Een muur die met de telefoon meebeweegt, en een pijl naar wat niet te zien is";
 "scene75" = "Het lijkt het einde van het spel, maar een van de kleine balken is niet vol";
-"scene76" = "Een groot hangslot met vier cijfers; onder de beugel schijnt licht door";
+"scene76" = "Een groot hangslot met vier cijfers";
 "scene77" = "Niets onder de balk, die één keer klopt als een hart";
 "scene78" = "Een open rits in plaats van de balk, met de schuiver aan het linkeruiteinde";
 "scene79" = "Een balk die trilt als een snaar";

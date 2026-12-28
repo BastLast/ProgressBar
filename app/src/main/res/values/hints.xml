@@ -34,7 +34,7 @@
         <item>Turn the phone upside down, and wait.</item>
     </string-array>
     <string-array name="hints_52">
-        <item>The code is right before your eyes.</item>
+        <item>The code is in front of you. It was in every level.</item>
         <item>It is the number of the level.</item>
     </string-array>
     <string-array name="hints_53">
@@ -174,8 +174,8 @@
         <item>Touch the bar that is not full.</item>
     </string-array>
     <string-array name="hints_76">
-        <item>Did you take a good look at this padlock?</item>
-        <item>It is not locked: pull on the shackle.</item>
+        <item>You are looking for the code. Is there one?</item>
+        <item>It is not locked: pull the shackle up.</item>
     </string-array>
     <string-array name="hints_77">
         <item>There is a button. You cannot see it.</item>

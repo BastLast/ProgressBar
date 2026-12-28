@@ -10,6 +10,7 @@ import com.bastlast.progressbar.levels.LEVELS
 import com.bastlast.progressbar.levels.birth
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -143,6 +144,37 @@ class LevelsATest : Player() {
             tap(at(R.id.digit1))
             assertNotWonYet(52)
             assertEquals("the bar gives no clue", 0, filled())
+            repeat(code[0].digitToInt() - 1) { tap(at(R.id.digit1)) }
+            repeat(code[1].digitToInt()) { tap(at(R.id.digit2)) }
+        }
+    }
+
+    /** A wrong code opens nothing and says nothing; the number only nods at the sixth stop. */
+    @Test fun level52_wrongCodes() {
+        val level = open(52)
+        val number = level.findViewById<View>(R.id.number)
+        fun nods(): Boolean {
+            level.run { tap(at(R.id.digit1)) }
+            val limit = SystemClock.uptimeMillis() + 2_300
+            var moved = false
+            while (SystemClock.uptimeMillis() < limit) {
+                moved = moved || onScreen { number.translationY != 0f || number.translationX != 0f }
+                rest(20)
+            }
+            return moved
+        }
+        repeat(5) { assertFalse("stop ${it + 1}", nods()) }
+        assertTrue("the sixth stop", nods())
+        assertEquals(0, level.filled())
+        level.assertNotWonYet(52)
+    }
+
+    /** The shackle was held once: it still opens. */
+    @Test fun level52_afterAWrongCode() {
+        val code = (LEVELS.indexOfFirst { it.birth == 52 } + 1).toString()
+        play(52) {
+            tap(at(R.id.digit1))
+            rest(2_200)
             repeat(code[0].digitToInt() - 1) { tap(at(R.id.digit1)) }
             repeat(code[1].digitToInt()) { tap(at(R.id.digit2)) }
         }

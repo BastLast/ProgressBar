@@ -227,8 +227,9 @@ class LevelsDTest : Player() {
 
     @Test fun level76_searchingForTheCode() = mistake(76) {
         for (digit in 0..3) repeat(digit + 6) { press(on((digit - 1.5f) * 76, 186f)) }
-        // Pushed in, as to lock it
+        // Pushed in, as to lock it, then touched without pulling
         drag(0f to 60f, 0f to 130f)
+        repeat(3) { press(on(0f, 60f)) }
         rest(500)
     }
 

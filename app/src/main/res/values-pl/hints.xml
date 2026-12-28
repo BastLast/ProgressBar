@@ -34,7 +34,7 @@
         <item>Odwróć telefon do góry nogami i poczekaj.</item>
     </string-array>
     <string-array name="hints_52">
-        <item>Kod masz przed oczami.</item>
+        <item>Kod masz przed oczami. Był na każdym poziomie.</item>
         <item>To numer poziomu.</item>
     </string-array>
     <string-array name="hints_53">
@@ -174,8 +174,8 @@
         <item>Dotknij paska, który nie jest pełny.</item>
     </string-array>
     <string-array name="hints_76">
-        <item>Przyjrzyj się dobrze tej kłódce.</item>
-        <item>Nie jest zamknięta: pociągnij za pałąk.</item>
+        <item>Szukasz kodu. A czy w ogóle jest?</item>
+        <item>Nie jest zamknięta: pociągnij pałąk do góry.</item>
     </string-array>
     <string-array name="hints_77">
         <item>Jest tu przycisk. Nie widać go.</item>

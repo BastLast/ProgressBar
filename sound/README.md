@@ -21,7 +21,7 @@ Il faut `numpy`. Le script refuse un son trop fort, trop faible, décalé ou qui
 | `achievement` | Un succès, ou la fin du jeu | 0.7 | 480 ms | -11.5 dB |
 | `hint` | Un indice s'affiche | 0.45 | 200 ms | -13.1 dB |
 | `menu` | Le doigt se pose sur un bouton, hors des niveaux | 0.35 | 60 ms | -8.6 dB |
-| `level_38_knock` | 38 : le jeu toque à la porte, trois fois | 0.7 | 120 ms | -4.1 dB |
+| `level_38_knock` | 38 : le jeu toque à la porte, trois fois ; 76 : l'anse retombe, plus bas et plus aigu | 0.7 | 120 ms | -4.1 dB |
 | `level_43_slice` | 43 : la barre est tranchée | 0.5 | 110 ms | -10.7 dB |
 | `level_53_drop` | 53 : l'eau monte, à la place de `step`, à la même hauteur que lui | 0.4 | 100 ms | -11.1 dB |
 | `level_60_net` | 60 : la balle passe dans le panier, à la place de `step` | 0.55 | 170 ms | -10.7 dB |

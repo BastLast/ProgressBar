@@ -81,7 +81,7 @@
 "hint_50_2" = "Odwróć telefon do góry nogami i poczekaj.";
 "hint_51_1" = "Gdzie się podział pasek?";
 "hint_51_2" = "Narysuj go, od kropki do kropki, bez odrywania palca.";
-"hint_52_1" = "Kod masz przed oczami.";
+"hint_52_1" = "Kod masz przed oczami. Był na każdym poziomie.";
 "hint_52_2" = "To numer poziomu.";
 "hint_53_1" = "Pada, a pasek jest suchy.";
 "hint_53_2" = "Wywiń parasol na drugą stronę: pociągnij go w górę.";
@@ -130,8 +130,8 @@
 "hint_74_2" = "Unieś telefon ku sufitowi i naciśnij przycisk.";
 "hint_75_1" = "Koniec? Na pewno wszystkie paski są pełne?";
 "hint_75_2" = "Dotknij paska, który nie jest pełny.";
-"hint_76_1" = "Przyjrzyj się dobrze tej kłódce.";
-"hint_76_2" = "Nie jest zamknięta: pociągnij za pałąk.";
+"hint_76_1" = "Szukasz kodu. A czy w ogóle jest?";
+"hint_76_2" = "Nie jest zamknięta: pociągnij pałąk do góry.";
 "hint_77_1" = "Jest tu przycisk. Nie widać go.";
 "hint_77_2" = "Wódź palcem: im szybciej bije, tym jest bliżej.";
 "hint_78_1" = "Zacina się. Jak każdy.";
@@ -246,7 +246,7 @@
 "scene72" = "Kulka na początku paska i oko, które na nią patrzy";
 "scene74" = "Ściana, która porusza się razem z telefonem, i strzałka ku temu, czego nie widać";
 "scene75" = "Wygląda to na koniec gry, ale jeden z małych pasków nie jest pełny";
-"scene76" = "Duża kłódka z czterema cyframi; pod jej pałąkiem widać światło";
+"scene76" = "Duża kłódka z czterema cyframi";
 "scene77" = "Nic pod paskiem, który uderza raz jak serce";
 "scene78" = "Otwarty zamek błyskawiczny zamiast paska, z suwakiem na lewym końcu";
 "scene79" = "Pasek, który drga jak struna";

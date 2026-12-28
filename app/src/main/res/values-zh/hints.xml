@@ -34,7 +34,7 @@
         <item>把手机上下颠倒，然后等一等。</item>
     </string-array>
     <string-array name="hints_52">
-        <item>密码就在你眼前。</item>
+        <item>密码就在你眼前。每一关里都有。</item>
         <item>就是本关的数字。</item>
     </string-array>
     <string-array name="hints_53">
@@ -174,8 +174,8 @@
         <item>点那根没满的进度条。</item>
     </string-array>
     <string-array name="hints_76">
-        <item>这把锁你看仔细了吗？</item>
-        <item>它没锁上：拉一下锁梁。</item>
+        <item>你在找密码。真的有密码吗？</item>
+        <item>它没锁上：把锁梁往上拉。</item>
     </string-array>
     <string-array name="hints_77">
         <item>这里有个按钮，只是你看不见。</item>

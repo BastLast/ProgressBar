@@ -81,7 +81,7 @@
 "hint_50_2" = "Vire o celular de cabeça para baixo e espere.";
 "hint_51_1" = "Onde foi parar a barra?";
 "hint_51_2" = "Desenhe-a, de um ponto ao outro, sem tirar o dedo.";
-"hint_52_1" = "O código está bem na sua frente.";
+"hint_52_1" = "O código está bem na sua frente. Estava em todos os níveis.";
 "hint_52_2" = "É o número do nível.";
 "hint_53_1" = "Está chovendo, e a barra continua seca.";
 "hint_53_2" = "Vire o guarda-chuva do avesso: puxe-o para cima.";
@@ -130,8 +130,8 @@
 "hint_74_2" = "Levante o celular para o teto e aperte o botão.";
 "hint_75_1" = "Acabou? Todas as barras estão mesmo cheias?";
 "hint_75_2" = "Toque na barra que não está cheia.";
-"hint_76_1" = "Você olhou bem este cadeado?";
-"hint_76_2" = "Ele não está trancado: puxe a haste.";
+"hint_76_1" = "Você procura o código. Será que existe um?";
+"hint_76_2" = "Ele não está trancado: puxe a haste para cima.";
 "hint_77_1" = "Há um botão. Você não o vê.";
 "hint_77_2" = "Passeie com o dedo: quanto mais rápido pulsa, mais perto está.";
 "hint_78_1" = "Emperrou. Como todos os outros.";
@@ -246,7 +246,7 @@
 "scene72" = "Uma bolinha no começo da barra, e um olho que a observa";
 "scene74" = "Uma parede que se move com o celular, e uma seta apontando para o que não se vê";
 "scene75" = "Parece o fim do jogo, mas uma das barrinhas não está cheia";
-"scene76" = "Um cadeado grande de quatro algarismos; dá para ver luz sob a sua haste";
+"scene76" = "Um cadeado grande de quatro algarismos";
 "scene77" = "Nada embaixo da barra, que bate uma vez como um coração";
 "scene78" = "Um zíper aberto no lugar da barra, com o cursor na ponta esquerda";
 "scene79" = "Uma barra que vibra como uma corda";

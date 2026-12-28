@@ -34,7 +34,7 @@
         <item>Capovolgi il telefono e aspetta.</item>
     </string-array>
     <string-array name="hints_52">
-        <item>Hai il codice sotto gli occhi.</item>
+        <item>Hai il codice sotto gli occhi. C’era in ogni livello.</item>
         <item>È il numero del livello.</item>
     </string-array>
     <string-array name="hints_53">
@@ -174,8 +174,8 @@
         <item>Tocca la barra che non è piena.</item>
     </string-array>
     <string-array name="hints_76">
-        <item>Hai guardato bene questo lucchetto?</item>
-        <item>Non è chiuso: tira l’arco.</item>
+        <item>Cerchi il codice. Ma ce n’è uno?</item>
+        <item>Non è chiuso: tira l’arco verso l’alto.</item>
     </string-array>
     <string-array name="hints_77">
         <item>C’è un pulsante. Non lo vedi.</item>

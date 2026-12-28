@@ -81,7 +81,7 @@
 "hint_50_2" = "Turn the phone upside down, and wait.";
 "hint_51_1" = "Where has the bar gone?";
 "hint_51_2" = "Draw it, from one dot to the other, without lifting your finger.";
-"hint_52_1" = "The code is right before your eyes.";
+"hint_52_1" = "The code is in front of you. It was in every level.";
 "hint_52_2" = "It is the number of the level.";
 "hint_53_1" = "It is raining, and the bar stays dry.";
 "hint_53_2" = "Turn the umbrella inside out: pull it up.";
@@ -130,8 +130,8 @@
 "hint_74_2" = "Raise the phone towards the ceiling, then press the button.";
 "hint_75_1" = "The end? Are all the bars really full?";
 "hint_75_2" = "Touch the bar that is not full.";
-"hint_76_1" = "Did you take a good look at this padlock?";
-"hint_76_2" = "It is not locked: pull on the shackle.";
+"hint_76_1" = "You are looking for the code. Is there one?";
+"hint_76_2" = "It is not locked: pull the shackle up.";
 "hint_77_1" = "There is a button. You cannot see it.";
 "hint_77_2" = "Move your finger around: the faster it beats, the closer it is.";
 "hint_78_1" = "It bites. They all do.";
@@ -246,7 +246,7 @@
 "scene72" = "A ball at the start of the bar, and an eye watching it";
 "scene74" = "A wall that moves with the phone, and an arrow pointing to what is out of sight";
 "scene75" = "It looks like the end of the game, but one of the small bars is not full";
-"scene76" = "A large padlock with four digits; daylight shows under its shackle";
+"scene76" = "A large padlock with four digits";
 "scene77" = "Nothing under the bar, which beats once like a heart";
 "scene78" = "A zip instead of the bar, open, with its slider at the left end";
 "scene79" = "A bar that vibrates like a string";

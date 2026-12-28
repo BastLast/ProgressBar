@@ -34,7 +34,7 @@
         <item>Balikkan ponsel, atas jadi bawah, lalu tunggu.</item>
     </string-array>
     <string-array name="hints_52">
-        <item>Kodenya ada di depan matamu.</item>
+        <item>Kodenya ada di depan matamu. Di setiap level selalu ada.</item>
         <item>Itu nomor levelnya.</item>
     </string-array>
     <string-array name="hints_53">
@@ -174,8 +174,8 @@
         <item>Sentuh bar yang belum penuh.</item>
     </string-array>
     <string-array name="hints_76">
-        <item>Sudah lihat gembok ini baik-baik?</item>
-        <item>Tidak terkunci: tarik lengkungannya.</item>
+        <item>Kamu mencari kodenya. Memangnya ada?</item>
+        <item>Tidak terkunci: tarik lengkungannya ke atas.</item>
     </string-array>
     <string-array name="hints_77">
         <item>Ada tombol. Kamu tidak bisa melihatnya.</item>

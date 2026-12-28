@@ -34,7 +34,7 @@
         <item>Zet de telefoon op zijn kop en wacht.</item>
     </string-array>
     <string-array name="hints_52">
-        <item>Je hebt de code voor je neus.</item>
+        <item>Je hebt de code voor je neus. Hij stond in elk level.</item>
         <item>Het is het nummer van het level.</item>
     </string-array>
     <string-array name="hints_53">
@@ -174,8 +174,8 @@
         <item>Tik op de balk die niet vol is.</item>
     </string-array>
     <string-array name="hints_76">
-        <item>Heb je dit slot wel goed bekeken?</item>
-        <item>Het zit niet dicht: trek aan de beugel.</item>
+        <item>Je zoekt de code. Is er wel een?</item>
+        <item>Het zit niet dicht: trek de beugel omhoog.</item>
     </string-array>
     <string-array name="hints_77">
         <item>Er is een knop. Je ziet hem niet.</item>

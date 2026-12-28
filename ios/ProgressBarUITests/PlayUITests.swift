@@ -76,6 +76,15 @@ final class ObjectTests: Player {
     func test37() { open(37); drag(W / 2, below, W / 2 + 10, barY); assertWon(37) }
     func test43() { open(43); drag(barLeft + barWidth * 0.63, barY - 60, barLeft + barWidth * 0.63, barY + 70); assertWon(43) }
     func test44() { open(44); drag(W / 2 - barWidth / 2 + 70, barY + 30, W - 90, barY - 60); assertWon(44, within: 12) }
+    func test52() {
+        open(52)
+        app.buttons["digit0"].tap()
+        sleep(2)
+        XCTAssertNotEqual(number.label, "1")
+        for _ in 0..<4 { app.buttons["digit0"].tap() }
+        for _ in 0..<4 { app.buttons["digit1"].tap() }
+        assertWon(52)
+    }
     func test53() { open(53); drag(W / 2, H / 2, W / 2, H / 2 - 110); assertWon(53, within: 15) }
     func test62() {
         open(62)
@@ -85,6 +94,13 @@ final class ObjectTests: Player {
     func test63() { open(63); drag(W - 45, H - 35, W * 0.25, H * 0.25); assertWon(63) }
     func test71() { open(71); sleep(2); drag(W / 2 - 33, barY / 2, W / 2 + 45, barY / 2); assertWon(71) }
     func test73() { open(73); for _ in 0..<6 { app.buttons["left"].tap() }; assertWon(73) }
+    func test76() {
+        open(76)
+        for turn in 0..<8 { app.buttons["digit\(turn % 4)"].tap() }
+        XCTAssertNotEqual(number.label, "1")
+        drag(W / 2, H * 0.26 + 30, W / 2, H * 0.26 - 70)
+        assertWon(76)
+    }
     func test81() {
         open(81)
         let y = barY + 46, x = barLeft + 113

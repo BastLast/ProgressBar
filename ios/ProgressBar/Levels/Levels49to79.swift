@@ -891,13 +891,22 @@ final class Level75: Level {
     }
 }
 
-/// The third padlock with a code has none: it was never closed.
+/// The third padlock with a code has none: it was never locked, and its shackle comes when pulled. It looks closed,
+/// but each digit turned makes the shackle jump, as only a loose one would.
 final class Level76: Level {
     /// From the middle of the shackle to each of its legs.
     private static let leg: CGFloat = 58
     private let shackle = Shape(), grip = Grip(), lock = UIView()
     private var values = [0, 0, 0, 0]
-    private var from = CGPoint.zero, open: CGFloat = 0, lean: CGFloat = 0, kick = 0.0, isOpen = false
+    /// How far the finger holds the shackle up, from 0 to 1, and where it took it.
+    private var pulled: CGFloat = 0, from: CGFloat = 0
+    /// How high the shackle is, and how fast it goes up: let go, it falls.
+    private var lift: CGFloat = 0, speed: CGFloat = 0
+    private var turns = 0, open: CGFloat = 0, isOpen = false
+    /// The first jump, then the limit of the next ones, a point higher each time.
+    private static let lowest: CGFloat = 7, highest: CGFloat = 14, gravity: CGFloat = 460
+    /// How high the shackle is once out.
+    private static let out: CGFloat = 26
 
     override func build() {
         // Higher than usual, for a padlock this large
@@ -909,21 +918,17 @@ final class Level76: Level {
         shackle.shape.strokeColor = paint.ink.cgColor
         shackle.shape.lineWidth = 20
         shackle.shape.lineCap = .butt
-        // It turns around the leg that goes into the body. The other one stops short of it: the day is seen between them
+        // It turns around its left leg. The right one barely goes into the body: daylight shows under it at each jump
         shackle.draw { path in
             path.move(to: CGPoint(x: 0, y: 49))
             path.addLine(to: CGPoint(x: 0, y: -39))
             path.addArc(withCenter: CGPoint(x: leg, y: -39), radius: leg, startAngle: .pi, endAngle: 0, clockwise: true)
-            path.addLine(to: CGPoint(x: leg * 2, y: -21))
+            path.addLine(to: CGPoint(x: leg * 2, y: 6))
         }
         add(shackle, W / 2 - leg, top)
         add(lock.sized(330, 98), W / 2, middle)
         lock.backgroundColor = paint.fill
         lock.layer.cornerRadius = 26
-        let hole = Shape(fill: paint.ground)
-        hole.draw { $0.append(UIBezierPath(roundedRect: CGRect(x: -15, y: -1, width: 30, height: 10), byRoundingCorners: [.bottomLeft, .bottomRight], cornerRadii: CGSize(width: 7, height: 7))) }
-        lock.addSubview(hole)
-        hole.at(165 + leg, 0)
         for index in values.indices {
             let digit = wheel().named("digit\(index)"), before = Text("0", Fonts.heavy(40), paint.ink).fit()
             // The digit that leaves while the next one rolls in
@@ -937,21 +942,17 @@ final class Level76: Level {
                 digit.title = String(self.values[index])
                 self.roll(digit.label, from: 64, to: 0)
                 self.roll(before, from: 0, to: -64)
-                self.kick = 1
+                self.jump(Level76.lowest + CGFloat(self.turns))
+                self.turns += 1
             }
             lock.addSubview(digit)
             digit.at(165 + (CGFloat(index) - 1.5) * 76, 49)
         }
         grip.sized(216, 128).named("shackle")
         add(grip, W / 2, top - 64)
-        grip.onStart = { [unowned self] in self.from = $0 }
-        grip.onMove = { [unowned self] _, finger in self.pull(finger - self.from) }
-        grip.onEnd = { [unowned self] _, _, moved in
-            guard !self.isOpen else { return }
-            if !moved { self.kick = 1 }
-            // Pushed in, it does not hold
-            if self.open < -0.3 { self.kick = 1.6; self.tap(.medium); Sounds.shared.play(.click) }
-        }
+        grip.onStart = { [unowned self] in self.from = $0.y; self.jump(Level76.lowest) }
+        grip.onMove = { [unowned self] _, finger in self.pull(self.from - finger.y) }
+        grip.onEnd = { [unowned self] _, _, _ in self.pulled = 0 }
     }
 
     private func wheel() -> Key {
@@ -977,11 +978,16 @@ final class Level76: Level {
         label.layer.add(both, forKey: "roll")
     }
 
-    private func pull(_ by: CGPoint) {
+    /// Just fast enough to reach this height, even when it is still in the air.
+    private func jump(_ height: CGFloat) {
+        speed = sqrt(2 * Level76.gravity * max(0, min(height, Level76.highest) - lift))
+    }
+
+    private func pull(_ by: CGFloat) {
         guard !isOpen else { return }
-        open = (-by.y / 60).clamped(-0.4, 1)
-        lean = (by.x / 900).clamped(-0.07, 0.07)
-        guard open >= 1 else { return }
+        pulled = (by / 56).clamped(0, 1)
+        guard pulled == 1 else { return }
+        lift = Level76.out
         isOpen = true
         grip.isUserInteractionEnabled = false
         Sounds.shared.play(.click)
@@ -991,18 +997,20 @@ final class Level76: Level {
     }
 
     override func tick(_ dt: Double) {
-        kick *= exp(-dt * 5)
         if isOpen {
-            open = min(2.2, open + CGFloat(dt) * 3.6)
-        } else if !grip.isHeld {
-            open -= open * CGFloat(min(1, dt * 18))
-            lean -= lean * CGFloat(min(1, dt * 18))
+            open = min(1, open + CGFloat(dt) / 0.45)
+        } else {
+            speed -= Level76.gravity * CGFloat(dt)
+            lift += speed * CGFloat(dt)
+            let rest = pulled * Level76.out
+            if lift <= rest {
+                if lift < 0 && speed < -30 { Sounds.shared.play(.knock, share: 0.4) }
+                lift = rest
+                speed = 0
+            }
         }
-        // Left alone, it sways on its only leg
-        let isFree = !grip.isHeld && !isOpen
-        let sway = isFree ? max(0, sin(time * 1.8)) * 0.028 + sin(time * 26) * kick * 0.052 : 0, rattle = isFree ? abs(sin(time * 24)) * kick * 5 : 0
-        let turn = max(0, open - 1) * -0.55 + (isOpen ? 0 : lean) - CGFloat(sway)
-        shackle.transform = CGAffineTransform(translationX: 0, y: min(1, open) * -26 - CGFloat(rattle)).rotated(by: turn)
+        // It leans as it goes up, then swings open
+        shackle.transform = CGAffineTransform(translationX: 0, y: -lift).rotated(by: -lift * 0.0052 - open * 0.66)
     }
 }
 

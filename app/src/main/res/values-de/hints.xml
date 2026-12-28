@@ -34,7 +34,7 @@
         <item>Stell das Handy auf den Kopf und warte.</item>
     </string-array>
     <string-array name="hints_52">
-        <item>Du hast den Code vor Augen.</item>
+        <item>Du hast den Code vor Augen. Wie in jedem Level.</item>
         <item>Es ist die Nummer des Levels.</item>
     </string-array>
     <string-array name="hints_53">
@@ -174,8 +174,8 @@
         <item>Tippe auf den Balken, der nicht voll ist.</item>
     </string-array>
     <string-array name="hints_76">
-        <item>Hast du dir dieses Schloss genau angesehen?</item>
-        <item>Es ist nicht zu: Zieh am Bügel.</item>
+        <item>Du suchst den Code. Gibt es überhaupt einen?</item>
+        <item>Es ist nicht zu: Zieh den Bügel hoch.</item>
     </string-array>
     <string-array name="hints_77">
         <item>Da ist ein Knopf. Du siehst ihn nicht.</item>

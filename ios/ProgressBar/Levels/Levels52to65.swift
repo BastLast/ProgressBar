@@ -1,20 +1,16 @@
 import UIKit
 
-/// A padlock whose code has been on the screen all along: the number of the level.
+/// A padlock whose code has been on the screen all along: the number of the level, written as in every other one.
+/// Only who has tried many codes sees it nod.
 final class Level52: Level {
     private var digits: [Key] = []
     private var values = [0, 0]
     private var changed = 0.0, isWaiting = false
-    private var frames: [UIView] = []
+    /// How many times the player stopped on a wrong code.
+    private var misses = 0
     private let lock = UIView(), shackle = Shape()
 
     override func build() {
-        number.isHidden = true
-        for (index, digit) in String(place).enumerated() {
-            let box = framed(String(digit))
-            frames.append(box)
-            add(box, W / 2 + (CGFloat(index) - 0.5) * 96, barY / 2 + 2)
-        }
         add(lock.sized(184, 158), W / 2, below)
         shackle.shape.fillColor = nil
         shackle.shape.strokeColor = paint.ink.cgColor
@@ -51,19 +47,6 @@ final class Level52: Level {
         }
     }
 
-    /// Framed as the digits of the padlock.
-    private func framed(_ digit: String) -> UIView {
-        let box = UIView().sized(86, 98)
-        box.isUserInteractionEnabled = false
-        box.layer.borderColor = paint.ink.cgColor
-        box.layer.borderWidth = 3
-        box.layer.cornerRadius = 16
-        let label = Text(digit, Fonts.heavy(100), paint.ink).fit()
-        box.addSubview(label)
-        label.at(43, 49)
-        return box
-    }
-
     /// The new digit settles from below.
     private func roll(_ label: Text) {
         let roll = CABasicAnimation(keyPath: "transform.translation.y")
@@ -81,9 +64,12 @@ final class Level52: Level {
         }
         if !isRight && time - changed > 1.5 {
             isWaiting = false
-            // The shackle holds, and the number moves with the padlock: they go together
+            // The shackle holds
             shackle.hop(8)
-            ([lock] + frames).forEach { shake($0) }
+            shake(lock)
+            misses += 1
+            // Downwards: a nod
+            if misses % 6 == 0 { number.hop(-7, 0.5) }
         }
     }
 }

@@ -81,7 +81,7 @@
 "hint_50_2" = "Pon el teléfono boca abajo, del revés, y espera.";
 "hint_51_1" = "¿Dónde se ha metido la barra?";
 "hint_51_2" = "Dibújala, de un punto al otro, sin levantar el dedo.";
-"hint_52_1" = "Tienes el código delante de los ojos.";
+"hint_52_1" = "Tienes el código delante. Estaba en todos los niveles.";
 "hint_52_2" = "Es el número del nivel.";
 "hint_53_1" = "Llueve, y la barra sigue seca.";
 "hint_53_2" = "Dale la vuelta al paraguas: tira de él hacia arriba.";
@@ -130,8 +130,8 @@
 "hint_74_2" = "Levanta el teléfono hacia el techo y pulsa el botón.";
 "hint_75_1" = "¿Fin? ¿Seguro que todas las barras están llenas?";
 "hint_75_2" = "Toca la barra que no está llena.";
-"hint_76_1" = "¿Has mirado bien este candado?";
-"hint_76_2" = "No está cerrado: tira del arco.";
+"hint_76_1" = "Buscas el código. ¿Acaso hay uno?";
+"hint_76_2" = "No está cerrado: tira del arco hacia arriba.";
 "hint_77_1" = "Hay un botón. No lo ves.";
 "hint_77_2" = "Pasea el dedo: cuanto más rápido late, más cerca está.";
 "hint_78_1" = "Se atasca. Como todas.";
@@ -246,7 +246,7 @@
 "scene72" = "Una canica al principio de la barra, y un ojo que la mira";
 "scene74" = "Una pared que se mueve con el teléfono, y una flecha hacia lo que no se ve";
 "scene75" = "Parece el final del juego, pero una de las barras pequeñas no está llena";
-"scene76" = "Un candado grande de cuatro cifras; se ve luz bajo su arco";
+"scene76" = "Un candado grande de cuatro cifras";
 "scene77" = "Nada bajo la barra, que late una vez como un corazón";
 "scene78" = "Una cremallera abierta en lugar de la barra, con el cursor en el extremo izquierdo";
 "scene79" = "Una barra que vibra como una cuerda";

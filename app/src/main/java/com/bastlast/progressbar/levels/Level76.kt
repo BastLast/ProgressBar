@@ -12,11 +12,14 @@ import androidx.core.graphics.withClip
 import androidx.core.graphics.withRotation
 import androidx.core.view.updateLayoutParams
 import com.bastlast.progressbar.R
+import com.bastlast.progressbar.Sound
 import kotlin.math.abs
-import kotlin.math.exp
-import kotlin.math.sin
+import kotlin.math.sqrt
 
-/** A third padlock, larger still. Its code opens nothing: it was never locked, and its shackle comes when pulled. */
+/**
+ * A third padlock, larger still. Its code opens nothing: it was never locked, and its shackle comes when pulled.
+ * It looks closed, but each digit turned makes the shackle jump, as only a loose one would.
+ */
 class Level76 : Level() {
     private val scene: Scene by lazy { Scene(this, R.string.scene76, step = ::step, draw = { paint() }, touch = ::touch) }
     private val digits = IntArray(4)
@@ -24,12 +27,16 @@ class Level76 : Level() {
     /** How far each digit still has to roll, from 1 to 0. */
     private val rolls = FloatArray(4)
 
-    /** How far the shackle is pulled: 1 is out, below 0 it is pushed in. */
+    /** How far the finger holds the shackle up, from 0 to 1, and where it took it. */
     private var pulled = 0f
     private var from: Float? = null
+
+    /** How high the shackle is, and how fast it goes up: let go, it falls. */
+    private var lift = 0f
+    private var speed = 0f
+    private var turns = 0
     private var open = 0f
     private var isOpen = false
-    private var jolt = 0f
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,31 +56,47 @@ class Level76 : Level() {
                 if (digit != null) {
                     digits[digit] = (digits[digit] + 1) % 10
                     rolls[digit] = 1f
-                    jolt = 1f
                     play(touchSound)
+                    jump(LOWEST + turns++)
                 } else if (abs(finger.x) < LEG + 50 && finger.y < BODY_Y - BODY / 2 + 8 && finger.y > -10) {
                     from = finger.y
+                    jump(LOWEST)
                 }
             }
             MotionEvent.ACTION_MOVE -> from?.let {
-                pulled = ((it - finger.y) / PULL).coerceIn(-0.5f, 1f)
+                pulled = ((it - finger.y) / PULL).coerceIn(0f, 1f)
                 if (pulled == 1f) {
                     isOpen = true
+                    lift = LIFT
                     from = null
                 }
             }
-            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> from = null
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                from = null
+                pulled = 0f
+            }
         }
     }
 
+    /** Just fast enough to reach this height, even when it is still in the air. */
+    private fun jump(height: Float) {
+        speed = sqrt(2 * GRAVITY * (height.coerceAtMost(HIGHEST) - lift).coerceAtLeast(0f))
+    }
+
     private fun step(seconds: Float) {
-        jolt *= exp(-seconds * 4)
         rolls.indices.forEach { rolls[it] = (rolls[it] - seconds / 0.14f).coerceAtLeast(0f) }
         if (isOpen) {
-            open += seconds / OPENING_SECONDS
-            if (open >= 1) filled = FULL
-        } else if (from == null) {
-            pulled = pulled.towards(0f, 18f, seconds)
+            open = (open + seconds / OPENING_SECONDS).coerceAtMost(1f)
+            if (open == 1f) filled = FULL
+            return
+        }
+        speed -= GRAVITY * seconds
+        lift += speed * seconds
+        val rest = pulled * LIFT
+        if (lift <= rest) {
+            if (lift < 0 && speed < -KNOCKING) play(Sound.KNOCK, 1.6f, 0.4f)
+            lift = rest
+            speed = 0f
         }
     }
 
@@ -83,19 +106,14 @@ class Level76 : Level() {
         shackle()
         val top = BODY_Y - BODY / 2
         drawRoundRect(-WIDTH / 2, top, WIDTH / 2, BODY_Y + BODY / 2, 26f, 26f, scene.solid(scene.fill))
-        // The hole its loose leg should be in
-        drawRoundRect(LEG - 15, top - 12, LEG + 15, top + 9, 7f, 7f, scene.solid(scene.ground))
         digits.forEachIndexed { index, digit -> digit(RectF(digitX(index) - 31, BODY_Y - 34, digitX(index) + 31, BODY_Y + 34), digit, rolls[index]) }
     }
 
-    /** It hangs by its left leg. The other is cut short: daylight shows between it and the lock. */
+    /** Its right leg barely goes into the lock: daylight shows under it as soon as the shackle jumps. */
     private fun Canvas.shackle() {
-        val isIdle = from == null && !isOpen
-        val sway = if (isIdle) sin(scene.time * 1.8f).coerceAtLeast(0f) * 1.6f + sin(scene.time * 26) * jolt * 3 else 0f
-        val lift = pulled * LIFT + if (isIdle) abs(sin(scene.time * 24)) * jolt * 5 else 0f
-        withRotation(-sway + open * OPEN_DEGREES, -LEG, BODY_Y - BODY / 2) {
+        withRotation(-lift * TILT + open * OPEN_DEGREES, -LEG, BODY_Y - BODY / 2) {
             val shape = Path().apply {
-                moveTo(-LEG, BODY_Y - lift.coerceAtMost(0f))
+                moveTo(-LEG, BODY_Y)
                 lineTo(-LEG, ARCH_Y - lift)
                 arcTo(-LEG, ARCH_Y - LEG - lift, LEG, ARCH_Y + LEG - lift, 180f, 180f, false)
                 lineTo(LEG, SHORT_Y - lift)
@@ -123,8 +141,19 @@ class Level76 : Level() {
         const val LEG = 58f
         const val ARCH_Y = 98f
 
-        /** Where the loose leg stops, well above the lock. */
-        const val SHORT_Y = 116f
+        /** Where the right leg stops, just inside the lock. */
+        const val SHORT_Y = 143f
+
+        /** The first jump, then the limit of the next ones, a unit higher each time. */
+        const val LOWEST = 7f
+        const val HIGHEST = 14f
+        const val GRAVITY = 460f
+
+        /** Degrees the shackle leans for each unit it goes up. */
+        const val TILT = 0.3f
+
+        /** Falling slower than this makes no noise. */
+        const val KNOCKING = 30f
         const val PULL = 56f
         const val LIFT = 26f
         const val OPEN_DEGREES = -38f

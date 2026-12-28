@@ -34,7 +34,7 @@
         <item>スマホを上下さかさまにして、待ちましょう。</item>
     </string-array>
     <string-array name="hints_52">
-        <item>暗証番号は目の前にあります。</item>
+        <item>暗証番号は目の前にあります。どのレベルにもありました。</item>
         <item>このレベルの番号です。</item>
     </string-array>
     <string-array name="hints_53">
@@ -174,8 +174,8 @@
         <item>満タンでないバーをタッチしましょう。</item>
     </string-array>
     <string-array name="hints_76">
-        <item>この南京錠、よく見ましたか？</item>
-        <item>鍵はかかっていません。つるを引っぱりましょう。</item>
+        <item>暗証番号を探していますね。本当にあるのでしょうか？</item>
+        <item>鍵はかかっていません。つるを上に引っぱりましょう。</item>
     </string-array>
     <string-array name="hints_77">
         <item>ボタンがあります。見えないだけ。</item>

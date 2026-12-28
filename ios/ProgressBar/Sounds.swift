@@ -76,7 +76,7 @@ final class Sounds {
         play(file: name.rawValue, volume, degree, every: name == .step ? 0.09 : 0.04)
     }
 
-    func play(_ noise: Noise, degree: Int = 0) { play(file: noise.rawValue, noise.volume, degree, every: noise == .purr || noise == .ring ? 0.28 : 0.09) }
+    func play(_ noise: Noise, share: Float = 1, degree: Int = 0) { play(file: noise.rawValue, noise.volume * share, degree, every: noise == .purr || noise == .ring ? 0.28 : 0.09) }
 
     /// A finger on a button.
     @objc func touched() { play(level == nil ? .menu : .press) }

@@ -34,7 +34,7 @@
         <item>휴대폰을 위아래로 뒤집고 기다리세요.</item>
     </string-array>
     <string-array name="hints_52">
-        <item>비밀번호가 바로 눈앞에 있어요.</item>
+        <item>비밀번호가 바로 눈앞에 있어요. 모든 레벨에 있었어요.</item>
         <item>이 레벨의 번호예요.</item>
     </string-array>
     <string-array name="hints_53">
@@ -174,8 +174,8 @@
         <item>가득 차지 않은 막대를 누르세요.</item>
     </string-array>
     <string-array name="hints_76">
-        <item>이 자물쇠, 잘 살펴봤나요?</item>
-        <item>잠겨 있지 않아요. 고리를 당기세요.</item>
+        <item>비밀번호를 찾고 있군요. 과연 있을까요?</item>
+        <item>잠겨 있지 않아요. 고리를 위로 당기세요.</item>
     </string-array>
     <string-array name="hints_77">
         <item>버튼이 있어요. 보이지 않을 뿐이에요.</item>

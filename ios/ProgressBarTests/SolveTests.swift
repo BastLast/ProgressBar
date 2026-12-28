@@ -325,7 +325,7 @@ final class SolveTests: XCTestCase {
             4: { for _ in 0..<9 { self.swipe(-200); self.wait(0.4) } },
             38: { for _ in 0..<4 { self.wait(2) { _ in Motion() }; for _ in 0..<3 { self.tap(self.at(200, 300)) } } },
             46: { self.wait(12) { t in self.held(sin(t * 20) * 0.5, 0.5, 0.7) } },
-            52: { for _ in 0..<9 { self.press("digit0") }; self.wait(2) },
+            52: { for _ in 0..<7 { self.press("digit0"); self.wait(2) } },
             53: { let p = self.middle("umbrella"); self.drag([p, self.at(p.x + 150, p.y)]); self.wait(10) },
             60: { let ball = self.middle("ball"); for _ in 0..<2 { self.drag([ball, self.at(ball.x - 40, ball.y - 70)], in: 0.09); self.wait(3) } },
             61: { self.wait(1); self.sensors.near = true; self.wait(6) },
@@ -340,6 +340,17 @@ final class SolveTests: XCTestCase {
             mistake()
             XCTAssertFalse(isWon, "\(birth)")
         }
+    }
+
+    /// A wrong code says nothing; the number only nods at the sixth stop.
+    func testTheNumberNodsAfterSixWrongCodes() {
+        open(52)
+        for stop in 1...6 {
+            press("digit0")
+            wait(2)
+            XCTAssertEqual(level.number.layer.animation(forKey: "hop") != nil, stop == 6, "stop \(stop)")
+        }
+        XCTAssertFalse(isWon)
     }
 
     // MARK: What the levels themselves reward

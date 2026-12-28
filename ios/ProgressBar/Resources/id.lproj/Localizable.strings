@@ -81,7 +81,7 @@
 "hint_50_2" = "Balikkan ponsel, atas jadi bawah, lalu tunggu.";
 "hint_51_1" = "Ke mana barnya?";
 "hint_51_2" = "Gambarlah dari titik ke titik, tanpa mengangkat jari.";
-"hint_52_1" = "Kodenya ada di depan matamu.";
+"hint_52_1" = "Kodenya ada di depan matamu. Di setiap level selalu ada.";
 "hint_52_2" = "Itu nomor levelnya.";
 "hint_53_1" = "Hujan, tetapi barnya tetap kering.";
 "hint_53_2" = "Balikkan payungnya: tarik ke atas.";
@@ -130,8 +130,8 @@
 "hint_74_2" = "Angkat ponsel ke arah langit-langit, lalu tekan tombolnya.";
 "hint_75_1" = "Tamat? Benarkah semua bar sudah penuh?";
 "hint_75_2" = "Sentuh bar yang belum penuh.";
-"hint_76_1" = "Sudah lihat gembok ini baik-baik?";
-"hint_76_2" = "Tidak terkunci: tarik lengkungannya.";
+"hint_76_1" = "Kamu mencari kodenya. Memangnya ada?";
+"hint_76_2" = "Tidak terkunci: tarik lengkungannya ke atas.";
 "hint_77_1" = "Ada tombol. Kamu tidak bisa melihatnya.";
 "hint_77_2" = "Gerakkan jarimu: makin cepat denyutnya, makin dekat.";
 "hint_78_1" = "Macet. Semuanya memang begitu.";
@@ -246,7 +246,7 @@
 "scene72" = "Kelereng di awal bar, dan mata yang mengawasinya";
 "scene74" = "Dinding yang bergerak bersama ponsel, dan panah ke arah yang tidak terlihat";
 "scene75" = "Tampak seperti akhir permainan, tetapi salah satu bar kecil belum penuh";
-"scene76" = "Gembok besar dengan empat digit; cahaya terlihat di bawah lengkungannya";
+"scene76" = "Gembok besar dengan empat digit";
 "scene77" = "Tidak ada apa-apa di bawah bar, yang berdetak sekali seperti jantung";
 "scene78" = "Ritsleting terbuka sebagai ganti bilah, dengan kepalanya di ujung kiri";
 "scene79" = "Bar yang bergetar seperti senar";

@@ -34,7 +34,7 @@
         <item>Vire o celular de cabeça para baixo e espere.</item>
     </string-array>
     <string-array name="hints_52">
-        <item>O código está bem na sua frente.</item>
+        <item>O código está bem na sua frente. Estava em todos os níveis.</item>
         <item>É o número do nível.</item>
     </string-array>
     <string-array name="hints_53">
@@ -174,8 +174,8 @@
         <item>Toque na barra que não está cheia.</item>
     </string-array>
     <string-array name="hints_76">
-        <item>Você olhou bem este cadeado?</item>
-        <item>Ele não está trancado: puxe a haste.</item>
+        <item>Você procura o código. Será que existe um?</item>
+        <item>Ele não está trancado: puxe a haste para cima.</item>
     </string-array>
     <string-array name="hints_77">
         <item>Há um botão. Você não o vê.</item>

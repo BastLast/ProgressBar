@@ -66,6 +66,7 @@ extension SolveTests {
                 for turn in 0..<40 { self.press("digit\(turn % 4)"); self.wait(0.05) }
                 let shackle = self.middle("shackle")
                 self.drag([shackle, self.at(shackle.x, shackle.y + 50)]); self.wait(1)
+                for _ in 0..<3 { self.press("shackle"); self.wait(0.2) }
             },
             79: { for _ in 0..<6 { self.drag([self.at(300, self.level.barY), self.at(300, self.level.barY + 70)]); self.wait(0.2) }; self.wait(2) }
         ]

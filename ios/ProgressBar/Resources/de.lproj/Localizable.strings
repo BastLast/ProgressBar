@@ -81,7 +81,7 @@
 "hint_50_2" = "Stell das Handy auf den Kopf und warte.";
 "hint_51_1" = "Wo ist der Balken geblieben?";
 "hint_51_2" = "Zeichne ihn, von Punkt zu Punkt, ohne den Finger zu heben.";
-"hint_52_1" = "Du hast den Code vor Augen.";
+"hint_52_1" = "Du hast den Code vor Augen. Wie in jedem Level.";
 "hint_52_2" = "Es ist die Nummer des Levels.";
 "hint_53_1" = "Es regnet, und der Balken bleibt trocken.";
 "hint_53_2" = "Stülp den Schirm um: Zieh ihn nach oben.";
@@ -130,8 +130,8 @@
 "hint_74_2" = "Heb das Handy zur Decke und drück dann den Knopf.";
 "hint_75_1" = "Fertig? Sind wirklich alle Balken voll?";
 "hint_75_2" = "Tippe auf den Balken, der nicht voll ist.";
-"hint_76_1" = "Hast du dir dieses Schloss genau angesehen?";
-"hint_76_2" = "Es ist nicht zu: Zieh am Bügel.";
+"hint_76_1" = "Du suchst den Code. Gibt es überhaupt einen?";
+"hint_76_2" = "Es ist nicht zu: Zieh den Bügel hoch.";
 "hint_77_1" = "Da ist ein Knopf. Du siehst ihn nicht.";
 "hint_77_2" = "Bewege den Finger: Je schneller es pocht, desto näher ist er.";
 "hint_78_1" = "Er klemmt. Wie alle anderen auch.";
@@ -246,7 +246,7 @@
 "scene72" = "Eine Murmel am Anfang des Balkens und ein Auge, das sie beobachtet";
 "scene74" = "Eine Wand, die sich mit dem Handy bewegt, und ein Pfeil zu dem, was man nicht sieht";
 "scene75" = "Es sieht aus wie das Ende des Spiels, aber einer der kleinen Balken ist nicht voll";
-"scene76" = "Ein großes Vorhängeschloss mit vier Ziffern; unter seinem Bügel scheint Licht durch";
+"scene76" = "Ein großes Vorhängeschloss mit vier Ziffern";
 "scene77" = "Nichts unter dem Balken, der einmal schlägt wie ein Herz";
 "scene78" = "Ein offener Reißverschluss anstelle des Balkens, der Schieber am linken Ende";
 "scene79" = "Ein Balken, der wie eine Saite schwingt";

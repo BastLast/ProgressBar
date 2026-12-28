@@ -34,7 +34,7 @@
         <item>Переверните телефон вверх дном и подождите.</item>
     </string-array>
     <string-array name="hints_52">
-        <item>Код у вас перед глазами.</item>
+        <item>Код у вас перед глазами. Он был на каждом уровне.</item>
         <item>Это номер уровня.</item>
     </string-array>
     <string-array name="hints_53">
@@ -174,8 +174,8 @@
         <item>Коснитесь полосы, которая не заполнена.</item>
     </string-array>
     <string-array name="hints_76">
-        <item>Вы хорошо рассмотрели этот замок?</item>
-        <item>Он не заперт: потяните за дужку.</item>
+        <item>Вы ищете код. А есть ли он?</item>
+        <item>Он не заперт: потяните дужку вверх.</item>
     </string-array>
     <string-array name="hints_77">
         <item>Здесь есть кнопка. Её не видно.</item>

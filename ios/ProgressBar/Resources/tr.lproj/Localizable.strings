@@ -81,7 +81,7 @@
 "hint_50_2" = "Telefonu baş aşağı çevir ve bekle.";
 "hint_51_1" = "Çubuk nereye gitti?";
 "hint_51_2" = "Onu çiz, bir noktadan öbürüne, parmağını kaldırmadan.";
-"hint_52_1" = "Kod gözünün önünde.";
+"hint_52_1" = "Kod gözünün önünde. Her bölümde vardı.";
 "hint_52_2" = "Bölümün numarası.";
 "hint_53_1" = "Yağmur yağıyor ama çubuk kuru kalıyor.";
 "hint_53_2" = "Şemsiyeyi ters çevir: yukarı doğru çek.";
@@ -130,8 +130,8 @@
 "hint_74_2" = "Telefonu tavana doğru kaldır, sonra düğmeye bas.";
 "hint_75_1" = "Bitti mi? Bütün çubuklar gerçekten dolu mu?";
 "hint_75_2" = "Dolu olmayan çubuğa dokun.";
-"hint_76_1" = "Bu kilide iyice baktın mı?";
-"hint_76_2" = "Kilitli değil: halkasından çek.";
+"hint_76_1" = "Kodu arıyorsun. Peki var mı?";
+"hint_76_2" = "Kilitli değil: halkasını yukarı çek.";
 "hint_77_1" = "Bir düğme var. Onu göremiyorsun.";
 "hint_77_2" = "Parmağını gezdir: ne kadar hızlı atarsa o kadar yakındır.";
 "hint_78_1" = "Takılıyor. Hepsi takılır.";
@@ -246,7 +246,7 @@
 "scene72" = "Çubuğun başında bir bilye ve onu izleyen bir göz";
 "scene74" = "Telefonla birlikte hareket eden bir duvar ve görünmeyen şeyi gösteren bir ok";
 "scene75" = "Oyunun sonu gibi görünüyor ama küçük çubuklardan biri dolu değil";
-"scene76" = "Dört rakamlı büyük bir asma kilit; halkasının altından ışık görünüyor";
+"scene76" = "Dört rakamlı büyük bir asma kilit";
 "scene77" = "Çubuğun altında hiçbir şey yok; çubuk bir kez kalp gibi atıyor";
 "scene78" = "Çubuğun yerinde açık bir fermuar, sürgüsü sol uçta";
 "scene79" = "Tel gibi titreşen bir çubuk";

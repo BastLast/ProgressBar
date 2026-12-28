@@ -34,7 +34,7 @@
         <item>Telefonu baş aşağı çevir ve bekle.</item>
     </string-array>
     <string-array name="hints_52">
-        <item>Kod gözünün önünde.</item>
+        <item>Kod gözünün önünde. Her bölümde vardı.</item>
         <item>Bölümün numarası.</item>
     </string-array>
     <string-array name="hints_53">
@@ -174,8 +174,8 @@
         <item>Dolu olmayan çubuğa dokun.</item>
     </string-array>
     <string-array name="hints_76">
-        <item>Bu kilide iyice baktın mı?</item>
-        <item>Kilitli değil: halkasından çek.</item>
+        <item>Kodu arıyorsun. Peki var mı?</item>
+        <item>Kilitli değil: halkasını yukarı çek.</item>
     </string-array>
     <string-array name="hints_77">
         <item>Bir düğme var. Onu göremiyorsun.</item>

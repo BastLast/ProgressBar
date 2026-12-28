@@ -81,7 +81,7 @@
 "hint_50_2" = "Tournez le téléphone, le haut en bas, et attendez.";
 "hint_51_1" = "Où est passée la barre ?";
 "hint_51_2" = "Tracez-la, d'un point à l'autre, sans lever le doigt.";
-"hint_52_1" = "Vous avez le code sous les yeux.";
+"hint_52_1" = "Vous avez le code sous les yeux. Il était dans chaque niveau.";
 "hint_52_2" = "C'est le numéro du niveau.";
 "hint_53_1" = "Il pleut, et la barre reste au sec.";
 "hint_53_2" = "Retournez le parapluie : tirez-le vers le haut.";
@@ -130,8 +130,8 @@
 "hint_74_2" = "Levez le téléphone vers le plafond, puis appuyez sur le bouton.";
 "hint_75_1" = "Fini ? Toutes les barres sont pleines, vraiment ?";
 "hint_75_2" = "Touchez la barre qui n'est pas pleine.";
-"hint_76_1" = "Vous avez bien regardé ce cadenas ?";
-"hint_76_2" = "Il n'est pas fermé : tirez sur l'anse.";
+"hint_76_1" = "Vous cherchez le code. Y en a-t-il un ?";
+"hint_76_2" = "Il n'est pas fermé : tirez l'anse vers le haut.";
 "hint_77_1" = "Il y a un bouton. Vous ne le voyez pas.";
 "hint_77_2" = "Promenez le doigt : plus ça bat vite, plus il est près.";
 "hint_78_1" = "Elle coince. Comme toutes les autres.";
@@ -246,7 +246,7 @@
 "scene72" = "Une bille au début de la barre, et un œil qui la regarde";
 "scene74" = "Un mur qui bouge avec le téléphone, et une flèche vers ce qu'on ne voit pas";
 "scene75" = "On dirait la fin du jeu, mais une des petites barres n'est pas pleine";
-"scene76" = "Un gros cadenas à quatre chiffres ; on voit le jour sous son anse";
+"scene76" = "Un gros cadenas à quatre chiffres";
 "scene77" = "Rien sous la barre, qui bat une fois comme un cœur";
 "scene78" = "Une fermeture éclair à la place de la barre, ouverte, son curseur au bout gauche";
 "scene79" = "Une barre qui vibre comme une corde";
