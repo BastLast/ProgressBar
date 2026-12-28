@@ -1,0 +1,19 @@
+Tetes Pertama | Menangkan satu level.
+Segenggam Penuh | Menangkan 5 level.
+Mulai Naik | Menangkan 10 level.
+Sedikit Dorongan | Baca satu petunjuk.
+Ganti Kostum | Menangkan satu level di setiap gaya dari tiga gaya game ini.
+Seperempat Penuh | Menangkan 25 level.
+Setengah Penuh | Menangkan 50 level.
+Penuh Sampai Bibir | Menangkan semua level yang bisa dimainkan ponselmu.
+Tanpa Jaring Pengaman | Menangkan 10 level berbeda berturut-turut tanpa membaca petunjuk.
+Meniti Tali | Menangkan 25 level berbeda berturut-turut tanpa membaca petunjuk.
+Berpacu dengan Waktu | Menangkan 10 level berbeda dalam sepuluh menit.
+Keras Kepala | Menangkan level setelah sepuluh menit mencobanya.
+Balas Dendam | Kembali dan menangkan level yang pernah kamu tinggalkan.
+Belajar dari Kesalahan | Buat 100 kesalahan.
+Demi Kesenangan | Menangkan lagi 10 level yang sudah dimenangkan.
+Kepala Dingin | Tombolnya memang menggoda.
+Tangan Mantap | Satu gerakan saja cukup.
+Dengkur Kucing | Tidak ada gunanya. Tapi baik hati.
+Teman yang Baik | Akhirnya berguna juga.

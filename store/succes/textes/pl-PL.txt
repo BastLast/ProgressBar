@@ -1,0 +1,19 @@
+Pierwsza kropla | Wygraj poziom.
+Pełna garść | Wygraj 5 poziomów.
+Pnie się w górę | Wygraj 10 poziomów.
+Mała podpowiedź | Przeczytaj wskazówkę.
+Zmiana stroju | Wygraj po jednym poziomie w każdym z trzech stylów gry.
+Ćwierć paska | Wygraj 25 poziomów.
+Do połowy pełny | Wygraj 50 poziomów.
+Po brzegi | Wygraj wszystkie poziomy dostępne na twoim telefonie.
+Bez siatki | Wygraj 10 różnych poziomów z rzędu bez czytania wskazówek.
+Na wysokiej linie | Wygraj 25 różnych poziomów z rzędu bez czytania wskazówek.
+Wyścig z czasem | Wygraj 10 różnych poziomów w dziesięć minut.
+Uparciuch | Wygraj poziom po spędzeniu nad nim dziesięciu minut.
+Rewanż | Wróć i wygraj porzucony wcześniej poziom.
+Trening czyni mistrza | Pomyl się 100 razy.
+Dla samej zabawy | Wygraj ponownie 10 wygranych już poziomów.
+Zimna krew | Przycisk kusił.
+Pewna ręka | Wystarczył jeden ruch.
+Mruczek | To nic nie dawało. To było miłe.
+W dobrym towarzystwie | W końcu się przydało.

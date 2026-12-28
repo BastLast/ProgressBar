@@ -1,0 +1,19 @@
+İlk damla | Bir bölüm kazan.
+Bir avuç dolusu | 5 bölüm kazan.
+Yükseliyor | 10 bölüm kazan.
+Ufak bir destek | Bir ipucu oku.
+Kıyafet değişimi | Oyunun üç stilinin her birinde bir bölüm kazan.
+Çeyreği dolu | 25 bölüm kazan.
+Yarısı dolu | 50 bölüm kazan.
+Ağzına kadar | Telefonunda oynanabilen bütün bölümleri kazan.
+Ağ yok | Hiç ipucu okumadan art arda 10 farklı bölüm kazan.
+İp cambazı | Hiç ipucu okumadan art arda 25 farklı bölüm kazan.
+Zamana karşı | On dakika içinde 10 farklı bölüm kazan.
+İnatçı | Bir bölümü üzerinde on dakika geçirdikten sonra kazan.
+Rövanş | Bıraktığın bir bölüme dönüp kazan.
+Hata yapa yapa | 100 kez yanıl.
+Sırf keyif için | Kazandığın 10 bölümü yeniden kazan.
+Soğukkanlı | Düğme çok cezbediciydi.
+Sağlam el | Tek bir hareket yetti.
+Mırmır | Hiçbir işe yaramadı. Nazik bir hareketti.
+İyi dostlar arasında | Sonunda işe yaradı.

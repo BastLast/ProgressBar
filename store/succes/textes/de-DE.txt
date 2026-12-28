@@ -1,0 +1,19 @@
+Der erste Tropfen | Gewinne ein Level.
+Eine Handvoll | Gewinne 5 Level.
+Es geht aufwärts | Gewinne 10 Level.
+Kleiner Schubs | Lies einen Tipp.
+Kleiderwechsel | Gewinne in jedem der drei Stile des Spiels ein Level.
+Viertel voll | Gewinne 25 Level.
+Halb voll | Gewinne 50 Level.
+Randvoll | Gewinne alle Level die dein Handy spielen kann.
+Ohne Netz | Gewinne 10 verschiedene Level in Folge ohne einen Tipp zu lesen.
+Hochseilakt | Gewinne 25 verschiedene Level in Folge ohne einen Tipp zu lesen.
+Gegen die Uhr | Gewinne 10 verschiedene Level in zehn Minuten.
+Dickkopf | Gewinne ein Level nach zehn Minuten Knobeln.
+Revanche | Kehre zurück und gewinne ein Level das du verlassen hattest.
+Übung macht den Meister | Mache 100 Fehler.
+Nur zum Spaß | Gewinne 10 schon gewonnene Level noch einmal.
+Kühler Kopf | Der Knopf war verlockend.
+Ruhige Hand | Eine Bewegung genügte.
+Schnurr | Es hat nichts gebracht. Es war lieb.
+In guter Gesellschaft | Am Ende war es doch zu etwas gut.

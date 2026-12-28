@@ -1,0 +1,19 @@
+Primera gota | Gana un nivel.
+Un buen puñado | Gana 5 niveles.
+Esto sube | Gana 10 niveles.
+Un empujoncito | Lee una pista.
+Cambio de look | Gana un nivel en cada uno de los tres estilos del juego.
+Un cuarto lleno | Gana 25 niveles.
+Medio llena | Gana 50 niveles.
+Hasta el borde | Gana todos los niveles que tu teléfono puede jugar.
+Sin red | Gana 10 niveles distintos seguidos sin leer ninguna pista.
+En la cuerda floja | Gana 25 niveles distintos seguidos sin leer ninguna pista.
+Contrarreloj | Gana 10 niveles distintos en diez minutos.
+Cabezota | Gana un nivel después de dedicarle diez minutos.
+La revancha | Vuelve y gana un nivel que habías dejado.
+De los errores se aprende | Equivócate 100 veces.
+Por puro gusto | Vuelve a ganar 10 niveles ya ganados.
+Sangre fría | El botón era tentador.
+Pulso firme | Bastaba un solo gesto.
+Ronroneo | No servía de nada. Fue un detalle bonito.
+En buena compañía | Al final sirvió para algo.

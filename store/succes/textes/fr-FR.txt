@@ -1,0 +1,19 @@
+Première goutte | Gagnez un niveau.
+Une main pleine | Gagnez 5 niveaux.
+Ça monte | Gagnez 10 niveaux.
+Un coup de pouce | Lisez un indice.
+Changement de tenue | Gagnez un niveau dans chacun des trois styles du jeu.
+Le quart | Gagnez 25 niveaux.
+À moitié pleine | Gagnez 50 niveaux.
+Toutes pleines | Gagnez tous les niveaux que votre téléphone sait jouer.
+Sans filet | Gagnez 10 niveaux différents de suite sans lire d’indice.
+Haute voltige | Gagnez 25 niveaux différents de suite sans lire d’indice.
+Pris de vitesse | Gagnez 10 niveaux différents en dix minutes.
+Têtu | Gagnez un niveau après y avoir passé dix minutes.
+La revanche | Revenez gagner un niveau que vous aviez laissé.
+Cent fois sur le métier | Trompez-vous 100 fois.
+Pour le plaisir | Regagnez 10 niveaux déjà gagnés.
+Sang-froid | Le bouton était tentant.
+Main sûre | Un seul geste suffisait.
+Ronron | Ça ne servait à rien. C’était gentil.
+Gens de bonne compagnie | Il a fini par servir.
