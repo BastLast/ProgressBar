@@ -13,8 +13,8 @@ import com.bastlast.progressbar.R
 /**
  * Every level, in the order they are played. A level keeps for ever the number it was born with, that of its
  * class: the save and the hints go by it, so that levels can be moved or slipped in between two versions.
- * Some need a number of their own: 60 has a zero, 68 a digit with a loop, 52 and 71 have two different digits,
- * 71 has no zero, 50 is halfway, 99 and 100 are the last two.
+ * Some need a number of their own: 60 has a zero, 68 a digit with a loop, 52 has two different digits, 71 can only
+ * be the 95th, which lacks its own 5 to reach 100, 50 is halfway, 99 and 100 are the last two.
  */
 val LEVELS: List<Class<out Level>> = listOf(
     Level1::class.java, Level2::class.java, Level3::class.java, Level4::class.java, Level5::class.java,

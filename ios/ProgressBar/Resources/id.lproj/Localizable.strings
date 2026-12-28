@@ -120,8 +120,8 @@
 "hint_6_2" = "Di Pusat Kontrol, tahan bilah kecerahan, lalu ubah Mode Gelap.";
 "hint_70_1" = "Pas sekali, balok yang kamu butuhkan.";
 "hint_70_2" = "Ketuk agar berdiri, lalu geser ke kolom yang kosong.";
-"hint_71_1" = "Apakah nomornya benar?";
-"hint_71_2" = "Tukar kedua angkanya.";
+"hint_71_1" = "Apakah nomornya memang benar?";
+"hint_71_2" = "Tukar kedua angkanya. Yang masih kurang ada di atas sana.";
 "hint_72_1" = "Jangan sampai terlihat.";
 "hint_72_2" = "Maju saat matanya tertutup, berhenti begitu terbuka.";
 "hint_73_1" = "Kamu bermain terlalu bagus.";
@@ -166,8 +166,8 @@
 "hint_91_2" = "Tarik ujungnya, bukan simpulnya.";
 "hint_92_1" = "Ia tidak pernah melambat.";
 "hint_92_2" = "Hitung dalam hati: di belakang sama lamanya dengan di depan.";
-"hint_93_1" = "Ada yang pernah ke sini sebelum kamu.";
-"hint_93_2" = "Ikuti bekas jarinya dalam satu gerakan.";
+"hint_93_1" = "Ada yang pernah ke sini sebelum kamu. Tangkap cahayanya.";
+"hint_93_2" = "Miringkan ponsel: bekas jarinya muncul. Ikuti dalam satu gerakan.";
 "hint_94_1" = "Cahaya tidak memperlihatkan semuanya.";
 "hint_94_2" = "Matikan, lalu sentuh yang berpendar.";
 "hint_95_1" = "Ada dua jenis orang.";
@@ -242,7 +242,7 @@
 "scene67" = "Plester yang menempel di bar, satu sudutnya terlepas";
 "scene68" = "Selembar plastik dengan sembilan belas gelembung untuk dipecahkan, dan angka yang lingkarannya mengilap seperti gelembung itu";
 "scene70" = "Empat baris bata dengan satu kolom kosong, dan sebuah balok panjang tergeletak di atasnya";
-"scene71" = "Angka dua digit";
+"scene71" = "Angka dua digit, dan bar yang terisi sebanyak itu";
 "scene72" = "Kelereng di awal bar, dan mata yang mengawasinya";
 "scene74" = "Dinding yang bergerak bersama ponsel, dan panah ke arah yang tidak terlihat";
 "scene75" = "Tampak seperti akhir permainan, tetapi salah satu bar kecil belum penuh";
@@ -262,7 +262,7 @@
 "scene90" = "Bola di jalur yang terbuka di kedua ujungnya, dan tembok di antara bola dan cincin";
 "scene91" = "Tali sepatu yang diikat pita";
 "scene92" = "Bar terisi dengan laju tetap, lalu masuk ke balik dinding yang menyembunyikan paruh keduanya";
-"scene93" = "Sembilan titik, dan bekas jari samar yang melewati beberapa di antaranya";
+"scene93" = "Sembilan titik di layar yang tidak begitu bersih";
 "scene94" = "Ruangan terang dengan sakelar lampu, dan bintang plastik pucat di dinding";
 "scene95" = "Tabung pasta gigi penuh yang tergeletak, tanpa tutup";
 "scene96" = "Gelas penuh berisi lima bagian, gelas kosong untuk tiga bagian, dan bar untuk dua bagian";

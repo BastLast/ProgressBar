@@ -74,8 +74,8 @@
         <item>スマホのライトをつけましょう。</item>
     </string-array>
     <string-array name="hints_71">
-        <item>その番号、合っていますか？</item>
-        <item>二つの数字を入れ替えましょう。</item>
+        <item>その番号、本当に合っていますか？</item>
+        <item>数字を入れ替えましょう。まだ足りない分は、上にあります。</item>
     </string-array>
     <string-array name="hints_72">
         <item>見つからないように。</item>
@@ -230,8 +230,8 @@
         <item>頭の中で数えて。裏でも、表と同じだけ時間がかかります。</item>
     </string-array>
     <string-array name="hints_93">
-        <item>あなたより前に、誰かが来ています。</item>
-        <item>指のあとを一筆でなぞりましょう。</item>
+        <item>あなたより前に、誰かが来ています。光を当ててみましょう。</item>
+        <item>スマホを傾けると、指のあとが見えます。一筆でなぞりましょう。</item>
     </string-array>
     <string-array name="hints_94">
         <item>光がすべてを見せるとはかぎりません。</item>

@@ -120,8 +120,8 @@
 "hint_6_2" = "Denetim Merkezi’nde parlaklığı basılı tut, sonra Koyu Görünüm’ü değiştir.";
 "hint_70_1" = "Tam da ihtiyacın olan parça.";
 "hint_70_2" = "Dikleştirmek için dokun, sonra boş sütuna kaydır.";
-"hint_71_1" = "Doğru numara bu mu?";
-"hint_71_2" = "İki rakamın yerini değiştir.";
+"hint_71_1" = "Doğru numara gerçekten bu mu?";
+"hint_71_2" = "Rakamların yerini değiştir. Hâlâ eksik olan yukarıda.";
 "hint_72_1" = "Kimse seni görmesin.";
 "hint_72_2" = "Göz kapalıyken ilerle, açılır açılmaz dur.";
 "hint_73_1" = "Fazla iyi oynuyorsun.";
@@ -166,8 +166,8 @@
 "hint_91_2" = "Bir ucundan çek, halkasından değil.";
 "hint_92_1" = "Hiç yavaşlamıyor.";
 "hint_92_2" = "İçinden say: arkada da öndeki kadar sürüyor.";
-"hint_93_1" = "Senden önce biri buradaydı.";
-"hint_93_2" = "Parmak izini tek çizgide takip et.";
+"hint_93_1" = "Senden önce biri buradaydı. Işığı yakala.";
+"hint_93_2" = "Telefonu eğ: parmak izi belirir. Tek çizgide takip et.";
 "hint_94_1" = "Işık her şeyi göstermez.";
 "hint_94_2" = "Işığı kapat, sonra parlayana dokun.";
 "hint_95_1" = "İki tür insan vardır.";
@@ -242,7 +242,7 @@
 "scene67" = "Çubuğa yapıştırılmış, bir köşesi kalkan bir yara bandı";
 "scene68" = "Patlatılacak on dokuz baloncuklu bir yaprak ve halkaları onlar gibi parlayan bir sayı";
 "scene70" = "Bir sütunu boş dört sıra tuğla ve üstlerinde yatan uzun bir parça";
-"scene71" = "İki basamaklı bir sayı";
+"scene71" = "İki basamaklı bir sayı ve o kadar dolu bir çubuk";
 "scene72" = "Çubuğun başında bir bilye ve onu izleyen bir göz";
 "scene74" = "Telefonla birlikte hareket eden bir duvar ve görünmeyen şeyi gösteren bir ok";
 "scene75" = "Oyunun sonu gibi görünüyor ama küçük çubuklardan biri dolu değil";
@@ -262,7 +262,7 @@
 "scene90" = "İki ucu açık bir yuvada bir top ve topla halka arasında bir duvar";
 "scene91" = "Fiyonk yapılmış bir bağcık";
 "scene92" = "Çubuk sabit bir hızla doluyor, sonra ikinci yarısını gizleyen bir duvarın arkasına geçiyor";
-"scene93" = "Dokuz nokta ve bazılarının üstünden geçen silik bir parmak izi";
+"scene93" = "Pek temiz olmayan bir ekranda dokuz nokta";
 "scene94" = "Işık düğmesi olan aydınlık bir oda ve duvarda soluk renkli plastik bir yıldız";
 "scene95" = "Yatık duran, kapağı açık, dolu bir diş macunu tüpü";
 "scene96" = "Beş birimlik dolu bir bardak, üç birimlik boş bir bardak ve iki birimlik bir çubuk";

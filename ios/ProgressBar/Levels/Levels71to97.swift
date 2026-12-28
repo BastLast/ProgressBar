@@ -1,67 +1,93 @@
 import UIKit
 
-/// The two digits of the number have swapped places: put them back.
+/// The two digits of the number have swapped places, and the bar is as full as the number says. Put them back: what
+/// is still missing is the last digit, to be dropped into the bar. Only the place 95 lacks its own units to reach 100.
 final class Level71: Level {
-    private var digits: [Grip] = [], homes: [CGPoint] = []
-    private var picked: Grip?
-    private var rest: Double?
+    private struct Digit { let value: Int, grip: Grip, label: Text }
+    /// As they are written, from left to right.
+    private var digits: [Digit] = []
+    private var picked: Grip?, isDrunk = false
+    private var y: CGFloat { barY / 2 + 2 }
+    private var written: Int { digits[0].value * 10 + digits[1].value }
+
+    private func home(_ index: Int) -> CGPoint { CGPoint(x: W / 2 + (index == 0 ? -33 : 33), y: y) }
 
     override func build() {
         number.isHidden = true
-        let shown = String(place).reversed().map(String.init), y = barY / 2 + 2, half: CGFloat = 33
-        homes = [CGPoint(x: W / 2 - half, y: y), CGPoint(x: W / 2 + half, y: y)]
-        for (index, digit) in shown.enumerated() {
-            let grip = Grip().sized(66, 116).named("digit\(index)"), label = Text(digit, Fonts.heavy(100), paint.ink).fit()
+        for (index, value) in [place % 10, place / 10].enumerated() {
+            let grip = Grip().sized(66, 116).named("digit\(index)"), label = Text(String(value), Fonts.heavy(100), paint.ink).fit()
             grip.addSubview(label)
             label.at(33, 58)
             grip.isAccessibilityElement = true
-            grip.accessibilityLabel = digit
-            digits.append(grip)
-            // The right number is seen for a moment, then its digits cross
-            add(grip, homes[1 - index].x, y)
-            UIView.animate(withDuration: 0.55, delay: 0.6, options: [.allowUserInteraction, .curveEaseInOut]) { grip.center = self.homes[index] }
-            idle(label) { t in
-                let breath = CGFloat(max(0, sin((t + Double(index) * 0.85) * 2 * .pi / 1.7))) * 5
-                // After a while, they make as if to cross
-                let cross = t > 7 ? CGFloat(max(0, sin(t * 2 * .pi / 1.6))) * 14 : 0
-                return .init(translationX: index == 0 ? cross : -cross, y: -breath)
-            }
+            grip.accessibilityLabel = label.text
+            digits.append(Digit(value: value, grip: grip, label: label))
+            add(grip, home(index).x, y)
             grip.onStart = { [unowned self] _ in self.bringSubviewToFront(grip) }
-            grip.onEnd = { [unowned self] centre, _, moved in self.release(index, centre, moved, label) }
+            grip.onEnd = { [unowned self] centre, _, moved in self.release(self.digits.firstIndex { $0.grip === grip }!, centre, moved) }
         }
+        filled = Double(written)
     }
 
-    private func release(_ index: Int, _ centre: CGPoint, _ moved: Bool, _ label: Text) {
-        guard rest == nil else { return }
-        let grip = digits[index], other = digits[1 - index]
+    private func release(_ index: Int, _ centre: CGPoint, _ moved: Bool) {
+        guard !isDrunk, !isWon else { return }
+        let digit = digits[index], other = home(1 - index).x
         if moved {
-            if index == 0 ? centre.x > homes[1].x - 24 : centre.x < homes[0].x + 24 { swap(); return }
-            UIView.animate(withDuration: 0.15, delay: 0, options: .allowUserInteraction) { grip.center = self.homes[index] }
-        } else if picked === other {
+            if isInBar(centre) {
+                if written + digit.value == 100 { drink(digit); return }
+                shake()
+            } else if abs(centre.x - other) < abs(centre.x - home(index).x) {
+                swap()
+                return
+            }
+            settle()
+        } else if let picked, picked !== digit.grip {
             swap()
         } else {
             // Touching one then the other swaps them too
-            picked = grip
-            grip.hop(12, 0.3)
-            label.textColor = paint.mid
+            picked = digit.grip
+            digit.grip.hop(12, 0.3)
+            digit.label.textColor = paint.mid
             after(1.6) { [unowned self] in
-                label.textColor = self.paint.ink
-                if self.picked === grip { self.picked = nil }
+                digit.label.textColor = self.paint.ink
+                if self.picked === digit.grip { self.picked = nil }
             }
+        }
+    }
+
+    /// Once the digit touches the bar, or a little under it.
+    private func isInBar(_ centre: CGPoint) -> Bool {
+        centre.y + 36 > barY - 10 && centre.y < barY + 56 && centre.x > barLeft - 28 && centre.x < barLeft + barWidth + 28
+    }
+
+    /// Each digit where it is written.
+    private func settle() {
+        UIView.animate(withDuration: 0.2, delay: 0, options: .allowUserInteraction) {
+            for (index, digit) in self.digits.enumerated() { digit.grip.center = self.home(index) }
         }
     }
 
     private func swap() {
-        rest = time
-        tap(.medium)
-        digits.forEach { $0.isUserInteractionEnabled = false }
-        UIView.animate(withDuration: 0.2) {
-            self.digits[0].center = self.homes[1]
-            self.digits[1].center = self.homes[0]
-        }
+        tap()
+        picked = nil
+        digits.reverse()
+        settle()
+        filled = Double(written)
     }
 
-    override func tick(_ dt: Double) { if let rest, time - rest > 0.2 { filled += dt * 400 } }
+    /// Into what is still empty.
+    private func drink(_ digit: Digit) {
+        isDrunk = true
+        digits.forEach { $0.grip.isUserInteractionEnabled = false }
+        digit.label.textColor = paint.fill
+        UIView.animate(withDuration: 0.3, delay: 0, options: .curveEaseIn) {
+            digit.grip.center = CGPoint(x: self.barLeft + self.barWidth * CGFloat(100 + self.written) / 200, y: self.barY)
+            digit.grip.transform = .init(scaleX: 0.1, y: 0.1)
+        }
+        after(0.3) { [unowned self] in
+            digit.grip.isHidden = true
+            self.filled = 100
+        }
+    }
 }
 
 /// Move while the eye is shut, freeze as soon as it opens.

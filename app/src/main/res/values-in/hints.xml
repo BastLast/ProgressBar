@@ -74,8 +74,8 @@
         <item>Nyalakan senter ponselmu.</item>
     </string-array>
     <string-array name="hints_71">
-        <item>Apakah nomornya benar?</item>
-        <item>Tukar kedua angkanya.</item>
+        <item>Apakah nomornya memang benar?</item>
+        <item>Tukar kedua angkanya. Yang masih kurang ada di atas sana.</item>
     </string-array>
     <string-array name="hints_72">
         <item>Jangan sampai terlihat.</item>
@@ -230,8 +230,8 @@
         <item>Hitung dalam hati: di belakang sama lamanya dengan di depan.</item>
     </string-array>
     <string-array name="hints_93">
-        <item>Ada yang pernah ke sini sebelum kamu.</item>
-        <item>Ikuti bekas jarinya dalam satu gerakan.</item>
+        <item>Ada yang pernah ke sini sebelum kamu. Tangkap cahayanya.</item>
+        <item>Miringkan ponsel: bekas jarinya muncul. Ikuti dalam satu gerakan.</item>
     </string-array>
     <string-array name="hints_94">
         <item>Cahaya tidak memperlihatkan semuanya.</item>

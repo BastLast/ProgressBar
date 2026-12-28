@@ -49,7 +49,7 @@ extension UIView {
 
     /// As sharp as the screen allows, although the whole game is drawn on a small canvas then enlarged.
     func sharpenAll() {
-        if self is Text || self is Shape || self is Cat || self is Zip {
+        if self is Text || self is Shape || self is Cat || self is Zip || self is Smear {
             sharpen()
             setNeedsDisplay()
         }

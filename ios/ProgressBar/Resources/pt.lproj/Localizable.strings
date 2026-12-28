@@ -120,8 +120,8 @@
 "hint_6_2" = "Na Central de Controle, segure o brilho e troque o Modo Escuro.";
 "hint_70_1" = "Bem a peça de que você precisava.";
 "hint_70_2" = "Toque nela para colocá-la em pé e deslize até a coluna vazia.";
-"hint_71_1" = "Esse é o número certo?";
-"hint_71_2" = "Troque os dois algarismos de lugar.";
+"hint_71_1" = "Esse é mesmo o número certo?";
+"hint_71_2" = "Troque os algarismos de lugar. O que ainda falta está lá em cima.";
 "hint_72_1" = "Ninguém pode ver você.";
 "hint_72_2" = "Avance com o olho fechado e pare assim que ele abrir.";
 "hint_73_1" = "Você joga bem demais.";
@@ -166,8 +166,8 @@
 "hint_91_2" = "Puxe uma ponta, não uma alça.";
 "hint_92_1" = "Ela nunca desacelera.";
 "hint_92_2" = "Conte de cabeça: ela leva o mesmo tempo atrás e na frente.";
-"hint_93_1" = "Alguém passou aqui antes de você.";
-"hint_93_2" = "Siga a marca de dedo em um só traço.";
+"hint_93_1" = "Alguém passou aqui antes de você. Procure a luz.";
+"hint_93_2" = "Incline o celular: a marca de dedo aparece. Siga-a em um só traço.";
 "hint_94_1" = "A luz não mostra tudo.";
 "hint_94_2" = "Apague-a e toque no que brilha.";
 "hint_95_1" = "Existem dois tipos de pessoas.";
@@ -242,7 +242,7 @@
 "scene67" = "Um curativo colado na barra, com um canto se soltando";
 "scene68" = "Uma folha de dezenove bolhas para estourar, e um número cujas voltas brilham como elas";
 "scene70" = "Quatro fileiras de tijolos com uma coluna vazia, e uma peça comprida deitada acima delas";
-"scene71" = "Um número de dois algarismos";
+"scene71" = "Um número de dois algarismos e uma barra cheia na mesma medida";
 "scene72" = "Uma bolinha no começo da barra, e um olho que a observa";
 "scene74" = "Uma parede que se move com o celular, e uma seta apontando para o que não se vê";
 "scene75" = "Parece o fim do jogo, mas uma das barrinhas não está cheia";
@@ -262,7 +262,7 @@
 "scene90" = "Uma bola num trilho aberto nas duas pontas, e um muro entre ela e um anel";
 "scene91" = "Um cadarço amarrado em laço";
 "scene92" = "A barra se enche em ritmo constante, depois passa por trás de uma parede que esconde sua segunda metade";
-"scene93" = "Nove pontos, e uma leve marca de dedo que passa por alguns deles";
+"scene93" = "Nove pontos em uma tela não muito limpa";
 "scene94" = "Um cômodo claro com um interruptor, e uma estrela de plástico pálido na parede";
 "scene95" = "Um tubo de pasta de dente cheio, deitado, sem a tampa";
 "scene96" = "Um copo cheio de cinco partes, um copo vazio de três, e uma barra de duas";

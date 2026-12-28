@@ -35,6 +35,33 @@ extension SolveTests {
         return true
     }
 
+    /// The mark of the finger is seen when the phone is tilted a little, any way, or by itself where nothing is felt.
+    func testTheLightCatchesTheMark() {
+        func tilted(_ degrees: Double, sideways: Bool = false) -> Motion {
+            let angle = (30 + (sideways ? 0 : degrees)) * .pi / 180, side = sideways ? degrees * .pi / 180 : 0
+            return held(sin(side), sin(angle) * cos(side), cos(angle) * cos(side))
+        }
+        func gleam(_ motion: Motion) -> Double { hold = motion; wait(1.5); return (level as! Level93).gleam }
+        open(93)
+        XCTAssertEqual(gleam(tilted(0)), 0)
+        XCTAssertEqual(gleam(tilted(4)), 0, "a hand that trembles")
+        let little = gleam(tilted(13))
+        XCTAssertTrue((0.05...0.6).contains(little), "\(little)")
+        for way in [tilted(25), tilted(-25), tilted(25, sideways: true), tilted(-25, sideways: true)] { XCTAssertEqual(gleam(way), 1, accuracy: 0.01) }
+        XCTAssertEqual(gleam(tilted(60)), 0, "too far")
+        // Held another way when the game comes back
+        level.slept()
+        level.woke(after: 5)
+        XCTAssertEqual(gleam(tilted(60)), 0)
+        XCTAssertEqual(gleam(tilted(35)), 1, accuracy: 0.01)
+
+        open(93)
+        sensors.onMotion = nil
+        var seen = 0.0
+        for _ in 0..<50 { wait(0.1); seen = max(seen, (level as! Level93).gleam) }
+        XCTAssertGreaterThan(seen, 0.9)
+    }
+
     var mistakesD: [Int: () -> Void] {
         [
             78: { for _ in 0..<4 { self.zip([1.1]) } },

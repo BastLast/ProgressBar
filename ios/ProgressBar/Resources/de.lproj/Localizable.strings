@@ -120,8 +120,8 @@
 "hint_6_2" = "Halte im Kontrollzentrum den Helligkeitsregler gedrückt und schalte den Dunkelmodus um.";
 "hint_70_1" = "Genau das Teil, das dir fehlte.";
 "hint_70_2" = "Tippe es an, um es aufzustellen, und schieb es in die leere Spalte.";
-"hint_71_1" = "Ist das die richtige Nummer?";
-"hint_71_2" = "Vertausche die beiden Ziffern.";
+"hint_71_1" = "Ist das wirklich die richtige Nummer?";
+"hint_71_2" = "Vertausche die Ziffern. Was noch fehlt, steht da oben.";
 "hint_72_1" = "Lass dich nicht erwischen.";
 "hint_72_2" = "Geh, wenn das Auge zu ist, und bleib stehen, sobald es aufgeht.";
 "hint_73_1" = "Du spielst zu gut.";
@@ -166,8 +166,8 @@
 "hint_91_2" = "Zieh an einem Ende, nicht an einer Schlaufe.";
 "hint_92_1" = "Er wird nie langsamer.";
 "hint_92_2" = "Zähl im Kopf: Er braucht hinten genauso lange wie vorne.";
-"hint_93_1" = "Jemand war vor dir hier.";
-"hint_93_2" = "Folge der Fingerspur in einem Zug.";
+"hint_93_1" = "Jemand war vor dir hier. Fang das Licht ein.";
+"hint_93_2" = "Neige das Handy: Die Fingerspur erscheint. Folge ihr in einem Zug.";
 "hint_94_1" = "Licht zeigt nicht alles.";
 "hint_94_2" = "Schalte es aus und berühre dann, was leuchtet.";
 "hint_95_1" = "Es gibt zwei Arten von Menschen.";
@@ -242,7 +242,7 @@
 "scene67" = "Ein Pflaster klebt auf dem Balken, eine Ecke löst sich";
 "scene68" = "Eine Folie mit neunzehn Blasen zum Zerdrücken und eine Zahl, deren Schlaufen wie sie glänzen";
 "scene70" = "Vier Reihen Steine mit einer leeren Spalte und darüber ein langes, liegendes Teil";
-"scene71" = "Eine zweistellige Zahl";
+"scene71" = "Eine zweistellige Zahl und ein Balken, der genau so voll ist";
 "scene72" = "Eine Murmel am Anfang des Balkens und ein Auge, das sie beobachtet";
 "scene74" = "Eine Wand, die sich mit dem Handy bewegt, und ein Pfeil zu dem, was man nicht sieht";
 "scene75" = "Es sieht aus wie das Ende des Spiels, aber einer der kleinen Balken ist nicht voll";
@@ -262,7 +262,7 @@
 "scene90" = "Eine Kugel in einer Schiene, die an beiden Enden offen ist, und eine Wand zwischen ihr und einem Ring";
 "scene91" = "Ein zur Schleife gebundener Schnürsenkel";
 "scene92" = "Der Balken füllt sich gleichmäßig und verschwindet dann hinter einer Wand, die seine zweite Hälfte verdeckt";
-"scene93" = "Neun Punkte und eine schwache Fingerspur, die über einige davon läuft";
+"scene93" = "Neun Punkte auf einem nicht ganz sauberen Bildschirm";
 "scene94" = "Ein heller Raum mit einem Lichtschalter und ein blasser Plastikstern an der Wand";
 "scene95" = "Eine volle Zahnpastatube, liegend, ohne Deckel";
 "scene96" = "Ein volles Glas mit fünf Teilen, ein leeres mit drei und ein Balken mit zwei";

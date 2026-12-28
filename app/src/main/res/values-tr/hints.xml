@@ -74,8 +74,8 @@
         <item>Telefonunun fenerini aç.</item>
     </string-array>
     <string-array name="hints_71">
-        <item>Doğru numara bu mu?</item>
-        <item>İki rakamın yerini değiştir.</item>
+        <item>Doğru numara gerçekten bu mu?</item>
+        <item>Rakamların yerini değiştir. Hâlâ eksik olan yukarıda.</item>
     </string-array>
     <string-array name="hints_72">
         <item>Kimse seni görmesin.</item>
@@ -230,8 +230,8 @@
         <item>İçinden say: arkada da öndeki kadar sürüyor.</item>
     </string-array>
     <string-array name="hints_93">
-        <item>Senden önce biri buradaydı.</item>
-        <item>Parmak izini tek çizgide takip et.</item>
+        <item>Senden önce biri buradaydı. Işığı yakala.</item>
+        <item>Telefonu eğ: parmak izi belirir. Tek çizgide takip et.</item>
     </string-array>
     <string-array name="hints_94">
         <item>Işık her şeyi göstermez.</item>

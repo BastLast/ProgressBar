@@ -74,8 +74,8 @@
         <item>打开手机的手电筒。</item>
     </string-array>
     <string-array name="hints_71">
-        <item>这个数字对吗？</item>
-        <item>交换两个数字的位置。</item>
+        <item>这个数字真的对吗？</item>
+        <item>交换两个数字的位置。还差的那一点，就在上面。</item>
     </string-array>
     <string-array name="hints_72">
         <item>别被看见。</item>
@@ -230,8 +230,8 @@
         <item>在心里数数：墙后和墙前花的时间一样长。</item>
     </string-array>
     <string-array name="hints_93">
-        <item>有人比你先来过。</item>
-        <item>顺着指印一笔画完。</item>
+        <item>有人比你先来过。找找光线。</item>
+        <item>倾斜手机，指印就会显现。顺着它一笔画完。</item>
     </string-array>
     <string-array name="hints_94">
         <item>光不会照出一切。</item>

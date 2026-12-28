@@ -74,8 +74,8 @@
         <item>Enciende la linterna del teléfono.</item>
     </string-array>
     <string-array name="hints_71">
-        <item>¿Es el número correcto?</item>
-        <item>Intercambia las dos cifras.</item>
+        <item>¿Seguro que es el número correcto?</item>
+        <item>Intercambia las cifras. Lo que aún falta está ahí arriba.</item>
     </string-array>
     <string-array name="hints_72">
         <item>Que no te vean.</item>
@@ -230,8 +230,8 @@
         <item>Cuenta mentalmente: tarda lo mismo por detrás que por delante.</item>
     </string-array>
     <string-array name="hints_93">
-        <item>Alguien ha pasado antes que tú.</item>
-        <item>Sigue la huella del dedo, de un solo trazo.</item>
+        <item>Alguien ha pasado antes que tú. Busca la luz.</item>
+        <item>Inclina el teléfono: aparece la huella del dedo. Síguela de un solo trazo.</item>
     </string-array>
     <string-array name="hints_94">
         <item>La luz no lo muestra todo.</item>

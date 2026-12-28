@@ -74,8 +74,8 @@
         <item>Schalte die Taschenlampe deines Handys ein.</item>
     </string-array>
     <string-array name="hints_71">
-        <item>Ist das die richtige Nummer?</item>
-        <item>Vertausche die beiden Ziffern.</item>
+        <item>Ist das wirklich die richtige Nummer?</item>
+        <item>Vertausche die Ziffern. Was noch fehlt, steht da oben.</item>
     </string-array>
     <string-array name="hints_72">
         <item>Lass dich nicht erwischen.</item>
@@ -230,8 +230,8 @@
         <item>Zähl im Kopf: Er braucht hinten genauso lange wie vorne.</item>
     </string-array>
     <string-array name="hints_93">
-        <item>Jemand war vor dir hier.</item>
-        <item>Folge der Fingerspur in einem Zug.</item>
+        <item>Jemand war vor dir hier. Fang das Licht ein.</item>
+        <item>Neige das Handy: Die Fingerspur erscheint. Folge ihr in einem Zug.</item>
     </string-array>
     <string-array name="hints_94">
         <item>Licht zeigt nicht alles.</item>
