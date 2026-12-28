@@ -15,12 +15,17 @@ class Level: Screen {
     /// How long the level has been played, questions and naps apart.
     private(set) var time = 0.0
     private var lastMistake = -1.0
+    /// Whether it is played against the clock, as part of a run.
+    private let inRun: Bool
+    private let clock: Text
 
     required init(_ game: Game, birth: Int, from colour: UIColor? = nil) {
         self.birth = birth
         place = (Levels.order.firstIndex(of: birth) ?? 0) + 1
         colourWon = colour
         let paint = game.progress.look.paint(place), size = Screen.canvas(for: game.size)
+        inRun = game.run.isPlaying(birth)
+        clock = Text("", .monospacedDigitSystemFont(ofSize: 13, weight: .heavy), paint.ink)
         bar = Bar(paint)
         number = Text(String(place), Fonts.heavy(100), paint.ink, kern: -4)
         number.accessibilityTraits = .header
@@ -146,19 +151,28 @@ class Level: Screen {
         if isWon {
             wonFor += dt
             if step == 0 && wonFor >= 0.26 { step = 1; overflowScreen() }
-            if step == 1 && wonFor >= ending { step = 2; game.play(game.progress.afterWinning(birth, isFirst: isFirstWin), from: paint.fill) }
+            if step == 1 && wonFor >= ending { step = 2; goOn(or: game.progress.afterWinning(birth, isFirst: isFirstWin), from: paint.fill) }
             return
+        }
+        if inRun {
+            game.run.tick(dt)
+            clock.set(Run.write(game.run.elapsed))
         }
         if watchSearch(dt) || question != nil { return }
         time += dt
         // Early in the game, and never later on: the menu sees to it for who is further
-        if (2...5).contains(place) && time > 0.5 { offerGameCentre(); if question != nil { return } }
+        if !inRun && (2...5).contains(place) && time > 0.5 { offerGameCentre(); if question != nil { return } }
         if time > 0.35 { for idle in idles { idle.view.transform = idle.move(time - 0.35) } }
         let due = waiting.filter { $0.at <= time }
         waiting.removeAll { $0.at <= time }
         for one in due where !isWon { one.action() }
         if !isWon { tick(dt) }
-        if time > patience && helpSign == nil && !isWon { offerHelp() }
+        if time > (inRun ? min(15, patience) : patience) && helpSign == nil && !isWon { offerHelp() }
+    }
+
+    /// The run goes on with its next level, whatever would follow otherwise.
+    private func goOn(or birth: Int?, from colour: UIColor? = nil) {
+        if inRun { game.playRun(from: colour) } else { game.play(birth, from: colour) }
     }
 
     // MARK: Coming and going
@@ -180,6 +194,14 @@ class Level: Screen {
         bar.layoutIfNeeded()
         // The way back to the menu, but where finding the way back is the level
         if birth != 33 { add(BackSign(self), 28, 32).layer.zPosition = 70 }
+        if inRun {
+            // Small, on the ground of the screen: whatever the level draws, it can be read
+            clock.set(Run.write(game.run.elapsed))
+            clock.backgroundColor = paint.ground
+            clock.textAlignment = .center
+            clock.isAccessibilityElement = false
+            add(clock.sized(78, 18).named("clock"), W / 2, 13).layer.zPosition = 60
+        }
         curtain.isUserInteractionEnabled = false
         curtain.isHidden = true
         curtain.layer.zPosition = 90
@@ -210,6 +232,7 @@ class Level: Screen {
     override func closed() {
         Sounds.shared.level = nil
         flushSearch()
+        if inRun { game.run.save() }
         game.sensors.onMotion = nil
         game.sensors.stopMotion()
         UIApplication.shared.isIdleTimerDisabled = false
@@ -218,6 +241,7 @@ class Level: Screen {
     /// The full bar is the reward of the game: it is given time to be seen, then overflows.
     private func win() {
         isWon = true
+        if inRun { game.run.leave(birth, isPassedOver: false) }
         dismissQuestion()
         helpSign?.removeFromSuperview()
         clues?.removeFromSuperview()
@@ -373,6 +397,10 @@ class Level: Screen {
 
     fileprivate func askSkip(_ sign: UIView) {
         let progress = game.progress
+        if inRun {
+            ask(String(format: text("run_skip"), String(Run.write(Run.penalty).dropLast(2))), skipKeys())
+            return
+        }
         guard progress.canSkip(birth) else {
             sign.shakeSideways()
             tap(.medium)
@@ -397,9 +425,10 @@ class Level: Screen {
     private func skip() {
         let progress = game.progress
         guard progress.skip(birth) else { return }
+        if inRun { game.run.leave(birth, isPassedOver: true) }
         dismissQuestion()
         Sounds.shared.play(.skip)
-        game.play(progress.after(birth))
+        goOn(or: progress.after(birth))
     }
 
     /// Since a touch or a movement, since a touch, and what is not saved yet.

@@ -196,6 +196,14 @@
 "plug" = "Een stekker";
 "rate" = "Beoordeel het spel";
 "rules" = "Vul de balk om naar het volgende level te gaan. Hij vult zich elke keer anders: ontdek hoe, met je vingers of met de telefoon.\n\nZit je vast? Uiteindelijk verschijnt er een ‘?’. Hij oordeelt een beetje over je.";
+"run_go" = "Aan de slag";
+"run_new_record" = "Nieuw record!";
+"run_passed" = "Overgeslagen levels: %1$d";
+"run_record" = "Record: %1$@";
+"run_restart" = "Opnieuw beginnen";
+"run_resume" = "Verder · %1$@";
+"run_rules" = "Alle levels achter elkaar, tegen de klok. De tijd stopt als je weggaat: je kunt later verder.";
+"run_skip" = "Dit level overslaan?\nEr komt %1$@ bij je tijd.";
 "same_author" = "Van dezelfde maker";
 "scene100" = "Een balk in tien stukken, en daaronder een kleine tekening uit een eerder level";
 "scene101" = "Een bal en een gat aan elke kant van een spiegel";
@@ -266,6 +274,7 @@
 "skip_yes" = "Overslaan";
 "slider" = "Een schuifregelaar";
 "sound" = "Geluid";
+"speedrun" = "Speedrun";
 "stuck" = "Hé, zit je vast?";
 "swipe" = "Een bal in zijn gleuf";
 "the_end" = "Bravo, alle balken zijn vol!\nBedankt voor het spelen. Er komen meer levels.";

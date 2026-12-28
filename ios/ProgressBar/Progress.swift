@@ -12,7 +12,7 @@ final class Progress {
     /// How long someone searches before being asked whether they are stuck.
     static let stuckAfter: TimeInterval = 20 * 60
 
-    private let store: UserDefaults
+    let store: UserDefaults
     private let order: [Int]
     private let playable: (Int) -> Bool
 
@@ -60,9 +60,12 @@ final class Progress {
     /// playing old ones again, the next one.
     func afterWinning(_ birth: Int, isFirst: Bool) -> Int? { isFirst ? current : after(birth) }
 
+    /// Every level this phone can play, in order.
+    var possible: [Int] { order.filter(playable) }
+
     /// How much of what this phone can play is won, from 0 to 1.
     var share: Double {
-        let possible = order.filter(playable)
+        let possible = possible
         return possible.isEmpty ? 0 : Double(possible.filter(won.contains).count) / Double(possible.count)
     }
 

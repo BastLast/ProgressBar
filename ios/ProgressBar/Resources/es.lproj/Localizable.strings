@@ -196,6 +196,14 @@
 "plug" = "Un enchufe";
 "rate" = "Valorar el juego";
 "rules" = "Llena la barra para pasar al siguiente nivel. Cada vez se llena de otra manera: descubre cómo, con los dedos o con el teléfono.\n\n¿Atascado? Al final aparece un «?». Te juzgará un poco.";
+"run_go" = "¡Vamos!";
+"run_new_record" = "¡Nuevo récord!";
+"run_passed" = "Niveles saltados: %1$d";
+"run_record" = "Récord: %1$@";
+"run_restart" = "Empezar de nuevo";
+"run_resume" = "Seguir · %1$@";
+"run_rules" = "Todos los niveles seguidos, contrarreloj. El tiempo se detiene cuando sales: podrás seguir más tarde.";
+"run_skip" = "¿Saltar este nivel?\nSuma %1$@ a tu tiempo.";
 "same_author" = "Del mismo creador";
 "scene100" = "Una barra en diez trozos y, debajo, un pequeño dibujo de un nivel anterior";
 "scene101" = "Una bola y un agujero a cada lado de un espejo";
@@ -266,6 +274,7 @@
 "skip_yes" = "Saltar";
 "slider" = "Un control deslizante";
 "sound" = "Sonido";
+"speedrun" = "Speedrun";
 "stuck" = "Eh, ¿te has atascado?";
 "swipe" = "Una bola en su carril";
 "the_end" = "¡Bravo, todas las barras están llenas!\nGracias por jugar. Llegarán más niveles.";

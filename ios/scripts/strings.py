@@ -13,7 +13,7 @@ from pathlib import Path
 
 IOS = Path(__file__).resolve().parent.parent
 ANDROID = IOS.parent / 'app/src/main/res'
-FILES = ('strings.xml', 'hints.xml', 'tokens.xml', 'scenes.xml')
+FILES = ('strings.xml', 'hints.xml', 'tokens.xml', 'scenes.xml', 'run.xml')
 # What only the Android game says: nobody played before on an iPhone, the flashlight cannot be read there, and Apple
 # only lets its own words ask for stars
 LEFT_OUT = {'ask_stars', 'start_over', 'start_over_title', 'start_over_go', 'more_help', 'scene69', 'hint_30_1', 'hint_69_1', 'hint_69_2'}
@@ -27,6 +27,8 @@ def clean(text):
     if len(text) > 1 and text[0] == text[-1] == '"':
         text = text[1:-1]
     text = re.sub(r'\\u([0-9a-fA-F]{4})', lambda code: chr(int(code[1], 16)), text)
+    # A text to be filled in is another thing for Swift
+    text = re.sub(r'%(\d+\$)s', r'%\1@', text)
     return re.sub(r'\\(.)', lambda escaped: '\n' if escaped[1] == 'n' else escaped[1], text)
 
 

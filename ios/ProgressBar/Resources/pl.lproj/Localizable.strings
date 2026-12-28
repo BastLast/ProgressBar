@@ -196,6 +196,14 @@
 "plug" = "Wtyczka";
 "rate" = "Oceń grę";
 "rules" = "Wypełnij pasek, aby przejść do następnego poziomu. Za każdym razem wypełnia się inaczej: odkryj jak, palcami albo telefonem.\n\nUtknęło? W końcu pojawi się „?”. Trochę cię oceni.";
+"run_go" = "Zaczynamy";
+"run_new_record" = "Nowy rekord!";
+"run_passed" = "Pominięte poziomy: %1$d";
+"run_record" = "Rekord: %1$@";
+"run_restart" = "Od nowa";
+"run_resume" = "Dalej · %1$@";
+"run_rules" = "Wszystkie poziomy po kolei, na czas. Zegar staje, gdy wychodzisz: możesz wrócić później.";
+"run_skip" = "Pominąć ten poziom?\nDolicza %1$@ do twojego czasu.";
 "same_author" = "Od tego samego twórcy";
 "scene100" = "Pasek w dziesięciu kawałkach, a pod nim mały rysunek z wcześniejszego poziomu";
 "scene101" = "Kulka i otwór po każdej stronie lustra";
@@ -266,6 +274,7 @@
 "skip_yes" = "Pomiń";
 "slider" = "Suwak";
 "sound" = "Dźwięk";
+"speedrun" = "Speedrun";
 "stuck" = "Hej, utknęło?";
 "swipe" = "Kulka w prowadnicy";
 "the_end" = "Brawo, wszystkie paski są pełne!\nDziękujemy za grę. Będzie więcej poziomów.";

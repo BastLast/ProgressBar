@@ -196,6 +196,14 @@
 "plug" = "Una spina elettrica";
 "rate" = "Valuta il gioco";
 "rules" = "Riempi la barra per passare al livello successivo. Si riempie ogni volta in modo diverso: scopri come, con le dita o con il telefono.\n\nBloccato? Prima o poi appare un «?». Ti giudicherà un pochino.";
+"run_go" = "Andiamo";
+"run_new_record" = "Nuovo record!";
+"run_passed" = "Livelli saltati: %1$d";
+"run_record" = "Record: %1$@";
+"run_restart" = "Ricomincia";
+"run_resume" = "Riprendi · %1$@";
+"run_rules" = "Tutti i livelli di fila, contro il tempo. Il cronometro si ferma quando esci: potrai riprendere più tardi.";
+"run_skip" = "Saltare questo livello?\nAggiunge %1$@ al tuo tempo.";
 "same_author" = "Dallo stesso autore";
 "scene100" = "Una barra in dieci pezzi e, sotto, un piccolo disegno di un livello precedente";
 "scene101" = "Una pallina e un buco su ogni lato di uno specchio";
@@ -266,6 +274,7 @@
 "skip_yes" = "Salta";
 "slider" = "Un cursore";
 "sound" = "Suono";
+"speedrun" = "Speedrun";
 "stuck" = "Ehi, bloccato?";
 "swipe" = "Una pallina nella sua guida";
 "the_end" = "Bravo, tutte le barre sono piene!\nGrazie per aver giocato. Arriveranno altri livelli.";

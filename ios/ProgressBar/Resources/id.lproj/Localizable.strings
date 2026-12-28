@@ -196,6 +196,14 @@
 "plug" = "Colokan listrik";
 "rate" = "Beri nilai";
 "rules" = "Isi bilahnya untuk lanjut ke level berikutnya. Cara mengisinya selalu berbeda: temukan caranya, dengan jari atau dengan ponsel.\n\nBuntu? Nanti “?” akan muncul. Ia akan sedikit menghakimimu.";
+"run_go" = "Ayo mulai";
+"run_new_record" = "Rekor baru!";
+"run_passed" = "Level dilewati: %1$d";
+"run_record" = "Rekor: %1$@";
+"run_restart" = "Mulai lagi";
+"run_resume" = "Lanjut · %1$@";
+"run_rules" = "Semua level berturut-turut, melawan waktu. Waktu berhenti saat kamu keluar: kamu bisa lanjut nanti.";
+"run_skip" = "Lewati level ini?\nWaktumu bertambah %1$@.";
 "same_author" = "Dari pembuat yang sama";
 "scene100" = "Bar dalam sepuluh potongan, dan di bawahnya gambar kecil dari level sebelumnya";
 "scene101" = "Satu bola dan satu lubang di tiap sisi cermin";
@@ -266,6 +274,7 @@
 "skip_yes" = "Lewati";
 "slider" = "Penggeser";
 "sound" = "Suara";
+"speedrun" = "Speedrun";
 "stuck" = "Hei, buntu?";
 "swipe" = "Bola di relnya";
 "the_end" = "Hebat, semua bilah sudah penuh!\nTerima kasih sudah bermain. Akan ada level baru.";

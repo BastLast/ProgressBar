@@ -196,6 +196,14 @@
 "plug" = "Uma tomada";
 "rate" = "Avaliar o jogo";
 "rules" = "Encha a barra para passar ao próximo nível. Ela enche de um jeito diferente a cada vez: descubra como, com os dedos ou com o celular.\n\nTravou? Um “?” acaba aparecendo. Ele vai julgar você um pouquinho.";
+"run_go" = "Vamos lá";
+"run_new_record" = "Novo recorde!";
+"run_passed" = "Níveis pulados: %1$d";
+"run_record" = "Recorde: %1$@";
+"run_restart" = "Recomeçar";
+"run_resume" = "Continuar · %1$@";
+"run_rules" = "Todos os níveis seguidos, contra o relógio. O tempo para quando você sai: dá para continuar depois.";
+"run_skip" = "Pular este nível?\nSoma %1$@ ao seu tempo.";
 "same_author" = "Do mesmo criador";
 "scene100" = "Uma barra em dez pedaços e, embaixo, um pequeno desenho de um nível anterior";
 "scene101" = "Uma bola e um buraco de cada lado de um espelho";
@@ -266,6 +274,7 @@
 "skip_yes" = "Pular";
 "slider" = "Um controle deslizante";
 "sound" = "Som";
+"speedrun" = "Speedrun";
 "stuck" = "Ei, travou?";
 "swipe" = "Uma bola no trilho";
 "the_end" = "Parabéns, todas as barras estão cheias!\nObrigado por jogar. Mais níveis virão.";

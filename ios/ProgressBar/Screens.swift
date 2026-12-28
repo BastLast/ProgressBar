@@ -37,9 +37,10 @@ final class Menu: Screen {
             key(text("explain"), "explain") { [game] in game.show(About(game)) },
             key(text("settings"), "settings") { [game] in game.show(Settings(game)) }
         ]
+        let isRunOpen = game.run.isUnlocked
         // Nothing to choose from until a first level is behind: every number would be dim
         keys[1].isEnabled = !game.progress.won.isEmpty || !game.progress.skipped.isEmpty
-        row(keys, gap: 16, y: y + 24)
+        row(isRunOpen ? [keys[0], key("Speedrun", "speedrun") { [game] in game.show(Speedrun(game)) }] + keys[1...] : keys, gap: 16, y: y + 24)
         let card = cards(y: y + 122)
         bar.fill(for: 0.7, to: game.progress.share * 100)
         // Only once, not each time the menu comes back
@@ -53,6 +54,42 @@ final class Menu: Screen {
                 view.alpha = shown
                 view.center.y -= 36
             }
+        }
+    }
+}
+
+/// Where a run starts, goes on after a pause, and shows its time.
+final class Speedrun: Screen {
+    /// Whether a run has just ended.
+    private let isOver: Bool
+
+    init(_ game: Game, isOver: Bool = false) {
+        self.isOver = isOver
+        super.init(game)
+        game.run.putAside()
+    }
+
+    required init?(coder: NSCoder) { nil }
+
+    override func opened() {
+        let run = game.run, isUnderWay = run.next != nil
+        let record = run.record.map { String(format: text("run_record"), Run.write($0)) }
+        let title = title(isOver ? Run.write(run.elapsed) : "Speedrun", 64, W / 2, H / 2 - 92).named("run_title")
+        let lines = isOver
+            ? [run.isRecord ? text("run_new_record") : record, run.passed > 0 ? String(format: text("run_passed"), run.passed) : nil]
+            : [text("run_rules"), record]
+        words(lines.compactMap { $0 }.joined(separator: "\n"), 20, W / 2, H / 2 - 4, width: W - 130).named("run_text")
+        var keys = [
+            key(text(isUnderWay || isOver ? "run_restart" : "run_go"), "start") { [game] in game.play(game.run.start()) },
+            key(text("back"), "back") { [game] in game.menu() }
+        ]
+        if isUnderWay {
+            keys.insert(key(String(format: text("run_resume"), Run.write(run.elapsed)), "go_on") { [game] in game.playRun() }, at: 0)
+        }
+        row(keys, gap: 28, y: H / 2 + 92)
+        if isOver {
+            Sounds.shared.play(.achievement)
+            title.beat(1.15, 0.4)
         }
     }
 }
@@ -335,6 +372,7 @@ final class TheEnd: Screen {
         add(words, W / 2, y + words.bounds.height / 2)
         y += words.bounds.height + 20
         var keys = [key(text("play_again"), "again") { [game] in game.show(LevelChoice(game)) }]
+        keys.append(key("Speedrun", "speedrun") { [game] in game.show(Speedrun(game)) })
         // Known once the game is in the App Store
         if let id = Bundle.main.object(forInfoDictionaryKey: "AppStoreID") as? String, !id.isEmpty,
            let url = URL(string: "https://apps.apple.com/app/id\(id)?action=write-review") {

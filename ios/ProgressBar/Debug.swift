@@ -49,6 +49,7 @@ enum Debug {
         case "about": return About(game)
         case "settings": return Settings(game)
         case "end": return TheEnd(game)
+        case "speedrun": return Speedrun(game)
         default: return Menu(game)
         }
     }
@@ -67,7 +68,7 @@ enum Debug {
         let only = Set((options.string(forKey: "only") ?? "").split(separator: ",").compactMap { Int($0) })
         var scenes: [(String, () -> Void)] = []
         for look in looks {
-            for name in ["menu", "levels", "about", "settings", "end"] where only.isEmpty {
+            for name in ["menu", "levels", "about", "settings", "end", "speedrun"] where only.isEmpty {
                 scenes.append(("\(look.rawValue)-\(name)", { game.progress.look = look; game.show(screen(name, game)) }))
             }
             for (index, birth) in Levels.order.enumerated() where only.isEmpty || only.contains(birth) {

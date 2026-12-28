@@ -196,6 +196,14 @@
 "plug" = "Ein Netzstecker";
 "rate" = "Spiel bewerten";
 "rules" = "Fülle den Balken, um ins nächste Level zu kommen. Er füllt sich jedes Mal anders: Finde heraus wie, mit den Fingern oder mit dem Handy.\n\nHängst du fest? Irgendwann erscheint ein „?“. Es urteilt ein bisschen über dich.";
+"run_go" = "Los geht’s";
+"run_new_record" = "Neue Bestzeit!";
+"run_passed" = "Übersprungene Level: %1$d";
+"run_record" = "Bestzeit: %1$@";
+"run_restart" = "Neu starten";
+"run_resume" = "Weiter · %1$@";
+"run_rules" = "Alle Level hintereinander, gegen die Uhr. Sie hält an, wenn du rausgehst: Du kannst später weitermachen.";
+"run_skip" = "Dieses Level überspringen?\nDas kostet dich %1$@ extra.";
 "same_author" = "Vom selben Entwickler";
 "scene100" = "Ein Balken in zehn Stücken und darunter eine kleine Zeichnung aus einem früheren Level";
 "scene101" = "Eine Kugel und ein Loch auf jeder Seite eines Spiegels";
@@ -266,6 +274,7 @@
 "skip_yes" = "Überspringen";
 "slider" = "Ein Schieberegler";
 "sound" = "Ton";
+"speedrun" = "Speedrun";
 "stuck" = "Na, hängst du fest?";
 "swipe" = "Eine Kugel in ihrer Bahn";
 "the_end" = "Bravo, alle Balken sind voll!\nDanke fürs Spielen. Weitere Level folgen.";

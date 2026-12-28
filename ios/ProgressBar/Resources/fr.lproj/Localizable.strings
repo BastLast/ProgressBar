@@ -196,6 +196,14 @@
 "plug" = "Une prise électrique";
 "rate" = "Noter le jeu";
 "rules" = "Remplissez la barre pour passer au niveau suivant. Elle se remplit chaque fois autrement : à vous de trouver comment, avec les doigts ou avec le téléphone.\n\nVous séchez ? Un « ? » finit par apparaître. Il vous jugera un peu.";
+"run_go" = "C'est parti";
+"run_new_record" = "Nouveau record !";
+"run_passed" = "Niveaux passés : %1$d";
+"run_record" = "Record : %1$@";
+"run_restart" = "Recommencer";
+"run_resume" = "Reprendre · %1$@";
+"run_rules" = "Tous les niveaux à la suite, contre la montre. Le chrono s’arrête quand vous quittez : vous pourrez reprendre plus tard.";
+"run_skip" = "Passer ce niveau ?\nVotre temps prendra %1$@ de plus.";
 "same_author" = "Du même créateur";
 "scene100" = "Une barre en dix morceaux et, dessous, un petit dessin repris d'un ancien niveau";
 "scene101" = "Une bille et un trou de chaque côté d’un miroir";
@@ -266,6 +274,7 @@
 "skip_yes" = "Passer";
 "slider" = "Un curseur";
 "sound" = "Son";
+"speedrun" = "Speedrun";
 "stuck" = "Hé, ça coince ?";
 "swipe" = "Une bille dans sa glissière";
 "the_end" = "Bravo, toutes les barres sont pleines !\nMerci d'avoir joué. D'autres niveaux arriveront.";

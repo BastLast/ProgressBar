@@ -212,6 +212,7 @@ final class Game: UIViewController {
     let progress: Progress
     let sensors: Sensors
     let achievements: Achievements
+    let run: Run
     private(set) var screen: Screen!
     private var link: CADisplayLink?
     private var last: CFTimeInterval = 0
@@ -221,6 +222,7 @@ final class Game: UIViewController {
         self.progress = progress
         self.achievements = achievements ?? Achievements(progress: progress)
         self.sensors = sensors
+        run = Run(store: progress.store, progress: progress)
         super.init(nibName: nil, bundle: nil)
     }
 
@@ -242,13 +244,13 @@ final class Game: UIViewController {
         #if DEBUG
         if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil { return }
         #endif
-        run()
+        startFrames()
         first()
     }
 
     /// The button of a level that is on the icon of the game was pressed: perhaps before the game was even there.
     func pressedOnIcon() {
-        guard !progress.won.contains(83) else { Level83.leaveIcon(); return }
+        guard !progress.won.contains(83) || run.isPlaying(83) else { Level83.leaveIcon(); return }
         if screen == nil { isIconPressed = true; return }
         if !(screen is Level83) { play(83) }
         (screen as? Level83)?.isPressed = true
@@ -264,7 +266,7 @@ final class Game: UIViewController {
         show(Splash(self))
     }
 
-    private func run() {
+    private func startFrames() {
         let link = CADisplayLink(target: self, selector: #selector(step))
         link.add(to: .main, forMode: .common)
         self.link = link
@@ -295,12 +297,21 @@ final class Game: UIViewController {
         UIAccessibility.post(notification: .screenChanged, argument: nil)
     }
 
-    func menu() { show(Menu(self)) }
+    func menu() {
+        run.putAside()
+        show(Menu(self))
+    }
 
     /// A level by the number it was born with, or the end when there is none left.
     func play(_ birth: Int?, from colour: UIColor? = nil) {
         guard let birth, let type = Levels.type(birth) else { show(TheEnd(self)); return }
         show(type.init(self, birth: birth, from: colour))
+    }
+
+    /// The next level of the run, or the time made once there is none left.
+    func playRun(from colour: UIColor? = nil) {
+        guard let birth = run.goOn() else { show(Speedrun(self, isOver: true)); return }
+        play(birth, from: colour)
     }
 
     override func viewDidLayoutSubviews() {
@@ -340,6 +351,7 @@ final class Game: UIViewController {
 
     @objc private func slept() {
         leftAt = Date()
+        run.save()
         (screen as? Level)?.slept()
     }
 

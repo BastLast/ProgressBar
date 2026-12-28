@@ -196,6 +196,14 @@
 "plug" = "Bir elektrik fişi";
 "rate" = "Oyunu değerlendir";
 "rules" = "Sonraki bölüme geçmek için çubuğu doldur. Her seferinde farklı dolar: nasıl olduğunu parmaklarınla ya da telefonla sen bul.\n\nTakıldın mı? Sonunda bir “?” belirir. Seni birazcık yargılar.";
+"run_go" = "Haydi";
+"run_new_record" = "Yeni rekor!";
+"run_passed" = "Geçilen bölümler: %1$d";
+"run_record" = "Rekor: %1$@";
+"run_restart" = "Baştan başla";
+"run_resume" = "Devam et · %1$@";
+"run_rules" = "Tüm bölümler art arda, zamana karşı. Çıktığında süre durur: sonra devam edebilirsin.";
+"run_skip" = "Bu bölümü geçmek ister misin?\nSürene %1$@ eklenir.";
 "same_author" = "Aynı geliştiriciden";
 "scene100" = "On parça hâlinde bir çubuk ve altında önceki bir bölümden küçük bir çizim";
 "scene101" = "Aynanın her iki yanında bir top ve bir delik";
@@ -266,6 +274,7 @@
 "skip_yes" = "Atla";
 "slider" = "Bir kaydırıcı";
 "sound" = "Ses";
+"speedrun" = "Speedrun";
 "stuck" = "Hey, takıldın mı?";
 "swipe" = "Yuvasında bir top";
 "the_end" = "Bravo, bütün çubuklar doldu!\nOynadığın için teşekkürler. Yeni bölümler gelecek.";
