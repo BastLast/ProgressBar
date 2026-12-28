@@ -149,7 +149,7 @@ final class Level20: Level {
 final class Level21: Level {
     private var covered = false
     private var from: CGPoint?
-    private var last = 0.0
+    private var last = -1.0
 
     override func build() {
         idle(add(symbol("hand.raised.fill", 54, paint.fill), W / 2, below)) { .init(translationX: CGFloat(sin($0 * .pi / 1.1)) * 60, y: 0) }

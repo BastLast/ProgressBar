@@ -1,0 +1,167 @@
+import XCTest
+@testable import ProgressBar
+
+/// Foundation has a class of that name too.
+typealias Progress = ProgressBar.Progress
+
+final class ProgressTests: XCTestCase {
+    private var store: UserDefaults!
+    private let order = [1, 2, 37, 3]
+
+    override func setUp() {
+        UserDefaults().removePersistentDomain(forName: "tests")
+        store = UserDefaults(suiteName: "tests")
+    }
+
+    private func progress(_ order: [Int]? = nil, missing: Set<Int> = []) -> Progress {
+        Progress(store: store, order: order ?? self.order, playable: { !missing.contains($0) })
+    }
+
+    func testStartsOnTheFirstLevelWithOneToken() {
+        let progress = progress()
+        XCTAssertEqual(progress.current, 1)
+        XCTAssertEqual(progress.tokens, 1)
+        XCTAssertEqual(progress.share, 0)
+        XCTAssertTrue(progress.isOpen(1))
+        XCTAssertFalse(progress.isOpen(2))
+    }
+
+    func testWinningOpensTheNextOneAndIsKept() {
+        progress().win(1)
+        let later = progress()
+        XCTAssertEqual(later.won, [1])
+        XCTAssertEqual(later.current, 2)
+        XCTAssertEqual(later.after(1), 2)
+        XCTAssertEqual(later.share, 0.25)
+    }
+
+    func testTheSaveFollowsTheLevelsWhenTheyMove() {
+        progress().win(1)
+        progress().win(2)
+        let moved = progress([5, 2, 1, 37])
+        XCTAssertEqual(moved.won, [1, 2])
+        XCTAssertEqual(moved.current, 5)
+        XCTAssertEqual(moved.after(1), 5)
+    }
+
+    func testTheEnd() {
+        order.forEach(progress().win)
+        XCTAssertNil(progress().current)
+        XCTAssertNil(progress().after(3))
+        XCTAssertEqual(progress().share, 1)
+    }
+
+    func testALevelTheDeviceCannotPlayIsPassedOverForFree() {
+        let progress = progress(missing: [2, 3])
+        progress.win(1)
+        XCTAssertEqual(progress.current, 37)
+        XCTAssertEqual(progress.after(1), 37)
+        XCTAssertFalse(progress.isOpen(2))
+        XCTAssertEqual(progress.tokens, 1)
+        progress.win(37)
+        XCTAssertNil(progress.after(37))
+        XCTAssertEqual(progress.share, 1)
+    }
+
+    func testSkippingTakesTheTokenAndWinningGivesItBackOnce() {
+        let progress = progress()
+        XCTAssertTrue(progress.skipCosts(1))
+        XCTAssertTrue(progress.skip(1))
+        XCTAssertEqual(progress.tokens, 0)
+        XCTAssertEqual(progress.current, 2)
+        XCTAssertTrue(progress.isOpen(1))
+        XCTAssertFalse(progress.canSkip(2))
+        XCTAssertFalse(progress.skip(2))
+        XCTAssertEqual(progress.current, 2)
+        progress.win(1)
+        progress.win(1)
+        XCTAssertEqual(progress.tokens, 1)
+        XCTAssertEqual(progress.skipped[1], .givenBack)
+        XCTAssertTrue(progress.skip(1))
+        XCTAssertEqual(progress.tokens, 1)
+    }
+
+    func testStuckForTwentyMinutesWithoutATokenIsFree() {
+        let progress = progress()
+        progress.skip(1)
+        progress.search(2, for: 19 * 60)
+        XCTAssertFalse(progress.canSkip(2))
+        XCTAssertFalse(progress.shouldAsk(2))
+        progress.search(2, for: 60)
+        XCTAssertTrue(progress.shouldAsk(2))
+        progress.asked(2)
+        XCTAssertFalse(progress.shouldAsk(2))
+        XCTAssertFalse(progress.skipCosts(2))
+        XCTAssertTrue(progress.skip(2))
+        XCTAssertEqual(progress.skipped[2], .free)
+        progress.win(2)
+        XCTAssertEqual(progress.tokens, 0)
+        XCTAssertEqual(progress.skipped[2], .free)
+    }
+
+    func testStuckWithATokenUsesIt() {
+        let progress = progress()
+        progress.search(1, for: 21 * 60)
+        XCTAssertTrue(progress.skipCosts(1))
+        progress.skip(1)
+        XCTAssertEqual(progress.tokens, 0)
+    }
+
+    func testTheCodeGivesOneTokenOnce() {
+        let progress = progress()
+        XCTAssertEqual(progress.enter(code: "crown"), .wrong)
+        XCTAssertEqual(progress.tokens, 1)
+        XCTAssertEqual(progress.enter(code: " FzbYe ifea "), .right)
+        XCTAssertEqual(progress.tokens, 2)
+        XCTAssertEqual(progress.enter(code: "fzbyeifea"), .used)
+        XCTAssertEqual(progress.tokens, 2)
+        progress.skip(1)
+        progress.skip(2)
+        XCTAssertEqual(progress.tokens, 0)
+    }
+
+    func testTheLookIsKept() {
+        XCTAssertEqual(progress().look, .colour)
+        progress().look = .full
+        XCTAssertEqual(progress().look, .full)
+    }
+}
+
+final class OrderTests: XCTestCase {
+    func testSixtyLevelsEachWithItsOwnNumber() {
+        XCTAssertEqual(Levels.order.count, 60)
+        XCTAssertEqual(Set(Levels.order).count, 60)
+        XCTAssertEqual(Array(Levels.order.prefix(12)), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 18, 19])
+        for birth in Levels.order { XCTAssertEqual(Levels.birth(Levels.type(birth)!), birth) }
+    }
+
+    func testTheNumbersSomeLevelsNeed() {
+        func place(_ birth: Int) -> String { String(Levels.order.firstIndex(of: birth)! + 1) }
+        XCTAssertEqual(place(60).last, "0")
+        for birth in [52, 71] {
+            XCTAssertEqual(place(birth).count, 2)
+            XCTAssertEqual(Set(place(birth)).count, 2)
+        }
+        XCTAssertFalse(place(71).contains("0"))
+    }
+
+    /// Those that turn an older one on its head come after it.
+    func testAnOldLevelComesBeforeItsTwist() {
+        for (old, twist) in [(13, 52), (2, 73), (4, 90), (1, 37), (1, 65)] {
+            XCTAssertLessThan(Levels.order.firstIndex(of: old)!, Levels.order.firstIndex(of: twist)!)
+        }
+    }
+
+    func testEveryClueAndEveryLanguage() throws {
+        let languages = Bundle.main.localizations.filter { $0 != "Base" }
+        XCTAssertEqual(languages.count, 14)
+        for language in languages {
+            let table = try XCTUnwrap(Bundle.main.path(forResource: "Localizable", ofType: "strings", inDirectory: nil, forLocalization: language))
+            let texts = try XCTUnwrap(NSDictionary(contentsOfFile: table) as? [String: String])
+            for birth in Levels.order {
+                for rank in 1...Levels.hints(birth) { XCTAssertNotNil(texts["hint_\(birth)_\(rank)"], "\(language) \(birth)") }
+            }
+            XCTAssertTrue(try XCTUnwrap(texts["tokens"]).contains("%d"), language)
+        }
+    }
+}

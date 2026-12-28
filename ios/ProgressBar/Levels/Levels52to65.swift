@@ -79,7 +79,7 @@ final class Level53: Level {
         number.font = Fonts.heavy(80)
         number.fit().at(barLeft + number.bounds.width / 2, 60)
         x = W / 2
-        for _ in 0..<52 {
+        for _ in 0..<Int(W / 14) {
             let view = UIView().sized(3, 14)
             view.backgroundColor = paint.fill
             view.layer.cornerRadius = 1.5
@@ -140,7 +140,7 @@ final class Level53: Level {
                 }
             }
             if drop.y > barAt - 8 {
-                if abs(drop.x - W / 2) < barWidth / 2 { caught += drop.isCaught ? 1.7 : 0.2 }
+                if abs(drop.x - W / 2) < barWidth / 2 { caught += 0.2 }
                 drop.isCaught = false
                 drop.y = .random(in: -80...0)
                 drop.x = .random(in: 20...W - 20)
@@ -148,7 +148,8 @@ final class Level53: Level {
             drop.view.center = CGPoint(x: drop.x, y: drop.y)
             drops[index] = drop
         }
-        if caught > 0 { filled = isFlipped ? filled + caught : min(max(24, filled), filled + caught) }
+        // Turned over, it pours steadily; until then only what falls beside it reaches the bar
+        if isFlipped && flip > 0.95 { filled += dt * 28 } else if filled < 24 { filled = min(24, filled + caught) }
     }
 }
 
@@ -176,18 +177,18 @@ final class Level54: Level {
         let insets = window?.safeAreaInsets ?? .zero, inset = max(insets.left, insets.right)
         let onTheLeft = window?.windowScene?.interfaceOrientation != .landscapeLeft
         let isIsland = inset >= 51, isNotch = inset >= 40 && !isIsland
-        let deep = isIsland ? inset - 29 : isNotch ? 16 : 34
+        let deep = isIsland ? inset - 29 : isNotch ? 16 : 0
         let long: CGFloat = isIsland ? 126 : isNotch ? 160 : 0, thick: CGFloat = isIsland ? 37 : isNotch ? 32 : 44
-        let x = deep / zoom
+        let isReal = isIsland || isNotch, x = isReal ? deep / zoom : 46, size = isReal ? zoom : 1
         hole = CGPoint(x: onTheLeft ? x : W - x, y: H / 2)
-        let half = CGSize(width: (thick / 2 + 7) / zoom, height: (max(long, thick) / 2 + 7) / zoom)
+        let half = CGSize(width: (thick / 2 + 7) / size, height: (max(long, thick) / 2 + 7) / size)
         radius = half.width
         halo.shape.strokeColor = paint.fill.cgColor
         halo.shape.fillColor = nil
         halo.shape.lineWidth = 4
         halo.draw { $0.append(UIBezierPath(roundedRect: CGRect(x: -half.width, y: -half.height, width: half.width * 2, height: half.height * 2), cornerRadius: half.width)) }
         add(halo, hole.x, hole.y)
-        if inset < 40 {
+        if !isReal {
             let lens = Shape(fill: paint.ink), glass = Shape(fill: paint.ground), glint = Shape(fill: paint.ink)
             lens.draw { $0.append(UIBezierPath(ovalIn: CGRect(x: -22, y: -22, width: 44, height: 44))) }
             glass.draw { $0.append(UIBezierPath(ovalIn: CGRect(x: -14, y: -14, width: 28, height: 28))) }
@@ -267,8 +268,8 @@ final class Level58: Level {
     override func build() {
         bar.center.y = H - 30
         number.at(barLeft + number.bounds.width / 2, barY / 2 + 2)
-        radius = min(146, (H - 118) / 2)
-        middle = CGPoint(x: W / 2, y: radius + 16)
+        radius = min(172, (H - 118) / 2)
+        middle = CGPoint(x: W / 2, y: (H - 118) / 2 + 16)
         minutes = (wanted + .random(in: 185...535)).truncatingRemainder(dividingBy: 720)
         let dial = Shape(stroke: paint.ink, width: 5), marks = Shape(stroke: paint.ink, width: 4)
         dial.draw { $0.append(UIBezierPath(ovalIn: CGRect(x: -self.radius, y: -self.radius, width: self.radius * 2, height: self.radius * 2))) }
@@ -385,11 +386,14 @@ final class Level60: Level {
         }
     }
 
-    /// The hand gives the direction; the strength is only asked to be enough.
+    /// The hand gives the direction, the strength is only asked to be enough. Thrown straight at the hoop, the
+    /// ball goes through it, although it curves on its way: nobody aims beside what they look at.
     private func throwBall(_ hand: CGPoint) {
-        let rise = ball.center.y - hoop.y, needed = sqrt(2 * 900 * (rise + 46))
-        let up = (-hand.y * 0.8).clamped(needed * 0.8, needed * 1.25)
-        speed = CGPoint(x: (hand.x / -hand.y * up).clamped(-900, 900), y: -up)
+        let rise = ball.center.y - hoop.y, across = hoop.x - ball.center.x, needed = sqrt(2 * 900 * (rise + 46))
+        let up = (-hand.y * 0.8).clamped(needed, needed * 1.2)
+        let flight = (up + sqrt(up * up - 2 * 900 * rise)) / 900
+        let aim = (hand.x / -hand.y) / (across / rise)
+        speed = CGPoint(x: across / flight * aim.clamped(-3, 3), y: -up)
         ball.isUserInteractionEnabled = false
     }
 

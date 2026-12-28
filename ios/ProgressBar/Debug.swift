@@ -61,12 +61,14 @@ enum Debug {
     private static func shoot(_ game: Game, _ folder: String) {
         let looks = options.string(forKey: "look").flatMap(Look.init).map { [$0] } ?? Look.allCases
         let clues = options.integer(forKey: "clues")
+        // -only 37,62 for a few levels and no other screen
+        let only = Set((options.string(forKey: "only") ?? "").split(separator: ",").compactMap { Int($0) })
         var scenes: [(String, () -> Void)] = []
         for look in looks {
-            for name in ["menu", "levels", "about", "settings", "end"] {
+            for name in ["menu", "levels", "about", "settings", "end"] where only.isEmpty {
                 scenes.append(("\(look.rawValue)-\(name)", { game.progress.look = look; game.show(screen(name, game)) }))
             }
-            for (index, birth) in Levels.order.enumerated() {
+            for (index, birth) in Levels.order.enumerated() where only.isEmpty || only.contains(birth) {
                 scenes.append((String(format: "%@-%02d-%d", look.rawValue, index + 1, birth), {
                     game.progress.look = look
                     game.play(birth)
@@ -80,7 +82,7 @@ enum Debug {
                 return
             }
             scenes[index].1()
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1.3) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
                 let view = game.view!, format = UIGraphicsImageRendererFormat()
                 format.scale = 1.5
                 let picture = UIGraphicsImageRenderer(bounds: view.bounds, format: format).pngData { _ in view.drawHierarchy(in: view.bounds, afterScreenUpdates: false) }

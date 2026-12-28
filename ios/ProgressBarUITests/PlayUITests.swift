@@ -1,0 +1,188 @@
+import XCTest
+
+/// Real fingers on the real game. The points are those of its canvas, as the levels are drawn on it.
+class Player: XCTestCase {
+    let app = XCUIApplication()
+    private var zoom: CGFloat = 1
+    var W: CGFloat = 0, H: CGFloat = 0
+    var barY: CGFloat { (H * 0.428).rounded() }
+    var below: CGFloat { barY + (H - barY) / 2 }
+    var barLeft: CGFloat { W * 0.07 }
+    var barWidth: CGFloat { W * 0.86 }
+
+    override func setUp() { continueAfterFailure = false }
+
+    func launch(_ arguments: String...) {
+        app.launchArguments = ["-clean", "YES", "-AppleLanguages", "(en)"] + arguments
+        start()
+    }
+
+    private func start() {
+        app.launch()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 20))
+        let size = app.windows.firstMatch.frame.size
+        zoom = min(size.width / 760, size.height / 400)
+        W = size.width / zoom
+        H = size.height / zoom
+    }
+
+    func open(_ birth: Int, _ arguments: String...) {
+        app.launchArguments = ["-clean", "YES", "-AppleLanguages", "(en)", "-birth", String(birth)] + arguments
+        start()
+        XCTAssertTrue(app.otherElements["bar"].waitForExistence(timeout: 20) || number.exists || app.otherElements["weight"].exists)
+    }
+
+    var number: XCUIElement { app.staticTexts["number"] }
+
+    /// Nothing else is won: the first level comes next, or the second one after it.
+    func assertWon(_ birth: Int, within seconds: Double = 8) {
+        let next = NSPredicate(format: "label == %@", birth == 1 ? "2" : "1")
+        let won = expectation(for: next, evaluatedWith: number)
+        XCTAssertEqual(XCTWaiter.wait(for: [won], timeout: seconds), .completed, "\(birth) is not won")
+    }
+
+    func at(_ x: CGFloat, _ y: CGFloat) -> XCUICoordinate {
+        app.windows.firstMatch.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x * zoom, dy: y * zoom))
+    }
+
+    func drag(_ x: CGFloat, _ y: CGFloat, _ toX: CGFloat, _ toY: CGFloat, hold: Double = 0) {
+        at(x, y).press(forDuration: 0.05, thenDragTo: at(toX, toY), withVelocity: .default, thenHoldForDuration: hold)
+    }
+}
+
+final class FirstTouchTests: Player {
+    func test1() { open(1); for _ in 0..<5 { app.buttons["key"].tap() }; assertWon(1) }
+    func test2() { open(2); for turn in 0..<8 { app.buttons[turn % 2 == 0 ? "left" : "right"].tap() }; assertWon(2) }
+    func test4() { open(4); for _ in 0..<5 { drag(W * 0.3, H * 0.8, W * 0.6, H * 0.8) }; assertWon(4) }
+    func test8() { open(8); drag(W / 2 - 160, below, W / 2 - 160 + 256, below, hold: 0.3); assertWon(8) }
+    func test12() { open(12); app.buttons["key"].press(forDuration: 4); assertWon(12) }
+    func test19() { open(19); for _ in 0..<5 { at(W / 2, barY / 2).tap() }; assertWon(19) }
+    func test21() { open(21); for _ in 0..<5 { drag(W * 0.2, H * 0.7, W * 0.8, H * 0.7) }; assertWon(21) }
+    func test22() { open(22); app.windows.firstMatch.pinch(withScale: 4, velocity: 3); assertWon(22) }
+    func test33() { open(33); for _ in 0..<5 { drag(4, H / 2, W * 0.4, H / 2) }; assertWon(33) }
+    func test34() { open(34); drag(barLeft + barWidth - 2, barY, barLeft - 10, barY, hold: 0.2); assertWon(34) }
+    func test42() {
+        open(42)
+        drag(W / 2, 4, W / 2, H * 0.7)
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.lifetime = .keepAlways
+        add(shot)
+        assertWon(42)
+    }
+}
+
+final class ObjectTests: Player {
+    func test37() { open(37); drag(W / 2, below, W / 2 + 10, barY); assertWon(37) }
+    func test43() { open(43); drag(barLeft + barWidth * 0.63, barY - 60, barLeft + barWidth * 0.63, barY + 70); assertWon(43) }
+    func test44() { open(44); drag(W / 2 - barWidth / 2 + 70, barY + 30, W - 90, barY - 60); assertWon(44, within: 12) }
+    func test53() { open(53); drag(W / 2, H / 2, W / 2, H / 2 - 110); assertWon(53, within: 15) }
+    func test62() {
+        open(62)
+        for (x, y) in [(0.24, 54), (0.14, 100), (0.33, 76)] as [(CGFloat, CGFloat)] { at(W * x, barY - y).tap(); usleep(500_000) }
+        assertWon(62)
+    }
+    func test63() { open(63); drag(W - 45, H - 35, W * 0.25, H * 0.25); assertWon(63) }
+    func test71() { open(71); sleep(2); drag(W / 2 - 33, barY / 2, W / 2 + 45, barY / 2); assertWon(71) }
+    func test73() { open(73); for _ in 0..<6 { app.buttons["left"].tap() }; assertWon(73) }
+    func test81() {
+        open(81)
+        let y = barY + 46, x = barLeft + 113
+        func push() { drag(x, y, W * 0.52, y); sleep(1) }
+        push(); at(x, y).tap(); usleep(400_000); push(); at(x, y).tap(); usleep(400_000); push()
+        assertWon(81)
+    }
+    func test85() {
+        open(85)
+        drag(W * 0.24, H - 76, W / 2 + 150, barY + 34)
+        drag(W * 0.76, H - 76, W / 2 + 150, barY + 34)
+        assertWon(85)
+    }
+    func test90() { open(90); drag(W * 0.7, H * 0.9, W * 0.3, H * 0.9); assertWon(90) }
+    func test91() { open(91); drag(W / 2 + 210, barY + 150, W / 2 + 290, H - 20); assertWon(91) }
+}
+
+/// The phone held as the debug source of motion says.
+final class PhoneTests: Player {
+    private func play(_ birth: Int, _ gesture: String, _ seconds: Double = 15) { open(birth, "-gesture", gesture); assertWon(birth, within: seconds) }
+
+    func test11() { play(11, "stand") }
+    func test18() { play(18, "shake") }
+    func test23() { play(23, "north") }
+    func test25() { play(25, "spin") }
+    func test27() { play(27, "face") }
+    func test28() { play(28, "flat") }
+    func test36() { play(36, "drop") }
+    func test38() { play(38, "knock", 20) }
+    func test46() { play(46, "rock", 20) }
+    func test50() { play(50, "upside") }
+    func test54() { play(54, "steer", 40) }
+    func test61() { play(61, "ear") }
+}
+
+final class SystemTests: Player {
+    func test29() {
+        open(29)
+        sleep(1)
+        XCUIDevice.shared.press(.home)
+        sleep(7)
+        app.activate()
+        assertWon(29)
+    }
+
+    func test31() {
+        open(31)
+        let piece = app.textViews["piece"], frame = app.textFields["frame"]
+        piece.doubleTap()
+        let copy = app.menuItems["Copy"]
+        XCTAssertTrue(copy.waitForExistence(timeout: 5))
+        copy.tap()
+        frame.tap()
+        for _ in 0..<4 where number.label != "1" {
+            let paste = app.menuItems["Paste"]
+            if !paste.waitForExistence(timeout: 1) { frame.tap() }
+            if !paste.waitForExistence(timeout: 2) { frame.press(forDuration: 1.2) }
+            XCTAssertTrue(paste.waitForExistence(timeout: 5))
+            paste.tap()
+        }
+        assertWon(31)
+    }
+
+    func testFromTheMenuToTheSecondLevelAndBack() {
+        launch()
+        XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 10))
+        app.buttons["play"].tap()
+        for _ in 0..<5 { app.buttons["key"].tap() }
+        assertWon(1)
+        app.terminate()
+        app.launchArguments = ["-AppleLanguages", "(en)"]
+        app.launch()
+        XCTAssertTrue(app.buttons["levels"].waitForExistence(timeout: 10))
+        app.buttons["levels"].tap()
+        XCTAssertTrue(app.buttons["level2"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["level2"].isEnabled)
+        XCTAssertFalse(app.buttons["level3"].isEnabled)
+        app.buttons["back"].tap()
+        XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 5))
+    }
+
+    func testTheSecretCodeAndTheLooks() {
+        launch()
+        app.buttons["settings"].firstMatch.tap()
+        XCTAssertEqual(app.staticTexts["tokens"].label, "Tokens to skip a level: 1")
+        app.buttons["code"].tap()
+        let field = app.textFields["field"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.typeText("FZBYE ifea\n")
+        app.buttons["ok"].tap()
+        XCTAssertEqual(app.staticTexts["tokens"].label, "Tokens to skip a level: 2")
+        app.buttons["look_full"].tap()
+        XCTAssertTrue(app.buttons["look_full"].isSelected)
+    }
+
+    func testPassingOverALevel() {
+        open(1, "-clues", "1")
+        app.buttons["skip"].tap()
+        app.buttons["leave"].tap()
+        assertWon(1)
+    }
+}

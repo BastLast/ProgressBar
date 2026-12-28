@@ -128,6 +128,7 @@ final class FakeSensors: Sensors {
             case "flat": held(0, 0, 1)
             case "upside": held(0, -0.95, 0.2)
             case "rock": held(sin(t * .pi) * 0.4, 0.4, 0.8)
+            case "drop": if t.truncatingRemainder(dividingBy: 0.8) < 0.12 { now.force = [0, 0.1, 0.1] }
             case "ear": held(-0.9, 0.1, 0.4)
             case "knock":
                 let beat = t.truncatingRemainder(dividingBy: 3.9)

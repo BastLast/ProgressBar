@@ -47,7 +47,7 @@ final class Menu: Screen {
 /// Every level, to play one again; those not reached yet stay dim.
 final class LevelChoice: Screen {
     override func opened() {
-        let scroll = UIScrollView(frame: bounds), columns = 10, cell = CGSize(width: 68, height: 74)
+        let scroll = UIScrollView(frame: bounds), columns = 10, cell = CGSize(width: 68, height: min(76, (H - 16) / 6))
         scroll.showsVerticalScrollIndicator = false
         scroll.contentInsetAdjustmentBehavior = .never
         // Cancels what the enlarged canvas would do to a drag started on a number
@@ -62,6 +62,7 @@ final class LevelChoice: Screen {
             // The ink of the full look is that of every level: the colour goes behind instead
             if game.progress.look == .full { tile.backgroundColor = own.ground; tile.layer.cornerRadius = 16 }
             tile.isEnabled = open
+            if !open { tile.accessibilityTraits = [.button, .notEnabled] }
             tile.alpha = open ? 1 : 0.25
             tile.onPress = { [game] in game.play(birth) }
             scroll.addSubview(tile)

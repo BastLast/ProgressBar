@@ -102,6 +102,9 @@ final class Level72: Level {
         look()
     }
 
+    /// For the tests, which cannot see the eye.
+    var isShut: Bool { state == .shut && left > 0.05 }
+
     private func push(_ wanted: CGFloat) {
         guard state == .open else {
             if state != .caught { x = max(kept, wanted) }
