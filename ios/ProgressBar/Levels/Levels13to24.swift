@@ -29,6 +29,9 @@ final class Level13: Level {
 
 /// Plug the phone in, then unplug it.
 final class Level14: Level {
+    /// A charger, with its cable.
+    override var needsAnObject: Bool { true }
+
     override func build() {
         let plug = UIImageView(image: UIImage(named: "plug")).sized(112, 96)
         plug.contentMode = .scaleAspectFit

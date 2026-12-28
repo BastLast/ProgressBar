@@ -402,6 +402,20 @@ final class SolveTests: XCTestCase {
         XCTAssertFalse(isWon)
     }
 
+    /// Nobody is stuck for want of a charger: the way out comes soon, and leaves the token alone.
+    func testTheChargerCanBeDoneWithout() {
+        open(14)
+        wait(10)
+        XCTAssertNil(level.clues)
+        wait(6)
+        XCTAssertNotNil(level.clues)
+        XCTAssertEqual(level.rank, 0, "no clue was given")
+        press("skip")
+        press("leave")
+        XCTAssertEqual(game.progress.skipped[14], .free)
+        XCTAssertEqual(game.progress.tokens, 1)
+    }
+
     /// A phone that buzzes feels it: neither the door that knocks nor the bottle that is tapped answers itself.
     func testTheGameDoesNotFeelItself() {
         func jolted(_ way: Motion) -> Motion {

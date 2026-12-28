@@ -64,6 +64,9 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     /** How many clues belong to the way of the level: reading them does not count as being helped. */
     protected open val freeClues = 0
 
+    /** Whether it takes something the player may not have at hand: it can then be passed over soon, and for free. */
+    protected open val needsAnObject = false
+
     /** While the player is being asked something, the level holds its breath. */
     private val asking get() = question.isVisible
 
@@ -218,7 +221,8 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
             showClock()
             findViewById<View>(R.id.level).doOnLayout { placeClock() }
         }
-        after(if (inRun) HELP_IN_RUN_MS else HELP_AFTER_MS) { if (clues == 0) appear(findViewById(R.id.help)) }
+        if (needsAnObject) after(WAY_OUT_MS, ::showWayOut)
+        after(if (inRun) HELP_IN_RUN_MS else HELP_AFTER_MS) { if (clues == 0 && !needsAnObject) appear(findViewById(R.id.help)) }
         patience.stir()
         after(SECOND_MS, ::waitWithThem)
         listenToMoves()
@@ -304,11 +308,27 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
             Achievements.readHint(this)
         }
         val hints = javaClass.hints(this)
-        findViewById<TextView>(R.id.hint).text = hints[clues++]
-        findViewById<View>(R.id.more).isVisible = clues < hints.size
+        findViewById<TextView>(R.id.hint).run {
+            text = hints[clues++]
+            isVisible = true
+        }
+        findViewById<TextView>(R.id.more).run {
+            setText(R.string.more_help)
+            isVisible = clues < hints.size
+        }
         findViewById<View>(R.id.help).isVisible = false
         appear(findViewById(R.id.hints))
         play(Sound.HINT)
+    }
+
+    /** The way out alone, with the clue still to be asked for. */
+    private fun showWayOut() {
+        if (won || clues > 0) {
+            return
+        }
+        findViewById<View>(R.id.hint).isVisible = false
+        findViewById<TextView>(R.id.more).setText(R.string.help)
+        appear(findViewById(R.id.hints))
     }
 
     private fun appear(view: View) {
@@ -328,14 +348,14 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         won || asking -> Unit
         inRun -> ask(getString(R.string.run_skip, Run.write(Run.PENALTY_MS).substringBefore('.')), ::passOverInRun)
         isBehind() -> leave(Sound.SKIP)
-        Tokens.left(this) > 0 || patience.isOver -> ask(skipQuestion(), ::passOver)
+        needsAnObject || Tokens.left(this) > 0 || patience.isOver -> ask(skipQuestion(), ::passOver)
         else -> ask(getString(R.string.no_token), null)
     }
 
-    private fun skipQuestion() = Tokens.left(this).let { if (it > 0) getString(R.string.skip_for_a_token, it) else getString(R.string.skip_for_free) }
+    private fun skipQuestion() = Tokens.left(this).let { if (it > 0 && !needsAnObject) getString(R.string.skip_for_a_token, it) else getString(R.string.skip_for_free) }
 
     private fun passOver() {
-        val payment = if (Tokens.left(this) > 0) Payment.TOKEN else Payment.FREE
+        val payment = if (Tokens.left(this) > 0 && !needsAnObject) Payment.TOKEN else Payment.FREE
         if (payment == Payment.TOKEN) {
             Tokens.spend(this)
         }
@@ -437,6 +457,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         private const val HOP = 1.15f
         private const val TOKEN_AFTER_MS = 400L
         private const val HELP_AFTER_MS = 90_000L
+        private const val WAY_OUT_MS = 15_000L
         private const val HELP_IN_RUN_MS = 15_000L
         private const val CLOCK_MS = 100L
         private const val SECOND_MS = 1_000L

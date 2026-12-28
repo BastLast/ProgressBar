@@ -96,9 +96,9 @@ final class Progress {
     func skipCosts(_ birth: Int) -> Bool { skipped[birth] == nil && !won.contains(birth) && tokens > 0 }
 
     @discardableResult
-    func skip(_ birth: Int) -> Bool {
-        guard canSkip(birth) else { return false }
-        if skipped[birth] == nil && !won.contains(birth) { save(birth, tokens > 0 ? .token : .free) }
+    func skip(_ birth: Int, isFree: Bool = false) -> Bool {
+        guard isFree || canSkip(birth) else { return false }
+        if skipped[birth] == nil && !won.contains(birth) { save(birth, tokens > 0 && !isFree ? .token : .free) }
         return true
     }
 

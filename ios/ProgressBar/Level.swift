@@ -66,6 +66,8 @@ class Level: Screen {
     func hint(_ rank: Int) -> String { "hint_\(birth)_\(rank)" }
     /// How long someone searches before being offered a clue.
     var patience: Double { 90 }
+    /// Whether it takes something the player may not have at hand: it can then be passed over soon, and for free.
+    var needsAnObject: Bool { false }
     /// Whether reading a clue is help: not where asking for it is the level.
     var isClueHelp: Bool { true }
     /// How long the win lasts before the next level.
@@ -167,6 +169,7 @@ class Level: Screen {
         waiting.removeAll { $0.at <= time }
         for one in due where !isWon { one.action() }
         if !isWon { tick(dt) }
+        if needsAnObject && time > 15 && helpSign == nil && clues == nil && !isWon { showWayOut() }
         if time > (inRun ? min(15, patience) : patience) && helpSign == nil && !isWon { offerHelp() }
     }
 
@@ -335,6 +338,16 @@ class Level: Screen {
         UIView.animate(withDuration: 0.32, delay: 0, options: .allowUserInteraction) { sign.alpha = 1 }
     }
 
+    /// The way out alone, beside the sign that gives the clue.
+    private func showWayOut() {
+        offerHelp()
+        let skip = SkipSign(self, room: 172)
+        add(skip, barLeft + barWidth - 60 - skip.bounds.width / 2, 34).layer.zPosition = 80
+        clues = skip
+        skip.alpha = 0
+        UIView.animate(withDuration: 0.32, delay: 0, options: .allowUserInteraction) { skip.alpha = 1 }
+    }
+
     /// Whether a clue was read since the level opened.
     private var isHinted = false
 
@@ -402,7 +415,7 @@ class Level: Screen {
             ask(String(format: text("run_skip"), String(Run.write(Run.penalty).dropLast(2))), skipKeys())
             return
         }
-        guard progress.canSkip(birth) else {
+        guard needsAnObject || progress.canSkip(birth) else {
             sign.shakeSideways()
             tap(.medium)
             ask(text("no_token"), [key(text("keep_searching"), "stay") { [unowned self] in self.dismissQuestion() }])
@@ -415,7 +428,7 @@ class Level: Screen {
     /// What passing over the level costs.
     private var offer: String {
         let progress = game.progress
-        return progress.skipCosts(birth) ? String(format: text("skip_for_a_token"), progress.tokens) : text("skip_for_free")
+        return progress.skipCosts(birth) && !needsAnObject ? String(format: text("skip_for_a_token"), progress.tokens) : text("skip_for_free")
     }
 
     private func skipKeys() -> [Key] {
@@ -425,7 +438,7 @@ class Level: Screen {
 
     private func skip() {
         let progress = game.progress
-        guard progress.skip(birth) else { return }
+        guard progress.skip(birth, isFree: needsAnObject) else { return }
         if inRun { game.run.leave(birth, isPassedOver: true) }
         dismissQuestion()
         Sounds.shared.play(.skip)
@@ -506,13 +519,15 @@ private final class SkipSign: UIControl {
         coin.layer.cornerRadius = 11
         coin.isUserInteractionEnabled = false
         coin.addSubview(count)
+        // Nothing to pay with where it is free
+        coin.isHidden = level.needsAnObject
         count.at(11, 11)
         sized(words.bounds.width + 30, 48)
         addSubview(coin)
         addSubview(words)
         coin.at(11, 24)
         words.at(30 + words.bounds.width / 2, 24)
-        alpha = progress.canSkip(level.birth) ? 1 : 0.4
+        alpha = level.needsAnObject || progress.canSkip(level.birth) ? 1 : 0.4
         isAccessibilityElement = true
         accessibilityTraits = .button
         accessibilityLabel = text("skip")

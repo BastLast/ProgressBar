@@ -347,6 +347,21 @@ class PlayTest : Player() {
         assertEquals(0, Tokens.left(context))
     }
 
+    /** Nobody is stuck for want of a charger: the way out comes soon, and leaves the token alone. */
+    @Test fun theChargerCanBeDoneWithout() {
+        forgetTokens()
+        val level = open(14)
+        val shows = { id: Int -> onScreen { level.findViewById<View>(id).isShown } }
+        assertTrue(!shows(R.id.skip))
+        rest(16_000)
+        assertTrue(shows(R.id.skip))
+        assertTrue("no clue was given", !shows(R.id.hint))
+        level.press(R.id.skip)
+        level.press(R.id.yes)
+        assertEquals(Payment.FREE, Progress.skipped(context)[14])
+        assertEquals(1, Tokens.left(context))
+    }
+
     @Test fun theCodeOfCrowniclesIsWorthOneToken() {
         forgetTokens()
         assertEquals(Tokens.Answer.WRONG, Tokens.enter(context, "crownicles"))

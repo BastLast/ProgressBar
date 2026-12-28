@@ -9,6 +9,9 @@ import com.bastlast.progressbar.R
 
 /** Plug the phone in, then unplug it. */
 class Level14 : Level(R.layout.plug) {
+    /** A charger, with its cable. */
+    override val needsAnObject = true
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Along the prongs, as if looking for the socket
