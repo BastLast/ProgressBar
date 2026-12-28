@@ -42,7 +42,7 @@ class TheEnd : Screen(R.layout.activity_the_end) {
     }
 
     private companion object {
-        const val CASCADE_MS = 60L
+        const val CASCADE_MS = 36L
         const val FILLING_MS = 350L
     }
 }

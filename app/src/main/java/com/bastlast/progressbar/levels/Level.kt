@@ -47,6 +47,9 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     private val repeated = mutableListOf<Runnable>()
     private val idles = mutableListOf<ObjectAnimator>()
     private var won = false
+
+    /** Whether this level has just been won, or passed over, for the first time. */
+    private var isNew = false
     private val patience by lazy { Patience(this, javaClass.birth) }
     private var moved: SensorEventListener? = null
     private val question: View by lazy { findViewById(R.id.question) }
@@ -286,6 +289,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         if (payment == Payment.TOKEN) {
             Tokens.spend(this)
         }
+        isNew = true
         Progress.skip(this, javaClass.birth, payment)
         leave(Sound.SKIP)
     }
@@ -311,6 +315,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     /** The full bar is the reward of the game: it is given time to be seen, then overflows. */
     private fun win() {
         Achievements.win(this, javaClass.birth, look, clues > 0, patience.seconds)
+        isNew = javaClass.birth !in Progress.won(this)
         Progress.win(this, javaClass.birth)
         if (Tokens.giveBack(this, javaClass.birth)) {
             after(TOKEN_AFTER_MS) { play(Sound.TOKEN) }
@@ -339,7 +344,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     }
 
     private fun openNext() {
-        startActivity(Progress.after(this, javaClass).putExtra(FROM_A_WIN, true).putExtra(COLOUR_WON, paint(R.attr.fill)))
+        startActivity(Progress.after(this, javaClass, isNew).putExtra(FROM_A_WIN, true).putExtra(COLOUR_WON, paint(R.attr.fill)))
         finish()
     }
 

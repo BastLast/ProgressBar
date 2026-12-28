@@ -97,4 +97,164 @@
         <item>You do not move a cat.</item>
         <item>Wiggle your finger further away: it will come and chase it.</item>
     </string-array>
+    <string-array name="hints_39">
+        <item>It winds back all by itself.</item>
+        <item>Push the brake, then pull the tape all the way.</item>
+    </string-array>
+    <string-array name="hints_40">
+        <item>The other one always moves faster.</item>
+        <item>Push the queue at the bottom.</item>
+    </string-array>
+    <string-array name="hints_45">
+        <item>One finger is enough, if it never leaves the screen.</item>
+        <item>Slide from one end of the keyboard to the other in one go.</item>
+    </string-array>
+    <string-array name="hints_47">
+        <item>Mind its neighbours too.</item>
+        <item>Touch the square that is beating.</item>
+    </string-array>
+    <string-array name="hints_48">
+        <item>There is something under there.</item>
+        <item>Scratch with your finger, from one end to the other.</item>
+    </string-array>
+    <string-array name="hints_49">
+        <item>Not very strong, that.</item>
+        <item>Longer, with letters, digits and signs.</item>
+    </string-array>
+    <string-array name="hints_51">
+        <item>Where has the bar gone?</item>
+        <item>Draw it, from one dot to the other, without lifting your finger.</item>
+    </string-array>
+    <string-array name="hints_55">
+        <item>Take a step back.</item>
+        <item>Pinch the screen with two fingers, as on a map.</item>
+    </string-array>
+    <string-array name="hints_56">
+        <item>Wait for it to calm down.</item>
+        <item>Keep pressing, and let go when nothing pops any more.</item>
+    </string-array>
+    <string-array name="hints_57">
+        <item>It does not like to be rushed.</item>
+        <item>Drag it very slowly.</item>
+    </string-array>
+    <string-array name="hints_59">
+        <item>They are afraid of your finger.</item>
+        <item>Push them towards the pen, without touching them.</item>
+    </string-array>
+    <string-array name="hints_64">
+        <item>It is long. How do you usually do?</item>
+        <item>Double tap the right side of the screen, quickly.</item>
+    </string-array>
+    <string-array name="hints_66">
+        <item>A die has six faces. So does your phone.</item>
+        <item>Turn it on every side, even with the screen facing the ground.</item>
+    </string-array>
+    <string-array name="hints_67">
+        <item>Slowly, it hurts even more.</item>
+        <item>Tear it off in one go.</item>
+    </string-array>
+    <string-array name="hints_68">
+        <item>There is one left.</item>
+        <item>Look at the number: a bubble is hiding in it.</item>
+    </string-array>
+    <string-array name="hints_70">
+        <item>Just the piece you needed.</item>
+        <item>Tap it to stand it up, then slide it into the empty column.</item>
+    </string-array>
+    <string-array name="hints_73">
+        <item>You play too well.</item>
+        <item>Make mistakes on purpose: always the same button.</item>
+    </string-array>
+    <string-array name="hints_74">
+        <item>There is something higher up.</item>
+        <item>Raise the phone towards the ceiling, then press the button.</item>
+    </string-array>
+    <string-array name="hints_75">
+        <item>Over? Are all the bars really full?</item>
+        <item>Touch the bar that is not full.</item>
+    </string-array>
+    <string-array name="hints_76">
+        <item>Did you take a good look at this padlock?</item>
+        <item>It is not locked: pull on the shackle.</item>
+    </string-array>
+    <string-array name="hints_77">
+        <item>There is a button. You cannot see it.</item>
+        <item>Move your finger around: the faster it beats, the closer it is.</item>
+    </string-array>
+    <string-array name="hints_78">
+        <item>Where will the water go?</item>
+        <item>The stone first, then the water.</item>
+    </string-array>
+    <string-array name="hints_79">
+        <item>It is stretchy.</item>
+        <item>Pull the bar down as far as you can, then let go.</item>
+    </string-array>
+    <string-array name="hints_80">
+        <item>Look at it from another angle.</item>
+        <item>Tilt the phone gently until the pieces line up.</item>
+    </string-array>
+    <string-array name="hints_82">
+        <item>It is not small. It is far away.</item>
+        <item>Slide it towards you, along the road.</item>
+    </string-array>
+    <string-array name="hints_83">
+        <item>The button is not in the game.</item>
+        <item>Long press the icon of the game, on the home screen.</item>
+    </string-array>
+    <string-array name="hints_84">
+        <item>There is no shame in asking for help.</item>
+        <item>Again! Press the “?” again.</item>
+    </string-array>
+    <string-array name="hints_86">
+        <item>There is some left at the bottom.</item>
+        <item>Turn the phone upside down, then tap it.</item>
+    </string-array>
+    <string-array name="hints_87">
+        <item>Full, but ever so thin.</item>
+        <item>Pull the bar down until it fills the screen.</item>
+    </string-array>
+    <string-array name="hints_88">
+        <item>At this rate, you will be there tomorrow.</item>
+        <item>Lay the 8 on its side, then press.</item>
+    </string-array>
+    <string-array name="hints_89">
+        <item>Listen with your hands.</item>
+        <item>Turn the phone like a wheel. When it clicks, change direction.</item>
+    </string-array>
+    <string-array name="hints_90">
+        <item>It does not go through there. What about there?</item>
+        <item>Swipe to the left.</item>
+    </string-array>
+    <string-array name="hints_92">
+        <item>It never slows down.</item>
+        <item>Count in your head: it takes as long behind as in front.</item>
+    </string-array>
+    <string-array name="hints_93">
+        <item>Someone was here before you.</item>
+        <item>Follow the finger mark in one stroke.</item>
+    </string-array>
+    <string-array name="hints_94">
+        <item>Light does not show everything.</item>
+        <item>Switch it off, then touch what glows.</item>
+    </string-array>
+    <string-array name="hints_95">
+        <item>There are two kinds of people.</item>
+        <item>Squeeze from the bottom of the tube, up to the cap.</item>
+    </string-array>
+    <string-array name="hints_96">
+        <item>What is left matters more than what you pour.</item>
+        <item>Fill the small glass. What stays in the big one goes into the bar.</item>
+    </string-array>
+    <string-array name="hints_98">
+        <item>It is already pressed.</item>
+        <item>Pull the button up, then press.</item>
+    </string-array>
+    <string-array name="hints_99">
+        <item>Stuck. That has happened to you elsewhere.</item>
+        <item>Have you tried leaving, then coming back?</item>
+    </string-array>
+    <string-array name="hints_100">
+        <item>You already know it all.</item>
+        <item>Make the move you once made.</item>
+    </string-array>
 </resources>

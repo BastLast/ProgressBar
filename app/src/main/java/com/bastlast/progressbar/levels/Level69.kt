@@ -102,7 +102,7 @@ class Level69 : Level() {
         withoutLamp = if (usable.isEmpty()) withoutLamp + seconds else 0f
         if (withoutLamp > PATIENCE_SECONDS && !isFinishing) {
             Progress.skip(this, javaClass.birth, Payment.FREE)
-            startActivity(Progress.after(this, javaClass))
+            startActivity(Progress.after(this, javaClass, isNew = true))
             finish()
         }
     }

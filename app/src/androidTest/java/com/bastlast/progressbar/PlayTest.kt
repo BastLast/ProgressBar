@@ -251,6 +251,8 @@ class PlayTest : Player() {
         assertTrue('0' in place(60))
         assertEquals(2, place(52).toSet().size)
         assertTrue(place(71).toSet().size == 2 && '0' !in place(71))
+        assertTrue(place(68).any { it in "0689" })
+        assertEquals(listOf("50", "99", "100"), listOf(50, 99, 100).map(::place))
         assertEquals("no level is there twice", LEVELS.size, LEVELS.toSet().size)
     }
 
@@ -284,6 +286,19 @@ class PlayTest : Player() {
         } finally {
             Look.choose(context, Look.entries.first())
         }
+    }
+
+    /** The player of the first 60 levels meets the new ones, and goes through none of the others again. */
+    @Test fun aLevelSlippedInBetweenGivesWayToTheNextNewOne() {
+        reach(null)
+        val slipped = listOf(LEVELS[19], LEVELS[28])
+        context.openFileOutput("done", 0).use { out -> out.write((LEVELS - slipped.toSet()).joinToString(",") { it.birth.toString() }.toByteArray()) }
+        assertEquals(slipped[0], Progress.current(context))
+        Progress.win(context, slipped[0].birth)
+        assertEquals(slipped[1].name, Progress.after(context, slipped[0], isNew = true).component?.className)
+        assertEquals("played again, the next in order", LEVELS[20].name, Progress.after(context, slipped[0], isNew = false).component?.className)
+        Progress.win(context, slipped[1].birth)
+        assertEquals(TheEnd::class.java.name, Progress.after(context, slipped[1], isNew = true).component?.className)
     }
 
     @Test fun playingAnOldLevelAgainKeepsTheLaterOnes() {

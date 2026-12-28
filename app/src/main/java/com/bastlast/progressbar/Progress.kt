@@ -39,10 +39,13 @@ object Progress {
     /** Where a player who comes back goes on. */
     fun resume(context: Context): Intent = Intent(context, current(context) ?: TheEnd::class.java)
 
-    /** The screen that follows a level. One this phone cannot play gives way to the next, so nobody stays stuck. */
-    fun after(context: Context, level: Class<out Level>): Intent {
-        val next = LEVELS.drop(LEVELS.indexOf(level) + 1).firstOrNull { it.isPlayableOn(context) }
-        return Intent(context, next?.takeIf { isOpen(context, it) } ?: current(context)?.takeIf { next != null } ?: TheEnd::class.java)
+    /**
+     * The screen that follows a level. After one just won, that is where the player was: levels slipped in between two
+     * versions must not make anyone go through all the later ones again. After one played again, the next in order.
+     */
+    fun after(context: Context, level: Class<out Level>, isNew: Boolean): Intent {
+        val next = LEVELS.drop(LEVELS.indexOf(level) + 1).firstOrNull { it.isPlayableOn(context) && isOpen(context, it) }
+        return Intent(context, next.takeUnless { isNew } ?: current(context) ?: TheEnd::class.java)
     }
 
     private fun read(context: Context, file: String): List<String> = try {
