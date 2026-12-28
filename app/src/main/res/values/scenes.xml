@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="scene37">A thick bar with a hole in it; the button below is as large as the hole</string>
     <string name="scene38">A closed door; someone knocks three times</string>
     <string name="scene41">The bar fills by itself, but leaks through a hole</string>
@@ -20,8 +20,19 @@
     <string name="scene69">Darkness, and the outline of a flashlight</string>
     <string name="scene71">A number of two digits</string>
     <string name="scene72">A ball at the start of the bar, and an eye watching it</string>
+    <string name="scene77" tools:ignore="MissingTranslation">Nothing under the bar, which beats once like a heart</string>
+    <string name="scene78" tools:ignore="MissingTranslation">Water held by a pin, a stone held by another one, and below them a slope that leads to the bar, with a hole in it</string>
+    <string name="scene79" tools:ignore="MissingTranslation">A bar that vibrates like a string</string>
+    <string name="scene80" tools:ignore="MissingTranslation">Six pieces of a bar floating at different depths</string>
     <string name="scene81">A USB key in front of its socket</string>
+    <string name="scene82" tools:ignore="MissingTranslation">A road to the horizon, a tiny bar at the far end of it, and wide dashes in the foreground</string>
+    <string name="scene83" tools:ignore="MissingTranslation">The icon of the game, and a finger pressing it for a long time</string>
     <string name="scene85">1 percent, and two large zeros</string>
+    <string name="scene86" tools:ignore="MissingTranslation">An open bottle standing under the bar, with some sauce left at the bottom</string>
+    <string name="scene87" tools:ignore="MissingTranslation">A full bar, very thin, that swells now and then</string>
+    <string name="scene88" tools:ignore="MissingTranslation">A counter that goes up to a million, and a button: plus 8. The 8 leans now and then</string>
     <string name="scene91">A lace tied in a bow</string>
     <string name="scene97">A cat sleeping on the bar</string>
+    <!-- The shortcut on the icon of the game, on the home screen -->
+    <string name="level83_shortcut" tools:ignore="MissingTranslation">100%</string>
 </resources>
