@@ -10,6 +10,7 @@ $ADB root > /dev/null; $ADB wait-for-device
 sensor() { $ADB emu sensor set "$1" "$2" > /dev/null; }
 won() { $ADB shell "run-as $PKG cat files/done 2>/dev/null" | tr ',' '\n' | grep -qx 89; }
 now=0
+side=1
 # Holds the phone upright, in landscape, turned clockwise by so many degrees: the axes are those of the phone
 hold() {
 	now=$1
@@ -27,6 +28,8 @@ try() {
 	local expected=$1 name=$2 got=nothing
 	$ADB shell am force-stop $PKG
 	$ADB shell "run-as $PKG sh -c 'mkdir -p files; rm -f files/done files/skipped files/save'"
+	# Upright before it opens: from there on, any change is a turn
+	hold 0 "$side"; sleep 0.5
 	$ADB shell am start -W -n "$PKG/.levels.Level89" > /dev/null 2>&1
 	side=1
 	$ADB shell dumpsys window displays | grep -q 'mCurrentRotation=ROTATION_270' && side=-1
@@ -44,7 +47,7 @@ shake() { for _ in 1 2 3 4 5 6 7 8; do sensor acceleration 9.6:14:2; sleep 0.1; 
 # On a table only the gyroscope feels it turn: 1 radian per second, clockwise first
 on_a_table() {
 	sensor acceleration 0:0:9.81; sleep 1
-	sensor gyroscope 0:0:-1; sleep 1.2; sensor gyroscope 0:0:1; sleep 2; sensor gyroscope 0:0:-1; sleep 2; sensor gyroscope 0:0:0
+	sensor gyroscope 0:0:-1; sleep 1; sensor gyroscope 0:0:1; sleep 3; sensor gyroscope 0:0:-1; sleep 3; sensor gyroscope 0:0:0
 }
 
 try nothing "the dial turned with a finger" finger
