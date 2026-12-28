@@ -97,4 +97,164 @@
         <item>Un gatto non si sposta.</item>
         <item>Muovi il dito un po’ più in là: verrà a cacciarlo.</item>
     </string-array>
+    <string-array name="hints_39">
+        <item>Si riavvolge da solo.</item>
+        <item>Premi il freno, poi tira il nastro fino in fondo.</item>
+    </string-array>
+    <string-array name="hints_40">
+        <item>È sempre l’altra che va avanti.</item>
+        <item>Spingi la fila in basso.</item>
+    </string-array>
+    <string-array name="hints_45">
+        <item>Basta un dito, se non si alza mai.</item>
+        <item>Scorri da un capo all’altro della tastiera, in un colpo solo.</item>
+    </string-array>
+    <string-array name="hints_47">
+        <item>Guarda anche le sue vicine.</item>
+        <item>Tocca la casella che pulsa.</item>
+    </string-array>
+    <string-array name="hints_48">
+        <item>C’è qualcosa lì sotto.</item>
+        <item>Gratta con il dito, da un’estremità all’altra.</item>
+    </string-array>
+    <string-array name="hints_49">
+        <item>Non è molto sicura.</item>
+        <item>Più lunga, con lettere, cifre e simboli.</item>
+    </string-array>
+    <string-array name="hints_51">
+        <item>Dov’è finita la barra?</item>
+        <item>Disegnala, da un punto all’altro, senza alzare il dito.</item>
+    </string-array>
+    <string-array name="hints_55">
+        <item>Fai un passo indietro.</item>
+        <item>Pizzica lo schermo con due dita, come su una mappa.</item>
+    </string-array>
+    <string-array name="hints_56">
+        <item>Aspetta che si calmi.</item>
+        <item>Tieni premuto e lascia quando non scoppia più niente.</item>
+    </string-array>
+    <string-array name="hints_57">
+        <item>Non ama la fretta.</item>
+        <item>Trascinala molto lentamente.</item>
+    </string-array>
+    <string-array name="hints_59">
+        <item>Hanno paura del tuo dito.</item>
+        <item>Spingile verso il recinto, senza toccarle.</item>
+    </string-array>
+    <string-array name="hints_64">
+        <item>È lungo. Di solito come fai?</item>
+        <item>Tocca due volte, veloce, il lato destro dello schermo.</item>
+    </string-array>
+    <string-array name="hints_66">
+        <item>Un dado ha sei facce. Anche il tuo telefono.</item>
+        <item>Giralo su ogni lato, anche con lo schermo verso terra.</item>
+    </string-array>
+    <string-array name="hints_67">
+        <item>Piano fa ancora più male.</item>
+        <item>Strappalo in un colpo solo.</item>
+    </string-array>
+    <string-array name="hints_68">
+        <item>Ne resta una.</item>
+        <item>Guarda il numero: c’è una bolla nascosta.</item>
+    </string-array>
+    <string-array name="hints_70">
+        <item>Proprio il pezzo che ti serviva.</item>
+        <item>Toccalo per metterlo in piedi, poi portalo nella colonna vuota.</item>
+    </string-array>
+    <string-array name="hints_73">
+        <item>Giochi troppo bene.</item>
+        <item>Sbaglia apposta: sempre lo stesso pulsante.</item>
+    </string-array>
+    <string-array name="hints_74">
+        <item>C’è qualcosa più in alto.</item>
+        <item>Alza il telefono verso il soffitto, poi premi il pulsante.</item>
+    </string-array>
+    <string-array name="hints_75">
+        <item>Finito? Le barre sono davvero tutte piene?</item>
+        <item>Tocca la barra che non è piena.</item>
+    </string-array>
+    <string-array name="hints_76">
+        <item>Hai guardato bene questo lucchetto?</item>
+        <item>Non è chiuso: tira l’arco.</item>
+    </string-array>
+    <string-array name="hints_77">
+        <item>C’è un pulsante. Non lo vedi.</item>
+        <item>Muovi il dito in giro: più batte veloce, più è vicino.</item>
+    </string-array>
+    <string-array name="hints_78">
+        <item>Dove andrà l’acqua?</item>
+        <item>Prima la pietra, poi l’acqua.</item>
+    </string-array>
+    <string-array name="hints_79">
+        <item>È elastica.</item>
+        <item>Tira la barra in basso il più possibile, poi lascia.</item>
+    </string-array>
+    <string-array name="hints_80">
+        <item>Cambia punto di vista.</item>
+        <item>Inclina piano il telefono finché i pezzi non si allineano.</item>
+    </string-array>
+    <string-array name="hints_82">
+        <item>Non è piccola. È lontana.</item>
+        <item>Falla scorrere verso di te, lungo la strada.</item>
+    </string-array>
+    <string-array name="hints_83">
+        <item>Il pulsante non è nel gioco.</item>
+        <item>Tieni premuta l’icona del gioco, nella schermata Home.</item>
+    </string-array>
+    <string-array name="hints_84">
+        <item>Chiedere aiuto non è una vergogna.</item>
+        <item>Ancora! Premi ancora il «?».</item>
+    </string-array>
+    <string-array name="hints_86">
+        <item>Ce n’è ancora un po’ sul fondo.</item>
+        <item>Capovolgi il telefono, poi dagli qualche colpetto.</item>
+    </string-array>
+    <string-array name="hints_87">
+        <item>Piena, ma sottile sottile.</item>
+        <item>Tira la barra in basso fino a riempire lo schermo.</item>
+    </string-array>
+    <string-array name="hints_88">
+        <item>Di questo passo, arriverai domani.</item>
+        <item>Corica l’8 su un fianco, poi premi.</item>
+    </string-array>
+    <string-array name="hints_89">
+        <item>Ascolta con le mani.</item>
+        <item>Gira il telefono come un volante. Allo scatto, cambia verso.</item>
+    </string-array>
+    <string-array name="hints_90">
+        <item>Di qua non si passa. E dall’altra parte?</item>
+        <item>Scorri verso sinistra.</item>
+    </string-array>
+    <string-array name="hints_92">
+        <item>Non rallenta mai.</item>
+        <item>Conta a mente: dietro ci mette lo stesso tempo che davanti.</item>
+    </string-array>
+    <string-array name="hints_93">
+        <item>Qualcuno è passato prima di te.</item>
+        <item>Segui la traccia del dito, in un solo tratto.</item>
+    </string-array>
+    <string-array name="hints_94">
+        <item>La luce non mostra tutto.</item>
+        <item>Spegnila, poi tocca ciò che brilla.</item>
+    </string-array>
+    <string-array name="hints_95">
+        <item>Esistono due tipi di persone.</item>
+        <item>Premi dal fondo del tubetto, fino al tappo.</item>
+    </string-array>
+    <string-array name="hints_96">
+        <item>Quello che resta conta più di quello che versi.</item>
+        <item>Riempi il bicchiere piccolo. Ciò che resta nel grande va nella barra.</item>
+    </string-array>
+    <string-array name="hints_98">
+        <item>È già premuto.</item>
+        <item>Tira il pulsante verso l’alto, poi premi.</item>
+    </string-array>
+    <string-array name="hints_99">
+        <item>Bloccata. Ti è già successo altrove.</item>
+        <item>Hai provato a uscire e poi rientrare?</item>
+    </string-array>
+    <string-array name="hints_100">
+        <item>Sai già tutto.</item>
+        <item>Rifai il gesto di allora.</item>
+    </string-array>
 </resources>

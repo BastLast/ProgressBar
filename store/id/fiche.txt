@@ -1,12 +1,12 @@
 Progressbar
 ---
-Satu bilah, 60 cara mengisinya: teka-teki yang dipecahkan dengan tangan.
+Satu bilah, 100 cara mengisinya: teka-teki yang dipecahkan dengan tangan.
 ---
 Sebuah bilah untuk diisi. Itu saja. Tapi cara mengisinya berbeda di setiap level, dan tidak ada yang memberi tahu caranya.
 
 Tentu kamu harus menekan. Tapi juga mengguncang, memiringkan, membalik, mematikan, mencolokkan, mengarahkan… atau tidak melakukan apa-apa. Ponselmu adalah pengendalinya.
 
-• 60 level, masing-masing dengan idenya sendiri
+• 100 level, masing-masing dengan idenya sendiri
 • Teka-teki dengan kompas, giroskop, cahaya, atau baterai
 • Petunjuk saat kamu buntu, dan token untuk melewati level
 • Semua level favoritmu bisa dimainkan lagi

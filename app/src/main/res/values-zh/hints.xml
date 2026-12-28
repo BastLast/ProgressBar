@@ -97,4 +97,164 @@
         <item>猫是挪不动的。</item>
         <item>在远一点的地方晃动手指，它会过来抓。</item>
     </string-array>
+    <string-array name="hints_39">
+        <item>它会自己卷回去。</item>
+        <item>按下刹车，再把卷尺拉到头。</item>
+    </string-array>
+    <string-array name="hints_40">
+        <item>总是另一队走得更快。</item>
+        <item>推下面那一队。</item>
+    </string-array>
+    <string-array name="hints_45">
+        <item>一根手指就够了，只要不抬起来。</item>
+        <item>从琴键的一头一口气滑到另一头。</item>
+    </string-array>
+    <string-array name="hints_47">
+        <item>也要留意它的邻居。</item>
+        <item>点那个正在跳动的格子。</item>
+    </string-array>
+    <string-array name="hints_48">
+        <item>下面藏着东西。</item>
+        <item>用手指从一头刮到另一头。</item>
+    </string-array>
+    <string-array name="hints_49">
+        <item>这可不太安全。</item>
+        <item>再长一点，加上字母、数字和符号。</item>
+    </string-array>
+    <string-array name="hints_51">
+        <item>进度条去哪儿了？</item>
+        <item>自己画一条：从一个点到另一个点，手指别抬起来。</item>
+    </string-array>
+    <string-array name="hints_55">
+        <item>退后一步看看。</item>
+        <item>用两根手指在屏幕上捏合，就像看地图那样。</item>
+    </string-array>
+    <string-array name="hints_56">
+        <item>等它平静下来。</item>
+        <item>一直按住，等不再爆开时松手。</item>
+    </string-array>
+    <string-array name="hints_57">
+        <item>它不喜欢被催。</item>
+        <item>非常慢地拖动它。</item>
+    </string-array>
+    <string-array name="hints_59">
+        <item>它们怕你的手指。</item>
+        <item>别碰到它们，把它们赶进围栏。</item>
+    </string-array>
+    <string-array name="hints_64">
+        <item>好长啊。你平时会怎么做？</item>
+        <item>快速点两下屏幕右侧。</item>
+    </string-array>
+    <string-array name="hints_66">
+        <item>骰子有六个面。你的手机也是。</item>
+        <item>把每一面都转一遍，屏幕朝下也算。</item>
+    </string-array>
+    <string-array name="hints_67">
+        <item>慢慢来反而更疼。</item>
+        <item>一口气撕下来。</item>
+    </string-array>
+    <string-array name="hints_68">
+        <item>还剩一个。</item>
+        <item>看看那个数字：里面藏着一个泡泡。</item>
+    </string-array>
+    <string-array name="hints_70">
+        <item>正是你要的那一块。</item>
+        <item>点一下让它竖起来，再滑进空的那一列。</item>
+    </string-array>
+    <string-array name="hints_73">
+        <item>你玩得太好了。</item>
+        <item>故意犯错：一直按同一个按钮。</item>
+    </string-array>
+    <string-array name="hints_74">
+        <item>更高的地方有东西。</item>
+        <item>把手机举向天花板，然后按下按钮。</item>
+    </string-array>
+    <string-array name="hints_75">
+        <item>结束了？所有进度条真的都满了吗？</item>
+        <item>点那根没满的进度条。</item>
+    </string-array>
+    <string-array name="hints_76">
+        <item>这把锁你看仔细了吗？</item>
+        <item>它没锁上：拉一下锁梁。</item>
+    </string-array>
+    <string-array name="hints_77">
+        <item>这里有个按钮，只是你看不见。</item>
+        <item>移动手指：跳得越快，离得越近。</item>
+    </string-array>
+    <string-array name="hints_78">
+        <item>水会流到哪儿去？</item>
+        <item>先石头，后水。</item>
+    </string-array>
+    <string-array name="hints_79">
+        <item>它很有弹性。</item>
+        <item>把进度条尽量往下拉，然后松手。</item>
+    </string-array>
+    <string-array name="hints_80">
+        <item>换个角度看看。</item>
+        <item>慢慢倾斜手机，直到碎片连成一线。</item>
+    </string-array>
+    <string-array name="hints_82">
+        <item>它不是小，是远。</item>
+        <item>沿着路把它滑向你自己。</item>
+    </string-array>
+    <string-array name="hints_83">
+        <item>按钮不在游戏里。</item>
+        <item>在主屏幕上长按这个游戏的图标。</item>
+    </string-array>
+    <string-array name="hints_84">
+        <item>求助并不丢人。</item>
+        <item>再来！再按一次“？”。</item>
+    </string-array>
+    <string-array name="hints_86">
+        <item>底下还剩一点。</item>
+        <item>把手机上下颠倒，然后拍一拍。</item>
+    </string-array>
+    <string-array name="hints_87">
+        <item>满是满了，就是太细。</item>
+        <item>把进度条往下拉，直到填满屏幕。</item>
+    </string-array>
+    <string-array name="hints_88">
+        <item>照这个速度，你明天才能到。</item>
+        <item>把 8 放倒，然后按下。</item>
+    </string-array>
+    <string-array name="hints_89">
+        <item>用手去听。</item>
+        <item>像转方向盘一样转动手机。咔哒一响，就换方向。</item>
+    </string-array>
+    <string-array name="hints_90">
+        <item>这边走不通。另一边呢？</item>
+        <item>向左滑动。</item>
+    </string-array>
+    <string-array name="hints_92">
+        <item>它从不减速。</item>
+        <item>在心里数数：墙后和墙前花的时间一样长。</item>
+    </string-array>
+    <string-array name="hints_93">
+        <item>有人比你先来过。</item>
+        <item>顺着指印一笔画完。</item>
+    </string-array>
+    <string-array name="hints_94">
+        <item>光不会照出一切。</item>
+        <item>关掉灯，再点发光的东西。</item>
+    </string-array>
+    <string-array name="hints_95">
+        <item>世上有两种人。</item>
+        <item>从牙膏管的底部一直挤到盖子。</item>
+    </string-array>
+    <string-array name="hints_96">
+        <item>剩下的比倒出的更重要。</item>
+        <item>倒满小杯，大杯里剩下的倒进进度条。</item>
+    </string-array>
+    <string-array name="hints_98">
+        <item>它已经按下去了。</item>
+        <item>把按钮往上拉，然后按下。</item>
+    </string-array>
+    <string-array name="hints_99">
+        <item>卡住了。这种事你在别处也遇到过。</item>
+        <item>试过先退出，再回来吗？</item>
+    </string-array>
+    <string-array name="hints_100">
+        <item>你早就全会了。</item>
+        <item>重复当初的那个动作。</item>
+    </string-array>
 </resources>

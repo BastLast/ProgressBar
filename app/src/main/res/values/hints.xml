@@ -106,7 +106,7 @@
         <item>Push the queue at the bottom.</item>
     </string-array>
     <string-array name="hints_45">
-        <item>One finger is enough, if it never leaves the screen.</item>
+        <item>One finger is enough, as long as it never leaves the screen.</item>
         <item>Slide from one end of the keyboard to the other in one go.</item>
     </string-array>
     <string-array name="hints_47">
@@ -118,7 +118,7 @@
         <item>Scratch with your finger, from one end to the other.</item>
     </string-array>
     <string-array name="hints_49">
-        <item>Not very strong, that.</item>
+        <item>Not very strong, is it?</item>
         <item>Longer, with letters, digits and signs.</item>
     </string-array>
     <string-array name="hints_51">
@@ -131,7 +131,7 @@
     </string-array>
     <string-array name="hints_56">
         <item>Wait for it to calm down.</item>
-        <item>Keep pressing, and let go when nothing pops any more.</item>
+        <item>Keep pressing, and let go once the popping stops.</item>
     </string-array>
     <string-array name="hints_57">
         <item>It does not like to be rushed.</item>
@@ -142,15 +142,15 @@
         <item>Push them towards the pen, without touching them.</item>
     </string-array>
     <string-array name="hints_64">
-        <item>It is long. How do you usually do?</item>
-        <item>Double tap the right side of the screen, quickly.</item>
+        <item>This is long. What do you usually do?</item>
+        <item>Quickly double-tap the right side of the screen.</item>
     </string-array>
     <string-array name="hints_66">
         <item>A die has six faces. So does your phone.</item>
-        <item>Turn it on every side, even with the screen facing the ground.</item>
+        <item>Turn it onto every side, even with the screen facing the ground.</item>
     </string-array>
     <string-array name="hints_67">
-        <item>Slowly, it hurts even more.</item>
+        <item>Going slowly hurts even more.</item>
         <item>Tear it off in one go.</item>
     </string-array>
     <string-array name="hints_68">
@@ -170,7 +170,7 @@
         <item>Raise the phone towards the ceiling, then press the button.</item>
     </string-array>
     <string-array name="hints_75">
-        <item>Over? Are all the bars really full?</item>
+        <item>The end? Are all the bars really full?</item>
         <item>Touch the bar that is not full.</item>
     </string-array>
     <string-array name="hints_76">
@@ -199,11 +199,11 @@
     </string-array>
     <string-array name="hints_83">
         <item>The button is not in the game.</item>
-        <item>Long press the icon of the game, on the home screen.</item>
+        <item>Long-press the icon of the game, on the home screen.</item>
     </string-array>
     <string-array name="hints_84">
         <item>There is no shame in asking for help.</item>
-        <item>Again! Press the “?” again.</item>
+        <item>More! Press the “?” again.</item>
     </string-array>
     <string-array name="hints_86">
         <item>There is some left at the bottom.</item>
@@ -219,10 +219,10 @@
     </string-array>
     <string-array name="hints_89">
         <item>Listen with your hands.</item>
-        <item>Turn the phone like a wheel. When it clicks, change direction.</item>
+        <item>Turn the phone like a steering wheel. When it clicks, change direction.</item>
     </string-array>
     <string-array name="hints_90">
-        <item>It does not go through there. What about there?</item>
+        <item>No way through on this side. And on the other?</item>
         <item>Swipe to the left.</item>
     </string-array>
     <string-array name="hints_92">
@@ -250,11 +250,11 @@
         <item>Pull the button up, then press.</item>
     </string-array>
     <string-array name="hints_99">
-        <item>Stuck. That has happened to you elsewhere.</item>
-        <item>Have you tried leaving, then coming back?</item>
+        <item>Stuck. You have seen that happen elsewhere.</item>
+        <item>Have you tried leaving and coming back?</item>
     </string-array>
     <string-array name="hints_100">
         <item>You already know it all.</item>
-        <item>Make the move you once made.</item>
+        <item>Make the same move as back then.</item>
     </string-array>
 </resources>
