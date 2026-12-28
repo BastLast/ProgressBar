@@ -1,0 +1,35 @@
+ProgressBar is a puzzle game: 60 levels, each with a bar to fill in a different way. No account, no purchase, no ads, no permission asked. Landscape only.
+
+HOW TO MOVE ON
+- Levels open one after the other. After 30 seconds a "?" appears at the top right: it gives a hint, then "Skip this level" for a token.
+- You start with 1 token. Settings > Secret code > fzbyeifea gives 1 more. Winning a skipped level later gives its token back.
+- With no token left, a level can be skipped for free after 20 minutes on it.
+- So here is every solution, in order. (S) needs a real device: sensors, buttons or battery.
+
+1 Press. 2 Left, right, in turn. 3 Press only when the button is lit. 4 Swipe right. 5 Press fast.
+6 (S) Switch the device to Dark Mode; if already dark, to Light.
+7 Reach exactly 100 with 58, 29, 42 (58+42). 8 Slide, let go where the bar is full. 9 Catch the button.
+10 Swipe right, left, in turn. 11 (S) Shake. 12 Press the number itself, repeatedly.
+13 Drag the button into the hole. 14 (S) Volume up to the maximum; if already there, lower it first. 15 (S) Stand the device up in portrait.
+16 Tap each digit until the bar grows most. 17 Hold the button. 18 (S) Screen brightness up; if at maximum, lower it first.
+19 Touch nothing. 20 (S) Point the top of the screen north; if already north, south.
+21 Right once, left twice, repeat. 22 Drag the end of the bar back to the left. 23 Hold both buttons.
+24 Repeat the sequence, 3 times. 25 (S) Lay the device flat, screen up. 26 Spread two fingers.
+27 (S) Plug the charger in, then unplug it. 28 Swipe down from the top edge.
+29 (S) Wave a hand over the screen, or wipe the screen with it. 30 Pull the umbrella up.
+31 Copy the block, paste it in the frame, repeatedly. 32 Press above the reflection, 3 times.
+33 (S) Lay the device face down. 34 Swipe from the left edge, several times. 35 Hold a finger on each hole.
+36 Pull an end of the lace. 37 (S) Lay it on a table, spin it one full turn clockwise.
+38 Peel the sheet from the curled corner. 39 Always press the same button. 40 Carry the number to the other end.
+41 Press when the seconds reach 00. 42 Push the plug in, flip it with a tap, try again, twice.
+43 Lock the device for 5 seconds, then come back. 44 (S) Rock it slowly from side to side.
+45 The code is 45. 46 (S) Tilt to roll the marble into the camera cut-out, or the drawn lens, twice.
+47 Slice the bar with a finger where the filled part ends. 48 (S) Knock 3 times on the back.
+49 Set the clock to the current time. 50 (S) Turn it upside down and wait.
+51 (S) Repeat the vibrations, short or long presses. The button also blinks on iPad, or after a hint.
+52 (S) Hold the device firmly and lower it quickly, a few times. Never throw or drop it.
+53 Slide to move the arrow, tap to click. 54 Drag both zeros to the right of the 1.
+55 Wiggle a finger away from the cat. 56 Swap the two digits. 57 Swipe left.
+58 (S) Hold the device to your ear. 59 Move while the eye is shut, freeze when it opens. 60 Throw the ball into the zero, 3 times.
+
+GAME CENTER is optional and off: nothing of GameKit starts until the player taps the card in the menu or the switch in Settings.

@@ -1,5 +1,6 @@
-6 nouveaux niveaux, 36 au total !
-• Un style modernisé, et trois looks au choix dans les réglages
-• Le jeu parle maintenant 14 langues
-• De petites animations un peu partout
-Si vous aviez tout fini, le jeu reprend au niveau 31.
+60 niveaux, et on a tout mélangé !
+• 24 nouveaux niveaux, et les anciens bien remaniés
+• On vous le dit franchement : votre progression repart de zéro. Pour se faire pardonner, on vous offre un jeton de plus pour passer un niveau
+• Un jeton utilisé vous est rendu si vous revenez gagner le niveau
+• Du son
+• Des succès Google Play Games, facultatifs et éteints au départ

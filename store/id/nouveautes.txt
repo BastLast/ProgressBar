@@ -1,5 +1,6 @@
-6 level baru, total 36!
-• Tampilan baru dan tiga gaya yang bisa dipilih di setelan
-• Kini dalam bahasa Indonesia dan 13 bahasa lain
-• Animasi kecil di seluruh permainan
-Kalau sudah tamat, permainan berlanjut di level 31.
+60 level, dan semuanya kami rombak!
+• 24 level baru, dan yang lama banyak berubah
+• Terus terang: progresmu dimulai lagi dari nol. Sebagai permintaan maaf, kamu dapat satu token lagi untuk melewati level
+• Token yang dipakai kembali jika kamu datang lagi dan memenangkan level itu
+• Suara
+• Pencapaian Google Play Game, opsional dan awalnya mati

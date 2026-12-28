@@ -1,17 +1,17 @@
 Progressbar
 ---
-Eén balk, 36 manieren om hem te vullen: een puzzelspel om aan te pakken.
+Eén balk, 60 manieren om hem te vullen: een puzzelspel om aan te pakken.
 ---
 Een balk om te vullen. Dat is alles. Alleen vult hij zich in elk level anders, en niemand vertelt je hoe.
 
 Je moet drukken, natuurlijk. Maar ook schudden, kantelen, omdraaien, uitzetten, inpluggen, richten… of helemaal niets doen. Je telefoon is de controller.
 
-• 36 levels, elk met een eigen idee
+• 60 levels, elk met een eigen idee
 • Puzzels met het kompas, de gyroscoop, het licht of de batterij
-• Een hint als je vastzit, en de mogelijkheid om een level over te slaan
+• Hints als je vastzit, en munten om een level over te slaan
 • Al je favoriete levels opnieuw spelen
 • Drie grafische stijlen om uit te kiezen
-• Geen account, geen verbinding, geen toestemmingen en geen gegevensverzameling
+• Geen account, geen verbinding en geen toestemmingen. Er wordt niets verstuurd zolang je de prestaties van Google Play Games niet aanzet: ze zijn optioneel en staan in het begin uit
 
 Mist je telefoon een sensor, dan wordt het bijbehorende level overgeslagen.
 
