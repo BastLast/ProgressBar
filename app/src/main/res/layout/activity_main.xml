@@ -41,6 +41,7 @@
 
         <Button
             style="@style/Key"
+            android:id="@+id/choose"
             android:onClick="chooseLevel"
             android:text="@string/levels" />
 

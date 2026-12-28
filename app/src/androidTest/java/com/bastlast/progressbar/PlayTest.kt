@@ -352,4 +352,21 @@ class PlayTest : Player() {
         Tokens.startOver(context)
         assertEquals("only once", 2, Tokens.left(context))
     }
+
+    @Test fun theListOfLevelsStartsAtTheFirstOne() {
+        reach(LEVELS[0])
+        val menu = open(Intent(context, MainActivity::class.java))
+        assertTrue("nothing to choose from yet", !onScreen { menu.findViewById<View>(R.id.choose).isEnabled })
+        reach(LEVELS[1])
+        onScreen { menu.recreate() }
+        rest(800)
+        assertTrue(onScreenNow { it.findViewById<View>(R.id.choose).isEnabled })
+        val list = open(Intent(context, LevelChoice::class.java))
+        assertTrue("1 is in sight", onScreen { list.findViewById<ViewGroup>(R.id.levels).getChildAt(0).getGlobalVisibleRect(android.graphics.Rect()) })
+        reach(LEVELS[80])
+        val further = open(Intent(context, LevelChoice::class.java))
+        assertTrue("81 too, once there", onScreen { further.findViewById<ViewGroup>(R.id.levels).getChildAt(80).getGlobalVisibleRect(android.graphics.Rect()) })
+    }
+
+    private fun onScreenNow(read: (Activity) -> Boolean) = shown()!!.let { onScreen { read(it) } }
 }

@@ -19,19 +19,28 @@ class MainActivity : Screen(R.layout.activity_main) {
         if (savedInstanceState != null) {
             return
         }
+        dimTheChoice()
         (findViewById<ViewGroup>(R.id.buttons).children + findViewById<View>(R.id.cards)).forEachIndexed { index, view ->
+            val shown = view.alpha
             view.alpha = 0f
             view.translationY = RISE_PX
-            view.animate().alpha(1f).translationY(0f).setStartDelay(index * CASCADE_MS).duration = RISE_MS
+            view.animate().alpha(shown).translationY(0f).setStartDelay(index * CASCADE_MS).duration = RISE_MS
         }
     }
 
     override fun onResume() {
         super.onResume()
+        dimTheChoice()
         val bar = findViewById<ProgressBar>(R.id.game)
         val playable = LEVELS.filter { it.isPlayableOn(this) }
         val won = Progress.won(this).let { won -> playable.count { it.birth in won } }
         ObjectAnimator.ofInt(bar, "progress", 0, bar.max * won / playable.size).setDuration(FILLING_MS).start()
+    }
+
+    /** Nothing to choose from before a first level is behind: every number would be dim. */
+    private fun dimTheChoice() = findViewById<View>(R.id.choose).run {
+        isEnabled = Progress.won(context).isNotEmpty() || Progress.skipped(context).isNotEmpty()
+        alpha = if (isEnabled) 1f else DIM
     }
 
     /** Players who were further than the first levels when this came are told here. */
@@ -70,6 +79,7 @@ class MainActivity : Screen(R.layout.activity_main) {
         const val RISE_PX = 36f
         const val RISE_MS = 280L
         const val CASCADE_MS = 70L
+        const val DIM = 0.3f
         const val VEIL = 0x99000000.toInt()
     }
 }

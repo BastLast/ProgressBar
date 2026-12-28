@@ -3,7 +3,9 @@ package com.bastlast.progressbar
 import android.content.Intent
 import android.os.Bundle
 import android.widget.GridLayout
+import android.widget.ScrollView
 import android.widget.TextView
+import androidx.core.view.doOnLayout
 import com.bastlast.progressbar.levels.LEVELS
 import com.bastlast.progressbar.levels.birth
 
@@ -38,6 +40,9 @@ class LevelChoice : Screen(R.layout.activity_level_choice) {
                 setOnClickListener { startActivity(Intent(this@LevelChoice, screen)) }
             }
         }
+        // Opens where the player is, with the row above in sight
+        val current = LEVELS.indexOf(Progress.current(this)).coerceAtLeast(0)
+        grid.doOnLayout { (grid.parent as ScrollView).scrollTo(0, grid.getChildAt(current).top - grid.getChildAt(current).height) }
     }
 
     private companion object {
