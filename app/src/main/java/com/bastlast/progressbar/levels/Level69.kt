@@ -11,9 +11,11 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.MotionEvent
+import android.view.ViewGroup
 import android.widget.TextView
 import androidx.annotation.VisibleForTesting
 import androidx.core.content.getSystemService
+import androidx.core.view.descendants
 import com.bastlast.progressbar.Payment
 import com.bastlast.progressbar.Progress
 import com.bastlast.progressbar.R
@@ -56,7 +58,8 @@ class Level69 : Level() {
         super.onCreate(savedInstanceState)
         scene.keepScreenOn = true
         // Written on the dark, whatever the look
-        listOf(R.id.help, R.id.hint).forEach { findViewById<TextView>(it).setTextColor(day) }
+        findViewById<TextView>(R.id.help).setTextColor(day)
+        findViewById<ViewGroup>(R.id.hints).descendants.filterIsInstance<TextView>().forEach { it.setTextColor(day) }
     }
 
     override fun onResume() {

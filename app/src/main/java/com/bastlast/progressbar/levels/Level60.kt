@@ -34,6 +34,7 @@ class Level60 : Level() {
     private var speedY = 0f
     private var turned = 0f
     private var thrown = false
+    private var bounced = false
     private var pull = PULL
     private var sway = 0f
     private val trail = ArrayDeque<Sample>()
@@ -87,6 +88,7 @@ class Level60 : Level() {
         ball = Ball.FLYING
         speedX = sideways
         speedY = downwards
+        bounced = false
         thrown = hypot(sideways, downwards) > A_THROW
     }
 
@@ -132,10 +134,12 @@ class Level60 : Level() {
         if (y > FLOOR - RADIUS) {
             y = FLOOR - RADIUS
             speedY *= -BOUNCE
-            if (abs(speedY) < STILL) {
+            // It bounces once, then comes back without making anyone wait
+            if (abs(speedY) < STILL || bounced) {
                 ball = Ball.ROLLING
                 if (thrown) pull += HELP
             }
+            bounced = true
         }
     }
 
@@ -207,11 +211,11 @@ class Level60 : Level() {
         const val BOUNCE = 0.5f
         const val STILL = 70f
         const val SLICES = 4
-        const val ROLL = 420f
+        const val ROLL = 640f
         const val DEGREES = 57.3f
 
         /** How near the middle of the zero the ball is caught, and what a miss adds to it. */
-        const val PULL = 36f
-        const val HELP = 10f
+        const val PULL = 40f
+        const val HELP = 14f
     }
 }
