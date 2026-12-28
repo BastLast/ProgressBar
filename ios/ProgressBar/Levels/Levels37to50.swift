@@ -70,25 +70,87 @@ final class Level38: Level {
     private var peak: Double?
     private var smooth = SIMD3<Double>(0, 0.5, 0.87)
     private var nextKnock = 0.8
-    private let door = Shape(), handle = Shape()
+    private let door = Shape(), handle = Shape(), strokes = Shape()
+    /// How much the handle still turns, and the strokes around the screen still call; from 1 to 0.
+    private var turn: CGFloat = 0, call: CGFloat = 0
     private var lastTouch = -1.0
     override var usesMotion: Bool { true }
 
+    /// Room for a whole door above the bar, with the number on it.
     override func build() {
-        let top: CGFloat = 14, high = barY - 34, wide: CGFloat = 176
+        bar.center.y = (H * 0.82).rounded()
+        let floor = bar.center.y - 18, top: CGFloat = 32, high = floor - top, half = (high * 0.29).rounded()
+        // The frame and the sill stay, the door shakes in them
+        let frame = Shape(stroke: paint.line, width: 3), sill = Shape(stroke: paint.ink, width: 3)
+        frame.draw { path in
+            path.move(to: CGPoint(x: -half - 9, y: floor))
+            path.addLine(to: CGPoint(x: -half - 9, y: top - 1))
+            path.addQuadCurve(to: CGPoint(x: -half - 1, y: top - 9), controlPoint: CGPoint(x: -half - 9, y: top - 9))
+            path.addLine(to: CGPoint(x: half + 1, y: top - 9))
+            path.addQuadCurve(to: CGPoint(x: half + 9, y: top - 1), controlPoint: CGPoint(x: half + 9, y: top - 9))
+            path.addLine(to: CGPoint(x: half + 9, y: floor))
+        }
+        sill.draw { path in
+            path.move(to: CGPoint(x: -half - 26, y: floor))
+            path.addLine(to: CGPoint(x: half + 26, y: floor))
+        }
         door.shape.strokeColor = paint.ink.cgColor
         door.shape.fillColor = nil
-        door.shape.lineWidth = 5
-        door.draw { $0.append(UIBezierPath(roundedRect: CGRect(x: -wide / 2, y: top, width: wide, height: high), cornerRadius: 8)) }
+        door.shape.lineWidth = 3
+        door.draw { $0.append(UIBezierPath(roundedRect: CGRect(x: -half, y: top, width: half * 2, height: high - 4), cornerRadius: 4)) }
+        let panels = Shape(stroke: paint.ink, width: 2)
+        panels.draw { path in
+            for (from, to) in [(top + 14, top + high * 0.4), (top + high * 0.55, floor - 18)] {
+                path.append(UIBezierPath(roundedRect: CGRect(x: 14 - half, y: from, width: half * 2 - 28, height: to - from), cornerRadius: 4))
+            }
+        }
+        door.addSubview(panels)
+        // It turns around its knob
         handle.shape.fillColor = paint.fill.cgColor
-        handle.draw { $0.append(UIBezierPath(ovalIn: CGRect(x: wide / 2 - 26, y: top + high / 2 - 7, width: 14, height: 14))) }
-        add(door, W / 2, 0)
-        add(handle, W / 2, 0)
-        number.font = Fonts.heavy(80)
-        number.fit().at(W / 2 - 10, top + high / 2)
+        handle.draw { path in
+            path.append(UIBezierPath(ovalIn: CGRect(x: -6, y: -6, width: 12, height: 12)))
+            path.append(UIBezierPath(roundedRect: CGRect(x: -24, y: -3.5, width: 26, height: 7), cornerRadius: 3.5))
+        }
+        strokes.shape.strokeColor = paint.ink.cgColor
+        strokes.shape.lineWidth = 4
+        for view in [frame, sill, door] { add(view, W / 2, 0) }
+        add(handle, W / 2 + half - 14, top + high * 0.475)
+        add(strokes, 0, 0)
+        number.font = Fonts.heavy(60)
+        number.fit().at(W / 2, top + 7 + high * 0.2)
+        bringSubviewToFront(number)
+    }
+
+    private func rattle() { for view in [door, handle, number] as [UIView] { view.shakeSideways(5) } }
+
+    /// Small strokes all around the screen: it comes from behind it.
+    private func drawStrokes() {
+        strokes.alpha = call
+        guard call > 0 else { return }
+        let long = 10 + 8 * abs(sin(call * 9)), gap: CGFloat = 8
+        strokes.draw { path in
+            func line(_ x: CGFloat, _ y: CGFloat, _ dx: CGFloat, _ dy: CGFloat) {
+                path.move(to: CGPoint(x: x, y: y))
+                path.addLine(to: CGPoint(x: x + dx * long, y: y + dy * long))
+            }
+            for index in 1...9 {
+                let x = self.W * CGFloat(index) / 10
+                line(x, gap, 0, 1)
+                line(x, self.H - gap, 0, -1)
+            }
+            for index in 1...4 {
+                let y = self.H * CGFloat(index) / 5
+                line(gap, y, 1, 0)
+                line(self.W - gap, y, -1, 0)
+            }
+        }
     }
 
     override func tick(_ dt: Double) {
+        turn = max(0, turn - CGFloat(dt) / 0.5)
+        handle.transform = .init(rotationAngle: sin(turn * 12) * turn * 0.49)
+        call = max(0, call - CGFloat(dt) / 1.2)
+        drawStrokes()
         guard time >= nextKnock else { return }
         nextKnock = time + Level38.period
         for index in 0..<3 {
@@ -96,7 +158,7 @@ final class Level38: Level {
                 self.quiet = self.time + 0.15
                 self.tap(.rigid)
                 Sounds.shared.play(.knock)
-                for view in [self.door, self.handle, self.number] as [UIView] { view.shakeSideways(5) }
+                self.rattle()
             }
         }
         quiet = time + 0.8
@@ -105,18 +167,8 @@ final class Level38: Level {
     /// A knock on the glass moves the handle, and shows where knocking would count.
     override func touched(_ p: CGPoint) {
         lastTouch = time
-        handle.hop(6, 0.25)
-        let lines = Shape(stroke: paint.ink, width: 4)
-        lines.draw { path in
-            for (x, side) in [(CGFloat(14), CGFloat(1)), (self.W - 14, -1)] {
-                for y in [-26, 0, 26] as [CGFloat] {
-                    path.move(to: CGPoint(x: x, y: self.H / 2 + y))
-                    path.addLine(to: CGPoint(x: x + 16 * side, y: self.H / 2 + y * 1.5))
-                }
-            }
-        }
-        add(lines, 0, 0)
-        UIView.animate(withDuration: 0.6, animations: { lines.alpha = 0 }, completion: { _ in lines.removeFromSuperview() })
+        turn = 1
+        call = 1
     }
 
     override func moved(_ motion: Motion, _ dt: Double) {
@@ -131,6 +183,7 @@ final class Level38: Level {
             // A knock is brief; anything longer is the hand moving
             guard time - start < 0.09, time - (knocks.last ?? -1) > 0.1 else { return }
             knocks = knocks.filter { time - $0 < 2.2 } + [time]
+            rattle()
             nextKnock = max(nextKnock, time + 1.4)
             filled = Double(knocks.count) * 34
         }
@@ -259,7 +312,7 @@ final class Level43: Level {
     private var fill: CGFloat = 0, end: CGFloat = 0
     private var from: CGPoint?
     private var isBusy = false, cuts = 0
-    private let track = UIView(), inner = UIView()
+    private let track = UIView(), inner = UIView(), scissors = UIView(), blades = [Shape(), Shape()]
     private var falling: [(view: UIView, speed: CGFloat)] = []
     override var overflow: CGRect { track.frame }
 
@@ -275,8 +328,41 @@ final class Level43: Level {
         track.addSubview(inner)
         addSubview(track)
         lay(0)
-        let sign = add(symbol("scissors", 44, paint.fill), W / 2, below)
-        idle(sign) { .init(translationX: CGFloat(sin($0 * 1.6)) * 60, y: 0) }
+        drawScissors()
+        // They come and go under the bar, snipping
+        scissors.transform = .init(scaleX: 1.2, y: 1.2)
+        idle(add(scissors, W / 2, below + 8)) { .init(translationX: CGFloat(sin($0 * 1.1)) * 90, y: 0).scaledBy(x: 1.2, y: 1.2) }
+        snip()
+    }
+
+    /// Two halves turning around their screw, each with its blade, its shank and its ring.
+    private func drawScissors() {
+        for (blade, side) in zip(blades, [-1, 1] as [CGFloat]) {
+            blade.shape.fillColor = paint.ink.cgColor
+            blade.draw { path in
+                path.move(to: CGPoint(x: -side * 5, y: 6))
+                path.addLine(to: CGPoint(x: side * 4, y: 4))
+                path.addQuadCurve(to: CGPoint(x: -side, y: -48), controlPoint: CGPoint(x: side * 6, y: -26))
+                path.close()
+            }
+            let ring = Shape(stroke: paint.ink, width: 5)
+            ring.draw { path in
+                path.move(to: .zero)
+                path.addLine(to: CGPoint(x: -side * 5, y: 22))
+                path.append(UIBezierPath(ovalIn: CGRect(x: -side * 9 - 10, y: 20, width: 20, height: 26)))
+            }
+            blade.addSubview(ring)
+            scissors.addSubview(blade)
+        }
+        let screw = Shape(fill: paint.ground)
+        screw.draw { $0.append(UIBezierPath(ovalIn: CGRect(x: -2.5, y: -2.5, width: 5, height: 5))) }
+        scissors.addSubview(screw)
+    }
+
+    private func snip() {
+        let open = CGFloat(8 + 14 * abs(sin(time * 3.2))) * .pi / 180
+        blades[0].transform = .init(rotationAngle: -open)
+        blades[1].transform = .init(rotationAngle: open)
     }
 
     private func lay(_ push: CGFloat) {
@@ -285,6 +371,7 @@ final class Level43: Level {
     }
 
     override func tick(_ dt: Double) {
+        snip()
         if !isBusy { lay(CGFloat(max(0, sin(time * 4))) * 9) }
         for index in falling.indices {
             falling[index].speed += 1500 * CGFloat(dt)
@@ -411,53 +498,103 @@ final class Level44: Level {
 /// The bar has to fall asleep: rock it slowly, from one side to the other, and never shake it.
 final class Level46: Level {
     private var side = 0, turnedAt = 0.0, awake = 0.0
-    private let cradle = Shape(), eyes = Shape()
+    private let cradle = UIView()
+    private var eyes: [(pupil: Shape, lid: Shape, lashes: [Shape])] = []
+    /// How open the eyes are, from 0 to 1.
+    private var open: CGFloat = 0.5
     private var tilt = 0.0
     override var usesMotion: Bool { true }
 
     override func build() {
-        cradle.shape.strokeColor = paint.ink.cgColor
-        cradle.shape.fillColor = nil
-        cradle.shape.lineWidth = 6
-        cradle.draw { path in
-            path.move(to: CGPoint(x: -90, y: -32))
-            path.addCurve(to: CGPoint(x: 90, y: -32), controlPoint1: CGPoint(x: -80, y: 48), controlPoint2: CGPoint(x: 80, y: 48))
-            path.close()
-            path.move(to: CGPoint(x: -100, y: 34))
-            path.addQuadCurve(to: CGPoint(x: 100, y: 34), controlPoint: CGPoint(x: 0, y: 72))
-            path.move(to: CGPoint(x: -52, y: 20))
-            path.addLine(to: CGPoint(x: -62, y: 46))
-            path.move(to: CGPoint(x: 52, y: 20))
-            path.addLine(to: CGPoint(x: 62, y: 46))
-        }
-        add(cradle, W / 2, below - 6)
-        eyes.shape.strokeColor = paint.fill.cgColor
-        eyes.shape.fillColor = nil
-        eyes.shape.lineWidth = 5
-        add(eyes, W / 2, below - 6)
+        for side in [-1, 1] as [CGFloat] { addEye(number.bounds.midX + side * 27, number.bounds.midY - 28) }
         look()
-        idle(cradle) { .init(rotationAngle: CGFloat(sin($0 * 2 * .pi / 2.6)) * 0.16) }
-        idle(eyes) { .init(rotationAngle: CGFloat(sin($0 * 2 * .pi / 2.6)) * 0.16) }
+        drawCradle()
+        cradle.transform = .init(scaleX: 1.2, y: 1.2)
+        add(cradle, W / 2, below + 66)
+        // It rolls on its curved foot, which is part of a circle
+        idle(cradle) {
+            let lean = CGFloat(sin($0 * 2 * .pi / 2.6)) * 0.19, radius: CGFloat = 150 * 1.2
+            return .init(translationX: lean * radius, y: -radius).rotated(by: lean).translatedBy(x: 0, y: radius).scaledBy(x: 1.2, y: 1.2)
+        }
     }
 
-    /// Half shut while it is being rocked, wide open once shaken.
-    private func look() {
-        eyes.draw { path in
-            for x in [-24, 24] as [CGFloat] {
-                if self.awake > 0 {
-                    path.append(UIBezierPath(ovalIn: CGRect(x: x - 10, y: -22, width: 20, height: 20)))
-                } else {
-                    path.move(to: CGPoint(x: x - 11, y: -12))
-                    path.addQuadCurve(to: CGPoint(x: x + 11, y: -12), controlPoint: CGPoint(x: x, y: 2))
+    /// The eyes belong to the number, over the top of its digits.
+    private func addEye(_ x: CGFloat, _ y: CGFloat) {
+        let white = Shape(fill: paint.ground), pupil = Shape(fill: paint.ink), lid = Shape(stroke: paint.ink, width: 3)
+        white.draw { $0.append(UIBezierPath(ovalIn: CGRect(x: -22, y: -22, width: 44, height: 44))) }
+        // Edged with the ground, to stand out from the digits
+        let lashes = [Shape(stroke: paint.ground, width: 8), Shape(stroke: paint.ink, width: 2.5)]
+        for lash in lashes {
+            lash.draw { path in
+                for side in [-1, 0, 1] as [CGFloat] {
+                    path.move(to: CGPoint(x: side * 7, y: side == 0 ? 18 : 16.5))
+                    path.addLine(to: CGPoint(x: side * 11, y: side == 0 ? 26 : 24))
                 }
             }
         }
+        for view in lashes + [pupil, lid] { white.addSubview(view) }
+        number.addSubview(white.at(x, y))
+        eyes.append((pupil, lid, lashes))
     }
 
+    /// Its origin is where its foot touches the floor.
+    private func drawCradle() {
+        let foot = Shape(stroke: paint.ink, width: 4), hood = Shape(fill: paint.ground, stroke: paint.ink, width: 4)
+        let basket = Shape(fill: paint.fill), hem = Shape(stroke: paint.ground, width: 3)
+        foot.draw { path in
+            path.append(UIBezierPath(arcCenter: CGPoint(x: 0, y: -150), radius: 150, startAngle: 64 * .pi / 180, endAngle: 116 * .pi / 180, clockwise: true))
+            for side in [-1, 1] as [CGFloat] {
+                path.move(to: CGPoint(x: side * 34, y: -34))
+                path.addLine(to: CGPoint(x: side * 42, y: -7))
+            }
+        }
+        hood.draw { path in
+            path.move(to: CGPoint(x: -60, y: -66))
+            path.addCurve(to: CGPoint(x: -8, y: -66), controlPoint1: CGPoint(x: -66, y: -112), controlPoint2: CGPoint(x: -18, y: -116))
+            path.close()
+        }
+        basket.draw { path in
+            path.move(to: CGPoint(x: -62, y: -66))
+            path.addLine(to: CGPoint(x: 62, y: -66))
+            path.addCurve(to: CGPoint(x: 0, y: -18), controlPoint1: CGPoint(x: 58, y: -18), controlPoint2: CGPoint(x: 34, y: -18))
+            path.addCurve(to: CGPoint(x: -62, y: -66), controlPoint1: CGPoint(x: -34, y: -18), controlPoint2: CGPoint(x: -58, y: -18))
+            path.close()
+        }
+        hem.draw { path in
+            path.move(to: CGPoint(x: -40, y: -52))
+            path.addLine(to: CGPoint(x: 40, y: -52))
+        }
+        for view in [foot, hood, basket, hem] { cradle.addSubview(view) }
+    }
+
+    /// The lids are as low as it is sleepy; shut, they show their lashes.
+    private func look() {
+        let radius: CGFloat = 18, height = radius * (1 - 2 * open), half = max(0, radius * radius - height * height).squareRoot()
+        for eye in eyes {
+            // What the lid leaves of the pupil
+            let cut = asin(((height - 3) / 8).clamped(-1, 1))
+            eye.pupil.draw { path in
+                path.append(UIBezierPath(arcCenter: CGPoint(x: 0, y: 3), radius: 8, startAngle: cut, endAngle: .pi - cut, clockwise: true))
+                path.close()
+            }
+            eye.pupil.isHidden = height >= 11
+            eye.lid.draw { path in
+                path.append(UIBezierPath(ovalIn: CGRect(x: -radius, y: -radius, width: radius * 2, height: radius * 2)))
+                if self.open < 0.95 {
+                    path.move(to: CGPoint(x: -half, y: height))
+                    path.addLine(to: CGPoint(x: half, y: height))
+                }
+            }
+            for lash in eye.lashes { lash.isHidden = open >= 0.12 }
+        }
+    }
+
+    /// Half shut at first, lower at each swing, wide open once shaken.
     override func tick(_ dt: Double) {
-        guard awake > 0 else { return }
-        awake -= dt
-        if awake <= 0 { look() }
+        awake = max(0, awake - dt)
+        let goal = awake > 0 ? 1 : 0.5 * CGFloat(1 - filled / 100)
+        open += (goal - open) * min(1, CGFloat(dt) * (goal > open ? 20 : 4))
+        look()
     }
 
     override func moved(_ motion: Motion, _ dt: Double) {
@@ -466,7 +603,6 @@ final class Level46: Level {
             if awake <= 0 { filled -= 33; shake() }
             awake = 1.5
             side = 0
-            look()
             return
         }
         tilt += (motion.up.x - tilt) * min(1, dt * 10)
