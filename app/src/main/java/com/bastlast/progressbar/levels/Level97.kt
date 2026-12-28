@@ -11,6 +11,8 @@ import androidx.core.graphics.withRotation
 import androidx.core.graphics.withScale
 import androidx.core.graphics.withTranslation
 import androidx.core.view.doOnLayout
+import com.bastlast.progressbar.Achievement
+import com.bastlast.progressbar.Achievements
 import com.bastlast.progressbar.R
 import kotlin.math.PI
 import kotlin.math.abs
@@ -51,6 +53,9 @@ class Level97 : Level() {
     private var pushing = false
     private var purring = 0f
     private var lastPurr = 0f
+
+    /** Seconds it was stroked while asleep. */
+    private var stroked = 0f
     private var amount = 0f
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -95,6 +100,7 @@ class Level97 : Level() {
         up = (up + (if (awake > 0) seconds else -seconds) / RISING_SECONDS).coerceIn(0f, 1f)
         chase(seconds)
         purr()
+        stroke(seconds)
         val isOnTheBar = abs(y - ON_THE_BAR) < CLEAR && abs(x) < scene.reach + 50
         amount = (amount + seconds * if (isOnTheBar) -60 else 75).coerceIn(0f, FULL.toFloat())
         filled = amount.toInt()
@@ -130,6 +136,16 @@ class Level97 : Level() {
         if (purring > 0 && scene.time - lastPurr > 0.11f) {
             lastPurr = scene.time
             scene.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+        }
+    }
+
+    private fun stroke(seconds: Float) {
+        if (purring == 0f || awake > 0 || up > 0 || stroked >= LONG_STROKED) {
+            return
+        }
+        stroked += seconds
+        if (stroked >= LONG_STROKED) {
+            Achievements.earn(this, Achievement.PURR)
         }
     }
 
@@ -326,6 +342,7 @@ class Level97 : Level() {
         private const val RISING_SECONDS = 0.45f
         private const val CAUGHT = 70f
         private const val FASTEST = 330f
+        private const val LONG_STROKED = 5f
 
         private val NOSE = Path().apply {
             moveTo(-4.5f, 7f)

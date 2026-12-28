@@ -1,0 +1,19 @@
+First Drop | Win a level.
+A Handful | Win 5 levels.
+On the Rise | Win 10 levels.
+A Little Nudge | Read a hint.
+Change of Outfit | Win a level in each of the three styles of the game.
+A Quarter Full | Win 25 levels.
+Half Full | Win 50 levels.
+Full to the Brim | Win every level your phone can play.
+No Safety Net | Win 10 different levels in a row without reading a hint.
+High Wire | Win 25 different levels in a row without reading a hint.
+Against the Clock | Win 10 different levels within ten minutes.
+Stubborn | Win a level after spending ten minutes on it.
+Rematch | Come back and win a level you had left.
+Practice Makes Perfect | Make 100 mistakes.
+Just for Fun | Replay and win 10 levels you had already won.
+Cool Head | The button was tempting.
+Steady Hand | One move was enough.
+Purr | It was no use at all. It was kind.
+In Good Company | It came in handy after all.

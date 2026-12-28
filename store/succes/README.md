@@ -1,0 +1,29 @@
+# Les succès Google Play Games
+
+> Les conditions des quatre succès cachés sont dans `Achievements.kt` et les niveaux 20, 43 et 97.
+
+`python3 store/succes/make.py` refait les trois CSV, les 19 icônes et `succes.zip`. Les textes sont dans `textes/`, une langue par fichier, un succès par ligne, dans l'ordre de `ACHIEVEMENTS`. Pas de virgule : Google la refuse. Pas de guillemet droit non plus, par prudence.
+
+## Dans la Play Console
+
+1. Services de jeux Play → Configuration : ajouter les 13 traductions (de-DE, es-ES, fr-FR, id, it-IT, ja-JP, ko-KR, nl-NL, pl-PL, pt-BR, ru-RU, tr-TR, zh-CN), langue par défaut en-US. Google demande de les ajouter avant l'import.
+2. Succès → Importer des succès → `succes.zip`. La documentation de Google écrit le nom du troisième fichier de deux façons ; si la console le refuse, `python3 store/succes/make.py --csv --help-page` refait le zip avec l'autre.
+3. Vérifier 19 succès, 520 points, 4 cachés, 7 progressifs. **Après publication**, un succès ne se supprime plus et ne change plus de type ni de visibilité.
+4. « Obtenir les ressources » : recopier les 19 identifiants dans `app/src/main/res/values/games-ids.xml`. Un identifiant vide n'est pas envoyé.
+5. Vérifier que l'identifiant Android porte l'empreinte SHA-1 de la clé de **signature d'application** de Google Play, et ajouter les testeurs.
+6. Publier le projet Play Games, puis la version.
+
+## Ce que Google collecte une fois l'interrupteur allumé
+
+D'après [sa page](https://developer.android.com/games/pgs/data-collection), en transit chiffré (HTTPS). Rien tant qu'il est éteint : l'application n'a pas l'autorisation d'aller sur Internet, et la bibliothèque ne démarre pas.
+
+| Google dit | Case proposée dans « Sécurité des données » | Pourquoi |
+|---|---|---|
+| profil de jeu : pseudo, avatar | Informations personnelles → ID utilisateur (et Nom, si le pseudo compte comme tel) | fonctionnement de l'app, gestion du compte |
+| succès obtenus, étapes, activité de jeu | Activité dans l'application → Actions dans l'application | fonctionnement de l'app |
+| statistiques d'usage | Activité dans l'application → Interactions avec l'app | analyse |
+| diagnostics | Infos et performances de l'app → Diagnostics | analyse |
+
+Collecte **facultative** (le joueur l'allume). Suppression : par le joueur, dans son profil Play Jeux ou son compte Google. Google ne donne pas la correspondance avec les cases du formulaire : cette colonne est une proposition à relire. Les succès peuvent être visibles d'autres joueurs, selon le réglage de son profil.
+
+À corriger aussi : la fiche du Play Store (« sans compte, sans connexion et sans collecte de données »), dans les 14 langues, et la politique de confidentialité.
