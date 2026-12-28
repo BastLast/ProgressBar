@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.hardware.Sensor
 import android.hardware.SensorManager
+import android.os.Build
 import android.os.Vibrator
 import androidx.core.content.getSystemService
 import com.bastlast.progressbar.R
@@ -67,6 +68,10 @@ private val NEEDED_SENSORS: Map<Class<out Level>, List<Int>> = mapOf(
 /** Whether this phone has what the level is played with. */
 fun Class<out Level>.isPlayableOn(context: Context): Boolean {
     if (this == Level35::class.java && context.getSystemService<Vibrator>()?.hasVibrator() != true) {
+        return false
+    }
+    // Before Android 11, nothing tells for sure that the player pulled the bars of the system down
+    if (this == Level42::class.java && Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
         return false
     }
     if (this == Level69::class.java && !context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH)) {
