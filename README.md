@@ -40,6 +40,10 @@ La police est [Inter](https://github.com/rsms/inter), sous licence SIL Open Font
 
 `python3 store/source/make.py` redessine les images du Play Store à partir de vrais écrans du jeu (il faut Google Chrome).
 
+## Succès Google Play Games
+
+Le jeu compte les succès sur le téléphone (`Achievements.kt`). La bibliothèque de Google ne démarre que si le joueur l'allume dans les réglages (`GooglePlayGames.kt`) : son démarrage automatique est retiré du manifeste. Une erreur, c'est `shake()`, que `fail()` appelle si la barre n'est pas vide. Import dans la Play Console et données collectées : [store/succes](store/succes/README.md).
+
 ## Ajouter un niveau
 
 1. Une classe `LevelN` dans `levels/`, qui étend `Level`, `SensorLevel` ou `SwipeLevel`. `filled` remplit la barre, 100 fait gagner, `fail()` la vide en la secouant.
