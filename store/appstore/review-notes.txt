@@ -1,7 +1,7 @@
 ProgressBar is a puzzle game: 100 levels, each with a bar to fill its own way. No account, purchase, ads or permission.
 
 MOVING ON
-- Levels open one by one. After 30 s a "?" (top right) gives hints, then "Skip this level" for a token.
+- Levels open one by one. After 90 s a "?" (top right) offers hints, then "Skip this level" for a token.
 - You start with 1 token. Settings > Secret code > fzbyeifea gives 1 more. Winning a skipped level returns its token.
 - Without a token, a level can be skipped for free after 20 minutes on it.
 - Hence every solution. (S) needs a real device.

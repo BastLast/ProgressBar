@@ -180,8 +180,10 @@
 "hint_99_1" = "Bloquée. Cela vous est déjà arrivé ailleurs.";
 "hint_99_2" = "Avez-vous essayé de quitter, puis de revenir ?";
 "hint_9_1" = "Attrapez-le.";
+"hint_sure" = "Un indice ? Déjà ?\nLa barre est un peu déçue.";
+"hint_sure_again" = "Encore un ?\nCelui-ci donne presque la réponse. La barre n’en dira rien à personne.";
+"hint_yes" = "Tant pis, dites";
 "keep_searching" = "Je cherche encore";
-"leave" = "Quitter";
 "levels" = "Niveaux";
 "look" = "Style";
 "look_colour" = "Une couleur par niveau";
@@ -192,7 +194,7 @@
 "play_again" = "Rejouer un niveau";
 "plug" = "Une prise électrique";
 "rate" = "Noter le jeu";
-"rules" = "Remplissez la barre pour passer au niveau suivant. Elle se remplit chaque fois autrement : à vous de trouver comment, avec les doigts ou avec le téléphone.\n\nVous séchez ? Un « ? » apparaît au bout de 30 secondes.";
+"rules" = "Remplissez la barre pour passer au niveau suivant. Elle se remplit chaque fois autrement : à vous de trouver comment, avec les doigts ou avec le téléphone.\n\nVous séchez ? Un « ? » finit par apparaître. Il vous jugera un peu.";
 "same_author" = "Du même créateur";
 "scene101" = "Une bille et un trou de chaque côté d’un miroir";
 "scene102" = "Une palissade devant une barre en tranches, avec une poignée dessous";

@@ -56,7 +56,7 @@ enum Debug {
     static func askForClue(_ game: Game) {
         guard let level = game.screen as? Level else { return }
         level.offerHelp()
-        level.helpSign?.onPress?()
+        level.help()
     }
 
     /// One picture per screen and level, for each look unless one is given.

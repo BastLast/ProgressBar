@@ -24,7 +24,7 @@ xcodebuild test -project ios/ProgressBar.xcodeproj -scheme ProgressBar -destinat
 ## Comment c'est fait
 
 - `Screen` : chaque écran est dessiné sur une toile d'au moins 760 × 400, agrandie à la taille de l'appareil et centrée dans la fenêtre. Utiliser `W`, `H`, `barY`, `below`, jamais la taille de l'écran.
-- `Level` : la barre, les indices, « Passer », la question « Hé, ça coince ? ». Un niveau remplit `build()` et `tick()`.
+- `Level` : la barre, les indices, « Passer », la question avant chaque indice (au bout de 90 secondes), « Hé, ça coince ? ». Un niveau remplit `build()` et `tick()`.
 - `Paint` : ne jamais écrire une couleur en dur, prendre celles du style.
 - `Sensors` : tout ce que le jeu sent de l'appareil.
 - `Progress` : la sauvegarde, par numéro de naissance. Le compte des jetons se déduit : 1, plus 1 avec le code, moins ceux qui sont prêtés.
@@ -71,7 +71,7 @@ Même ordre et mêmes numéros de naissance que `LEVELS`, sauf deux niveaux remp
 | 14 | 17 Volume | arriver au volume maximum gagne : au-delà, iOS ne signale plus les appuis |
 | 31 | 42 La barre cachée | la barre d'état n'existe pas en paysage : c'est **celle du jeu** qui descend du bord supérieur |
 | 32 | 21 La main au-dessus | capteur de proximité, **ou** la main qui balaie l'écran |
-| 39 | 33 Demi-tour | pas de bouton retour : le geste de retour, **depuis le bord gauche** |
+| 39 | 33 Demi-tour | pas de bouton retour : le geste de retour, **depuis le bord gauche** ; aucune flèche pour sortir, et le menu si l'on quitte le jeu puis revient |
 | 56 | 54 La bille et le trou | Dynamic Island ou encoche ; ailleurs, un objectif dessiné |
 | 62 | 36 Apesanteur | se gagne **sans lâcher** le téléphone, en le baissant d'un coup : l'App Store refuse les jeux qui le font lancer |
 | 64 | 35 Morse | sans vibreur (iPad), le bouton clignote ; ailleurs aussi, une fois l'indice demandé |

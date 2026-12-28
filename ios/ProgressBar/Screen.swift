@@ -180,6 +180,8 @@ class Screen: UIView {
         veil.addSubview(card)
         card.at(W / 2, atTop ? card.bounds.height / 2 + 10 : H / 2)
         veil.accessibilityViewIsModal = true
+        // Above the signs of the corners, below the colour of a win
+        veil.layer.zPosition = 85
         addSubview(veil)
         veil.alpha = 0
         card.transform = CGAffineTransform(translationX: 0, y: 24)

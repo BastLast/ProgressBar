@@ -180,8 +180,10 @@
 "hint_99_1" = "Er hängt. Das kennst du von anderswo.";
 "hint_99_2" = "Schon mal probiert, rauszugehen und wiederzukommen?";
 "hint_9_1" = "Fang ihn.";
+"hint_sure" = "Ein Tipp? Schon?\nDer Balken ist ein wenig enttäuscht.";
+"hint_sure_again" = "Noch einer?\nDer hier ist fast die Lösung. Der Balken verrät es niemandem.";
+"hint_yes" = "Na gut, sag schon";
 "keep_searching" = "Ich suche weiter";
-"leave" = "Verlassen";
 "levels" = "Level";
 "look" = "Stil";
 "look_colour" = "Eine Farbe pro Level";
@@ -192,7 +194,7 @@
 "play_again" = "Level wiederholen";
 "plug" = "Ein Netzstecker";
 "rate" = "Spiel bewerten";
-"rules" = "Fülle den Balken, um ins nächste Level zu kommen. Er füllt sich jedes Mal anders: Finde heraus wie, mit den Fingern oder mit dem Handy.\n\nHängst du fest? Nach 30 Sekunden erscheint ein „?“.";
+"rules" = "Fülle den Balken, um ins nächste Level zu kommen. Er füllt sich jedes Mal anders: Finde heraus wie, mit den Fingern oder mit dem Handy.\n\nHängst du fest? Irgendwann erscheint ein „?“. Es urteilt ein bisschen über dich.";
 "same_author" = "Vom selben Entwickler";
 "scene101" = "Eine Kugel und ein Loch auf jeder Seite eines Spiegels";
 "scene102" = "Ein Zaun vor einem in Streifen geschnittenen Balken, darunter ein Griff";

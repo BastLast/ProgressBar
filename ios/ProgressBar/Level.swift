@@ -60,7 +60,7 @@ class Level: Screen {
     /// Which text tells the clue of this rank, from 1.
     func hint(_ rank: Int) -> String { "hint_\(birth)_\(rank)" }
     /// How long someone searches before being offered a clue.
-    var patience: Double { 30 }
+    var patience: Double { 90 }
     /// Whether reading a clue is help: not where asking for it is the level.
     var isClueHelp: Bool { true }
     /// How long the win lasts before the next level.
@@ -302,7 +302,7 @@ class Level: Screen {
     func offerHelp() {
         guard helpSign == nil else { return }
         let sign = HelpSign(paint)
-        sign.onPress = { [unowned self] in self.help() }
+        sign.onPress = { [unowned self] in self.askForClue() }
         add(sign, barLeft + barWidth - 28, 34)
         sign.layer.zPosition = 80
         helpSign = sign
@@ -320,6 +320,16 @@ class Level: Screen {
         clues = nil
         helpSign = nil
         rank = 0
+    }
+
+    /// The player is teased before each clue; only a yes counts as having read it.
+    private func askForClue() {
+        guard isClueHelp else { help(); return }
+        endEditing(true)
+        ask(text(rank == 0 ? "hint_sure" : "hint_sure_again"), [
+            key(text("keep_searching"), "stay") { [unowned self] in self.dismissQuestion() },
+            key(text("hint_yes"), "hint_yes") { [unowned self] in self.dismissQuestion(); self.help() }
+        ])
     }
 
     /// Shows the next clue.
@@ -343,7 +353,7 @@ class Level: Screen {
         if more {
             let sign = HelpSign(paint)
             sign.sized(44, 44)
-            sign.onPress = { [unowned self] in self.help() }
+            sign.onPress = { [unowned self] in self.askForClue() }
             box.addSubview(sign)
             sign.at(width - 18, clue.bounds.height + 24)
             edge -= 48

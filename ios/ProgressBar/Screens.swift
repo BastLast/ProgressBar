@@ -36,6 +36,8 @@ final class Menu: Screen {
             key(text("explain"), "explain") { [game] in game.show(About(game)) },
             key(text("settings"), "settings") { [game] in game.show(Settings(game)) }
         ]
+        // Nothing to choose from until a first level is behind: every number would be dim
+        keys[1].isEnabled = !game.progress.won.isEmpty || !game.progress.skipped.isEmpty
         row(keys, gap: 16, y: y + 24)
         let card = cards(y: y + 122)
         bar.fill(for: 0.7, to: game.progress.share * 100)
@@ -43,10 +45,11 @@ final class Menu: Screen {
         guard !Menu.hasRisen else { return }
         Menu.hasRisen = true
         for (index, view) in (keys + [card]).enumerated() {
+            let shown = view.alpha
             view.alpha = 0
             view.center.y += 36
             UIView.animate(withDuration: 0.28, delay: Double(index) * 0.07, options: [.curveEaseOut, .allowUserInteraction]) {
-                view.alpha = 1
+                view.alpha = shown
                 view.center.y -= 36
             }
         }
@@ -56,7 +59,7 @@ final class Menu: Screen {
 /// Every level, to play one again; those not reached yet stay dim.
 final class LevelChoice: Screen {
     override func opened() {
-        let scroll = UIScrollView(frame: bounds), columns = 10, cell = CGSize(width: 68, height: min(76, (H - 16) / 6))
+        let scroll = UIScrollView(frame: bounds).named("scroll"), columns = 10, cell = CGSize(width: 68, height: min(76, (H - 16) / 6))
         scroll.showsVerticalScrollIndicator = false
         scroll.contentInsetAdjustmentBehavior = .never
         // Cancels what the enlarged canvas would do to a drag started on a number

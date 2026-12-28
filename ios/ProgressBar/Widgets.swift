@@ -205,7 +205,14 @@ final class Key: UIControl {
 
     @objc private func pressed() { onPress?() }
 
-    override func accessibilityActivate() -> Bool { onPress?(); return true }
+    override func accessibilityActivate() -> Bool { if isEnabled { onPress?() }; return isEnabled }
+
+    override var isEnabled: Bool {
+        didSet {
+            alpha = isEnabled ? 1 : 0.3
+            accessibilityTraits = isEnabled ? .button : [.button, .notEnabled]
+        }
+    }
 
     override func layoutSubviews() {
         super.layoutSubviews()

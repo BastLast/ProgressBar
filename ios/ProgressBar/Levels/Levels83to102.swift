@@ -138,7 +138,7 @@ final class Level100: Level {
     private let flood = UIView()
 
     override var usesMotion: Bool { true }
-    override var patience: Double { since + 20 }
+    override var patience: Double { since + super.patience }
     override var ending: Double { 3 }
     override var overflow: CGRect { flood.frame }
 

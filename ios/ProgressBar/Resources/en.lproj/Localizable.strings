@@ -180,8 +180,10 @@
 "hint_99_1" = "Stuck. You have seen that happen elsewhere.";
 "hint_99_2" = "Have you tried leaving and coming back?";
 "hint_9_1" = "Catch it.";
+"hint_sure" = "A hint? Already?\nThe bar is a little disappointed.";
+"hint_sure_again" = "Another one?\nThis one is nearly the answer. The bar will not tell anyone.";
+"hint_yes" = "Go on, then";
 "keep_searching" = "Keep looking";
-"leave" = "Leave";
 "levels" = "Levels";
 "look" = "Style";
 "look_colour" = "A colour per level";
@@ -192,7 +194,7 @@
 "play_again" = "Play a level again";
 "plug" = "A power plug";
 "rate" = "Rate the game";
-"rules" = "Fill the bar to reach the next level. It fills differently every time: it is up to you to find out how, with your fingers or with the phone.\n\nStuck? A “?” appears after 30 seconds.";
+"rules" = "Fill the bar to reach the next level. It fills differently every time: it is up to you to find out how, with your fingers or with the phone.\n\nStuck? A “?” shows up in the end. It may judge you a little.";
 "same_author" = "From the same maker";
 "scene101" = "A ball and a hole on each side of a mirror";
 "scene102" = "A fence in front of a bar cut in slices, with a handle below";

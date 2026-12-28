@@ -197,14 +197,6 @@ final class Level33: Level {
 
     override func build() {
         idle(add(symbol("arrow.uturn.backward", 50, paint.fill), W / 2, below)) { .init(translationX: CGFloat(cos($0 * 2 * .pi / 1.4) - 1) * 9, y: 0) }
-        let leave = Text(text("leave"), Fonts.medium(16), paint.ink).fit()
-        let way = UIButton(type: .custom)
-        way.sized(leave.bounds.width + 30, 48).named("leave")
-        way.accessibilityLabel = text("leave")
-        way.addSubview(leave)
-        leave.at(way.bounds.midX, 24)
-        way.addTarget(self, action: #selector(goAway), for: .touchUpInside)
-        add(way, barLeft + barWidth - way.bounds.width / 2, below)
         // What comes from the side while the finger goes back
         page.backgroundColor = paint.fill
         page.isUserInteractionEnabled = false
@@ -213,7 +205,8 @@ final class Level33: Level {
         addSubview(page)
     }
 
-    @objc private func goAway() { game.menu() }
+    /// The way out is that of the phone: whoever leaves the game finds the menu again.
+    override func woke(after nap: TimeInterval) { game.menu() }
 
     override func down(_ p: CGPoint) { from = p.x < 45 ? p : nil }
 

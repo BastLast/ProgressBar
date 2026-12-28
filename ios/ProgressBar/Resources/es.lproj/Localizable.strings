@@ -180,8 +180,10 @@
 "hint_99_1" = "Atascada. Ya te ha pasado en otros sitios.";
 "hint_99_2" = "¿Has probado a salir y volver a entrar?";
 "hint_9_1" = "Atrápalo.";
+"hint_sure" = "¿Una pista? ¿Ya?\nLa barra está un poco decepcionada.";
+"hint_sure_again" = "¿Otra?\nEsta es casi la respuesta. La barra no se lo dirá a nadie.";
+"hint_yes" = "Venga, dímela";
 "keep_searching" = "Sigo buscando";
-"leave" = "Salir";
 "levels" = "Niveles";
 "look" = "Estilo";
 "look_colour" = "Un color por nivel";
@@ -192,7 +194,7 @@
 "play_again" = "Repetir un nivel";
 "plug" = "Un enchufe";
 "rate" = "Valorar el juego";
-"rules" = "Llena la barra para pasar al siguiente nivel. Cada vez se llena de otra manera: descubre cómo, con los dedos o con el teléfono.\n\n¿Atascado? Aparece un «?» al cabo de 30 segundos.";
+"rules" = "Llena la barra para pasar al siguiente nivel. Cada vez se llena de otra manera: descubre cómo, con los dedos o con el teléfono.\n\n¿Atascado? Al final aparece un «?». Te juzgará un poco.";
 "same_author" = "Del mismo creador";
 "scene101" = "Una bola y un agujero a cada lado de un espejo";
 "scene102" = "Una valla delante de una barra cortada en tiras, con un asa debajo";

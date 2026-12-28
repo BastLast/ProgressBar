@@ -180,8 +180,10 @@
 "hint_99_1" = "Hij zit vast. Dat ken je van ergens anders.";
 "hint_99_2" = "Heb je al geprobeerd weg te gaan en terug te komen?";
 "hint_9_1" = "Vang hem.";
+"hint_sure" = "Een hint? Nu al?\nDe balk is een beetje teleurgesteld.";
+"hint_sure_again" = "Nog een?\nDeze is bijna het antwoord. De balk vertelt het aan niemand.";
+"hint_yes" = "Vooruit dan maar";
 "keep_searching" = "Ik zoek verder";
-"leave" = "Verlaten";
 "levels" = "Levels";
 "look" = "Stijl";
 "look_colour" = "Een kleur per level";
@@ -192,7 +194,7 @@
 "play_again" = "Level opnieuw spelen";
 "plug" = "Een stekker";
 "rate" = "Beoordeel het spel";
-"rules" = "Vul de balk om naar het volgende level te gaan. Hij vult zich elke keer anders: ontdek hoe, met je vingers of met de telefoon.\n\nZit je vast? Na 30 seconden verschijnt er een ‘?’.";
+"rules" = "Vul de balk om naar het volgende level te gaan. Hij vult zich elke keer anders: ontdek hoe, met je vingers of met de telefoon.\n\nZit je vast? Uiteindelijk verschijnt er een ‘?’. Hij oordeelt een beetje over je.";
 "same_author" = "Van dezelfde maker";
 "scene101" = "Een bal en een gat aan elke kant van een spiegel";
 "scene102" = "Een hek voor een balk in reepjes, met een handvat eronder";

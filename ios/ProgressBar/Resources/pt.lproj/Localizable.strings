@@ -180,8 +180,10 @@
 "hint_99_1" = "Travada. Você já viu isso em outros lugares.";
 "hint_99_2" = "Já tentou sair e voltar?";
 "hint_9_1" = "Pegue-o.";
+"hint_sure" = "Uma dica? Já?\nA barra está um pouco decepcionada.";
+"hint_sure_again" = "Mais uma?\nEsta é quase a resposta. A barra não vai contar para ninguém.";
+"hint_yes" = "Vai, pode falar";
 "keep_searching" = "Vou continuar";
-"leave" = "Sair";
 "levels" = "Níveis";
 "look" = "Estilo";
 "look_colour" = "Uma cor por nível";
@@ -192,7 +194,7 @@
 "play_again" = "Jogar um nível de novo";
 "plug" = "Uma tomada";
 "rate" = "Avaliar o jogo";
-"rules" = "Encha a barra para passar ao próximo nível. Ela enche de um jeito diferente a cada vez: descubra como, com os dedos ou com o celular.\n\nTravou? Um “?” aparece depois de 30 segundos.";
+"rules" = "Encha a barra para passar ao próximo nível. Ela enche de um jeito diferente a cada vez: descubra como, com os dedos ou com o celular.\n\nTravou? Um “?” acaba aparecendo. Ele vai julgar você um pouquinho.";
 "same_author" = "Do mesmo criador";
 "scene101" = "Uma bola e um buraco de cada lado de um espelho";
 "scene102" = "Uma cerca diante de uma barra em fatias, com uma alça embaixo";

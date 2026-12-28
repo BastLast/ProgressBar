@@ -416,21 +416,31 @@ final class SolveTests: XCTestCase {
 
     func testCluesComeOneAfterTheOther() {
         open(37)
-        wait(29)
+        wait(89)
         XCTAssertNil(level.helpSign)
         wait(2)
         XCTAssertNotNil(level.helpSign)
         press("help")
+        XCTAssertNotNil(level.question)
+        press("stay")
+        XCTAssertNil(level.clues)
+        XCTAssertFalse(has(.nudge), "a no is no clue read")
+        press("help")
+        press("hint_yes")
+        XCTAssertTrue(has(.nudge))
         XCTAssertEqual((find("clue") as! Text).text, text("hint_37_1"))
         (level.clues!.subviews.compactMap { $0 as? HelpSign }.first)!.onPress!()
+        XCTAssertEqual((find("clue") as! Text).text, text("hint_37_1"))
+        press("hint_yes")
         XCTAssertEqual((find("clue") as! Text).text, text("hint_37_2"))
         XCTAssertTrue(level.clues!.subviews.compactMap { $0 as? HelpSign }.isEmpty)
     }
 
     func testSkippingAsksFirst() {
         open(1)
-        wait(31)
+        wait(91)
         press("help")
+        press("hint_yes")
         press("skip")
         XCTAssertNotNil(level.question)
         press("stay")
@@ -440,6 +450,50 @@ final class SolveTests: XCTestCase {
         press("leave")
         XCTAssertEqual(game.progress.tokens, 0)
         XCTAssertEqual(level.birth, 2)
+    }
+
+    /// The way back is the level: no other one is shown, and leaving the game leads to the menu.
+    func testTheLevelOfTheWayBackHasNoOther() {
+        open(33)
+        XCTAssertFalse(level.subviews.contains { $0 is BackSign || $0 is UIButton })
+        level.slept()
+        level.woke(after: 2)
+        XCTAssertTrue(game.screen is Menu)
+    }
+
+    func testTheListOfLevels() {
+        func scroll(_ size: CGSize, won: Int) -> (UIScrollView, CGFloat) {
+            open(1, size: size)
+            Levels.order.prefix(won).forEach(game.progress.win)
+            game.show(LevelChoice(game))
+            let scroll = game.screen.subviews.first { $0 is UIScrollView } as! UIScrollView
+            return (scroll, game.screen.H)
+        }
+        func tile(_ place: Int, _ scroll: UIScrollView) -> UIView { scroll.subviews.first { $0.accessibilityIdentifier == "level\(place)" }! }
+        for size in [CGSize(width: 667, height: 375), CGSize(width: 1180, height: 820), CGSize(width: 820, height: 1180)] {
+            let (new, _) = scroll(size, won: 0)
+            XCTAssertEqual(new.contentOffset.y, 0)
+            XCTAssertGreaterThan(tile(1, new).center.y - tile(1, new).bounds.height / 2, 0)
+            for won in [9, 45, 72, 99, 100] {
+                let (list, high) = scroll(size, won: won), seen = list.contentOffset.y...(list.contentOffset.y + high)
+                XCTAssertGreaterThan(list.contentSize.height, tile(100, list).center.y + tile(100, list).bounds.height / 2)
+                guard won < 100 else { XCTAssertEqual(list.contentOffset.y, 0); continue }
+                XCTAssertTrue(seen.contains(tile(won + 1, list).center.y), "\(won) \(size)")
+                if won >= 10 { XCTAssertTrue(seen.contains(tile(won + 1 - 10, list).center.y), "the row above \(won)") }
+            }
+        }
+    }
+
+    func testTheChoiceIsDimUntilALevelIsBehind() {
+        open(1)
+        func choice() -> Key { game.menu(); return search(game.screen, "levels") as! Key }
+        XCTAssertFalse(choice().isEnabled)
+        game.progress.skip(1)
+        XCTAssertTrue(choice().isEnabled)
+    }
+
+    private func search(_ view: UIView, _ name: String) -> UIView? {
+        view.accessibilityIdentifier == name ? view : view.subviews.lazy.compactMap { self.search($0, name) }.first
     }
 
     func testAForgottenPhoneIsNotStuck() {
@@ -464,6 +518,7 @@ final class SolveTests: XCTestCase {
         XCTAssertNil(level.question)
         level.offerHelp()
         press("help")
+        press("hint_yes")
         press("skip")
         press("leave")
         XCTAssertEqual(game.progress.skipped[2], .free)

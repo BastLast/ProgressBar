@@ -180,8 +180,10 @@
 "hint_99_1" = "Macet. Kamu pernah mengalaminya di tempat lain.";
 "hint_99_2" = "Sudah coba keluar, lalu kembali?";
 "hint_9_1" = "Tangkap dia.";
+"hint_sure" = "Petunjuk? Sudah?\nBarnya agak kecewa.";
+"hint_sure_again" = "Satu lagi?\nYang ini hampir jawabannya. Bar tidak akan bilang siapa-siapa.";
+"hint_yes" = "Ya sudah, katakan";
 "keep_searching" = "Cari lagi";
-"leave" = "Keluar";
 "levels" = "Level";
 "look" = "Gaya";
 "look_colour" = "Satu warna per level";
@@ -192,7 +194,7 @@
 "play_again" = "Main ulang satu level";
 "plug" = "Colokan listrik";
 "rate" = "Beri nilai";
-"rules" = "Isi bilahnya untuk lanjut ke level berikutnya. Cara mengisinya selalu berbeda: temukan caranya, dengan jari atau dengan ponsel.\n\nBuntu? Tanda “?” muncul setelah 30 detik.";
+"rules" = "Isi bilahnya untuk lanjut ke level berikutnya. Cara mengisinya selalu berbeda: temukan caranya, dengan jari atau dengan ponsel.\n\nBuntu? Nanti “?” akan muncul. Ia akan sedikit menghakimimu.";
 "same_author" = "Dari pembuat yang sama";
 "scene101" = "Satu bola dan satu lubang di tiap sisi cermin";
 "scene102" = "Pagar di depan batang yang terpotong-potong, dengan gagang di bawah";

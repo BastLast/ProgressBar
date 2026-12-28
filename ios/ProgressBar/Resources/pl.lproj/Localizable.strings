@@ -180,8 +180,10 @@
 "hint_99_1" = "Utknął. Znasz to skądinąd.";
 "hint_99_2" = "A może wyjść i wrócić?";
 "hint_9_1" = "Złap go.";
+"hint_sure" = "Wskazówka? Już?\nPasek jest trochę zawiedziony.";
+"hint_sure_again" = "Jeszcze jedna?\nTa to prawie odpowiedź. Pasek nikomu nie powie.";
+"hint_yes" = "No dobra, mów";
 "keep_searching" = "Szukam dalej";
-"leave" = "Wyjdź";
 "levels" = "Poziomy";
 "look" = "Styl";
 "look_colour" = "Kolor na każdy poziom";
@@ -192,7 +194,7 @@
 "play_again" = "Zagraj poziom ponownie";
 "plug" = "Wtyczka";
 "rate" = "Oceń grę";
-"rules" = "Wypełnij pasek, aby przejść do następnego poziomu. Za każdym razem wypełnia się inaczej: odkryj jak, palcami albo telefonem.\n\nNie wiesz, co dalej? Po 30 sekundach pojawi się „?”.";
+"rules" = "Wypełnij pasek, aby przejść do następnego poziomu. Za każdym razem wypełnia się inaczej: odkryj jak, palcami albo telefonem.\n\nUtknęło? W końcu pojawi się „?”. Trochę cię oceni.";
 "same_author" = "Od tego samego twórcy";
 "scene101" = "Kulka i otwór po każdej stronie lustra";
 "scene102" = "Płot przed paskiem pociętym na plasterki, pod nim uchwyt";

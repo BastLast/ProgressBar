@@ -180,8 +180,10 @@
 "hint_99_1" = "Takıldı. Bu başka yerde de başına geldi.";
 "hint_99_2" = "Çıkıp geri gelmeyi denedin mi?";
 "hint_9_1" = "Yakala onu.";
+"hint_sure" = "İpucu mu? Şimdiden mi?\nÇubuk biraz hayal kırıklığına uğradı.";
+"hint_sure_again" = "Bir tane daha mı?\nBu neredeyse cevap. Çubuk kimseye söylemez.";
+"hint_yes" = "Peki, söyle";
 "keep_searching" = "Aramaya devam";
-"leave" = "Çık";
 "levels" = "Bölümler";
 "look" = "Stil";
 "look_colour" = "Her bölüme bir renk";
@@ -192,7 +194,7 @@
 "play_again" = "Bir bölümü yeniden oyna";
 "plug" = "Bir elektrik fişi";
 "rate" = "Oyunu değerlendir";
-"rules" = "Sonraki bölüme geçmek için çubuğu doldur. Her seferinde farklı dolar: nasıl olduğunu parmaklarınla ya da telefonla sen bul.\n\nTakıldın mı? 30 saniye sonra bir “?” belirir.";
+"rules" = "Sonraki bölüme geçmek için çubuğu doldur. Her seferinde farklı dolar: nasıl olduğunu parmaklarınla ya da telefonla sen bul.\n\nTakıldın mı? Sonunda bir “?” belirir. Seni birazcık yargılar.";
 "same_author" = "Aynı geliştiriciden";
 "scene101" = "Aynanın her iki yanında bir top ve bir delik";
 "scene102" = "Dilimlenmiş bir çubuğun önünde çit, altında bir tutamak";
