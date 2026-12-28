@@ -2,8 +2,11 @@ package com.bastlast.progressbar
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.media.AudioManager
 import android.os.Bundle
+import android.view.MotionEvent
 import android.view.View
+import android.view.ViewGroup
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -13,6 +16,7 @@ import androidx.core.net.toUri
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.core.view.children
 import androidx.core.view.isVisible
 
 /** A screen of the game: painted from edge to edge, without the system bars. */
@@ -33,11 +37,62 @@ abstract class Screen(@LayoutRes private val layout: Int) : AppCompatActivity() 
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(layout)
+        // The buttons of the phone turn the game up and down, even between two sounds
+        volumeControlStream = AudioManager.STREAM_MUSIC
+    }
+
+    override fun onStart() {
+        super.onStart()
+        isLeft = false
+        Sounds.enter(this)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        isLeft = true
+    }
+
+    override fun onStop() {
+        super.onStop()
+        Sounds.leave()
+    }
+
+    /** What a button says when the finger lands on it. */
+    protected open val touchSound = Sound.MENU
+
+    /** Every sound of this screen goes through here: a level may keep some of them quiet. */
+    open fun play(sound: Sound, speed: Float = 1f, share: Float = 1f) {
+        if (!isLeft) {
+            Sounds.play(this, sound, speed, share)
+        }
+    }
+
+    /** Android may take a second to stop a screen that was left. */
+    private var isLeft = false
+
+    override fun dispatchTouchEvent(event: MotionEvent): Boolean {
+        if (event.actionMasked == MotionEvent.ACTION_DOWN || event.actionMasked == MotionEvent.ACTION_POINTER_DOWN) {
+            val touched = window.decorView.clickableAt(event.getX(event.actionIndex).toInt(), event.getY(event.actionIndex).toInt())
+            if (touched != null && touched.isEnabled && touched.hasOnClickListeners()) {
+                play(touchSound)
+            }
+        }
+        return super.dispatchTouchEvent(event)
+    }
+
+    /** The view a touch of the window would press. */
+    private fun View.clickableAt(x: Int, y: Int): View? {
+        val place = IntArray(2).also(::getLocationInWindow)
+        if (!isVisible || x !in place[0] until place[0] + width || y !in place[1] until place[1] + height) {
+            return null
+        }
+        return (this as? ViewGroup)?.children?.toList()?.asReversed()?.firstNotNullOfOrNull { it.clickableAt(x, y) } ?: takeIf { isClickable }
     }
 
     /** Painted again when another look was chosen meanwhile. What was achieved on the screen before is sent from here. */
     override fun onResume() {
         super.onResume()
+        isLeft = false
         if (look != Look.of(this)) {
             recreate()
         }

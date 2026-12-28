@@ -77,6 +77,18 @@
         android:orientation="horizontal"
         android:showDividers="middle">
 
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/sound"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:onClick="switchSound"
+            android:text="@string/sound"
+            android:textColor="?attr/ink"
+            android:textSize="18sp"
+            app:switchPadding="10dp"
+            app:thumbTint="@color/switch_thumb"
+            app:trackTint="@color/switch_track" />
+
         <TextView
             android:id="@+id/tokens"
             android:layout_width="wrap_content"

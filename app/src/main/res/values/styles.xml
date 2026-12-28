@@ -20,6 +20,8 @@
         <item name="android:windowFullscreen">true</item>
         <item name="android:windowBackground">?attr/ground</item>
         <item name="android:windowAnimationStyle">@null</item>
+        <!-- The game has its own sounds: not those of Android on top of them -->
+        <item name="android:soundEffectsEnabled">false</item>
         <item name="android:textColorPrimary">?attr/ink</item>
         <item name="android:textColorSecondary">?attr/ink</item>
         <item name="android:textColorTertiary">?attr/ink</item>

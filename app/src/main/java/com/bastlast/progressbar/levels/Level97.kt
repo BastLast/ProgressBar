@@ -14,6 +14,7 @@ import androidx.core.view.doOnLayout
 import com.bastlast.progressbar.Achievement
 import com.bastlast.progressbar.Achievements
 import com.bastlast.progressbar.R
+import com.bastlast.progressbar.Sound
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.atan2
@@ -56,6 +57,7 @@ class Level97 : Level() {
 
     /** Seconds it was stroked while asleep. */
     private var stroked = 0f
+    private var lastBreath = -BREATH
     private var amount = 0f
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -133,6 +135,10 @@ class Level97 : Level() {
     }
 
     private fun purr() {
+        if (purring > 0 && scene.time - lastBreath >= BREATH) {
+            lastBreath = scene.time
+            play(Sound.PURR)
+        }
         if (purring > 0 && scene.time - lastPurr > 0.11f) {
             lastPurr = scene.time
             scene.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
@@ -340,6 +346,7 @@ class Level97 : Level() {
         private const val ENTICING = 90f
         private const val CURIOSITY = 1.3f
         private const val RISING_SECONDS = 0.45f
+        private const val BREATH = 0.27f
         private const val CAUGHT = 70f
         private const val FASTEST = 330f
         private const val LONG_STROKED = 5f

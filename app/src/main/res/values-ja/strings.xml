@@ -14,6 +14,7 @@
     <string name="look_colour">レベルごとの色</string>
     <string name="look_mono">白黒</string>
     <string name="look_full">フルカラー</string>
+    <string name="sound">サウンド</string>
     <string name="slider">スライダー</string>
     <string name="plug">電源プラグ</string>
     <string name="swipe">溝の中のボール</string>

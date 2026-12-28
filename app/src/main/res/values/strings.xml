@@ -8,6 +8,7 @@
     <string name="look_colour">A colour per level</string>
     <string name="look_mono">Black and white</string>
     <string name="look_full">Full colour</string>
+    <string name="sound">Sound</string>
     <string name="back">Back</string>
     <string name="rules">Fill the bar to reach the next level. It fills differently every time: it is up to you to find out how, with your fingers or with the phone.\n\nStuck? A “?” appears after 30 seconds.</string>
     <string name="the_end">Well done, every bar is full!\nThank you for playing. More levels will come.</string>

@@ -14,6 +14,7 @@
     <string name="look_colour">Kolor na każdy poziom</string>
     <string name="look_mono">Czarno-biały</string>
     <string name="look_full">Pełny kolor</string>
+    <string name="sound">Dźwięk</string>
     <string name="slider">Suwak</string>
     <string name="plug">Wtyczka</string>
     <string name="swipe">Kulka w prowadnicy</string>

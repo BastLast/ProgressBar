@@ -31,7 +31,9 @@ import com.bastlast.progressbar.Patience
 import com.bastlast.progressbar.Payment
 import com.bastlast.progressbar.Progress
 import com.bastlast.progressbar.R
+import com.bastlast.progressbar.Scale
 import com.bastlast.progressbar.Screen
+import com.bastlast.progressbar.Sound
 import com.bastlast.progressbar.Tokens
 import com.bastlast.progressbar.paint
 import kotlin.math.abs
@@ -60,6 +62,12 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
 
     override val palette get() = index
 
+    override val touchSound = Sound.PRESS
+
+    /** What the bar sings when it goes up. */
+    protected open val stepSound = Sound.STEP
+    private val scale = Scale()
+
     /** How full the bar is; reaching 100 wins the level. */
     protected var filled = 0
         set(value) {
@@ -68,8 +76,12 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
             }
             val before = field
             field = value.coerceIn(0, FULL)
-            if (field - before >= FELT_STEP) {
+            if (field - before >= Scale.LEAP) {
                 swell()
+            }
+            val loudness = scale.climb(before, field)
+            if (loudness != null && field < FULL) {
+                play(stepSound, Scale.speed(field), loudness)
             }
             bar.setProgress(field, true)
             if (field == FULL) {
@@ -140,6 +152,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         bar.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
         bar.animate().translationX(SHAKE_PX).setInterpolator(CycleInterpolator(3f)).setDuration(SHAKE_MS)
             .withEndAction { bar.translationX = 0f }
+        play(Sound.FAIL)
     }
 
     /** The bar thickens for an instant when it takes a step; what fills it little by little leaves it still. */
@@ -243,6 +256,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         findViewById<View>(R.id.more).isVisible = clues < hints.size
         findViewById<View>(R.id.help).isVisible = false
         appear(findViewById(R.id.hints))
+        play(Sound.HINT)
     }
 
     private fun appear(view: View) {
@@ -260,7 +274,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
 
     fun skip(view: View) = when {
         won || asking -> Unit
-        isBehind() -> leave()
+        isBehind() -> leave(Sound.SKIP)
         Tokens.left(this) > 0 || patience.isOver -> ask(skipQuestion(), ::passOver)
         else -> ask(getString(R.string.no_token), null)
     }
@@ -273,7 +287,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
             Tokens.spend(this)
         }
         Progress.skip(this, javaClass.birth, payment)
-        leave()
+        leave(Sound.SKIP)
     }
 
     /** Asked within the level: a window of its own would bring the bars of Android back. */
@@ -298,12 +312,15 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     private fun win() {
         Achievements.win(this, javaClass.birth, look, clues > 0, patience.seconds)
         Progress.win(this, javaClass.birth)
-        Tokens.giveBack(this, javaClass.birth)
-        leave()
+        if (Tokens.giveBack(this, javaClass.birth)) {
+            after(TOKEN_AFTER_MS) { play(Sound.TOKEN) }
+        }
+        leave(Sound.WIN)
     }
 
-    private fun leave() {
+    private fun leave(sound: Sound) {
         won = true
+        play(sound)
         bar.setProgress(FULL, true)
         bar.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
         listOf(View.SCALE_X, View.SCALE_Y).forEach {
@@ -336,10 +353,10 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         private const val ENTRANCE_PX = 36f
         private const val SHAKE_PX = 24f
         private const val SHAKE_MS = 280L
-        private const val FELT_STEP = 5
         private const val SWOLLEN = 2.2f
         private const val SWELL_MS = 200L
         private const val HOP = 1.15f
+        private const val TOKEN_AFTER_MS = 400L
         private const val HELP_AFTER_MS = 30_000L
         private const val SECOND_MS = 1_000L
         private const val CALM_MS = 3_000L

@@ -14,6 +14,7 @@
     <string name="look_colour">레벨마다 다른 색</string>
     <string name="look_mono">흑백</string>
     <string name="look_full">풀 컬러</string>
+    <string name="sound">소리</string>
     <string name="slider">슬라이더</string>
     <string name="plug">전원 플러그</string>
     <string name="swipe">홈 안의 공</string>

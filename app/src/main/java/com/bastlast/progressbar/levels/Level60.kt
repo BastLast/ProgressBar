@@ -10,6 +10,7 @@ import android.view.MotionEvent
 import androidx.core.graphics.withRotation
 import androidx.core.graphics.withTranslation
 import com.bastlast.progressbar.R
+import com.bastlast.progressbar.Sound
 import kotlin.math.abs
 import kotlin.math.exp
 import kotlin.math.hypot
@@ -38,6 +39,8 @@ class Level60 : Level() {
     private var pull = PULL
     private var sway = 0f
     private val trail = ArrayDeque<Sample>()
+
+    override val stepSound = Sound.NET
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

@@ -14,6 +14,7 @@
     <string name="look_colour">Uma cor por nível</string>
     <string name="look_mono">Preto e branco</string>
     <string name="look_full">Cor total</string>
+    <string name="sound">Som</string>
     <string name="slider">Um controle deslizante</string>
     <string name="plug">Uma tomada</string>
     <string name="swipe">Uma bola no trilho</string>

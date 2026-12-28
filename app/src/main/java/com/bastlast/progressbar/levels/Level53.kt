@@ -8,6 +8,7 @@ import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.constraintlayout.widget.ConstraintLayout.LayoutParams.UNSET
 import androidx.core.view.updateLayoutParams
 import com.bastlast.progressbar.R
+import com.bastlast.progressbar.Sound
 import kotlin.math.abs
 import kotlin.random.Random
 
@@ -40,6 +41,8 @@ class Level53 : Level() {
         val away = (at - stand) / half
         return rim - (1 - away * away) * (1 - 2 * flip) * DEPTH_DP * sketch.dp
     }
+
+    override val stepSound = Sound.DROP
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

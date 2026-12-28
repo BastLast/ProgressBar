@@ -11,6 +11,7 @@ import androidx.core.view.updateLayoutParams
 import com.bastlast.progressbar.Achievement
 import com.bastlast.progressbar.Achievements
 import com.bastlast.progressbar.R
+import com.bastlast.progressbar.Sound
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
@@ -73,6 +74,7 @@ class Level43 : Level() {
             return
         }
         cuts++
+        play(Sound.SLICE)
         if (place >= FILLED - TOO_SHORT) {
             offcuts += Offcut(place, end - place, sketch.track)
             end = place

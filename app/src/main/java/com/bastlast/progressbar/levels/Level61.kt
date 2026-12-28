@@ -16,6 +16,8 @@ import androidx.core.content.getSystemService
 import androidx.core.graphics.withRotation
 import androidx.core.graphics.withTranslation
 import com.bastlast.progressbar.R
+import com.bastlast.progressbar.Sound
+import com.bastlast.progressbar.Sounds
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.acos
@@ -43,6 +45,13 @@ class Level61 : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) {
     private var ring = 0f
     private var lifted = 0f
 
+    /** Barely a murmur for the win: the phone has only just left the ear. */
+    override fun play(sound: Sound, speed: Float, share: Float) = when (sound) {
+        Sound.STEP -> Unit
+        Sound.WIN -> super.play(sound, speed, share / 4)
+        else -> super.play(sound, speed, share)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         scene.keepScreenOn = true
@@ -58,6 +67,9 @@ class Level61 : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) {
     override fun onSensorChanged(event: SensorEvent) {
         if (event.sensor.type == Sensor.TYPE_PROXIMITY) {
             covered = event.values[0] < minOf(event.sensor.maximumRange, NEAR_CM)
+            if (covered) {
+                Sounds.stop(Sound.RING)
+            }
         } else {
             val kept = if (readings++ == 0) 0f else SMOOTHING
             gravity.indices.forEach { gravity[it] = gravity[it] * kept + event.values[it] * (1 - kept) }
@@ -85,6 +97,7 @@ class Level61 : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) {
     private fun touch(action: Int, finger: PointF) {
         if (action == MotionEvent.ACTION_DOWN && lifted == 0f && finger.y > 0) {
             lifted = 1f
+            Sounds.stop(Sound.RING)
             vibrator?.cancel()
         }
     }
@@ -125,6 +138,15 @@ class Level61 : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) {
         if (ring >= RING_EVERY) {
             ring = 0f
             vibrate(longArrayOf(0, 380, 160, 380))
+            ringOut()
+            after(SECOND_RING_MS) { ringOut() }
+        }
+    }
+
+    /** Never against an ear. */
+    private fun ringOut() {
+        if (ringing && !covered) {
+            play(Sound.RING)
         }
     }
 
@@ -213,6 +235,7 @@ class Level61 : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) {
         const val FLAT = 0.9f
         const val LISTEN_SECONDS = 1.5f
         const val RING_EVERY = 2.6f
+        const val SECOND_RING_MS = 540L
         const val RINGING = 0.95f
         const val FALL_SECONDS = 0.7f
     }

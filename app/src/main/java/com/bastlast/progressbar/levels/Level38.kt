@@ -18,6 +18,8 @@ import androidx.core.content.getSystemService
 import androidx.core.graphics.withTranslation
 import androidx.core.view.updateLayoutParams
 import com.bastlast.progressbar.R
+import com.bastlast.progressbar.Sound
+import com.bastlast.progressbar.Sounds
 import kotlin.math.abs
 import kotlin.math.min
 import kotlin.math.sin
@@ -47,6 +49,13 @@ class Level38 : Level(), SensorEventListener {
     private var jolt = 0f
     private var handle = 0f
     private var edges = 0f
+
+    /** The knocks of the player are heard well enough, and a sound for each would hide the next one. */
+    override fun play(sound: Sound, speed: Float, share: Float) {
+        if (sound != Sound.STEP) {
+            super.play(sound, speed, share)
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -102,7 +111,8 @@ class Level38 : Level(), SensorEventListener {
         for (axis in 0..2) {
             still[axis] += (event.values[axis] - still[axis]) * follow
         }
-        if (SystemClock.uptimeMillis() < deafUntil) {
+        // The loudspeaker moves the phone too
+        if (SystemClock.uptimeMillis() < deafUntil || Sounds.isEchoing) {
             joltStart = 0
             return
         }
@@ -135,7 +145,12 @@ class Level38 : Level(), SensorEventListener {
         deafUntil = SystemClock.uptimeMillis() + 2 * RHYTHM_MS + KNOCK_MS + ECHO_MS
         forget()
         vibrate(longArrayOf(0, KNOCK_MS, RHYTHM_MS - KNOCK_MS, KNOCK_MS, RHYTHM_MS - KNOCK_MS, KNOCK_MS))
-        repeat(NEEDED) { after(it * RHYTHM_MS) { jolt = 1f } }
+        repeat(NEEDED) {
+            after(it * RHYTHM_MS) {
+                jolt = 1f
+                play(Sound.KNOCK)
+            }
+        }
     }
 
     /** As a game and not as a touch: phones often silence the vibrations of the touches. */
