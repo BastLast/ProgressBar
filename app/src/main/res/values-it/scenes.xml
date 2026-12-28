@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
+<resources>
+    <string name="scene37">Una barra spessa con un buco; il pulsante sotto è grande quanto il buco</string>
+    <string name="scene38">Una porta chiusa; qualcuno bussa tre volte</string>
+    <string name="scene41">La barra si riempie da sola, ma perde da un buco</string>
+    <string name="scene42">Dei trattini al posto della barra, e uno schermo con una freccia che scende dal bordo superiore</string>
+    <string name="scene43">Una barra spessa che smette di riempirsi, e un paio di forbici</string>
+    <string name="scene44">Il numero sta sull’estremità sinistra della barra, inclinata come un’altalena</string>
+    <string name="scene46">Il numero ha gli occhi assonnati, sopra una culla che dondola piano</string>
+    <string name="scene50">Una clessidra con tutta la sabbia in basso</string>
+    <string name="scene53">Piove, e un ombrello aperto copre la barra</string>
+    <string name="scene54">Una biglia che rotola, e un anello che pulsa attorno a un buco sul bordo dello schermo</string>
+    <string name="scene58">Un orologio con le lancette</string>
+    <string name="scene60">Un pallone sulla barra, e una rete sotto lo zero</string>
+    <string name="scene61">Un telefono che squilla</string>
+    <string name="scene62">Uno stagno sotto la barra: vi si riflettono il numero e un pulsante</string>
+    <string name="scene63">Tutto il livello è stampato su un foglio, con un angolo sollevato</string>
+    <string name="scene65">La freccia di un mouse da computer, e un pulsante</string>
+    <string name="scene69">Il buio, e il contorno di una torcia</string>
+    <string name="scene71">Un numero di due cifre</string>
+    <string name="scene72">Una biglia all’inizio della barra, e un occhio che la guarda</string>
+    <string name="scene81">Una chiavetta USB davanti alla sua presa</string>
+    <string name="scene85">1 per cento, e due grandi zeri</string>
+    <string name="scene91">Un laccio annodato a fiocco</string>
+    <string name="scene97">Un gatto che dorme sulla barra</string>
+</resources>

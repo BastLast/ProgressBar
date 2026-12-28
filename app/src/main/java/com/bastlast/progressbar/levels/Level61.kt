@@ -1,3 +1,219 @@
 package com.bastlast.progressbar.levels
 
-class Level61 : Level()
+import android.graphics.Canvas
+import android.graphics.Path
+import android.graphics.PointF
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.media.AudioAttributes
+import android.os.Build
+import android.os.Bundle
+import android.os.VibrationAttributes
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.view.MotionEvent
+import androidx.core.content.getSystemService
+import androidx.core.graphics.withRotation
+import androidx.core.graphics.withTranslation
+import com.bastlast.progressbar.R
+import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.acos
+import kotlin.math.cos
+import kotlin.math.sin
+import kotlin.math.sqrt
+
+/**
+ * The phone rings: answer it. A hand over the sensor is not an ear, so the phone also has to have turned since
+ * the level opened, and not to lie flat. The next level waits for the phone to come back in front of the eyes.
+ */
+class Level61 : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) {
+    private val vibrator by lazy { getSystemService<Vibrator>() }
+    private val scene: Scene by lazy { Scene(this, R.string.scene61, step = ::step, draw = { paint() }, touch = ::touch) }
+
+    private var covered = false
+    private var atTheEar = false
+    private var answered = false
+    private var listened = 0f
+
+    private val gravity = FloatArray(3)
+    private var readings = 0
+    private var atFirst: FloatArray? = null
+
+    private var ring = 0f
+    private var lifted = 0f
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        scene.keepScreenOn = true
+    }
+
+    override fun onPause() {
+        super.onPause()
+        vibrator?.cancel()
+        covered = false
+        atTheEar = false
+    }
+
+    override fun onSensorChanged(event: SensorEvent) {
+        if (event.sensor.type == Sensor.TYPE_PROXIMITY) {
+            covered = event.values[0] < minOf(event.sensor.maximumRange, NEAR_CM)
+        } else {
+            val kept = if (readings++ == 0) 0f else SMOOTHING
+            gravity.indices.forEach { gravity[it] = gravity[it] * kept + event.values[it] * (1 - kept) }
+            if (readings == SETTLED) {
+                atFirst = gravity.clone()
+            }
+        }
+        atTheEar = covered && hasTurned() && abs(gravity[2]) < FLAT * length(gravity)
+    }
+
+    private fun hasTurned(): Boolean {
+        val before = atFirst ?: return false
+        val both = (length(before) * length(gravity)).coerceAtLeast(0.01f)
+        val cosine = gravity.indices.sumOf { (before[it] * gravity[it]).toDouble() } / both
+        return acos(cosine.coerceIn(-1.0, 1.0)) * 180 / PI > TURNED_DEGREES
+    }
+
+    private fun length(vector: FloatArray) = sqrt(vector.fold(0f) { sum, side -> sum + side * side })
+
+    /** The cheek touches the screen: nothing it presses counts. */
+    override fun dispatchTouchEvent(event: MotionEvent): Boolean =
+        covered && event.actionMasked != MotionEvent.ACTION_CANCEL || super.dispatchTouchEvent(event)
+
+    /** Picked up with a finger, the handset falls back and rings again. */
+    private fun touch(action: Int, finger: PointF) {
+        if (action == MotionEvent.ACTION_DOWN && lifted == 0f && finger.y > 0) {
+            lifted = 1f
+            vibrator?.cancel()
+        }
+    }
+
+    private fun step(seconds: Float) {
+        if (answered) {
+            if (!covered) {
+                filled = FULL
+            }
+            return
+        }
+        if (atTheEar) {
+            if (listened == 0f) {
+                vibrator?.cancel()
+            }
+            listened += seconds
+            if (listened >= LISTEN_SECONDS) {
+                answered = true
+                vibrate(longArrayOf(0, 60, 90, 260))
+            }
+        } else {
+            listened = (listened - seconds * 2).coerceAtLeast(0f)
+        }
+        filled = (listened / LISTEN_SECONDS * (FULL - 1)).toInt()
+        ringOn(seconds)
+    }
+
+    private fun ringOn(seconds: Float) {
+        if (atTheEar) {
+            return
+        }
+        if (lifted > 0f) {
+            lifted = (lifted - seconds / FALL_SECONDS).coerceAtLeast(0f)
+            ring = RING_EVERY
+            return
+        }
+        ring += seconds
+        if (ring >= RING_EVERY) {
+            ring = 0f
+            vibrate(longArrayOf(0, 380, 160, 380))
+        }
+    }
+
+    private val ringing get() = !atTheEar && !answered && lifted == 0f && ring < RINGING
+
+    /** As a game and not as a touch: phones often silence the vibrations of the touches. */
+    private fun vibrate(timings: LongArray) {
+        val vibrator = vibrator ?: return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            vibrator.vibrate(VibrationEffect.createWaveform(timings, -1), VibrationAttributes.createForUsage(VibrationAttributes.USAGE_MEDIA))
+            return
+        }
+        val game = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).build()
+        @Suppress("DEPRECATION")
+        vibrator.vibrate(timings, -1, game)
+    }
+
+    private fun Canvas.paint(): Unit = withTranslation(0f, 160f) {
+        telephone()
+        val up = sin(lifted * PI.toFloat())
+        withTranslation(up * 14, -78 - up * 34 - if (ringing) abs(sin(scene.time * 40)) * 4 else 0f) {
+            withRotation(if (ringing) sin(scene.time * 47) * 5 else up * -14) { handset() }
+        }
+        if (ringing) {
+            for (side in listOf(-1f, 1f)) {
+                for (wave in 0..1) {
+                    val away = 104f + wave * 20 + (scene.time * 60 % 20)
+                    val fading = 1 - (away - 104) / 40
+                    val start = if (side > 0) -26f else 154f
+                    drawArc(-away, -58 - away, away, -58 + away, start, 52f, false, scene.line(scene.ink.faded(fading), 5f))
+                }
+            }
+        }
+    }
+
+    private fun Canvas.telephone() {
+        val body = Path().apply {
+            moveTo(-34f, -66f)
+            lineTo(34f, -66f)
+            cubicTo(48f, -66f, 50f, -46f, 72f, -16f)
+            cubicTo(80f, -4f, 74f, 0f, 62f, 0f)
+            lineTo(-62f, 0f)
+            cubicTo(-74f, 0f, -80f, -4f, -72f, -16f)
+            cubicTo(-50f, -46f, -48f, -66f, -34f, -66f)
+            close()
+        }
+        for (side in listOf(-1f, 1f)) {
+            drawLine(side * 26, -66f, side * 32, -76f, scene.line(scene.ink, 9f))
+        }
+        drawPath(body, scene.solid(scene.ink))
+        drawCircle(0f, -31f, 25f, scene.solid(scene.ground))
+        drawCircle(0f, -31f, 8f, scene.solid(scene.ink))
+        for (hole in 0..8) {
+            val angle = (hole * 34f + 40) * PI.toFloat() / 180
+            drawCircle(cos(angle) * 17, -31 + sin(angle) * 17, 3.4f, scene.solid(scene.ink))
+        }
+    }
+
+    /** Its origin is the middle of its handle. */
+    private fun Canvas.handset() {
+        val shape = Path().apply {
+            moveTo(-88f, 14f)
+            cubicTo(-94f, -34f, -46f, -36f, 0f, -36f)
+            cubicTo(46f, -36f, 94f, -34f, 88f, 14f)
+            quadTo(87f, 21f, 80f, 21f)
+            lineTo(54f, 21f)
+            quadTo(47f, 21f, 46f, 14f)
+            cubicTo(44f, -6f, 30f, -8f, 0f, -8f)
+            cubicTo(-30f, -8f, -44f, -6f, -46f, 14f)
+            quadTo(-47f, 21f, -54f, 21f)
+            lineTo(-80f, 21f)
+            quadTo(-87f, 21f, -88f, 14f)
+            close()
+        }
+        drawPath(shape, scene.line(scene.ground, 10f))
+        drawPath(shape, scene.solid(scene.fill))
+    }
+
+    private companion object {
+        const val NEAR_CM = 5f
+        const val SMOOTHING = 0.8f
+        const val SETTLED = 10
+        const val TURNED_DEGREES = 35
+
+        /** Beyond this part of its weight on its face or its back, the phone lies on a table. */
+        const val FLAT = 0.9f
+        const val LISTEN_SECONDS = 1.5f
+        const val RING_EVERY = 2.6f
+        const val RINGING = 0.95f
+        const val FALL_SECONDS = 0.7f
+    }
+}

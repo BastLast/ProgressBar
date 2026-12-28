@@ -1,47 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The two clues of the levels born after the 36th: where to look, then what to do -->
-<!-- scene37 to scene58 say what a drawing shows, for TalkBack; the exception goes once every language has them -->
-<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+<resources>
     <string-array name="hints_37">
         <item>Something is missing from this bar.</item>
         <item>Drag the button into the hole.</item>
     </string-array>
-    <string name="scene37">A thick bar with a hole in it; the button below is as large as the hole</string>
     <string-array name="hints_38">
         <item>Someone is knocking. Answer.</item>
         <item>Knock three times on the back of the phone.</item>
     </string-array>
-    <string name="scene38">A closed door; someone knocks three times</string>
     <string-array name="hints_41">
         <item>It leaks.</item>
         <item>Hold a finger on the hole for a second, then on the next ones.</item>
     </string-array>
-    <string name="scene41">The bar fills by itself, but leaks through a hole</string>
     <string-array name="hints_42">
         <item>The game has been hiding a bar from you all along.</item>
         <item>Swipe down from the top edge of the screen.</item>
     </string-array>
-    <string name="scene42">Dashes where the bar should be, and a screen with an arrow coming down from its top edge</string>
     <string-array name="hints_43">
         <item>What if the bar were too long?</item>
         <item>Slice the bar with your finger, right where the filled part ends.</item>
     </string-array>
-    <string name="scene43">A thick bar that stops filling, and a pair of scissors</string>
     <string-array name="hints_44">
         <item>That number is quite heavy.</item>
         <item>Carry the number to the other end of the bar.</item>
     </string-array>
-    <string name="scene44">The number stands on the left end of the bar, which leans like a seesaw</string>
     <string-array name="hints_46">
         <item>Shh. It is falling asleep.</item>
         <item>Rock the phone very gently, from one side to the other.</item>
     </string-array>
-    <string name="scene46">The number has sleepy eyes, above a cradle that rocks slowly</string>
     <string-array name="hints_50">
         <item>The sand is at the bottom.</item>
         <item>Turn the phone upside down, and wait.</item>
     </string-array>
-    <string name="scene50">An hourglass with all its sand at the bottom</string>
     <string-array name="hints_52">
         <item>The code is right before your eyes.</item>
         <item>It is the number of the level.</item>
@@ -50,17 +41,14 @@
         <item>It is raining, and the bar stays dry.</item>
         <item>Turn the umbrella inside out: pull it up.</item>
     </string-array>
-    <string name="scene53">It is raining, and an open umbrella covers the bar</string>
     <string-array name="hints_54">
         <item>It rolls. And there is a hole in your screen.</item>
         <item>Tilt the phone to roll the marble into the camera.</item>
     </string-array>
-    <string name="scene54">A ball that rolls, and a ring pulsing around a hole at the edge of the screen</string>
     <string-array name="hints_58">
         <item>This clock is wrong.</item>
         <item>Set it to the time it is, right now.</item>
     </string-array>
-    <string name="scene58">A clock with hands</string>
     <string-array name="hints_60">
         <item>A ball, a net…</item>
         <item>Throw the ball into the zero.</item>

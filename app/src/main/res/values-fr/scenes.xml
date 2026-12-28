@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
+<resources>
+    <string name="scene37">Une barre épaisse avec un trou ; le bouton dessous a la taille du trou</string>
+    <string name="scene38">Une porte fermée ; on y frappe trois coups</string>
+    <string name="scene41">La barre se remplit toute seule, mais fuit par un trou</string>
+    <string name="scene42">Des pointillés à la place de la barre, et un écran avec une flèche qui descend de son bord haut</string>
+    <string name="scene43">Une barre épaisse qui ne se remplit plus, et une paire de ciseaux</string>
+    <string name="scene44">Le nombre est posé au bout gauche de la barre, qui penche comme une bascule</string>
+    <string name="scene46">Le nombre a les yeux qui se ferment, au-dessus d\'un berceau qui balance lentement</string>
+    <string name="scene50">Un sablier dont tout le sable est en bas</string>
+    <string name="scene53">Il pleut, et un parapluie ouvert couvre la barre</string>
+    <string name="scene54">Une bille qui roule, et un anneau qui bat autour d\'un trou au bord de l\'écran</string>
+    <string name="scene58">Une horloge à aiguilles</string>
+    <string name="scene60">Un ballon posé sur la barre, et un filet sous le zéro</string>
+    <string name="scene61">Un téléphone qui sonne</string>
+    <string name="scene62">Un étang sous la barre : le nombre et un bouton s\'y reflètent</string>
+    <string name="scene63">Tout le niveau est imprimé sur une feuille, dont un coin rebique</string>
+    <string name="scene65">Une flèche de souris d\'ordinateur, et un bouton</string>
+    <string name="scene69">Le noir, et le contour d\'une lampe de poche</string>
+    <string name="scene71">Un nombre à deux chiffres</string>
+    <string name="scene72">Une bille au début de la barre, et un œil qui la regarde</string>
+    <string name="scene81">Une clé USB devant sa prise</string>
+    <string name="scene85">1 pour cent, et deux gros zéros</string>
+    <string name="scene91">Un lacet noué</string>
+    <string name="scene97">Un chat qui dort sur la barre</string>
+</resources>

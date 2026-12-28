@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
+<resources>
+    <string name="scene37">Bar tebal dengan sebuah lubang; tombol di bawahnya seukuran lubang itu</string>
+    <string name="scene38">Pintu tertutup; seseorang mengetuk tiga kali</string>
+    <string name="scene41">Bar terisi sendiri, tetapi bocor lewat sebuah lubang</string>
+    <string name="scene42">Garis putus-putus di tempat bar, dan layar dengan panah turun dari tepi atasnya</string>
+    <string name="scene43">Bar tebal yang berhenti terisi, dan sebuah gunting</string>
+    <string name="scene44">Angka berdiri di ujung kiri bar, yang miring seperti jungkat-jungkit</string>
+    <string name="scene46">Angka bermata mengantuk, di atas buaian yang berayun pelan</string>
+    <string name="scene50">Jam pasir dengan semua pasirnya di bawah</string>
+    <string name="scene53">Hujan turun, dan payung terbuka menutupi bar</string>
+    <string name="scene54">Kelereng yang menggelinding, dan cincin berdenyut mengelilingi lubang di tepi layar</string>
+    <string name="scene58">Jam dengan jarum</string>
+    <string name="scene60">Bola di atas bar, dan jaring di bawah angka nol</string>
+    <string name="scene61">Telepon yang berdering</string>
+    <string name="scene62">Kolam di bawah bar: angka dan sebuah tombol terpantul di dalamnya</string>
+    <string name="scene63">Seluruh level tercetak di selembar kertas yang satu sudutnya terangkat</string>
+    <string name="scene65">Panah tetikus komputer, dan sebuah tombol</string>
+    <string name="scene69">Kegelapan, dan garis bentuk senter</string>
+    <string name="scene71">Angka dua digit</string>
+    <string name="scene72">Kelereng di awal bar, dan mata yang mengawasinya</string>
+    <string name="scene81">Diska USB di depan colokannya</string>
+    <string name="scene85">1 persen, dan dua angka nol besar</string>
+    <string name="scene91">Tali sepatu yang diikat pita</string>
+    <string name="scene97">Kucing yang tidur di atas bar</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
+<resources>
+    <string name="scene37">Uma barra grossa com um buraco; o botão embaixo tem o tamanho do buraco</string>
+    <string name="scene38">Uma porta fechada; alguém bate três vezes</string>
+    <string name="scene41">A barra se enche sozinha, mas vaza por um buraco</string>
+    <string name="scene42">Um tracejado no lugar da barra, e uma tela com uma seta que desce da borda de cima</string>
+    <string name="scene43">Uma barra grossa que para de encher, e uma tesoura</string>
+    <string name="scene44">O número está na ponta esquerda da barra, que se inclina como uma gangorra</string>
+    <string name="scene46">O número tem olhos sonolentos, acima de um berço que balança devagar</string>
+    <string name="scene50">Uma ampulheta com toda a areia embaixo</string>
+    <string name="scene53">Está chovendo, e um guarda-chuva aberto cobre a barra</string>
+    <string name="scene54">Uma bolinha que rola, e um anel que pulsa em volta de um buraco na borda da tela</string>
+    <string name="scene58">Um relógio de ponteiros</string>
+    <string name="scene60">Uma bola em cima da barra, e uma rede embaixo do zero</string>
+    <string name="scene61">Um telefone tocando</string>
+    <string name="scene62">Um lago sob a barra: o número e um botão se refletem nele</string>
+    <string name="scene63">O nível inteiro está impresso em uma folha, com um canto levantado</string>
+    <string name="scene65">Uma seta de mouse de computador, e um botão</string>
+    <string name="scene69">Escuridão, e o contorno de uma lanterna</string>
+    <string name="scene71">Um número de dois algarismos</string>
+    <string name="scene72">Uma bolinha no começo da barra, e um olho que a observa</string>
+    <string name="scene81">Um pen drive diante da entrada</string>
+    <string name="scene85">1 por cento, e dois zeros grandes</string>
+    <string name="scene91">Um cadarço amarrado em laço</string>
+    <string name="scene97">Um gato dormindo sobre a barra</string>
+</resources>

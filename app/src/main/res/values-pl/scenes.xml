@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
+<resources>
+    <string name="scene37">Gruby pasek z dziurą; przycisk pod nim ma rozmiar tej dziury</string>
+    <string name="scene38">Zamknięte drzwi; ktoś puka trzy razy</string>
+    <string name="scene41">Pasek napełnia się sam, ale przecieka przez dziurę</string>
+    <string name="scene42">Kreski zamiast paska i ekran ze strzałką schodzącą z górnej krawędzi</string>
+    <string name="scene43">Gruby pasek, który przestał się napełniać, i nożyczki</string>
+    <string name="scene44">Liczba stoi na lewym końcu paska, który przechyla się jak huśtawka</string>
+    <string name="scene46">Liczba ma senne oczy, a pod nią powoli kołysze się kołyska</string>
+    <string name="scene50">Klepsydra z całym piaskiem na dole</string>
+    <string name="scene53">Pada deszcz, a otwarty parasol zasłania pasek</string>
+    <string name="scene54">Tocząca się kulka i pulsujący pierścień wokół dziury przy krawędzi ekranu</string>
+    <string name="scene58">Zegar ze wskazówkami</string>
+    <string name="scene60">Piłka na pasku i siatka pod zerem</string>
+    <string name="scene61">Dzwoniący telefon</string>
+    <string name="scene62">Staw pod paskiem: odbijają się w nim liczba i przycisk</string>
+    <string name="scene63">Cały poziom jest wydrukowany na kartce, której róg odstaje</string>
+    <string name="scene65">Strzałka myszy komputerowej i przycisk</string>
+    <string name="scene69">Ciemność i zarys latarki</string>
+    <string name="scene71">Liczba dwucyfrowa</string>
+    <string name="scene72">Kulka na początku paska i oko, które na nią patrzy</string>
+    <string name="scene81">Wtyczka USB przed gniazdem</string>
+    <string name="scene85">1 procent i dwa duże zera</string>
+    <string name="scene91">Sznurowadło zawiązane na kokardę</string>
+    <string name="scene97">Kot śpiący na pasku</string>
+</resources>

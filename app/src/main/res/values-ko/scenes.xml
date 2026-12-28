@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
+<resources>
+    <string name="scene37">구멍이 난 두꺼운 막대. 아래 버튼은 구멍과 크기가 같음</string>
+    <string name="scene38">닫힌 문. 누군가 세 번 노크함</string>
+    <string name="scene41">막대가 저절로 차오르지만 구멍으로 새고 있음</string>
+    <string name="scene42">막대 자리에 점선, 그리고 위쪽 끝에서 화살표가 내려오는 화면</string>
+    <string name="scene43">더 이상 차지 않는 두꺼운 막대와 가위</string>
+    <string name="scene44">숫자가 막대 왼쪽 끝에 서 있고, 막대는 시소처럼 기울어 있음</string>
+    <string name="scene46">졸린 눈을 한 숫자와 천천히 흔들리는 요람</string>
+    <string name="scene50">모래가 모두 아래에 있는 모래시계</string>
+    <string name="scene53">비가 내리고, 펼친 우산이 막대를 가리고 있음</string>
+    <string name="scene54">굴러가는 구슬과 화면 가장자리 구멍 둘레에서 뛰는 고리</string>
+    <string name="scene58">바늘이 있는 시계</string>
+    <string name="scene60">막대 위의 공과 0 아래의 그물</string>
+    <string name="scene61">울리는 전화기</string>
+    <string name="scene62">막대 아래 연못에 숫자와 버튼이 비침</string>
+    <string name="scene63">레벨 전체가 종이에 인쇄되어 있고 한쪽 모서리가 들려 있음</string>
+    <string name="scene65">컴퓨터 마우스 화살표와 버튼</string>
+    <string name="scene69">어둠, 그리고 손전등의 윤곽</string>
+    <string name="scene71">두 자리 숫자</string>
+    <string name="scene72">막대 시작점의 구슬과 그것을 지켜보는 눈</string>
+    <string name="scene81">단자 앞의 USB 메모리</string>
+    <string name="scene85">1퍼센트와 커다란 0 두 개</string>
+    <string name="scene91">리본으로 묶인 신발 끈</string>
+    <string name="scene97">막대 위에서 자는 고양이</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
+<resources>
+    <string name="scene37">穴のあいた太いバー。下のボタンは穴と同じ大きさ</string>
+    <string name="scene38">閉まったドア。誰かが3回ノックしている</string>
+    <string name="scene41">バーはひとりでに増えるが、穴からもれている</string>
+    <string name="scene42">バーの場所に点線、そして上端から矢印が下りてくる画面</string>
+    <string name="scene43">増えるのが止まった太いバーと、はさみ</string>
+    <string name="scene44">バーの左端に数字がのり、シーソーのように傾いている</string>
+    <string name="scene46">眠そうな目をした数字と、ゆっくりゆれるゆりかご</string>
+    <string name="scene50">砂がすべて下に落ちた砂時計</string>
+    <string name="scene53">雨が降り、開いた傘がバーをおおっている</string>
+    <string name="scene54">転がる玉と、画面の端の穴のまわりで脈打つ輪</string>
+    <string name="scene58">針のある時計</string>
+    <string name="scene60">バーの上のボールと、ゼロの下のネット</string>
+    <string name="scene61">鳴っている電話</string>
+    <string name="scene62">バーの下の池に、数字とボタンが映っている</string>
+    <string name="scene63">レベル全体が一枚の紙に印刷され、角がめくれている</string>
+    <string name="scene65">パソコンのマウスの矢印と、ボタン</string>
+    <string name="scene69">暗闇と、懐中電灯の輪郭</string>
+    <string name="scene71">2けたの数字</string>
+    <string name="scene72">バーの始まりにある玉と、それを見つめる目</string>
+    <string name="scene81">差し込み口の前のUSBメモリ</string>
+    <string name="scene85">1パーセントと、大きなゼロが二つ</string>
+    <string name="scene91">ちょう結びの靴ひも</string>
+    <string name="scene97">バーの上で眠る猫</string>
+</resources>
