@@ -8,8 +8,8 @@ INK='#0b0b0c'
 ST=f'fill="none" stroke="{INK}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"'
 HAND='<path d="M0 0c-22 0-34 16-34 36v190l-44-40c-20-18-46-14-58 4-10 15-6 32 6 46l108 128c20 24 44 36 78 36h72c66 0 104-44 104-108V170c0-22-14-36-32-36s-30 12-32 28c-2-22-16-36-34-36s-32 12-34 32c-2-22-16-34-34-34s-30 12-32 30V36C34 16 22 0 0 0z" fill="#fff" stroke="#0b0b0c" stroke-width="14" stroke-linejoin="round"/>'
 TEXTS={
- 'fr':['Une barre.<br>60 façons de la remplir.','Secouez-le.','Retournez-le.','Profitez de la pluie.','Méfiez-vous de celle-ci.','Négociez avec le chat.','Marquez un panier.','Ou ne faites rien du tout.','Non.'],
- 'en':['One bar.<br>60 ways to fill it.','Shake it.','Turn it over.','Make the most of the rain.','Do not trust this one.','Negotiate with the cat.','Score a basket.','Or do nothing at all.','No.'],
+ 'fr':['Une barre.<br>100 façons de la remplir.','Secouez-le.','Retournez-le.','Profitez de la pluie.','Méfiez-vous de celle-ci.','Négociez avec le chat.','Marquez un panier.','Ou ne faites rien du tout.','Non.'],
+ 'en':['One bar.<br>100 ways to fill it.','Shake it.','Turn it over.','Make the most of the rain.','Do not trust this one.','Negotiate with the cat.','Score a basket.','Or do nothing at all.','No.'],
 }
 
 class Kind:
@@ -81,7 +81,7 @@ for k in KINDS:
         for i,(ground,title,drawing) in enumerate(scenes(k,l),1):
             jobs.append((f'{STORE}/{NAMES[k.name,l].format(i)}',f'<body style="background:{ground};width:{w}px;height:{h}px"><div class=stage style="left:{(w-1920*scale)/2:.1f}px;height:{k.stage}px;transform:scale({scale})"><h1>{title}</h1>{drawing}</div><div class=b style="height:{34*scale:.0f}px"><i style="width:{i*12.5}%"></i></div>',w,h))
         if k.name=='android':
-            words='60 façons de la remplir.' if l=='fr' else '60 ways to fill it.'
+            words='100 façons de la remplir.' if l=='fr' else '100 ways to fill it.'
             jobs.append((f'{STORE}/'+('fr-FR/presentation.png' if l=='fr' else 'en-US/feature.png'),f'<body style="background:#FFD23F;width:1024px;height:500px"><div style="position:absolute;left:56px;top:128px;font-size:84px;letter-spacing:-4px">Progressbar</div><div style="position:absolute;left:60px;top:254px;width:440px;height:26px;background:#0b0b0c2e"><i style="display:block;width:72%;height:100%;background:#0b0b0c"></i></div><div style="position:absolute;left:58px;top:308px;font-size:36px;letter-spacing:-1.5px">{words}</div>{k.screen("18",860,250,540,-15,op=.22,z=1)}{k.screen("18",860,250,540,-3)}',1024,500))
 with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as work, ThreadPoolExecutor(4) as pool:
     list(pool.map(lambda job:render(work,*job),jobs))
