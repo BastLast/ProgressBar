@@ -131,6 +131,8 @@ class Level: Screen {
     override func opened() {
         build()
         bar.layoutIfNeeded()
+        // The way back to the menu, but where finding the way back is the level
+        if birth != 33 { add(BackSign(self), 28, 32).layer.zPosition = 70 }
         curtain.isUserInteractionEnabled = false
         curtain.isHidden = true
         curtain.layer.zPosition = 90
@@ -144,7 +146,7 @@ class Level: Screen {
                 self.curtain.frame = CGRect(x: self.barLeft, y: self.barY, width: self.barWidth, height: 0)
             }, completion: { _ in if !self.isWon { self.curtain.isHidden = true } })
         }
-        for view in subviews where view !== curtain && view !== bar && view.alpha == 1 {
+        for view in subviews where view !== curtain && view !== bar && !(view is BackSign) && view.alpha == 1 {
             view.alpha = 0
             UIView.animate(withDuration: 0.32, delay: 0, options: .allowUserInteraction) { view.alpha = 1 }
         }

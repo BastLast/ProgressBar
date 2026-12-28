@@ -568,7 +568,8 @@ final class Level63: Level {
     override func build() {
         // What lies under it is already won
         bar.set(100, animated: false)
-        sheetFrame = CGRect(x: 24, y: 14, width: W - 48, height: H - 28)
+        // Clear of the way back to the menu
+        sheetFrame = CGRect(x: 48, y: 14, width: W - 96, height: H - 28)
         sheet.frame = sheetFrame
         sheet.backgroundColor = paint.ground
         sheet.layer.borderColor = paint.line.cgColor
@@ -578,7 +579,7 @@ final class Level63: Level {
         let button = Key("+", paint)
         for (view, y) in [(copy, number.center.y), (track, barY), (button, below)] as [(UIView, CGFloat)] {
             sheet.addSubview(view)
-            view.at(W / 2 - 24, y - 14)
+            view.at(W / 2 - 48, y - 14)
             view.isAccessibilityElement = false
         }
         addSubview(sheet)

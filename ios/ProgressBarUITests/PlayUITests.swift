@@ -153,6 +153,8 @@ final class SystemTests: Player {
         app.buttons["play"].tap()
         for _ in 0..<5 { app.buttons["key"].tap() }
         assertWon(1)
+        app.buttons["back"].tap()
+        XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 5))
         app.terminate()
         app.launchArguments = ["-AppleLanguages", "(en)"]
         app.launch()
