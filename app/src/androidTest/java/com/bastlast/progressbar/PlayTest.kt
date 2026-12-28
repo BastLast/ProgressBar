@@ -254,6 +254,16 @@ class PlayTest : Player() {
         assertEquals("no level is there twice", LEVELS.size, LEVELS.toSet().size)
     }
 
+    /** The window is kept while the screen is made again: another path than a first opening. */
+    @Test fun everyLevelCanBeMadeAgain() {
+        LEVELS.filter { it.isPlayableOn(context) }.forEach {
+            val level = open(it.birth)
+            onScreen { level.recreate() }
+            rest(400)
+            assertEquals(it, shown()!!.javaClass)
+        }
+    }
+
     @Test fun theLookIsChosenInTheSettings() {
         try {
             for (look in listOf(Look.FULL, Look.MONO, Look.COLOUR)) {

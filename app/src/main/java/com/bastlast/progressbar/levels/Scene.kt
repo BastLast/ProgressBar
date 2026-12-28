@@ -67,17 +67,7 @@ class Scene(
     /** The edges of the screen. */
     val edges: RectF get() = RectF(-middleX / unit, -middleY / unit, (width - middleX) / unit, (height - middleY) / unit)
 
-    init {
-        contentDescription = level.getString(description)
-        alpha = 0f
-        animate().alpha(1f).duration = ENTRANCE_MS
-        val screen = level.findViewById<ViewGroup>(R.id.level)
-        screen.addView(
-            this, if (behind) 0 else screen.indexOfChild(level.findViewById(R.id.curtain)),
-            ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
-        )
-    }
-
+    /** Before the view is added below: when a screen is made again, its window is there at once. */
     private val tick = object : Runnable {
         override fun run() {
             val now = System.nanoTime()
@@ -90,6 +80,17 @@ class Scene(
             }
             postOnAnimation(this)
         }
+    }
+
+    init {
+        contentDescription = level.getString(description)
+        alpha = 0f
+        animate().alpha(1f).duration = ENTRANCE_MS
+        val screen = level.findViewById<ViewGroup>(R.id.level)
+        screen.addView(
+            this, if (behind) 0 else screen.indexOfChild(level.findViewById(R.id.curtain)),
+            ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+        )
     }
 
     override fun onWindowVisibilityChanged(visibility: Int) {

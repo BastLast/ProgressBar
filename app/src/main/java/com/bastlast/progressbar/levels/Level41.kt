@@ -70,7 +70,7 @@ class Level41 : Level() {
 
     private fun step(elapsed: Float) {
         if (!leaking) {
-            level += SPEED * elapsed
+            level = (level + SPEED * elapsed).coerceAtMost((HOLES.getOrNull(patched) ?: FULL).toFloat())
         } else if (isPlugged()) {
             held += elapsed
             if (held >= PATCH_S) {
