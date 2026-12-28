@@ -61,6 +61,9 @@ final class Level37: Level {
 
 /// Someone knocks from inside the phone: knock back three times, on its back or on the table it lies on.
 final class Level38: Level {
+    /// What the speaker plays, the phone would feel as a knock.
+    override func loudness(of sound: Sounds.Name) -> Float { isWon ? 1 : 0 }
+
     private static let period = 3.9
     private var knocks: [Double] = []
     private var quiet = 0.0
@@ -92,6 +95,7 @@ final class Level38: Level {
             after(Double(index) * 0.26) { [unowned self] in
                 self.quiet = self.time + 0.15
                 self.tap(.rigid)
+                Sounds.shared.play(.knock)
                 for view in [self.door, self.handle, self.number] as [UIView] { view.shakeSideways(5) }
             }
         }
@@ -309,6 +313,7 @@ final class Level43: Level {
         let x = x - barLeft
         guard x > 20, x < end - 6 else { return }
         cuts += 1
+        Sounds.shared.play(.slice)
         tap(.medium)
         if x < fill - 14 {
             // What is cut off the full part falls with the rest, then grows again

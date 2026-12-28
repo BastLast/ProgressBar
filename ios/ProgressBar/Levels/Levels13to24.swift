@@ -87,6 +87,9 @@ final class Level16: Level {
 /// Turn the volume up, with the buttons on the side of the phone. At its highest the phone no longer says that
 /// they are pressed: getting there is enough.
 final class Level17: Level {
+    /// The volume is on its way to its highest: only the end is heard, and not that loud.
+    override func loudness(of sound: Sounds.Name) -> Float { sound == .win ? 0.25 : 0 }
+
     override func build() {
         idle(add(symbol("music.note", 50, paint.fill), W / 2, below)) { .init(translationX: 0, y: CGFloat(cos($0 * 2 * .pi / 1.2) - 1) * 7) }
         game.sensors.onVolume = { [unowned self] step, highest in
@@ -139,6 +142,9 @@ final class Level19: Level {
 
 /// Do nothing: the bar fills by itself, and any touch empties it. The button is only there to be tempting.
 final class Level20: Level {
+    /// The bar fills in silence: a button that answers would invite to press it again.
+    override func loudness(of sound: Sounds.Name) -> Float { sound == .press || sound == .step ? 0 : 1 }
+
     override func build() { add(key("+", "key") {}, W / 2, below) }
     private var wasTouched = false
 

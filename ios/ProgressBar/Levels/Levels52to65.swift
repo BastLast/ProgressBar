@@ -66,6 +66,8 @@ final class Level52: Level {
 
 /// It rains on an umbrella that keeps the bar dry: turned inside out, it pours the rain into the bar.
 final class Level53: Level {
+    override func step(_ degree: Int, _ share: Float) { Sounds.shared.play(.drop, degree: degree) }
+
     private struct Drop { let view: UIView; var x: CGFloat, y: CGFloat, speed: CGFloat, isCaught = false }
     private static let wide: CGFloat = 150
     private var drops: [Drop] = []
@@ -337,6 +339,8 @@ final class Level58: Level {
 
 /// The zero of the number is a basket: throw the ball into it, three times.
 final class Level60: Level {
+    override func step(_ degree: Int, _ share: Float) { Sounds.shared.play(.net) }
+
     private let ball = Grip()
     private var speed: CGPoint?
     private var home = CGPoint.zero, hoop = CGPoint.zero
@@ -443,6 +447,9 @@ final class Level60: Level {
 /// The sensor above the screen says when an ear is there, but an iPhone may keep it asleep while a game lies on
 /// its side, and an iPad has none: holding it still, upright and turned, as one does at the ear, counts too.
 final class Level61: Level {
+    /// The end is only murmured: an ear is there.
+    override func loudness(of sound: Sounds.Name) -> Float { sound == .win ? 0.25 : 0 }
+
     private let phone = Shape(), waves = Shape()
     private var first: SIMD3<Double>?, up = SIMD3<Double>(0, 0.5, 0.87)
     private var near = 0.0, upright = 0.0, ring = 0.6, dropped = 0.0
@@ -487,11 +494,16 @@ final class Level61: Level {
         waves.alpha = isRinging ? 1 : 0.15
         ring -= dt
         if ring <= 0 && isRinging && !game.sensors.isNear { ring = 0.12; tap(.heavy) }
-        guard let first else { return }
+        guard let first else {
+            if isRinging { Sounds.shared.play(.ring) }
+            return
+        }
         let turned = acos((first * up).sum().clamped(-1, 1)) * 180 / .pi
         // Near something and turned since it arrived: a hand on the sensor is not an ear
         near = game.sensors.isNear && turned > 35 && abs(up.z) < 0.9 ? near + dt : 0
         upright = abs(up.x) > 0.6 && abs(up.z) < 0.75 && turned > 35 ? upright + dt : 0
+        // Silent as soon as it is picked up
+        if isRinging && turned < 20 && !game.sensors.isNear { Sounds.shared.play(.ring) }
         filled = max(near / 1.5, upright / 2.5) * 100
         if isWon { UINotificationFeedbackGenerator().notificationOccurred(.success) }
     }
@@ -597,7 +609,7 @@ final class Level63: Level {
             self.lay()
         }
         grip.onEnd = { [unowned self] _, _, _ in
-            if self.pulled > self.W * 0.55 { self.isPeeling = true; self.grip.isUserInteractionEnabled = false; self.tap(.medium) }
+            if self.pulled > self.W * 0.55 { self.isPeeling = true; Sounds.shared.play(.peel); self.grip.isUserInteractionEnabled = false; self.tap(.medium) }
         }
         lay()
     }
@@ -699,6 +711,7 @@ final class Level65: Level {
         guard from != nil, travelled <= 8 else { return }
         // The click is over there, at the tip
         arrow.beat(0.8, 0.2)
+        Sounds.shared.play(.click)
         let ripple = Shape(stroke: paint.ink, width: 3)
         ripple.draw { $0.append(UIBezierPath(ovalIn: CGRect(x: -34, y: -34, width: 68, height: 68))) }
         add(ripple, tip.x, tip.y)

@@ -2,15 +2,51 @@
   "_": "The texts only the iPhone game has, or says differently. Add a language next to en and fr, then run strings.py.",
   "hint_6_1": {
     "en": "The bar likes the dark. Your phone has a dark mode.",
-    "fr": "La barre aime le noir. Votre téléphone a un mode sombre."
+    "fr": "La barre aime le noir. Votre téléphone a un mode sombre.",
+    "de": "Der Balken mag es dunkel. Dein Handy hat einen Dunkelmodus.",
+    "es": "A la barra le gusta la oscuridad. Tu móvil tiene un modo oscuro.",
+    "id": "Batang ini suka gelap. Ponselmu punya mode gelap.",
+    "it": "Alla barra piace il buio. Il tuo telefono ha una modalità scura.",
+    "ja": "バーは暗いのが好き。スマホにはダークモードがあります。",
+    "ko": "막대는 어둠을 좋아해요. 휴대폰에는 다크 모드가 있어요.",
+    "nl": "De balk houdt van donker. Je telefoon heeft een donkere modus.",
+    "pl": "Pasek lubi ciemność. Twój telefon ma tryb ciemny.",
+    "pt": "A barra gosta do escuro. Seu celular tem um modo escuro.",
+    "ru": "Полоска любит темноту. В телефоне есть тёмный режим.",
+    "tr": "Çubuk karanlığı sever. Telefonunun karanlık modu var.",
+    "zh-Hans": "进度条喜欢黑暗。你的手机有深色模式。"
   },
   "hint_33_1": {
     "en": "Go back, without fear: swipe from the left edge of the screen.",
-    "fr": "Revenez en arrière, sans crainte : glissez depuis le bord gauche de l’écran."
+    "fr": "Revenez en arrière, sans crainte : glissez depuis le bord gauche de l’écran.",
+    "de": "Geh zurück, keine Angst: Wische vom linken Bildschirmrand.",
+    "es": "Vuelve atrás, sin miedo: desliza desde el borde izquierdo de la pantalla.",
+    "id": "Kembali saja, jangan takut: usap dari tepi kiri layar.",
+    "it": "Torna indietro, senza paura: scorri dal bordo sinistro dello schermo.",
+    "ja": "怖がらずに戻って。画面の左端からスワイプ。",
+    "ko": "겁내지 말고 뒤로 가세요. 화면 왼쪽 가장자리에서 미세요.",
+    "nl": "Ga terug, geen angst: veeg vanaf de linkerrand van het scherm.",
+    "pl": "Cofnij się bez obaw: przesuń palcem od lewej krawędzi ekranu.",
+    "pt": "Volte, sem medo: deslize a partir da borda esquerda da tela.",
+    "ru": "Вернитесь назад, не бойтесь: проведите от левого края экрана.",
+    "tr": "Korkmadan geri dön: ekranın sol kenarından kaydır.",
+    "zh-Hans": "放心返回：从屏幕左边缘向右滑动。"
   },
   "hint_35_seen": {
     "en": "Watch the button blink, then repeat: short, or long.",
-    "fr": "Regardez le bouton clignoter, puis répétez : court, ou long."
+    "fr": "Regardez le bouton clignoter, puis répétez : court, ou long.",
+    "de": "Schau, wie der Knopf blinkt, und wiederhole: kurz oder lang.",
+    "es": "Mira cómo parpadea el botón y repite: corto o largo.",
+    "id": "Lihat tombolnya berkedip, lalu ulangi: pendek atau panjang.",
+    "it": "Guarda il pulsante lampeggiare, poi ripeti: breve o lungo.",
+    "ja": "ボタンの点滅を見て、まねしよう。短く、または長く。",
+    "ko": "버튼이 깜빡이는 걸 보고 따라 하세요. 짧게, 또는 길게.",
+    "nl": "Kijk hoe de knop knippert en doe het na: kort of lang.",
+    "pl": "Patrz, jak miga przycisk, i powtórz: krótko lub długo.",
+    "pt": "Veja o botão piscar e repita: curto ou longo.",
+    "ru": "Смотрите, как мигает кнопка, и повторите: коротко или долго.",
+    "tr": "Düğmenin yanıp sönüşünü izle, sonra tekrarla: kısa ya da uzun.",
+    "zh-Hans": "看按钮闪烁，然后重复：短按或长按。"
   },
   "hint_36_1": {
     "en": "It weighs nothing in a falling lift. Hold it tight and lower it all at once, a few times.",
@@ -30,55 +66,67 @@
   },
   "hint_73_1": {
     "en": "You play too well.",
-    "fr": "Vous jouez trop bien."
+    "fr": "Vous jouez trop bien.",
+    "de": "Du spielst zu gut.",
+    "es": "Juegas demasiado bien.",
+    "id": "Kamu bermain terlalu bagus.",
+    "it": "Giochi troppo bene.",
+    "ja": "上手すぎます。",
+    "ko": "너무 잘하고 있어요.",
+    "nl": "Je speelt te goed.",
+    "pl": "Grasz za dobrze.",
+    "pt": "Você joga bem demais.",
+    "ru": "Вы играете слишком хорошо.",
+    "tr": "Fazla iyi oynuyorsun.",
+    "zh-Hans": "你玩得太好了。"
   },
   "hint_73_2": {
     "en": "Make mistakes on purpose: always the same button.",
-    "fr": "Trompez-vous exprès : toujours le même bouton."
+    "fr": "Trompez-vous exprès : toujours le même bouton.",
+    "de": "Mach absichtlich Fehler: immer derselbe Knopf.",
+    "es": "Equivócate a propósito: siempre el mismo botón.",
+    "id": "Sengaja salah: selalu tombol yang sama.",
+    "it": "Sbaglia apposta: sempre lo stesso pulsante.",
+    "ja": "わざと間違えよう。ずっと同じボタンで。",
+    "ko": "일부러 틀리세요. 계속 같은 버튼으로.",
+    "nl": "Maak expres fouten: steeds dezelfde knop.",
+    "pl": "Myl się celowo: ciągle ten sam przycisk.",
+    "pt": "Erre de propósito: sempre o mesmo botão.",
+    "ru": "Ошибайтесь нарочно: всё время одна и та же кнопка.",
+    "tr": "Bilerek yanlış yap: hep aynı düğme.",
+    "zh-Hans": "故意犯错：一直按同一个按钮。"
   },
   "hint_90_1": {
     "en": "No way through on this side. And on the other?",
-    "fr": "Ça ne passe pas par là. Et par l’autre côté ?"
+    "fr": "Ça ne passe pas par là. Et par l’autre côté ?",
+    "de": "Hier geht es nicht durch. Und andersherum?",
+    "es": "Por este lado no se pasa. ¿Y por el otro?",
+    "id": "Lewat sini buntu. Kalau lewat sisi lain?",
+    "it": "Di qua non si passa. E dall’altra parte?",
+    "ja": "こちらは行き止まり。では、反対側は？",
+    "ko": "이쪽은 막혔어요. 반대쪽은요?",
+    "nl": "Hier kom je er niet door. En aan de andere kant?",
+    "pl": "Tędy nie przejdzie. A z drugiej strony?",
+    "pt": "Por aqui não passa. E pelo outro lado?",
+    "ru": "Здесь не пройти. А с другой стороны?",
+    "tr": "Buradan geçilmiyor. Ya öbür taraftan?",
+    "zh-Hans": "这边走不通。另一边呢？"
   },
   "hint_90_2": {
     "en": "Swipe to the left.",
-    "fr": "Glissez vers la gauche."
-  },
-  "tokens": {
-    "en": "Tokens to skip a level: %d",
-    "fr": "Jetons pour passer un niveau : %d"
-  },
-  "skip_ask": {
-    "en": "Skip this level for a token? You get it back when you come back and win.",
-    "fr": "Passer ce niveau contre un jeton ? Il vous est rendu si vous revenez le gagner."
-  },
-  "skip_free": {
-    "en": "No token left, but this one is on the house. Skip this level?",
-    "fr": "Plus de jeton, mais celui-ci est offert. Passer ce niveau ?"
-  },
-  "stuck": {
-    "en": "Hey, stuck?",
-    "fr": "Hé, ça coince ?"
-  },
-  "skip_yes": {
-    "en": "Skip",
-    "fr": "Passer"
-  },
-  "skip_no": {
-    "en": "Keep trying",
-    "fr": "Continuer"
-  },
-  "code": {
-    "en": "Secret code",
-    "fr": "Code secret"
-  },
-  "code_right": {
-    "en": "One more token!",
-    "fr": "Un jeton de plus !"
-  },
-  "code_used": {
-    "en": "Code already used",
-    "fr": "Code déjà utilisé"
+    "fr": "Glissez vers la gauche.",
+    "de": "Wische nach links.",
+    "es": "Desliza hacia la izquierda.",
+    "id": "Usap ke kiri.",
+    "it": "Scorri verso sinistra.",
+    "ja": "左へスワイプ。",
+    "ko": "왼쪽으로 미세요.",
+    "nl": "Veeg naar links.",
+    "pl": "Przesuń w lewo.",
+    "pt": "Deslize para a esquerda.",
+    "ru": "Проведите влево.",
+    "tr": "Sola kaydır.",
+    "zh-Hans": "向左滑动。"
   },
   "achievements": {
     "en": "Achievements ›",
@@ -111,5 +159,37 @@
     "ru": "Не удалось подключиться к Game Center",
     "tr": "Game Center’a bağlanılamadı",
     "zh-Hans": "无法连接到 Game Center"
+  },
+  "scene90": {
+    "en": "A ball in a slide open at both ends, and a wall between it and a ring",
+    "fr": "Une bille dans une glissière ouverte aux deux bouts, et un mur entre elle et un anneau",
+    "de": "Eine Kugel in einer Schiene, die an beiden Enden offen ist, und eine Wand zwischen ihr und einem Ring",
+    "es": "Una bola en un carril abierto por los dos lados, y un muro entre ella y un aro",
+    "id": "Bola di jalur yang terbuka di kedua ujungnya, dan tembok di antara bola dan cincin",
+    "it": "Una pallina in una guida aperta alle due estremità, e un muro tra lei e un anello",
+    "ja": "両端が開いたレールの上の玉と、輪との間にある壁",
+    "ko": "양쪽 끝이 열린 홈 안의 공, 그리고 공과 고리 사이의 벽",
+    "nl": "Een bal in een goot die aan beide kanten open is, en een muur tussen de bal en een ring",
+    "pl": "Kulka w rynnie otwartej z obu stron i ściana między nią a pierścieniem",
+    "pt": "Uma bola num trilho aberto nas duas pontas, e um muro entre ela e um anel",
+    "ru": "Шарик в жёлобе, открытом с обеих сторон, и стена между ним и кольцом",
+    "tr": "İki ucu açık bir yuvada bir top ve topla halka arasında bir duvar",
+    "zh-Hans": "一条两端开口的滑道里有一个球，球和圆环之间有一堵墙"
+  },
+  "sound": {
+    "en": "Sound",
+    "fr": "Son",
+    "de": "Ton",
+    "es": "Sonido",
+    "id": "Suara",
+    "it": "Suono",
+    "ja": "サウンド",
+    "ko": "소리",
+    "nl": "Geluid",
+    "pl": "Dźwięk",
+    "pt": "Som",
+    "ru": "Звук",
+    "tr": "Ses",
+    "zh-Hans": "声音"
   }
 }

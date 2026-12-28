@@ -65,10 +65,7 @@ class Sensors {
     func watchVolume(_ on: Bool) {
         let session = AVAudioSession.sharedInstance()
         volume = nil
-        guard on else {
-            try? session.setActive(false, options: .notifyOthersOnDeactivation)
-            return
-        }
+        guard on else { return }
         // Ambient: whoever plays music keeps it
         try? session.setCategory(.ambient)
         try? session.setActive(true)

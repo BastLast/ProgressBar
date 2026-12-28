@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turns the texts of the Android game into those of the iPhone one: python3 ios/scripts/strings.py
 
-Reads app/src/main/res/values*/{strings,hints}.xml and ios/scripts/texts.json, and writes one
+Reads the texts of app/src/main/res/values*/ (FILES below) and ios/scripts/texts.json, and writes one
 Localizable.strings per language. To be run again whenever either changes. A text of texts.json wins over
 that of Android in the languages it is given in; the others keep that of Android, or English if there is none.
 """
@@ -13,6 +13,9 @@ from pathlib import Path
 
 IOS = Path(__file__).resolve().parent.parent
 ANDROID = IOS.parent / 'app/src/main/res'
+FILES = ('strings.xml', 'hints.xml', 'tokens.xml', 'scenes.xml')
+# What only the Android game says: nobody played before on an iPhone, and the flashlight cannot be read there
+LEFT_OUT = {'start_over', 'start_over_title', 'start_over_go', 'more_help', 'scene69', 'hint_30_1', 'hint_69_1', 'hint_69_2'}
 # The languages Android spells its own way
 CODES = {'in': 'id', 'zh': 'zh-Hans'}
 
@@ -29,7 +32,7 @@ def clean(text):
 def read(folder):
     """Every text of a language, the clues being named hint_<birth>_<rank>."""
     texts = {}
-    for file in ('strings.xml', 'hints.xml'):
+    for file in FILES:
         if not (folder / file).exists():
             continue
         for entry in ET.parse(folder / file).getroot():
@@ -43,7 +46,7 @@ def read(folder):
                     texts.update({f'hint_{birth[1]}_{rank}': item for rank, item in enumerate(items, 1)})
                 elif name == 'hints':
                     texts.update({f'hint_{number}_1': item for number, item in enumerate(items, 1)})
-    return texts
+    return {name: text for name, text in texts.items() if name not in LEFT_OUT}
 
 
 def quote(text):

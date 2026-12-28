@@ -175,7 +175,10 @@ class Screen: UIView {
 }
 
 private final class Card: UIControl {
-    var onPress: (() -> Void)? { didSet { addTarget(self, action: #selector(pressed), for: .touchUpInside) } }
+    var onPress: (() -> Void)? { didSet {
+        addTarget(self, action: #selector(pressed), for: .touchUpInside)
+        addTarget(Sounds.shared, action: #selector(Sounds.touched), for: .touchDown)
+    }  }
     @objc private func pressed() { onPress?() }
     override func accessibilityActivate() -> Bool { onPress?(); return true }
     override var isHighlighted: Bool { didSet { alpha = isHighlighted ? 0.6 : 1 } }

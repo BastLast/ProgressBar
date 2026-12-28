@@ -46,11 +46,11 @@ Les succès sont ceux d'Android (`store/succes`), avec les mêmes règles, dans 
 python3 ios/scripts/strings.py -v
 ```
 
-convertit les `strings.xml` et `hints.xml` d'Android, à relancer quand ils changent. `scripts/texts.json` contient les textes propres à l'iPhone, en anglais et en français : ajouter les autres langues à côté. Un texte sans traduction reste en anglais.
+convertit les textes d'Android (`strings.xml`, `hints.xml`, `tokens.xml`, `scenes.xml`), à relancer quand ils changent, et liste ce qui n'est pas traduit. `scripts/texts.json` contient les textes propres à l'iPhone, dans les 14 langues : il l'emporte sur Android.
 
-## Avant de publier
+## Son
 
-`AppStoreID` dans `Info.plist` est vide : tant qu'il l'est, le bouton « Noter le jeu » de l'écran de fin est caché.
+Les fichiers de `Resources/Sounds` sont une copie de ceux de `sound/`, dont le README dit quand chacun s'entend et à quel volume. `Sounds.swift` les joue : muets avec le bouton silencieux, sans couper la musique du joueur, rien hors de l'écran. Un niveau qui doit se taire redéfinit `loudness(of:)`.
 
 ## Les niveaux, comparés à Android
 

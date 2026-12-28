@@ -508,6 +508,7 @@ final class Level97: Level {
         stroking += dt
         if stroking < 0.3 && finger != nil && awake <= 0 && stroked < 5 {
             stroked += dt
+            Sounds.shared.play(.purr)
             if stroked >= 5 { game.achievements.earn(.purr) }
         }
         light.isHidden = finger == nil

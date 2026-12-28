@@ -54,6 +54,8 @@ class Level: Screen {
     var usesCompass: Bool { false }
     /// The edges of the screen it is played with, where the system must wait.
     var edges: UIRectEdge { [] }
+    /// How loud a noise may be, from 0 to 1: none that would tell the solution, nor spoil what the phone is feeling.
+    func loudness(of sound: Sounds.Name) -> Float { 1 }
     /// Which text tells the clue of this rank, from 1.
     func hint(_ rank: Int) -> String { "hint_\(birth)_\(rank)" }
     /// What covers the screen once the level is won: the bar, unless it is hidden.
@@ -67,10 +69,27 @@ class Level: Screen {
             if isWon { filled = oldValue; return }
             filled = filled.clamped(0, 100)
             if filled - oldValue >= 5 { swell() }
+            sing(from: oldValue)
             bar.set(filled)
             if filled >= 99.99 { win() }
         }
     }
+
+    /// The last note heard: a bar that hesitates around one does not repeat it.
+    private var note = 0
+
+    /// Climbs with the bar: a clear step always sings, what fills little by little only when it reaches a new note.
+    private func sing(from before: Double) {
+        let degree = Sounds.degree(filled), isStep = filled - before >= 5
+        if filled * 7 / 100 <= Double(note - 1) { note = degree }
+        // What a level opens with is no step, and the end is for `win`
+        guard time > 0, filled < 99.99, filled > before, isStep || degree > note else { if time == 0 { note = degree }; return }
+        note = degree
+        step(degree, isStep ? 1 : 0.6)
+    }
+
+    /// What a step sounds like, where the level has a noise of its own for it.
+    func step(_ degree: Int, _ share: Float) { Sounds.shared.play(.step, share: share, degree: degree) }
 
     /// Empties the bar with a shake, so a mistake is felt as one.
     func fail() {
@@ -84,6 +103,7 @@ class Level: Screen {
         if !isWon && question == nil && time != lastMistake {
             lastMistake = time
             game.achievements.mistake()
+            Sounds.shared.play(.fail)
         }
         (view ?? bar).shakeSideways()
         tap(.medium)
@@ -135,7 +155,18 @@ class Level: Screen {
     // MARK: Coming and going
 
     override func opened() {
+        Sounds.shared.level = { [weak self] in self?.loudness(of: $0) ?? 1 }
         game.achievements.open(birth)
+        // What the drawing shows, for who hears the screen rather than see it
+        let scene = text("scene\(birth)")
+        if scene != "scene\(birth)" {
+            let drawing = UIView(frame: CGRect(x: barLeft, y: barY + 20, width: barWidth, height: H - barY - 30))
+            drawing.isUserInteractionEnabled = false
+            drawing.isAccessibilityElement = true
+            drawing.accessibilityTraits = .image
+            drawing.accessibilityLabel = scene
+            insertSubview(drawing, at: 0)
+        }
         build()
         bar.layoutIfNeeded()
         // The way back to the menu, but where finding the way back is the level
@@ -163,6 +194,7 @@ class Level: Screen {
     }
 
     override func closed() {
+        Sounds.shared.level = nil
         flushSearch()
         game.sensors.onMotion = nil
         game.sensors.stopMotion()
@@ -176,6 +208,9 @@ class Level: Screen {
         helpSign?.removeFromSuperview()
         clues?.removeFromSuperview()
         flushSearch()
+        Sounds.shared.play(.win)
+        // Then the token comes back
+        if game.progress.skipped[birth] == .token { DispatchQueue.main.asyncAfter(deadline: .now() + 0.55) { Sounds.shared.play(.token) } }
         game.achievements.win(birth, hinted: rank > 0, searched: game.progress.searched(birth))
         game.progress.win(birth)
         tap(.heavy)
@@ -261,6 +296,7 @@ class Level: Screen {
     private func help() {
         rank += 1
         game.achievements.readHint()
+        Sounds.shared.play(.hint)
         clues?.removeFromSuperview()
         helpSign?.isHidden = true
         let box = Clues(), right = barLeft + barWidth, width: CGFloat = 232
@@ -296,13 +332,24 @@ class Level: Screen {
 
     fileprivate func askSkip(_ sign: UIView) {
         let progress = game.progress
-        guard progress.canSkip(birth) else { sign.shakeSideways(); tap(.medium); return }
-        let words = progress.skipCosts(birth) ? "skip_ask" : progress.skipped[birth] == nil && !progress.won.contains(birth) ? "skip_free" : "skip"
-        ask(text(words), skipKeys())
+        guard progress.canSkip(birth) else {
+            sign.shakeSideways()
+            tap(.medium)
+            ask(text("no_token"), [key(text("keep_searching"), "stay") { [unowned self] in self.dismissQuestion() }])
+            return
+        }
+        let isBehind = progress.skipped[birth] != nil || progress.won.contains(birth)
+        ask(isBehind ? text("skip") : offer, skipKeys())
+    }
+
+    /// What passing over the level costs.
+    private var offer: String {
+        let progress = game.progress
+        return progress.skipCosts(birth) ? String(format: text("skip_for_a_token"), progress.tokens) : text("skip_for_free")
     }
 
     private func skipKeys() -> [Key] {
-        [key(text("skip_no"), "stay") { [unowned self] in self.dismissQuestion() },
+        [key(text("keep_searching"), "stay") { [unowned self] in self.dismissQuestion() },
          key(text("skip_yes"), "leave") { [unowned self] in self.skip() }]
     }
 
@@ -310,6 +357,7 @@ class Level: Screen {
         let progress = game.progress
         guard progress.skip(birth) else { return }
         dismissQuestion()
+        Sounds.shared.play(.skip)
         game.play(progress.after(birth))
     }
 
@@ -328,7 +376,7 @@ class Level: Screen {
         guard calm > 2, unsaved == 0, !faceDown, !game.sensors.isNear, game.progress.shouldAsk(birth) else { return false }
         endEditing(true)
         game.progress.asked(birth)
-        ask(text("stuck") + "\n" + text(game.progress.skipCosts(birth) ? "skip_ask" : "skip_free"), skipKeys())
+        ask(text("stuck") + "\n" + offer, skipKeys())
         return true
     }
 
