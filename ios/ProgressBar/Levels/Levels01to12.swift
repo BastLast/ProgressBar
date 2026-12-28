@@ -179,7 +179,13 @@ final class Level10: SwipeLevel {
 /// Tilt the phone until it stands up, on either end.
 final class Level11: Level {
     override var usesMotion: Bool { true }
-    override func moved(_ motion: Motion, _ dt: Double) { filled = abs(motion.up.x) / 0.95 * 100 }
+    private var standing: Standing?
+
+    override func moved(_ motion: Motion, _ dt: Double) {
+        let standing = standing ?? Standing(motion)
+        self.standing = standing
+        filled = standing.share(motion) / 0.95 * 100
+    }
 }
 
 /// Hold the button down: letting it go empties the bar.

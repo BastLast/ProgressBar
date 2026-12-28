@@ -6,6 +6,11 @@ import UIKit
 struct Motion {
     /// Where the sky is, in g: (0, 0, 1) when lying on its back, (0, 1, 0) when held upright.
     var up = SIMD3<Double>(0, 0.5, 0.87)
+    /// The same along the axes the screen had when the level opened: a window may turn with the phone meanwhile.
+    var held: SIMD3<Double> { fromStart ?? up }
+    var fromStart: SIMD3<Double>?
+    /// Whether the level opened in a phone or a tablet held upright.
+    var isPortrait = false
     /// The same with what the hand adds: its length is 1 at rest and 0 in a fall.
     var force = SIMD3<Double>(0, 0.5, 0.87)
     /// Turning flat on a table, in radians per second, anticlockwise.
@@ -27,12 +32,15 @@ class Sensors {
     var brightness: Double { Double(screen?.brightness ?? 0) }
 
     private let manager = CMMotionManager()
+    /// How the screen was turned when the level opened.
+    private var start = UIInterfaceOrientation.landscapeRight
     private var volume: NSKeyValueObservation?
     private var screen: UIScreen? { Sensors.scene?.screen }
     fileprivate static var scene: UIWindowScene? { UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first }
 
     func startMotion(compass: Bool) {
         guard hasMotion else { return }
+        start = orientation
         manager.deviceMotionUpdateInterval = 1.0 / 100
         manager.startDeviceMotionUpdates(using: compass ? .xMagneticNorthZVertical : .xArbitraryZVertical, to: .main) { [weak self] motion, _ in
             guard let self, let motion else { return }
@@ -40,19 +48,34 @@ class Sensors {
         }
     }
 
+    private var orientation: UIInterfaceOrientation {
+        guard let scene = Sensors.scene else { return .landscapeRight }
+        if #available(iOS 16, *) { return scene.effectiveGeometry.interfaceOrientation }
+        return scene.interfaceOrientation
+    }
+
+    /// From the axes of the phone held upright to those of its screen, turned this way.
+    static func turned(_ x: Double, _ y: Double, _ z: Double, _ orientation: UIInterfaceOrientation) -> SIMD3<Double> {
+        switch orientation {
+        case .landscapeLeft: return [y, -x, z]
+        case .portrait: return [x, y, z]
+        case .portraitUpsideDown: return [-x, -y, z]
+        default: return [-y, x, z]
+        }
+    }
+
     private func read(_ motion: CMDeviceMotion, _ compass: Bool) -> Motion {
-        let left = Sensors.scene?.interfaceOrientation == .landscapeLeft
-        /// From the axes of the phone held upright to those of the screen lying on its side.
-        func turned(_ x: Double, _ y: Double, _ z: Double) -> SIMD3<Double> { left ? [y, -x, z] : [-y, x, z] }
-        let pull = motion.gravity, hand = motion.userAcceleration, axes = motion.attitude.rotationMatrix
+        let orientation = orientation, pull = motion.gravity, hand = motion.userAcceleration, axes = motion.attitude.rotationMatrix
         var now = Motion()
-        now.up = -turned(pull.x, pull.y, pull.z)
-        now.force = now.up - turned(hand.x, hand.y, hand.z)
+        now.up = -Sensors.turned(pull.x, pull.y, pull.z, orientation)
+        now.fromStart = -Sensors.turned(pull.x, pull.y, pull.z, start)
+        now.isPortrait = start.isPortrait
+        now.force = now.up - Sensors.turned(hand.x, hand.y, hand.z, orientation)
         now.spin = motion.rotationRate.z
         if compass {
-            // The first row says where the side of the phone points, which is the top of the screen: north, then west
-            let side = left ? -1.0 : 1
-            now.heading = (atan2(-axes.m12 * side, axes.m11 * side) * 180 / .pi + 360).truncatingRemainder(dividingBy: 360)
+            // Each row says where an axis of the phone points: north, then west. The top of the screen is one of them
+            let north = Sensors.turned(axes.m11, axes.m21, 0, orientation).y, west = Sensors.turned(axes.m12, axes.m22, 0, orientation).y
+            now.heading = (atan2(-west, north) * 180 / .pi + 360).truncatingRemainder(dividingBy: 360)
         }
         return now
     }
@@ -74,6 +97,16 @@ class Sensors {
             DispatchQueue.main.async { self?.onVolume?(new > old ? 1 : -1, new >= 0.999) }
         }
     }
+}
+
+/// How far the device stands up, from 0 to 1: on one of its ends for a game that lies on its side, as iPhones do.
+/// An iPad may be held upright from the start: it stands once raised, or once turned if it already did.
+struct Standing {
+    private let isRaised: Bool
+
+    init(_ first: Motion) { isRaised = first.isPortrait && first.held.y < 0.6 }
+
+    func share(_ motion: Motion) -> Double { abs(isRaised ? motion.held.y : motion.held.x) }
 }
 
 #if DEBUG

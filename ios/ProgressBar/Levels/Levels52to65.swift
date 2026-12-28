@@ -178,7 +178,8 @@ final class Level54: Level {
     private func findCamera() {
         let insets = window?.safeAreaInsets ?? .zero, inset = max(insets.left, insets.right)
         let onTheLeft = window?.windowScene?.interfaceOrientation != .landscapeLeft
-        let isIsland = inset >= 51, isNotch = inset >= 40 && !isIsland
+        // Only when the canvas goes as far as the screen does
+        let isWide = abs(whole.width - W) < 1, isIsland = isWide && inset >= 51, isNotch = isWide && inset >= 40 && !isIsland
         let deep = isIsland ? inset - 29 : isNotch ? 16 : 0
         let long: CGFloat = isIsland ? 126 : isNotch ? 160 : 0, thick: CGFloat = isIsland ? 37 : isNotch ? 32 : 44
         let isReal = isIsland || isNotch, x = isReal ? deep / zoom : 46, size = isReal ? zoom : 1
@@ -452,6 +453,7 @@ final class Level61: Level {
 
     private let phone = Shape(), waves = Shape()
     private var first: SIMD3<Double>?, up = SIMD3<Double>(0, 0.5, 0.87)
+    private var standing: Standing?, raised = 0.0
     private var near = 0.0, upright = 0.0, ring = 0.6, dropped = 0.0
     override var usesMotion: Bool { true }
 
@@ -486,8 +488,9 @@ final class Level61: Level {
     }
 
     override func moved(_ motion: Motion, _ dt: Double) {
-        up = motion.up
-        if first == nil && time > 0.5 { first = up }
+        up = motion.held
+        if first == nil && time > 0.5 { first = up; standing = Standing(motion) }
+        raised = standing?.share(motion) ?? 0
     }
 
     override func tick(_ dt: Double) {
@@ -501,7 +504,7 @@ final class Level61: Level {
         let turned = acos((first * up).sum().clamped(-1, 1)) * 180 / .pi
         // Near something and turned since it arrived: a hand on the sensor is not an ear
         near = game.sensors.isNear && turned > 35 && abs(up.z) < 0.9 ? near + dt : 0
-        upright = abs(up.x) > 0.6 && abs(up.z) < 0.75 && turned > 35 ? upright + dt : 0
+        upright = raised > 0.6 && abs(up.z) < 0.75 && turned > 35 ? upright + dt : 0
         // Silent as soon as it is picked up
         if isRinging && turned < 20 && !game.sensors.isNear { Sounds.shared.play(.ring) }
         filled = max(near / 1.5, upright / 2.5) * 100

@@ -3,7 +3,7 @@ import XCTest
 /// Real fingers on the real game. The points are those of its canvas, as the levels are drawn on it.
 class Player: XCTestCase {
     let app = XCUIApplication()
-    private var zoom: CGFloat = 1
+    private var zoom: CGFloat = 1, corner = CGPoint.zero
     var W: CGFloat = 0, H: CGFloat = 0
     var barY: CGFloat { (H * 0.428).rounded() }
     var below: CGFloat { barY + (H - barY) / 2 }
@@ -22,8 +22,9 @@ class Player: XCTestCase {
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 20))
         let size = app.windows.firstMatch.frame.size
         zoom = min(size.width / 760, size.height / 400)
-        W = size.width / zoom
-        H = size.height / zoom
+        W = min(920, size.width / zoom)
+        H = min(570, size.height / zoom)
+        corner = CGPoint(x: (size.width - W * zoom) / 2, y: (size.height - H * zoom) / 2)
     }
 
     func open(_ birth: Int, _ arguments: String...) {
@@ -42,7 +43,7 @@ class Player: XCTestCase {
     }
 
     func at(_ x: CGFloat, _ y: CGFloat) -> XCUICoordinate {
-        app.windows.firstMatch.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x * zoom, dy: y * zoom))
+        app.windows.firstMatch.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: corner.x + x * zoom, dy: corner.y + y * zoom))
     }
 
     func drag(_ x: CGFloat, _ y: CGFloat, _ toX: CGFloat, _ toY: CGFloat, hold: Double = 0) {
@@ -117,6 +118,37 @@ final class PhoneTests: Player {
     func test50() { play(50, "upside") }
     func test54() { play(54, "steer", 40) }
     func test61() { play(61, "ear") }
+}
+
+/// An iPad held upright, whose system no longer keeps the game on its side.
+final class UprightTests: Player {
+    override func setUpWithError() throws {
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad)
+        XCUIDevice.shared.orientation = .portrait
+    }
+
+    override func tearDown() { XCUIDevice.shared.orientation = .landscapeLeft }
+
+    private func snap(_ name: String) {
+        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        shot.name = name
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+
+    func test37() { open(37); snap("37"); drag(W / 2, below, W / 2 + 10, barY); assertWon(37) }
+    func test33() { open(33); snap("33"); for _ in 0..<5 { drag(4, H / 2, W * 0.4, H / 2) }; assertWon(33) }
+    func test90() { open(90); snap("90"); drag(W * 0.7, H * 0.9, W * 0.3, H * 0.9); assertWon(90) }
+
+    /// From the edge of the screen itself, well above the level.
+    func test42() {
+        open(42)
+        let window = app.windows.firstMatch
+        window.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.004)).press(forDuration: 0.05, thenDragTo: window.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)))
+        assertWon(42)
+    }
+
+    func testTheMenu() { launch(); XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 10)); sleep(1); snap("menu") }
 }
 
 final class SystemTests: Player {

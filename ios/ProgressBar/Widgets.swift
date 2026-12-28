@@ -48,6 +48,14 @@ extension UIView {
     }
 
     /// As sharp as the screen allows, although the whole game is drawn on a small canvas then enlarged.
+    func sharpenAll() {
+        if self is Text || self is Shape {
+            sharpen()
+            setNeedsDisplay()
+        }
+        subviews.forEach { $0.sharpenAll() }
+    }
+
     fileprivate func sharpen() {
         guard let window else { return }
         var scale = window.screen.scale, view: UIView? = superview
