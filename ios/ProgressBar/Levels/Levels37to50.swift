@@ -155,13 +155,14 @@ final class Level38: Level {
         nextKnock = time + Level38.period
         for index in 0..<3 {
             after(Double(index) * 0.26) { [unowned self] in
-                self.quiet = self.time + 0.15
+                // Its own knocks move the phone for longer than they last
+                self.quiet = max(self.quiet, self.time + 0.6)
                 self.tap(.rigid)
                 Sounds.shared.play(.knock)
                 self.rattle()
             }
         }
-        quiet = time + 0.8
+        quiet = time + 1.12
     }
 
     /// A knock on the glass moves the handle, and shows where knocking would count.

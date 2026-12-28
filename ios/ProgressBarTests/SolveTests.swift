@@ -402,6 +402,34 @@ final class SolveTests: XCTestCase {
         XCTAssertFalse(isWon)
     }
 
+    /// A phone that buzzes feels it: neither the door that knocks nor the bottle that is tapped answers itself.
+    func testTheGameDoesNotFeelItself() {
+        func jolted(_ way: Motion) -> Motion {
+            var now = way
+            now.force = now.up + [0, 0, 0.6]
+            return now
+        }
+        open(38)
+        // The door knocks at 0.8, 1.06 and 1.32 seconds, then again 3.9 later; the phone feels each a little after
+        wait(9) { t in
+            let since = (t - 0.8).truncatingRemainder(dividingBy: 3.9)
+            return t > 0.8 && (0..<3).contains { since > Double($0) * 0.26 + 0.17 && since < Double($0) * 0.26 + 0.22 } ? jolted(Motion()) : Motion()
+        }
+        XCTAssertFalse(isWon)
+        XCTAssertEqual(level.filled, 0)
+
+        open(86)
+        wait(0.5)
+        hold.up = [0, -0.95, 0.2]
+        hold.fromStart = hold.up
+        hold.force = hold.up
+        wait(1.2)
+        tap(at(level.W / 2, level.H - 80))
+        let one = self.hold
+        wait(2) { t in t.truncatingRemainder(dividingBy: 0.3) > 0.24 && t < 0.4 ? jolted(one) : one }
+        XCTAssertEqual(level.filled, 20, accuracy: 0.01, "one tap, one drop")
+    }
+
     func testAMistakeCountsOnce() {
         open(2)
         press("left"); press("right"); press("right")

@@ -614,7 +614,8 @@ final class Level86: Level {
             hasDripped = true
             drip(9, 4)
         }
-        if length(motion.force - motion.up) > 0.2 { knock() }
+        // The buzz that answers a tap would be felt as another one
+        if time - last > 0.35 && length(motion.force - motion.up) > 0.2 { knock() }
     }
 
     /// On the glass or on the back, a tap is a tap.
