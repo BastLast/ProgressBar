@@ -37,6 +37,14 @@ class LevelsBTest : Player() {
     private val Activity.unit get() = bar.rootView.let { min(it.width / 840f, it.height / 400f) }
     private val Activity.reach get() = bar.width / 2f / unit
 
+    /** Without waiting for the screen to be still, as [tap] does: these levels never are. */
+    private fun press(place: Pair<Float, Float>) {
+        val down = SystemClock.uptimeMillis()
+        send(MotionEvent.ACTION_DOWN, down, place)
+        send(MotionEvent.ACTION_UP, down, place)
+        rest(50)
+    }
+
     /** Goes through every place without lifting the finger, at this pace. */
     private fun Activity.drag(vararg places: Pair<Float, Float>, pace: Long = 10, steps: Int = 6) {
         val points = places.map { on(it.first, it.second) }
@@ -49,7 +57,7 @@ class LevelsBTest : Player() {
             }
         }
         send(MotionEvent.ACTION_UP, down, points.last())
-        instrumentation.waitForIdleSync()
+        rest(50)
     }
 
     private fun mistake(birth: Int, highest: Int = 0, moves: Activity.() -> Unit) = open(birth).run {
@@ -70,21 +78,21 @@ class LevelsBTest : Player() {
             rest(5)
         }
         send(MotionEvent.ACTION_UP, down, place())
-        rest(2_600)
+        rest(2_000)
     }
 
     @Test fun level60() = play(60) {
         // As a player does, a little stronger or weaker until it goes in; a miss widens the basket
         for (strength in listOf(1f, 1f, 1f, 0.95f, 1.05f, 0.9f, 1.1f, 1f, 1f, 1f)) {
-            if (!hasWon(60)) flick(500f * strength, 550f * strength)
+            if (!hasWon(60)) flick(500f * strength, 380f * strength)
         }
     }
 
-    @Test fun level60_tappingTheZero() = mistake(60) { repeat(4) { tap(at(R.id.number)); tap(on(30f, -85f)) } }
+    @Test fun level60_tappingTheZero() = mistake(60) { repeat(4) { press(at(R.id.number)); press(on(30f, -85f)) } }
 
-    @Test fun level62() = play(62) { Level62.SPOTS.forEach { (x, y) -> tap(on(x, y)); rest(700) } }
+    @Test fun level62() = play(62) { Level62.SPOTS.forEach { (x, y) -> press(on(x, y)); rest(700) } }
 
-    @Test fun level62_pressingTheReflection() = mistake(62) { repeat(4) { Level62.SPOTS.forEach { (x, y) -> tap(on(x, -y)) } } }
+    @Test fun level62_pressingTheReflection() = mistake(62) { repeat(4) { Level62.SPOTS.forEach { (x, y) -> press(on(x, -y)) } } }
 
     @Test fun level63() = play(63) {
         val corner = corner()
@@ -95,7 +103,7 @@ class LevelsBTest : Player() {
 
     @Test fun level63_pressingThePrintedButton() = mistake(63, highest = 100) {
         // Under the sheet, the bar is full from the start
-        repeat(5) { tap(on(0f, 88f)) }
+        repeat(5) { press(on(0f, 88f)) }
         rest(1_500)
         // Let go too soon, the sheet sticks again
         drag(corner(), 200f to 60f)
@@ -112,12 +120,12 @@ class LevelsBTest : Player() {
     @Test fun level65() = play(65) {
         repeat(3) {
             (this as Level65).pointAt()
-            tap(on(-250f, 20f))
+            press(on(-250f, 20f))
             rest(400)
         }
     }
 
-    @Test fun level65_pressingTheButton() = mistake(65) { repeat(5) { onScreen { (this as Level65).key }.let { (x, y) -> tap(on(x, y)) } } }
+    @Test fun level65_pressingTheButton() = mistake(65) { repeat(5) { onScreen { (this as Level65).key }.let { (x, y) -> press(on(x, y)) } } }
 
     /** Another app holds the camera, or the battery is low: the level gives way, without costing anything. */
     @Test fun level69_withoutLamp() {
@@ -144,12 +152,12 @@ class LevelsBTest : Player() {
 
     @Test fun level71_touchingEach() = play(71) {
         rest(1_200)
-        digits().forEach { tap(it) }
+        digits().forEach { press(it) }
     }
 
     @Test fun level71_tappingOneDigit() = mistake(71) {
         rest(1_200)
-        repeat(6) { tap(digits()[1]) }
+        repeat(6) { press(digits()[1]) }
         assertEquals("a number of two digits, neither of them a zero", 2, onScreen { findViewById<android.widget.TextView>(R.id.number).text.toSet().size })
     }
 
@@ -180,17 +188,17 @@ class LevelsBTest : Player() {
 
     @Test fun level81() = play(81) {
         pushKey()
-        tap(on(-250f, 45f))
+        press(on(-250f, 45f))
         rest(300)
         pushKey()
-        tap(on(-250f, 45f))
+        press(on(-250f, 45f))
         rest(300)
         pushKey()
     }
 
     @Test fun level81_pushingHarder() = mistake(81) {
         repeat(4) { pushKey() }
-        tap(on(-250f, 45f))
+        press(on(-250f, 45f))
         repeat(2) { pushKey() }
     }
 
