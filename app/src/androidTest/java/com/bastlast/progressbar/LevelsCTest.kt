@@ -114,7 +114,7 @@ class LevelsCTest : Player() {
 
     /** The second clue makes a piece beat: read, it does not get in the way. */
     @Test fun level47_afterTheClues() = play(47) {
-        repeat(2) { onScreen { (this as Level).help(findViewById(R.id.help)) } }
+        repeat(2) { onScreen { (this as Level).help(findViewById(R.id.help)); findViewById<View>(R.id.yes).performClick() } }
         rest(500)
         listOf(3, 0, 2).forEach { touchPiece(it) }
     }

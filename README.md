@@ -2,7 +2,7 @@
 
 Un petit jeu Android : une barre de progression à remplir par niveau, et chaque fois une autre façon de la remplir. Commencé en 2019 pour apprendre Kotlin.
 
-36 niveaux, en 14 langues, sans compte, sans connexion et sans autorisation à accorder. Un niveau dont le capteur manque sur le téléphone est sauté.
+100 niveaux, en 14 langues, sans compte, sans connexion et sans autorisation à accorder. Un niveau dont le capteur manque sur le téléphone est sauté.
 
 ## Compiler
 
