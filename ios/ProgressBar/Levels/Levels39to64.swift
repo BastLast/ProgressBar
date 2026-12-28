@@ -197,7 +197,7 @@ final class Level40: Level {
 /// Seven keys to be lit together, that go out too fast to be tapped: slide over them all.
 final class Level45: Level {
     private static let glow = 0.75
-    private var notes: [UIView] = [], lights: [UIView] = [], left = [Double](repeating: 0, count: 7)
+    private var notes: [UIView] = [], lights: [UIView] = [], sharps: [(view: UIView, after: Int)] = [], left = [Double](repeating: 0, count: 7)
     private var finger: CGPoint?
     private var gap: CGFloat { W / 10 }
     private var high: CGFloat { (H - barY) * 0.57 }
@@ -205,10 +205,10 @@ final class Level45: Level {
     override func build() {
         for index in 0..<7 {
             let note = UIView().sized(gap - 6, high).named("note\(index)"), light = UIView()
-            for view in [note, light] {
-                view.layer.cornerRadius = 12
-                view.isUserInteractionEnabled = false
-            }
+            for view in [note, light] { view.isUserInteractionEnabled = false }
+            // Square above and round below, as the keys of a piano
+            note.layer.cornerRadius = 14
+            note.layer.maskedCorners = [.layerMinXMaxYCorner, .layerMaxXMaxYCorner]
             note.clipsToBounds = true
             note.backgroundColor = paint.track
             note.layer.borderWidth = 3
@@ -217,6 +217,17 @@ final class Level45: Level {
             note.addSubview(light)
             notes.append(add(note, W / 2 + CGFloat(index - 3) * gap, below + 4))
             lights.append(light)
+        }
+        // The black keys are only there to say piano: the finger goes through them
+        for index in [0, 1, 3, 4, 5] {
+            let sharp = UIView().sized(gap * 0.5, high * 0.5), top = UIView(frame: sharp.bounds.insetBy(dx: 4, dy: 4))
+            sharp.isUserInteractionEnabled = false
+            sharp.backgroundColor = paint.ground
+            sharp.layer.cornerRadius = 7
+            top.backgroundColor = paint.mid
+            top.layer.cornerRadius = 5
+            sharp.addSubview(top)
+            sharps.append((add(sharp, W / 2 + (CGFloat(index) - 2.5) * gap, below + 4 - high * 0.25 - 5), index))
         }
     }
 
@@ -247,11 +258,14 @@ final class Level45: Level {
         if let finger { light(finger) }
         // Now and then a wave runs along the keys, as a finger would
         let wave = time.truncatingRemainder(dividingBy: 3.5) * 14 - 6
+        let rises = (0..<7).map { finger == nil ? CGFloat(max(0, 1 - abs(wave - Double($0)))) * 14 : 0 }
         for index in 0..<7 {
-            let share = CGFloat(left[index] / Level45.glow), rise = finger == nil ? CGFloat(max(0, 1 - abs(wave - Double(index)))) * 14 : 0
+            let share = CGFloat(left[index] / Level45.glow)
             lights[index].frame = CGRect(x: 0, y: high * (1 - share), width: gap - 6, height: high * share)
-            notes[index].transform = .init(translationX: 0, y: share > 0 ? 5 : -rise)
+            notes[index].transform = .init(translationX: 0, y: share > 0 ? 5 : -rises[index])
+            notes[index].layer.borderColor = (share > 0 ? paint.fill : paint.mid).cgColor
         }
+        for sharp in sharps { sharp.view.transform = .init(translationX: 0, y: -(rises[sharp.after] + rises[sharp.after + 1]) / 2) }
         filled = Double(left.filter { $0 > 0 }.count) / 7 * 100
     }
 }
@@ -555,47 +569,18 @@ final class Level51: Level {
 
 /// A snail goes to the end of the bar, if it is not hurried.
 final class Level57: Level {
-    private let snail = Grip(), foot = Shape(), horns = Shape(), shell = Shape()
+    private lazy var snail = Snail(paint)
     private var x: CGFloat = 0, finger: CGFloat = 0, before: CGFloat = 0, owed: CGFloat = 0
-    private var speed: CGFloat = 0, shy = 0.0, out: CGFloat = 1, crawl = 0.0
-    private var first: CGFloat { barLeft + 21 }
+    private var speed: CGFloat = 0, shy = 0.0
+    /// The whole snail stays over the bar, from one end to the other.
+    private var first: CGFloat { barLeft + 62 }
+    private var last: CGFloat { barLeft + barWidth - 62 }
 
     override func build() {
         x = first
-        snail.sized(90, 90).named("snail")
-        foot.shape.strokeColor = paint.mid.cgColor
-        foot.shape.fillColor = nil
-        foot.shape.lineWidth = 14
-        foot.draw { path in
-            path.move(to: CGPoint(x: -28, y: -7))
-            path.addLine(to: CGPoint(x: 16, y: -7))
-            path.addQuadCurve(to: CGPoint(x: 29, y: -24), controlPoint: CGPoint(x: 28, y: -8))
-        }
-        horns.shape.strokeColor = paint.ink.cgColor
-        horns.shape.fillColor = paint.ink.cgColor
-        horns.shape.lineWidth = 3
-        horns.draw { path in
-            for tip in [CGPoint(x: -4, y: -15), CGPoint(x: 9, y: -13)] {
-                path.move(to: CGPoint(x: tip.x / 3, y: 0))
-                path.addLine(to: tip)
-                path.append(UIBezierPath(ovalIn: CGRect(x: tip.x - 2, y: tip.y - 2, width: 4, height: 4)))
-            }
-        }
-        shell.shape.fillColor = paint.fill.cgColor
-        shell.draw { $0.append(UIBezierPath(ovalIn: CGRect(x: -20, y: -20, width: 40, height: 40))) }
-        let spiral = Shape(stroke: paint.onFill, width: 3.5)
-        spiral.draw { path in
-            for index in 0...40 {
-                let angle = CGFloat(index) / 40 * 3.6 * .pi, r = 1 + CGFloat(index) / 40 * 13, p = CGPoint(x: cos(angle) * r, y: sin(angle) * r)
-                index == 0 ? path.move(to: p) : path.addLine(to: p)
-            }
-        }
-        shell.addSubview(spiral)
-        for view in [foot, horns, shell] { snail.addSubview(view) }
-        foot.at(45, 67)
-        horns.at(75, 36)
-        shell.at(39, 41)
-        add(snail, x, barY - 30)
+        // Lower than usual: the snail passes under the number
+        bar.center.y = barY + 90
+        add(snail.named("snail"), x, bar.center.y + snail.bounds.midY - Snail.line)
         snail.onStart = { [unowned self] p in
             self.finger = p.x
             self.before = p.x
@@ -606,7 +591,7 @@ final class Level57: Level {
     }
 
     /// Pushing the bar does nothing: the snail is there.
-    override func down(_ p: CGPoint) { if abs(p.y - barY) < 60 { snail.hop(8, 0.3) } }
+    override func down(_ p: CGPoint) { if abs(p.y - bar.center.y) < 60 { snail.hop(8, 0.3) } }
 
     override func tick(_ dt: Double) {
         guard dt > 0 else { return }
@@ -622,28 +607,34 @@ final class Level57: Level {
             shy = 0.7
         }
         shy -= dt
+        var walk: CGFloat = 0
         if shy > 0 || !snail.isHeld {
             // What the finger does meanwhile is lost: it does not catch up on its own
             owed = 0
         } else {
             owed = max(0, owed + went)
-            let walk = min(owed, barWidth * 0.29 * CGFloat(dt))
+            walk = min(owed, barWidth * 0.29 * CGFloat(dt))
             owed -= walk
-            x = min(x + walk, barLeft + barWidth)
-            crawl += Double(walk) * 0.22
+            x = min(x + walk, last)
         }
-        out += ((shy > 0 ? 0 : 1) - out) * CGFloat(1 - exp(-dt * (shy > 0 ? 30 : 7)))
+        /// Goes towards a goal, faster when it is far.
+        func near(_ value: CGFloat, _ goal: CGFloat, _ rate: Double) -> CGFloat { value + (goal - value) * CGFloat(1 - exp(-dt * rate)) }
         snail.center.x = x
-        foot.transform = .init(translationX: -6 * (1 - out), y: 0).scaledBy(x: 0.45 + 0.55 * out + CGFloat(sin(crawl)) * 0.05, y: 0.6 + 0.4 * out)
-        horns.transform = CGAffineTransform(translationX: -34 * (1 - out), y: 14 * (1 - out)).rotated(by: CGFloat(sin(time * 2.2)) * 0.1).scaledBy(x: max(0.001, out), y: max(0.001, out))
-        shell.transform = .init(translationX: 0, y: 6 * (1 - out) + CGFloat(sin(crawl)) * 0.8)
-        filled = Double((x - first) / (barWidth - 31)) * 100
+        snail.time = CGFloat(time)
+        snail.way = (x - first) / (last - first)
+        snail.pace = near(snail.pace, walk / CGFloat(dt) / (barWidth * 0.29), 8)
+        snail.isAfraid = shy > 0
+        snail.out = near(snail.out, shy > 0 ? 0 : 1, shy > 0 ? 30 : 7)
+        // It stretches its horns towards who goes gently with it
+        snail.horns = near(snail.horns, snail.isHeld ? 1.15 - abs(speed) / fastest : 0.6, 10)
+        snail.refresh()
+        filled = Double(snail.way) * 100
     }
 }
 
 /// The balls are afraid of the finger: they are not caught, they are driven into the pen.
 final class Level59: Level {
-    private struct Ball { let body: Shape, eyes: Shape; var at: CGPoint, speed = CGPoint.zero, isIn = false, fear: CGFloat = 0 }
+    private struct Ball { let body: Shape, eyes: Shape, pupils: Shape; var at: CGPoint, speed = CGPoint.zero, isIn = false, fear: CGFloat = 0 }
     private var balls: [Ball] = [], finger: CGPoint?
     private var penLeft: CGFloat { W - 204 }
     private var penRight: CGFloat { W - 48 }
@@ -666,13 +657,20 @@ final class Level59: Level {
                       CGPoint(x: self.penLeft, y: self.bottom), CGPoint(x: self.penLeft, y: self.door.y + self.half)] { path.addLine(to: p) }
         }
         add(fence, 0, 0)
+        let posts = Shape(fill: paint.ink, stroke: paint.ground, width: 2.5), middle = (penLeft + penRight) / 2
+        posts.draw { path in
+            var places = [CGPoint(x: self.penLeft, y: self.door.y - self.half), CGPoint(x: self.penLeft, y: self.door.y + self.half), CGPoint(x: self.penRight, y: self.door.y)]
+            for x in [self.penLeft, middle, self.penRight] { places += [CGPoint(x: x, y: self.top), CGPoint(x: x, y: self.bottom)] }
+            for post in places { path.append(UIBezierPath(ovalIn: CGRect(x: post.x - 8, y: post.y - 8, width: 16, height: 16))) }
+        }
+        add(posts, 0, 0)
         for (index, place) in [(0.31, 0.27), (0.39, 0.77), (0.54, 0.46)].enumerated() {
-            let body = Shape(fill: paint.mid), eyes = Shape(fill: paint.onFill)
-            body.draw { $0.append(UIBezierPath(ovalIn: CGRect(x: -18, y: -18, width: 36, height: 36))) }
-            eyes.draw { path in for x in [-6, 6] as [CGFloat] { path.append(UIBezierPath(ovalIn: CGRect(x: x - 3, y: -5, width: 6, height: 10))) } }
+            let body = Shape(fill: paint.ink, stroke: paint.ground, width: 3), eyes = Shape(fill: paint.ground), pupils = Shape(fill: paint.ink)
+            body.draw { $0.append(UIBezierPath(ovalIn: CGRect(x: -20.5, y: -20.5, width: 41, height: 41))) }
             body.addSubview(eyes)
+            body.addSubview(pupils)
             let at = CGPoint(x: W * CGFloat(place.0), y: top + (bottom - top) * CGFloat(place.1))
-            balls.append(Ball(body: add(body, at.x, at.y).named("ball\(index)"), eyes: eyes, at: at))
+            balls.append(Ball(body: add(body, at.x, at.y).named("ball\(index)"), eyes: eyes, pupils: pupils, at: at))
         }
     }
 
@@ -683,13 +681,39 @@ final class Level59: Level {
     override func tick(_ dt: Double) {
         let dt = CGFloat(dt)
         for index in balls.indices { run(index, dt) }
-        for index in balls.indices {
-            let ball = balls[index]
-            ball.body.center = ball.at
-            // They keep an eye on the finger, wide open when it is near
-            let look = finger.map { $0 - ball.at } ?? .zero, far = max(1, hypot(look.x, look.y)), wide = 1 + ball.fear * 0.45
-            ball.eyes.transform = ball.isIn ? CGAffineTransform(translationX: 0, y: 2).scaledBy(x: 1.3, y: 0.3)
-                : CGAffineTransform(translationX: look.x / far * 6, y: look.y / far * 6).scaledBy(x: wide, y: wide)
+        for ball in balls {
+            // Afraid, they shiver
+            ball.body.center = ball.at + CGPoint(x: sin(CGFloat(time) * 70 + ball.at.x) * ball.fear * 1.6, y: 0)
+            if !ball.isIn { look(ball) }
+        }
+    }
+
+    /// They keep an eye on the finger, wide open when it is near, or else on the pen.
+    private func look(_ ball: Ball) {
+        let way = finger.map { $0 - ball.at } ?? CGPoint(x: 1, y: 0), far = max(1, hypot(way.x, way.y))
+        func draw(_ shape: Shape, _ radius: CGFloat, _ shift: CGFloat) {
+            shape.draw { path in
+                for x in [-7.5, 7.5] as [CGFloat] {
+                    path.append(UIBezierPath(ovalIn: CGRect(x: x + way.x / far * shift - radius, y: way.y / far * shift - 2 - radius, width: radius * 2, height: radius * 2)))
+                }
+            }
+        }
+        draw(ball.eyes, 6 + ball.fear * 1.6, 0)
+        draw(ball.pupils, 3.2 - ball.fear, 2.6)
+    }
+
+    /// At home, it has the colour of the bar and its eyes shut.
+    private func rest(_ ball: Ball) {
+        ball.body.shape.fillColor = paint.fill.cgColor
+        ball.pupils.isHidden = true
+        ball.eyes.shape.fillColor = nil
+        ball.eyes.shape.strokeColor = paint.onFill.cgColor
+        ball.eyes.shape.lineWidth = 2.8
+        ball.eyes.draw { path in
+            for x in [-7.5, 7.5] as [CGFloat] {
+                path.move(to: CGPoint(x: x - 4.5, y: 0))
+                path.addQuadCurve(to: CGPoint(x: x + 4.5, y: 0), controlPoint: CGPoint(x: x, y: -7))
+            }
         }
     }
 
@@ -741,7 +765,7 @@ final class Level59: Level {
         let entered = ball.isIn && !balls[index].isIn
         balls[index] = ball
         guard entered else { return }
-        ball.body.shape.fillColor = paint.fill.cgColor
+        rest(ball)
         ball.body.hop(16)
         tap()
         let count = balls.filter(\.isIn).count
