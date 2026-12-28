@@ -1,5 +1,5 @@
 #!/bin/bash
-# Plays level 80 (the pieces to line up), level 86 (the ketchup) and level 83 (from the icon of the game, once killed),
+# Plays level 80 (the pieces to line up), level 86 (the piggy bank) and level 83 (from the icon of the game, once killed),
 # on a running emulator whose image allows `adb root`, and checks that the likely mistakes do not win.
 # Usage: scripts/play-sensors-e.sh [emulator-5554]
 set -u

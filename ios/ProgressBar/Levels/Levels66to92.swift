@@ -540,65 +540,67 @@ final class Level84: Level {
     override func down(_ p: CGPoint) { helpSign?.hop(20, 0.5) }
 }
 
-/// What the bar needs is stuck at the bottom of the bottle: turn it upside down, then tap it.
+/// What fills the bar is in a piggy bank: turn it upside down, then tap it, for the coins to fall out.
 final class Level86: Level {
-    /// Its origin is the middle of the base of the bottle, whose drawing is 172 high.
-    private let holder = UIView(), sauce = Shape()
+    /// Its origin is between the feet of the pig, whose slot is 134 above.
+    private let holder = UIView(), stuck = UIView(), eye = Shape(), shut = Shape()
     private var size: CGFloat = 1
-    /// What falls to the bar, each on its way from 0 to 1, and what it brings there.
-    private var blobs: [(view: UIView, way: Double, gift: Double)] = []
+    /// The coins on their way to the bar, from 0 to 1.
+    private var coins: [(view: UIView, way: Double)] = []
     /// How long it has been upside down, and since it no longer is: a tap may blur that for an instant.
     private var over = 0.0, lost = 0.0
-    private var taps = 0, last = -1.0, hasDripped = false
-    private var left = 1.0, creep = 0.0, stir = 0.0
-    private var mouth: CGFloat { barY + 28 }
-    private var base: CGFloat { mouth + 172 * size }
+    private var taps = 0, landed = 0, last = -1.0
+    /// How far the next coin sticks out of the slot, and how much the pig was just shaken.
+    private var out: CGFloat = 0.35, jolt = 0.0
+    private static let slot: CGFloat = 134, coin: CGFloat = 17
+    private var base: CGFloat { min(H - 22, barY + 28 + 172 * size) }
     override var usesMotion: Bool { true }
 
     override func build() {
-        size = min(240, H - 34 - mouth) / 172
+        size = min(210, H - 60 - barY) / 160
         holder.isUserInteractionEnabled = false
         add(holder, W / 2, base)
-        func glass(_ path: UIBezierPath) {
-            path.move(to: CGPoint(x: -15, y: -172))
-            path.addLine(to: CGPoint(x: -15, y: -142))
-            path.addCurve(to: CGPoint(x: -46, y: -84), controlPoint1: CGPoint(x: -17, y: -114), controlPoint2: CGPoint(x: -46, y: -116))
-            path.addLine(to: CGPoint(x: -46, y: -12))
-            path.addQuadCurve(to: CGPoint(x: -34, y: 0), controlPoint: CGPoint(x: -46, y: 0))
-            path.addLine(to: CGPoint(x: 34, y: 0))
-            path.addQuadCurve(to: CGPoint(x: 46, y: -12), controlPoint: CGPoint(x: 46, y: 0))
-            path.addLine(to: CGPoint(x: 46, y: -84))
-            path.addCurve(to: CGPoint(x: 15, y: -142), controlPoint1: CGPoint(x: 46, y: -116), controlPoint2: CGPoint(x: 17, y: -114))
-            path.addLine(to: CGPoint(x: 15, y: -172))
+        holder.addSubview(coin(stuck))
+        for x in [-46, 24] as [CGFloat] { holder.piece(size, fill: paint.fill) { $0.append(UIBezierPath(roundedRect: CGRect(x: x, y: -40, width: 24, height: 40), cornerRadius: 8)) } }
+        holder.piece(size, stroke: paint.fill, width: 6) { path in
+            path.move(to: CGPoint(x: -74, y: -84))
+            path.addCurve(to: CGPoint(x: -86, y: -106), controlPoint1: CGPoint(x: -92, y: -84), controlPoint2: CGPoint(x: -98, y: -104))
+            path.addCurve(to: CGPoint(x: -98, y: -92), controlPoint1: CGPoint(x: -76, y: -107), controlPoint2: CGPoint(x: -78, y: -92))
         }
-        // The sauce never leaves the glass
-        let inside = Shape(fill: .black)
-        inside.draw { glass($0); $0.apply(.init(scaleX: size, y: size)) }
-        sauce.shape.fillColor = paint.fill.cgColor
-        sauce.mask = inside
-        holder.addSubview(sauce)
-        // A thin blank between the glass and what it holds, which may be of the same colour
-        holder.piece(size, stroke: paint.ground, width: 13, glass)
-        holder.piece(size, stroke: paint.ink, width: 5, glass)
-        // The thread of the cap that is off
-        holder.piece(size, stroke: paint.ink, width: 3) { path in
-            for y in [-163, -154] as [CGFloat] { path.move(to: CGPoint(x: -15, y: y)); path.addLine(to: CGPoint(x: 15, y: y)) }
+        holder.piece(size, fill: paint.fill) { $0.append(UIBezierPath(ovalIn: CGRect(x: -80, y: -134, width: 154, height: 114))) }
+        func ear(_ path: UIBezierPath) {
+            path.move(to: CGPoint(x: 26, y: -116))
+            path.addQuadCurve(to: CGPoint(x: 62, y: -142), controlPoint: CGPoint(x: 38, y: -146))
+            path.addQuadCurve(to: CGPoint(x: 54, y: -100), controlPoint: CGPoint(x: 66, y: -120))
+            path.close()
         }
-        // A tomato for a label
-        holder.piece(size, fill: paint.ground, stroke: paint.ink, width: 3.5) { $0.append(UIBezierPath(ovalIn: CGRect(x: -17, y: -93, width: 34, height: 34))) }
-        holder.piece(size, stroke: paint.ink, width: 3.5) { path in
-            for leaf in [CGPoint(x: -11, y: -84), CGPoint(x: 0, y: -80), CGPoint(x: 11, y: -84)] { path.move(to: CGPoint(x: 0, y: -91)); path.addLine(to: leaf) }
+        func snout(_ path: UIBezierPath) { path.append(UIBezierPath(roundedRect: CGRect(x: 62, y: -94, width: 30, height: 38), cornerRadius: 12)) }
+        for part in [ear, snout] {
+            holder.piece(size, stroke: paint.ground, width: 9, part)
+            holder.piece(size, fill: paint.fill, stroke: paint.fill, width: 2, part)
         }
-        // The cap, put down beside it
-        let cap = UIView()
-        cap.isUserInteractionEnabled = false
-        cap.piece(size, fill: paint.mid) { $0.append(UIBezierPath(roundedRect: CGRect(x: -21, y: -22, width: 42, height: 24), cornerRadius: 5)) }
-        cap.piece(size, stroke: paint.ground, width: 3) { path in
-            for x in stride(from: -12, through: 12, by: 8) as StrideThrough<CGFloat> { path.move(to: CGPoint(x: x, y: -14)); path.addLine(to: CGPoint(x: x, y: -3)) }
-        }
-        add(cap, W / 2 + 86 * size, base)
-        draw()
-        idle(holder) { [unowned self] t in .init(rotationAngle: self.over > 0 ? 0 : CGFloat(sin(t * 1.8)) * 0.05) }
+        for y in [-82, -68] as [CGFloat] { holder.piece(size, fill: paint.ground) { $0.append(UIBezierPath(ovalIn: CGRect(x: 76.5, y: y - 3.5, width: 7, height: 7))) } }
+        // Its eye shuts when it is shaken
+        eye.shape.fillColor = paint.ground.cgColor
+        eye.draw { [size] in $0.append(UIBezierPath(ovalIn: CGRect(x: 38.5 * size, y: -97.5 * size, width: 11 * size, height: 11 * size))) }
+        shut.shape.strokeColor = paint.ground.cgColor
+        shut.shape.lineWidth = 4 * size
+        shut.draw { [size] in $0.move(to: CGPoint(x: 38 * size, y: -92 * size)); $0.addLine(to: CGPoint(x: 50 * size, y: -92 * size)) }
+        holder.addSubview(eye)
+        holder.addSubview(shut)
+        // The slot, on its back
+        holder.piece(size, stroke: paint.ground, width: 6) { $0.move(to: CGPoint(x: -20, y: -128)); $0.addLine(to: CGPoint(x: 20, y: -128)) }
+        lay()
+    }
+
+    @discardableResult
+    private func coin(_ view: UIView) -> UIView {
+        let far = Level86.coin
+        view.isUserInteractionEnabled = false
+        view.piece(size, fill: paint.ground) { $0.append(UIBezierPath(ovalIn: CGRect(x: -far, y: -far, width: far * 2, height: far * 2))) }
+        view.piece(size, fill: paint.ink) { $0.append(UIBezierPath(ovalIn: CGRect(x: 3 - far, y: 3 - far, width: far * 2 - 6, height: far * 2 - 6))) }
+        view.piece(size, stroke: paint.ground, width: 2.5) { $0.append(UIBezierPath(ovalIn: CGRect(x: 7 - far, y: 7 - far, width: far * 2 - 14, height: far * 2 - 14))) }
+        return view
     }
 
     override func moved(_ motion: Motion, _ dt: Double) {
@@ -608,11 +610,6 @@ final class Level86: Level {
         } else {
             lost += dt
             if lost > 0.35 { over = 0 }
-        }
-        if over > 0.5 && !hasDripped {
-            // Turning it over gives one drop, no more
-            hasDripped = true
-            drip(9, 4)
         }
         // The buzz that answers a tap would be felt as another one
         if time - last > 0.35 && length(motion.force - motion.up) > 0.2 { knock() }
@@ -624,62 +621,44 @@ final class Level86: Level {
     private func knock() {
         guard time - last > 0.2, taps < 5 else { return }
         last = time
-        stir = 1
-        guard over > 0.5 else {
-            // The right way up, it jumps and falls back
-            if over == 0 { holder.shakeSideways(7) }
-            return
-        }
+        jolt = 1
+        // The right way up, the coins only jump and fall back
+        guard over > 0.5 else { return }
         taps += 1
+        out = 0
         tap(.medium)
-        holder.shakeSideways(5)
-        drip(17, Double(taps) * 20)
-    }
-
-    /// Behind the glass, from the bottom to the bar.
-    private func drip(_ wide: CGFloat, _ gift: Double) {
-        let blob = UIView()
-        blob.isUserInteractionEnabled = false
-        blob.piece(size, fill: paint.fill) { $0.append(UIBezierPath(ovalIn: CGRect(x: -wide * 0.62, y: -wide, width: wide * 1.24, height: wide * 2))) }
-        insertSubview(blob.at(W / 2, base - 40 * size), belowSubview: holder)
-        blobs.append((blob, 0, gift))
+        let view = coin(UIView())
+        insertSubview(view.at(W / 2, base - (Level86.slot + Level86.coin) * size), belowSubview: holder)
+        coins.append((view, 0))
     }
 
     override func tick(_ dt: Double) {
-        left += (1 - 0.95 * Double(taps) / 5 - left) * min(1, dt * 10)
-        creep += ((over > 0 ? 1 : 0) - creep) * min(1, dt * 2.5)
-        stir *= exp(-dt * 5)
-        draw()
-        // Stuck to the glass until the neck, then falling faster and faster
-        let from = base - 40 * size
-        for index in blobs.indices {
-            blobs[index].way += dt / 0.4
-            let way = CGFloat(blobs[index].way)
-            blobs[index].view.center.y = from + (barY - from) * way * way
-            blobs[index].view.transform = .init(scaleX: 1, y: 1 + way * 0.7)
+        out += ((over > 0.5 ? 1 : 0.35) - out) * CGFloat(min(1, dt * 5))
+        jolt = max(0, jolt - dt * 2.5)
+        // From the slot to the bar, faster and faster, spinning
+        let from = base - (Level86.slot + Level86.coin) * size
+        for index in coins.indices {
+            coins[index].way += dt / 0.45
+            let way = CGFloat(coins[index].way)
+            coins[index].view.center.y = from + (barY - from) * way * way
+            coins[index].view.transform = .init(scaleX: max(0.15, abs(cos(way * 9))), y: 1)
         }
-        let landed = blobs.filter { $0.way >= 1 }
-        blobs.removeAll { $0.way >= 1 }
-        for blob in landed {
-            blob.view.removeFromSuperview()
-            filled = max(filled, blob.gift)
+        for one in coins where one.way >= 1 {
+            one.view.removeFromSuperview()
+            landed += 1
+            filled = Double(landed) * 20
         }
+        coins.removeAll { $0.way >= 1 }
+        lay()
     }
 
-    /// The sauce sticks to the bottom, higher along the sides, whichever way the bottle is held.
-    private func draw() {
-        // It stretches towards the mouth once upside down, and jumps when it is knocked
-        let top = -58 * CGFloat(left) - CGFloat(stir) * 12, tongue = CGFloat(left * creep) * 22, wave = CGFloat(sin(time * 24) * stir) * 7
-        sauce.draw { path in
-            path.move(to: CGPoint(x: -50, y: 4))
-            path.addLine(to: CGPoint(x: -50, y: top - 8 + wave))
-            path.addQuadCurve(to: CGPoint(x: -12, y: top + 2 - tongue + CGFloat(sin(time * 2)) * 2), controlPoint: CGPoint(x: -30, y: top + 12))
-            path.addQuadCurve(to: CGPoint(x: 24, y: top + 6 - tongue * 0.4), controlPoint: CGPoint(x: 12, y: top - 6 - tongue * 1.3))
-            path.addQuadCurve(to: CGPoint(x: 50, y: top - 12 - wave), controlPoint: CGPoint(x: 40, y: top + 8))
-            path.addLine(to: CGPoint(x: 50, y: 4))
-            path.close()
-            path.apply(.init(scaleX: size, y: size))
-        }
+    private func lay() {
+        let sway = over > 0 ? 0 : sin(time * 1.8) * 0.03
+        holder.transform = CGAffineTransform(translationX: 0, y: over > 0 ? 0 : -CGFloat(sin(jolt * .pi)) * 10).rotated(by: CGFloat(sway + sin(jolt * 6 * .pi) * jolt * 0.09))
+        stuck.isHidden = taps == 5
+        stuck.center = CGPoint(x: 0, y: (6 - Level86.slot - out * 15) * size)
+        eye.isHidden = jolt > 0.3
+        shut.isHidden = !eye.isHidden
     }
 }
 
