@@ -4,4 +4,7 @@
     <string name="achievements">Pencapaian ›</string>
     <string name="achievements_count">Pencapaian %1$d/%2$d ›</string>
     <string name="play_games_silent">Tidak dapat terhubung ke Google Play Game</string>
+    <string name="offer_achievements">Pencapaian pertama!\nSimpan pencapaianmu di Google Play Game?\nJika tidak, tidak ada yang keluar dari ponselmu.</string>
+    <string name="offer_yes">Ya</string>
+    <string name="offer_no">Tidak, terima kasih</string>
 </resources>

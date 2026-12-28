@@ -233,7 +233,7 @@ class AchievementsTest : Player() {
     }
 
     @Test fun theFirstHintIsRead() {
-        open(1).run { onScreen { (this as Level).help(View(this)) } }
+        open(1).run { onScreen { (this as Level).help(View(this)); findViewById<View>(R.id.yes).performClick() } }
         assertEarned(Achievement.NUDGE)
     }
 
@@ -437,5 +437,26 @@ class AchievementsTest : Player() {
                 }
             }
         }
+    }
+
+    @Test fun theFirstAchievementOffersTheListOnce() {
+        open(2)
+        context.getSharedPreferences("achievements", 0).edit().clear().commit()
+        fun isOffered(on: Activity) = onScreen { on.findViewById<View>(R.id.question)?.isShown == true }
+        assertTrue("one level is already won", Achievements.mustOffer(context))
+        val menu = open(Intent(context, MainActivity::class.java))
+        rest(800)
+        assertTrue("the menu offers", isOffered(menu))
+        assertEquals("nothing starts before a yes", 0, games.connections)
+        onScreen { menu.findViewById<View>(R.id.no).performClick() }
+        assertTrue(!Achievements.isOn(context))
+        assertTrue("only once", !Achievements.mustOffer(context))
+        context.getSharedPreferences("achievements", 0).edit().clear().commit()
+        val level = open(Intent(context, LEVELS[2]))
+        rest(1_500)
+        assertTrue("so does an early level", isOffered(level))
+        onScreen { level.findViewById<View>(R.id.yes).performClick() }
+        rest(300)
+        assertTrue(Achievements.isOn(context))
     }
 }

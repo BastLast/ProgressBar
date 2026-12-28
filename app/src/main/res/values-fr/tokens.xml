@@ -15,4 +15,7 @@
     <string name="start_over_title">On a tout chamboulé</string>
     <string name="start_over">Des nouveaux niveaux partout, et les anciens tellement remaniés que votre progression ne voulait plus rien dire. On repart de zéro !\n\nPour se faire pardonner, voici un jeton de plus pour passer un niveau.</string>
     <string name="start_over_go">C\'est parti</string>
+    <string name="hint_sure">Un indice ? Déjà ?\nLa barre est un peu déçue.</string>
+    <string name="hint_sure_again">Encore un ?\nCelui-ci donne presque la réponse. La barre n’en dira rien à personne.</string>
+    <string name="hint_yes">Tant pis, dites</string>
 </resources>

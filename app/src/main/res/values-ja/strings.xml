@@ -5,7 +5,6 @@
     <string name="explain">説明</string>
     <string name="settings">設定</string>
     <string name="back">戻る</string>
-    <string name="leave">やめる</string>
     <string name="help">ヒント</string>
     <string name="skip">このレベルをとばす ›</string>
     <string name="play_again">レベルをもう一度遊ぶ</string>
@@ -22,7 +21,7 @@
     <string name="same_author">同じ作者のゲーム</string>
     <string name="crownicles">Crownicles、中世の冒険ゲーム</string>
     <string name="the_end">おめでとう、すべてのバーが満タンです！\n遊んでくれてありがとう。新しいレベルも登場します。</string>
-    <string name="rules">バーを満タンにすると次のレベルに進みます。ため方は毎回ちがいます。指やスマホを使って見つけてください。\n\n行きづまったら、30秒後に「?」が出ます。</string>
+    <string name="rules">バーを満タンにすると次のレベルに進みます。ため方は毎回ちがいます。指やスマホを使って見つけてください。\n\n行き詰まったら、そのうち「？」が現れます。少しだけあきれられるかも。</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 
     <!-- One per level, in their order -->

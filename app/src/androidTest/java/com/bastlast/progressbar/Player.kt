@@ -31,6 +31,7 @@ abstract class Player {
     protected fun reach(level: Class<out Level>?) {
         listOf("save", "skipped").forEach(context::deleteFile)
         val won = LEVELS.takeWhile { it != level }.joinToString(",") { it.birth.toString() }
+        Achievements.offered(context)
         context.openFileOutput("done", 0).use { it.write(won.toByteArray()) }
     }
 

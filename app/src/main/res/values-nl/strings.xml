@@ -5,7 +5,6 @@
     <string name="explain">Info</string>
     <string name="settings">Opties</string>
     <string name="back">Terug</string>
-    <string name="leave">Verlaten</string>
     <string name="help">Een hint</string>
     <string name="skip">Dit level overslaan ›</string>
     <string name="play_again">Level opnieuw spelen</string>
@@ -22,7 +21,7 @@
     <string name="same_author">Van dezelfde maker</string>
     <string name="crownicles">Crownicles, een middeleeuws avonturenspel</string>
     <string name="the_end">Bravo, alle balken zijn vol!\nBedankt voor het spelen. Er komen meer levels.</string>
-    <string name="rules">Vul de balk om naar het volgende level te gaan. Hij vult zich elke keer anders: ontdek hoe, met je vingers of met de telefoon.\n\nZit je vast? Na 30 seconden verschijnt er een ‘?’.</string>
+    <string name="rules">Vul de balk om naar het volgende level te gaan. Hij vult zich elke keer anders: ontdek hoe, met je vingers of met de telefoon.\n\nZit je vast? Uiteindelijk verschijnt er een ‘?’. Hij oordeelt een beetje over je.</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 
     <!-- One per level, in their order -->

@@ -15,4 +15,7 @@
     <string name="start_over_title">We shook everything up</string>
     <string name="start_over">New levels everywhere, and the old ones so reworked that your progress no longer meant anything. So everyone starts over!\n\nTo make up for it, here is one more token to skip a level.</string>
     <string name="start_over_go">Let\'s go</string>
+    <string name="hint_sure">A hint? Already?\nThe bar is a little disappointed.</string>
+    <string name="hint_sure_again">Another one?\nThis one is nearly the answer. The bar will not tell anyone.</string>
+    <string name="hint_yes">Go on, then</string>
 </resources>

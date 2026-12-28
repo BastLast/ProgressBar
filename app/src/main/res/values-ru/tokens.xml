@@ -15,4 +15,7 @@
     <string name="start_over_title">Мы всё перевернули</string>
     <string name="start_over">Повсюду новые уровни, а старые так изменились, что ваш прогресс уже ничего не значил. Все начинают заново!\n\nВ знак извинения дарим ещё один жетон, чтобы пропустить уровень.</string>
     <string name="start_over_go">Поехали</string>
+    <string name="hint_sure">Подсказку? Уже?\nПолоса немного разочарована.</string>
+    <string name="hint_sure_again">Ещё одну?\nЭто почти ответ. Полоса никому не скажет.</string>
+    <string name="hint_yes">Ладно, говорите</string>
 </resources>

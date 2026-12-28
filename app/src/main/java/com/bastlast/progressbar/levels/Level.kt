@@ -207,6 +207,10 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         patience.stir()
         after(SECOND_MS, ::waitWithThem)
         listenToMoves()
+        // Only in the first levels, where nothing depends on the bars of Android nor on staying in the game
+        if (index in OFFER_PLACES && Achievements.mustOffer(this)) {
+            after(OFFER_AFTER_MS) { if (!won && !asking) offerAchievements(question) }
+        }
     }
 
     private fun waitWithThem() {
@@ -253,6 +257,13 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
 
     /** A player who has searched for a while is offered a clue, then a plainer one, and the way out. */
     fun help(view: View) {
+        if (won || asking) {
+            return
+        }
+        ask(getString(if (clues == 0) R.string.hint_sure else R.string.hint_sure_again), ::showHint, R.string.hint_yes)
+    }
+
+    private fun showHint() {
         Achievements.readHint(this)
         val hints = javaClass.hints(this)
         findViewById<TextView>(R.id.hint).text = hints[clues++]
@@ -295,20 +306,24 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     }
 
     /** Asked within the level: a window of its own would bring the bars of Android back. */
-    private fun ask(text: String, yes: (() -> Unit)?) {
+    private fun ask(text: String, yes: (() -> Unit)?, @StringRes yesLabel: Int = R.string.skip_yes) {
         currentFocus?.let {
             it.clearFocus()
             WindowCompat.getInsetsController(window, it).hide(WindowInsetsCompat.Type.ime())
         }
         findViewById<TextView>(R.id.question_text).text = text
-        findViewById<View>(R.id.yes).apply {
+        findViewById<TextView>(R.id.yes).apply {
+            setText(yesLabel)
             isVisible = yes != null
             setOnClickListener {
                 question.isVisible = false
                 yes?.invoke()
             }
         }
-        findViewById<View>(R.id.no).setOnClickListener { question.isVisible = false }
+        findViewById<TextView>(R.id.no).apply {
+            setText(R.string.keep_searching)
+            setOnClickListener { question.isVisible = false }
+        }
         appear(question)
     }
 
@@ -362,9 +377,11 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         private const val SWELL_MS = 200L
         private const val HOP = 1.15f
         private const val TOKEN_AFTER_MS = 400L
-        private const val HELP_AFTER_MS = 30_000L
+        private const val HELP_AFTER_MS = 90_000L
         private const val SECOND_MS = 1_000L
         private const val CALM_MS = 3_000L
         private const val MOVED = 0.5f
+        private const val OFFER_AFTER_MS = 700L
+        private val OFFER_PLACES = 2..5
     }
 }
