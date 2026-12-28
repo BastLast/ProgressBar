@@ -1,4 +1,5 @@
-Des niveaux plus malins !
-• Sept niveaux de la fin cachent un nouveau tour : 54, 74, 91, 94, 95, 96 et 97
-• Déjà gagnés ? Rejouez-les depuis la liste des niveaux
-• Le chrono du speedrun ne cache plus le numéro
+Le niveau 18 se gagne à nouveau sur tous les téléphones
+• Sur certains modèles récents, il restait bloqué à la moitié : pardon !
+• Le 92 devient une tirelire, et le 28 se passe gratuitement sans chargeur
+• La porte du 59 ne s’ouvre qu’à de vrais coups
+• Le jeu s’entend aussi en mode silencieux : son bouton Son est dans les réglages
