@@ -1,57 +1,91 @@
-# ProgressBar
+<p align="center">
+  <img src="store/en-US/feature.png" alt="ProgressBar: one bar, 100 ways to fill it" width="720">
+</p>
 
-Un petit jeu Android : une barre de progression à remplir par niveau, et chaque fois une autre façon de la remplir. Commencé en 2019 pour apprendre Kotlin.
+<h1 align="center">ProgressBar</h1>
 
-100 niveaux, en 14 langues, sans compte, sans connexion et sans autorisation à accorder. Un niveau dont le capteur manque sur le téléphone est sauté.
+<p align="center">
+  One bar, 100 ways to fill it. A small puzzle game for Android and iPhone, played with the whole phone.
+</p>
 
-## Compiler
+<p align="center">
+  <a href="https://play.google.com/store/apps/details?id=com.bastlast.progressbar"><b>Google Play</b></a> ·
+  <b>App Store</b> (soon) ·
+  <a href="https://progressbar.bastlast.com"><b>progressbar.bastlast.com</b></a>
+</p>
 
-JDK 17 et le SDK Android 36 :
+<p align="center">
+  <img src="store/en-US/screenshot-2.png" alt="A level to shake" width="32%">
+  <img src="store/en-US/screenshot-6.png" alt="A cat to negotiate with" width="32%">
+  <img src="store/en-US/screenshot-7.png" alt="A basket to score" width="32%">
+</p>
+
+Press, of course. But also shake, tilt, turn over, plug in, knock… or do nothing at all. Nobody tells you how.
+
+- **100 levels**, each with an idea of its own, and hints that judge you a little
+- A **speedrun** of them all once the game is finished, with a world ranking
+- 14 languages, three looks, sounds made for the game
+- No account, no ad network, no permission to grant. Nothing is sent unless you turn on Google Play Games or Game Center
+- A level whose sensor is missing on your phone is skipped
+
+Started in 2019 to learn Kotlin, finished seven years later.
+
+> [!WARNING]
+> The code, the tests and the notes for the stores give every solution away.
+
+## What is where
+
+| Folder | What it holds |
+|---|---|
+| [`app/`](app) | The Android game, in Kotlin |
+| [`ios/`](ios) | The iPhone and iPad game, in Swift and UIKit, with [its own README](ios/README.md) |
+| [`sound/`](sound) | The sounds of both games, and [when each is heard](sound/README.md) |
+| [`store/`](store) | The listings of both stores, their images and the [achievements](store/succes/README.md) |
+| [`scripts/`](scripts) | Players that move an emulator for the levels with sensors |
+
+The texts of both games are those of `app/src/main/res/values*`: `python3 ios/scripts/strings.py` turns them into those of the iPhone.
+
+## Build and test
+
+Android needs JDK 17 and the Android SDK 36:
 
 ```bash
 ./gradlew assembleDebug
 ```
 
-La version à publier (`./gradlew bundleRelease`) est signée avec la clé d'import si `~/.gradle/gradle.properties` contient `PROGRESSBAR_UPLOAD_STORE_FILE`, `PROGRESSBAR_UPLOAD_STORE_PASSWORD`, `PROGRESSBAR_UPLOAD_KEY_ALIAS` et `PROGRESSBAR_UPLOAD_KEY_PASSWORD`. La clé ne va jamais dans le dépôt.
-
-## Tester
-
-Les niveaux tactiles sont joués par `PlayTest`, sur un émulateur :
-
 ```bash
 ./gradlew connectedDebugAndroidTest
 ```
 
-Ceux à capteurs par un script qui bouge l'émulateur (image « Google APIs ») :
+The levels with sensors are played on an emulator with a “Google APIs” image:
 
 ```bash
 ./gradlew installDebug && scripts/play-sensors.sh emulator-5554
 ```
 
-Au tout premier lancement, Android affiche une bulle « Plein écran » par-dessus le jeu : la valider avant de lancer les tests.
+On its very first launch, Android covers the game with a “Full screen” bubble: dismiss it before running the tests.
 
-## Styles
+For the iPhone game, open `ios/ProgressBar.xcodeproj` in Xcode.
 
-Le joueur choisit entre trois styles (`Look.kt`) dans les réglages. Ne jamais écrire une couleur en dur : prendre `?attr/fill`, `?attr/ink`, `?attr/ground`…, que chaque style et chaque niveau peignent à leur façon (`values/styles.xml`).
+<details>
+<summary>Signing a release for Google Play</summary>
 
-La police est [Inter](https://github.com/rsms/inter), sous licence SIL Open Font License 1.1. Elle n'a pas toutes les lettres : les langues concernées prennent celle du téléphone (`values-*/styles.xml`).
+`./gradlew bundleRelease` signs with the upload key if `~/.gradle/gradle.properties` holds `PROGRESSBAR_UPLOAD_STORE_FILE`, `PROGRESSBAR_UPLOAD_STORE_PASSWORD`, `PROGRESSBAR_UPLOAD_KEY_ALIAS` and `PROGRESSBAR_UPLOAD_KEY_PASSWORD`. The key never goes into the repository.
+</details>
 
-## Fiches des magasins
+## Add a level
 
-- `store/<langue>/` pour le Play Store, `store/appstore/<langue>/` pour l'App Store, avec les notes pour l'examinateur d'Apple.
-- `python3 store/source/make.py` redessine les images des deux magasins à partir de vrais écrans des jeux (il faut Google Chrome).
-- `python3 store/source/check.py` vérifie les limites de longueur et la taille des images.
-- `PRIVACY.md` et `SUPPORT.md` servent d'adresses de confidentialité et d'assistance.
+A good level is understood by trying, takes less than ten seconds once understood, and looks like no other.
 
-## Succès Google Play Games
+1. A class `LevelN` in `levels/`, which extends `Level`, `SensorLevel` or `SwipeLevel`. `N` is the number it is born with and keeps for ever, wherever it is played: the save goes by it. `filled` fills the bar, 100 wins, `fail()` empties it with a shake.
+2. What goes under the bar: a layout (`controls`), a symbol (`sign`), or a drawing (`Scene`), described for screen readers in `scenes.xml`.
+3. Its line in `AndroidManifest.xml`, its place in `LEVELS` and, if it cannot do without them, its sensors in `NEEDED_SENSORS`.
+4. Two clues in `hints.xml`, in each language.
+5. No colour of its own: `?attr/fill`, `?attr/ink`, `?attr/ground`… are painted by each look and each level.
+6. The same level on iPhone, and tests on both sides: one that wins, one that makes the most likely mistake.
 
-Le jeu compte les succès sur le téléphone (`Achievements.kt`). La bibliothèque de Google ne démarre que si le joueur touche la carte du menu ou de l'écran de fin, ou l'interrupteur des réglages (`GooglePlayGames.kt`) : son démarrage automatique est retiré du manifeste. Une erreur, c'est `shake()`, que `fail()` appelle si la barre n'est pas vide. Import dans la Play Console et données collectées : [store/succes](store/succes/README.md).
+## Thanks
 
-## Ajouter un niveau
+The font is [Inter](https://github.com/rsms/inter), under the SIL Open Font License 1.1.
 
-1. Une classe `LevelN` dans `levels/`, qui étend `Level`, `SensorLevel` ou `SwipeLevel`. `filled` remplit la barre, 100 fait gagner, `fail()` la vide en la secouant.
-2. Ce qui va sous la barre : un layout (`controls`) ou un symbole (`sign`). Le reste de l'écran est commun à tous les niveaux.
-3. Sa ligne dans `AndroidManifest.xml`, son nom à la fin de `LEVELS` et, s'il en faut, ses capteurs dans `NEEDED_SENSORS`.
-4. Son indice à la fin de `hints`, dans chaque langue (`values*/strings.xml` ; l'anglais est la langue par défaut).
-
-Un bon niveau se comprend en essayant, se gagne en moins de dix secondes une fois compris, et ne ressemble à aucun autre.
+By the maker of [Crownicles](https://crownicles.com/en/), a medieval adventure game. Privacy: [PRIVACY.md](PRIVACY.md). Help: [SUPPORT.md](SUPPORT.md).
