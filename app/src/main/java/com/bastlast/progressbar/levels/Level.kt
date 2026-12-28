@@ -228,9 +228,15 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         }
     }
 
-    /** In the corner where the number is not: some levels write it small, in the middle or on the left. */
-    private fun placeClock() = findViewById<View>(R.id.clock).updateLayoutParams<ConstraintLayout.LayoutParams> {
-        horizontalBias = if (number.left < bar.left + bar.width / 4 && number.top < bar.height) CLOCK_RIGHT else 0f
+    /** On the left, but where a level has its number up there: then it is on the right of all, beyond a bar cut short. */
+    private fun placeClock() {
+        if (number.left < bar.left + bar.width / 4 && number.top < bar.height) {
+            findViewById<View>(R.id.clock).updateLayoutParams<ConstraintLayout.LayoutParams> {
+                startToStart = ConstraintLayout.LayoutParams.UNSET
+                endToEnd = ConstraintLayout.LayoutParams.PARENT_ID
+                marginEnd = bar.left
+            }
+        }
     }
 
     private fun showClock() {
@@ -433,9 +439,6 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         private const val HELP_AFTER_MS = 90_000L
         private const val HELP_IN_RUN_MS = 15_000L
         private const val CLOCK_MS = 100L
-
-        /** On the left of the "?". */
-        private const val CLOCK_RIGHT = 0.88f
         private const val SECOND_MS = 1_000L
         private const val CALM_MS = 3_000L
         private const val MOVED = 0.5f
