@@ -194,8 +194,8 @@
         <item>Inclina el teléfono despacio hasta que las piezas se alineen.</item>
     </string-array>
     <string-array name="hints_82">
-        <item>No es pequeña. Está lejos.</item>
-        <item>Deslízala hacia ti, por la carretera.</item>
+        <item>No vendrá hacia ti.</item>
+        <item>Tira de la carretera hacia ti, una y otra vez: quien se mueve eres tú.</item>
     </string-array>
     <string-array name="hints_83">
         <item>El botón no está en el juego.</item>
@@ -238,8 +238,8 @@
         <item>Apágala y toca lo que brilla.</item>
     </string-array>
     <string-array name="hints_95">
-        <item>Hay dos tipos de personas.</item>
-        <item>Aprieta desde el fondo del tubo hasta el tapón.</item>
+        <item>¿No sale nada? Mira el otro extremo.</item>
+        <item>Quita el tapón y aprieta desde el fondo del tubo hasta la boca.</item>
     </string-array>
     <string-array name="hints_96">
         <item>Lo que queda importa más que lo que viertes.</item>

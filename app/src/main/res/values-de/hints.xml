@@ -194,8 +194,8 @@
         <item>Neige das Handy sanft, bis die Teile auf einer Linie liegen.</item>
     </string-array>
     <string-array name="hints_82">
-        <item>Er ist nicht klein. Er ist weit weg.</item>
-        <item>Zieh ihn zu dir, die Straße entlang.</item>
+        <item>Er kommt nicht zu dir.</item>
+        <item>Zieh die Straße zu dir, immer wieder: Du bist es, der sich bewegt.</item>
     </string-array>
     <string-array name="hints_83">
         <item>Der Knopf ist nicht im Spiel.</item>
@@ -238,8 +238,8 @@
         <item>Schalte es aus und berühre dann, was leuchtet.</item>
     </string-array>
     <string-array name="hints_95">
-        <item>Es gibt zwei Arten von Menschen.</item>
-        <item>Drück vom Ende der Tube bis zum Deckel.</item>
+        <item>Es kommt nichts raus? Schau ans andere Ende.</item>
+        <item>Nimm den Deckel ab, dann drück vom Ende der Tube bis zur Öffnung.</item>
     </string-array>
     <string-array name="hints_96">
         <item>Was übrig bleibt, zählt mehr als das, was du gießt.</item>

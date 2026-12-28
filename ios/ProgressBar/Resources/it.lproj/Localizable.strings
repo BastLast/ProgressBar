@@ -143,8 +143,8 @@
 "hint_80_2" = "Inclina piano il telefono finché i pezzi non si allineano.";
 "hint_81_1" = "Sicuro che sia dal lato giusto?";
 "hint_81_2" = "Girala e riprova. Poi ancora una volta.";
-"hint_82_1" = "Non è piccola. È lontana.";
-"hint_82_2" = "Falla scorrere verso di te, lungo la strada.";
+"hint_82_1" = "Non verrà da te.";
+"hint_82_2" = "Tira la strada verso di te, ancora e ancora: sei tu che ti muovi.";
 "hint_83_1" = "Il pulsante non è nel gioco.";
 "hint_83_2" = "Tieni premuta l’icona del gioco, nella schermata Home.";
 "hint_84_1" = "Chiedere aiuto non è una vergogna.";
@@ -170,8 +170,8 @@
 "hint_93_2" = "Segui la traccia del dito, in un solo tratto.";
 "hint_94_1" = "La luce non mostra tutto.";
 "hint_94_2" = "Spegnila, poi tocca ciò che brilla.";
-"hint_95_1" = "Esistono due tipi di persone.";
-"hint_95_2" = "Premi dal fondo del tubetto, fino al tappo.";
+"hint_95_1" = "Non esce niente? Guarda dall’altra parte.";
+"hint_95_2" = "Togli il tappo, poi premi dal fondo del tubetto fino all’apertura.";
 "hint_96_1" = "Quello che resta conta più di quello che versi.";
 "hint_96_2" = "Riempi il bicchiere piccolo. Ciò che resta nel grande va nella barra.";
 "hint_97_1" = "Un gatto non si sposta.";
@@ -252,7 +252,7 @@
 "scene79" = "Una barra che vibra come una corda";
 "scene80" = "Sei pezzi di barra che galleggiano a profondità diverse";
 "scene81" = "Una chiavetta USB davanti alla sua presa";
-"scene82" = "Una strada fino all’orizzonte, una barra minuscola in fondo, e larghi trattini in primo piano";
+"scene82" = "Una strada fiancheggiata da alberi fino all’orizzonte, una barra minuscola in fondo, e larghi trattini in primo piano";
 "scene83" = "L’icona del gioco, e un dito che la tiene premuta a lungo";
 "scene85" = "1 per cento, e due grandi zeri";
 "scene86" = "Una bottiglia aperta, in piedi sotto la barra, con un resto di salsa sul fondo";
@@ -264,7 +264,7 @@
 "scene92" = "La barra si riempie a ritmo costante, poi passa dietro un muro che nasconde la sua seconda metà";
 "scene93" = "Nove punti, e una leggera traccia di dito che passa su alcuni";
 "scene94" = "Una stanza luminosa con un interruttore, e una stella di plastica pallida sul muro";
-"scene95" = "Un tubetto di dentifricio pieno, sdraiato, senza tappo";
+"scene95" = "Un tubetto di dentifricio pieno, sdraiato, con il suo tappo";
 "scene96" = "Un bicchiere pieno da cinque parti, un bicchiere vuoto da tre, e una barra da due";
 "scene97" = "Un gatto che dorme sulla barra";
 "scene98" = "Un pulsante già premuto, incastrato nella sua sede";

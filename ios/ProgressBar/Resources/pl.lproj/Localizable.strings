@@ -143,8 +143,8 @@
 "hint_80_2" = "Delikatnie przechylaj telefon, aż kawałki się zrównają.";
 "hint_81_1" = "Na pewno dobrą stroną?";
 "hint_81_2" = "Odwróć i spróbuj znowu. A potem jeszcze raz.";
-"hint_82_1" = "Nie jest mały. Jest daleko.";
-"hint_82_2" = "Przesuń go do siebie, wzdłuż drogi.";
+"hint_82_1" = "Sam do ciebie nie przyjdzie.";
+"hint_82_2" = "Przyciągaj drogę do siebie, raz za razem: to ty się poruszasz.";
 "hint_83_1" = "Przycisku nie ma w grze.";
 "hint_83_2" = "Przytrzymaj ikonę gry na ekranie głównym.";
 "hint_84_1" = "Prosić o pomoc to żaden wstyd.";
@@ -170,8 +170,8 @@
 "hint_93_2" = "Przejedź po śladzie palca, jednym ruchem.";
 "hint_94_1" = "Światło nie pokazuje wszystkiego.";
 "hint_94_2" = "Zgaś je, a potem dotknij tego, co świeci.";
-"hint_95_1" = "Są dwa rodzaje ludzi.";
-"hint_95_2" = "Wyciskaj od końca tubki aż do zakrętki.";
+"hint_95_1" = "Nic nie wychodzi? Spójrz na drugi koniec.";
+"hint_95_2" = "Zdejmij nakrętkę, a potem wyciskaj od samego końca tubki aż do otworu.";
 "hint_96_1" = "To, co zostaje, liczy się bardziej niż to, co wlewasz.";
 "hint_96_2" = "Napełnij małą szklankę. Resztę z dużej wlej do paska.";
 "hint_97_1" = "Kota się nie przestawia.";
@@ -252,7 +252,7 @@
 "scene79" = "Pasek, który drga jak struna";
 "scene80" = "Sześć kawałków paska unoszących się na różnych głębokościach";
 "scene81" = "Wtyczka USB przed gniazdem";
-"scene82" = "Droga po horyzont, maleńki pasek na samym jej końcu i szerokie kreski na pierwszym planie";
+"scene82" = "Droga wysadzana drzewami po horyzont, maleńki pasek na samym jej końcu i szerokie kreski na pierwszym planie";
 "scene83" = "Ikona gry i palec, który długo ją przyciska";
 "scene85" = "1 procent i dwa duże zera";
 "scene86" = "Otwarta butelka stojąca pod paskiem, z resztką sosu na dnie";
@@ -264,7 +264,7 @@
 "scene92" = "Pasek napełnia się w równym tempie, a potem znika za ścianą, która zasłania jego drugą połowę";
 "scene93" = "Dziewięć kropek i słaby ślad palca biegnący przez niektóre z nich";
 "scene94" = "Jasny pokój z włącznikiem światła i blada plastikowa gwiazda na ścianie";
-"scene95" = "Pełna tubka pasty do zębów, leżąca, bez nakrętki";
+"scene95" = "Pełna tubka pasty do zębów, leżąca, z nakrętką";
 "scene96" = "Pełna szklanka na pięć części, pusta szklanka na trzy i pasek na dwie";
 "scene97" = "Kot śpiący na pasku";
 "scene98" = "Przycisk już wciśnięty, zablokowany w obudowie";

@@ -194,8 +194,8 @@
         <item>かけらが一列にそろうまで、スマホをゆっくり傾けましょう。</item>
     </string-array>
     <string-array name="hints_82">
-        <item>小さいのではなく、遠いのです。</item>
-        <item>道にそって、手前にスライドしましょう。</item>
+        <item>向こうからは来てくれません。</item>
+        <item>道を手前に、何度も引きましょう。動くのは自分のほうです。</item>
     </string-array>
     <string-array name="hints_83">
         <item>ボタンはゲームの中にはありません。</item>
@@ -238,8 +238,8 @@
         <item>明かりを消して、光るものをタッチしましょう。</item>
     </string-array>
     <string-array name="hints_95">
-        <item>人には2つのタイプがあります。</item>
-        <item>チューブのおしりからキャップまで、しぼりましょう。</item>
+        <item>何も出てこない？反対のはしを見てみましょう。</item>
+        <item>キャップをはずして、チューブのおしりから口まで、しぼりましょう。</item>
     </string-array>
     <string-array name="hints_96">
         <item>注いだ量より、残った量が大事。</item>

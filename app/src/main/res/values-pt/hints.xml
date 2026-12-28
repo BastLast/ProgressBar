@@ -194,8 +194,8 @@
         <item>Incline o celular devagar até as peças se alinharem.</item>
     </string-array>
     <string-array name="hints_82">
-        <item>Ela não é pequena. Está longe.</item>
-        <item>Deslize-a na sua direção, ao longo da estrada.</item>
+        <item>Ela não virá até você.</item>
+        <item>Puxe a estrada na sua direção, várias vezes: quem se move é você.</item>
     </string-array>
     <string-array name="hints_83">
         <item>O botão não está no jogo.</item>
@@ -238,8 +238,8 @@
         <item>Apague-a e toque no que brilha.</item>
     </string-array>
     <string-array name="hints_95">
-        <item>Existem dois tipos de pessoas.</item>
-        <item>Aperte desde o fundo do tubo até a tampa.</item>
+        <item>Não sai nada? Olhe a outra ponta.</item>
+        <item>Tire a tampa e aperte desde o fundo do tubo até a abertura.</item>
     </string-array>
     <string-array name="hints_96">
         <item>O que sobra importa mais do que o que você despeja.</item>

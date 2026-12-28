@@ -194,8 +194,8 @@
         <item>慢慢倾斜手机，直到碎片连成一线。</item>
     </string-array>
     <string-array name="hints_82">
-        <item>它不是小，是远。</item>
-        <item>沿着路把它滑向你自己。</item>
+        <item>它不会自己过来。</item>
+        <item>把路一次又一次地拉向自己：移动的是你。</item>
     </string-array>
     <string-array name="hints_83">
         <item>按钮不在游戏里。</item>
@@ -238,8 +238,8 @@
         <item>关掉灯，再点发光的东西。</item>
     </string-array>
     <string-array name="hints_95">
-        <item>世上有两种人。</item>
-        <item>从牙膏管的底部一直挤到盖子。</item>
+        <item>什么都挤不出来？看看另一头。</item>
+        <item>先取下盖子，再从牙膏管的最底部一直挤到开口。</item>
     </string-array>
     <string-array name="hints_96">
         <item>剩下的比倒出的更重要。</item>
