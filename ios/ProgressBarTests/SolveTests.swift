@@ -184,7 +184,7 @@ final class SolveTests: XCTestCase {
         case 58:
             let level = l as! Level58
             level.now = { Date(timeIntervalSince1970: 1_800_000_000) }
-            let dial = at(W / 2, (H - 118) / 2 + 16), parts = Calendar.current.dateComponents([.hour, .minute], from: level.now())
+            let dial = level.middle, parts = Calendar.current.dateComponents([.hour, .minute], from: level.now())
             // The long hand, round and round until the right hour, then the right minute
             let wanted = "\(parts.hour! % 12 == 0 ? 12 : parts.hour! % 12):" + String(format: "%02d", parts.minute!)
             func minutes(_ text: String) -> Int { let p = text.split(separator: ":").map { Int($0)! }; return p[0] % 12 * 60 + p[1] }

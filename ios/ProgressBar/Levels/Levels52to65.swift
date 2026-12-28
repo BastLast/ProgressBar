@@ -250,7 +250,8 @@ final class Level58: Level {
     var now: () -> Date = Date.init
     private var minutes = 0.0, right = 0.0
     private var held: Hand?, last = 0.0
-    private var middle = CGPoint.zero, radius: CGFloat = 0
+    private(set) var middle = CGPoint.zero
+    private var radius: CGFloat = 0
     private let hours = Shape(), long = Shape(), seconds = Shape()
     private var reading: Text!
 
@@ -267,9 +268,11 @@ final class Level58: Level {
 
     override func build() {
         bar.center.y = H - 30
-        number.at(barLeft + number.bounds.width / 2, barY / 2 + 2)
-        radius = min(172, (H - 118) / 2)
-        middle = CGPoint(x: W / 2, y: (H - 118) / 2 + 16)
+        number.font = Fonts.heavy(76)
+        number.fit().at(barLeft + number.bounds.width / 2, 58)
+        radius = min(150, (H - 118) / 2)
+        // Leaves the clues their corner
+        middle = CGPoint(x: min(W / 2, barLeft + barWidth - 242 - radius), y: (H - 118) / 2 + 16)
         minutes = (wanted + .random(in: 185...535)).truncatingRemainder(dividingBy: 720)
         let dial = Shape(stroke: paint.ink, width: 5), marks = Shape(stroke: paint.ink, width: 4)
         dial.draw { $0.append(UIBezierPath(ovalIn: CGRect(x: -self.radius, y: -self.radius, width: self.radius * 2, height: self.radius * 2))) }
@@ -294,7 +297,7 @@ final class Level58: Level {
         reading = Text("00:00", .monospacedDigitSystemFont(ofSize: 30, weight: .bold), paint.ink).fit()
         reading.sized(130, 40)
         reading.named("reading")
-        add(reading, W / 2, middle.y + radius + 28)
+        add(reading, middle.x, middle.y + radius + 28)
         tick(0)
     }
 

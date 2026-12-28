@@ -72,17 +72,17 @@ final class Level38: Level {
     override var usesMotion: Bool { true }
 
     override func build() {
-        let top: CGFloat = 14, high = barY - 34, wide: CGFloat = 210
+        let top: CGFloat = 14, high = barY - 34, wide: CGFloat = 176
         door.shape.strokeColor = paint.ink.cgColor
         door.shape.fillColor = nil
         door.shape.lineWidth = 5
         door.draw { $0.append(UIBezierPath(roundedRect: CGRect(x: -wide / 2, y: top, width: wide, height: high), cornerRadius: 8)) }
         handle.shape.fillColor = paint.fill.cgColor
-        handle.draw { $0.append(UIBezierPath(ovalIn: CGRect(x: wide / 2 - 30, y: top + high / 2 - 7, width: 14, height: 14))) }
+        handle.draw { $0.append(UIBezierPath(ovalIn: CGRect(x: wide / 2 - 26, y: top + high / 2 - 7, width: 14, height: 14))) }
         add(door, W / 2, 0)
         add(handle, W / 2, 0)
         number.font = Fonts.heavy(80)
-        number.fit().at(W / 2 - 8, top + high / 2)
+        number.fit().at(W / 2 - 10, top + high / 2)
     }
 
     override func tick(_ dt: Double) {

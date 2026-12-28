@@ -504,7 +504,8 @@ final class Level97: Level {
         if let finger {
             light.center = finger
             let to = CGPoint(x: finger.x - at.x, y: finger.y - 16 - at.y), far = hypot(to.x, to.y)
-            if awake > 0 && far > 56 {
+            // It stops with its nose on the light, not its belly
+            if awake > 0 && hypot(to.x / 2.2, to.y) > 44 {
                 let speed = min(340, far * 2.6) * CGFloat(dt)
                 at = CGPoint(x: (at.x + to.x / far * speed).clamped(84, W - 84), y: (at.y + to.y / far * speed).clamped(60, H - 34))
                 if abs(to.x) > 12 { face = to.x > 0 ? 1 : -1 }
