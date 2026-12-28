@@ -17,8 +17,16 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         #endif
         scene.sizeRestrictions?.minimumSize = CGSize(width: 570, height: 320)
         let window = GameWindow(windowScene: scene)
-        window.rootViewController = Game(progress: Progress(playable: { Levels.isPlayable($0, on: sensors) }), sensors: sensors)
+        let game = Game(progress: Progress(playable: { Levels.isPlayable($0, on: sensors) }), sensors: sensors)
+        window.rootViewController = game
+        if options.shortcutItem?.type == Level83.button { game.pressedOnIcon() }
         window.makeKeyAndVisible()
         self.window = window
+    }
+
+    func windowScene(_ scene: UIWindowScene, performActionFor item: UIApplicationShortcutItem, completionHandler: @escaping (Bool) -> Void) {
+        let isOurs = item.type == Level83.button
+        if isOurs { (window?.rootViewController as? Game)?.pressedOnIcon() }
+        completionHandler(isOurs)
     }
 }

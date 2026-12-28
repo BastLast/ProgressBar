@@ -151,6 +151,8 @@ class Level: Screen {
         }
         if watchSearch(dt) || question != nil { return }
         time += dt
+        // Early in the game, and never later on: the menu sees to it for who is further
+        if (2...5).contains(place) && time > 0.5 { offerGameCentre(); if question != nil { return } }
         if time > 0.35 { for idle in idles { idle.view.transform = idle.move(time - 0.35) } }
         let due = waiting.filter { $0.at <= time }
         waiting.removeAll { $0.at <= time }
@@ -223,7 +225,7 @@ class Level: Screen {
         Sounds.shared.play(.win)
         // Then the token comes back
         if game.progress.skipped[birth] == .token { DispatchQueue.main.asyncAfter(deadline: .now() + 0.55) { Sounds.shared.play(.token) } }
-        game.achievements.win(birth, hinted: isClueHelp && rank > 0, searched: game.progress.searched(birth))
+        game.achievements.win(birth, hinted: isHinted, searched: game.progress.searched(birth))
         isFirstWin = !game.progress.won.contains(birth)
         game.progress.win(birth)
         tap(.heavy)
@@ -308,9 +310,22 @@ class Level: Screen {
         UIView.animate(withDuration: 0.32, delay: 0, options: .allowUserInteraction) { sign.alpha = 1 }
     }
 
+    /// Whether a clue was read since the level opened.
+    private var isHinted = false
+
+    /// Starts the clues afresh, where what there is to do has changed.
+    func forgetClues() {
+        clues?.removeFromSuperview()
+        helpSign?.removeFromSuperview()
+        clues = nil
+        helpSign = nil
+        rank = 0
+    }
+
     /// Shows the next clue.
     func help() {
         rank += 1
+        isHinted = isHinted || isClueHelp
         if isClueHelp { game.achievements.readHint() }
         Sounds.shared.play(.hint)
         clues?.removeFromSuperview()

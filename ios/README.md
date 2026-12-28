@@ -16,7 +16,7 @@ compile la version de l'App Store sans la signer. Les tests :
 xcodebuild test -project ios/ProgressBar.xcodeproj -scheme ProgressBar -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
 
-- `ProgressBarTests` : la sauvegarde, les jetons, l'ordre, puis **les 60 niveaux joués** sur trois tailles d'écran, en quelques secondes, avec leur propre horloge et un téléphone simulé.
+- `ProgressBarTests` : la sauvegarde, les jetons, l'ordre, puis **les 100 niveaux joués** sur trois tailles d'écran, en quelques secondes, avec leur propre horloge et un téléphone simulé.
 - `ProgressBarUITests` : de vrais gestes sur une partie des niveaux. Ceux à capteurs passent par `FakeSensors`, qui n'existe qu'en Debug (`-gesture shake`…).
 
 `Debug.swift` donne les autres arguments de lancement : ouvrir un niveau, un style, ou dessiner toutes les captures dans un dossier (`-shots`).
@@ -31,13 +31,13 @@ xcodebuild test -project ios/ProgressBar.xcodeproj -scheme ProgressBar -destinat
 
 ## Fenêtres et orientation
 
-L'iPhone reste en paysage. Un iPad, depuis iPadOS 26, ne tient plus compte de `UIRequiresFullScreen` ([TN3192](https://developer.apple.com/documentation/technotes/tn3192-migrating-your-app-from-the-deprecated-uirequiresfullscreen-key)) et peut refuser le verrou d'orientation. Le jeu accepte donc toute fenêtre : debout, partagée ou réduite, il se dessine entier au milieu. Un test joue les 60 niveaux dans cinq fenêtres difficiles.
+L'iPhone reste en paysage. Un iPad, depuis iPadOS 26, ne tient plus compte de `UIRequiresFullScreen` ([TN3192](https://developer.apple.com/documentation/technotes/tn3192-migrating-your-app-from-the-deprecated-uirequiresfullscreen-key)) et peut refuser le verrou d'orientation. Le jeu accepte donc toute fenêtre : debout, partagée ou réduite, il se dessine entier au milieu. Un test joue les 100 niveaux dans cinq fenêtres difficiles.
 
 `Motion.up` suit l'écran tel qu'il est tourné. `Motion.held` garde les axes de l'ouverture du niveau : à prendre pour un niveau où l'on retourne ou redresse l'appareil, car la fenêtre peut tourner avec lui.
 
 ## Game Center
 
-Les succès sont ceux d'Android (`store/succes`), avec les mêmes règles, dans `Achievements.swift`. Le jeu les compte seul, sur l'appareil. Game Center est éteint au départ : rien d'Apple ne démarre avant que le joueur touche la carte du menu ou l'interrupteur des Réglages. Tout ce qui est dû part alors, même ancien.
+Les succès sont ceux d'Android (`store/succes`), avec les mêmes règles, dans `Achievements.swift`. Le jeu les compte seul, sur l'appareil. Game Center est éteint au départ, et proposé une seule fois : aux places 2 à 5 une fois un niveau gagné, ou dans le menu pour qui est plus loin. Rien d'Apple ne démarre avant que le joueur dise oui, touche la carte du menu ou l'interrupteur des Réglages. Tout ce qui est dû part alors, même ancien.
 
 À créer dans App Store Connect, une fois Game Center activé pour l'identifiant du jeu :
 
@@ -60,22 +60,27 @@ Les fichiers de `Resources/Sounds` sont une copie de ceux de `sound/`, dont le R
 
 ## Les niveaux, comparés à Android
 
-Même ordre et mêmes numéros de naissance que `LEVELS`, sauf deux niveaux remplacés et deux qui échangent leurs places.
+Même ordre et mêmes numéros de naissance que `LEVELS`, sauf deux niveaux remplacés et deux qui échangent leurs places. Qui avait fini les 60 premiers n’a rien perdu : « Jouer » mène au premier niveau pas encore gagné, donc aux nouveaux, dans l’ordre.
 
 | Place | Naissance | Sur iPhone |
 |---|---|---|
-| 39 | 30 Décollage | **remplacé par le 73, Exprès** : rien ne permet de lire le mode avion |
-| 57 | 69 La lampe | **remplacé par le 90, Le tour du monde** : lire la lampe passe par l'appareil photo, donc par une autorisation |
+| 46 | 30 Décollage | **remplacé par le 102, La palissade** : rien ne permet de lire le mode avion |
+| 76 | 69 La lampe | **remplacé par le 101, Les billes en miroir** : lire la lampe passe par l'appareil photo, donc par une autorisation |
 | 6 | 91 Le lacet | échange de place avec le 6 : un joueur a trouvé le mode sombre bien trop obscur à cet endroit |
-| 36 | 6 Le noir | le capteur de lumière est interdit aux jeux : il faut passer le téléphone en **mode sombre** (ou en sortir) |
+| 41 | 6 Le noir | le capteur de lumière est interdit aux jeux : il faut passer le téléphone en **mode sombre** (ou en sortir) |
 | 14 | 17 Volume | arriver au volume maximum gagne : au-delà, iOS ne signale plus les appuis |
-| 28 | 42 La barre cachée | la barre d'état n'existe pas en paysage : c'est **celle du jeu** qui descend du bord supérieur |
-| 29 | 21 La main au-dessus | capteur de proximité, **ou** la main qui balaie l'écran |
-| 34 | 33 Demi-tour | pas de bouton retour : le geste de retour, **depuis le bord gauche** |
-| 46 | 54 La bille et le trou | Dynamic Island ou encoche ; ailleurs, un objectif dessiné |
-| 51 | 35 Morse | sans vibreur (iPad), le bouton clignote ; ailleurs aussi, une fois l'indice demandé |
-| 52 | 36 Apesanteur | se gagne **sans lâcher** le téléphone, en le baissant d'un coup : l'App Store refuse les jeux qui le font lancer |
-| 58 | 61 Allô ? | proximité, **ou** le téléphone tenu redressé et tourné, comme à l'oreille |
+| 31 | 42 La barre cachée | la barre d'état n'existe pas en paysage : c'est **celle du jeu** qui descend du bord supérieur |
+| 32 | 21 La main au-dessus | capteur de proximité, **ou** la main qui balaie l'écran |
+| 39 | 33 Demi-tour | pas de bouton retour : le geste de retour, **depuis le bord gauche** |
+| 56 | 54 La bille et le trou | Dynamic Island ou encoche ; ailleurs, un objectif dessiné |
+| 62 | 36 Apesanteur | se gagne **sans lâcher** le téléphone, en le baissant d'un coup : l'App Store refuse les jeux qui le font lancer |
+| 64 | 35 Morse | sans vibreur (iPad), le bouton clignote ; ailleurs aussi, une fois l'indice demandé |
+| 77 | 61 Allô ? | proximité, **ou** le téléphone tenu redressé et tourné, comme à l'oreille |
+| 84 | 83 Sur l'icône | une action rapide de l'icône, posée à l'ouverture du niveau et retirée à la victoire ; sauté sur un Mac |
+| 99 | 99 99 % | revenir au menu **ou** quitter le jeu ; un appel ou un coup d'œil aux notifications ne compte pas |
+| 100 | 100 Cent | sans capteur de mouvement, le volume et le redressement deviennent des boutons |
+
+Les numéros 101 et 102 n'existent que sur iPhone : ne pas les donner à un niveau d'Android.
 
 La proximité ne sert jamais seule : un iPad n'en a pas, et des développeurs signalent qu'iOS l'éteint en paysage.
 

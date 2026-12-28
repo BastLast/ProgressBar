@@ -126,6 +126,12 @@ final class Progress {
         set { store.set(newValue, forKey: "asleep") }
     }
 
+    /// Whether the player left the level that jams at 99 %: it only goes on once started again.
+    var isJammed: Bool {
+        get { store.bool(forKey: "jammed") }
+        set { store.set(newValue, forKey: "jammed") }
+    }
+
     private func save(_ birth: Int, _ payment: Payment) {
         write("skipped", skipped.merging([birth: payment]) { $1 }.sorted { $0.key < $1.key }.map { "\($0.key):\($0.value.rawValue)" })
     }

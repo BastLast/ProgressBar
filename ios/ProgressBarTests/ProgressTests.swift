@@ -44,6 +44,26 @@ final class ProgressTests: XCTestCase {
         XCTAssertEqual(moved.after(1), 5)
     }
 
+    /// The sixty of 1.0.0, in their order.
+    private let sixty = [1, 2, 3, 4, 5, 91, 7, 8, 9, 10, 18, 19, 37, 17, 11, 13, 12, 16, 20, 23, 15, 34, 24, 26, 28, 22, 14, 42, 21, 53,
+                         31, 62, 27, 33, 41, 6, 25, 63, 73, 44, 32, 81, 29, 46, 52, 54, 43, 38, 58, 50, 35, 36, 65, 85, 97, 71, 90, 61, 72, 60]
+
+    /// Who had finished the game only plays the new levels, one after the other, then sees the end again.
+    func testAFinishedGameGoesOnWithTheNewLevels() {
+        store.set(sixty.map(String.init).joined(separator: ","), forKey: "done")
+        let progress = progress(Levels.order)
+        XCTAssertTrue(sixty.allSatisfy(progress.isOpen))
+        XCTAssertEqual(progress.share, 0.6)
+        var played: [Int] = []
+        while let birth = progress.current, played.count < 100 {
+            played.append(birth)
+            progress.win(birth)
+            XCTAssertEqual(progress.afterWinning(birth, isFirst: true), progress.current)
+        }
+        XCTAssertEqual(played, Levels.order.filter { !sixty.contains($0) })
+        XCTAssertEqual(played.count, 40)
+    }
+
     /// The dark mode went from the 6th place to the 36th, and the lace the other way.
     func testAGameUnderWayWhenTwoLevelsSwapPlaces() {
         let before = (1...12).filter { $0 != 11 && $0 != 12 }
@@ -155,9 +175,9 @@ final class ProgressTests: XCTestCase {
 }
 
 final class OrderTests: XCTestCase {
-    func testSixtyLevelsEachWithItsOwnNumber() {
-        XCTAssertEqual(Levels.order.count, 60)
-        XCTAssertEqual(Set(Levels.order).count, 60)
+    func testAHundredLevelsEachWithItsOwnNumber() {
+        XCTAssertEqual(Levels.order.count, 100)
+        XCTAssertEqual(Set(Levels.order).count, 100)
         XCTAssertEqual(Array(Levels.order.prefix(12)), [1, 2, 3, 4, 5, 91, 7, 8, 9, 10, 18, 19])
         for birth in Levels.order { XCTAssertEqual(Levels.birth(Levels.type(birth)!), birth) }
     }
@@ -170,11 +190,13 @@ final class OrderTests: XCTestCase {
             XCTAssertEqual(Set(place(birth)).count, 2)
         }
         XCTAssertFalse(place(71).contains("0"))
+        XCTAssertTrue(place(68).contains { "0689".contains($0) })
+        XCTAssertEqual([place(50), place(99), place(100)], ["50", "99", "100"])
     }
 
     /// Those that turn an older one on its head come after it.
     func testAnOldLevelComesBeforeItsTwist() {
-        for (old, twist) in [(13, 52), (2, 73), (4, 90), (1, 37), (1, 65)] {
+        for (old, twist) in [(13, 52), (2, 73), (4, 90), (1, 37), (1, 65), (1, 98), (13, 76), (52, 76), (22, 55), (81, 82), (34, 87), (41, 100)] {
             XCTAssertLessThan(Levels.order.firstIndex(of: old)!, Levels.order.firstIndex(of: twist)!)
         }
     }

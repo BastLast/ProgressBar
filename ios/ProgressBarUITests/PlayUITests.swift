@@ -236,3 +236,68 @@ final class SystemTests: Player {
         assertWon(1)
     }
 }
+
+/// The last forty: the gestures a simulated hand cannot vouch for.
+final class LaterTests: Player {
+    func test45() { open(45); sleep(1); drag(W * 0.2, below, W * 0.8, below); assertWon(45) }
+    func test55() { open(55); sleep(3); app.windows.firstMatch.pinch(withScale: 0.1, velocity: -3); assertWon(55) }
+    func test64() { open(64); for _ in 0..<12 { at(W * 0.8, below).doubleTap() }; assertWon(64) }
+    func test79() { open(79); sleep(1); drag(W / 2, barY, W / 2 + 20, barY + 150, hold: 0.2); assertWon(79) }
+    func test84() {
+        open(84)
+        for _ in 0..<5 { app.buttons["help"].firstMatch.tap() }
+        assertWon(84)
+    }
+    func test87() { open(87); sleep(1); drag(W / 2, barY, W / 2, H - 20); assertWon(87) }
+    func test101() {
+        open(101)
+        let top = barY + 34, wide = barWidth / 2 - 14, high = H - 24 - top
+        drag(W * 0.3, top + 20, 20, H - 10)
+        drag(20, H - 10, 20, H - 10)
+        // The corner is where the wall stops the ball
+        at(W / 2 - 14 - wide + 20, H - 44).press(forDuration: 0.05, thenDragTo: at(W / 2 - 14 - wide * 0.6, top + high * 0.42), withVelocity: .slow, thenHoldForDuration: 0.3)
+        assertWon(101)
+    }
+    func test102() {
+        open(102)
+        at(W / 2, barY + 72).press(forDuration: 0.05, thenDragTo: at(W / 2 + 40, barY + 72), withVelocity: .slow, thenHoldForDuration: 0.8)
+        assertWon(102)
+    }
+
+    func test99() {
+        open(99)
+        sleep(5)
+        XCTAssertEqual(number.label, "99")
+        XCUIDevice.shared.press(.home)
+        sleep(1)
+        app.activate()
+        assertWon(99)
+    }
+
+    private func pressTheIcon() {
+        let home = XCUIApplication(bundleIdentifier: "com.apple.springboard"), icons = home.icons.matching(identifier: "ProgressBar")
+        XCUIDevice.shared.press(.home)
+        sleep(2)
+        // The library of the phone has it too, out of sight
+        for page in 0..<2 where !icons.allElementsBoundByIndex.contains(where: \.isHittable) { page == 0 ? home.swipeLeft() : home.swipeRight() }
+        guard let icon = icons.allElementsBoundByIndex.first(where: \.isHittable) else { return XCTFail("no icon") }
+        icon.press(forDuration: 1.3)
+        let button = home.buttons["100 %"].firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout: 5))
+        button.tap()
+    }
+
+    func test83() {
+        open(83)
+        pressTheIcon()
+        assertWon(83)
+    }
+
+    /// The phone may have closed the game meanwhile.
+    func test83FromAClosedGame() {
+        open(83)
+        app.terminate()
+        pressTheIcon()
+        assertWon(83, within: 15)
+    }
+}

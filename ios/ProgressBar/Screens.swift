@@ -15,6 +15,15 @@ final class Splash: Screen {
 
 final class Menu: Screen {
     private static var hasRisen = false
+    private var time = 0.0
+
+    override func advance(_ dt: Double) {
+        time += dt
+        guard time > 0.9, game.achievements.isToOffer else { return }
+        // Who is still on the first levels is asked there
+        let place = game.progress.current.flatMap { Levels.order.firstIndex(of: $0) }.map { $0 + 1 } ?? 100
+        if place > 5 { offerGameCentre() }
+    }
 
     override func opened() {
         let y = H / 2
@@ -68,7 +77,7 @@ final class LevelChoice: Screen {
             scroll.addSubview(tile)
             tile.at(W / 2 + (CGFloat(index % columns) - 4.5) * cell.width, top + (CGFloat(index / columns) + 0.5) * cell.height)
             tile.transform = CGAffineTransform(scaleX: 0.01, y: 0.01)
-            UIView.animate(withDuration: 0.18, delay: Double(index) * 0.01, options: .allowUserInteraction) { tile.transform = .identity }
+            UIView.animate(withDuration: 0.18, delay: Double(index % 50) * 0.01, options: .allowUserInteraction) { tile.transform = .identity }
         }
         if let current = game.progress.current, let place = Levels.order.firstIndex(of: current) {
             let y = top + (CGFloat(place / columns) + 0.5) * cell.height - H / 2
@@ -306,17 +315,17 @@ final class TheEnd: Screen {
         Sounds.shared.play(.achievement)
         let bars = UIView(), columns = 10, rows = (Levels.order.count + columns - 1) / columns
         let words = Text(text("the_end"), Fonts.heavy(24), paint.ink).fit(W - 110)
-        bars.sized(CGFloat(columns) * 60, CGFloat(rows) * 14)
+        bars.sized(CGFloat(columns) * 60, CGFloat(rows) * 11)
         let high = bars.bounds.height + 14 + words.bounds.height + 20 + 64 + 22 + 54, top = (H - high) / 2
         add(bars, W / 2, top + bars.bounds.height / 2)
         for index in Levels.order.indices {
-            let bar = Bar(game.progress.look.paint(index + 1)).sized(52, 8)
+            let bar = Bar(game.progress.look.paint(index + 1)).sized(52, 6)
             if game.progress.look == .full { bar.layer.borderWidth = 0; bar.backgroundColor = paint.track }
             bars.addSubview(bar)
-            bar.at((CGFloat(index % columns) + 0.5) * 60, (CGFloat(index / columns) + 0.5) * 14)
+            bar.at((CGFloat(index % columns) + 0.5) * 60, (CGFloat(index / columns) + 0.5) * 11)
             bar.isAccessibilityElement = false
             bar.layoutIfNeeded()
-            bar.fill(for: 0.35, delay: Double(index) * 0.035)
+            bar.fill(for: 0.35, delay: Double(index) * 0.02)
         }
         var y = top + bars.bounds.height + 14
         add(words, W / 2, y + words.bounds.height / 2)

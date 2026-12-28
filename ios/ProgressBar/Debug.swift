@@ -10,6 +10,7 @@ import UIKit
 ///     -gesture shake      a phone held as told by `FakeSensors`
 ///     -clues 2            that many clues already asked for
 ///     -screen settings    opens a screen
+///     -offer YES          lets the game propose Game Center, which would cover the rest
 ///     -shots /a/folder    draws every screen and level into this folder, then stops
 enum Debug {
     private static var options: UserDefaults { .standard }
@@ -23,6 +24,7 @@ enum Debug {
 
     static func prepare() {
         if options.bool(forKey: "clean"), let id = Bundle.main.bundleIdentifier { options.removePersistentDomain(forName: id) }
+        if !options.bool(forKey: "offer") { options.set(true, forKey: "achievements.offered") }
         if options.bool(forKey: "unlocked") { options.set(Levels.order.map(String.init).joined(separator: ","), forKey: "done") }
     }
 

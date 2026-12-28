@@ -107,6 +107,19 @@ class Screen: UIView {
         return card.named("cup")
     }
 
+    /// The one time Game Center is proposed. Nothing of Apple starts before a yes.
+    func offerGameCentre() {
+        guard game.achievements.isToOffer, question == nil else { return }
+        game.achievements.offered()
+        ask(text("game_center_offer"), [
+            key(text("game_center_no"), "offer_no") { [unowned self] in self.dismissQuestion() },
+            key(text("game_center_yes"), "offer_yes") { [unowned self] in
+                self.dismissQuestion()
+                self.game.achievements.turnOn(from: self.game) { [weak self] in self?.listed($0) }
+            }
+        ])
+    }
+
     private func listed(_ isConnected: Bool) {
         guard !isConnected, superview != nil else { return }
         ask(text("game_center_silent"), [key("OK", "ok") { [unowned self] in self.dismissQuestion() }])
@@ -231,10 +244,21 @@ final class Game: UIViewController {
         first()
     }
 
+    /// The button of a level that is on the icon of the game was pressed: perhaps before the game was even there.
+    func pressedOnIcon() {
+        guard !progress.won.contains(83) else { Level83.leaveIcon(); return }
+        if screen == nil { isIconPressed = true; return }
+        if !(screen is Level83) { play(83) }
+        (screen as? Level83)?.isPressed = true
+    }
+
+    private var isIconPressed = false
+
     private func first() {
         #if DEBUG
         if Debug.start(self) { return }
         #endif
+        if isIconPressed { play(83); pressedOnIcon(); return }
         show(Splash(self))
     }
 

@@ -44,6 +44,8 @@ enum Levels {
 
     /// Whether this device has what the level is played with; if not, it is passed over for free.
     static func isPlayable(_ birth: Int, on sensors: Sensors) -> Bool {
+        // Its icon has no menu there
+        if birth == 83 && ProcessInfo.processInfo.isiOSAppOnMac { return false }
         if birth == 23 && !sensors.hasCompass { return false }
         return !needMotion.contains(birth) || sensors.hasMotion
     }

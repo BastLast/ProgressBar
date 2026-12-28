@@ -12,6 +12,7 @@ final class AchievementTests: XCTestCase {
     private var store: UserDefaults!
     private var progress: Progress!
     private var centre: FakeCentre!
+    private var shown: UIWindow?
     private var achievements: Achievements!
 
     override func setUp() {
@@ -39,6 +40,64 @@ final class AchievementTests: XCTestCase {
         achievements.send()
         XCTAssertEqual(centre.connections, 0)
         XCTAssertTrue(centre.given.isEmpty)
+    }
+
+    private func show(_ place: Int?) -> Screen {
+        let window = GameWindow(frame: CGRect(x: 0, y: 0, width: 667, height: 375)), sensors = FakeSensors()
+        let game = Game(progress: progress, sensors: sensors, achievements: achievements)
+        window.rootViewController = game
+        window.isHidden = false
+        shown = window
+        if let place { game.play(Levels.order[place - 1]) } else { game.menu() }
+        sensors.stopMotion()
+        for _ in 0..<120 { game.screen.advance(1.0 / 60) }
+        return game.screen
+    }
+
+    private func press(_ name: String, on screen: Screen) {
+        func search(_ view: UIView) -> UIView? { view.accessibilityIdentifier == name ? view : view.subviews.lazy.compactMap(search).first }
+        (search(screen) as! Key).onPress!()
+    }
+
+    func testGameCentreIsOfferedOnceAndNothingStartsBeforeAYes() {
+        XCTAssertNil(show(1).question)
+        XCTAssertNil(show(2).question, "nothing achieved yet")
+        win(1)
+        XCTAssertNil(show(1).question)
+        XCTAssertNil(show(6).question)
+        XCTAssertNil(show(nil).question, "asked in the next level instead")
+        let level = show(2)
+        XCTAssertNotNil(level.question)
+        XCTAssertEqual(centre.connections, 0)
+        press("offer_no", on: level)
+        XCTAssertNil(level.question)
+        win(2)
+        achievements.send()
+        XCTAssertNil(show(3).question)
+        XCTAssertNil(show(nil).question)
+        XCTAssertFalse(achievements.isOn)
+        XCTAssertEqual(centre.connections, 0)
+    }
+
+    func testAYesTurnsItOnAndSendsWhatIsDue() {
+        win(1)
+        press("offer_yes", on: show(2))
+        XCTAssertTrue(achievements.isOn)
+        XCTAssertEqual(centre.given.first?["com.bastlast.progressbar.first_drop"], 100)
+        achievements.turnOff()
+        XCTAssertNil(show(3).question)
+    }
+
+    /// Whoever is further is asked in the menu, unless they already chose.
+    func testTheOfferInTheMenu() {
+        Levels.order.prefix(5).forEach { win($0) }
+        XCTAssertNil(show(6).question)
+        XCTAssertNotNil(show(nil).question)
+        XCTAssertNil(show(nil).question)
+        setUp()
+        Levels.order.prefix(5).forEach { win($0) }
+        achievements.turnOff()
+        XCTAssertNil(show(nil).question)
     }
 
     func testAllThatIsDueIsSentOnceTurnedOnAndNothingTwice() {

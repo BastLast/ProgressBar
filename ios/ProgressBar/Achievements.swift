@@ -30,7 +30,7 @@ enum Achievement: String, CaseIterable {
 /// settings, and nothing of it starts before; once on, all that is due is sent, however old.
 final class Achievements {
     /// Won by leaving it: coming back to it is no rematch.
-    private static let wonByLeaving = 29
+    private static let wonByLeaving: Set = [29, 83, 99]
 
     private let store: UserDefaults
     private let progress: Progress
@@ -81,7 +81,7 @@ final class Achievements {
         if last.count >= 10 { earn(.quick) }
 
         if searched >= 600 { earn(.stubborn) }
-        if all("left").contains(level) && birth != Achievements.wonByLeaving { earn(.rematch) }
+        if all("left").contains(level) && !Achievements.wonByLeaving.contains(birth) { earn(.rematch) }
         keep(all("opened").subtracting([level]), "opened")
         keep(all("left").subtracting([level]), "left")
     }
@@ -108,6 +108,7 @@ final class Achievements {
 
     /// Asks Apple, then the player if need be; without a yes from both, it stays off.
     func turnOn(from screen: UIViewController, _ answer: @escaping (Bool) -> Void) {
+        offered()
         centre.connect(asking: screen) { [self] connected in
             if connected {
                 store.set(true, forKey: key("on"))
@@ -117,6 +118,11 @@ final class Achievements {
             answer(connected)
         }
     }
+
+    /// Whether to propose it: once, to who has achieved something and never chose, on or off.
+    var isToOffer: Bool { !progress.won.isEmpty && store.object(forKey: key("on")) == nil && !store.bool(forKey: key("offered")) }
+
+    func offered() { store.set(true, forKey: key("offered")) }
 
     func turnOff() { store.set(false, forKey: key("on")) }
 
