@@ -402,6 +402,27 @@ final class SolveTests: XCTestCase {
         XCTAssertFalse(isWon)
     }
 
+    /// A hand is never quite still, and shifts its hold, tilts the phone or puts it down: none of that is a knock.
+    func testOnlyKnocksOpenTheDoor() {
+        func shaken(_ name: String, _ force: @escaping (Double) -> SIMD3<Double>) {
+            open(38)
+            var most = 0.0
+            wait(16) { t in
+                most = max(most, self.level.filled)
+                var now = Motion()
+                now.force = now.up + force(t)
+                return now
+            }
+            XCTAssertFalse(isWon, name)
+            XCTAssertLessThan(most, 60, name)
+        }
+        shaken("trembling") { t in [sin(t * 57) * 0.06, cos(t * 43) * 0.05, sin(t * 71) * 0.07] }
+        shaken("shifting its hold") { t in [0, 0, t.truncatingRemainder(dividingBy: 0.5) < 0.16 ? sin(t * 40) * 0.6 : 0] }
+        shaken("tilting") { t in [sin(t * 3) * 0.5, 0, cos(t * 4) * 0.4] }
+        shaken("bumped on its side") { t in t.truncatingRemainder(dividingBy: 0.4) < 0.03 ? [1, 0.4, 0.1] : [0, 0, 0] }
+        shaken("walking") { t in [0.1 * sin(t * 12), 0, max(0, sin(t * 12)) * 0.5] }
+    }
+
     /// Nobody is stuck for want of a charger: the way out comes soon, and leaves the token alone.
     func testTheChargerCanBeDoneWithout() {
         open(14)

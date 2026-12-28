@@ -27,7 +27,8 @@ import kotlin.math.sqrt
 
 /**
  * Someone knocks from inside the phone: knock back three times, on its back or on the table it lies on.
- * A knock is a very short jolt between two calm moments; shaking the phone is no knock.
+ * A knock comes out of the blue on a phone held still, is over at once, and pushes it through its screen, away from
+ * the finger. A hand that moves does none of the three, and starts the count again.
  */
 class Level38 : Level(), SensorEventListener {
     private val sensors by lazy { getSystemService<SensorManager>() }
@@ -42,6 +43,12 @@ class Level38 : Level(), SensorEventListener {
     private var lastEvent = 0L
     private var joltStart = 0L
     private var lastJolt = 0L
+
+    /** The last time the phone was not still; and of the jolt under way, whether it was before, and how it pushes. */
+    private var lastStir = 0L
+    private var wasCalm = false
+    private var strongest = 0.0
+    private var push = 0.0
     private var lastKnock = 0L
     private var knocks = 0
 
@@ -103,11 +110,14 @@ class Level38 : Level(), SensorEventListener {
         }
         val elapsed = (now - lastEvent).coerceIn(0, 100)
         lastEvent = now
+        val through = abs(event.values[2] - still[2]).toDouble()
         val away = sqrt((0..2).sumOf { val gap = (event.values[it] - still[it]).toDouble(); gap * gap })
         val loud = away > KNOCK
+        val calm = now - lastStir
+        if (away > STIR) lastStir = now
 
         // What is still follows the hand, but hardly the jolts
-        val follow = min(1f, elapsed / if (loud) 400f else 60f)
+        val follow = min(1f, elapsed / if (loud) 600f else 60f)
         for (axis in 0..2) {
             still[axis] += (event.values[axis] - still[axis]) * follow
         }
@@ -119,10 +129,20 @@ class Level38 : Level(), SensorEventListener {
         if (loud) {
             if (joltStart == 0L) {
                 joltStart = now
+                wasCalm = calm > CALM_BEFORE_MS
+                strongest = 0.0
             }
             lastJolt = now
-        } else if (joltStart != 0L && now - lastJolt > CALM_MS) {
-            if (lastJolt - joltStart <= LONGEST_KNOCK_MS) knocked(joltStart) else forget()
+            if (away > strongest) {
+                strongest = away
+                push = through
+            }
+        } else if (joltStart != 0L && now - lastStir > CALM_MS) {
+            if (wasCalm && lastJolt - joltStart <= LONGEST_KNOCK_MS && push > strongest * STRAIGHT) knocked(joltStart) else forget()
+            joltStart = 0
+        } else if (joltStart != 0L && now - joltStart > TREMBLING_MS) {
+            // Still trembling: it was the hand
+            forget()
             joltStart = 0
         }
     }
@@ -236,14 +256,21 @@ class Level38 : Level(), SensorEventListener {
         const val SAMPLING_US = 5_000
 
         /** How far from still a jolt is, in m/s². */
-        const val KNOCK = 1.5
+        const val KNOCK = 3.0
+        const val STIR = 1.3
         const val LONGEST_KNOCK_MS = 70L
-        const val CALM_MS = 60L
+        const val CALM_MS = 50L
+        const val CALM_BEFORE_MS = 120L
+        const val TREMBLING_MS = 300L
+
+        /** How much of it has to go through the screen. */
+        const val STRAIGHT = 0.7
+
         const val BETWEEN_KNOCKS_MS = 1_000L
 
         const val KNOCK_MS = 35L
         const val RHYTHM_MS = 280L
-        const val ECHO_MS = 150L
+        const val ECHO_MS = 400L
         const val FIRST_TURN_MS = 900L
         const val EVERY_MS = 4_000L
         const val PATIENCE_MS = 2_500L
