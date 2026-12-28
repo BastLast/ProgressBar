@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What activity_the_end shows, without the button to rate the game nor the cards: nothing here leaves the game -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:contentDescription="@string/scene75"
+    android:focusable="true"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:paddingHorizontal="24dp"
+    android:paddingVertical="6dp">
+
+    <GridLayout
+        android:id="@+id/level75_bars"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="14dp"
+        android:columnCount="20" />
+
+    <TextView
+        style="@style/Heavy"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:importantForAccessibility="no"
+        android:text="@string/the_end"
+        android:textColor="?attr/ink"
+        android:textSize="24sp" />
+
+    <Button
+        style="@style/Key"
+        android:layout_marginTop="14dp"
+        android:text="@string/play_again" />
+</LinearLayout>
