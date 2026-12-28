@@ -37,6 +37,9 @@ final class Achievements {
     private let centre: GameCentre
     /// What Game Center has already been told since the game was started.
     private var sent: [Achievement: Int] = [:]
+    private var sentTime: TimeInterval?
+    /// The best time of the run as others see it, if there is one.
+    var rankedTime: () -> TimeInterval? = { nil }
 
     init(store: UserDefaults = .standard, progress: Progress, centre: GameCentre = AppleGameCentre()) {
         self.store = store
@@ -113,6 +116,7 @@ final class Achievements {
             if connected {
                 store.set(true, forKey: key("on"))
                 sent = [:]
+                sentTime = nil
                 send()
             }
             answer(connected)
@@ -131,6 +135,9 @@ final class Achievements {
         guard isOn else { return }
         centre.connect(asking: nil) { [self] connected in
             guard connected, isOn else { return }
+            if let time = rankedTime(), time != sentTime {
+                centre.rank(time) { [self] given in if given { sentTime = time } }
+            }
             let due = Achievement.allCases.map { ($0, steps($0)) }.filter { $0.1 > sent[$0.0] ?? 0 }
             guard !due.isEmpty else { return }
             let shares = Dictionary(uniqueKeysWithValues: due.map { ($0.0.id, Double($0.1) / Double($0.0.steps) * 100) })
@@ -149,6 +156,15 @@ final class Achievements {
         }
     }
 
+    /// Shows the best times, for which it is turned on if it was not.
+    func ranking(from screen: UIViewController, _ answer: @escaping (Bool) -> Void) {
+        let open = { [self] (connected: Bool) in
+            if connected { centre.ranking() }
+            answer(connected)
+        }
+        if isOn { centre.connect(asking: screen, open) } else { turnOn(from: screen, open) }
+    }
+
     // MARK: What is kept
 
     private func key(_ name: String) -> String { "achievements.\(name)" }
@@ -164,6 +180,9 @@ protocol GameCentre: AnyObject {
     /// How far each achievement is, from 0 to 100, by its identifier.
     func give(_ shares: [String: Double], _ answer: @escaping (Bool) -> Void)
     func list()
+    /// The best time of the run, in seconds.
+    func rank(_ time: TimeInterval, _ answer: @escaping (Bool) -> Void)
+    func ranking()
 }
 
 /// The only door to GameKit, which starts at the first connection: only a player who turned it on ever makes one.
@@ -233,6 +252,17 @@ final class AppleGameCentre: GameCentre {
         }
         GKAchievement.report(reports) { error in DispatchQueue.main.async { answer(error == nil) } }
     }
+
+    private static let speedrun = "com.bastlast.progressbar.speedrun"
+
+    /// Told in hundredths, as the ranking is set.
+    func rank(_ time: TimeInterval, _ answer: @escaping (Bool) -> Void) {
+        GKLeaderboard.submitScore(Int(time * 100), context: 0, player: GKLocalPlayer.local, leaderboardIDs: [AppleGameCentre.speedrun]) { error in
+            DispatchQueue.main.async { answer(error == nil) }
+        }
+    }
+
+    func ranking() { GKAccessPoint.shared.trigger(state: .leaderboards) {} }
 
     func list() { GKAccessPoint.shared.trigger(state: .achievements) {} }
 }

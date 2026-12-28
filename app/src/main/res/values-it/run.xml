@@ -8,4 +8,5 @@
     <string name="run_restart">Ricomincia</string>
     <string name="run_skip">Saltare questo livello?\nAggiunge %1$s al tuo tempo.</string>
     <string name="run_passed">Livelli saltati: %1$d</string>
+    <string name="run_ranking">Classifica mondiale ›</string>
 </resources>

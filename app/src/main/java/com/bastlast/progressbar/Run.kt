@@ -121,6 +121,9 @@ object Run {
     fun record(context: Context): Long? =
         kept(context).run { getLong(RECORD, 0).takeIf { it > 0 && getInt(RECORD_LEVELS, 0) == levels(context).size } }
 
+    /** The record as others see it: the levels this phone cannot play count as passed over, for all to run as far. */
+    fun rankedTime(context: Context): Long? = record(context)?.let { it + (LEVELS.size - levels(context).size) * PENALTY_MS }
+
     /** As 4:05.3, or 1:04:05.3. */
     fun write(time: Long): String {
         val tenths = time / 100

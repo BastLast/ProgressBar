@@ -29,4 +29,5 @@
     <string name="sign33" translatable="false">↩\uFE0E</string>
     <string name="piece" translatable="false">█████</string>
     <string name="play_games" translatable="false">Google Play Games</string>
+    <string name="crownicles_site" translatable="false">crownicles.com</string>
 </resources>

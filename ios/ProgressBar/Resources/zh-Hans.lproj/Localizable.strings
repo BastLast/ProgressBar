@@ -2,6 +2,7 @@
 "achievements" = "成就 ›";
 "back" = "返回";
 "code" = "有代码吗？";
+"code_crownicles" = "哦对，那游戏超棒！";
 "code_good" = "多了一枚代币！";
 "code_used" = "已经用过了";
 "crownicles" = "Crownicles，一款中世纪冒险游戏";
@@ -199,6 +200,7 @@
 "run_go" = "出发";
 "run_new_record" = "刷新最佳时间！";
 "run_passed" = "跳过的关卡：%1$d";
+"run_ranking" = "世界排行榜 ›";
 "run_record" = "最佳时间：%1$@";
 "run_restart" = "重新开始";
 "run_resume" = "继续 · %1$@";

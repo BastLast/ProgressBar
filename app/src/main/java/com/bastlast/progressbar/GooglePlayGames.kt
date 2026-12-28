@@ -44,6 +44,24 @@ object GooglePlayGames : Games {
             .addOnCompleteListener { answer(it.isSuccessful) }
     }
 
+    override fun rank(activity: Activity, time: Long, answer: (Boolean) -> Unit) {
+        val id = activity.getString(R.string.leaderboard_speedrun)
+        if (id.isEmpty()) {
+            answer(false)
+            return
+        }
+        PlayGames.getLeaderboardsClient(activity).submitScoreImmediate(id, time).addOnCompleteListener { answer(it.isSuccessful) }
+    }
+
+    override fun ranking(activity: Activity, answer: (Intent?) -> Unit) {
+        val id = activity.getString(R.string.leaderboard_speedrun)
+        if (id.isEmpty()) {
+            answer(null)
+            return
+        }
+        PlayGames.getLeaderboardsClient(activity).getLeaderboardIntent(id).addOnCompleteListener { answer(if (it.isSuccessful) it.result else null) }
+    }
+
     override fun list(activity: Activity, answer: (Intent?) -> Unit) {
         PlayGames.getAchievementsClient(activity).achievementsIntent.addOnCompleteListener { answer(if (it.isSuccessful) it.result else null) }
     }

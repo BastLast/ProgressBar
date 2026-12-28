@@ -8,4 +8,5 @@
     <string name="run_restart">重新开始</string>
     <string name="run_skip">跳过这一关？\n时间会增加 %1$s。</string>
     <string name="run_passed">跳过的关卡：%1$d</string>
+    <string name="run_ranking">世界排行榜 ›</string>
 </resources>

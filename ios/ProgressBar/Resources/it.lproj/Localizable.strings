@@ -2,6 +2,7 @@
 "achievements" = "Obiettivi ›";
 "back" = "Indietro";
 "code" = "Un codice?";
+"code_crownicles" = "Eh sì, gran bel gioco!";
 "code_good" = "Un gettone in più!";
 "code_used" = "Già usato";
 "crownicles" = "Crownicles, un gioco d’avventura medievale";
@@ -199,6 +200,7 @@
 "run_go" = "Andiamo";
 "run_new_record" = "Nuovo record!";
 "run_passed" = "Livelli saltati: %1$d";
+"run_ranking" = "Classifica mondiale ›";
 "run_record" = "Record: %1$@";
 "run_restart" = "Ricomincia";
 "run_resume" = "Riprendi · %1$@";

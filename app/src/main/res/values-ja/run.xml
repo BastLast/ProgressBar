@@ -8,4 +8,5 @@
     <string name="run_restart">最初から</string>
     <string name="run_skip">このレベルをスキップしますか？\nタイムに%1$s加算されます。</string>
     <string name="run_passed">スキップしたレベル：%1$d</string>
+    <string name="run_ranking">世界ランキング ›</string>
 </resources>

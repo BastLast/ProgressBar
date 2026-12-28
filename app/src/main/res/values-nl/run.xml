@@ -8,4 +8,5 @@
     <string name="run_restart">Opnieuw beginnen</string>
     <string name="run_skip">Dit level overslaan?\nEr komt %1$s bij je tijd.</string>
     <string name="run_passed">Overgeslagen levels: %1$d</string>
+    <string name="run_ranking">Wereldranglijst ›</string>
 </resources>

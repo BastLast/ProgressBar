@@ -2,6 +2,7 @@
 "achievements" = "Başarılar ›";
 "back" = "Geri";
 "code" = "Bir kod mu?";
+"code_crownicles" = "Ah evet, harika oyun!";
 "code_good" = "Bir jeton daha!";
 "code_used" = "Zaten kullanıldı";
 "crownicles" = "Crownicles, bir Orta Çağ macera oyunu";
@@ -199,6 +200,7 @@
 "run_go" = "Haydi";
 "run_new_record" = "Yeni rekor!";
 "run_passed" = "Geçilen bölümler: %1$d";
+"run_ranking" = "Dünya sıralaması ›";
 "run_record" = "Rekor: %1$@";
 "run_restart" = "Baştan başla";
 "run_resume" = "Devam et · %1$@";

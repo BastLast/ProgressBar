@@ -8,4 +8,5 @@
     <string name="run_restart">Baştan başla</string>
     <string name="run_skip">Bu bölümü geçmek ister misin?\nSürene %1$s eklenir.</string>
     <string name="run_passed">Geçilen bölümler: %1$d</string>
+    <string name="run_ranking">Dünya sıralaması ›</string>
 </resources>

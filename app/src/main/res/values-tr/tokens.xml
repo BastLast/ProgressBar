@@ -18,4 +18,5 @@
     <string name="hint_sure">İpucu mu? Şimdiden mi?\nÇubuk biraz hayal kırıklığına uğradı.</string>
     <string name="hint_sure_again">Bir tane daha mı?\nBu neredeyse cevap. Çubuk kimseye söylemez.</string>
     <string name="hint_yes">Peki, söyle</string>
+    <string name="code_crownicles">Ah evet, harika oyun!</string>
 </resources>

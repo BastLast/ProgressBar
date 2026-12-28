@@ -7,6 +7,9 @@ final class AchievementTests: XCTestCase {
         func connect(asking screen: UIViewController?, _ answer: @escaping (Bool) -> Void) { connections += 1; answer(accepts) }
         func give(_ shares: [String: Double], _ answer: @escaping (Bool) -> Void) { given.append(shares); answer(true) }
         func list() { lists += 1 }
+        var times: [TimeInterval] = [], rankings = 0
+        func rank(_ time: TimeInterval, _ answer: @escaping (Bool) -> Void) { times.append(time); answer(true) }
+        func ranking() { rankings += 1 }
     }
 
     private var store: UserDefaults!
@@ -57,6 +60,24 @@ final class AchievementTests: XCTestCase {
     private func press(_ name: String, on screen: Screen) {
         func search(_ view: UIView) -> UIView? { view.accessibilityIdentifier == name ? view : view.subviews.lazy.compactMap(search).first }
         (search(screen) as! Key).onPress!()
+    }
+
+    func testTheBestTimeIsRankedOnceGameCentreIsOn() {
+        achievements.rankedTime = { 600 }
+        achievements.send()
+        XCTAssertEqual(centre.times, [], "nothing before a yes")
+        achievements.ranking(from: UIViewController()) { XCTAssertTrue($0) }
+        XCTAssertEqual(centre.rankings, 1)
+        XCTAssertEqual(centre.times, [600])
+        achievements.send()
+        XCTAssertEqual(centre.times, [600], "the same time only once")
+    }
+
+    func testTheLevelsADeviceCannotPlayCountAsPassedOver() {
+        let run = Run(store: store, progress: Progress(store: store, playable: { $0 != 23 }))
+        store.set(600.0, forKey: "run.record")
+        store.set(Levels.order.count - 1, forKey: "run.recordLevels")
+        XCTAssertEqual(run.rankedTime, 600 + Run.penalty)
     }
 
     func testGameCentreIsOfferedOnceAndNothingStartsBeforeAYes() {

@@ -8,4 +8,5 @@
     <string name="run_restart">Recommencer</string>
     <string name="run_skip">Passer ce niveau ?\nVotre temps prendra %1$s de plus.</string>
     <string name="run_passed">Niveaux passés : %1$d</string>
+    <string name="run_ranking">Classement mondial ›</string>
 </resources>

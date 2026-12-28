@@ -8,4 +8,5 @@
     <string name="run_restart">Recomeçar</string>
     <string name="run_skip">Pular este nível?\nSoma %1$s ao seu tempo.</string>
     <string name="run_passed">Níveis pulados: %1$d</string>
+    <string name="run_ranking">Ranking mundial ›</string>
 </resources>

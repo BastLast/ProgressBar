@@ -18,4 +18,5 @@
     <string name="hint_sure">Un indice ? Déjà ?\nLa barre est un peu déçue.</string>
     <string name="hint_sure_again">Encore un ?\nCelui-ci donne presque la réponse. La barre n’en dira rien à personne.</string>
     <string name="hint_yes">Tant pis, dites</string>
+    <string name="code_crownicles">Ah ouais, super jeu !</string>
 </resources>

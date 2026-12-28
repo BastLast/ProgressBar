@@ -2,6 +2,7 @@
 "achievements" = "업적 ›";
 "back" = "뒤로";
 "code" = "코드가 있나요?";
+"code_crownicles" = "오, 그거 진짜 재밌는 게임이죠!";
 "code_good" = "토큰 하나 추가!";
 "code_used" = "이미 사용했어요";
 "crownicles" = "Crownicles, 중세 모험 게임";
@@ -199,6 +200,7 @@
 "run_go" = "시작하기";
 "run_new_record" = "최고 기록 경신!";
 "run_passed" = "건너뛴 레벨: %1$d";
+"run_ranking" = "세계 순위 ›";
 "run_record" = "최고 기록: %1$@";
 "run_restart" = "처음부터";
 "run_resume" = "이어서 하기 · %1$@";

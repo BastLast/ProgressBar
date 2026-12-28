@@ -2,6 +2,7 @@
 "achievements" = "Prestaties ›";
 "back" = "Terug";
 "code" = "Een code?";
+"code_crownicles" = "O ja, topspel!";
 "code_good" = "Een munt erbij!";
 "code_used" = "Al gebruikt";
 "crownicles" = "Crownicles, een middeleeuws avonturenspel";
@@ -199,6 +200,7 @@
 "run_go" = "Aan de slag";
 "run_new_record" = "Nieuw record!";
 "run_passed" = "Overgeslagen levels: %1$d";
+"run_ranking" = "Wereldranglijst ›";
 "run_record" = "Record: %1$@";
 "run_restart" = "Opnieuw beginnen";
 "run_resume" = "Verder · %1$@";

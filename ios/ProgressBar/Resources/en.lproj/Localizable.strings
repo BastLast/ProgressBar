@@ -2,6 +2,7 @@
 "achievements" = "Achievements ›";
 "back" = "Back";
 "code" = "A code?";
+"code_crownicles" = "Oh yeah, great game!";
 "code_good" = "One more token!";
 "code_used" = "Already used";
 "crownicles" = "Crownicles, a medieval adventure game";
@@ -199,6 +200,7 @@
 "run_go" = "Let's go";
 "run_new_record" = "A new best time!";
 "run_passed" = "Levels skipped: %1$d";
+"run_ranking" = "World ranking ›";
 "run_record" = "Best time: %1$@";
 "run_restart" = "Start again";
 "run_resume" = "Go on · %1$@";

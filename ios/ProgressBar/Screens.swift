@@ -87,11 +87,36 @@ final class Speedrun: Screen {
             keys.insert(key(String(format: text("run_resume"), Run.write(run.elapsed)), "go_on") { [game] in game.playRun() }, at: 0)
         }
         row(keys, gap: 28, y: H / 2 + 92)
+        let ranking = Link(text("run_ranking"), paint).named("ranking")
+        ranking.onPress = { [unowned self] in self.game.achievements.ranking(from: self.game) { [weak self] in self?.listed($0) } }
+        add(ranking, W / 2, H / 2 + 156)
         if isOver {
             Sounds.shared.play(.achievement)
             title.beat(1.15, 0.4)
         }
     }
+}
+
+/// A few words to press, for what is no key of the game.
+final class Link: UIControl {
+    var onPress: (() -> Void)?
+
+    init(_ title: String, _ paint: Paint) {
+        let words = Text(title, Fonts.medium(16), paint.ink).fit()
+        super.init(frame: .zero)
+        sized(words.bounds.width + 32, 48)
+        addSubview(words)
+        words.at(bounds.midX, bounds.midY)
+        isAccessibilityElement = true
+        accessibilityTraits = .button
+        accessibilityLabel = title
+        addTarget(self, action: #selector(pressed), for: .touchUpInside)
+        addTarget(Sounds.shared, action: #selector(Sounds.touched), for: .touchDown)
+    }
+
+    required init?(coder: NSCoder) { nil }
+
+    @objc private func pressed() { onPress?() }
 }
 
 /// Every level, to play one again; those not reached yet stay dim.
@@ -323,8 +348,28 @@ final class Settings: Screen, UITextFieldDelegate {
         return false
     }
 
+    func play(_ surprise: Surprise) {
+        Sounds.shared.play(.token)
+        switch surprise {
+        case .bananas: addSubview(BananaRain(over: self))
+        case .crownicles:
+            ask(text("code_crownicles"), [
+                key(text("back"), "close") { [unowned self] in self.dismissQuestion() },
+                key("crownicles.com", "site") { [unowned self] in
+                    self.dismissQuestion()
+                    if let site = URL(string: text("crownicles_url")) { UIApplication.shared.open(site) }
+                }
+            ])
+        }
+    }
+
     /// A wrong code is shaken, as a bar would be.
     private func check() {
+        if let surprise = Surprise.of(field.text ?? "") {
+            dismissQuestion()
+            play(surprise)
+            return
+        }
         switch game.progress.enter(code: field.text ?? "") {
         case .wrong:
             field.shakeSideways()

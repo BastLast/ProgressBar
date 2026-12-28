@@ -1,5 +1,6 @@
 package com.bastlast.progressbar
 
+import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.media.AudioManager
@@ -145,9 +146,14 @@ abstract class Screen(@LayoutRes private val layout: Int) : AppCompatActivity() 
     }
 
     /** The same card, and the button of the settings. */
-    fun openAchievements(view: View) {
+    fun openAchievements(view: View) = openGames(view, Achievements::list)
+
+    /** The button of the run. */
+    fun openRanking(view: View) = openGames(view, Achievements::ranking)
+
+    private fun openGames(view: View, find: (Activity, (Intent?) -> Unit) -> Unit) {
         view.isEnabled = false
-        Achievements.list(this) { screen ->
+        find(this) { screen ->
             view.isEnabled = true
             when {
                 isDestroyed -> Unit

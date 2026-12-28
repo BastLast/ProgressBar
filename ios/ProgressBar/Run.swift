@@ -83,6 +83,9 @@ final class Run {
         return time > 0 && store.integer(forKey: "run.recordLevels") == progress.possible.count ? time : nil
     }
 
+    /// The record as others see it: the levels this device cannot play count as passed over, for all to run as far.
+    var rankedTime: TimeInterval? { record.map { $0 + Double(Levels.order.count - progress.possible.count) * Run.penalty } }
+
     /// As 4:05.3, or 1:04:05.3.
     static func write(_ time: TimeInterval) -> String {
         let tenths = Int(time * 10 + 0.0001), seconds = tenths / 10, minutes = seconds / 60

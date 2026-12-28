@@ -8,4 +8,5 @@
     <string name="run_restart">Mulai lagi</string>
     <string name="run_skip">Lewati level ini?\nWaktumu bertambah %1$s.</string>
     <string name="run_passed">Level dilewati: %1$d</string>
+    <string name="run_ranking">Peringkat dunia ›</string>
 </resources>

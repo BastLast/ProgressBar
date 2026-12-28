@@ -51,6 +51,19 @@ class AchievementsTest : Player() {
             lists++
             answer(null)
         }
+
+        val times = mutableListOf<Long>()
+        var rankings = 0
+
+        override fun rank(activity: Activity, time: Long, answer: (Boolean) -> Unit) {
+            times += time
+            answer(isOnline)
+        }
+
+        override fun ranking(activity: Activity, answer: (Intent?) -> Unit) {
+            rankings++
+            answer(null)
+        }
     }
 
     private val games = FakeGames()
@@ -59,7 +72,7 @@ class AchievementsTest : Player() {
         Achievements.games = games
         Look.choose(context, Look.COLOUR)
         listOf("done", "skipped", "save").forEach(context::deleteFile)
-        listOf("achievements", "tokens", "patience").forEach { context.getSharedPreferences(it, 0).edit().clear().commit() }
+        listOf("achievements", "tokens", "patience", "run").forEach { context.getSharedPreferences(it, 0).edit().clear().commit() }
     }
 
     @After fun giveGoogleBack() {
@@ -458,5 +471,18 @@ class AchievementsTest : Player() {
         onScreen { level.findViewById<View>(R.id.yes).performClick() }
         rest(300)
         assertTrue(Achievements.isOn(context))
+    }
+
+    @Test fun theBestTimeIsRankedOnceGamesIsOn() {
+        val playable = LEVELS.count { it.isPlayableOn(context) }
+        context.getSharedPreferences("run", 0).edit().putLong("record", 600_000).putInt("recordLevels", playable).commit()
+        val time = 600_000 + (LEVELS.size - playable) * Run.PENALTY_MS
+        val screen = open(Intent(context, Speedrun::class.java))
+        assertEquals("nothing before a yes", emptyList<Long>(), games.times)
+        onScreen { screen.findViewById<View>(R.id.ranking).performClick() }
+        assertEquals(1, games.rankings)
+        assertEquals(listOf(time), games.times)
+        open(Intent(context, MainActivity::class.java))
+        assertEquals("the same time only once", listOf(time), games.times)
     }
 }

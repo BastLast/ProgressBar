@@ -39,6 +39,12 @@ class Settings : Screen(R.layout.activity_settings) {
         countTokens()
         showAchievements()
         findViewById<EditText>(R.id.code).setOnEditorActionListener { field, _, _ ->
+            val surprise = Surprise.of(field.text.toString())
+            if (surprise != null) {
+                answer(field, R.string.code)
+                surprise(surprise)
+                return@setOnEditorActionListener true
+            }
             when (Tokens.enter(this, field.text.toString())) {
                 Tokens.Answer.GOOD -> {
                     countTokens()
@@ -54,6 +60,18 @@ class Settings : Screen(R.layout.activity_settings) {
                 }
             }
             true
+        }
+    }
+
+    private fun surprise(surprise: Surprise) {
+        play(Sound.TOKEN)
+        when (surprise) {
+            Surprise.BANANAS -> addContentView(BananaRain(this), ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+            Surprise.CROWNICLES -> veil().let { box ->
+                ask(box, R.string.code_crownicles) { openCrownicles(box) }
+                box.findViewById<TextView>(R.id.yes).setText(R.string.crownicles_site)
+                box.findViewById<TextView>(R.id.no).setText(R.string.back)
+            }
         }
     }
 

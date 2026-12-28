@@ -18,4 +18,5 @@
     <string name="hint_sure">要提示？这么快？\n进度条有点失望。</string>
     <string name="hint_sure_again">还要一条？\n这条几乎就是答案了。进度条不会告诉别人的。</string>
     <string name="hint_yes">好吧，告诉我</string>
+    <string name="code_crownicles">哦对，那游戏超棒！</string>
 </resources>

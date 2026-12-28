@@ -120,7 +120,7 @@ class Screen: UIView {
         ])
     }
 
-    private func listed(_ isConnected: Bool) {
+    func listed(_ isConnected: Bool) {
         guard !isConnected, superview != nil else { return }
         ask(text("game_center_silent"), [key("OK", "ok") { [unowned self] in self.dismissQuestion() }])
     }
@@ -223,6 +223,7 @@ final class Game: UIViewController {
         self.achievements = achievements ?? Achievements(progress: progress)
         self.sensors = sensors
         run = Run(store: progress.store, progress: progress)
+        self.achievements.rankedTime = { [run] in run.rankedTime }
         super.init(nibName: nil, bundle: nil)
     }
 

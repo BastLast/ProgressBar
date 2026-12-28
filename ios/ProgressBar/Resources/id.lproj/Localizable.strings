@@ -2,6 +2,7 @@
 "achievements" = "Pencapaian ›";
 "back" = "Kembali";
 "code" = "Ada kode?";
+"code_crownicles" = "Oh iya, gim keren!";
 "code_good" = "Dapat satu token!";
 "code_used" = "Sudah dipakai";
 "crownicles" = "Crownicles, gim petualangan abad pertengahan";
@@ -199,6 +200,7 @@
 "run_go" = "Ayo mulai";
 "run_new_record" = "Rekor baru!";
 "run_passed" = "Level dilewati: %1$d";
+"run_ranking" = "Peringkat dunia ›";
 "run_record" = "Rekor: %1$@";
 "run_restart" = "Mulai lagi";
 "run_resume" = "Lanjut · %1$@";

@@ -64,6 +64,7 @@ object Achievements {
 
     /** What Google has already been told since the game was started. */
     private val sent = mutableMapOf<Achievement, Int>()
+    private var sentTime: Long? = null
 
     private fun kept(context: Context) = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
@@ -153,6 +154,7 @@ object Achievements {
         if (connected) {
             kept(activity).edit { putBoolean(ON, true) }
             sent.clear()
+            sentTime = null
             send(activity)
         }
         answer(connected)
@@ -170,13 +172,21 @@ object Achievements {
                 Achievement.entries.associateWith { steps(activity, it) }.filter { (achievement, steps) -> steps > (sent[achievement] ?: 0) }.forEach { (achievement, steps) ->
                     games.give(activity, achievement, steps) { given -> if (given) sent[achievement] = steps }
                 }
+                Run.rankedTime(activity)?.takeIf { it != sentTime }?.let { time ->
+                    games.rank(activity, time) { given -> if (given) sentTime = time }
+                }
             }
         }
     }
 
     /** The list of Google, for which it is turned on if it was not; null when it cannot be had. */
-    fun list(activity: Activity, answer: (Intent?) -> Unit) {
-        val open = { connected: Boolean -> if (connected) games.list(activity, answer) else answer(null) }
+    fun list(activity: Activity, answer: (Intent?) -> Unit) = open(activity, answer, games::list)
+
+    /** The best times of the run, likewise. */
+    fun ranking(activity: Activity, answer: (Intent?) -> Unit) = open(activity, answer, games::ranking)
+
+    private fun open(activity: Activity, answer: (Intent?) -> Unit, screen: (Activity, (Intent?) -> Unit) -> Unit) {
+        val open = { connected: Boolean -> if (connected) screen(activity, answer) else answer(null) }
         if (isOn(activity)) games.connect(activity, asking = true, open) else turnOn(activity, open)
     }
 }
@@ -192,4 +202,9 @@ interface Games {
     fun give(activity: Activity, achievement: Achievement, steps: Int, answer: (Boolean) -> Unit)
 
     fun list(activity: Activity, answer: (Intent?) -> Unit)
+
+    /** The best time of the run, in milliseconds. */
+    fun rank(activity: Activity, time: Long, answer: (Boolean) -> Unit)
+
+    fun ranking(activity: Activity, answer: (Intent?) -> Unit)
 }

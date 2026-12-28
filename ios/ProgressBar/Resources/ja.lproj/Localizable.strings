@@ -2,6 +2,7 @@
 "achievements" = "実績 ›";
 "back" = "戻る";
 "code" = "コードは？";
+"code_crownicles" = "おお、あれは最高のゲーム！";
 "code_good" = "トークンを1枚獲得！";
 "code_used" = "使用済みです";
 "crownicles" = "Crownicles、中世の冒険ゲーム";
@@ -199,6 +200,7 @@
 "run_go" = "はじめる";
 "run_new_record" = "ベストタイム更新！";
 "run_passed" = "スキップしたレベル：%1$d";
+"run_ranking" = "世界ランキング ›";
 "run_record" = "ベストタイム：%1$@";
 "run_restart" = "最初から";
 "run_resume" = "再開 · %1$@";
