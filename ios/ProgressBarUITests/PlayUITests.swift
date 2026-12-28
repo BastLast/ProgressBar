@@ -305,7 +305,24 @@ final class SystemTests: Player {
 
 /// The last forty: the gestures a simulated hand cannot vouch for.
 final class LaterTests: Player {
-    func test45() { open(45); sleep(1); drag(W * 0.2, below, W * 0.8, below); assertWon(45) }
+    /// At one go: the first key goes out if the last one takes too long to come.
+    func test45() {
+        open(45)
+        sleep(1)
+        at(W * 0.2, below).press(forDuration: 0.05, thenDragTo: at(W * 0.8, below), withVelocity: .fast, thenHoldForDuration: 0)
+        assertWon(45)
+    }
+
+    func test78() {
+        open(78)
+        let y = barY + 42, thread = [barLeft + barWidth * 0.47, barLeft + barWidth * 0.8]
+        drag(barLeft + barWidth * 0.03, y, thread[0] + 20, y)
+        drag(thread[0], y, thread[0] - 90, y)
+        drag(thread[0] - 90, y, thread[1] + 20, y)
+        drag(thread[1], y, thread[1] - 90, y)
+        drag(thread[1] - 90, y, barLeft + barWidth, y)
+        assertWon(78)
+    }
     func test55() { open(55); sleep(3); app.windows.firstMatch.pinch(withScale: 0.1, velocity: -3); assertWon(55) }
     func test64() { open(64); for _ in 0..<12 { at(W * 0.8, below).doubleTap() }; assertWon(64) }
     func test79() { open(79); sleep(1); drag(W / 2, barY, W / 2 + 20, barY + 150, hold: 0.2); assertWon(79) }
