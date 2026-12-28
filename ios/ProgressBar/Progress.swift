@@ -62,14 +62,22 @@ final class Progress {
         return possible.isEmpty ? 0 : Double(possible.filter(won.contains).count) / Double(possible.count)
     }
 
+    /// Whether every level this phone can play is won, counting this one as such.
+    func isFull(with birth: Int? = nil) -> Bool {
+        let won = won.union(birth.map { [$0] } ?? [])
+        return order.allSatisfy { won.contains($0) || !playable($0) }
+    }
+
     // MARK: Tokens
 
+    var isCodeUsed: Bool { store.bool(forKey: "code") }
+
     /// One to start with, one for the secret code, less those lent to levels not won yet.
-    var tokens: Int { max(0, 1 + (store.bool(forKey: "code") ? 1 : 0) - skipped.values.filter { $0 == .token }.count) }
+    var tokens: Int { max(0, 1 + (isCodeUsed ? 1 : 0) - skipped.values.filter { $0 == .token }.count) }
 
     func enter(code: String) -> CodeAnswer {
         guard code.filter({ !$0.isWhitespace }).lowercased() == Progress.code else { return .wrong }
-        if store.bool(forKey: "code") { return .used }
+        if isCodeUsed { return .used }
         store.set(true, forKey: "code")
         return .right
     }

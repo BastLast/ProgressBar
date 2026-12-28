@@ -181,6 +181,22 @@ final class SystemTests: Player {
         XCTAssertTrue(app.buttons["look_full"].isSelected)
     }
 
+    /// Without an account, the simulator never connects: the game says so, or Apple offers to sign in.
+    func testGameCenterIsOfferedInTheMenu() {
+        launch()
+        let cup = app.buttons["cup"]
+        XCTAssertTrue(cup.waitForExistence(timeout: 10))
+        XCTAssertTrue(cup.label.contains("0/19"))
+        cup.tap()
+        // Never silence: either the sign-in of Apple, which is another process, or the words of the game
+        let words = app.staticTexts["Game Center did not connect"]
+        let isAnswered = words.waitForExistence(timeout: 12)
+        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        shot.lifetime = .keepAlways
+        add(shot)
+        XCTAssertTrue(isAnswered || !cup.isHittable)
+    }
+
     func testPassingOverALevel() {
         open(1, "-clues", "1")
         app.buttons["skip"].tap()

@@ -254,7 +254,7 @@ final class Level42: Level {
 final class Level43: Level {
     private var fill: CGFloat = 0, end: CGFloat = 0
     private var from: CGPoint?
-    private var isBusy = false
+    private var isBusy = false, cuts = 0
     private let track = UIView(), inner = UIView()
     private var falling: [(view: UIView, speed: CGFloat)] = []
     override var overflow: CGRect { track.frame }
@@ -308,6 +308,7 @@ final class Level43: Level {
     private func cut(_ x: CGFloat) {
         let x = x - barLeft
         guard x > 20, x < end - 6 else { return }
+        cuts += 1
         tap(.medium)
         if x < fill - 14 {
             // What is cut off the full part falls with the rest, then grows again
@@ -326,6 +327,7 @@ final class Level43: Level {
         end = cut
         lay(0)
         guard end - fill < 32 else { return }
+        if cuts == 1 { game.achievements.earn(.steadyHand) }
         isBusy = true
         after(0.35) { [unowned self] in
             UIView.animate(withDuration: 0.26) { self.end = self.barWidth; self.fill = self.barWidth; self.lay(0) }

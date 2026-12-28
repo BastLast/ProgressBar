@@ -140,8 +140,17 @@ final class Level19: Level {
 /// Do nothing: the bar fills by itself, and any touch empties it. The button is only there to be tempting.
 final class Level20: Level {
     override func build() { add(key("+", "key") {}, W / 2, below) }
-    override func tick(_ dt: Double) { filled += dt * 12.5 }
-    override func touched(_ p: CGPoint) { fail() }
+    private var wasTouched = false
+
+    override func tick(_ dt: Double) {
+        if filled + dt * 12.5 >= 99.99 && !wasTouched { game.achievements.earn(.coolHead) }
+        filled += dt * 12.5
+    }
+
+    override func touched(_ p: CGPoint) {
+        wasTouched = true
+        fail()
+    }
 }
 
 /// Pass a hand over the screen, several times. The proximity sensor counts them on an iPhone that has it awake;

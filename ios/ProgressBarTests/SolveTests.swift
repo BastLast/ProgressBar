@@ -15,7 +15,8 @@ final class SolveTests: XCTestCase {
         UserDefaults().removePersistentDomain(forName: "solve")
         sensors = FakeSensors()
         hold = Motion()
-        game = Game(progress: Progress(store: UserDefaults(suiteName: "solve")!), sensors: sensors)
+        let store = UserDefaults(suiteName: "solve")!, progress = Progress(store: store)
+        game = Game(progress: progress, sensors: sensors, achievements: Achievements(store: store, progress: progress))
         window = GameWindow(frame: CGRect(origin: .zero, size: size))
         window.rootViewController = game
         window.isHidden = false
@@ -278,6 +279,50 @@ final class SolveTests: XCTestCase {
             mistake()
             XCTAssertFalse(isWon, "\(birth)")
         }
+    }
+
+    // MARK: What the levels themselves reward
+
+    private func has(_ achievement: Achievement) -> Bool { game.achievements.steps(achievement) == achievement.steps }
+
+    func testColdBloodSteadyHandAndPurr() {
+        open(20)
+        wait(9)
+        XCTAssertTrue(isWon)
+        XCTAssertTrue(has(.coolHead))
+        open(20)
+        solve(20)
+        XCTAssertTrue(isWon)
+        XCTAssertFalse(has(.coolHead))
+
+        open(43)
+        solve(43)
+        XCTAssertTrue(has(.steadyHand))
+        open(43)
+        let x = level.barLeft + level.barWidth * 0.8
+        drag([at(x, level.barY - 60), at(x, level.barY + 60)])
+        solve(43)
+        XCTAssertTrue(isWon)
+        XCTAssertFalse(has(.steadyHand))
+
+        open(97)
+        let cat = at(level.W / 2, level.H - 138)
+        for _ in 0..<6 { drag([cat, at(cat.x + 40, cat.y), cat], in: 1) }
+        XCTAssertTrue(has(.purr))
+        XCTAssertFalse(isWon)
+    }
+
+    func testAMistakeCountsOnce() {
+        open(2)
+        press("left"); press("right"); press("right")
+        XCTAssertEqual(game.achievements.steps(.mistakes), 1)
+        open(73)
+        press("left"); press("left")
+        XCTAssertEqual(game.achievements.steps(.mistakes), 0)
+        open(52)
+        press("digit0")
+        wait(2)
+        XCTAssertEqual(game.achievements.steps(.mistakes), 1)
     }
 
     // MARK: Clues and the way out

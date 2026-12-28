@@ -28,7 +28,7 @@ final class Menu: Screen {
             key(text("settings"), "settings") { [game] in game.show(Settings(game)) }
         ]
         row(keys, gap: 16, y: y + 24)
-        let card = add(crownicles(), W / 2, y + 122)
+        let card = cards(y: y + 122)
         bar.fill(for: 0.7, to: game.progress.share * 100)
         // Only once, not each time the menu comes back
         guard !Menu.hasRisen else { return }
@@ -143,6 +143,7 @@ final class Settings: Screen, UITextFieldDelegate {
     override func opened() {
         let y = H / 2
         title(text("look"), 36, W / 2, y - 164)
+        showGameCentre()
         row(Look.allCases.map(preview), gap: 16, y: y - 56)
         count = words("", 16, W / 2, y + 52)
         write()
@@ -150,6 +151,56 @@ final class Settings: Screen, UITextFieldDelegate {
             key(text("code"), "code") { [unowned self] in self.askCode() },
             key(text("back"), "back") { [game] in game.menu() }
         ], gap: 20, y: y + 112)
+    }
+
+    // MARK: Game Center
+
+    private let gameCentre = UISwitch()
+    private var list: UIView?
+
+    /// On the sides of the title, as on Android.
+    private func showGameCentre() {
+        let y = H / 2 - 164, right = W / 2 + 292, name = Text("Game Center", Fonts.medium(14), paint.ink).fit()
+        gameCentre.isOn = game.achievements.isOn
+        gameCentre.onTintColor = game.progress.look == .full ? paint.ink : paint.fill
+        gameCentre.accessibilityLabel = "Game Center"
+        gameCentre.named("gamecentre")
+        gameCentre.addTarget(self, action: #selector(switched), for: .valueChanged)
+        gameCentre.sizeToFit()
+        add(gameCentre, right - gameCentre.bounds.width / 2, y)
+        add(name, right - gameCentre.bounds.width - 10 - name.bounds.width / 2, y)
+        showList()
+    }
+
+    private func showList() {
+        list?.removeFromSuperview()
+        guard game.achievements.isOn else { return }
+        let words = Text(text("achievements"), Fonts.medium(16), paint.ink).fit(), link = Link().sized(words.bounds.width, 48)
+        link.addSubview(words)
+        words.at(link.bounds.midX, 24)
+        link.isAccessibilityElement = true
+        link.accessibilityTraits = .button
+        link.accessibilityLabel = words.text
+        link.named("achievements")
+        link.onPress = { [unowned self] in self.game.achievements.list(from: self.game) { [weak self] in self?.connected($0) } }
+        list = add(link, W / 2 - 292 + words.bounds.width / 2, H / 2 - 164)
+    }
+
+    @objc private func switched() {
+        guard gameCentre.isOn else {
+            game.achievements.turnOff()
+            showList()
+            return
+        }
+        // It waits where the player put it while Apple is being asked
+        game.achievements.turnOn(from: game) { [weak self] in self?.connected($0) }
+    }
+
+    private func connected(_ isConnected: Bool) {
+        guard superview != nil else { return }
+        gameCentre.setOn(game.achievements.isOn, animated: true)
+        showList()
+        if !isConnected { ask(text("game_center_silent"), [key("OK", "ok") { [unowned self] in self.dismissQuestion() }]) }
     }
 
     private func write() {
@@ -241,10 +292,17 @@ final class Settings: Screen, UITextFieldDelegate {
             let used = field.text != nil && count.text?.contains("\(game.progress.tokens)") == true
             dismissQuestion()
             write()
+            game.achievements.send()
             count.beat(1.3, 0.5)
             ask(text(used ? "code_used" : "code_right"), [key("OK", "ok") { [unowned self] in self.dismissQuestion() }])
         }
     }
+}
+
+private final class Link: UIControl {
+    var onPress: (() -> Void)? { didSet { addTarget(self, action: #selector(pressed), for: .touchUpInside) } }
+    @objc private func pressed() { onPress?() }
+    override func accessibilityActivate() -> Bool { onPress?(); return true }
 }
 
 private final class LookChoice: UIControl {
@@ -279,7 +337,7 @@ final class TheEnd: Screen {
             keys.append(key(text("rate"), "rate") { UIApplication.shared.open(url) })
         }
         row(keys, gap: 28, y: y + 32)
-        add(crownicles(), W / 2, y + 64 + 22 + 27)
+        _ = cards(y: y + 64 + 22 + 27)
         add(BackSign(self), 34, 34)
     }
 }

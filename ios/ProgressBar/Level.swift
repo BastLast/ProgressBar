@@ -13,6 +13,7 @@ class Level: Screen {
     private(set) var isWon = false
     /// How long the level has been played, questions and naps apart.
     private(set) var time = 0.0
+    private var lastMistake = -1.0
 
     required init(_ game: Game, birth: Int, from colour: UIColor? = nil) {
         self.birth = birth
@@ -78,7 +79,12 @@ class Level: Screen {
         filled = 0
     }
 
+    /// What a mistake is: every one shakes something, and counts once even when it shakes two.
     func shake(_ view: UIView? = nil) {
+        if !isWon && question == nil && time != lastMistake {
+            lastMistake = time
+            game.achievements.mistake()
+        }
         (view ?? bar).shakeSideways()
         tap(.medium)
     }
@@ -129,6 +135,7 @@ class Level: Screen {
     // MARK: Coming and going
 
     override func opened() {
+        game.achievements.open(birth)
         build()
         bar.layoutIfNeeded()
         // The way back to the menu, but where finding the way back is the level
@@ -168,6 +175,8 @@ class Level: Screen {
         dismissQuestion()
         helpSign?.removeFromSuperview()
         clues?.removeFromSuperview()
+        flushSearch()
+        game.achievements.win(birth, hinted: rank > 0, searched: game.progress.searched(birth))
         game.progress.win(birth)
         tap(.heavy)
         bar.set(100)
@@ -251,6 +260,7 @@ class Level: Screen {
 
     private func help() {
         rank += 1
+        game.achievements.readHint()
         clues?.removeFromSuperview()
         helpSign?.isHidden = true
         let box = Clues(), right = barLeft + barWidth, width: CGFloat = 232
@@ -286,7 +296,7 @@ class Level: Screen {
 
     fileprivate func askSkip(_ sign: UIView) {
         let progress = game.progress
-        guard progress.canSkip(birth) else { shake(sign); return }
+        guard progress.canSkip(birth) else { sign.shakeSideways(); tap(.medium); return }
         let words = progress.skipCosts(birth) ? "skip_ask" : progress.skipped[birth] == nil && !progress.won.contains(birth) ? "skip_free" : "skip"
         ask(text(words), skipKeys())
     }

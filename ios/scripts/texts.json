@@ -79,5 +79,37 @@
   "code_used": {
     "en": "Code already used",
     "fr": "Code déjà utilisé"
+  },
+  "achievements": {
+    "en": "Achievements ›",
+    "fr": "Succès ›",
+    "de": "Erfolge ›",
+    "es": "Logros ›",
+    "id": "Pencapaian ›",
+    "it": "Obiettivi ›",
+    "ja": "実績 ›",
+    "ko": "업적 ›",
+    "nl": "Prestaties ›",
+    "pl": "Osiągnięcia ›",
+    "pt": "Conquistas ›",
+    "ru": "Достижения ›",
+    "tr": "Başarılar ›",
+    "zh-Hans": "成就 ›"
+  },
+  "game_center_silent": {
+    "en": "Game Center did not connect",
+    "fr": "Game Center ne s’est pas connecté",
+    "de": "Keine Verbindung zu Game Center",
+    "es": "No se ha podido conectar con Game Center",
+    "id": "Tidak dapat terhubung ke Game Center",
+    "it": "Connessione a Game Center non riuscita",
+    "ja": "Game Centerに接続できませんでした",
+    "ko": "Game Center에 연결하지 못했어요",
+    "nl": "Geen verbinding met Game Center",
+    "pl": "Nie udało się połączyć z Game Center",
+    "pt": "Não foi possível conectar ao Game Center",
+    "ru": "Не удалось подключиться к Game Center",
+    "tr": "Game Center’a bağlanılamadı",
+    "zh-Hans": "无法连接到 Game Center"
   }
 }

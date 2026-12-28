@@ -29,6 +29,17 @@ xcodebuild test -project ios/ProgressBar.xcodeproj -scheme ProgressBar -destinat
 - `Sensors` : tout ce que le jeu sent de l'appareil.
 - `Progress` : la sauvegarde, par numéro de naissance. Le compte des jetons se déduit : 1, plus 1 avec le code, moins ceux qui sont prêtés.
 
+## Game Center
+
+Les succès sont ceux d'Android (`store/succes`), avec les mêmes règles, dans `Achievements.swift`. Le jeu les compte seul, sur l'appareil. Game Center est éteint au départ : rien d'Apple ne démarre avant que le joueur touche la carte du menu ou l'interrupteur des Réglages. Tout ce qui est dû part alors, même ancien.
+
+À créer dans App Store Connect, une fois Game Center activé pour l'identifiant du jeu :
+
+- 19 succès, d'identifiant `com.bastlast.progressbar.` suivi du nom de l'icône Android, tirets remplacés par `_` : `com.bastlast.progressbar.first_drop`, `…a_handful`, etc. La liste exacte est l'énumération `Achievement`.
+- Les noms, descriptions et points d'Android, sauf `full_to_the_brim` : 100 points au lieu de 150, le maximum d'Apple. Total : 470 sur 1 000.
+- Cachés : `cool_head`, `steady_hand`, `purr`, `in_good_company`.
+- Une image de 1024 × 1024 par succès ; celles d'Android en font 512, à redessiner avec le même script.
+
 ## Textes
 
 ```bash

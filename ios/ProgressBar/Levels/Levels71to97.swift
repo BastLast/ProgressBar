@@ -163,7 +163,9 @@ final class Level73: Level {
             let key = Key("+", paint).named(name)
             key.onPress = { [unowned self, unowned key] in
                 if key === self.last {
-                    self.shake()
+                    // The shake of a mistake, for what is none here
+                    self.bar.shakeSideways()
+                    self.tap(.medium)
                     self.filled += 13
                 } else if self.last != nil {
                     self.filled -= 12
@@ -458,6 +460,8 @@ final class Level97: Level {
     private var parts: [Shape] = []
     private var at = CGPoint.zero, finger: CGPoint?
     private var awake = 0.0, wiggled: CGFloat = 0, face: CGFloat = 1, purr = 0.0
+    /// Seconds it was stroked while asleep, and since the finger last moved on it.
+    private var stroked = 0.0, stroking = 1.0
     private var line: CGFloat { H - 104 }
     private let shift: CGFloat = 34
 
@@ -493,6 +497,7 @@ final class Level97: Level {
         finger = p
         wiggled += p.distance(to: before)
         if wiggled > 90 && !isOnCat(p) { awake = 1.4 }
+        if isOnCat(p) && awake <= 0 { stroking = 0 }
         if isOnCat(p) && awake <= 0 && time - purr > 0.12 { purr = time; tap(.soft) }
     }
 
@@ -500,6 +505,11 @@ final class Level97: Level {
 
     override func tick(_ dt: Double) {
         awake -= dt
+        stroking += dt
+        if stroking < 0.3 && finger != nil && awake <= 0 && stroked < 5 {
+            stroked += dt
+            if stroked >= 5 { game.achievements.earn(.purr) }
+        }
         light.isHidden = finger == nil
         if let finger {
             light.center = finger

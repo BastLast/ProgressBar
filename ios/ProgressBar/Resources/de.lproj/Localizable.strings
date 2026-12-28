@@ -1,4 +1,5 @@
 /* Written by ios/scripts/strings.py: do not edit */
+"achievements" = "Erfolge ›";
 "back" = "Zurück";
 "code" = "Secret code";
 "code_right" = "One more token!";
@@ -7,6 +8,7 @@
 "crownicles_url" = "https://crownicles.com/en/";
 "explain" = "Info";
 "frame" = "Ein Rahmen zum Füllen";
+"game_center_silent" = "Keine Verbindung zu Game Center";
 "help" = "Ein Tipp";
 "hint_10_1" = "Einmal nach rechts, einmal nach links.";
 "hint_11_1" = "Stell das Handy aufrecht.";

@@ -1,4 +1,5 @@
 /* Written by ios/scripts/strings.py: do not edit */
+"achievements" = "업적 ›";
 "back" = "뒤로";
 "code" = "Secret code";
 "code_right" = "One more token!";
@@ -7,6 +8,7 @@
 "crownicles_url" = "https://crownicles.com/en/";
 "explain" = "정보";
 "frame" = "채워야 할 틀";
+"game_center_silent" = "Game Center에 연결하지 못했어요";
 "help" = "힌트";
 "hint_10_1" = "오른쪽으로 한 번, 왼쪽으로 한 번.";
 "hint_11_1" = "휴대폰을 똑바로 세우세요.";

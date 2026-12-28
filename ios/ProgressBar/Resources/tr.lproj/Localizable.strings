@@ -1,4 +1,5 @@
 /* Written by ios/scripts/strings.py: do not edit */
+"achievements" = "Başarılar ›";
 "back" = "Geri";
 "code" = "Secret code";
 "code_right" = "One more token!";
@@ -7,6 +8,7 @@
 "crownicles_url" = "https://crownicles.com/en/";
 "explain" = "Bilgi";
 "frame" = "Doldurulacak bir çerçeve";
+"game_center_silent" = "Game Center’a bağlanılamadı";
 "help" = "Bir ipucu";
 "hint_10_1" = "Bir sağa, bir sola.";
 "hint_11_1" = "Telefonu dik tut.";

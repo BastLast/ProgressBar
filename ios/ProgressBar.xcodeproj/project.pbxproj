@@ -7,7 +7,7 @@
 		B0000000000000000000000A /* ProgressBar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ProgressBar.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B0000000000000000000000B /* ProgressBarTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ProgressBarTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B0000000000000000000000C /* ProgressBarUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ProgressBarUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		B00000000000000000000017 = {isa = PBXFileSystemSynchronizedBuildFileExceptionSet; membershipExceptions = (Info.plist); target = B00000000000000000000001; };
+		B00000000000000000000017 = {isa = PBXFileSystemSynchronizedBuildFileExceptionSet; membershipExceptions = (Info.plist, ProgressBar.entitlements); target = B00000000000000000000001; };
 		B00000000000000000000014 /* ProgressBar */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (B00000000000000000000017); path = ProgressBar; sourceTree = "<group>"; };
 		B00000000000000000000015 /* ProgressBarTests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = ProgressBarTests; sourceTree = "<group>"; };
 		B00000000000000000000016 /* ProgressBarUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = ProgressBarUITests; sourceTree = "<group>"; };
@@ -158,6 +158,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = ProgressBar/ProgressBar.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = ProgressBar/Info.plist;
@@ -173,6 +174,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = ProgressBar/ProgressBar.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = ProgressBar/Info.plist;

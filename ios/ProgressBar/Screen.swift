@@ -81,26 +81,52 @@ class Screen: UIView {
         return key
     }
 
-    /// The card of the menu and of the end screen.
-    func crownicles() -> UIControl {
-        let card = Card()
-        card.backgroundColor = .clear
+    /// The two cards of the menu and of the end screen, side by side.
+    func cards(y: CGFloat) -> UIView { row([achievements(), crownicles()], gap: 16, y: y) }
+
+    /// Painted as the keys are, not to be missed: it turns Game Center on if need be, then shows the list.
+    private func achievements() -> UIView {
+        let done = Achievement.allCases.filter { game.achievements.steps($0) == $0.steps }.count
+        let words = text("achievements").replacingOccurrences(of: "›", with: "\(done)/\(Achievement.allCases.count) ›")
+        let sign: String
+        if #available(iOS 16, *) { sign = "trophy.fill" } else { sign = "rosette" }
+        let card = card(symbol(sign, 24, paint.onFill), "Game Center", words, paint.onFill) { [unowned self] in
+            self.game.achievements.isOn ? self.game.achievements.list(from: self.game, self.listed) : self.game.achievements.turnOn(from: self.game) { [weak self] connected in
+                if connected, let self { self.game.achievements.list(from: self.game, self.listed) } else { self?.listed(false) }
+            }
+        }
+        card.backgroundColor = paint.fill
+        return card.named("cup")
+    }
+
+    private func listed(_ isConnected: Bool) {
+        guard !isConnected, superview != nil else { return }
+        ask(text("game_center_silent"), [key("OK", "ok") { [unowned self] in self.dismissQuestion() }])
+    }
+
+    private func crownicles() -> UIView {
+        let card = card(UIImageView(image: UIImage(named: "crownicles")).sized(36, 36), text("same_author"), text("crownicles"), paint.ink) {
+            URL(string: text("crownicles_url")).map { UIApplication.shared.open($0) }
+        }
         card.layer.borderWidth = 1
         card.layer.borderColor = paint.line.cgColor
+        card.accessibilityTraits = .link
+        return card.named("crownicles")
+    }
+
+    private func card(_ image: UIView, _ above: String, _ below: String, _ color: UIColor, _ action: @escaping () -> Void) -> UIView {
+        let card = Card(), top = Text(above, Fonts.medium(12), color).fit(), bottom = Text(below, Fonts.heavy(15), color).fit()
+        let width = max(top.bounds.width, bottom.bounds.width)
+        [image, top, bottom].forEach(card.addSubview)
         card.layer.cornerRadius = 12
-        let image = UIImageView(image: UIImage(named: "crownicles")).sized(36, 36)
-        let above = Text(text("same_author"), Fonts.medium(12), paint.ink).fit()
-        let below = Text(text("crownicles"), Fonts.heavy(15), paint.ink).fit()
-        let width = max(above.bounds.width, below.bounds.width)
-        [image, above, below].forEach(card.addSubview)
         card.sized(58 + width + 18, 54)
         image.at(28, 27)
-        above.at(58 + above.bounds.width / 2, 17)
-        below.at(58 + below.bounds.width / 2, 35)
+        top.at(58 + top.bounds.width / 2, 17)
+        bottom.at(58 + bottom.bounds.width / 2, 35)
         card.isAccessibilityElement = true
-        card.accessibilityTraits = .link
-        card.accessibilityLabel = text("crownicles")
-        card.onPress = { URL(string: text("crownicles_url")).map { UIApplication.shared.open($0) } }
+        card.accessibilityTraits = .button
+        card.accessibilityLabel = below
+        card.onPress = action
         return card
     }
 
@@ -159,13 +185,15 @@ private final class Card: UIControl {
 final class Game: UIViewController {
     let progress: Progress
     let sensors: Sensors
+    let achievements: Achievements
     private(set) var screen: Screen!
     private var link: CADisplayLink?
     private var last: CFTimeInterval = 0
     private var leftAt: Date?
 
-    init(progress: Progress, sensors: Sensors) {
+    init(progress: Progress, sensors: Sensors, achievements: Achievements? = nil) {
         self.progress = progress
+        self.achievements = achievements ?? Achievements(progress: progress)
         self.sensors = sensors
         super.init(nibName: nil, bundle: nil)
     }
@@ -224,6 +252,8 @@ final class Game: UIViewController {
         setNeedsUpdateOfScreenEdgesDeferringSystemGestures()
         if #available(iOS 16, *) { setNeedsUpdateOfSupportedInterfaceOrientations() }
         next.opened()
+        // What was achieved on the screen before
+        achievements.send()
         UIAccessibility.post(notification: .screenChanged, argument: nil)
     }
 

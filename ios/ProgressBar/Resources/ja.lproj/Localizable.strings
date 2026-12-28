@@ -1,4 +1,5 @@
 /* Written by ios/scripts/strings.py: do not edit */
+"achievements" = "実績 ›";
 "back" = "戻る";
 "code" = "Secret code";
 "code_right" = "One more token!";
@@ -7,6 +8,7 @@
 "crownicles_url" = "https://crownicles.com/en/";
 "explain" = "説明";
 "frame" = "うめる枠";
+"game_center_silent" = "Game Centerに接続できませんでした";
 "help" = "ヒント";
 "hint_10_1" = "右に1回、左に1回。";
 "hint_11_1" = "スマホを立ててみて。";
