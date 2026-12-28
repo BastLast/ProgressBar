@@ -1,12 +1,12 @@
 Progressbar
 ---
-One bar, 60 ways to fill it: a hands-on puzzle game.
+One bar, 100 ways to fill it: a hands-on puzzle game.
 ---
 A bar to fill. That's it. Except that it fills differently on every level, and nobody tells you how.
 
 You will have to press, of course. But also shake, tilt, turn over, switch off, plug in, point… or do nothing at all. Your phone is the controller.
 
-• 60 levels, each with an idea of its own
+• 100 levels, each with an idea of its own
 • Puzzles that use the compass, the gyroscope, the light or the battery
 • Hints when you are stuck, and tokens to skip a level
 • All your favourite levels to play again

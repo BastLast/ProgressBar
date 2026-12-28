@@ -1,12 +1,12 @@
 Progressbar
 ---
-Ein Balken, 60 Arten, ihn zu füllen: ein Rätselspiel zum Anfassen.
+Ein Balken, 100 Arten, ihn zu füllen: ein Rätselspiel zum Anfassen.
 ---
 Ein Balken, der gefüllt werden will. Mehr nicht. Nur füllt er sich in jedem Level anders, und niemand verrät dir, wie.
 
 Drücken gehört natürlich dazu. Aber auch schütteln, neigen, umdrehen, ausschalten, einstecken, ausrichten … oder einfach gar nichts tun. Dein Handy ist der Controller.
 
-• 60 Level, jedes mit einer eigenen Idee
+• 100 Level, jedes mit einer eigenen Idee
 • Rätsel mit Kompass, Gyroskop, Licht oder Akku
 • Tipps, wenn du festhängst, und Marken, um ein Level zu überspringen
 • Alle Lieblingslevel noch einmal spielen

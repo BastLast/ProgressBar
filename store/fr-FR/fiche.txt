@@ -1,12 +1,12 @@
 Progressbar
 ---
-Une barre, 60 façons de la remplir : un casse-tête à résoudre avec les mains.
+Une barre, 100 façons de la remplir : un casse-tête à résoudre avec les mains.
 ---
 Une barre à remplir. C'est tout. Sauf qu'elle se remplit autrement à chaque niveau, et que personne ne vous dit comment.
 
 Il faudra appuyer, bien sûr. Mais aussi secouer, incliner, retourner, éteindre, brancher, orienter… ou ne rien faire du tout. Votre téléphone est la manette.
 
-• 60 niveaux, chacun avec sa propre idée
+• 100 niveaux, chacun avec sa propre idée
 • Des énigmes qui utilisent la boussole, le gyroscope, la lumière ou la batterie
 • Des indices quand vous séchez, et des jetons pour passer un niveau
 • Tous vos niveaux préférés à rejouer

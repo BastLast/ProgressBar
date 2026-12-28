@@ -1,6 +1,4 @@
-60 levels, and we shook everything up!
-• 24 new levels, and the old ones reworked
-• To be frank: your progress starts over from zero. To make up for it, you get one more token to skip a level
-• A token you spend comes back if you return and win the level
-• Sound
-• Google Play Games achievements, optional and off to begin with
+100 levels, 40 of them new!
+• Nobody starts over this time: your progress is kept
+• Press Play: the new levels come first
+• Pull, scratch, tear off, turn over… and still two hints when you are stuck

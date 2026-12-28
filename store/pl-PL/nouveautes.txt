@@ -1,6 +1,4 @@
-60 poziomów i wszystko pozmieniane!
-• 24 nowe poziomy, a stare mocno przerobione
-• Mówimy wprost: twoje postępy zaczynają się od zera. Na przeprosiny dajemy dodatkowy żeton na pominięcie poziomu
-• Wydany żeton wraca, gdy wrócisz i przejdziesz ten poziom
-• Dźwięk
-• Osiągnięcia Gier Google Play, opcjonalne i na początku wyłączone
+100 poziomów, w tym 40 nowych!
+• Tym razem nikt nie zaczyna od zera: twoje postępy zostają
+• Naciśnij Graj: nowe poziomy będą pierwsze
+• Ciągnij, zdrapuj, zrywaj, odwracaj… i jak zawsze dwie wskazówki, gdy utkniesz

@@ -1,12 +1,12 @@
 Progressbar
 ---
-Una barra, 60 modi per riempirla: un rompicapo da risolvere con le mani.
+Una barra, 100 modi per riempirla: un rompicapo da risolvere con le mani.
 ---
 Una barra da riempire. Tutto qui. Solo che si riempie in modo diverso a ogni livello, e nessuno ti dice come.
 
 Bisognerà premere, certo. Ma anche scuotere, inclinare, capovolgere, spegnere, collegare, orientare… o non fare proprio nulla. Il tuo telefono è il controller.
 
-• 60 livelli, ognuno con la sua idea
+• 100 livelli, ognuno con la sua idea
 • Enigmi che usano la bussola, il giroscopio, la luce o la batteria
 • Indizi quando sei bloccato, e gettoni per saltare un livello
 • Tutti i tuoi livelli preferiti da rigiocare

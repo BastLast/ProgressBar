@@ -4,7 +4,7 @@ import os,re,struct,sys
 STORE=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLAY='fr-FR en-US de-DE es-ES pt-BR it-IT nl-NL pl-PL tr-TR ru-RU id ja-JP ko-KR zh-CN'.split()
 APPLE='en-US fr-FR es-ES pt-BR de-DE it nl-NL pl tr ru id ja ko zh-Hans'.split()
-APPLE_FILES={'name.txt':30,'subtitle.txt':30,'promo.txt':170,'keywords.txt':100,'description.txt':4000}
+APPLE_FILES={'name.txt':30,'subtitle.txt':30,'promo.txt':170,'keywords.txt':100,'description.txt':4000,'whatsnew.txt':4000}
 faults=[]
 def fault(where,what): faults.append(f'{where}: {what}')
 def read(path):
@@ -30,8 +30,8 @@ for l in PLAY:
     got=[limit(f'{l} {what}',part,most) for what,part,most in zip(('title','short','long'),parts,(30,80,4000))]
     news=read(f'{l}/nouveautes.txt')
     got.append(limit(f'{l} news',news,500))
-    if '36' in ''.join(parts) or '60' not in parts[1] or '60' not in parts[2]: fault(l,'60 levels, not 36')
-    if '60' not in news: fault(l,'news without the 60 levels')
+    if '60' in ''.join(parts) or '100' not in parts[1] or '100' not in parts[2]: fault(l,'100 levels, not 60')
+    if '100' not in news or '40' not in news: fault(l,'news without the 100 levels, 40 of them new')
     print('Play ',l.ljust(8),*got)
 
 for l in APPLE:
@@ -46,11 +46,13 @@ for l in APPLE:
         if word!=word.strip(): fault(l,f'space around a keyword: {word}')
         if named&set(word.lower().split()) or word.lower() in texts['name.txt'].lower(): fault(l,f'keyword already in the name or subtitle: {word}')
     everything='\n'.join(texts.values())
-    # Nothing of the other platform, nor of the two levels the iPhone does not have
-    for banned in('android','google','play store','play games','galaxy','pixel','36'):
+    # Nothing of the other platform, nor of the former number of levels
+    for banned in('android','google','play store','play games','galaxy','pixel','60'):
         if banned in everything.lower(): fault(l,f'says "{banned}"')
     if 'iPhone' not in texts['description.txt'] or 'iPad' not in texts['description.txt']: fault(l,'must say iPhone and iPad')
-    if '60' not in texts['description.txt']: fault(l,'60 levels')
+    for file in('subtitle.txt','promo.txt','description.txt'):
+        if '100' not in texts[file]: fault(l,f'{file} without the 100 levels')
+    if '100' not in texts['whatsnew.txt'] or '40' not in texts['whatsnew.txt']: fault(l,'news without the 100 levels, 40 of them new')
     print('Apple',l.ljust(8),*got)
 
 notes=read('appstore/review-notes.txt')
