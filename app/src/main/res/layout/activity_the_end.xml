@@ -4,31 +4,31 @@
     android:layout_height="match_parent"
     android:gravity="center"
     android:orientation="vertical"
-    android:paddingHorizontal="48dp"
-    android:paddingVertical="12dp">
+    android:paddingHorizontal="24dp"
+    android:paddingVertical="6dp">
 
     <!-- One bar per level, filled one after the other -->
     <GridLayout
         android:id="@+id/bars"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        android:columnCount="10"
+        android:layout_marginBottom="10dp"
+        android:columnCount="20"
         android:importantForAccessibility="no" />
 
     <TextView
+        style="@style/Heavy"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:gravity="center"
         android:text="@string/the_end"
-        android:textColor="@color/white"
-        android:textSize="26sp"
-        android:textStyle="bold" />
+        android:textColor="?attr/ink"
+        android:textSize="24sp" />
 
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="12dp"
         android:divider="@drawable/gap"
         android:orientation="horizontal"
         android:showDividers="middle">
@@ -40,13 +40,19 @@
 
         <Button
             style="@style/Key"
+            android:id="@+id/speedrun"
+            android:onClick="speedrun"
+            android:text="@string/speedrun" />
+
+        <Button
+            style="@style/Key"
             android:onClick="rate"
             android:text="@string/rate" />
     </LinearLayout>
 
     <include
-        layout="@layout/crownicles"
+        layout="@layout/cards"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="28dp" />
+        android:layout_marginTop="12dp" />
 </LinearLayout>

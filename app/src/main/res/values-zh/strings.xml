@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="play">开始</string>
+    <string name="levels">关卡</string>
+    <string name="explain">说明</string>
+    <string name="settings">设置</string>
+    <string name="back">返回</string>
+    <string name="help">提示</string>
+    <string name="skip">跳过本关 ›</string>
+    <string name="play_again">重玩一关</string>
+    <string name="rate">给游戏评分</string>
+    <string name="ask_stars">还有最后一条要填满：\n★★★★★\n能给我五颗星吗？</string>
+    <string name="look">风格</string>
+    <string name="look_colour">每关一种颜色</string>
+    <string name="look_mono">黑白</string>
+    <string name="look_full">全彩</string>
+    <string name="sound">声音</string>
+    <string name="slider">滑块</string>
+    <string name="plug">电源插头</string>
+    <string name="swipe">滑槽里的小球</string>
+    <string name="frame">待填满的框</string>
+    <string name="same_author">同一作者的作品</string>
+    <string name="crownicles">Crownicles，一款中世纪冒险游戏</string>
+    <string name="the_end">太棒了，所有进度条都满了！\n感谢游玩，还会有更多关卡。</string>
+    <string name="rules">填满进度条，进入下一关。每次填满的方法都不同：用手指或手机，自己找出来吧。\n\n卡住了吗？“？”最后会出现的，它会有一点点看不起你。</string>
+    <string name="crownicles_url">https://crownicles.com/en/</string>
+
+    <!-- One per level, in their order -->
+    <string-array name="hints">
+        <item>按按钮就行。</item>
+        <item>不要连续两次按同一个。</item>
+        <item>耐心点：等按钮重新亮起。</item>
+        <item>手指向右滑。</item>
+        <item>再快点！</item>
+        <item>进度条喜欢黑暗。</item>
+        <item>必须正好到 100。</item>
+        <item>滑块的尽头并不是正确的位置。</item>
+        <item>抓住它。</item>
+        <item>向右一次，向左一次。</item>
+        <item>把手机竖起来。</item>
+        <item>按住，别松手。</item>
+        <item>一次一个数字：越接近，进度条越满。</item>
+        <item>插上充电器，再拔掉。</item>
+        <item>右边一次，左边两次。</item>
+        <item>这个屏幕有点暗。</item>
+        <item>手机侧面的按键。</item>
+        <item>它在抖。你呢？</item>
+        <item>没有按钮。真的吗？</item>
+        <item>如果什么都不做呢？</item>
+        <item>用手在屏幕上方来回晃几次。</item>
+        <item>用两根手指拉开。</item>
+        <item>N 代表北方。</item>
+        <item>需要两只手。</item>
+        <item>把它放在桌上，转一整圈。</item>
+        <item>先看，再重复。</item>
+        <item>从另一面看，这个数字是正的。</item>
+        <item>把它放得完全水平。</item>
+        <item>让它睡一会儿：关掉屏幕。</item>
+        <item>准备起飞了吗？看看快捷设置。</item>
+        <item>复制，粘贴。</item>
+        <item>进度条跟着秒数走。整分钟时按下。</item>
+        <item>返回吧，别怕。</item>
+        <item>已经满了？它在撒谎。把它推回起点。</item>
+        <item>握在手里，闭上眼睛，然后重复。</item>
+        <item>在空中，它没有重量。在垫子上方轻轻抛几下就够了。</item>
+    </string-array>
+</resources>

@@ -1,0 +1,196 @@
+import XCTest
+@testable import ProgressBar
+
+final class AchievementTests: XCTestCase {
+    private final class FakeCentre: GameCentre {
+        var accepts = true, connections = 0, given: [[String: Double]] = [], lists = 0
+        func connect(asking screen: UIViewController?, _ answer: @escaping (Bool) -> Void) { connections += 1; answer(accepts) }
+        func give(_ shares: [String: Double], _ answer: @escaping (Bool) -> Void) { given.append(shares); answer(true) }
+        func list() { lists += 1 }
+        var times: [TimeInterval] = [], rankings = 0
+        func rank(_ time: TimeInterval, _ answer: @escaping (Bool) -> Void) { times.append(time); answer(true) }
+        func ranking() { rankings += 1 }
+    }
+
+    private var store: UserDefaults!
+    private var progress: Progress!
+    private var centre: FakeCentre!
+    private var shown: UIWindow?
+    private var achievements: Achievements!
+
+    override func setUp() {
+        UserDefaults().removePersistentDomain(forName: "achievements")
+        store = UserDefaults(suiteName: "achievements")
+        centre = FakeCentre()
+        start()
+    }
+
+    private func start(missing: Set<Int> = []) {
+        progress = Progress(store: store, playable: { !missing.contains($0) })
+        achievements = Achievements(store: store, progress: progress, centre: centre)
+    }
+
+    private func win(_ birth: Int, hinted: Bool = false, searched: Double = 3, at time: Double = 0) {
+        achievements.open(birth)
+        achievements.win(birth, hinted: hinted, searched: searched, now: Date(timeIntervalSince1970: 1e9 + time))
+        progress.win(birth)
+    }
+
+    private func has(_ achievement: Achievement) -> Bool { achievements.steps(achievement) == achievement.steps }
+
+    func testNothingIsAskedOfAppleUntilTurnedOn() {
+        win(1)
+        achievements.send()
+        XCTAssertEqual(centre.connections, 0)
+        XCTAssertTrue(centre.given.isEmpty)
+    }
+
+    private func show(_ place: Int?) -> Screen {
+        let window = GameWindow(frame: CGRect(x: 0, y: 0, width: 667, height: 375)), sensors = FakeSensors()
+        let game = Game(progress: progress, sensors: sensors, achievements: achievements)
+        window.rootViewController = game
+        window.isHidden = false
+        shown = window
+        if let place { game.play(Levels.order[place - 1]) } else { game.menu() }
+        sensors.stopMotion()
+        for _ in 0..<120 { game.screen.advance(1.0 / 60) }
+        return game.screen
+    }
+
+    private func press(_ name: String, on screen: Screen) {
+        func search(_ view: UIView) -> UIView? { view.accessibilityIdentifier == name ? view : view.subviews.lazy.compactMap(search).first }
+        (search(screen) as! Key).onPress!()
+    }
+
+    func testTheBestTimeIsRankedOnceGameCentreIsOn() {
+        achievements.rankedTime = { 600 }
+        achievements.send()
+        XCTAssertEqual(centre.times, [], "nothing before a yes")
+        achievements.ranking(from: UIViewController()) { XCTAssertTrue($0) }
+        XCTAssertEqual(centre.rankings, 1)
+        XCTAssertEqual(centre.times, [600])
+        achievements.send()
+        XCTAssertEqual(centre.times, [600], "the same time only once")
+    }
+
+    func testTheLevelsADeviceCannotPlayCountAsPassedOver() {
+        let run = Run(store: store, progress: Progress(store: store, playable: { $0 != 23 }))
+        store.set(600.0, forKey: "run.record")
+        store.set(Levels.order.count - 1, forKey: "run.recordLevels")
+        XCTAssertEqual(run.rankedTime, 600 + Run.penalty)
+    }
+
+    func testGameCentreIsOfferedOnceAndNothingStartsBeforeAYes() {
+        XCTAssertNil(show(1).question)
+        XCTAssertNil(show(2).question, "nothing achieved yet")
+        win(1)
+        XCTAssertNil(show(1).question)
+        XCTAssertNil(show(6).question)
+        XCTAssertNil(show(nil).question, "asked in the next level instead")
+        let level = show(2)
+        XCTAssertNotNil(level.question)
+        XCTAssertEqual(centre.connections, 0)
+        press("offer_no", on: level)
+        XCTAssertNil(level.question)
+        win(2)
+        achievements.send()
+        XCTAssertNil(show(3).question)
+        XCTAssertNil(show(nil).question)
+        XCTAssertFalse(achievements.isOn)
+        XCTAssertEqual(centre.connections, 0)
+    }
+
+    func testAYesTurnsItOnAndSendsWhatIsDue() {
+        win(1)
+        press("offer_yes", on: show(2))
+        XCTAssertTrue(achievements.isOn)
+        XCTAssertEqual(centre.given.first?["com.bastlast.progressbar.first_drop"], 100)
+        achievements.turnOff()
+        XCTAssertNil(show(3).question)
+    }
+
+    /// Whoever is further is asked in the menu, unless they already chose.
+    func testTheOfferInTheMenu() {
+        Levels.order.prefix(5).forEach { win($0) }
+        XCTAssertNil(show(6).question)
+        XCTAssertNotNil(show(nil).question)
+        XCTAssertNil(show(nil).question)
+        setUp()
+        Levels.order.prefix(5).forEach { win($0) }
+        achievements.turnOff()
+        XCTAssertNil(show(nil).question)
+    }
+
+    func testAllThatIsDueIsSentOnceTurnedOnAndNothingTwice() {
+        win(1)
+        win(2)
+        achievements.turnOn(from: UIViewController()) { XCTAssertTrue($0) }
+        XCTAssertEqual(centre.given.count, 1)
+        XCTAssertEqual(centre.given[0]["com.bastlast.progressbar.first_drop"], 100)
+        XCTAssertEqual(centre.given[0]["com.bastlast.progressbar.a_handful"], 40)
+        achievements.send()
+        XCTAssertEqual(centre.given.count, 1)
+        win(3)
+        achievements.send()
+        XCTAssertEqual(centre.given[1]["com.bastlast.progressbar.a_handful"], 60)
+        XCTAssertNil(centre.given[1]["com.bastlast.progressbar.first_drop"])
+        achievements.turnOff()
+        win(4)
+        achievements.send()
+        XCTAssertEqual(centre.given.count, 2)
+    }
+
+    func testARefusalLeavesItOff() {
+        centre.accepts = false
+        achievements.turnOn(from: UIViewController()) { XCTAssertFalse($0) }
+        XCTAssertFalse(achievements.isOn)
+    }
+
+    func testARowWithoutAClue() {
+        let order = Levels.order
+        for (index, birth) in order.prefix(9).enumerated() { win(birth, at: Double(index) * 100) }
+        XCTAssertFalse(has(.noNet))
+        XCTAssertFalse(has(.quick))
+        achievements.readHint()
+        XCTAssertTrue(has(.nudge))
+        for (index, birth) in order.dropFirst(9).prefix(10).enumerated() { win(birth, at: 5000 + Double(index) * 100) }
+        XCTAssertTrue(has(.noNet))
+        XCTAssertFalse(has(.highWire))
+        XCTAssertFalse(has(.quick))
+        for (index, birth) in order.dropFirst(19).prefix(15).enumerated() { win(birth, at: 9000 + Double(index) * 50) }
+        XCTAssertTrue(has(.highWire))
+        XCTAssertTrue(has(.quick))
+        XCTAssertTrue(has(.quarter))
+    }
+
+    func testARematchIsALevelLeftThenWon() {
+        win(1)
+        XCTAssertFalse(has(.rematch))
+        achievements.open(29)
+        win(29)
+        XCTAssertFalse(has(.rematch))
+        achievements.open(2)
+        win(2, searched: 700)
+        XCTAssertTrue(has(.rematch))
+        XCTAssertTrue(has(.stubborn))
+        XCTAssertEqual(achievements.steps(.forFun), 0)
+        win(2)
+        XCTAssertEqual(achievements.steps(.forFun), 1)
+    }
+
+    func testFullOnlyOfWhatThePhoneCanPlayAndForGood() {
+        start(missing: [23])
+        for birth in Levels.order where birth != 23 { XCTAssertFalse(has(.brim)); win(birth) }
+        XCTAssertTrue(has(.brim))
+        start()
+        XCTAssertTrue(has(.brim))
+    }
+
+    func testTheLooksAndTheCode() {
+        for look in Look.allCases { progress.look = look; win(1) }
+        XCTAssertTrue(has(.outfits))
+        XCTAssertFalse(has(.goodCompany))
+        _ = progress.enter(code: Progress.code)
+        XCTAssertTrue(has(.goodCompany))
+    }
+}

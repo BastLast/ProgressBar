@@ -1,22 +1,130 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Game" parent="Theme.AppCompat.NoActionBar">
+    <!-- Apart from the rest, for the languages that need another font -->
+    <style name="FontOfGame" parent="Theme.AppCompat.NoActionBar">
+        <item name="fontFamily">@font/inter_medium</item>
+        <item name="android:fontFamily">@font/inter_medium</item>
+    </style>
+
+    <style name="FontOfTitles">
+        <item name="fontFamily">@font/inter_heavy</item>
+        <item name="android:fontFamily">@font/inter_heavy</item>
+    </style>
+
+    <style name="FontOfKeys" parent="Widget.AppCompat.Button.Borderless">
+        <item name="fontFamily">@font/inter_heavy</item>
+        <item name="android:fontFamily">@font/inter_heavy</item>
+    </style>
+
+    <style name="Game" parent="FontOfGame">
         <item name="android:windowFullscreen">true</item>
-        <item name="android:windowBackground">@color/black</item>
+        <item name="android:windowBackground">?attr/ground</item>
         <item name="android:windowAnimationStyle">@null</item>
+        <!-- The game has its own sounds: not those of Android on top of them -->
+        <item name="android:soundEffectsEnabled">false</item>
+        <item name="android:textColorPrimary">?attr/ink</item>
+        <item name="android:textColorSecondary">?attr/ink</item>
+        <item name="android:textColorTertiary">?attr/ink</item>
+        <item name="android:progressBarStyleHorizontal">@style/Bar</item>
         <item name="colorPrimary">@color/black</item>
         <item name="colorPrimaryDark">@color/black</item>
-        <item name="colorAccent">@color/white</item>
+        <item name="colorAccent">?attr/fill</item>
+        <item name="colorControlNormal">?attr/line_color</item>
+        <item name="colorControlActivated">?attr/fill</item>
+
+        <!-- Before a look is put on -->
+        <item name="tint_of_level">@color/yellow</item>
+        <item name="ground">@color/black</item>
+        <item name="ink">@color/white</item>
+        <item name="fill">@color/white</item>
+        <item name="on_fill">@color/black</item>
+        <item name="track_color">@color/track</item>
+        <item name="line_color">@color/line</item>
+    </style>
+
+    <style name="Palette" />
+
+    <style name="Palette.Yellow">
+        <item name="tint_of_level">@color/yellow</item>
+    </style>
+    <style name="Palette.Coral">
+        <item name="tint_of_level">@color/coral</item>
+    </style>
+    <style name="Palette.Blue">
+        <item name="tint_of_level">@color/blue</item>
+    </style>
+    <style name="Palette.Green">
+        <item name="tint_of_level">@color/green</item>
+    </style>
+    <style name="Palette.Violet">
+        <item name="tint_of_level">@color/violet</item>
+    </style>
+    <style name="Palette.Orange">
+        <item name="tint_of_level">@color/orange</item>
+    </style>
+    <style name="Palette.Pink">
+        <item name="tint_of_level">@color/pink</item>
+    </style>
+
+    <style name="Look" />
+
+    <!-- Black, with a colour of its own for each level -->
+    <style name="Look.Colour">
+        <item name="ground">@color/black</item>
+        <item name="ink">@color/white</item>
+        <item name="fill">?attr/tint_of_level</item>
+        <item name="on_fill">@color/black</item>
+        <item name="track_color">@color/track</item>
+        <item name="line_color">@color/line</item>
+    </style>
+
+    <!-- Black and white, as the game has always been -->
+    <style name="Look.Mono">
+        <item name="ground">@color/black</item>
+        <item name="ink">@color/white</item>
+        <item name="fill">@color/white</item>
+        <item name="on_fill">@color/black</item>
+        <item name="track_color">@color/track</item>
+        <item name="line_color">@color/line</item>
+    </style>
+
+    <!-- The colour of the level everywhere -->
+    <style name="Look.Full">
+        <item name="ground">?attr/tint_of_level</item>
+        <item name="ink">@color/night</item>
+        <item name="fill">@color/night</item>
+        <item name="on_fill">@color/white</item>
+        <item name="track_color">@color/night_track</item>
+        <item name="line_color">@color/night_line</item>
+    </style>
+
+    <!-- Every progress bar of the game -->
+    <style name="Bar" parent="Widget.AppCompat.ProgressBar.Horizontal">
+        <item name="android:progressDrawable">@drawable/bar</item>
+        <item name="android:minHeight">4dp</item>
+        <item name="android:maxHeight">48dp</item>
+    </style>
+
+    <!-- The number of a level, and the titles -->
+    <style name="Heavy" parent="FontOfTitles">
+        <item name="android:letterSpacing">-0.04</item>
+        <item name="android:textColor">?attr/ink</item>
     </style>
 
     <!-- Every button of the game -->
-    <style name="Key" parent="Widget.AppCompat.Button.Colored">
+    <style name="Key" parent="FontOfKeys">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:minWidth">104dp</item>
         <item name="android:minHeight">64dp</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:background">@drawable/key</item>
         <item name="android:onClick">press</item>
         <item name="android:stateListAnimator">@animator/pressed</item>
-        <item name="android:textSize">18sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="textAllCaps">false</item>
+        <item name="android:textColor">?attr/on_fill</item>
+        <item name="android:textSize">20sp</item>
     </style>
 </resources>

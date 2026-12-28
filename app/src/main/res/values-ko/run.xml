@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="run_go">시작하기</string>
+    <string name="run_rules">모든 레벨을 연달아 푸는 시간 도전. 나가면 시계가 멈추고, 나중에 이어서 할 수 있어요.</string>
+    <string name="run_record">최고 기록: %1$s</string>
+    <string name="run_new_record">최고 기록 경신!</string>
+    <string name="run_resume">이어서 하기 · %1$s</string>
+    <string name="run_restart">처음부터</string>
+    <string name="run_skip">이 레벨을 건너뛸까요?\n기록에 %1$s이 더해져요.</string>
+    <string name="run_passed">건너뛴 레벨: %1$d</string>
+    <string name="run_ranking">세계 순위 ›</string>
+</resources>

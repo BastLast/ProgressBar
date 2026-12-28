@@ -11,7 +11,7 @@
         android:id="@+id/bar"
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="0dp"
-        android:layout_height="14dp"
+        android:layout_height="16dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -20,11 +20,11 @@
         app:layout_constraintWidth_percent="0.86" />
 
     <TextView
+        style="@style/Heavy"
         android:id="@+id/number"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textSize="100sp"
-        android:textStyle="bold"
         app:layout_constraintBottom_toTopOf="@id/bar"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -42,6 +42,7 @@
 
     <TextView
         android:id="@+id/sign"
+        android:textColor="?attr/fill"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:background="@android:color/transparent"
@@ -57,7 +58,7 @@
         android:id="@+id/curtain"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:background="@color/white"
+        android:background="?attr/fill"
         android:elevation="8dp"
         android:visibility="invisible"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -94,10 +95,20 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="end"
-            android:textColor="@color/white"
+            android:textColor="?attr/ink"
             android:textSize="15sp" />
 
         <TextView
+            android:id="@+id/more"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:gravity="center"
+            android:onClick="help"
+            android:text="@string/more_help"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/skip"
             android:layout_width="wrap_content"
             android:layout_height="48dp"
             android:gravity="center"
@@ -105,4 +116,43 @@
             android:text="@string/skip"
             android:textSize="14sp" />
     </LinearLayout>
+
+    <!-- Only in a run: small, and out of the way of the fingers -->
+    <TextView
+        style="@style/Heavy"
+        android:id="@+id/clock"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:background="?attr/ground"
+        android:elevation="4dp"
+        android:fontFeatureSettings="tnum"
+        android:outlineProvider="none"
+        android:paddingHorizontal="6dp"
+        android:textColor="?attr/ink"
+        android:textSize="14sp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="@id/bar"
+        app:layout_constraintHorizontal_bias="0"
+        app:layout_constraintStart_toStartOf="@id/bar"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="4:05.3" />
+
+    <!-- What the game asks the player: it covers the level, which waits meanwhile -->
+    <FrameLayout
+        android:id="@+id/question"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#99000000"
+        android:clickable="true"
+        android:elevation="6dp"
+        android:focusable="true"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <include layout="@layout/question" />
+    </FrameLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

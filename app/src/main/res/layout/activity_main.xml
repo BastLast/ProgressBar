@@ -4,32 +4,33 @@
     android:layout_height="match_parent"
     android:gravity="center"
     android:orientation="vertical"
-    android:paddingHorizontal="48dp"
+    android:paddingHorizontal="24dp"
     android:paddingVertical="12dp">
 
     <TextView
+        style="@style/Heavy"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:gravity="center"
         android:text="@string/title"
-        android:textColor="@color/white"
-        android:textSize="88sp"
-        android:textStyle="bold" />
+        android:textColor="?attr/ink"
+        android:textSize="88sp" />
 
     <!-- How far the player is in the whole game -->
     <ProgressBar
         android:id="@+id/game"
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="420dp"
-        android:layout_height="14dp"
+        android:layout_height="16dp"
         android:contentDescription="@string/levels"
         android:max="1000" />
 
     <LinearLayout
+        android:id="@+id/buttons"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
-        android:divider="@drawable/gap"
+        android:divider="@drawable/gap_small"
         android:orientation="horizontal"
         android:showDividers="middle">
 
@@ -40,6 +41,14 @@
 
         <Button
             style="@style/Key"
+            android:id="@+id/speedrun"
+            android:onClick="speedrun"
+            android:text="@string/speedrun"
+            android:visibility="gone" />
+
+        <Button
+            style="@style/Key"
+            android:id="@+id/choose"
             android:onClick="chooseLevel"
             android:text="@string/levels" />
 
@@ -47,11 +56,16 @@
             style="@style/Key"
             android:onClick="explain"
             android:text="@string/explain" />
+
+        <Button
+            style="@style/Key"
+            android:onClick="settings"
+            android:text="@string/settings" />
     </LinearLayout>
 
     <include
-        layout="@layout/crownicles"
+        layout="@layout/cards"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="28dp" />
+        android:layout_marginTop="16dp" />
 </LinearLayout>

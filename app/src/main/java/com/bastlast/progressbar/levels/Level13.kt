@@ -23,6 +23,8 @@ class Level13 : Level(R.layout.padlock) {
     override fun press(view: View) {
         val digit = view as Button
         digit.text = ((digit.text.toString().toInt() + 1) % DIGITS).toString()
+        digit.translationY = ROLL_PX
+        digit.animate().translationY(0f).duration = ROLL_MS
         compare()
     }
 
@@ -37,6 +39,8 @@ class Level13 : Level(R.layout.padlock) {
 
     private companion object {
         const val DIGITS = 10
+        const val ROLL_PX = 14f
+        const val ROLL_MS = 120L
         const val FURTHEST = 3 * DIGITS / 2
     }
 }

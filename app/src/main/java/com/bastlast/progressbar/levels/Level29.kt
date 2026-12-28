@@ -2,6 +2,7 @@ package com.bastlast.progressbar.levels
 
 import android.os.Bundle
 import android.os.SystemClock
+import android.view.View
 import com.bastlast.progressbar.R
 
 /** Let the game sleep: the bar only fills while nobody is looking at it. */
@@ -10,6 +11,7 @@ class Level29 : Level(sign = R.string.sign29) {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        idleSign(View.TRANSLATION_Y, 3_600, 0f, -10f, 0f, 10f, 0f)
         leftAt = savedInstanceState?.getLong(LEFT_AT) ?: 0
     }
 

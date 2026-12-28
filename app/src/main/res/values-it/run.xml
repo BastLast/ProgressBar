@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="run_go">Andiamo</string>
+    <string name="run_rules">Tutti i livelli di fila, contro il tempo. Il cronometro si ferma quando esci: potrai riprendere più tardi.</string>
+    <string name="run_record">Record: %1$s</string>
+    <string name="run_new_record">Nuovo record!</string>
+    <string name="run_resume">Riprendi · %1$s</string>
+    <string name="run_restart">Ricomincia</string>
+    <string name="run_skip">Saltare questo livello?\nAggiunge %1$s al tuo tempo.</string>
+    <string name="run_passed">Livelli saltati: %1$d</string>
+    <string name="run_ranking">Classifica mondiale ›</string>
+</resources>

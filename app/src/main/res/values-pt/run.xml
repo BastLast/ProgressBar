@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="run_go">Vamos lá</string>
+    <string name="run_rules">Todos os níveis seguidos, contra o relógio. O tempo para quando você sai: dá para continuar depois.</string>
+    <string name="run_record">Recorde: %1$s</string>
+    <string name="run_new_record">Novo recorde!</string>
+    <string name="run_resume">Continuar · %1$s</string>
+    <string name="run_restart">Recomeçar</string>
+    <string name="run_skip">Pular este nível?\nSoma %1$s ao seu tempo.</string>
+    <string name="run_passed">Níveis pulados: %1$d</string>
+    <string name="run_ranking">Ranking mundial ›</string>
+</resources>

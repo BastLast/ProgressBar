@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Every level in a row against the clock, once the game is finished. Speedrun is said so everywhere -->
+    <string name="speedrun" translatable="false">Speedrun</string>
+    <string name="run_go">Let\'s go</string>
+    <string name="run_rules">Every level in a row, against the clock. It stops whenever you leave: you can go on later.</string>
+    <string name="run_record">Best time: %1$s</string>
+    <string name="run_new_record">A new best time!</string>
+    <string name="run_resume">Go on · %1$s</string>
+    <string name="run_restart">Start again</string>
+    <string name="run_skip">Skip this level?\nIt adds %1$s to your time.</string>
+    <string name="run_passed">Levels skipped: %1$d</string>
+    <string name="run_ranking">World ranking ›</string>
+</resources>

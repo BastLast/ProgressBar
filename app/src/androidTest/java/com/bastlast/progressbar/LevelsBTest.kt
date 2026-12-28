@@ -1,0 +1,279 @@
+package com.bastlast.progressbar
+
+import android.app.Activity
+import android.hardware.camera2.CameraManager
+import android.os.SystemClock
+import android.view.MotionEvent
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.bastlast.progressbar.levels.Level62
+import com.bastlast.progressbar.levels.Level65
+import com.bastlast.progressbar.levels.Level69
+import com.bastlast.progressbar.levels.Level72
+import com.bastlast.progressbar.levels.Level97
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import kotlin.math.hypot
+import kotlin.math.min
+
+/**
+ * Plays the drawn levels born from 60 to 97 with real touches, and checks that the likely mistake does not win.
+ * Places are given from the middle of the bar, in the units of the drawings. 61 and 69 are played by
+ * scripts/play-sensors-b.sh.
+ */
+@RunWith(AndroidJUnit4::class)
+class LevelsBTest : Player() {
+    private fun Activity.on(x: Float, y: Float): Pair<Float, Float> {
+        val (middleX, middleY) = middle()
+        return middleX + x * unit to middleY + y * unit
+    }
+
+    /** The bar moves in some levels: its first place is that of the layout. */
+    private fun Activity.middle(): Pair<Float, Float> = at(R.id.bar).let { (x, y) -> x - onScreen { bar.translationX } to y - onScreen { bar.translationY } }
+
+    private val Activity.bar get() = findViewById<android.view.View>(R.id.bar)
+    private val Activity.unit get() = bar.rootView.let { min(it.width / 840f, it.height / 400f) }
+    private val Activity.reach get() = bar.width / 2f / unit
+
+    /** Without waiting for the screen to be still, as [tap] does: these levels never are. */
+    private fun press(place: Pair<Float, Float>) {
+        val down = SystemClock.uptimeMillis()
+        send(MotionEvent.ACTION_DOWN, down, place)
+        send(MotionEvent.ACTION_UP, down, place)
+        rest(50)
+    }
+
+    /** Goes through every place without lifting the finger, at this pace. */
+    private fun Activity.drag(vararg places: Pair<Float, Float>, pace: Long = 10, steps: Int = 6) {
+        val points = places.map { on(it.first, it.second) }
+        val down = SystemClock.uptimeMillis()
+        send(MotionEvent.ACTION_DOWN, down, points.first())
+        points.zipWithNext { from, to ->
+            for (step in 1..steps) {
+                send(MotionEvent.ACTION_MOVE, down, from.first + (to.first - from.first) * step / steps to from.second + (to.second - from.second) * step / steps)
+                rest(pace)
+            }
+        }
+        send(MotionEvent.ACTION_UP, down, points.last())
+        rest(50)
+    }
+
+    private fun mistake(birth: Int, highest: Int = 0, moves: Activity.() -> Unit) = open(birth).run {
+        moves()
+        assertTrue("filled ${filled()}", filled() <= highest)
+        assertFalse(hasWon(birth))
+    }
+
+    /** A flick at this speed, in units per second, however slow the phone is. */
+    private fun Activity.flick(right: Float, up: Float) {
+        val home = -reach * 0.64f
+        val down = SystemClock.uptimeMillis()
+        send(MotionEvent.ACTION_DOWN, down, on(home, -27f))
+        val start = SystemClock.uptimeMillis()
+        fun place() = ((SystemClock.uptimeMillis() - start).coerceAtMost(150) / 1000f).let { on(home + right * it, -27f - up * it) }
+        while (SystemClock.uptimeMillis() - start < 100) {
+            send(MotionEvent.ACTION_MOVE, down, place())
+            rest(5)
+        }
+        send(MotionEvent.ACTION_UP, down, place())
+        rest(2_000)
+    }
+
+    @Test fun level60() = play(60) {
+        // As a player does, a little stronger or weaker until it goes in; a miss widens the basket
+        for (strength in listOf(1f, 1f, 1f, 0.95f, 1.05f, 0.9f, 1.1f, 1f, 1f, 1f)) {
+            if (!hasWon(60)) flick(500f * strength, 380f * strength)
+        }
+    }
+
+    @Test fun level60_tappingTheZero() = mistake(60) { repeat(4) { press(at(R.id.number)); press(on(30f, -85f)) } }
+
+    @Test fun level62() = play(62) { Level62.SPOTS.forEach { (x, y) -> press(on(x, y)); rest(700) } }
+
+    @Test fun level62_pressingTheReflection() = mistake(62) { repeat(4) { Level62.SPOTS.forEach { (x, y) -> press(on(x, -y)) } } }
+
+    @Test fun level63() = play(63) {
+        val corner = corner()
+        drag(corner, -120f to 20f, -260f to -60f)
+    }
+
+    private fun Activity.corner() = reach - 20 to (resources.displayMetrics.heightPixels - middle().second - 62 * resources.displayMetrics.density) / unit
+
+    @Test fun level63_pressingThePrintedButton() = mistake(63, highest = 100) {
+        // Under the sheet, the bar is full from the start
+        repeat(5) { press(on(0f, 88f)) }
+        rest(1_500)
+        // Let go too soon, the sheet sticks again
+        drag(corner(), 200f to 60f)
+        rest(600)
+    }
+
+    private fun Level65.pointAt() {
+        val place = onScreen { floatArrayOf(arrow.x, arrow.y, key.first, key.second) }
+        val x = (place[2] - place[0]) / 1.25f
+        val y = (place[3] - place[1]) / 1.25f
+        drag(-x / 2 to 60 - y / 2, x / 2 to 60 + y / 2)
+    }
+
+    @Test fun level65() = play(65) {
+        repeat(3) {
+            (this as Level65).pointAt()
+            press(on(-250f, 20f))
+            rest(400)
+        }
+    }
+
+    @Test fun level65_pressingTheButton() = mistake(65) { repeat(5) { onScreen { (this as Level65).key }.let { (x, y) -> press(on(x, y)) } } }
+
+    /** Another app holds the camera, or the battery is low: the level gives way, without costing anything. */
+    @Test fun level69_withoutLamp() {
+        val level = open(69) as Level69
+        onScreen { context.getSystemService(CameraManager::class.java).cameraIdList.forEach(level.lamps::onTorchModeUnavailable) }
+        rest(2_000)
+        assertFalse(level.isFinishing)
+        val limit = SystemClock.uptimeMillis() + 15_000
+        while (!level.isFinishing && SystemClock.uptimeMillis() < limit) rest(100)
+        assertEquals(Payment.FREE, Progress.skipped(context)[69])
+        assertFalse(hasWon(69))
+    }
+
+    private fun Activity.digits(): List<Pair<Float, Float>> = at(R.id.number).let { (x, y) ->
+        val side = onScreen { findViewById<android.view.View>(R.id.number).width / 4f }
+        listOf(x - side to y, x + side to y)
+    }
+
+    /** From a digit to the bar, on its empty end. */
+    private fun Activity.pour(digit: Int) {
+        swipe(digits()[digit], on(reach * 0.8f, 0f))
+        rest(700)
+    }
+
+    @Test fun level71() = play(71) {
+        assertEquals("as full as the number says", 59, filled())
+        val (left, right) = digits()
+        swipe(left, right)
+        rest(500)
+        assertEquals(95, filled())
+        pour(1)
+    }
+
+    @Test fun level71_touchingEach() = play(71) {
+        digits().forEach { press(it) }
+        rest(500)
+        assertEquals(95, filled())
+        // There and back, then the wrong digit
+        digits().forEach { press(it) }
+        rest(500)
+        assertEquals(59, filled())
+        swipe(digits()[1], digits()[0])
+        rest(500)
+        pour(0)
+        assertEquals("the 9 is too much", 95, filled())
+        pour(1)
+    }
+
+    @Test fun level71_pouringTooSoon() = mistake(71, highest = 59) {
+        pour(0)
+        pour(1)
+        repeat(6) { press(digits()[1]) }
+        assertEquals(59, filled())
+    }
+
+    /** Swapped, but the screen is made again: nothing is lost, and it is not won yet. */
+    @Test fun level71_onlySwapping() = mistake(71, highest = 95) {
+        digits().forEach { press(it) }
+        onScreen { recreate() }
+        rest(1_500)
+        assertEquals(95, shown()!!.filled())
+    }
+
+    @Test fun level72() = play(72) {
+        val level = this as Level72
+        val length = 2 * (reach - 16)
+        val start = 16 - reach
+        val limit = SystemClock.uptimeMillis() + 40_000
+        while (!hasWon(72) && !isFinishing && SystemClock.uptimeMillis() < limit) {
+            if (onScreen { level.eye } != Level72.Eye.SHUT) {
+                rest(15)
+                continue
+            }
+            val way = onScreen { level.way }
+            drag(start + way * length to 0f, start + (way + 0.14f).coerceAtMost(1f) * length to 0f, steps = 6, pace = 5)
+        }
+    }
+
+    @Test fun level72_neverStopping() = mistake(72, highest = 67) {
+        val start = 16 - reach
+        repeat(3) { drag(start to 0f, reach to 0f, steps = 50, pace = 50) }
+    }
+
+    private fun Activity.pushKey() {
+        drag(-200f to 45f, 130f to 45f)
+        rest(700)
+    }
+
+    @Test fun level81() = play(81) {
+        pushKey()
+        press(on(-250f, 45f))
+        rest(300)
+        pushKey()
+        press(on(-250f, 45f))
+        rest(300)
+        pushKey()
+    }
+
+    @Test fun level81_pushingHarder() = mistake(81) {
+        repeat(4) { pushKey() }
+        press(on(-250f, 45f))
+        repeat(2) { pushKey() }
+    }
+
+    @Test fun level85() = play(85) {
+        drag(-285f to 112f, 60f to 78f)
+        rest(500)
+        assertEquals(10, filled())
+        drag(285f to 112f, 120f to 78f)
+    }
+
+    @Test fun level85_onTheLeft() = mistake(85, highest = 1) {
+        drag(-285f to 112f, -60f to 78f)
+        rest(400)
+        drag(285f to 112f, -90f to 78f)
+        rest(400)
+    }
+
+    @Test fun level91() = play(91) { drag(205f to 152f, 280f to 180f) }
+
+    @Test fun level91_pullingTheLoops() = mistake(91) {
+        repeat(3) {
+            drag(-170f to 40f, -260f to 20f)
+            drag(170f to 40f, 260f to 20f)
+        }
+    }
+
+    @Test fun level97() = play(97) {
+        val level = this as Level97
+        val down = SystemClock.uptimeMillis()
+        val limit = down + 12_000
+        var turn = 0
+        send(MotionEvent.ACTION_DOWN, down, on(200f, 60f))
+        while (!hasWon(97) && SystemClock.uptimeMillis() < limit) {
+            // First beside it, then under the bar
+            val y = if (onScreen { level.x } > 60) 190f else 60f
+            send(MotionEvent.ACTION_MOVE, down, on(220f + if (turn++ % 2 == 0) 20 else -20, y))
+            rest(40)
+        }
+        send(MotionEvent.ACTION_UP, down, on(220f, 190f))
+    }
+
+    @Test fun level97_pushingTheCat() = mistake(97) {
+        val level = this as Level97
+        repeat(3) {
+            drag(-40f to 70f, 250f to 70f)
+            drag(0f to 60f, 0f to 190f)
+        }
+        assertTrue("it has not moved", hypot(onScreen { level.x }, onScreen { level.y } - Level97.ON_THE_BAR) < 1)
+    }
+}

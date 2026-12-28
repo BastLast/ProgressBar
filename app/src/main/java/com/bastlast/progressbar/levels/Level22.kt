@@ -3,6 +3,7 @@ package com.bastlast.progressbar.levels
 import android.os.Bundle
 import android.view.MotionEvent
 import android.view.ScaleGestureDetector
+import android.view.View
 import com.bastlast.progressbar.R
 
 /** Stretch the bar with two fingers. */
@@ -12,6 +13,7 @@ class Level22 : Level(sign = R.string.sign22) {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        idleSign(View.SCALE_X, 1_800, 1f, 1.2f, 1f)
         detector = ScaleGestureDetector(this, object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
             override fun onScale(gesture: ScaleGestureDetector): Boolean {
                 stretch *= gesture.scaleFactor

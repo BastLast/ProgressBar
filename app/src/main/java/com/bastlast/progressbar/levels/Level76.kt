@@ -1,0 +1,162 @@
+package com.bastlast.progressbar.levels
+
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.PointF
+import android.graphics.RectF
+import android.os.Bundle
+import android.view.MotionEvent
+import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.graphics.withClip
+import androidx.core.graphics.withRotation
+import androidx.core.view.updateLayoutParams
+import com.bastlast.progressbar.R
+import com.bastlast.progressbar.Sound
+import kotlin.math.abs
+import kotlin.math.sqrt
+
+/**
+ * A third padlock, larger still. Its code opens nothing: it was never locked, and its shackle comes when pulled.
+ * It looks closed, but each digit turned makes the shackle jump, as only a loose one would.
+ */
+class Level76 : Level() {
+    private val scene: Scene by lazy { Scene(this, R.string.scene76, step = ::step, draw = { paint() }, touch = ::touch) }
+    private val digits = IntArray(4)
+
+    /** How far each digit still has to roll, from 1 to 0. */
+    private val rolls = FloatArray(4)
+
+    /** How far the finger holds the shackle up, from 0 to 1, and where it took it. */
+    private var pulled = 0f
+    private var from: Float? = null
+
+    /** How high the shackle is, and how fast it goes up: let go, it falls. */
+    private var lift = 0f
+    private var speed = 0f
+    private var turns = 0
+    private var open = 0f
+    private var isOpen = false
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // Higher than usual, for a padlock this large
+        bar.updateLayoutParams<ConstraintLayout.LayoutParams> { verticalBias = 0.25f }
+        number.textSize = 64f
+        scene
+    }
+
+    private fun touch(action: Int, finger: PointF) {
+        if (isOpen) {
+            return
+        }
+        when (action) {
+            MotionEvent.ACTION_DOWN -> {
+                val digit = digits.indices.firstOrNull { abs(finger.x - digitX(it)) < SPACING / 2 && abs(finger.y - BODY_Y) < BODY / 2 }
+                if (digit != null) {
+                    digits[digit] = (digits[digit] + 1) % 10
+                    rolls[digit] = 1f
+                    play(touchSound)
+                    jump(LOWEST + turns++)
+                } else if (abs(finger.x) < LEG + 50 && finger.y < BODY_Y - BODY / 2 + 8 && finger.y > -10) {
+                    from = finger.y
+                    jump(LOWEST)
+                }
+            }
+            MotionEvent.ACTION_MOVE -> from?.let {
+                pulled = ((it - finger.y) / PULL).coerceIn(0f, 1f)
+                if (pulled == 1f) {
+                    isOpen = true
+                    lift = LIFT
+                    from = null
+                }
+            }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                from = null
+                pulled = 0f
+            }
+        }
+    }
+
+    /** Just fast enough to reach this height, even when it is still in the air. */
+    private fun jump(height: Float) {
+        speed = sqrt(2 * GRAVITY * (height.coerceAtMost(HIGHEST) - lift).coerceAtLeast(0f))
+    }
+
+    private fun step(seconds: Float) {
+        rolls.indices.forEach { rolls[it] = (rolls[it] - seconds / 0.14f).coerceAtLeast(0f) }
+        if (isOpen) {
+            open = (open + seconds / OPENING_SECONDS).coerceAtMost(1f)
+            if (open == 1f) filled = FULL
+            return
+        }
+        speed -= GRAVITY * seconds
+        lift += speed * seconds
+        val rest = pulled * LIFT
+        if (lift <= rest) {
+            if (lift < 0 && speed < -KNOCKING) play(Sound.KNOCK, 1.6f, 0.4f)
+            lift = rest
+            speed = 0f
+        }
+    }
+
+    private fun digitX(index: Int) = (index - 1.5f) * SPACING
+
+    private fun Canvas.paint() {
+        shackle()
+        val top = BODY_Y - BODY / 2
+        drawRoundRect(-WIDTH / 2, top, WIDTH / 2, BODY_Y + BODY / 2, 26f, 26f, scene.solid(scene.fill))
+        digits.forEachIndexed { index, digit -> digit(RectF(digitX(index) - 31, BODY_Y - 34, digitX(index) + 31, BODY_Y + 34), digit, rolls[index]) }
+    }
+
+    /** Its right leg barely goes into the lock: daylight shows under it as soon as the shackle jumps. */
+    private fun Canvas.shackle() {
+        withRotation(-lift * TILT + open * OPEN_DEGREES, -LEG, BODY_Y - BODY / 2) {
+            val shape = Path().apply {
+                moveTo(-LEG, BODY_Y)
+                lineTo(-LEG, ARCH_Y - lift)
+                arcTo(-LEG, ARCH_Y - LEG - lift, LEG, ARCH_Y + LEG - lift, 180f, 180f, false)
+                lineTo(LEG, SHORT_Y - lift)
+            }
+            drawPath(shape, scene.line(scene.ink, 20f).apply { strokeCap = Paint.Cap.BUTT })
+            scene.line(scene.ink, 1f).strokeCap = Paint.Cap.ROUND
+        }
+    }
+
+    private fun Canvas.digit(box: RectF, digit: Int, roll: Float) {
+        drawRoundRect(box, 14f, 14f, scene.solid(scene.ground))
+        drawRoundRect(box, 14f, 14f, scene.line(scene.ink, 3f))
+        withClip(box) {
+            val writing = scene.lettering(scene.ink, 40f)
+            drawText(digit.toString(), box.centerX(), box.centerY() + 14 + roll * 64, writing)
+            if (roll > 0) drawText(((digit + 9) % 10).toString(), box.centerX(), box.centerY() + 14 - (1 - roll) * 64, writing)
+        }
+    }
+
+    private companion object {
+        const val WIDTH = 330f
+        const val BODY = 98f
+        const val BODY_Y = 186f
+        const val SPACING = 76f
+        const val LEG = 58f
+        const val ARCH_Y = 98f
+
+        /** Where the right leg stops, just inside the lock. */
+        const val SHORT_Y = 143f
+
+        /** The first jump, then the limit of the next ones, a unit higher each time. */
+        const val LOWEST = 7f
+        const val HIGHEST = 14f
+        const val GRAVITY = 460f
+
+        /** Degrees the shackle leans for each unit it goes up. */
+        const val TILT = 0.3f
+
+        /** Falling slower than this makes no noise. */
+        const val KNOCKING = 30f
+        const val PULL = 56f
+        const val LIFT = 26f
+        const val OPEN_DEGREES = -38f
+        const val OPENING_SECONDS = 0.45f
+    }
+}

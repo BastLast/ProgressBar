@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What a screen is painted with: a palette gives the tint, a look says where it goes -->
+    <attr name="tint_of_level" format="color" />
+    <attr name="ground" format="color" />
+    <attr name="ink" format="color" />
+    <attr name="fill" format="color" />
+    <attr name="on_fill" format="color" />
+    <attr name="track_color" format="color" />
+    <attr name="line_color" format="color" />
+</resources>

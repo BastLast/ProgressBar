@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="play">Jouer</string>
+    <string name="levels">Niveaux</string>
+    <string name="explain">Tuto</string>
+    <string name="settings">Réglages</string>
+    <string name="look">Style</string>
+    <string name="look_colour">Une couleur par niveau</string>
+    <string name="look_mono">Noir et blanc</string>
+    <string name="look_full">Pleine couleur</string>
+    <string name="sound">Son</string>
+    <string name="back">Retour</string>
+    <string name="rules">Remplissez la barre pour passer au niveau suivant. Elle se remplit chaque fois autrement : à vous de trouver comment, avec les doigts ou avec le téléphone.\n\nVous séchez ? Un « ? » finit par apparaître. Il vous jugera un peu.</string>
+    <string name="the_end">Bravo, toutes les barres sont pleines !\nMerci d\'avoir joué. D\'autres niveaux arriveront.</string>
+    <string name="play_again">Rejouer un niveau</string>
+    <string name="rate">Noter le jeu</string>
+    <string name="ask_stars">Encore une barre à remplir :\n★★★★★\nVous m\'offrez 5 étoiles ?</string>
+    <string name="help">Un indice</string>
+    <string name="skip">Passer ce niveau ›</string>
+    <string name="slider">Un curseur</string>
+    <string name="plug">Une prise électrique</string>
+    <string name="swipe">Une bille dans sa glissière</string>
+    <string name="frame">Un cadre à remplir</string>
+    <string name="same_author">Du même créateur</string>
+    <string name="crownicles">Crownicles, un jeu d\'aventure médiéval</string>
+    <string name="crownicles_url">https://crownicles.com/</string>
+
+    <!-- One per level, in their order -->
+    <string-array name="hints">
+        <item>Le bouton, tout simplement.</item>
+        <item>Jamais deux fois de suite le même.</item>
+        <item>Patience : attendez que le bouton se rallume.</item>
+        <item>Faites glisser votre doigt vers la droite.</item>
+        <item>Plus vite !</item>
+        <item>La barre aime le noir.</item>
+        <item>Il faut tomber pile sur 100.</item>
+        <item>Le bout du curseur n\'est pas le bon endroit.</item>
+        <item>Attrapez-le.</item>
+        <item>Un coup à droite, un coup à gauche.</item>
+        <item>Redressez le téléphone.</item>
+        <item>Appuyez, et ne lâchez plus.</item>
+        <item>Un chiffre à la fois : la barre dit si vous chauffez.</item>
+        <item>Branchez-le, puis débranchez-le.</item>
+        <item>Une fois à droite, deux fois à gauche.</item>
+        <item>Il fait sombre, sur cet écran.</item>
+        <item>Les boutons sur le côté du téléphone.</item>
+        <item>Il tremble. Et vous ?</item>
+        <item>Il n\'y a pas de bouton. Vraiment ?</item>
+        <item>Et si vous ne faisiez rien ?</item>
+        <item>Passez la main au-dessus de l\'écran, plusieurs fois.</item>
+        <item>Étirez, avec deux doigts.</item>
+        <item>N comme nord.</item>
+        <item>Il faut deux mains.</item>
+        <item>Posez-le sur la table et faites-lui faire un tour.</item>
+        <item>Regardez, puis répétez.</item>
+        <item>Vu de l\'autre côté, ce nombre est à l\'endroit.</item>
+        <item>Posez-le bien à plat.</item>
+        <item>Laissez-le dormir un peu : éteignez l\'écran.</item>
+        <item>Prêt pour le décollage ? Regardez dans les réglages rapides.</item>
+        <item>Copier, coller.</item>
+        <item>La barre suit les secondes. Appuyez quand la minute sonne.</item>
+        <item>Revenez en arrière, sans crainte.</item>
+        <item>Elle est déjà pleine ? Elle ment. Repoussez-la jusqu\'au début.</item>
+        <item>Tenez-le bien en main, fermez les yeux, puis répétez.</item>
+        <item>En l\'air, il ne pèse plus rien. De tout petits lancers suffisent, au-dessus d\'un coussin.</item>
+    </string-array>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:divider="@drawable/gap"
+    android:gravity="center"
+    android:orientation="horizontal"
+    android:showDividers="middle">
+
+    <TextClock
+        style="@style/Heavy"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFeatureSettings="tnum"
+        android:format12Hour="h:mm:ss"
+        android:format24Hour="HH:mm:ss"
+        android:textSize="40sp" />
+
+    <Button
+        android:id="@+id/button"
+        style="@style/Key"
+        android:text="@string/plus" />
+</LinearLayout>

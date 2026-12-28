@@ -1,0 +1,19 @@
+Primeira gota | Vença um nível.
+Uma mão cheia | Vença 5 níveis.
+Está subindo | Vença 10 níveis.
+Um empurrãozinho | Leia uma dica.
+Troca de roupa | Vença um nível em cada um dos três estilos do jogo.
+Um quarto cheia | Vença 25 níveis.
+Meio cheia | Vença 50 níveis.
+Até a borda | Vença todos os níveis que o seu celular consegue jogar.
+Sem rede de proteção | Vença 10 níveis diferentes seguidos sem ler nenhuma dica.
+Na corda bamba | Vença 25 níveis diferentes seguidos sem ler nenhuma dica.
+Contra o relógio | Vença 10 níveis diferentes em dez minutos.
+Cabeça-dura | Vença um nível depois de passar dez minutos nele.
+A revanche | Volte e vença um nível que você tinha deixado.
+Errando se aprende | Erre 100 vezes.
+Só por diversão | Vença de novo 10 níveis já vencidos.
+Sangue-frio | O botão era tentador.
+Mão firme | Um só gesto bastava.
+Ronrom | Não servia para nada. Foi gentil.
+Em boa companhia | No fim das contas serviu para algo.

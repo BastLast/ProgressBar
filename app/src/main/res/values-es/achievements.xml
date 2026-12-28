@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Google Play Games, in the menu, at the end and in the settings -->
+<resources>
+    <string name="achievements">Logros ›</string>
+    <string name="achievements_count">Logros %1$d/%2$d ›</string>
+    <string name="play_games_silent">No se ha podido conectar con Google Play Juegos</string>
+    <string name="offer_achievements">¡Primer logro!\n¿Guardar los tuyos en Google Play Juegos?\nSi no, nada sale de tu teléfono.</string>
+    <string name="offer_yes">Sí</string>
+    <string name="offer_no">No, gracias</string>
+</resources>

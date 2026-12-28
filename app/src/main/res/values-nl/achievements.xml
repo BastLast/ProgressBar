@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Google Play Games, in the menu, at the end and in the settings -->
+<resources>
+    <string name="achievements">Prestaties ›</string>
+    <string name="achievements_count">Prestaties %1$d/%2$d ›</string>
+    <string name="play_games_silent">Geen verbinding met Google Play Games</string>
+    <string name="offer_achievements">Eerste prestatie!\nDe jouwe bewaren op Google Play Games?\nAnders verlaat niets je telefoon.</string>
+    <string name="offer_yes">Ja</string>
+    <string name="offer_no">Nee, bedankt</string>
+</resources>

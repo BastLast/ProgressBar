@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="run_go">Поехали</string>
+    <string name="run_rules">Все уровни подряд, на время. Когда вы выходите, часы останавливаются: продолжить можно позже.</string>
+    <string name="run_record">Рекорд: %1$s</string>
+    <string name="run_new_record">Новый рекорд!</string>
+    <string name="run_resume">Продолжить · %1$s</string>
+    <string name="run_restart">Начать заново</string>
+    <string name="run_skip">Пропустить этот уровень?\nК вашему времени добавится %1$s.</string>
+    <string name="run_passed">Пропущено уровней: %1$d</string>
+    <string name="run_ranking">Мировой рейтинг ›</string>
+</resources>

@@ -2,6 +2,8 @@ package com.bastlast.progressbar.levels
 
 import android.hardware.Sensor
 import android.hardware.SensorEvent
+import android.os.Bundle
+import android.view.View
 import com.bastlast.progressbar.R
 import kotlin.math.PI
 
@@ -9,6 +11,11 @@ import kotlin.math.PI
 class Level25 : SensorLevel(Sensor.TYPE_GYROSCOPE, sign = R.string.sign25) {
     private var turned = 0.0
     private var last = 0L
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        idleSign(View.ROTATION, 4_000, 0f, 360f)
+    }
 
     override fun onResume() {
         super.onResume()

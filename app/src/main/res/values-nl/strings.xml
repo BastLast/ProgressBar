@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="play">Spelen</string>
+    <string name="levels">Levels</string>
+    <string name="explain">Info</string>
+    <string name="settings">Opties</string>
+    <string name="back">Terug</string>
+    <string name="help">Een hint</string>
+    <string name="skip">Dit level overslaan ›</string>
+    <string name="play_again">Level opnieuw spelen</string>
+    <string name="rate">Beoordeel het spel</string>
+    <string name="ask_stars">Nog één balk te vullen:\n★★★★★\nGeef je me 5 sterren?</string>
+    <string name="look">Stijl</string>
+    <string name="look_colour">Een kleur per level</string>
+    <string name="look_mono">Zwart-wit</string>
+    <string name="look_full">Volle kleur</string>
+    <string name="sound">Geluid</string>
+    <string name="slider">Een schuifregelaar</string>
+    <string name="plug">Een stekker</string>
+    <string name="swipe">Een bal in zijn gleuf</string>
+    <string name="frame">Een kader om te vullen</string>
+    <string name="same_author">Van dezelfde maker</string>
+    <string name="crownicles">Crownicles, een middeleeuws avonturenspel</string>
+    <string name="the_end">Bravo, alle balken zijn vol!\nBedankt voor het spelen. Er komen meer levels.</string>
+    <string name="rules">Vul de balk om naar het volgende level te gaan. Hij vult zich elke keer anders: ontdek hoe, met je vingers of met de telefoon.\n\nZit je vast? Uiteindelijk verschijnt er een ‘?’. Hij oordeelt een beetje over je.</string>
+    <string name="crownicles_url">https://crownicles.com/en/</string>
+
+    <!-- One per level, in their order -->
+    <string-array name="hints">
+        <item>Gewoon de knop.</item>
+        <item>Nooit twee keer achter elkaar dezelfde.</item>
+        <item>Geduld: wacht tot de knop weer oplicht.</item>
+        <item>Veeg met je vinger naar rechts.</item>
+        <item>Sneller!</item>
+        <item>De balk houdt van het donker.</item>
+        <item>Je moet precies op 100 uitkomen.</item>
+        <item>Het einde van de regelaar is niet de juiste plek.</item>
+        <item>Vang hem.</item>
+        <item>Eén keer naar rechts, één keer naar links.</item>
+        <item>Zet de telefoon rechtop.</item>
+        <item>Druk en laat niet los.</item>
+        <item>Eén cijfer tegelijk: de balk zegt of je warmer wordt.</item>
+        <item>Steek de stekker erin en haal hem er weer uit.</item>
+        <item>Eén keer rechts, twee keer links.</item>
+        <item>Dit scherm is nogal donker.</item>
+        <item>De knoppen aan de zijkant van de telefoon.</item>
+        <item>Hij trilt. En jij?</item>
+        <item>Er is geen knop. Of toch wel?</item>
+        <item>En als je nu eens niets deed?</item>
+        <item>Beweeg je hand een paar keer over het scherm.</item>
+        <item>Rek uit, met twee vingers.</item>
+        <item>N van noord.</item>
+        <item>Je hebt twee handen nodig.</item>
+        <item>Leg hem op tafel en draai hem helemaal rond.</item>
+        <item>Kijk en doe het dan na.</item>
+        <item>Van de andere kant gezien staat dit getal goed.</item>
+        <item>Leg hem perfect plat.</item>
+        <item>Laat hem even slapen: zet het scherm uit.</item>
+        <item>Klaar om op te stijgen? Kijk in de snelle instellingen.</item>
+        <item>Kopiëren, plakken.</item>
+        <item>De balk volgt de seconden. Druk als de minuut ingaat.</item>
+        <item>Ga terug, wees niet bang.</item>
+        <item>Al vol? Hij liegt. Duw hem terug naar het begin.</item>
+        <item>Neem hem in de hand, sluit je ogen en herhaal.</item>
+        <item>In de lucht weegt hij niets. Heel kleine worpjes zijn genoeg, boven een kussen.</item>
+    </string-array>
+</resources>

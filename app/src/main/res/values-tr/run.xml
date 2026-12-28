@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="run_go">Haydi</string>
+    <string name="run_rules">Tüm bölümler art arda, zamana karşı. Çıktığında süre durur: sonra devam edebilirsin.</string>
+    <string name="run_record">Rekor: %1$s</string>
+    <string name="run_new_record">Yeni rekor!</string>
+    <string name="run_resume">Devam et · %1$s</string>
+    <string name="run_restart">Baştan başla</string>
+    <string name="run_skip">Bu bölümü geçmek ister misin?\nSürene %1$s eklenir.</string>
+    <string name="run_passed">Geçilen bölümler: %1$d</string>
+    <string name="run_ranking">Dünya sıralaması ›</string>
+</resources>

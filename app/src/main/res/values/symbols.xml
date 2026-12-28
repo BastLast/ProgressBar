@@ -2,6 +2,9 @@
 <!-- What reads the same in every language -->
 <resources>
     <string name="app_name" translatable="false">ProgressBar</string>
+    <string name="title" translatable="false">Progressbar</string>
+    <string name="north" translatable="false">N</string>
+    <string name="south" translatable="false">S</string>
     <string name="plus" translatable="false">+</string>
     <string name="once" translatable="false">—</string>
     <string name="twice" translatable="false">— —</string>
@@ -9,6 +12,7 @@
     <string name="number58" translatable="false">58</string>
     <string name="number29" translatable="false">29</string>
     <string name="number42" translatable="false">42</string>
+    <string name="number36" translatable="false">36</string>
     <string name="square1" translatable="false">1</string>
     <string name="square2" translatable="false">2</string>
     <string name="square3" translatable="false">3</string>
@@ -22,4 +26,8 @@
     <string name="sign25" translatable="false">↻</string>
     <string name="sign29" translatable="false">z z z</string>
     <string name="sign30" translatable="false">✈\uFE0E</string>
+    <string name="sign33" translatable="false">↩\uFE0E</string>
+    <string name="piece" translatable="false">█████</string>
+    <string name="play_games" translatable="false">Google Play Games</string>
+    <string name="crownicles_site" translatable="false">crownicles.com</string>
 </resources>

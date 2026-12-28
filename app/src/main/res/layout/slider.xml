@@ -8,6 +8,13 @@
         android:layout_width="360dp"
         android:layout_height="56dp"
         android:layout_gravity="center"
+        android:background="@null"
         android:contentDescription="@string/slider"
-        android:max="50" />
+        android:max="50"
+        android:maxHeight="16dp"
+        android:minHeight="16dp"
+        android:paddingHorizontal="20dp"
+        android:progressDrawable="@drawable/bar"
+        android:splitTrack="false"
+        android:thumb="@drawable/thumb" />
 </FrameLayout>

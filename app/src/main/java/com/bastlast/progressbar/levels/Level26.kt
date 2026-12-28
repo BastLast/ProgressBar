@@ -3,6 +3,8 @@ package com.bastlast.progressbar.levels
 import android.view.HapticFeedbackConstants
 import android.view.View
 import com.bastlast.progressbar.R
+import com.bastlast.progressbar.Scale
+import com.bastlast.progressbar.Sound
 import kotlin.random.Random
 
 /** Repeat what the squares play: three of them, then four, then five. A mistake only costs the current one. */
@@ -28,6 +30,7 @@ class Level26 : Level(R.layout.melody) {
 
     private fun flash(square: Int) {
         squares[square].alpha = 1f
+        play(Sound.STEP, Scale.higher(NOTES[square]))
         after(FLASH_MS) { squares[square].alpha = DIM }
     }
 
@@ -39,6 +42,7 @@ class Level26 : Level(R.layout.melody) {
         flash(square)
         if (square != melody[played]) {
             view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+            play(Sound.FAIL)
             play()
             return
         }
@@ -50,6 +54,8 @@ class Level26 : Level(R.layout.melody) {
     }
 
     private companion object {
+        /** Do, mi, sol, do: a note for each square, in semitones. */
+        val NOTES = listOf(0, 4, 7, 12)
         const val FIRST_LENGTH = 3
         const val STEP = 34
         const val PAUSE_MS = 900L

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="play">Oyna</string>
+    <string name="levels">Bölümler</string>
+    <string name="explain">Bilgi</string>
+    <string name="settings">Ayarlar</string>
+    <string name="back">Geri</string>
+    <string name="help">Bir ipucu</string>
+    <string name="skip">Bu bölümü geç ›</string>
+    <string name="play_again">Bir bölümü yeniden oyna</string>
+    <string name="rate">Oyunu değerlendir</string>
+    <string name="ask_stars">Dolacak bir çubuk daha var:\n★★★★★\nBana 5 yıldız verir misin?</string>
+    <string name="look">Stil</string>
+    <string name="look_colour">Her bölüme bir renk</string>
+    <string name="look_mono">Siyah beyaz</string>
+    <string name="look_full">Tam renk</string>
+    <string name="sound">Ses</string>
+    <string name="slider">Bir kaydırıcı</string>
+    <string name="plug">Bir elektrik fişi</string>
+    <string name="swipe">Yuvasında bir top</string>
+    <string name="frame">Doldurulacak bir çerçeve</string>
+    <string name="same_author">Aynı geliştiriciden</string>
+    <string name="crownicles">Crownicles, bir Orta Çağ macera oyunu</string>
+    <string name="the_end">Bravo, bütün çubuklar doldu!\nOynadığın için teşekkürler. Yeni bölümler gelecek.</string>
+    <string name="rules">Sonraki bölüme geçmek için çubuğu doldur. Her seferinde farklı dolar: nasıl olduğunu parmaklarınla ya da telefonla sen bul.\n\nTakıldın mı? Sonunda bir “?” belirir. Seni birazcık yargılar.</string>
+    <string name="crownicles_url">https://crownicles.com/en/</string>
+
+    <!-- One per level, in their order -->
+    <string-array name="hints">
+        <item>Sadece düğme.</item>
+        <item>Asla üst üste iki kez aynısı değil.</item>
+        <item>Sabır: düğmenin yeniden yanmasını bekle.</item>
+        <item>Parmağını sağa kaydır.</item>
+        <item>Daha hızlı!</item>
+        <item>Çubuk karanlığı sever.</item>
+        <item>Tam 100’e ulaşmalısın.</item>
+        <item>Kaydırıcının sonu doğru yer değil.</item>
+        <item>Yakala onu.</item>
+        <item>Bir sağa, bir sola.</item>
+        <item>Telefonu dik tut.</item>
+        <item>Bas ve bırakma.</item>
+        <item>Her seferinde bir rakam: çubuk yaklaştığını söyler.</item>
+        <item>Şarja tak, sonra çıkar.</item>
+        <item>Sağda bir kez, solda iki kez.</item>
+        <item>Bu ekran epey karanlık.</item>
+        <item>Telefonun yanındaki düğmeler.</item>
+        <item>O titriyor. Ya sen?</item>
+        <item>Düğme yok. Yoksa var mı?</item>
+        <item>Ya hiçbir şey yapmasan?</item>
+        <item>Elini ekranın üzerinden birkaç kez geçir.</item>
+        <item>İki parmağınla aç.</item>
+        <item>N, kuzey demek.</item>
+        <item>İki elini de kullanmalısın.</item>
+        <item>Masaya koy ve tam bir tur döndür.</item>
+        <item>İzle, sonra tekrarla.</item>
+        <item>Öbür taraftan bakınca bu sayı düz.</item>
+        <item>Tamamen düz bir yere koy.</item>
+        <item>Biraz uyusun: ekranı kapat.</item>
+        <item>Kalkışa hazır mısın? Hızlı ayarlara bak.</item>
+        <item>Kopyala, yapıştır.</item>
+        <item>Çubuk saniyeleri izler. Dakika başında bas.</item>
+        <item>Geri dön, korkma.</item>
+        <item>Zaten dolu mu? Yalan söylüyor. Onu başa kadar geri it.</item>
+        <item>Eline al, gözlerini kapat, sonra tekrarla.</item>
+        <item>Havada hiç ağırlığı yok. Bir yastığın üstünde minik atışlar yeter.</item>
+    </string-array>
+</resources>

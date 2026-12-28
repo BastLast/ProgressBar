@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The two clues of the levels born after the 36th: where to look, then what to do -->
+<resources>
+    <string-array name="hints_37">
+        <item>Temu paskowi czegoś brakuje.</item>
+        <item>Przeciągnij przycisk do dziury.</item>
+    </string-array>
+    <string-array name="hints_38">
+        <item>Ktoś puka. Odpowiedz.</item>
+        <item>Zapukaj trzy razy w tył telefonu.</item>
+    </string-array>
+    <string-array name="hints_41">
+        <item>Przecieka.</item>
+        <item>Zatkaj dziurę palcem na sekundę, a potem kolejne.</item>
+    </string-array>
+    <string-array name="hints_42">
+        <item>Gra od początku ukrywa przed tobą pewien pasek.</item>
+        <item>Przesuń palcem w dół od górnej krawędzi ekranu.</item>
+    </string-array>
+    <string-array name="hints_43">
+        <item>A może ten pasek jest za długi?</item>
+        <item>Przetnij pasek palcem, dokładnie tam, gdzie kończy się wypełnienie.</item>
+    </string-array>
+    <string-array name="hints_44">
+        <item>Ta liczba sporo waży.</item>
+        <item>Przenieś liczbę na drugi koniec paska.</item>
+    </string-array>
+    <string-array name="hints_46">
+        <item>Cii. Zasypia.</item>
+        <item>Kołysz telefonem bardzo delikatnie, z boku na bok.</item>
+    </string-array>
+    <string-array name="hints_50">
+        <item>Piasek jest na dole.</item>
+        <item>Odwróć telefon do góry nogami i poczekaj.</item>
+    </string-array>
+    <string-array name="hints_52">
+        <item>Kod masz przed oczami. Był na każdym poziomie.</item>
+        <item>To numer poziomu.</item>
+    </string-array>
+    <string-array name="hints_53">
+        <item>Pada, a pasek jest suchy.</item>
+        <item>Wywiń parasol na drugą stronę: pociągnij go w górę.</item>
+    </string-array>
+    <string-array name="hints_54">
+        <item>Toczy się. A w ekranie jest dziura.</item>
+        <item>Przechyl telefon, żeby kulka wpadła do obiektywu.</item>
+    </string-array>
+    <string-array name="hints_58">
+        <item>Ten zegar źle chodzi.</item>
+        <item>Ustaw godzinę, która jest teraz.</item>
+    </string-array>
+    <string-array name="hints_60">
+        <item>Piłka, siatka…</item>
+        <item>Wrzuć piłkę do zera.</item>
+    </string-array>
+    <string-array name="hints_61">
+        <item>To do ciebie.</item>
+        <item>Przyłóż telefon do ucha.</item>
+    </string-array>
+    <string-array name="hints_62">
+        <item>Przycisk jest w wodzie. Na pewno?</item>
+        <item>To tylko odbicie: naciśnij wyżej, tam gdzie powinien być.</item>
+    </string-array>
+    <string-array name="hints_63">
+        <item>Zajrzyj w rogi.</item>
+        <item>Pociągnij za odstający róg i odklej kartkę.</item>
+    </string-array>
+    <string-array name="hints_65">
+        <item>Twój palec to nie strzałka.</item>
+        <item>Przesuwaj, by ruszać strzałką, dotknij, by kliknąć.</item>
+    </string-array>
+    <string-array name="hints_69">
+        <item>Nic tu nie widać.</item>
+        <item>Włącz latarkę w telefonie.</item>
+    </string-array>
+    <string-array name="hints_71">
+        <item>Czy to na pewno właściwy numer?</item>
+        <item>Zamień cyfry miejscami. To, czego jeszcze brakuje, jest tam na górze.</item>
+    </string-array>
+    <string-array name="hints_72">
+        <item>Nie daj się zobaczyć.</item>
+        <item>Idź, gdy oko jest zamknięte, stań, gdy tylko się otworzy.</item>
+    </string-array>
+    <string-array name="hints_81">
+        <item>Na pewno dobrą stroną?</item>
+        <item>Odwróć i spróbuj znowu. A potem jeszcze raz.</item>
+    </string-array>
+    <string-array name="hints_85">
+        <item>Zero nic nie jest warte. No, zależy gdzie.</item>
+        <item>Postaw oba zera na prawo od 1.</item>
+    </string-array>
+    <string-array name="hints_91">
+        <item>Im mocniej ciągniesz, tym bardziej się zaciska.</item>
+        <item>Pociągnij za koniec, nie za pętlę.</item>
+    </string-array>
+    <string-array name="hints_97">
+        <item>Kota się nie przestawia.</item>
+        <item>Poruszaj palcem trochę dalej: przyjdzie na niego zapolować.</item>
+    </string-array>
+    <string-array name="hints_39">
+        <item>Zwija się sama.</item>
+        <item>Wciśnij hamulec, a potem wyciągnij taśmę do końca.</item>
+    </string-array>
+    <string-array name="hints_40">
+        <item>Ta druga zawsze idzie szybciej.</item>
+        <item>Popchnij dolną kolejkę.</item>
+    </string-array>
+    <string-array name="hints_45">
+        <item>Wystarczy jeden palec, jeśli go nie oderwiesz.</item>
+        <item>Przesuń palcem po całej klawiaturze, jednym ruchem.</item>
+    </string-array>
+    <string-array name="hints_47">
+        <item>Zwróć uwagę też na sąsiadów.</item>
+        <item>Dotknij pola, które pulsuje.</item>
+    </string-array>
+    <string-array name="hints_48">
+        <item>Coś jest pod spodem.</item>
+        <item>Zdrapuj palcem, od końca do końca.</item>
+    </string-array>
+    <string-array name="hints_49">
+        <item>Niezbyt mocne to hasło.</item>
+        <item>Dłuższe, z literami, cyframi i znakami.</item>
+    </string-array>
+    <string-array name="hints_51">
+        <item>Gdzie się podział pasek?</item>
+        <item>Narysuj go, od kropki do kropki, bez odrywania palca.</item>
+    </string-array>
+    <string-array name="hints_55">
+        <item>Nabierz dystansu.</item>
+        <item>Zsuń dwa palce na ekranie, jak na mapie.</item>
+    </string-array>
+    <string-array name="hints_56">
+        <item>Poczekaj, aż się uspokoi.</item>
+        <item>Trzymaj wciśnięte i puść, gdy nic już nie strzela.</item>
+    </string-array>
+    <string-array name="hints_57">
+        <item>Nie lubi pośpiechu.</item>
+        <item>Przeciągaj go bardzo powoli.</item>
+    </string-array>
+    <string-array name="hints_59">
+        <item>Boją się twojego palca.</item>
+        <item>Zagoń je do zagrody, nie dotykając ich.</item>
+    </string-array>
+    <string-array name="hints_64">
+        <item>To długo trwa. Co zwykle wtedy robisz?</item>
+        <item>Szybko dotknij dwa razy prawej strony ekranu.</item>
+    </string-array>
+    <string-array name="hints_66">
+        <item>Kostka ma sześć ścian. Twój telefon też.</item>
+        <item>Obróć go na każdy bok, nawet ekranem do ziemi.</item>
+    </string-array>
+    <string-array name="hints_67">
+        <item>Powoli boli jeszcze bardziej.</item>
+        <item>Zerwij go jednym ruchem.</item>
+    </string-array>
+    <string-array name="hints_68">
+        <item>Został jeszcze jeden.</item>
+        <item>Spójrz na liczbę: kryje się w niej bąbelek.</item>
+    </string-array>
+    <string-array name="hints_70">
+        <item>Właśnie tego klocka było ci trzeba.</item>
+        <item>Dotknij go, by stanął, a potem wsuń go do pustej kolumny.</item>
+    </string-array>
+    <string-array name="hints_73">
+        <item>Grasz za dobrze.</item>
+        <item>Myl się celowo: ciągle ten sam przycisk.</item>
+    </string-array>
+    <string-array name="hints_74">
+        <item>Wyżej coś jest.</item>
+        <item>Unieś telefon ku sufitowi i naciśnij przycisk.</item>
+    </string-array>
+    <string-array name="hints_75">
+        <item>Koniec? Na pewno wszystkie paski są pełne?</item>
+        <item>Dotknij paska, który nie jest pełny.</item>
+    </string-array>
+    <string-array name="hints_76">
+        <item>Szukasz kodu. A czy w ogóle jest?</item>
+        <item>Nie jest zamknięta: pociągnij pałąk do góry.</item>
+    </string-array>
+    <string-array name="hints_77">
+        <item>Jest tu przycisk. Nie widać go.</item>
+        <item>Wódź palcem: im szybciej bije, tym jest bliżej.</item>
+    </string-array>
+    <string-array name="hints_78">
+        <item>Zacina się. Jak każdy.</item>
+        <item>Cofnij trochę i jedź dalej.</item>
+    </string-array>
+    <string-array name="hints_79">
+        <item>Jest rozciągliwy.</item>
+        <item>Pociągnij pasek w dół, jak najdalej, i puść.</item>
+    </string-array>
+    <string-array name="hints_80">
+        <item>Spójrz pod innym kątem.</item>
+        <item>Delikatnie przechylaj telefon, aż kawałki się zrównają.</item>
+    </string-array>
+    <string-array name="hints_82">
+        <item>Sam do ciebie nie przyjdzie.</item>
+        <item>Przyciągaj drogę do siebie, raz za razem: to ty się poruszasz.</item>
+    </string-array>
+    <string-array name="hints_83">
+        <item>Przycisku nie ma w grze.</item>
+        <item>Przytrzymaj ikonę gry na ekranie głównym.</item>
+    </string-array>
+    <string-array name="hints_84">
+        <item>Prosić o pomoc to żaden wstyd.</item>
+        <item>Jeszcze! Naciśnij „?” jeszcze raz.</item>
+    </string-array>
+    <string-array name="hints_86">
+        <item>W środku jest więcej.</item>
+        <item>Odwróć telefon do góry nogami i postukaj w niego.</item>
+    </string-array>
+    <string-array name="hints_87">
+        <item>Pełny, ale cieniutki.</item>
+        <item>Pociągnij pasek w dół, aż wypełni ekran.</item>
+    </string-array>
+    <string-array name="hints_88">
+        <item>W tym tempie dotrzesz tam jutro.</item>
+        <item>Połóż 8 na boku, a potem naciśnij.</item>
+    </string-array>
+    <string-array name="hints_89">
+        <item>Słuchaj dłońmi.</item>
+        <item>Obracaj telefon jak kierownicę. Gdy kliknie, zmień kierunek.</item>
+    </string-array>
+    <string-array name="hints_90">
+        <item>Tędy nie przejdzie. A z drugiej strony?</item>
+        <item>Przesuń w lewo.</item>
+    </string-array>
+    <string-array name="hints_92">
+        <item>Nigdy nie zwalnia.</item>
+        <item>Licz w myślach: z tyłu zajmuje mu to tyle samo co z przodu.</item>
+    </string-array>
+    <string-array name="hints_93">
+        <item>Ktoś tu był przed tobą. Złap światło.</item>
+        <item>Przechyl telefon: pojawi się ślad palca. Przejedź po nim jednym ruchem.</item>
+    </string-array>
+    <string-array name="hints_94">
+        <item>Światło nie pokazuje wszystkiego.</item>
+        <item>Zgaś je, a potem dotknij tego, co świeci.</item>
+    </string-array>
+    <string-array name="hints_95">
+        <item>Nic nie wychodzi? Spójrz na drugi koniec.</item>
+        <item>Zdejmij nakrętkę, a potem wyciskaj od samego końca tubki aż do otworu.</item>
+    </string-array>
+    <string-array name="hints_96">
+        <item>To, co zostaje, liczy się bardziej niż to, co wlewasz.</item>
+        <item>Napełnij małą szklankę. Resztę z dużej wlej do paska.</item>
+    </string-array>
+    <string-array name="hints_98">
+        <item>Jest już wciśnięty.</item>
+        <item>Pociągnij przycisk w górę, a potem naciśnij.</item>
+    </string-array>
+    <string-array name="hints_99">
+        <item>Utknął. Znasz to skądinąd.</item>
+        <item>A może wyjść i wrócić?</item>
+    </string-array>
+    <string-array name="hints_100">
+        <item>Wszystko już umiesz.</item>
+        <item>Powtórz dawny ruch.</item>
+    </string-array>
+</resources>

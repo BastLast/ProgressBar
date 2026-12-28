@@ -1,0 +1,420 @@
+import XCTest
+
+/// Real fingers on the real game. The points are those of its canvas, as the levels are drawn on it.
+class Player: XCTestCase {
+    let app = XCUIApplication()
+    private var zoom: CGFloat = 1, corner = CGPoint.zero
+    var W: CGFloat = 0, H: CGFloat = 0
+    var barY: CGFloat { (H * 0.428).rounded() }
+    var below: CGFloat { barY + (H - barY) / 2 }
+    var barLeft: CGFloat { W * 0.07 }
+    var barWidth: CGFloat { W * 0.86 }
+
+    override func setUp() { continueAfterFailure = false }
+
+    func launch(_ arguments: String...) {
+        app.launchArguments = ["-clean", "YES", "-AppleLanguages", "(en)"] + arguments
+        start()
+    }
+
+    private func start() {
+        app.launch()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 20))
+        let size = app.windows.firstMatch.frame.size
+        zoom = min(size.width / 760, size.height / 400)
+        W = min(920, size.width / zoom)
+        H = min(570, size.height / zoom)
+        corner = CGPoint(x: (size.width - W * zoom) / 2, y: (size.height - H * zoom) / 2)
+    }
+
+    func open(_ birth: Int, _ arguments: String...) {
+        app.launchArguments = ["-clean", "YES", "-AppleLanguages", "(en)", "-birth", String(birth)] + arguments
+        start()
+        XCTAssertTrue(app.otherElements["bar"].waitForExistence(timeout: 20) || number.exists || app.otherElements["weight"].exists)
+    }
+
+    var number: XCUIElement { app.staticTexts["number"] }
+
+    /// Nothing else is won: the first level comes next, or the second one after it.
+    func assertWon(_ birth: Int, within seconds: Double = 8) {
+        let next = NSPredicate(format: "label == %@", birth == 1 ? "2" : "1")
+        let won = expectation(for: next, evaluatedWith: number)
+        XCTAssertEqual(XCTWaiter.wait(for: [won], timeout: seconds), .completed, "\(birth) is not won")
+    }
+
+    func at(_ x: CGFloat, _ y: CGFloat) -> XCUICoordinate {
+        app.windows.firstMatch.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: corner.x + x * zoom, dy: corner.y + y * zoom))
+    }
+
+    func drag(_ x: CGFloat, _ y: CGFloat, _ toX: CGFloat, _ toY: CGFloat, hold: Double = 0) {
+        at(x, y).press(forDuration: 0.05, thenDragTo: at(toX, toY), withVelocity: .default, thenHoldForDuration: hold)
+    }
+}
+
+final class FirstTouchTests: Player {
+    func test1() { open(1); for _ in 0..<5 { app.buttons["key"].tap() }; assertWon(1) }
+    func test2() { open(2); for turn in 0..<8 { app.buttons[turn % 2 == 0 ? "left" : "right"].tap() }; assertWon(2) }
+    func test4() { open(4); for _ in 0..<5 { drag(W * 0.3, H * 0.8, W * 0.6, H * 0.8) }; assertWon(4) }
+    func test8() { open(8); drag(W / 2 - 160, below, W / 2 - 160 + 256, below, hold: 0.3); assertWon(8) }
+    func test12() { open(12); app.buttons["key"].press(forDuration: 4); assertWon(12) }
+    func test19() { open(19); for _ in 0..<5 { at(W / 2, barY / 2).tap() }; assertWon(19) }
+    func test21() { open(21); for _ in 0..<5 { drag(W * 0.2, H * 0.7, W * 0.8, H * 0.7) }; assertWon(21) }
+    func test22() { open(22); app.windows.firstMatch.pinch(withScale: 4, velocity: 3); assertWon(22) }
+    func test33() { open(33); for _ in 0..<5 { drag(4, H / 2, W * 0.4, H / 2) }; assertWon(33) }
+    func test34() { open(34); drag(barLeft + barWidth - 2, barY, barLeft - 10, barY, hold: 0.2); assertWon(34) }
+    func test42() {
+        open(42)
+        drag(W / 2, 4, W / 2, H * 0.7)
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.lifetime = .keepAlways
+        add(shot)
+        assertWon(42)
+    }
+}
+
+final class ObjectTests: Player {
+    func test37() { open(37); drag(W / 2, below, W / 2 + 10, barY); assertWon(37) }
+    func test43() { open(43); drag(barLeft + barWidth * 0.63, barY - 60, barLeft + barWidth * 0.63, barY + 70); assertWon(43) }
+    func test44() { open(44); drag(W / 2 - barWidth / 2 + 70, barY + 30, W - 90, barY - 60); assertWon(44, within: 12) }
+    func test52() {
+        open(52)
+        app.buttons["digit0"].tap()
+        sleep(2)
+        XCTAssertNotEqual(number.label, "1")
+        for _ in 0..<4 { app.buttons["digit0"].tap() }
+        for _ in 0..<4 { app.buttons["digit1"].tap() }
+        assertWon(52)
+    }
+    func test53() { open(53); drag(W / 2, H / 2, W / 2, H / 2 - 110); assertWon(53, within: 15) }
+    func test62() {
+        open(62)
+        for (x, y) in [(0.24, 54), (0.14, 100), (0.33, 76)] as [(CGFloat, CGFloat)] { at(W * x, barY - y).tap(); usleep(500_000) }
+        assertWon(62)
+    }
+    func test63() { open(63); drag(W - 45, H - 35, W * 0.25, H * 0.25); assertWon(63) }
+    func test71() { open(71); sleep(2); drag(W / 2 - 33, barY / 2, W / 2 + 45, barY / 2); sleep(1); drag(W / 2 + 33, barY / 2, W / 2 + 120, barY); assertWon(71) }
+    func test73() { open(73); for _ in 0..<6 { app.buttons["left"].tap() }; assertWon(73) }
+    func test76() {
+        open(76)
+        for turn in 0..<8 { app.buttons["digit\(turn % 4)"].tap() }
+        XCTAssertNotEqual(number.label, "1")
+        drag(W / 2, H * 0.26 + 30, W / 2, H * 0.26 - 70)
+        assertWon(76)
+    }
+    func test81() {
+        open(81)
+        let y = barY + 46, x = barLeft + 113
+        func push() { drag(x, y, W * 0.52, y); sleep(1) }
+        push(); at(x, y).tap(); usleep(400_000); push(); at(x, y).tap(); usleep(400_000); push()
+        assertWon(81)
+    }
+    func test85() {
+        open(85)
+        drag(W * 0.24, H - 76, W / 2 + 150, barY + 34)
+        drag(W * 0.76, H - 76, W / 2 + 150, barY + 34)
+        assertWon(85)
+    }
+    func test90() { open(90); drag(W * 0.7, H * 0.9, W * 0.3, H * 0.9); assertWon(90) }
+    func test91() { open(91); drag(W / 2 + 210, barY + 150, W / 2 + 290, H - 20); assertWon(91) }
+}
+
+/// The phone held as the debug source of motion says.
+final class PhoneTests: Player {
+    private func play(_ birth: Int, _ gesture: String, _ seconds: Double = 15) { open(birth, "-gesture", gesture); assertWon(birth, within: seconds) }
+
+    func test11() { play(11, "stand") }
+    func test18() { play(18, "shake") }
+    func test23() { play(23, "north") }
+    func test25() { play(25, "spin") }
+    func test27() { play(27, "face") }
+    func test28() { play(28, "flat") }
+    func test36() { play(36, "drop") }
+    func test38() { play(38, "knock", 20) }
+    func test46() { play(46, "rock", 20) }
+    func test50() { play(50, "upside") }
+    func test54() { play(54, "steer", 40) }
+    func test61() { play(61, "ear") }
+}
+
+/// Left in the middle of a level, in every way there is, then found again on its side.
+final class ReturnTests: Player {
+    override func setUpWithError() throws { try XCTSkipIf(UIDevice.current.userInterfaceIdiom == .pad) }
+
+    private let system = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+
+    private func assertOnItsSide(_ way: String) {
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10), way)
+        sleep(2)
+        let picture = XCUIScreen.main.screenshot(), screen = picture.image.size
+        let kept = XCTAttachment(screenshot: picture)
+        kept.name = way
+        kept.lifetime = .keepAlways
+        add(kept)
+        XCTAssertGreaterThan(screen.width, screen.height, way)
+    }
+
+    func testFromAnotherApp() {
+        open(14)
+        let other = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
+        other.launch()
+        XCTAssertTrue(other.wait(for: .runningForeground, timeout: 10))
+        sleep(1)
+        app.activate()
+        assertOnItsSide("another app")
+    }
+
+    func testFromTheHomeScreen() {
+        open(14)
+        XCUIDevice.shared.press(.home)
+        sleep(2)
+        app.activate()
+        assertOnItsSide("home screen")
+    }
+
+    /// The game is only covered, and never goes to the background.
+    func testFromTheControlCentre() {
+        open(14)
+        let edge = system.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.01))
+        edge.press(forDuration: 0.05, thenDragTo: system.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.7)))
+        sleep(2)
+        system.coordinate(withNormalizedOffset: CGVector(dx: 0.05, dy: 0.95)).tap()
+        sleep(1)
+        app.activate()
+        assertOnItsSide("control centre")
+    }
+
+    func testFromTheAppSwitcher() {
+        open(14)
+        let low = system.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.995))
+        for _ in 0..<2 { low.press(forDuration: 0.1, thenDragTo: system.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)), withVelocity: .slow, thenHoldForDuration: 1) }
+        sleep(1)
+        system.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        sleep(1)
+        app.activate()
+        assertOnItsSide("app switcher")
+    }
+
+    /// Asleep in the hand of the player: the screen of a locked iPhone stands upright.
+    func testFromTheLockScreen() {
+        open(14)
+        let press = NSSelectorFromString("pressLockButton")
+        XCUIDevice.shared.perform(press)
+        sleep(3)
+        XCUIDevice.shared.press(.home)
+        sleep(1)
+        system.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.98)).press(forDuration: 0.05, thenDragTo: system.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.2)))
+        sleep(2)
+        app.activate()
+        assertOnItsSide("lock screen")
+    }
+
+    /// Whichever level follows, once back.
+    func testTheNextLevelToo() {
+        open(1)
+        XCUIDevice.shared.press(.home)
+        sleep(1)
+        app.activate()
+        sleep(2)
+        for _ in 0..<5 { app.buttons["key"].tap() }
+        assertOnItsSide("next level")
+    }
+}
+
+/// An iPad held upright, whose system no longer keeps the game on its side.
+final class UprightTests: Player {
+    override func setUpWithError() throws {
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad)
+        XCUIDevice.shared.orientation = .portrait
+    }
+
+    override func tearDown() { XCUIDevice.shared.orientation = .landscapeLeft }
+
+    private func snap(_ name: String) {
+        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        shot.name = name
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+
+    func test37() { open(37); snap("37"); drag(W / 2, below, W / 2 + 10, barY); assertWon(37) }
+    func test33() { open(33); snap("33"); for _ in 0..<5 { drag(4, H / 2, W * 0.4, H / 2) }; assertWon(33) }
+    func test90() { open(90); snap("90"); drag(W * 0.7, H * 0.9, W * 0.3, H * 0.9); assertWon(90) }
+
+    /// From the edge of the screen itself, well above the level.
+    func test42() {
+        open(42)
+        let window = app.windows.firstMatch
+        window.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.004)).press(forDuration: 0.05, thenDragTo: window.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)))
+        assertWon(42)
+    }
+
+    func testTheMenu() { launch(); XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 10)); sleep(1); snap("menu") }
+}
+
+final class SystemTests: Player {
+    func test29() {
+        open(29)
+        sleep(1)
+        XCUIDevice.shared.press(.home)
+        sleep(7)
+        app.activate()
+        assertWon(29)
+    }
+
+    func test31() {
+        open(31)
+        let piece = app.textViews["piece"], frame = app.textFields["frame"]
+        piece.doubleTap()
+        let copy = app.menuItems["Copy"]
+        XCTAssertTrue(copy.waitForExistence(timeout: 5))
+        copy.tap()
+        frame.tap()
+        for _ in 0..<4 where number.label != "1" {
+            let paste = app.menuItems["Paste"]
+            if !paste.waitForExistence(timeout: 1) { frame.tap() }
+            if !paste.waitForExistence(timeout: 2) { frame.press(forDuration: 1.2) }
+            XCTAssertTrue(paste.waitForExistence(timeout: 5))
+            paste.tap()
+        }
+        assertWon(31)
+    }
+
+    func testFromTheMenuToTheSecondLevelAndBack() {
+        launch()
+        XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 10))
+        app.buttons["play"].tap()
+        for _ in 0..<5 { app.buttons["key"].tap() }
+        assertWon(1)
+        app.buttons["back"].tap()
+        XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 5))
+        app.terminate()
+        app.launchArguments = ["-AppleLanguages", "(en)"]
+        app.launch()
+        XCTAssertTrue(app.buttons["levels"].waitForExistence(timeout: 10))
+        app.buttons["levels"].tap()
+        XCTAssertTrue(app.buttons["level2"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["level2"].isEnabled)
+        XCTAssertFalse(app.buttons["level3"].isEnabled)
+        app.buttons["back"].tap()
+        XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 5))
+    }
+
+    func testTheSecretCodeAndTheLooks() {
+        launch()
+        app.buttons["settings"].firstMatch.tap()
+        XCTAssertEqual(app.staticTexts["tokens"].label, "Tokens: 1")
+        app.buttons["code"].tap()
+        let field = app.textFields["field"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.typeText("FZBYE ifea\n")
+        app.buttons["ok"].tap()
+        XCTAssertEqual(app.staticTexts["tokens"].label, "Tokens: 2")
+        app.buttons["look_full"].tap()
+        XCTAssertTrue(app.buttons["look_full"].isSelected)
+    }
+
+    /// Without an account, the simulator never connects: the game says so, or Apple offers to sign in.
+    func testGameCenterIsOfferedInTheMenu() {
+        launch()
+        let cup = app.buttons["cup"]
+        XCTAssertTrue(cup.waitForExistence(timeout: 10))
+        XCTAssertTrue(cup.label.contains("0/19"))
+        cup.tap()
+        // Never silence: either the sign-in of Apple, which is another process, or the words of the game
+        let words = app.staticTexts["Game Center did not connect"]
+        let isAnswered = words.waitForExistence(timeout: 12)
+        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        shot.lifetime = .keepAlways
+        add(shot)
+        XCTAssertTrue(isAnswered || !cup.isHittable)
+    }
+
+    func testPassingOverALevel() {
+        open(1, "-clues", "1")
+        app.buttons["skip"].tap()
+        app.buttons["leave"].tap()
+        assertWon(1)
+    }
+}
+
+/// The last forty: the gestures a simulated hand cannot vouch for.
+final class LaterTests: Player {
+    /// At one go: the first key goes out if the last one takes too long to come.
+    func test45() {
+        open(45)
+        sleep(1)
+        at(W * 0.2, below).press(forDuration: 0.05, thenDragTo: at(W * 0.8, below), withVelocity: .fast, thenHoldForDuration: 0)
+        assertWon(45)
+    }
+
+    func test78() {
+        open(78)
+        let y = barY + 42, thread = [barLeft + barWidth * 0.47, barLeft + barWidth * 0.8]
+        drag(barLeft + barWidth * 0.03, y, thread[0] + 20, y)
+        drag(thread[0], y, thread[0] - 90, y)
+        drag(thread[0] - 90, y, thread[1] + 20, y)
+        drag(thread[1], y, thread[1] - 90, y)
+        drag(thread[1] - 90, y, barLeft + barWidth, y)
+        assertWon(78)
+    }
+    func test55() { open(55); sleep(3); app.windows.firstMatch.pinch(withScale: 0.1, velocity: -3); assertWon(55) }
+    func test64() { open(64); for _ in 0..<12 { at(W * 0.8, below).doubleTap() }; assertWon(64) }
+    func test79() { open(79); sleep(1); drag(W / 2, barY, W / 2 + 20, barY + 150, hold: 0.2); assertWon(79) }
+    func test84() {
+        open(84)
+        for _ in 0..<5 { app.buttons["help"].firstMatch.tap() }
+        assertWon(84)
+    }
+    func test87() { open(87); sleep(1); drag(W / 2, barY, W / 2, H - 20); assertWon(87) }
+    func test101() {
+        open(101)
+        let top = barY + 34, wide = barWidth / 2 - 14, high = H - 24 - top
+        drag(W * 0.3, top + 20, 20, H - 10)
+        drag(20, H - 10, 20, H - 10)
+        // The corner is where the wall stops the ball
+        at(W / 2 - 14 - wide + 20, H - 44).press(forDuration: 0.05, thenDragTo: at(W / 2 - 14 - wide * 0.6, top + high * 0.42), withVelocity: .slow, thenHoldForDuration: 0.3)
+        assertWon(101)
+    }
+    func test102() {
+        open(102)
+        at(W / 2, barY + 72).press(forDuration: 0.05, thenDragTo: at(W / 2 + 40, barY + 72), withVelocity: .slow, thenHoldForDuration: 0.8)
+        assertWon(102)
+    }
+
+    func test99() {
+        open(99)
+        sleep(5)
+        XCTAssertEqual(number.label, "99")
+        XCUIDevice.shared.press(.home)
+        sleep(1)
+        app.activate()
+        assertWon(99)
+    }
+
+    private func pressTheIcon() {
+        let home = XCUIApplication(bundleIdentifier: "com.apple.springboard"), icons = home.icons.matching(identifier: "ProgressBar")
+        XCUIDevice.shared.press(.home)
+        sleep(2)
+        // The library of the phone has it too, out of sight
+        for page in 0..<2 where !icons.allElementsBoundByIndex.contains(where: \.isHittable) { page == 0 ? home.swipeLeft() : home.swipeRight() }
+        guard let icon = icons.allElementsBoundByIndex.first(where: \.isHittable) else { return XCTFail("no icon") }
+        icon.press(forDuration: 1.3)
+        let button = home.buttons["100 %"].firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout: 5))
+        button.tap()
+    }
+
+    func test83() {
+        open(83)
+        pressTheIcon()
+        assertWon(83)
+    }
+
+    /// The phone may have closed the game meanwhile.
+    func test83FromAClosedGame() {
+        open(83)
+        app.terminate()
+        pressTheIcon()
+        assertWon(83, within: 15)
+    }
+}

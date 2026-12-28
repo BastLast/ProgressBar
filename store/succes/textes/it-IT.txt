@@ -1,0 +1,19 @@
+Prima goccia | Vinci un livello.
+Una bella manciata | Vinci 5 livelli.
+Si sale | Vinci 10 livelli.
+Una spintarella | Leggi un indizio.
+Cambio d’abito | Vinci un livello in ognuno dei tre stili del gioco.
+Un quarto pieno | Vinci 25 livelli.
+Mezza piena | Vinci 50 livelli.
+Piena fino all’orlo | Vinci tutti i livelli che il tuo telefono può giocare.
+Senza rete | Vinci 10 livelli diversi di fila senza leggere indizi.
+Sul filo | Vinci 25 livelli diversi di fila senza leggere indizi.
+Contro il tempo | Vinci 10 livelli diversi in dieci minuti.
+Testa dura | Vinci un livello dopo averci passato dieci minuti.
+La rivincita | Torna a vincere un livello che avevi lasciato.
+Sbagliando si impara | Sbaglia 100 volte.
+Per il gusto di farlo | Rivinci 10 livelli già vinti.
+Sangue freddo | Il pulsante era invitante.
+Mano ferma | Bastava un solo gesto.
+Ron ron | Non serviva a niente. È stato gentile.
+In buona compagnia | Alla fine è servito.

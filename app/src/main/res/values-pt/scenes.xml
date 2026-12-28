@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
+<resources>
+    <string name="scene37">Uma barra grossa com um buraco; o botão embaixo tem o tamanho do buraco</string>
+    <string name="scene38">Uma porta fechada; alguém bate três vezes</string>
+    <string name="scene39">Uma trena em seu estojo, com um botão em cima</string>
+    <string name="scene40">Duas barras, uma embaixo da outra, cada uma com seu botão; a de baixo é cinza</string>
+    <string name="scene41">A barra se enche sozinha, mas vaza por um buraco</string>
+    <string name="scene42">Um tracejado no lugar da barra, e uma tela com uma seta que desce da borda de cima</string>
+    <string name="scene43">Uma barra grossa que para de encher, e uma tesoura</string>
+    <string name="scene44">O número está na ponta esquerda da barra, que se inclina como uma gangorra</string>
+    <string name="scene45">Sete teclas de piano; uma onda passa por elas da esquerda para a direita</string>
+    <string name="scene46">O número tem olhos sonolentos, acima de um berço que balança devagar</string>
+    <string name="scene47">A barra é feita de cinco quadrados: os três do meio estão cheios, os dois das pontas estão vazios</string>
+    <string name="scene48">Uma camada cobre tudo; um canto raspado deixa ver a ponta de uma barra</string>
+    <string name="scene49">Um cadeado, e um campo para escrever uma senha</string>
+    <string name="scene50">Uma ampulheta com toda a areia embaixo</string>
+    <string name="scene51">Nenhuma barra, só dois pontos onde ela deveria começar e terminar; o primeiro pulsa</string>
+    <string name="scene53">Está chovendo, e um guarda-chuva aberto cobre a barra</string>
+    <string name="scene54">Uma bolinha que rola, e um anel que pulsa em volta de um buraco na borda da tela</string>
+    <string name="scene55">O nível é visto de perto demais: a parte de baixo dos algarismos e um pedaço da barra, enormes</string>
+    <string name="scene56">Uma frigideira com nove grãos de milho</string>
+    <string name="scene57">Um caracol no começo da barra</string>
+    <string name="scene58">Um relógio de ponteiros</string>
+    <string name="scene59">Três bolinhas que fogem do dedo, e um cercado aberto à direita</string>
+    <string name="scene60">Uma bola em cima da barra, e uma rede embaixo do zero</string>
+    <string name="scene61">Um telefone tocando</string>
+    <string name="scene62">Um lago sob a barra: o número e um botão se refletem nele</string>
+    <string name="scene63">O nível inteiro está impresso em uma folha, com um canto levantado</string>
+    <string name="scene64">Um vídeo em reprodução: um botão de pausa, e um tempo que vai até 1:40</string>
+    <string name="scene65">Uma seta de mouse de computador, e um botão</string>
+    <string name="scene66">Um dado desdobrado em seis faces, e um celular com pontos de dado que gira como o seu</string>
+    <string name="scene67">Um curativo colado na barra, com um canto se soltando</string>
+    <string name="scene68">Uma folha de dezenove bolhas para estourar, e um número cujas voltas brilham como elas</string>
+    <string name="scene69">Escuridão, e o contorno de uma lanterna</string>
+    <string name="scene70">Quatro fileiras de tijolos com uma coluna vazia, e uma peça comprida deitada acima delas</string>
+    <string name="scene71">Um número de dois algarismos e uma barra cheia na mesma medida</string>
+    <string name="scene72">Uma bolinha no começo da barra, e um olho que a observa</string>
+    <string name="scene74">Uma parede que se move com o celular, e uma seta apontando para o que não se vê</string>
+    <string name="scene75">Parece o fim do jogo, mas uma das barrinhas não está cheia</string>
+    <string name="scene76">Um cadeado grande de quatro algarismos</string>
+    <string name="scene77">Nada embaixo da barra, que bate uma vez como um coração</string>
+    <string name="scene78">Um zíper aberto no lugar da barra, com o cursor na ponta esquerda</string>
+    <string name="scene79">Uma barra que vibra como uma corda</string>
+    <string name="scene80">Seis pedaços de barra flutuando em profundidades diferentes</string>
+    <string name="scene81">Um pen drive diante da entrada</string>
+    <string name="scene82">Uma estrada ladeada de árvores até o horizonte, uma barra minúscula lá no fim, e faixas largas em primeiro plano</string>
+    <string name="scene83">O ícone do jogo, e um dedo que o mantém pressionado</string>
+    <string name="scene85">1 por cento, e dois zeros grandes</string>
+    <string name="scene86">Um cofrinho de porquinho sob a barra, com uma moeda meio para fora da fenda nas costas</string>
+    <string name="scene87">Uma barra cheia, bem fina, que incha de vez em quando</string>
+    <string name="scene88">Um contador que vai até um milhão, e um botão: mais 8. O 8 se inclina de vez em quando</string>
+    <string name="scene89">Um cofre com seu disco; uma seta mostra para que lado girar</string>
+    <string name="scene90">Uma bolinha em um trilho sem pontas; uma parede a separa de um buraco, à sua direita</string>
+    <string name="scene91">Um cadarço amarrado em laço</string>
+    <string name="scene92">A barra se enche em ritmo constante, depois passa por trás de uma parede que esconde sua segunda metade</string>
+    <string name="scene93">Nove pontos em uma tela não muito limpa</string>
+    <string name="scene94">Um cômodo claro com um interruptor, e uma estrela de plástico pálido na parede</string>
+    <string name="scene95">Um tubo de pasta de dente cheio, deitado, com a tampa</string>
+    <string name="scene96">Um copo cheio de cinco partes, um copo vazio de três, e uma barra de duas</string>
+    <string name="scene97">Um gato dormindo sobre a barra</string>
+    <string name="scene98">Um botão já apertado, preso no seu encaixe</string>
+    <string name="scene99">99 por cento, e uma roda que gira sem parar</string>
+    <string name="scene100">Uma barra em dez pedaços e, embaixo, um pequeno desenho de um nível anterior</string>
+    <!-- The shortcut on the icon of the game, on the home screen -->
+    <string name="level83_shortcut">100%</string>
+</resources>

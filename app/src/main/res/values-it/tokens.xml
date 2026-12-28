@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Passing over a level, and starting over -->
+<resources>
+    <string name="more_help">Un altro indizio ›</string>
+    <string name="skip_for_a_token">Saltare questo livello per un gettone?\nGettoni rimasti: %1$d</string>
+    <string name="skip_for_free">Saltare questo livello? Offre la casa.</string>
+    <string name="skip_yes">Salta</string>
+    <string name="keep_searching">Continuo a cercare</string>
+    <string name="no_token">Gettoni finiti! Torna a vincere un livello saltato: ti restituirà il suo.</string>
+    <string name="stuck">Ehi, bloccato?</string>
+    <string name="tokens">Gettoni: %1$d</string>
+    <string name="code">Un codice?</string>
+    <string name="code_good">Un gettone in più!</string>
+    <string name="code_used">Già usato</string>
+    <string name="start_over_title">Abbiamo rivoluzionato tutto</string>
+    <string name="start_over">Livelli nuovi ovunque, e quelli vecchi così cambiati che i tuoi progressi non volevano più dire nulla. Si riparte tutti da zero!\n\nPer farci perdonare, ecco un gettone in più per saltare un livello.</string>
+    <string name="start_over_go">Andiamo</string>
+    <string name="hint_sure">Un indizio? Di già?\nLa barra è un po’ delusa.</string>
+    <string name="hint_sure_again">Un altro?\nQuesto è quasi la risposta. La barra non lo dirà a nessuno.</string>
+    <string name="hint_yes">E va bene, dimmi</string>
+    <string name="code_crownicles">Eh sì, gran bel gioco!</string>
+</resources>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
+<resources>
+    <string name="scene37">Bar tebal dengan sebuah lubang; tombol di bawahnya seukuran lubang itu</string>
+    <string name="scene38">Pintu tertutup; seseorang mengetuk tiga kali</string>
+    <string name="scene39">Pita pengukur dalam wadahnya, dengan sebuah tombol di atasnya</string>
+    <string name="scene40">Dua bar, satu di bawah yang lain, masing-masing dengan tombolnya; yang di bawah berwarna abu-abu</string>
+    <string name="scene41">Bar terisi sendiri, tetapi bocor lewat sebuah lubang</string>
+    <string name="scene42">Garis putus-putus di tempat bar, dan layar dengan panah turun dari tepi atasnya</string>
+    <string name="scene43">Bar tebal yang berhenti terisi, dan sebuah gunting</string>
+    <string name="scene44">Angka berdiri di ujung kiri bar, yang miring seperti jungkat-jungkit</string>
+    <string name="scene45">Tujuh tuts piano; sebuah gelombang melewatinya dari kiri ke kanan</string>
+    <string name="scene46">Angka bermata mengantuk, di atas buaian yang berayun pelan</string>
+    <string name="scene47">Bar terdiri dari lima kotak: tiga di tengah penuh, dua di ujung kosong</string>
+    <string name="scene48">Sebuah lapisan menutupi semuanya; satu sudut yang tergores memperlihatkan ujung sebuah bar</string>
+    <string name="scene49">Gembok, dan kolom untuk menulis kata sandi</string>
+    <string name="scene50">Jam pasir dengan semua pasirnya di bawah</string>
+    <string name="scene51">Tidak ada bar, hanya dua titik di tempat bar seharusnya mulai dan berakhir; yang pertama berdenyut</string>
+    <string name="scene53">Hujan turun, dan payung terbuka menutupi bar</string>
+    <string name="scene54">Kelereng yang menggelinding, dan cincin berdenyut mengelilingi lubang di tepi layar</string>
+    <string name="scene55">Level terlihat dari jarak yang terlalu dekat: bagian bawah angka dan sepotong bar, sangat besar</string>
+    <string name="scene56">Wajan dengan sembilan butir jagung</string>
+    <string name="scene57">Siput di awal bar</string>
+    <string name="scene58">Jam dengan jarum</string>
+    <string name="scene59">Tiga kelereng yang lari dari jari, dan kandang yang terbuka di sisi kanan</string>
+    <string name="scene60">Bola di atas bar, dan jaring di bawah angka nol</string>
+    <string name="scene61">Telepon yang berdering</string>
+    <string name="scene62">Kolam di bawah bar: angka dan sebuah tombol terpantul di dalamnya</string>
+    <string name="scene63">Seluruh level tercetak di selembar kertas yang satu sudutnya terangkat</string>
+    <string name="scene64">Video yang sedang diputar: tombol jeda, dan waktu yang berjalan sampai 1:40</string>
+    <string name="scene65">Panah tetikus komputer, dan sebuah tombol</string>
+    <string name="scene66">Dadu yang dibuka menjadi enam sisi, dan ponsel bertitik dadu yang berputar seperti ponselmu</string>
+    <string name="scene67">Plester yang menempel di bar, satu sudutnya terlepas</string>
+    <string name="scene68">Selembar plastik dengan sembilan belas gelembung untuk dipecahkan, dan angka yang lingkarannya mengilap seperti gelembung itu</string>
+    <string name="scene69">Kegelapan, dan garis bentuk senter</string>
+    <string name="scene70">Empat baris bata dengan satu kolom kosong, dan sebuah balok panjang tergeletak di atasnya</string>
+    <string name="scene71">Angka dua digit, dan bar yang terisi sebanyak itu</string>
+    <string name="scene72">Kelereng di awal bar, dan mata yang mengawasinya</string>
+    <string name="scene74">Dinding yang bergerak bersama ponsel, dan panah ke arah yang tidak terlihat</string>
+    <string name="scene75">Tampak seperti akhir permainan, tetapi salah satu bar kecil belum penuh</string>
+    <string name="scene76">Gembok besar dengan empat digit</string>
+    <string name="scene77">Tidak ada apa-apa di bawah bar, yang berdetak sekali seperti jantung</string>
+    <string name="scene78">Ritsleting terbuka sebagai ganti bilah, dengan kepalanya di ujung kiri</string>
+    <string name="scene79">Bar yang bergetar seperti senar</string>
+    <string name="scene80">Enam potongan bar yang melayang di kedalaman berbeda</string>
+    <string name="scene81">Diska USB di depan colokannya</string>
+    <string name="scene82">Jalan yang diapit pepohonan sampai ke cakrawala, bar mungil di ujungnya, dan garis putus-putus lebar di latar depan</string>
+    <string name="scene83">Ikon permainan, dan jari yang menekannya lama</string>
+    <string name="scene85">1 persen, dan dua angka nol besar</string>
+    <string name="scene86">Celengan babi di bawah bilah, sekeping koin separuh keluar dari celah di punggungnya</string>
+    <string name="scene87">Bar penuh, sangat tipis, yang sesekali menggembung</string>
+    <string name="scene88">Penghitung yang naik sampai satu juta, dan sebuah tombol: tambah 8. Angka 8 sesekali miring</string>
+    <string name="scene89">Brankas dengan kenop putar; panah menunjukkan arah putarannya</string>
+    <string name="scene90">Kelereng di jalur tanpa ujung; dinding memisahkannya dari lubang di sebelah kanannya</string>
+    <string name="scene91">Tali sepatu yang diikat pita</string>
+    <string name="scene92">Bar terisi dengan laju tetap, lalu masuk ke balik dinding yang menyembunyikan paruh keduanya</string>
+    <string name="scene93">Sembilan titik di layar yang tidak begitu bersih</string>
+    <string name="scene94">Ruangan terang dengan sakelar lampu, dan bintang plastik pucat di dinding</string>
+    <string name="scene95">Tabung pasta gigi penuh yang tergeletak, dengan tutup terpasang</string>
+    <string name="scene96">Gelas penuh berisi lima bagian, gelas kosong untuk tiga bagian, dan bar untuk dua bagian</string>
+    <string name="scene97">Kucing yang tidur di atas bar</string>
+    <string name="scene98">Tombol yang sudah tertekan, tersangkut di rumahnya</string>
+    <string name="scene99">99 persen, dan roda yang terus berputar</string>
+    <string name="scene100">Bar dalam sepuluh potongan, dan di bawahnya gambar kecil dari level sebelumnya</string>
+    <!-- The shortcut on the icon of the game, on the home screen -->
+    <string name="level83_shortcut">100%</string>
+</resources>

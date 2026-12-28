@@ -1,56 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title">Progressbar</string>
-    <string name="play">Jouer</string>
-    <string name="levels">Niveaux</string>
-    <string name="explain">Tuto</string>
-    <string name="back">Retour</string>
-    <string name="rules">Remplissez la barre pour passer au niveau suivant. Elle se remplit chaque fois autrement : à vous de trouver comment, avec les doigts ou avec le téléphone.\n\nVous séchez ? Un « ? » apparaît au bout de 30 secondes.</string>
-    <string name="the_end">Bravo, toutes les barres sont pleines !\nMerci d\'avoir joué. D\'autres niveaux arriveront.</string>
-    <string name="play_again">Rejouer un niveau</string>
-    <string name="rate">Noter le jeu</string>
-    <string name="help">Un indice</string>
-    <string name="skip">Passer ce niveau ›</string>
-    <string name="slider">Un curseur</string>
-    <string name="plug">Une prise électrique</string>
-    <string name="swipe">Une bille dans sa glissière</string>
-    <string name="north">N</string>
-    <string name="south">S</string>
-    <string name="same_author">Du même créateur</string>
-    <string name="crownicles">Crownicles, un jeu d\'aventure médiéval</string>
-    <string name="crownicles_url">https://crownicles.com/</string>
+    <string name="play">Play</string>
+    <string name="levels">Levels</string>
+    <string name="explain">Info</string>
+    <string name="settings">Settings</string>
+    <string name="look">Style</string>
+    <string name="look_colour">A colour per level</string>
+    <string name="look_mono">Black and white</string>
+    <string name="look_full">Full colour</string>
+    <string name="sound">Sound</string>
+    <string name="back">Back</string>
+    <string name="rules">Fill the bar to reach the next level. It fills differently every time: it is up to you to find out how, with your fingers or with the phone.\n\nStuck? A “?” shows up in the end. It may judge you a little.</string>
+    <string name="the_end">Well done, every bar is full!\nThank you for playing. More levels will come.</string>
+    <string name="play_again">Play a level again</string>
+    <string name="rate">Rate the game</string>
+    <string name="ask_stars">One more bar to fill:\n★★★★★\nWill you give me 5 stars?</string>
+    <string name="help">A hint</string>
+    <string name="skip">Skip this level ›</string>
+    <string name="slider">A slider</string>
+    <string name="plug">A power plug</string>
+    <string name="swipe">A ball in its slide</string>
+    <string name="frame">A frame to fill</string>
+    <string name="same_author">From the same maker</string>
+    <string name="crownicles">Crownicles, a medieval adventure game</string>
+    <string name="crownicles_url">https://crownicles.com/en/</string>
 
     <!-- One per level, in their order -->
     <string-array name="hints">
-        <item>Le bouton, tout simplement.</item>
-        <item>Jamais deux fois de suite le même.</item>
-        <item>Patience : attendez que le bouton se rallume.</item>
-        <item>Faites glisser votre doigt vers la droite.</item>
-        <item>Plus vite !</item>
-        <item>La barre aime le noir.</item>
-        <item>Il faut tomber pile sur 100.</item>
-        <item>Le bout du curseur n\'est pas le bon endroit.</item>
-        <item>Attrapez-le.</item>
-        <item>Un coup à droite, un coup à gauche.</item>
-        <item>Redressez le téléphone.</item>
-        <item>Appuyez, et ne lâchez plus.</item>
-        <item>Un chiffre à la fois : la barre dit si vous chauffez.</item>
-        <item>Branchez-le, puis débranchez-le.</item>
-        <item>Une fois à droite, deux fois à gauche.</item>
-        <item>Il fait sombre, sur cet écran.</item>
-        <item>Les boutons sur le côté du téléphone.</item>
-        <item>Il tremble. Et vous ?</item>
-        <item>Il n\'y a pas de bouton. Vraiment ?</item>
-        <item>Et si vous ne faisiez rien ?</item>
-        <item>Passez la main au-dessus de l\'écran, plusieurs fois.</item>
-        <item>Étirez, avec deux doigts.</item>
-        <item>N comme nord.</item>
-        <item>Il faut deux mains.</item>
-        <item>Posez-le sur la table et faites-lui faire un tour.</item>
-        <item>Regardez, puis répétez.</item>
-        <item>Vu de l\'autre côté, ce nombre est à l\'endroit.</item>
-        <item>Posez-le bien à plat.</item>
-        <item>Laissez-le dormir un peu : éteignez l\'écran.</item>
-        <item>Prêt pour le décollage ? Regardez dans les réglages rapides.</item>
+        <item>Just the button.</item>
+        <item>Never the same one twice in a row.</item>
+        <item>Patience: wait for the button to light up again.</item>
+        <item>Slide your finger to the right.</item>
+        <item>Faster!</item>
+        <item>The bar likes the dark.</item>
+        <item>You have to land exactly on 100.</item>
+        <item>The end of the slider is not the right place.</item>
+        <item>Catch it.</item>
+        <item>Once to the right, once to the left.</item>
+        <item>Stand the phone up.</item>
+        <item>Press, and do not let go.</item>
+        <item>One digit at a time: the bar tells you when you are getting warmer.</item>
+        <item>Plug it in, then unplug it.</item>
+        <item>Once on the right, twice on the left.</item>
+        <item>This screen is rather dark.</item>
+        <item>The buttons on the side of the phone.</item>
+        <item>It is shaking. Are you?</item>
+        <item>There is no button. Or is there?</item>
+        <item>What if you did nothing?</item>
+        <item>Pass your hand over the screen, several times.</item>
+        <item>Stretch, with two fingers.</item>
+        <item>N is for north.</item>
+        <item>You need both hands.</item>
+        <item>Lay it on the table and spin it all the way round.</item>
+        <item>Watch, then repeat.</item>
+        <item>Seen from the other side, this number reads right.</item>
+        <item>Lay it perfectly flat.</item>
+        <item>Let it sleep for a while: turn the screen off.</item>
+        <item>Ready for take-off? Look in the quick settings.</item>
+        <item>Copy, paste.</item>
+        <item>The bar follows the seconds. Press when the minute strikes.</item>
+        <item>Go back, without fear.</item>
+        <item>Already full? It is lying. Push it back to the start.</item>
+        <item>Hold it in your hand, close your eyes, then repeat.</item>
+        <item>In the air, it weighs nothing. Tiny throws are enough, over a cushion.</item>
     </string-array>
 </resources>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="play">プレイ</string>
+    <string name="levels">レベル</string>
+    <string name="explain">説明</string>
+    <string name="settings">設定</string>
+    <string name="back">戻る</string>
+    <string name="help">ヒント</string>
+    <string name="skip">このレベルをとばす ›</string>
+    <string name="play_again">レベルをもう一度遊ぶ</string>
+    <string name="rate">ゲームを評価する</string>
+    <string name="ask_stars">あと1本、満たしたいバーがあります：\n★★★★★\n星5つをいただけますか？</string>
+    <string name="look">スタイル</string>
+    <string name="look_colour">レベルごとの色</string>
+    <string name="look_mono">白黒</string>
+    <string name="look_full">フルカラー</string>
+    <string name="sound">サウンド</string>
+    <string name="slider">スライダー</string>
+    <string name="plug">電源プラグ</string>
+    <string name="swipe">溝の中のボール</string>
+    <string name="frame">うめる枠</string>
+    <string name="same_author">同じ作者のゲーム</string>
+    <string name="crownicles">Crownicles、中世の冒険ゲーム</string>
+    <string name="the_end">おめでとう、すべてのバーが満タンです！\n遊んでくれてありがとう。新しいレベルも登場します。</string>
+    <string name="rules">バーを満タンにすると次のレベルに進みます。ため方は毎回ちがいます。指やスマホを使って見つけてください。\n\n行き詰まったら、そのうち「？」が現れます。少しだけあきれられるかも。</string>
+    <string name="crownicles_url">https://crownicles.com/en/</string>
+
+    <!-- One per level, in their order -->
+    <string-array name="hints">
+        <item>ボタンを押すだけ。</item>
+        <item>同じボタンを続けて押さないで。</item>
+        <item>あせらずに。ボタンがまた光るまで待って。</item>
+        <item>指を右へすべらせて。</item>
+        <item>もっと速く！</item>
+        <item>バーは暗いところが好き。</item>
+        <item>ぴったり100にしよう。</item>
+        <item>スライダーの端は正解ではありません。</item>
+        <item>つかまえて。</item>
+        <item>右に1回、左に1回。</item>
+        <item>スマホを立ててみて。</item>
+        <item>押したら、はなさないで。</item>
+        <item>1けたずつ。近づくとバーが教えてくれます。</item>
+        <item>充電器につないで、それからぬいて。</item>
+        <item>右を1回、左を2回。</item>
+        <item>この画面、ちょっと暗いね。</item>
+        <item>スマホの横にあるボタン。</item>
+        <item>ふるえています。あなたは？</item>
+        <item>ボタンがない。本当に？</item>
+        <item>何もしなかったら？</item>
+        <item>画面の上で、手を何度か動かして。</item>
+        <item>2本の指で広げて。</item>
+        <item>Nは北。</item>
+        <item>両手が必要です。</item>
+        <item>机に置いて、ぐるりと1回転。</item>
+        <item>よく見て、まねして。</item>
+        <item>反対側から見ると、この数字は正しい向き。</item>
+        <item>完全に水平に置いて。</item>
+        <item>少し眠らせて。画面を消してみよう。</item>
+        <item>離陸の準備は？ クイック設定を見て。</item>
+        <item>コピーして、貼り付け。</item>
+        <item>バーは秒を追いかけます。ちょうど0秒で押して。</item>
+        <item>戻ってみて。こわくないよ。</item>
+        <item>もう満タン？ それはうそ。はじめまで押し戻して。</item>
+        <item>手に持って、目を閉じて、まねして。</item>
+        <item>空中では重さがなくなります。クッションの上で、ほんの少し投げるだけ。</item>
+    </string-array>
+</resources>

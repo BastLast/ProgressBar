@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Passing over a level, and starting over -->
+<resources>
+    <string name="more_help">Kolejna wskazówka ›</string>
+    <string name="skip_for_a_token">Pominąć ten poziom za żeton?\nPozostałe żetony: %1$d</string>
+    <string name="skip_for_free">Pominąć ten poziom? Na koszt firmy.</string>
+    <string name="skip_yes">Pomiń</string>
+    <string name="keep_searching">Szukam dalej</string>
+    <string name="no_token">Brak żetonów! Wróć i wygraj pominięty poziom, a odzyskasz jego żeton.</string>
+    <string name="stuck">Hej, utknęło?</string>
+    <string name="tokens">Żetony: %1$d</string>
+    <string name="code">Jakiś kod?</string>
+    <string name="code_good">Dodatkowy żeton!</string>
+    <string name="code_used">Już użyty</string>
+    <string name="start_over_title">Wszystko pozmienialiśmy</string>
+    <string name="start_over">Wszędzie nowe poziomy, a stare tak przerobione, że twoje postępy nic już nie znaczyły. Wszyscy zaczynają od zera!\n\nNa przeprosiny dajemy dodatkowy żeton na pominięcie poziomu.</string>
+    <string name="start_over_go">Zaczynamy</string>
+    <string name="hint_sure">Wskazówka? Już?\nPasek jest trochę zawiedziony.</string>
+    <string name="hint_sure_again">Jeszcze jedna?\nTa to prawie odpowiedź. Pasek nikomu nie powie.</string>
+    <string name="hint_yes">No dobra, mów</string>
+    <string name="code_crownicles">O tak, super gra!</string>
+</resources>

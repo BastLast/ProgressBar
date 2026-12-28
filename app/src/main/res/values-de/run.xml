@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="run_go">Los geht’s</string>
+    <string name="run_rules">Alle Level hintereinander, gegen die Uhr. Sie hält an, wenn du rausgehst: Du kannst später weitermachen.</string>
+    <string name="run_record">Bestzeit: %1$s</string>
+    <string name="run_new_record">Neue Bestzeit!</string>
+    <string name="run_resume">Weiter · %1$s</string>
+    <string name="run_restart">Neu starten</string>
+    <string name="run_skip">Dieses Level überspringen?\nDas kostet dich %1$s extra.</string>
+    <string name="run_passed">Übersprungene Level: %1$d</string>
+    <string name="run_ranking">Weltrangliste ›</string>
+</resources>

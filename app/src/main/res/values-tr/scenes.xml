@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
+<resources>
+    <string name="scene37">Ortasında boşluk olan kalın bir çubuk; alttaki düğme boşlukla aynı boyda</string>
+    <string name="scene38">Kapalı bir kapı; biri üç kez vuruyor</string>
+    <string name="scene39">Kutusunda bir şerit metre, üstünde bir düğme</string>
+    <string name="scene40">Alt alta iki çubuk, her birinin kendi düğmesi var; alttaki gri</string>
+    <string name="scene41">Çubuk kendi kendine doluyor ama bir delikten sızdırıyor</string>
+    <string name="scene42">Çubuğun yerinde kesik çizgiler ve üst kenarından aşağı ok inen bir ekran</string>
+    <string name="scene43">Dolması duran kalın bir çubuk ve bir makas</string>
+    <string name="scene44">Sayı, tahterevalli gibi eğilen çubuğun sol ucunda duruyor</string>
+    <string name="scene45">Yedi piyano tuşu; üzerlerinden soldan sağa bir dalga geçiyor</string>
+    <string name="scene46">Sayının gözleri uykulu, altında yavaşça sallanan bir beşik var</string>
+    <string name="scene47">Çubuk beş kareden oluşuyor: ortadaki üçü dolu, uçlardaki ikisi boş</string>
+    <string name="scene48">Bir katman her şeyi kaplıyor; kazınmış bir köşeden bir çubuğun ucu görünüyor</string>
+    <string name="scene49">Bir asma kilit ve parola yazılacak bir alan</string>
+    <string name="scene50">Tüm kumu altta olan bir kum saati</string>
+    <string name="scene51">Çubuk yok, yalnızca başlaması ve bitmesi gereken yerlerde iki nokta var; ilki atıyor</string>
+    <string name="scene53">Yağmur yağıyor ve açık bir şemsiye çubuğu örtüyor</string>
+    <string name="scene54">Yuvarlanan bir bilye ve ekranın kenarındaki deliğin çevresinde atan bir halka</string>
+    <string name="scene55">Bölüm çok fazla yakından görünüyor: rakamların altı ve çubuğun bir parçası, kocaman</string>
+    <string name="scene56">İçinde dokuz mısır tanesi olan bir tava</string>
+    <string name="scene57">Çubuğun başında bir salyangoz</string>
+    <string name="scene58">Akrep ve yelkovanı olan bir saat</string>
+    <string name="scene59">Parmaktan kaçan üç bilye ve sağ tarafı açık bir ağıl</string>
+    <string name="scene60">Çubuğun üstünde bir top ve sıfırın altında bir file</string>
+    <string name="scene61">Çalan bir telefon</string>
+    <string name="scene62">Çubuğun altında bir gölet: sayı ve bir düğme suya yansıyor</string>
+    <string name="scene63">Bölümün tamamı, bir köşesi kalkmış bir kâğıda basılı</string>
+    <string name="scene64">Oynayan bir video: bir duraklatma düğmesi ve 1:40\'a kadar giden bir süre</string>
+    <string name="scene65">Bir bilgisayar faresi oku ve bir düğme</string>
+    <string name="scene66">Altı yüzüne açılmış bir zar ve seninki gibi dönen, üstünde zar noktaları olan bir telefon</string>
+    <string name="scene67">Çubuğa yapıştırılmış, bir köşesi kalkan bir yara bandı</string>
+    <string name="scene68">Patlatılacak on dokuz baloncuklu bir yaprak ve halkaları onlar gibi parlayan bir sayı</string>
+    <string name="scene69">Karanlık ve bir el fenerinin çizgileri</string>
+    <string name="scene70">Bir sütunu boş dört sıra tuğla ve üstlerinde yatan uzun bir parça</string>
+    <string name="scene71">İki basamaklı bir sayı ve o kadar dolu bir çubuk</string>
+    <string name="scene72">Çubuğun başında bir bilye ve onu izleyen bir göz</string>
+    <string name="scene74">Telefonla birlikte hareket eden bir duvar ve görünmeyen şeyi gösteren bir ok</string>
+    <string name="scene75">Oyunun sonu gibi görünüyor ama küçük çubuklardan biri dolu değil</string>
+    <string name="scene76">Dört rakamlı büyük bir asma kilit</string>
+    <string name="scene77">Çubuğun altında hiçbir şey yok; çubuk bir kez kalp gibi atıyor</string>
+    <string name="scene78">Çubuğun yerinde açık bir fermuar, sürgüsü sol uçta</string>
+    <string name="scene79">Tel gibi titreşen bir çubuk</string>
+    <string name="scene80">Farklı derinliklerde süzülen altı çubuk parçası</string>
+    <string name="scene81">Yuvasının önünde bir USB bellek</string>
+    <string name="scene82">Ufka uzanan ağaçlı bir yol, en ucunda minicik bir çubuk ve ön planda geniş kesik çizgiler</string>
+    <string name="scene83">Oyunun simgesi ve ona uzun süre basan bir parmak</string>
+    <string name="scene85">Yüzde 1 ve iki büyük sıfır</string>
+    <string name="scene86">Çubuğun altında bir domuz kumbara, sırtındaki delikten yarısı çıkmış bir madeni para</string>
+    <string name="scene87">Ara sıra şişen, dolu ve incecik bir çubuk</string>
+    <string name="scene88">Bir milyona kadar giden bir sayaç ve bir düğme: artı 8. 8 ara sıra eğiliyor</string>
+    <string name="scene89">Kadranlı bir kasa; bir ok hangi yöne çevrileceğini gösteriyor</string>
+    <string name="scene90">Uçları olmayan bir olukta bir bilye; bir duvar onu sağındaki delikten ayırıyor</string>
+    <string name="scene91">Fiyonk yapılmış bir bağcık</string>
+    <string name="scene92">Çubuk sabit bir hızla doluyor, sonra ikinci yarısını gizleyen bir duvarın arkasına geçiyor</string>
+    <string name="scene93">Pek temiz olmayan bir ekranda dokuz nokta</string>
+    <string name="scene94">Işık düğmesi olan aydınlık bir oda ve duvarda soluk renkli plastik bir yıldız</string>
+    <string name="scene95">Yatık duran, kapağı takılı, dolu bir diş macunu tüpü</string>
+    <string name="scene96">Beş birimlik dolu bir bardak, üç birimlik boş bir bardak ve iki birimlik bir çubuk</string>
+    <string name="scene97">Çubuğun üstünde uyuyan bir kedi</string>
+    <string name="scene98">Zaten basılmış, yuvasına sıkışmış bir düğme</string>
+    <string name="scene99">Yüzde 99 ve durmadan dönen bir çark</string>
+    <string name="scene100">On parça hâlinde bir çubuk ve altında önceki bir bölümden küçük bir çizim</string>
+    <!-- The shortcut on the icon of the game, on the home screen -->
+    <string name="level83_shortcut">%100</string>
+</resources>
