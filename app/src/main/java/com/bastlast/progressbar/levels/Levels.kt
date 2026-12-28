@@ -7,6 +7,7 @@ import android.hardware.SensorManager
 import android.os.Build
 import android.os.Vibrator
 import androidx.core.content.getSystemService
+import androidx.core.content.pm.ShortcutManagerCompat
 import com.bastlast.progressbar.R
 
 /**
@@ -99,6 +100,10 @@ fun Class<out Level>.isPlayableOn(context: Context): Boolean {
         return false
     }
     if (this == Level69::class.java && !context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH)) {
+        return false
+    }
+    // Whether a home screen shows shortcuts cannot be asked, but those that do let some be pinned too
+    if (this == Level83::class.java && (Build.VERSION.SDK_INT < Build.VERSION_CODES.N_MR1 || !ShortcutManagerCompat.isRequestPinShortcutSupported(context))) {
         return false
     }
     val sensors = context.getSystemService<SensorManager>()
