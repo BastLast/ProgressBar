@@ -8,6 +8,8 @@ import android.view.ViewGroup
 import android.widget.ProgressBar
 import androidx.core.view.children
 import com.bastlast.progressbar.levels.LEVELS
+import com.bastlast.progressbar.levels.birth
+import com.bastlast.progressbar.levels.isPlayableOn
 
 class MainActivity : Screen(R.layout.activity_main) {
     /** The buttons, then the card, rise one after the other; only once, not each time the menu comes back. */
@@ -26,12 +28,13 @@ class MainActivity : Screen(R.layout.activity_main) {
     override fun onResume() {
         super.onResume()
         val bar = findViewById<ProgressBar>(R.id.game)
-        val done = (Progress.reached(this) - 1).coerceAtMost(LEVELS.size)
-        ObjectAnimator.ofInt(bar, "progress", 0, bar.max * done / LEVELS.size).setDuration(FILLING_MS).start()
+        val playable = LEVELS.filter { it.isPlayableOn(this) }
+        val won = Progress.won(this).let { won -> playable.count { it.birth in won } }
+        ObjectAnimator.ofInt(bar, "progress", 0, bar.max * won / playable.size).setDuration(FILLING_MS).start()
     }
 
     fun play(view: View) {
-        startActivity(Progress.screenOf(this, Progress.reached(this)))
+        startActivity(Progress.resume(this))
     }
 
     fun chooseLevel(view: View) {

@@ -1,0 +1,124 @@
+package com.bastlast.progressbar
+
+import android.app.Activity
+import android.content.Intent
+import android.graphics.Rect
+import android.os.SystemClock
+import android.view.InputDevice
+import android.view.MotionEvent
+import android.view.View
+import android.widget.ProgressBar
+import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
+import androidx.test.runner.lifecycle.Stage
+import com.bastlast.progressbar.levels.LEVELS
+import com.bastlast.progressbar.levels.Level
+import com.bastlast.progressbar.levels.birth
+import org.junit.Assert.assertTrue
+
+/** What a player does, with real touches. */
+abstract class Player {
+    protected val instrumentation = InstrumentationRegistry.getInstrumentation()
+    protected val context = instrumentation.targetContext
+
+    /** Opens a level by the number it was born with, as a player who has won all those before it. */
+    protected fun open(birth: Int): Activity {
+        val level = LEVELS.first { it.birth == birth }
+        reach(level)
+        return open(Intent(context, level))
+    }
+
+    protected fun reach(level: Class<out Level>?) {
+        listOf("save", "skipped").forEach(context::deleteFile)
+        val won = LEVELS.takeWhile { it != level }.joinToString(",") { it.birth.toString() }
+        context.openFileOutput("done", 0).use { it.write(won.toByteArray()) }
+    }
+
+    protected fun open(intent: Intent): Activity {
+        context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+        val limit = SystemClock.uptimeMillis() + 10_000
+        while (SystemClock.uptimeMillis() < limit) {
+            rest(100)
+            shown()?.takeIf { it.componentName == intent.component }?.let { return it.also { rest(500) } }
+        }
+        throw AssertionError("${intent.component?.shortClassName} did not open")
+    }
+
+    protected fun shown(): Activity? = onScreen {
+        ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(Stage.RESUMED).firstOrNull()
+    }
+
+    protected fun rest(milliseconds: Long) = SystemClock.sleep(milliseconds)
+
+    protected fun shell(command: String) {
+        instrumentation.uiAutomation.executeShellCommand(command).close()
+    }
+
+    protected fun <T> onScreen(read: () -> T): T {
+        var value: T? = null
+        instrumentation.runOnMainSync { value = read() }
+        @Suppress("UNCHECKED_CAST")
+        return value as T
+    }
+
+    protected fun Activity.filled() = onScreen { findViewById<ProgressBar>(R.id.bar).progress }
+
+    protected fun Activity.at(id: Int): Pair<Float, Float> = onScreen {
+        val area = Rect()
+        val place = IntArray(2)
+        findViewById<View>(id).let {
+            it.getLocationOnScreen(place)
+            area.set(place[0], place[1], place[0] + it.width, place[1] + it.height)
+        }
+        area.exactCenterX() to area.exactCenterY()
+    }
+
+    protected fun send(action: Int, down: Long, vararg fingers: Pair<Float, Float>) {
+        val properties = Array(fingers.size) { MotionEvent.PointerProperties().apply { id = it; toolType = MotionEvent.TOOL_TYPE_FINGER } }
+        val places = Array(fingers.size) { MotionEvent.PointerCoords().apply { x = fingers[it].first; y = fingers[it].second; pressure = 1f; size = 1f } }
+        val event = MotionEvent.obtain(down, SystemClock.uptimeMillis(), action, fingers.size, properties, places, 0, 0, 1f, 1f, 0, 0, InputDevice.SOURCE_TOUCHSCREEN, 0)
+        instrumentation.uiAutomation.injectInputEvent(event, true)
+        event.recycle()
+    }
+
+    protected fun tap(place: Pair<Float, Float>, heldFor: Long = 0) {
+        val down = SystemClock.uptimeMillis()
+        send(MotionEvent.ACTION_DOWN, down, place)
+        rest(heldFor)
+        send(MotionEvent.ACTION_UP, down, place)
+        instrumentation.waitForIdleSync()
+    }
+
+    protected fun swipe(from: Pair<Float, Float>, to: Pair<Float, Float>) {
+        val down = SystemClock.uptimeMillis()
+        send(MotionEvent.ACTION_DOWN, down, from)
+        for (step in 1..8) {
+            send(MotionEvent.ACTION_MOVE, down, from.first + (to.first - from.first) * step / 8 to from.second + (to.second - from.second) * step / 8)
+            rest(8)
+        }
+        send(MotionEvent.ACTION_UP, down, to)
+        rest(120)
+    }
+
+    protected fun Activity.swipeAcross(toTheRight: Boolean) {
+        val y = resources.displayMetrics.heightPixels * 0.8f
+        val left = resources.displayMetrics.widthPixels * 0.3f to y
+        val right = resources.displayMetrics.widthPixels * 0.7f to y
+        if (toTheRight) swipe(left, right) else swipe(right, left)
+    }
+
+    protected fun hasWon(birth: Int) = birth in Progress.won(context)
+
+    protected fun assertWon(birth: Int) {
+        val limit = SystemClock.uptimeMillis() + 4_000
+        while (!hasWon(birth) && SystemClock.uptimeMillis() < limit) {
+            rest(50)
+        }
+        assertTrue("level $birth is won", hasWon(birth))
+    }
+
+    protected fun play(level: Int, moves: Activity.() -> Unit) {
+        open(level).moves()
+        assertWon(level)
+    }
+}

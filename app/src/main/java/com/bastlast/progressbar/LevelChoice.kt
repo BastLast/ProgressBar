@@ -1,10 +1,10 @@
 package com.bastlast.progressbar
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.GridLayout
 import android.widget.TextView
 import com.bastlast.progressbar.levels.LEVELS
-import com.bastlast.progressbar.levels.isPlayableOn
 
 /** Every level, to play one again; those not reached yet stay dim. */
 class LevelChoice : Screen(R.layout.activity_level_choice) {
@@ -25,12 +25,11 @@ class LevelChoice : Screen(R.layout.activity_level_choice) {
     override fun onResume() {
         super.onResume()
         val grid = findViewById<GridLayout>(R.id.levels)
-        val reached = Progress.reached(this)
         LEVELS.forEachIndexed { index, screen ->
             grid.getChildAt(index).apply {
-                isEnabled = index < reached && screen.isPlayableOn(this@LevelChoice)
+                isEnabled = Progress.isOpen(this@LevelChoice, screen)
                 alpha = if (isEnabled) 1f else 0.25f
-                setOnClickListener { startActivity(Progress.screenOf(this@LevelChoice, index + 1)) }
+                setOnClickListener { startActivity(Intent(this@LevelChoice, screen)) }
             }
         }
     }

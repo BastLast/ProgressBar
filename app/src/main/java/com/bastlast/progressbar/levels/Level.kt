@@ -175,7 +175,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     /** A player who has searched for a while is offered a clue, then the way out. */
     fun help(view: View) {
         view.isVisible = false
-        findViewById<TextView>(R.id.hint).text = resources.getStringArray(R.array.hints)[index - 1]
+        findViewById<TextView>(R.id.hint).text = javaClass.hints(this).first()
         appear(findViewById(R.id.hints))
     }
 
@@ -196,7 +196,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     /** The full bar is the reward of the game: it is given time to be seen, then overflows. */
     private fun win() {
         won = true
-        Progress.unlock(this, index + 1)
+        Progress.win(this, javaClass.birth)
         bar.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
         listOf(View.SCALE_X, View.SCALE_Y).forEach {
             val size = it.get(number)
@@ -214,7 +214,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     }
 
     private fun openNext() {
-        startActivity(Progress.screenOf(this, index + 1).putExtra(FROM_A_WIN, true).putExtra(COLOUR_WON, paint(R.attr.fill)))
+        startActivity(Progress.after(this, javaClass).putExtra(FROM_A_WIN, true).putExtra(COLOUR_WON, paint(R.attr.fill)))
         finish()
     }
 

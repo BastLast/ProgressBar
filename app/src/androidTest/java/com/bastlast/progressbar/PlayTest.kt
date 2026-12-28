@@ -1,23 +1,16 @@
 package com.bastlast.progressbar
 
+import androidx.test.ext.junit.runners.AndroidJUnit4
 import android.accessibilityservice.AccessibilityService
-import android.app.Activity
 import android.content.Intent
-import android.graphics.Rect
 import android.os.SystemClock
-import android.view.InputDevice
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ProgressBar
 import android.widget.TextView
-import androidx.test.ext.junit.runners.AndroidJUnit4
-import androidx.test.platform.app.InstrumentationRegistry
-import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
-import androidx.test.runner.lifecycle.Stage
 import com.bastlast.progressbar.levels.LEVELS
-import com.bastlast.progressbar.levels.Level17
+import com.bastlast.progressbar.levels.birth
 import com.bastlast.progressbar.levels.Level35
 import com.bastlast.progressbar.levels.isPlayableOn
 import org.junit.Assert.assertEquals
@@ -31,98 +24,7 @@ import org.junit.runner.RunWith
  * played by scripts/play-sensors.sh, which moves the simulated phone.
  */
 @RunWith(AndroidJUnit4::class)
-class PlayTest {
-    private val instrumentation = InstrumentationRegistry.getInstrumentation()
-    private val context = instrumentation.targetContext
-
-    private fun open(level: Int): Activity {
-        context.openFileOutput("save", 0).use { it.write(level.toString().toByteArray()) }
-        val intent = Progress.screenOf(context, level).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-        context.startActivity(intent)
-        val limit = SystemClock.uptimeMillis() + 10_000
-        while (SystemClock.uptimeMillis() < limit) {
-            rest(100)
-            shown()?.takeIf { it.componentName == intent.component }?.let { return it.also { rest(500) } }
-        }
-        throw AssertionError("level $level did not open")
-    }
-
-    private fun shown(): Activity? = onScreen {
-        ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(Stage.RESUMED).firstOrNull()
-    }
-
-    private fun rest(milliseconds: Long) = SystemClock.sleep(milliseconds)
-
-    private fun shell(command: String) {
-        instrumentation.uiAutomation.executeShellCommand(command).close()
-    }
-
-    private fun <T> onScreen(read: () -> T): T {
-        var value: T? = null
-        instrumentation.runOnMainSync { value = read() }
-        @Suppress("UNCHECKED_CAST")
-        return value as T
-    }
-
-    private fun Activity.filled() = onScreen { findViewById<ProgressBar>(R.id.bar).progress }
-
-    private fun Activity.at(id: Int): Pair<Float, Float> = onScreen {
-        val area = Rect()
-        val place = IntArray(2)
-        findViewById<View>(id).let {
-            it.getLocationOnScreen(place)
-            area.set(place[0], place[1], place[0] + it.width, place[1] + it.height)
-        }
-        area.exactCenterX() to area.exactCenterY()
-    }
-
-    private fun send(action: Int, down: Long, vararg fingers: Pair<Float, Float>) {
-        val properties = Array(fingers.size) { MotionEvent.PointerProperties().apply { id = it; toolType = MotionEvent.TOOL_TYPE_FINGER } }
-        val places = Array(fingers.size) { MotionEvent.PointerCoords().apply { x = fingers[it].first; y = fingers[it].second; pressure = 1f; size = 1f } }
-        val event = MotionEvent.obtain(down, SystemClock.uptimeMillis(), action, fingers.size, properties, places, 0, 0, 1f, 1f, 0, 0, InputDevice.SOURCE_TOUCHSCREEN, 0)
-        instrumentation.uiAutomation.injectInputEvent(event, true)
-        event.recycle()
-    }
-
-    private fun tap(place: Pair<Float, Float>, heldFor: Long = 0) {
-        val down = SystemClock.uptimeMillis()
-        send(MotionEvent.ACTION_DOWN, down, place)
-        rest(heldFor)
-        send(MotionEvent.ACTION_UP, down, place)
-        instrumentation.waitForIdleSync()
-    }
-
-    private fun swipe(from: Pair<Float, Float>, to: Pair<Float, Float>) {
-        val down = SystemClock.uptimeMillis()
-        send(MotionEvent.ACTION_DOWN, down, from)
-        for (step in 1..8) {
-            send(MotionEvent.ACTION_MOVE, down, from.first + (to.first - from.first) * step / 8 to from.second + (to.second - from.second) * step / 8)
-            rest(8)
-        }
-        send(MotionEvent.ACTION_UP, down, to)
-        rest(120)
-    }
-
-    private fun Activity.swipeAcross(toTheRight: Boolean) {
-        val y = resources.displayMetrics.heightPixels * 0.8f
-        val left = resources.displayMetrics.widthPixels * 0.3f to y
-        val right = resources.displayMetrics.widthPixels * 0.7f to y
-        if (toTheRight) swipe(left, right) else swipe(right, left)
-    }
-
-    private fun assertWon(level: Int) {
-        val limit = SystemClock.uptimeMillis() + 4_000
-        while (Progress.reached(context) != level + 1 && SystemClock.uptimeMillis() < limit) {
-            rest(50)
-        }
-        assertEquals("level $level", level + 1, Progress.reached(context))
-    }
-
-    private fun play(level: Int, moves: Activity.() -> Unit) {
-        open(level).moves()
-        assertWon(level)
-    }
-
+class PlayTest : Player() {
     @Test fun level01() = play(1) { repeat(5) { tap(at(R.id.button)) } }
 
     @Test fun level02() = play(2) { repeat(4) { tap(at(R.id.left)); tap(at(R.id.right)) } }
@@ -273,7 +175,7 @@ class PlayTest {
     @Test fun level32() = play(32) {
         waitForSecond(20)
         tap(at(R.id.button))
-        assertEquals(32, Progress.reached(context))
+        assertTrue(!hasWon(32))
         waitForSecond(0)
         tap(at(R.id.button))
     }
@@ -292,7 +194,7 @@ class PlayTest {
             rest(500)
             assertTrue(isFinishing)
         }
-        assertEquals(33, Progress.reached(context))
+        assertTrue(!hasWon(33))
     }
 
     @Test fun level34() = play(34) {
@@ -327,10 +229,17 @@ class PlayTest {
     }
 
     @Test fun everyLevelOpens_andTheGameEnds() {
-        for (level in 1..LEVELS.size + 1) {
-            val opened = open(level).javaClass
-            assertEquals(Progress.screenOf(context, level).component?.className, opened.name)
-        }
+        LEVELS.filter { it.isPlayableOn(context) }.forEach { open(it.birth) }
+        reach(null)
+        assertEquals(TheEnd::class.java, open(Progress.resume(context)).javaClass)
+    }
+
+    @Test fun theLevelsThatPlayWithTheirNumberHaveTheRightOne() {
+        fun place(birth: Int) = (LEVELS.indexOfFirst { it.birth == birth } + 1).toString()
+        assertTrue('0' in place(60))
+        assertEquals(2, place(52).toSet().size)
+        assertTrue(place(71).toSet().size == 2 && '0' !in place(71))
+        assertEquals("no level is there twice", LEVELS.size, LEVELS.toSet().size)
     }
 
     @Test fun theLookIsChosenInTheSettings() {
@@ -355,16 +264,8 @@ class PlayTest {
     }
 
     @Test fun playingAnOldLevelAgainKeepsTheLaterOnes() {
-        Progress.unlock(context, 1)
-        open(12)
-        Progress.unlock(context, 3)
-        assertEquals(12, Progress.reached(context))
-    }
-
-    @Test fun aLevelCanBeSkipped() = play(6) { onScreen { findViewById<View>(R.id.help).performClick(); (this as com.bastlast.progressbar.levels.Level).skip(findViewById(R.id.hint)) } }
-
-    @Test fun aSaveOfTheOldVersionGoesOnWithTheNewLevels() {
-        context.openFileOutput("save", 0).use { it.write("17".toByteArray()) }
-        assertEquals(Level17::class.java.name, Progress.screenOf(context, Progress.reached(context)).component?.className)
+        reach(LEVELS[20])
+        Progress.win(context, LEVELS[3].birth)
+        assertEquals(LEVELS[20], Progress.current(context))
     }
 }

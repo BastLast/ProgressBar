@@ -8,6 +8,8 @@
     <uses-feature android:name="android.hardware.sensor.compass" android:required="false" />
     <uses-feature android:name="android.hardware.sensor.proximity" android:required="false" />
 
+    <uses-feature android:name="android.hardware.camera.flash" android:required="false" />
+
     <!-- Granted without asking the player anything -->
     <uses-permission android:name="android.permission.VIBRATE" />
 
@@ -72,6 +74,30 @@
         <activity android:name=".levels.Level34" android:screenOrientation="landscape" />
         <activity android:name=".levels.Level35" android:screenOrientation="landscape" />
         <activity android:name=".levels.Level36" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level37" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level38" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level41" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level42" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level43" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level44" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level46" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level50" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level52" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level53" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level54" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level58" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level60" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level61" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level62" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level63" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level65" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level69" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level71" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level72" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level81" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level85" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level91" android:screenOrientation="landscape" />
+        <activity android:name=".levels.Level97" android:screenOrientation="landscape" />
     </application>
 
 </manifest>

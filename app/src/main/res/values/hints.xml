@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The two clues of the levels born after the 36th: where to look, then what to do -->
+<resources>
+    <string-array name="hints_37">
+        <item>Something is missing from this bar.</item>
+        <item>Drag the button into the hole.</item>
+    </string-array>
+    <string-array name="hints_38">
+        <item>Someone is knocking. Answer.</item>
+        <item>Knock three times on the back of the phone.</item>
+    </string-array>
+    <string-array name="hints_41">
+        <item>It leaks.</item>
+        <item>Hold a finger on the hole for a second, then on the next ones.</item>
+    </string-array>
+    <string-array name="hints_42">
+        <item>The game has been hiding a bar from you all along.</item>
+        <item>Swipe down from the top edge of the screen.</item>
+    </string-array>
+    <string-array name="hints_43">
+        <item>What if the bar were too long?</item>
+        <item>Slice the bar with your finger, right where the filled part ends.</item>
+    </string-array>
+    <string-array name="hints_44">
+        <item>That number is quite heavy.</item>
+        <item>Carry the number to the other end of the bar.</item>
+    </string-array>
+    <string-array name="hints_46">
+        <item>Shh. It is falling asleep.</item>
+        <item>Rock the phone very gently, from one side to the other.</item>
+    </string-array>
+    <string-array name="hints_50">
+        <item>The sand is at the bottom.</item>
+        <item>Turn the phone upside down, and wait.</item>
+    </string-array>
+    <string-array name="hints_52">
+        <item>The code is right before your eyes.</item>
+        <item>It is the number of the level.</item>
+    </string-array>
+    <string-array name="hints_53">
+        <item>It is raining, and the bar stays dry.</item>
+        <item>Turn the umbrella inside out: pull it up.</item>
+    </string-array>
+    <string-array name="hints_54">
+        <item>It rolls. And there is a hole in your screen.</item>
+        <item>Tilt the phone to roll the marble into the camera.</item>
+    </string-array>
+    <string-array name="hints_58">
+        <item>This clock is wrong.</item>
+        <item>Set it to the time it is, right now.</item>
+    </string-array>
+    <string-array name="hints_60">
+        <item>A ball, a net…</item>
+        <item>Throw the ball into the zero.</item>
+    </string-array>
+    <string-array name="hints_61">
+        <item>It is for you.</item>
+        <item>Hold the phone to your ear.</item>
+    </string-array>
+    <string-array name="hints_62">
+        <item>The button is in the water. Is it really?</item>
+        <item>That is only its reflection: press above, where it should be.</item>
+    </string-array>
+    <string-array name="hints_63">
+        <item>Look in the corners.</item>
+        <item>Pull the corner that curls up and peel the sheet off.</item>
+    </string-array>
+    <string-array name="hints_65">
+        <item>Your finger is not the arrow.</item>
+        <item>Slide to move the arrow, tap to click.</item>
+    </string-array>
+    <string-array name="hints_69">
+        <item>It is pitch dark in here.</item>
+        <item>Turn on the flashlight of your phone.</item>
+    </string-array>
+    <string-array name="hints_71">
+        <item>Is that the right number?</item>
+        <item>Swap the two digits.</item>
+    </string-array>
+    <string-array name="hints_72">
+        <item>Do not get caught.</item>
+        <item>Move while the eye is shut, freeze as soon as it opens.</item>
+    </string-array>
+    <string-array name="hints_81">
+        <item>Sure you had it the right way up?</item>
+        <item>Flip it and try again. Then once more.</item>
+    </string-array>
+    <string-array name="hints_85">
+        <item>A zero is worth nothing. Well, that depends where.</item>
+        <item>Put both zeros to the right of the 1.</item>
+    </string-array>
+    <string-array name="hints_91">
+        <item>The more you pull on it, the tighter it gets.</item>
+        <item>Pull on an end, not on a loop.</item>
+    </string-array>
+    <string-array name="hints_97">
+        <item>You do not move a cat.</item>
+        <item>Wiggle your finger further away: it will come and chase it.</item>
+    </string-array>
+</resources>
