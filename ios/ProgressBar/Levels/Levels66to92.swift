@@ -3,14 +3,29 @@ import UIKit
 
 private func length(_ vector: SIMD3<Double>) -> Double { (vector * vector).sum().squareRoot() }
 
-/// The phone is a die: show each of its six faces to the sky, and its pips stamp themselves.
+private extension UIView {
+    /// Adds one line or one surface to a drawing, made at one size and shown at another.
+    @discardableResult
+    func piece(_ size: CGFloat = 1, fill: UIColor? = nil, stroke: UIColor? = nil, width: CGFloat = 0, _ build: (UIBezierPath) -> Void) -> Shape {
+        let piece = Shape(fill: fill, stroke: stroke, width: width * size)
+        piece.draw { build($0); $0.apply(.init(scaleX: size, y: size)) }
+        addSubview(piece)
+        return piece
+    }
+}
+
+/// The phone is a die: show each of its six faces to the sky. A small phone with pips turns as the real one does;
+/// beside it the same die is unfolded, and the face looking up fills there.
 final class Level66: Level {
     private struct Side {
         let up, across: SIMD3<Double>
         let pips: Int
-        let cell = UIView(), marks = Shape(), body = Shape(), light = Shape(), dots = Shape()
+        /// Unfolded: the cell, what fills it as a glass with its own pips, and the frame of the one looking up.
+        let cell = UIView(), full = UIView(), level = UIView(), frame = UIView()
+        /// On the die.
+        let face = UIView(), body = Shape(), edge = Shape(), dots = Shape()
         var stamped: Double?, lit = 0.0
-        var along: SIMD3<Double> { cross(up, across) }
+        var down: SIMD3<Double> { cross(across, up) }
     }
 
     /// The screen, its right, its top, its back, its left, its bottom: opposite faces add up to seven, as on any die.
@@ -21,9 +36,8 @@ final class Level66: Level {
     ]
     private let die = UIView()
     private var size: CGFloat = 1, top: Int?, hold = 0.0, fold = 0.0, isWhole = false
-    private var pose = simd_quatd(angle: 0, axis: [0, 1, 0])
-    /// Seen from a little above, so that what faces the sky is on top.
-    private let camera = simd_quatd(angle: 0.7, axis: [1, 0, 0]) * simd_quatd(angle: -0.5, axis: [0, 1, 0])
+    /// What the phone feels, smoothed, and where the sky is, seen from it.
+    private var weight = SIMD3(0, 0.5, 0.87), sky = SIMD3(0, 0.5, 0.87)
     private var net: CGPoint { CGPoint(x: W / 2 + 72 * size, y: below) }
     override var usesMotion: Bool { true }
 
@@ -31,33 +45,46 @@ final class Level66: Level {
         size = min(1.35, (H - barY) / 229)
         die.isUserInteractionEnabled = false
         for (index, side) in sides.enumerated() {
-            side.cell.sized(54 * size, 54 * size)
-            side.cell.backgroundColor = paint.track
-            side.cell.layer.cornerRadius = 10 * size
+            let cell = CGRect(x: 0, y: 0, width: 54 * size, height: 54 * size)
+            side.cell.sized(cell.width, cell.height)
             side.cell.isUserInteractionEnabled = false
-            side.marks.shape.fillColor = paint.line.cgColor
-            side.marks.draw { path in
-                for pip in Level66.places(side.pips) {
-                    path.append(UIBezierPath(ovalIn: CGRect(x: CGFloat(pip.x) * 27 * size - 5 * size, y: CGFloat(pip.y) * 27 * size - 5 * size, width: 10 * size, height: 10 * size)))
+            for (view, colour, pips) in [(side.cell, paint.track, paint.ink), (side.full, paint.fill, paint.onFill)] {
+                view.backgroundColor = colour
+                view.layer.cornerRadius = 10 * size
+                let marks = view.piece(size, fill: pips) { path in
+                    for pip in Level66.places(side.pips) { path.append(Level66.round(27 + pip.x * 14.5, 27 + pip.y * 14.5, 5)) }
                 }
+                marks.center = .zero
             }
-            side.cell.addSubview(side.marks)
-            side.marks.at(27 * size, 27 * size)
+            side.full.frame = cell
+            side.level.backgroundColor = .black
+            side.full.mask = side.level
+            side.cell.addSubview(side.full)
+            for (colour, width) in [(paint.ground, 9), (paint.ink, 4)] as [(UIColor, CGFloat)] {
+                side.frame.piece(size, stroke: colour, width: width) { $0.append(UIBezierPath(roundedRect: CGRect(x: -4, y: -4, width: 62, height: 62), cornerRadius: 13)) }
+            }
+            side.cell.addSubview(side.frame)
             add(side.cell, net.x, net.y)
-            side.body.shape.fillColor = paint.track.cgColor
-            side.body.shape.strokeColor = paint.ink.cgColor
             side.body.shape.lineWidth = 4
-            side.light.shape.fillColor = paint.fill.cgColor
-            for part in [side.body, side.light, side.dots] { die.addSubview(part) }
+            side.body.shape.lineJoin = .round
+            side.edge.shape.fillColor = nil
+            side.edge.shape.lineWidth = 2
+            for part in [side.body, side.edge, side.dots] { side.face.addSubview(part) }
+            die.addSubview(side.face)
             lay(index)
         }
         add(die, W / 2 - 141 * size, below)
         draw()
     }
 
-    private static func places(_ pips: Int) -> [SIMD2<Double>] {
-        let corners: [SIMD2<Double>] = [[-0.52, -0.52], [0.52, 0.52], [-0.52, 0.52], [0.52, -0.52], [-0.52, 0], [0.52, 0]]
-        return Array(corners.prefix(pips / 2 * 2)) + (pips % 2 == 1 ? [[0, 0]] : [])
+    /// Where its pips are, from -1 to 1 across and down.
+    private static func places(_ pips: Int) -> [CGPoint] {
+        let corners = [(-1, -1), (1, 1), (-1, 1), (1, -1), (-1, 0), (1, 0)].map { CGPoint(x: $0.0, y: $0.1) }
+        return Array(corners.prefix(pips / 2 * 2)) + (pips % 2 == 1 ? [.zero] : [])
+    }
+
+    private static func round(_ x: CGFloat, _ y: CGFloat, _ radius: CGFloat) -> UIBezierPath {
+        UIBezierPath(ovalIn: CGRect(x: x - radius, y: y - radius, width: radius * 2, height: radius * 2))
     }
 
     /// Touched, a face spins on the spot: this is not how a die is turned.
@@ -73,11 +100,11 @@ final class Level66: Level {
     override func moved(_ motion: Motion, _ dt: Double) {
         let long = length(motion.held)
         guard long > 0.5 else { return }
-        let sky = motion.held / long, seen = pose.act(sky)
-        let turn = seen.y < -0.999 ? simd_quatd(angle: .pi, axis: [1, 0, 0]) : simd_quatd(from: seen, to: [0, 1, 0])
-        pose = (simd_slerp(simd_quatd(angle: 0, axis: [0, 1, 0]), turn, min(1, dt * 12)) * pose).normalized
+        weight += (motion.held / long - weight) * min(1, dt * 12)
+        // Turned right over, it goes through nothing: the last way is kept meanwhile
+        if length(weight) > 0.1 { sky = normalize(weight) }
         guard !isWhole else { return }
-        let now = sides.indices.first { dot(sides[$0].up, sky) > cos(($0 == top ? 36 : 30) * .pi / 180) }
+        let now = sides.indices.first { dot(sides[$0].up, motion.held / long) > cos(($0 == top ? 36 : 30) * .pi / 180) }
         if now != top { top = now; hold = 0 }
         guard let top, sides[top].stamped == nil else { return }
         hold += dt
@@ -86,10 +113,8 @@ final class Level66: Level {
 
     private func stamp(_ index: Int) {
         sides[index].stamped = time
-        let side = sides[index], count = sides.filter { $0.stamped != nil }.count
-        side.cell.backgroundColor = paint.fill
-        side.marks.shape.fillColor = paint.onFill.cgColor
-        side.cell.beat(1.35, 0.3)
+        let count = sides.filter { $0.stamped != nil }.count
+        sides[index].cell.beat(1.35, 0.3)
         tap(.medium)
         guard count == 6 else { filled = Double(count) * 100 / 6; return }
         // The unfolded die folds itself into the other one
@@ -102,7 +127,7 @@ final class Level66: Level {
     override func tick(_ dt: Double) {
         if isWhole { fold = min(1, fold + dt / 0.5) }
         for index in sides.indices {
-            let goal = index != top ? 0 : sides[index].stamped != nil ? 1 : hold / 0.4 * 0.8
+            let goal = sides[index].stamped != nil ? 1 : index == top ? hold / 0.4 : 0
             sides[index].lit += (goal - sides[index].lit) * min(1, dt * 18)
             lay(index)
         }
@@ -114,112 +139,154 @@ final class Level66: Level {
         let step = 58 * size, turn = CGFloat(fold) * .pi / 2, flat = cos(turn)
         let way = [CGPoint(x: 0, y: 0), CGPoint(x: 1, y: 0), CGPoint(x: 0, y: -1), CGPoint(x: 1, y: 0), CGPoint(x: -1, y: 0), CGPoint(x: 0, y: 1)][index]
         let isBack = index == 3, far = isBack ? step / 2 + flat * step + cos(turn * 2) * step / 2 : step / 2 + flat * step / 2
-        let thin = index == 0 ? 1 : max(0.02, abs(isBack ? cos(turn * 2) : flat)), cell = sides[index].cell
+        let thin = index == 0 ? 1 : max(0.02, abs(isBack ? cos(turn * 2) : flat)), side = sides[index], cell = side.cell
         let to = CGFloat(fold * fold), middle = CGPoint(x: net.x + (W / 2 - 141 * size - net.x) * to, y: net.y)
         cell.center = CGPoint(x: middle.x + way.x * far, y: middle.y + way.y * far)
-        var grown: CGFloat = 1
-        if index == top && !isWhole { grown = sides[index].stamped != nil ? 1.08 : 1.06 + CGFloat(sin(time * 9)) * 0.06 }
-        cell.transform = .init(scaleX: grown * (way.x == 0 ? 1 : thin), y: grown * (way.y == 0 ? 1 : thin))
-        cell.layer.zPosition = index == top ? 1 : 0
+        cell.transform = .init(scaleX: way.x == 0 ? 1 : thin, y: way.y == 0 ? 1 : thin)
+        let isUp = index == top && !isWhole, high = 54 * size
+        side.level.frame = CGRect(x: 0, y: high * CGFloat(1 - side.lit), width: high, height: high)
+        side.frame.isHidden = !isUp
+        side.frame.alpha = 0.8 + CGFloat(sin(time * 7)) * 0.2
+        cell.layer.zPosition = isUp ? 1 : 0
         if fold == 1 { cell.isHidden = true }
     }
 
+    /// The die, lying as the real phone does and seen from a little above. The way it is turned around is unknown, so
+    /// that one of its corners always points to the eye: three faces are seen at any time.
     private func draw() {
+        let corner = SIMD3(0.5, -0.62, 0.6), near = normalize(corner - sky * dot(corner, sky)), beside = cross(sky, near)
+        /// From the middle of the phone to its face on this side, seen by the eye.
+        func seen(_ way: SIMD3<Double>) -> CGPoint {
+            let p = way * SIMD3(76, 44, 26) * Double(size)
+            return CGPoint(x: dot(p, beside), y: dot(p, near) * 0.53 - dot(p, sky) * 0.848)
+        }
+        func half(_ way: SIMD3<Double>) -> CGFloat { CGFloat(length(way * SIMD3(76, 44, 26))) }
         for side in sides {
-            let isSeen = camera.act(pose.act(side.up)).z > 0.01
-            for part in [side.body, side.light, side.dots] { part.isHidden = !isSeen }
-            guard isSeen else { continue }
-            func point(_ u: Double, _ v: Double) -> CGPoint {
-                let p = camera.act(pose.act(side.up + side.across * u + side.along * v)) * 44 * Double(size)
-                return CGPoint(x: p.x, y: -p.y)
+            side.face.isHidden = dot(side.up, sky) * 0.53 + dot(side.up, near) * 0.848 <= 0.01
+            guard !side.face.isHidden else { continue }
+            let wide = half(side.across), high = half(side.down), isDone = side.stamped != nil
+            let across = seen(side.across), down = seen(side.down), middle = seen(side.up)
+            /// Draws flat on a face seen askew.
+            let askew = CGAffineTransform(a: across.x / wide, b: across.y / wide, c: down.x / high, d: down.y / high, tx: middle.x, ty: middle.y)
+            let box = CGRect(x: -wide, y: -high, width: wide * 2, height: high * 2), pips = isDone ? paint.onFill : paint.ink
+            // Those already won lie under the outline of the others, which stays whole
+            side.face.layer.zPosition = isDone ? 0 : 1
+            let light = isDone ? 0.72 + 0.28 * max(0, dot(side.up, sky)) : 0.12 + side.lit * 0.5
+            side.body.shape.fillColor = paint.fill.over(paint.ground, CGFloat(light)).cgColor
+            side.body.shape.strokeColor = (isDone ? paint.ground : paint.ink).cgColor
+            side.body.draw { $0.append(UIBezierPath(rect: box)); $0.apply(askew) }
+            if side.up.z == 1 {
+                // The screen of the phone
+                side.edge.shape.strokeColor = pips.withAlphaComponent(0.6).cgColor
+                side.edge.draw { $0.append(UIBezierPath(roundedRect: box.insetBy(dx: 8, dy: 7), cornerRadius: 5)); $0.apply(askew) }
             }
-            func square(_ path: UIBezierPath, _ half: Double) {
-                path.move(to: point(-half, -half))
-                for (u, v) in [(half, -half), (half, half), (-half, half)] { path.addLine(to: point(u, v)) }
-                path.close()
-            }
-            side.body.draw { square($0, 1) }
-            side.light.draw { if side.lit > 0.02 { square($0, 0.88 * side.lit) } }
-            side.dots.shape.fillColor = (side.lit > 0.5 ? paint.onFill : paint.ink).cgColor
+            // They swell for an instant when their face is won
+            let age = side.stamped.map { min(1, (time - $0) / 0.35) } ?? 1, radius = 5.8 * CGFloat(1 + sin(age * .pi) * 0.7)
+            side.dots.shape.fillColor = pips.cgColor
             side.dots.draw { path in
-                guard let stamped = side.stamped else { return }
-                // They land larger than they stay
-                let age = min(1, (time - stamped) / 0.35), radius = 0.17 * (age < 0.5 ? age * 3.2 : 1.6 - (age - 0.5) * 1.2)
-                for pip in Level66.places(side.pips) {
-                    for step in 0..<14 {
-                        let angle = Double(step) / 14 * 2 * .pi, p = point(pip.x + cos(angle) * radius, pip.y + sin(angle) * radius)
-                        if step == 0 { path.move(to: p) } else { path.addLine(to: p) }
-                    }
-                    path.close()
-                }
+                for pip in Level66.places(side.pips) { path.append(Level66.round(pip.x * min(wide * 0.5, 28), pip.y * high * 0.56, radius)) }
+                path.apply(askew)
             }
         }
     }
 }
 
-/// The screen is a window on a room, and the button hangs from its ceiling: raise the phone to see it.
+/// The screen is a window on a room, and the button is stuck to its ceiling: raise the phone to see it.
 final class Level74: Level {
     /// What slides with the phone, and where each thing is at the start.
     private var room: [(view: UIView, home: CGFloat, rise: CGFloat)] = []
-    private let arrow = Shape()
+    private let arrow = UIView()
     private var button: Key!
     private var start: Double?, angle = 0.0
     /// 1 when the button is higher, -1 for who already looks at the ceiling: it is on the floor then.
     private var way = 1.0
-    private var from: CGFloat?, pull: CGFloat = 0, isPressed = false
-    private var turned: Double { start.map { ((angle - $0) * way).clamped(-8, 53) } ?? 0 }
+    /// How far the room has slid, and how far a finger drags it.
+    private var slid = 0.0, pull: CGFloat = 0, from: CGFloat?
+    private var isPressed = false, isSeen = false
+    private var turned: Double { start.map { ((angle - $0) * way).clamped(-50, 50) } ?? 0 }
     override var usesMotion: Bool { true }
 
     override func build() {
         let rise: CGFloat = 600
-        room = [(number, number.center.y, 0), (bar, barY, 0)]
-        func put(_ view: UIView, _ x: CGFloat, _ high: CGFloat) { room.append((add(view, x, below - high), below, high)) }
-
-        let frame = Shape(stroke: paint.ink, width: 4), hill = Shape(fill: paint.mid)
-        frame.draw { $0.append(UIBezierPath(roundedRect: CGRect(x: -60, y: -42, width: 120, height: 84), cornerRadius: 6)) }
-        hill.draw { path in
-            path.move(to: CGPoint(x: -50, y: 32))
-            for (x, y) in [(-18, -12), (2, 10), (20, -4), (50, 32)] as [(CGFloat, CGFloat)] { path.addLine(to: CGPoint(x: x, y: y)) }
-            path.close()
-            path.append(UIBezierPath(ovalIn: CGRect(x: 22, y: -32, width: 16, height: 16)))
-        }
-        put(hill, W * 0.28, 270)
-        put(frame, W * 0.28, 270)
-        frame.transform = .init(rotationAngle: -0.05)
-        hill.transform = frame.transform
-        let clock = Shape(stroke: paint.ink, width: 4)
-        clock.draw { path in
-            path.append(UIBezierPath(ovalIn: CGRect(x: -36, y: -36, width: 72, height: 72)))
-            path.move(to: CGPoint(x: 0, y: -22))
-            path.addLine(to: .zero)
-            path.addLine(to: CGPoint(x: 14, y: 8))
-        }
-        put(clock, W * 0.5, 400)
-
-        let ceiling = UIView().sized(W * 3, 10), cord = UIView().sized(5, 90)
-        for part in [ceiling, cord] {
-            part.backgroundColor = part === cord ? paint.mid : paint.ink
-            part.isUserInteractionEnabled = false
-        }
-        put(cord, W / 2, rise + 45)
-        put(ceiling, W / 2, rise + 90)
+        // Both begin just out of sight; the number and the bar are on the wall between them
+        let ceiling = surface(max(260, barY + 20)), floor = surface(max(260, H - barY + 30)), rose = rose()
+        floor.transform = .init(scaleX: 1, y: -1)
+        insertSubview(ceiling.at(W / 2, barY), belowSubview: bar)
+        insertSubview(floor.at(W / 2, barY), belowSubview: bar)
+        insertSubview(rose, belowSubview: bar)
         button = key("+", "key") { [unowned self] in self.press() }
-        put(button, W / 2, rise)
+        room = [(number, number.center.y, 0), (bar, barY, 0), (ceiling, barY, 0), (floor, barY, 0), (rose, below, rise), (button, below, rise)]
+        rose.at(W / 2, below - rise)
+        add(button, W / 2, below - rise)
 
-        arrow.shape.strokeColor = paint.fill.cgColor
-        arrow.shape.fillColor = nil
-        arrow.shape.lineWidth = 8
-        arrow.draw { path in
-            for y in [-14, 12] as [CGFloat] {
-                path.move(to: CGPoint(x: -22, y: y + 10))
-                path.addLine(to: CGPoint(x: 0, y: y - 10))
-                path.addLine(to: CGPoint(x: 22, y: y + 10))
+        // On the glass, while the room slides behind
+        for (colour, width) in [(paint.ground, 17), (paint.ink, 8)] as [(UIColor, CGFloat)] {
+            arrow.piece(stroke: colour, width: width) { path in
+                path.move(to: CGPoint(x: -22, y: 12))
+                path.addLine(to: CGPoint(x: 0, y: -10))
+                path.addLine(to: CGPoint(x: 22, y: 12))
             }
         }
+        arrow.isUserInteractionEnabled = false
+        arrow.alpha = 0
         add(arrow, W / 2, below)
         idle(arrow) { [unowned self] t in
-            .init(scaleX: 1, y: CGFloat(self.way)).translatedBy(x: 0, y: -CGFloat(abs(sin(t * 2.6))) * 16)
+            .init(scaleX: 1, y: CGFloat(self.way)).translatedBy(x: 0, y: -CGFloat(abs(sin(t * 2.6))) * 14)
         }
+    }
+
+    /// The ink, laid that much over the ground.
+    private func shade(_ share: CGFloat) -> UIColor { paint.ink.over(paint.ground, share) }
+
+    /// The ceiling, from its cornice so far above the bar; the floor is the same upside down.
+    private func surface(_ cornice: CGFloat) -> UIView {
+        let surface = UIView(), wide = W / 2 + 10, deep: CGFloat = 840
+        surface.isUserInteractionEnabled = false
+        func across(_ y: CGFloat, _ colour: UIColor, _ width: CGFloat) {
+            surface.piece(stroke: colour, width: width) { $0.move(to: CGPoint(x: -wide, y: -y)); $0.addLine(to: CGPoint(x: wide, y: -y)) }
+        }
+        surface.piece(fill: shade(0.1)) { $0.append(UIBezierPath(rect: CGRect(x: -wide, y: -cornice - deep, width: wide * 2, height: deep))) }
+        // Everything is larger the nearer it comes to the head: 1 at the cornice, more than 3 right above
+        func size(_ y: CGFloat) -> CGFloat { 1 + y / deep * 2.23 }
+        // The joists, one behind another at equal distances
+        for joist in 1...5 {
+            let near = 1 / (1 - CGFloat(joist) * 0.13), y = (near - 1) / 2.23 * deep
+            across(cornice + y, shade(0.2), 2 * near)
+        }
+        // The beams spread out as they come over the head
+        surface.piece(fill: shade(0.2), stroke: shade(0.34), width: 2.5) { path in
+            for beam in -4...4 {
+                let x = CGFloat(beam) * 130, half: CGFloat = 7
+                path.move(to: CGPoint(x: x - half, y: -cornice))
+                path.addLine(to: CGPoint(x: (x - half) * size(deep), y: -cornice - deep))
+                path.addLine(to: CGPoint(x: (x + half) * size(deep), y: -cornice - deep))
+                path.addLine(to: CGPoint(x: x + half, y: -cornice))
+                path.close()
+            }
+        }
+        // The cornice, with its moulding down the wall
+        surface.piece(fill: shade(0.18)) { $0.append(UIBezierPath(rect: CGRect(x: -wide, y: -cornice, width: wide * 2, height: 16))) }
+        across(cornice, paint.ink, 5)
+        across(cornice - 16, shade(0.45), 3)
+        return surface
+    }
+
+    /// The round of plaster of the ceiling, with the button in its middle.
+    private func rose() -> UIView {
+        let rose = UIView()
+        rose.isUserInteractionEnabled = false
+        func oval(_ wide: CGFloat, _ high: CGFloat) -> UIBezierPath { UIBezierPath(ovalIn: CGRect(x: -wide, y: -high, width: wide * 2, height: high * 2)) }
+        rose.piece(fill: shade(0.1), stroke: shade(0.55), width: 3) { $0.append(oval(190, 104)) }
+        // Its flutes, between the two rounds
+        rose.piece(stroke: shade(0.3), width: 3) { path in
+            for flute in 0..<28 {
+                let angle = CGFloat(flute) / 28 * 2 * .pi
+                path.move(to: CGPoint(x: cos(angle) * 142, y: sin(angle) * 76))
+                path.addLine(to: CGPoint(x: cos(angle) * 176, y: sin(angle) * 95))
+            }
+        }
+        rose.piece(fill: shade(0.1), stroke: shade(0.55), width: 3) { $0.append(oval(128, 68)) }
+        return rose
     }
 
     override func moved(_ motion: Motion, _ dt: Double) {
@@ -246,15 +313,20 @@ final class Level74: Level {
     override func tick(_ dt: Double) {
         guard !isPressed else { return }
         if from == nil { pull *= CGFloat(exp(-dt * 9)) }
-        let shift = CGFloat(turned * 12 * way) + pull
-        for one in room { one.view.center.y = one.home - one.rise * CGFloat(way) + shift }
-        arrow.alpha = CGFloat(((40 - turned) / 8).clamped(0, 1)) * CGFloat(min(1, time * 3))
+        slid += (turned * 12 * way - slid) * (1 - exp(-dt * 18))
+        for one in room { one.view.center.y = one.home - one.rise * CGFloat(way) + CGFloat(slid) + pull }
+        // The arrow waits to know which way, and has nothing left to say once the button is there
+        let isIn = (0...H).contains(button.center.y)
+        if isIn && !isSeen { tap() }
+        isSeen = isIn
+        arrow.alpha += ((isSeen || time < 0.5 ? 0 : 1) - arrow.alpha) * CGFloat(min(1, dt * 10))
     }
 
     private func press() {
         // Not where the window goes further than the canvas, and nothing is drawn
         guard !isPressed, bounds.contains(button.center) else { return }
         isPressed = true
+        arrow.isHidden = true
         tap(.medium)
         // The bar, left behind, comes back to be filled, and the ceiling makes room for it
         UIView.animate(withDuration: 0.36, delay: 0, usingSpringWithDamping: 0.75, initialSpringVelocity: 0) {
@@ -470,47 +542,63 @@ final class Level84: Level {
 
 /// What the bar needs is stuck at the bottom of the bottle: turn it upside down, then tap it.
 final class Level86: Level {
-    private let holder = UIView(), glass = Shape(), sauce = Shape()
-    private var high: CGFloat = 0
+    /// Its origin is the middle of the base of the bottle, whose drawing is 172 high.
+    private let holder = UIView(), sauce = Shape()
+    private var size: CGFloat = 1
+    /// What falls to the bar, each on its way from 0 to 1, and what it brings there.
+    private var blobs: [(view: UIView, way: Double, gift: Double)] = []
     /// How long it has been upside down, and since it no longer is: a tap may blur that for an instant.
     private var over = 0.0, lost = 0.0
     private var taps = 0, last = -1.0, hasDripped = false
     private var left = 1.0, creep = 0.0, stir = 0.0
     private var mouth: CGFloat { barY + 28 }
+    private var base: CGFloat { mouth + 172 * size }
     override var usesMotion: Bool { true }
 
     override func build() {
-        high = min(240, H - 34 - mouth)
+        size = min(240, H - 34 - mouth) / 172
         holder.isUserInteractionEnabled = false
-        add(holder, W / 2, mouth + high / 2)
-        glass.shape.strokeColor = paint.ink.cgColor
-        glass.shape.fillColor = nil
-        glass.shape.lineWidth = 5
-        let h = high
-        glass.draw { path in
-            path.move(to: CGPoint(x: -14, y: 0))
-            path.addLine(to: CGPoint(x: -14, y: h * 0.14))
-            path.addCurve(to: CGPoint(x: -46, y: h * 0.46), controlPoint1: CGPoint(x: -14, y: h * 0.28), controlPoint2: CGPoint(x: -46, y: h * 0.28))
-            path.addLine(to: CGPoint(x: -46, y: h - 16))
-            path.addQuadCurve(to: CGPoint(x: -30, y: h), controlPoint: CGPoint(x: -46, y: h))
-            path.addLine(to: CGPoint(x: 30, y: h))
-            path.addQuadCurve(to: CGPoint(x: 46, y: h - 16), controlPoint: CGPoint(x: 46, y: h))
-            path.addLine(to: CGPoint(x: 46, y: h * 0.46))
-            path.addCurve(to: CGPoint(x: 14, y: h * 0.14), controlPoint1: CGPoint(x: 46, y: h * 0.28), controlPoint2: CGPoint(x: 14, y: h * 0.28))
-            path.addLine(to: CGPoint(x: 14, y: 0))
-            // The cap, open
-            path.move(to: CGPoint(x: 20, y: 5))
-            path.addLine(to: CGPoint(x: 46, y: 15))
-            path.move(to: CGPoint(x: -20, y: 0))
-            path.addLine(to: CGPoint(x: 20, y: 0))
+        add(holder, W / 2, base)
+        func glass(_ path: UIBezierPath) {
+            path.move(to: CGPoint(x: -15, y: -172))
+            path.addLine(to: CGPoint(x: -15, y: -142))
+            path.addCurve(to: CGPoint(x: -46, y: -84), controlPoint1: CGPoint(x: -17, y: -114), controlPoint2: CGPoint(x: -46, y: -116))
+            path.addLine(to: CGPoint(x: -46, y: -12))
+            path.addQuadCurve(to: CGPoint(x: -34, y: 0), controlPoint: CGPoint(x: -46, y: 0))
+            path.addLine(to: CGPoint(x: 34, y: 0))
+            path.addQuadCurve(to: CGPoint(x: 46, y: -12), controlPoint: CGPoint(x: 46, y: 0))
+            path.addLine(to: CGPoint(x: 46, y: -84))
+            path.addCurve(to: CGPoint(x: 15, y: -142), controlPoint1: CGPoint(x: 46, y: -116), controlPoint2: CGPoint(x: 17, y: -114))
+            path.addLine(to: CGPoint(x: 15, y: -172))
         }
-        // The mouth is open: its line is cut by the ground
-        let hole = UIView().sized(20, 8)
-        hole.backgroundColor = paint.ground
+        // The sauce never leaves the glass
+        let inside = Shape(fill: .black)
+        inside.draw { glass($0); $0.apply(.init(scaleX: size, y: size)) }
         sauce.shape.fillColor = paint.fill.cgColor
-        for part in [sauce, glass, hole] as [UIView] { holder.addSubview(part); part.center = CGPoint(x: 0, y: -high / 2) }
+        sauce.mask = inside
+        holder.addSubview(sauce)
+        // A thin blank between the glass and what it holds, which may be of the same colour
+        holder.piece(size, stroke: paint.ground, width: 13, glass)
+        holder.piece(size, stroke: paint.ink, width: 5, glass)
+        // The thread of the cap that is off
+        holder.piece(size, stroke: paint.ink, width: 3) { path in
+            for y in [-163, -154] as [CGFloat] { path.move(to: CGPoint(x: -15, y: y)); path.addLine(to: CGPoint(x: 15, y: y)) }
+        }
+        // A tomato for a label
+        holder.piece(size, fill: paint.ground, stroke: paint.ink, width: 3.5) { $0.append(UIBezierPath(ovalIn: CGRect(x: -17, y: -93, width: 34, height: 34))) }
+        holder.piece(size, stroke: paint.ink, width: 3.5) { path in
+            for leaf in [CGPoint(x: -11, y: -84), CGPoint(x: 0, y: -80), CGPoint(x: 11, y: -84)] { path.move(to: CGPoint(x: 0, y: -91)); path.addLine(to: leaf) }
+        }
+        // The cap, put down beside it
+        let cap = UIView()
+        cap.isUserInteractionEnabled = false
+        cap.piece(size, fill: paint.mid) { $0.append(UIBezierPath(roundedRect: CGRect(x: -21, y: -22, width: 42, height: 24), cornerRadius: 5)) }
+        cap.piece(size, stroke: paint.ground, width: 3) { path in
+            for x in stride(from: -12, through: 12, by: 8) as StrideThrough<CGFloat> { path.move(to: CGPoint(x: x, y: -14)); path.addLine(to: CGPoint(x: x, y: -3)) }
+        }
+        add(cap, W / 2 + 86 * size, base)
         draw()
-        idle(holder) { [unowned self] t in .init(rotationAngle: self.over > 0 ? 0 : CGFloat(sin(t * 1.8)) * 0.07) }
+        idle(holder) { [unowned self] t in .init(rotationAngle: self.over > 0 ? 0 : CGFloat(sin(t * 1.8)) * 0.05) }
     }
 
     override func moved(_ motion: Motion, _ dt: Double) {
@@ -524,8 +612,7 @@ final class Level86: Level {
         if over > 0.5 && !hasDripped {
             // Turning it over gives one drop, no more
             hasDripped = true
-            drip(9)
-            after(0.2) { [unowned self] in self.filled = max(self.filled, 4) }
+            drip(9, 4)
         }
         if length(motion.force - motion.up) > 0.2 { knock() }
     }
@@ -545,41 +632,52 @@ final class Level86: Level {
         taps += 1
         tap(.medium)
         holder.shakeSideways(5)
-        drip(14 + CGFloat(taps) * 3)
-        let count = Double(taps)
-        after(0.18) { [unowned self] in self.filled = max(self.filled, count * 20) }
+        drip(17, Double(taps) * 20)
     }
 
-    private func drip(_ size: CGFloat) {
-        let drop = UIView().sized(size, size * 1.3)
-        drop.backgroundColor = paint.fill
-        drop.layer.cornerRadius = size / 2
-        drop.isUserInteractionEnabled = false
-        add(drop, W / 2, mouth + 4)
-        UIView.animate(withDuration: 0.18, delay: 0, options: .curveEaseIn, animations: { drop.center.y = self.barY }, completion: { _ in drop.removeFromSuperview() })
+    /// Behind the glass, from the bottom to the bar.
+    private func drip(_ wide: CGFloat, _ gift: Double) {
+        let blob = UIView()
+        blob.isUserInteractionEnabled = false
+        blob.piece(size, fill: paint.fill) { $0.append(UIBezierPath(ovalIn: CGRect(x: -wide * 0.62, y: -wide, width: wide * 1.24, height: wide * 2))) }
+        insertSubview(blob.at(W / 2, base - 40 * size), belowSubview: holder)
+        blobs.append((blob, 0, gift))
     }
 
     override func tick(_ dt: Double) {
-        left += (1 - Double(taps) / 5 - left) * min(1, dt * 12)
+        left += (1 - 0.95 * Double(taps) / 5 - left) * min(1, dt * 10)
         creep += ((over > 0 ? 1 : 0) - creep) * min(1, dt * 2.5)
         stir *= exp(-dt * 5)
         draw()
+        // Stuck to the glass until the neck, then falling faster and faster
+        let from = base - 40 * size
+        for index in blobs.indices {
+            blobs[index].way += dt / 0.4
+            let way = CGFloat(blobs[index].way)
+            blobs[index].view.center.y = from + (barY - from) * way * way
+            blobs[index].view.transform = .init(scaleX: 1, y: 1 + way * 0.7)
+        }
+        let landed = blobs.filter { $0.way >= 1 }
+        blobs.removeAll { $0.way >= 1 }
+        for blob in landed {
+            blob.view.removeFromSuperview()
+            filled = max(filled, blob.gift)
+        }
     }
 
+    /// The sauce sticks to the bottom, higher along the sides, whichever way the bottle is held.
     private func draw() {
-        let low = high - 7, level = low - high * 0.36 * CGFloat(left) - 4
         // It stretches towards the mouth once upside down, and jumps when it is knocked
-        let tongue = high * CGFloat(left) * (0.24 * CGFloat(creep) + 0.1 * CGFloat(stir)), wave = CGFloat(sin(time * 24) * stir) * 9
+        let top = -58 * CGFloat(left) - CGFloat(stir) * 12, tongue = CGFloat(left * creep) * 22, wave = CGFloat(sin(time * 24) * stir) * 7
         sauce.draw { path in
-            guard self.left > 0.03 else { return }
-            path.move(to: CGPoint(x: -39, y: low - 8))
-            path.addLine(to: CGPoint(x: -39, y: level + wave))
-            path.addCurve(to: CGPoint(x: 0, y: level - tongue), controlPoint1: CGPoint(x: -14, y: level + wave), controlPoint2: CGPoint(x: -14, y: level - tongue))
-            path.addCurve(to: CGPoint(x: 39, y: level - wave), controlPoint1: CGPoint(x: 14, y: level - tongue), controlPoint2: CGPoint(x: 14, y: level - wave))
-            path.addLine(to: CGPoint(x: 39, y: low - 8))
-            path.addQuadCurve(to: CGPoint(x: 28, y: low), controlPoint: CGPoint(x: 39, y: low))
-            path.addLine(to: CGPoint(x: -28, y: low))
-            path.addQuadCurve(to: CGPoint(x: -39, y: low - 8), controlPoint: CGPoint(x: -39, y: low))
+            path.move(to: CGPoint(x: -50, y: 4))
+            path.addLine(to: CGPoint(x: -50, y: top - 8 + wave))
+            path.addQuadCurve(to: CGPoint(x: -12, y: top + 2 - tongue + CGFloat(sin(time * 2)) * 2), controlPoint: CGPoint(x: -30, y: top + 12))
+            path.addQuadCurve(to: CGPoint(x: 24, y: top + 6 - tongue * 0.4), controlPoint: CGPoint(x: 12, y: top - 6 - tongue * 1.3))
+            path.addQuadCurve(to: CGPoint(x: 50, y: top - 12 - wave), controlPoint: CGPoint(x: 40, y: top + 8))
+            path.addLine(to: CGPoint(x: 50, y: 4))
+            path.close()
+            path.apply(.init(scaleX: size, y: size))
         }
     }
 }
@@ -642,42 +740,88 @@ final class Level87: Level {
     }
 }
 
-/// A safe opened by touch: turn the phone as a wheel, and change direction at each click.
+/// A safe opened by touch: turn the phone as a wheel, and change direction at each click. Its dial stays upright.
 final class Level89: Level {
-    private let dial = UIView(), knob = UIView(), mark = Shape(), pins = Shape()
-    private var arrow = UIImageView()
+    /// The door is drawn 360 wide and 186 high, 26 under the bar.
+    private let door = UIView(), dial = UIView(), ring = UIView(), mark = Shape(), pointer = UIView(), arrow = UIView()
+    private var bolts: [UIView] = [], drawn: [CGFloat] = [1, 1, 1], check: Shape!
     private var notches: [Double] = [], found: [Double] = []
     /// How far the phone was turned clockwise, in degrees, and from where it was turning the wrong way.
     private var angle = 0.0, base = 0.0, before: Double?, ticks = 0
     private var from: Double?, push = 0.0, thick: CGFloat = 0, opening = 0.0
-    private var radius: CGFloat = 0
+    private var size: CGFloat = 1
     private var way: Double { found.count % 2 == 0 ? 1 : -1 }
     override var usesMotion: Bool { true }
 
     override func build() {
         notches = [.random(in: 32...52), -.random(in: 18...48), .random(in: 25...55)]
-        radius = min(124, (H - barY) / 2 - 24)
-        dial.isUserInteractionEnabled = false
-        add(dial, W / 2, below + 2)
-        let rim = Shape(stroke: paint.ink, width: 5), marks = Shape(stroke: paint.mid, width: 3)
-        rim.draw { $0.append(UIBezierPath(ovalIn: CGRect(x: -self.radius, y: -self.radius, width: self.radius * 2, height: self.radius * 2))) }
-        marks.draw { path in
-            for step in 0..<36 {
-                path.move(to: self.point(Double(step) * 10, self.radius - 7))
-                path.addLine(to: self.point(Double(step) * 10, self.radius - (step % 3 == 0 ? 17 : 12)))
+        size = (H - barY) / 229
+        let metal = paint.ink.over(paint.ground, 0.12), safe = UIView(), body = CGRect(x: -180, y: 26, width: 360, height: 186)
+        for view in [safe, door, dial] { view.isUserInteractionEnabled = false }
+        add(safe, W / 2, barY)
+        // Behind the door, what it leaves when it opens; beside it, the wall its bolts go into
+        safe.piece(size, stroke: paint.line, width: 3) { $0.append(UIBezierPath(roundedRect: body, cornerRadius: 18)) }
+        for y in [72, 126, 180] as [CGFloat] {
+            safe.piece(size, fill: paint.ink.over(paint.ground, 0.3)) { $0.append(UIBezierPath(roundedRect: CGRect(x: 188, y: y - 17, width: 32, height: 34), cornerRadius: 6)) }
+        }
+        safe.addSubview(door)
+        for y in [72, 126, 180] as [CGFloat] {
+            let bolt = UIView()
+            bolt.piece(size, fill: paint.ink) { $0.append(UIBezierPath(roundedRect: CGRect(x: 160, y: y - 10, width: 50, height: 20), cornerRadius: 5)) }
+            door.addSubview(bolt)
+            bolts.append(bolt)
+        }
+        door.piece(size, fill: metal, stroke: paint.ink, width: 4) { $0.append(UIBezierPath(roundedRect: body, cornerRadius: 18)) }
+        door.piece(size, stroke: paint.ink, width: 8) { path in
+            for hinge in [74, 178] as [CGFloat] { path.move(to: CGPoint(x: -188, y: hinge - 14)); path.addLine(to: CGPoint(x: -188, y: hinge + 14)) }
+        }
+        door.addSubview(dial.at(0, 126 * size))
+        dial.piece(size, fill: paint.ground, stroke: paint.ink, width: 4) { $0.append(UIBezierPath(ovalIn: CGRect(x: -70, y: -70, width: 140, height: 140))) }
+        for (width, isLong) in [(2.5, false), (3.5, true)] as [(CGFloat, Bool)] {
+            ring.piece(size, stroke: paint.ink.over(paint.ground, 0.7), width: width) { path in
+                for step in 1..<36 where (step % 3 == 0) == isLong {
+                    path.move(to: self.point(Double(step) * 10, 61))
+                    path.addLine(to: self.point(Double(step) * 10, isLong ? 48 : 54))
+                }
             }
         }
-        let size = radius * 2 - 44
-        knob.sized(size, size)
-        knob.backgroundColor = paint.track
-        knob.layer.cornerRadius = size / 2
         mark.shape.strokeColor = paint.fill.cgColor
-        pins.shape.fillColor = paint.fill.cgColor
-        for part in [rim, marks, knob, pins] as [UIView] { dial.addSubview(part) }
-        knob.center = .zero
-        knob.addSubview(mark)
-        mark.at(size / 2, size / 2)
-        point()
+        mark.draw { path in
+            path.move(to: CGPoint(x: 0, y: -60 * self.size))
+            path.addLine(to: CGPoint(x: 0, y: -43 * self.size))
+        }
+        ring.addSubview(mark)
+        dial.addSubview(ring)
+        func triangle(_ path: UIBezierPath) {
+            path.move(to: CGPoint(x: -10, y: -16))
+            path.addLine(to: CGPoint(x: 10, y: -16))
+            path.addLine(to: .zero)
+            path.close()
+        }
+        pointer.piece(size, stroke: metal, width: 5, triangle)
+        pointer.piece(size, fill: paint.ink, triangle)
+        dial.addSubview(pointer.at(0, -72 * size))
+        arrow.piece(size, stroke: paint.ink, width: 7) { path in
+            path.append(UIBezierPath(arcCenter: .zero, radius: 28, startAngle: -150 * .pi / 180, endAngle: 60 * .pi / 180, clockwise: true))
+            let head = UIBezierPath()
+            head.move(to: CGPoint(x: 15, y: -3))
+            head.addLine(to: CGPoint(x: 28, y: 12))
+            head.addLine(to: CGPoint(x: 41, y: -3))
+            head.apply(.init(rotationAngle: .pi / 3))
+            path.append(head)
+        }
+        dial.addSubview(arrow)
+        // Which way to turn now
+        idle(arrow) { [unowned self] t in
+            let rest = 1 - CGFloat(t.truncatingRemainder(dividingBy: 1.6) / 1.6)
+            return .init(scaleX: CGFloat(self.way), y: 1).rotated(by: (-50 + 34 * (1 - rest * rest)) * .pi / 180)
+        }
+        check = dial.piece(size, stroke: paint.ink, width: 8) { path in
+            path.move(to: CGPoint(x: -18, y: 0))
+            path.addLine(to: CGPoint(x: -5, y: 14))
+            path.addLine(to: CGPoint(x: 20, y: -14))
+        }
+        check.isHidden = true
         lay()
     }
 
@@ -685,17 +829,6 @@ final class Level89: Level {
     private func point(_ degrees: Double, _ far: CGFloat) -> CGPoint {
         let turn = CGFloat(degrees * .pi / 180)
         return CGPoint(x: sin(turn) * far, y: -cos(turn) * far)
-    }
-
-    /// Which way to turn now.
-    private func point() {
-        arrow.removeFromSuperview()
-        let way = self.way
-        arrow = symbol(way > 0 ? "arrow.clockwise" : "arrow.counterclockwise", radius * 0.52, paint.ink)
-        dial.addSubview(arrow)
-        arrow.center = .zero
-        arrow.beat(1.4, 0.3)
-        idle(arrow) { t in .init(rotationAngle: CGFloat(max(0, sin(t * 2.4)) * way) * 0.5) }
     }
 
     override func moved(_ motion: Motion, _ dt: Double) {
@@ -719,52 +852,50 @@ final class Level89: Level {
     private func click() {
         found.append(angle)
         base = angle
-        thick = 14
+        thick = 10
         tap(.heavy)
-        pins.draw { path in
-            for angle in self.found { path.append(UIBezierPath(arcCenter: self.point(-angle, self.radius), radius: 9, startAngle: 0, endAngle: 2 * .pi, clockwise: true)) }
-        }
-        pins.beat(1.12, 0.25)
         if found.count < 3 {
             filled = Double(found.count) * 34
-            point()
+            arrow.beat(1.4, 0.3)
         } else {
             filled = 90
             arrow.isHidden = true
+            check.isHidden = false
+            check.beat(1.4, 0.3)
             after(0.6) { [unowned self] in self.filled = 100 }
         }
     }
 
     /// Turned with a finger, the dial resists and comes back.
-    override func down(_ p: CGPoint) { from = p.distance(to: dial.center) < radius + 30 ? turn(p) : nil }
+    private var middle: CGPoint { CGPoint(x: W / 2, y: barY + 126 * size) }
+    override func down(_ p: CGPoint) { from = p.distance(to: middle) < 70 * size + 30 ? turn(p) : nil }
     override func move(_ p: CGPoint) { if let from { push = (remainder(turn(p) - from, 360) * 0.2).clamped(-10, 10) } }
     override func up(_ p: CGPoint) {
         if from != nil { dial.shakeSideways(4) }
         from = nil
     }
 
-    private func turn(_ p: CGPoint) -> Double { Double(atan2(p.x - dial.center.x, dial.center.y - p.y)) * 180 / .pi }
+    private func turn(_ p: CGPoint) -> Double { Double(atan2(p.x - middle.x, middle.y - p.y)) * 180 / .pi }
 
     override func tick(_ dt: Double) {
         if from == nil { push *= exp(-dt * 10) }
         thick *= CGFloat(exp(-dt * 6))
-        // The third click lets it spin, and the safe opens
-        if found.count == 3 { opening += dt }
+        // Each click pulls a bolt, and the third one opens the door
+        for index in drawn.indices { drawn[index] += ((index < found.count ? 0 : 1) - drawn[index]) * CGFloat(1 - exp(-dt * 14)) }
+        if found.count == 3 { opening = min(1, opening + dt / 0.6) }
         lay()
     }
 
     private func lay() {
-        let size = knob.bounds.width / 2
-        mark.shape.lineWidth = 8 + CGFloat(found.count) * 3 + thick
-        mark.draw { path in
-            path.move(to: CGPoint(x: 0, y: -size + 12))
-            path.addLine(to: CGPoint(x: 0, y: -size + 26))
-        }
-        knob.transform = .init(rotationAngle: CGFloat((push - angle) * .pi / 180 + opening * opening * 26))
-        if opening > 0 {
-            let grown = 1 + CGFloat(opening) * 0.25
-            dial.transform = .init(scaleX: grown, y: grown)
-        }
+        for (index, bolt) in bolts.enumerated() { bolt.center.x = (drawn[index] - 1) * 30 * size }
+        mark.shape.lineWidth = (9 + thick) * size
+        ring.transform = .init(rotationAngle: CGFloat((push - angle) * .pi / 180))
+        // It grows when the notch is near
+        let near = found.count < 3 ? CGFloat(1 - abs(angle - notches[found.count]) / 16).clamped(0, 1) : 1, grown = 1 + near * 0.25 + thick * 0.01
+        pointer.transform = .init(scaleX: grown, y: grown)
+        // Seen turning on its hinges
+        let ajar = CGFloat(opening * 1.6 - 0.6).clamped(0, 1) * 0.35
+        door.transform = CGAffineTransform(translationX: -180 * size * ajar, y: 0).scaledBy(x: 1 - ajar, y: 1)
     }
 }
 
