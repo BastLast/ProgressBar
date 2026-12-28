@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The password: never saved, filled in nor learnt, and not shown on a full screen of its own -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <EditText
+        android:id="@+id/secret"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_gravity="center_vertical"
+        android:layout_marginStart="56dp"
+        android:background="@drawable/outline"
+        android:imeOptions="actionDone|flagNoExtractUi|flagNoFullscreen|flagNoPersonalizedLearning"
+        android:importantForAutofill="no"
+        android:inputType="textNoSuggestions"
+        android:maxLines="1"
+        android:paddingHorizontal="14dp"
+        android:saveEnabled="false"
+        android:textColor="?attr/ink"
+        android:textSize="22sp"
+        tools:ignore="LabelFor" />
+</FrameLayout>

@@ -3,14 +3,24 @@
 <resources>
     <string name="scene37">Une barre épaisse avec un trou ; le bouton dessous a la taille du trou</string>
     <string name="scene38">Une porte fermée ; on y frappe trois coups</string>
+    <string name="scene39">Un mètre ruban dans son boîtier, avec un bouton dessus</string>
+    <string name="scene40">Deux barres l\'une sous l\'autre, chacune avec son bouton ; celle du bas est grise</string>
     <string name="scene41">La barre se remplit toute seule, mais fuit par un trou</string>
     <string name="scene42">Des pointillés à la place de la barre, et un écran avec une flèche qui descend de son bord haut</string>
     <string name="scene43">Une barre épaisse qui ne se remplit plus, et une paire de ciseaux</string>
     <string name="scene44">Le nombre est posé au bout gauche de la barre, qui penche comme une bascule</string>
+    <string name="scene45">Sept touches de piano ; une vague les parcourt de gauche à droite</string>
     <string name="scene46">Le nombre a les yeux qui se ferment, au-dessus d\'un berceau qui balance lentement</string>
+    <string name="scene47">La barre est faite de cinq cases : les trois du milieu sont pleines, les deux des bouts sont vides</string>
+    <string name="scene48">Une couche recouvre tout ; un coin gratté laisse voir le bout d\'une barre</string>
+    <string name="scene49">Un cadenas, et un champ où écrire un mot de passe</string>
     <string name="scene50">Un sablier dont tout le sable est en bas</string>
+    <string name="scene51">Pas de barre, seulement deux points là où elle commence et finit ; le premier bat</string>
     <string name="scene53">Il pleut, et un parapluie ouvert couvre la barre</string>
     <string name="scene54">Une bille qui roule, et un anneau qui bat autour d\'un trou au bord de l\'écran</string>
+    <string name="scene55">Le niveau est vu de beaucoup trop près : le bas des chiffres et un bout de la barre, énormes</string>
+    <string name="scene56">Une poêle avec neuf grains de maïs</string>
+    <string name="scene57">Un escargot au début de la barre</string>
     <string name="scene58">Une horloge à aiguilles</string>
     <string name="scene60">Un ballon posé sur la barre, et un filet sous le zéro</string>
     <string name="scene61">Un téléphone qui sonne</string>

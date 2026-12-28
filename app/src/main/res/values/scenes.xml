@@ -1,16 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="scene37">A thick bar with a hole in it; the button below is as large as the hole</string>
     <string name="scene38">A closed door; someone knocks three times</string>
+    <string name="scene39" tools:ignore="MissingTranslation">A measuring tape in its case, with a button on top</string>
+    <string name="scene40" tools:ignore="MissingTranslation">Two bars, one under the other, each with its button; the one below is grey</string>
     <string name="scene41">The bar fills by itself, but leaks through a hole</string>
     <string name="scene42">Dashes where the bar should be, and a screen with an arrow coming down from its top edge</string>
     <string name="scene43">A thick bar that stops filling, and a pair of scissors</string>
     <string name="scene44">The number stands on the left end of the bar, which leans like a seesaw</string>
+    <string name="scene45" tools:ignore="MissingTranslation">Seven piano keys; a wave goes through them from left to right</string>
     <string name="scene46">The number has sleepy eyes, above a cradle that rocks slowly</string>
+    <string name="scene47" tools:ignore="MissingTranslation">The bar is in five squares: the three in the middle are full, the two at the ends are empty</string>
+    <string name="scene48" tools:ignore="MissingTranslation">A coat covers everything; a scratched corner shows the end of a bar</string>
+    <string name="scene49" tools:ignore="MissingTranslation">A padlock, and a field where to write a password</string>
     <string name="scene50">An hourglass with all its sand at the bottom</string>
+    <string name="scene51" tools:ignore="MissingTranslation">No bar, only two dots where it should start and end; the first one is beating</string>
     <string name="scene53">It is raining, and an open umbrella covers the bar</string>
     <string name="scene54">A ball that rolls, and a ring pulsing around a hole at the edge of the screen</string>
+    <string name="scene55" tools:ignore="MissingTranslation">The level is seen from much too near: the bottom of the digits and a piece of the bar, huge</string>
+    <string name="scene56" tools:ignore="MissingTranslation">A frying pan with nine grains of corn</string>
+    <string name="scene57" tools:ignore="MissingTranslation">A snail at the start of the bar</string>
     <string name="scene58">A clock with hands</string>
     <string name="scene60">A ball lying on the bar, and a net under the zero</string>
     <string name="scene61">A telephone ringing</string>
