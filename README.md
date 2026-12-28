@@ -36,9 +36,12 @@ Le joueur choisit entre trois styles (`Look.kt`) dans les réglages. Ne jamais �
 
 La police est [Inter](https://github.com/rsms/inter), sous licence SIL Open Font License 1.1. Elle n'a pas toutes les lettres : les langues concernées prennent celle du téléphone (`values-*/styles.xml`).
 
-## Images de la fiche
+## Fiches des magasins
 
-`python3 store/source/make.py` redessine les images du Play Store à partir de vrais écrans du jeu (il faut Google Chrome).
+- `store/<langue>/` pour le Play Store, `store/appstore/<langue>/` pour l'App Store, avec les notes pour l'examinateur d'Apple.
+- `python3 store/source/make.py` redessine les images des deux magasins à partir de vrais écrans des jeux (il faut Google Chrome).
+- `python3 store/source/check.py` vérifie les limites de longueur et la taille des images.
+- `PRIVACY.md` et `SUPPORT.md` servent d'adresses de confidentialité et d'assistance.
 
 ## Ajouter un niveau
 
