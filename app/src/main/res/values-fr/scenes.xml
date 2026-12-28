@@ -20,8 +20,19 @@
     <string name="scene69">Le noir, et le contour d\'une lampe de poche</string>
     <string name="scene71">Un nombre à deux chiffres</string>
     <string name="scene72">Une bille au début de la barre, et un œil qui la regarde</string>
+    <string name="scene77">Rien sous la barre, qui bat une fois comme un cœur</string>
+    <string name="scene78">De l\'eau retenue par une goupille, une pierre retenue par une autre et, dessous, une pente qui mène à la barre, mais percée d\'un trou</string>
+    <string name="scene79">Une barre qui vibre comme une corde</string>
+    <string name="scene80">Six morceaux de barre qui flottent à des profondeurs différentes</string>
     <string name="scene81">Une clé USB devant sa prise</string>
+    <string name="scene82">Une route jusqu\'à l\'horizon, une barre minuscule tout au bout, et de larges pointillés au premier plan</string>
+    <string name="scene83">L\'icône du jeu, et un doigt appuyé longuement dessus</string>
     <string name="scene85">1 pour cent, et deux gros zéros</string>
+    <string name="scene86">Une bouteille ouverte, debout sous la barre, avec un reste de sauce au fond</string>
+    <string name="scene87">Une barre pleine, toute fine, qui gonfle par moments</string>
+    <string name="scene88">Un compteur qui va jusqu\'à un million, et un bouton : plus 8. Le 8 penche par moments</string>
     <string name="scene91">Un lacet noué</string>
     <string name="scene97">Un chat qui dort sur la barre</string>
+    <!-- The shortcut on the icon of the game, on the home screen -->
+    <string name="level83_shortcut">100 %</string>
 </resources>

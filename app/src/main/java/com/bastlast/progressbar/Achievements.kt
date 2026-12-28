@@ -56,8 +56,8 @@ object Achievements {
     private const val NO_NET_LEVELS = 10
     private const val HIGH_WIRE_LEVELS = 25
 
-    /** Won by leaving it: coming back to it is no rematch. */
-    private const val WON_BY_LEAVING = 29
+    /** Won by leaving them: coming back to them is no rematch. */
+    private val WON_BY_LEAVING = setOf(29, 83)
 
     @VisibleForTesting
     internal var games: Games = GooglePlayGames
@@ -112,7 +112,7 @@ object Achievements {
         if (lastWins.size >= QUICK_LEVELS) earn(context, Achievement.QUICK)
 
         if (seconds >= STUBBORN_SECONDS) earn(context, Achievement.STUBBORN)
-        if (level in context.all(LEFT) && birth != WON_BY_LEAVING) earn(context, Achievement.REMATCH)
+        if (level in context.all(LEFT) && birth !in WON_BY_LEAVING) earn(context, Achievement.REMATCH)
         context.keep(OPENED, context.all(OPENED) - level)
         context.keep(LEFT, context.all(LEFT) - level)
     }
