@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The two clues of the levels born after the 36th: where to look, then what to do -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string-array name="hints_37">
         <item>Something is missing from this bar.</item>
         <item>Drag the button into the hole.</item>
@@ -53,48 +53,60 @@
         <item>A ball, a net…</item>
         <item>Throw the ball into the zero.</item>
     </string-array>
+    <string name="scene60" tools:ignore="MissingTranslation">A ball lying on the bar, and a net under the zero</string>
     <string-array name="hints_61">
         <item>It is for you.</item>
         <item>Hold the phone to your ear.</item>
     </string-array>
+    <string name="scene61" tools:ignore="MissingTranslation">A telephone ringing</string>
     <string-array name="hints_62">
         <item>The button is in the water. Is it really?</item>
         <item>That is only its reflection: press above, where it should be.</item>
     </string-array>
+    <string name="scene62" tools:ignore="MissingTranslation">A pond under the bar: the number and a button are reflected in it</string>
     <string-array name="hints_63">
         <item>Look in the corners.</item>
         <item>Pull the corner that curls up and peel the sheet off.</item>
     </string-array>
+    <string name="scene63" tools:ignore="MissingTranslation">The whole level is printed on a sheet, and a corner of it curls up</string>
     <string-array name="hints_65">
         <item>Your finger is not the arrow.</item>
         <item>Slide to move the arrow, tap to click.</item>
     </string-array>
+    <string name="scene65" tools:ignore="MissingTranslation">The arrow of a computer mouse, and a button</string>
     <string-array name="hints_69">
         <item>It is pitch dark in here.</item>
         <item>Turn on the flashlight of your phone.</item>
     </string-array>
+    <string name="scene69" tools:ignore="MissingTranslation">Darkness, and the outline of a flashlight</string>
     <string-array name="hints_71">
         <item>Is that the right number?</item>
         <item>Swap the two digits.</item>
     </string-array>
+    <string name="scene71" tools:ignore="MissingTranslation">A number of two digits</string>
     <string-array name="hints_72">
         <item>Do not get caught.</item>
         <item>Move while the eye is shut, freeze as soon as it opens.</item>
     </string-array>
+    <string name="scene72" tools:ignore="MissingTranslation">A ball at the start of the bar, and an eye watching it</string>
     <string-array name="hints_81">
         <item>Sure you had it the right way up?</item>
         <item>Flip it and try again. Then once more.</item>
     </string-array>
+    <string name="scene81" tools:ignore="MissingTranslation">A USB key in front of its socket</string>
     <string-array name="hints_85">
         <item>A zero is worth nothing. Well, that depends where.</item>
         <item>Put both zeros to the right of the 1.</item>
     </string-array>
+    <string name="scene85" tools:ignore="MissingTranslation">1 percent, and two large zeros</string>
     <string-array name="hints_91">
         <item>The more you pull on it, the tighter it gets.</item>
         <item>Pull on an end, not on a loop.</item>
     </string-array>
+    <string name="scene91" tools:ignore="MissingTranslation">A lace tied in a bow</string>
     <string-array name="hints_97">
         <item>You do not move a cat.</item>
         <item>Wiggle your finger further away: it will come and chase it.</item>
     </string-array>
+    <string name="scene97" tools:ignore="MissingTranslation">A cat sleeping on the bar</string>
 </resources>
