@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="run_go">Zaczynamy</string>
+    <string name="run_rules">Wszystkie poziomy po kolei, na czas. Zegar staje, gdy wychodzisz: możesz wrócić później.</string>
+    <string name="run_record">Rekord: %1$s</string>
+    <string name="run_new_record">Nowy rekord!</string>
+    <string name="run_resume">Dalej · %1$s</string>
+    <string name="run_restart">Od nowa</string>
+    <string name="run_skip">Pominąć ten poziom?\nDolicza %1$s do twojego czasu.</string>
+    <string name="run_passed">Pominięte poziomy: %1$d</string>
+</resources>

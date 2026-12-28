@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ProgressBar
 import androidx.core.view.children
+import androidx.core.view.isVisible
 import com.bastlast.progressbar.levels.LEVELS
 import com.bastlast.progressbar.levels.birth
 import com.bastlast.progressbar.levels.isPlayableOn
@@ -29,6 +30,8 @@ class MainActivity : Screen(R.layout.activity_main) {
 
     override fun onResume() {
         super.onResume()
+        Run.putAside(this)
+        findViewById<View>(R.id.speedrun).isVisible = Run.isUnlocked(this)
         dimTheChoice()
         val bar = findViewById<ProgressBar>(R.id.game)
         val playable = LEVELS.filter { it.isPlayableOn(this) }
@@ -56,6 +59,10 @@ class MainActivity : Screen(R.layout.activity_main) {
 
     fun chooseLevel(view: View) {
         startActivity(Intent(this, LevelChoice::class.java))
+    }
+
+    fun speedrun(view: View) {
+        startActivity(Intent(this, Speedrun::class.java))
     }
 
     fun explain(view: View) {

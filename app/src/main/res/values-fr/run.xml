@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="run_go">C\'est parti</string>
+    <string name="run_rules">Tous les niveaux à la suite, contre la montre. Le chrono s’arrête quand vous quittez : vous pourrez reprendre plus tard.</string>
+    <string name="run_record">Record : %1$s</string>
+    <string name="run_new_record">Nouveau record !</string>
+    <string name="run_resume">Reprendre · %1$s</string>
+    <string name="run_restart">Recommencer</string>
+    <string name="run_skip">Passer ce niveau ?\nVotre temps prendra %1$s de plus.</string>
+    <string name="run_passed">Niveaux passés : %1$d</string>
+</resources>

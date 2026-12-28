@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="run_go">Aan de slag</string>
+    <string name="run_rules">Alle levels achter elkaar, tegen de klok. De tijd stopt als je weggaat: je kunt later verder.</string>
+    <string name="run_record">Record: %1$s</string>
+    <string name="run_new_record">Nieuw record!</string>
+    <string name="run_resume">Verder · %1$s</string>
+    <string name="run_restart">Opnieuw beginnen</string>
+    <string name="run_skip">Dit level overslaan?\nEr komt %1$s bij je tijd.</string>
+    <string name="run_passed">Overgeslagen levels: %1$d</string>
+</resources>

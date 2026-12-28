@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="run_go">Ayo mulai</string>
+    <string name="run_rules">Semua level berturut-turut, melawan waktu. Waktu berhenti saat kamu keluar: kamu bisa lanjut nanti.</string>
+    <string name="run_record">Rekor: %1$s</string>
+    <string name="run_new_record">Rekor baru!</string>
+    <string name="run_resume">Lanjut · %1$s</string>
+    <string name="run_restart">Mulai lagi</string>
+    <string name="run_skip">Lewati level ini?\nWaktumu bertambah %1$s.</string>
+    <string name="run_passed">Level dilewati: %1$d</string>
+</resources>

@@ -16,8 +16,6 @@ import android.widget.TextView
 import androidx.annotation.VisibleForTesting
 import androidx.core.content.getSystemService
 import androidx.core.view.descendants
-import com.bastlast.progressbar.Payment
-import com.bastlast.progressbar.Progress
 import com.bastlast.progressbar.R
 import kotlin.math.max
 
@@ -101,9 +99,7 @@ class Level69 : Level() {
         }
         withoutLamp = if (usable.isEmpty()) withoutLamp + seconds else 0f
         if (withoutLamp > PATIENCE_SECONDS && !isFinishing) {
-            Progress.skip(this, javaClass.birth, Payment.FREE)
-            startActivity(Progress.after(this, javaClass, isNew = true))
-            finish()
+            giveWay()
         }
     }
 

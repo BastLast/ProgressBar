@@ -64,6 +64,7 @@
         <activity android:name=".StartOver" android:screenOrientation="landscape" />
         <activity android:name=".LevelChoice" android:screenOrientation="landscape" />
         <activity android:name=".TheEnd" android:screenOrientation="landscape" />
+        <activity android:name=".Speedrun" android:launchMode="singleTop" android:screenOrientation="landscape" />
         <activity android:name=".levels.Level1" android:screenOrientation="landscape" />
         <activity android:name=".levels.Level2" android:screenOrientation="landscape" />
         <activity android:name=".levels.Level3" android:screenOrientation="landscape" />

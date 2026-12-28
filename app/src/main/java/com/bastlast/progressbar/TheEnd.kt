@@ -48,6 +48,11 @@ class TheEnd : Screen(R.layout.activity_the_end) {
         }
     }
 
+    fun speedrun(view: View) {
+        startActivity(Intent(this, Speedrun::class.java))
+        finish()
+    }
+
     fun playAgain(view: View) {
         startActivity(Intent(this, LevelChoice::class.java))
         finish()

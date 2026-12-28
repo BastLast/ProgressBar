@@ -31,6 +31,7 @@ import com.bastlast.progressbar.Patience
 import com.bastlast.progressbar.Payment
 import com.bastlast.progressbar.Progress
 import com.bastlast.progressbar.R
+import com.bastlast.progressbar.Run
 import com.bastlast.progressbar.Scale
 import com.bastlast.progressbar.Screen
 import com.bastlast.progressbar.Sound
@@ -50,6 +51,9 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
 
     /** Whether this level has just been won, or passed over, for the first time. */
     private var isNew = false
+
+    /** Whether it is played against the clock, as part of a run. */
+    private val inRun by lazy { Run.isPlaying(this, javaClass.birth) }
     private val patience by lazy { Patience(this, javaClass.birth) }
     private var moved: SensorEventListener? = null
     private val question: View by lazy { findViewById(R.id.question) }
@@ -98,6 +102,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         number.text = index.toString()
+        findViewById<View>(R.id.clock).isVisible = inRun
         if (controls != 0) {
             layoutInflater.inflate(controls, findViewById<ViewGroup>(R.id.controls))
         }
@@ -206,13 +211,24 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         }
         repeated.forEach(handler::post)
         idles.forEach(ObjectAnimator::start)
-        after(HELP_AFTER_MS) { if (clues == 0) appear(findViewById(R.id.help)) }
+        if (inRun) {
+            Run.startClock()
+            showClock()
+        }
+        after(if (inRun) HELP_IN_RUN_MS else HELP_AFTER_MS) { if (clues == 0) appear(findViewById(R.id.help)) }
         patience.stir()
         after(SECOND_MS, ::waitWithThem)
         listenToMoves()
         // Only in the first levels, where nothing depends on the bars of Android nor on staying in the game
-        if (index in OFFER_PLACES && Achievements.mustOffer(this)) {
+        if (!inRun && index in OFFER_PLACES && Achievements.mustOffer(this)) {
             after(OFFER_AFTER_MS) { if (!won && !asking) offerAchievements(question) }
+        }
+    }
+
+    private fun showClock() {
+        findViewById<TextView>(R.id.clock).text = Run.write(Run.elapsed(this))
+        if (!won) {
+            after(CLOCK_MS, ::showClock)
         }
     }
 
@@ -255,6 +271,9 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         handler.removeCallbacksAndMessages(null)
         idles.forEach(ObjectAnimator::cancel)
         patience.save()
+        if (inRun && !won) {
+            Run.stopClock(this)
+        }
         moved?.let { getSystemService<SensorManager>()?.unregisterListener(it) }
     }
 
@@ -293,6 +312,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
 
     fun skip(view: View) = when {
         won || asking -> Unit
+        inRun -> ask(getString(R.string.run_skip, Run.write(Run.PENALTY_MS).substringBefore('.')), ::passOverInRun)
         isBehind() -> leave(Sound.SKIP)
         Tokens.left(this) > 0 || patience.isOver -> ask(skipQuestion(), ::passOver)
         else -> ask(getString(R.string.no_token), null)
@@ -308,6 +328,22 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         isNew = true
         Progress.skip(this, javaClass.birth, payment)
         leave(Sound.SKIP)
+    }
+
+    private fun passOverInRun() {
+        Run.leave(this, javaClass.birth, isPassedOver = true)
+        leave(Sound.SKIP)
+    }
+
+    /** What the level needs is missing after all: it gives way to the next one, at no cost. */
+    protected fun giveWay() {
+        if (inRun) {
+            Run.leave(this, javaClass.birth, isPassedOver = false)
+        } else if (!isBehind()) {
+            isNew = true
+            Progress.skip(this, javaClass.birth, Payment.FREE)
+        }
+        openNext()
     }
 
     /** Asked within the level: a window of its own would bring the bars of Android back. */
@@ -334,6 +370,9 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
 
     /** The full bar is the reward of the game: it is given time to be seen, then overflows. */
     private fun win() {
+        if (inRun) {
+            Run.leave(this, javaClass.birth, isPassedOver = false)
+        }
         Achievements.win(this, javaClass.birth, look, clues > freeClues, patience.seconds)
         isNew = javaClass.birth !in Progress.won(this)
         Progress.win(this, javaClass.birth)
@@ -364,7 +403,8 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     }
 
     private fun openNext() {
-        startActivity(Progress.after(this, javaClass, isNew).putExtra(FROM_A_WIN, true).putExtra(COLOUR_WON, paint(R.attr.fill)))
+        val next = if (inRun) Run.after(this) else Progress.after(this, javaClass, isNew)
+        startActivity(next.putExtra(FROM_A_WIN, true).putExtra(COLOUR_WON, paint(R.attr.fill)))
         finish()
     }
 
@@ -383,6 +423,8 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         private const val HOP = 1.15f
         private const val TOKEN_AFTER_MS = 400L
         private const val HELP_AFTER_MS = 90_000L
+        private const val HELP_IN_RUN_MS = 15_000L
+        private const val CLOCK_MS = 100L
         private const val SECOND_MS = 1_000L
         private const val CALM_MS = 3_000L
         private const val MOVED = 0.5f

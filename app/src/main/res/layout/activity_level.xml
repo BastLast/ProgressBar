@@ -117,6 +117,26 @@
             android:textSize="14sp" />
     </LinearLayout>
 
+    <!-- Only in a run: small, and out of the way of the fingers -->
+    <TextView
+        style="@style/Heavy"
+        android:id="@+id/clock"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:background="?attr/ground"
+        android:elevation="4dp"
+        android:fontFeatureSettings="tnum"
+        android:outlineProvider="none"
+        android:paddingHorizontal="6dp"
+        android:textColor="?attr/ink"
+        android:textSize="14sp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="4:05.3" />
+
     <!-- What the game asks the player: it covers the level, which waits meanwhile -->
     <FrameLayout
         android:id="@+id/question"

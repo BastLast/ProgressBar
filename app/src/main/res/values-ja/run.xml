@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="run_go">はじめる</string>
+    <string name="run_rules">全レベルを続けてプレイするタイムアタック。途中でやめると時計は止まり、あとで再開できます。</string>
+    <string name="run_record">ベストタイム：%1$s</string>
+    <string name="run_new_record">ベストタイム更新！</string>
+    <string name="run_resume">再開 · %1$s</string>
+    <string name="run_restart">最初から</string>
+    <string name="run_skip">このレベルをスキップしますか？\nタイムに%1$s加算されます。</string>
+    <string name="run_passed">スキップしたレベル：%1$d</string>
+</resources>

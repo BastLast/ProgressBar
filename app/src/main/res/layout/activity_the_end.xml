@@ -40,6 +40,12 @@
 
         <Button
             style="@style/Key"
+            android:id="@+id/speedrun"
+            android:onClick="speedrun"
+            android:text="@string/speedrun" />
+
+        <Button
+            style="@style/Key"
             android:onClick="rate"
             android:text="@string/rate" />
     </LinearLayout>

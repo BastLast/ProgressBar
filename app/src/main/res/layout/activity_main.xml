@@ -41,6 +41,13 @@
 
         <Button
             style="@style/Key"
+            android:id="@+id/speedrun"
+            android:onClick="speedrun"
+            android:text="@string/speedrun"
+            android:visibility="gone" />
+
+        <Button
+            style="@style/Key"
             android:id="@+id/choose"
             android:onClick="chooseLevel"
             android:text="@string/levels" />
