@@ -18,3 +18,5 @@ MOVING ON
 91 Pull the shackle. 92 (S) Upside down, then tap it. 93 Pull the button up, press; twice. 94 Drag the far bar towards you. 95 Swap the digits. 96 Squeeze from the end. 97 Follow the smudge. 98 Pull the bar down over the screen. 99 Leave the level, come back. 100 Press; swipe right; hold; press the number; spread; volume; stand up; wait; hold the hole; pull the bar down.
 
 GAME CENTER is optional and off: nothing of GameKit starts until the player says yes to it.
+
+SPEEDRUN: once every level is won or skipped, the menu has a run of them all against the clock. Skipping adds 2 minutes. The best time goes to the Game Center leaderboard, only if Game Center was turned on.
