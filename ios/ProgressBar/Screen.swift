@@ -1,0 +1,287 @@
+import UIKit
+
+/// A screen of the game. It is drawn on a canvas at least 760 wide and 400 high, enlarged to the size of the
+/// device: the same level is as comfortable on a small iPhone as on a large iPad.
+class Screen: UIView {
+    let paint: Paint
+    /// The size of the canvas.
+    let W: CGFloat, H: CGFloat
+    /// How much the canvas is enlarged on this device.
+    fileprivate(set) var zoom: CGFloat = 1
+    unowned let game: Game
+
+    /// The place of the level whose colour this screen wears; 0 is the menu.
+    init(_ game: Game, place: Int = 0) {
+        self.game = game
+        paint = game.progress.look.paint(place)
+        let canvas = Screen.canvas(for: game.size)
+        W = canvas.width
+        H = canvas.height
+        super.init(frame: CGRect(origin: .zero, size: canvas))
+        backgroundColor = paint.ground
+        isMultipleTouchEnabled = true
+        isOpaque = true
+    }
+
+    required init?(coder: NSCoder) { nil }
+
+    static func canvas(for size: CGSize) -> CGSize {
+        guard size.width > 0, size.height > 0 else { return CGSize(width: 840, height: 400) }
+        let scale = min(size.width / 760, size.height / 400)
+        return CGSize(width: size.width / scale, height: size.height / scale)
+    }
+
+    /// Called at each frame while the screen is shown.
+    func advance(_ dt: Double) {}
+    /// Called once in place.
+    func opened() {}
+    func closed() {}
+
+    @discardableResult
+    func add<V: UIView>(_ view: V, _ x: CGFloat, _ y: CGFloat) -> V {
+        addSubview(view)
+        return view.at(x, y)
+    }
+
+    @discardableResult
+    func title(_ string: String, _ size: CGFloat, _ x: CGFloat, _ y: CGFloat, width: CGFloat = 1000, on: UIView? = nil) -> Text {
+        let title = Text(string, Fonts.heavy(size), paint.ink, kern: size >= 40 ? -size * 0.04 : 0).fit(width)
+        (on ?? self).addSubview(title)
+        return title.at(x, y)
+    }
+
+    @discardableResult
+    func words(_ string: String, _ size: CGFloat, _ x: CGFloat, _ y: CGFloat, width: CGFloat = 1000, on: UIView? = nil) -> Text {
+        let words = Text(string, Fonts.medium(size), paint.ink).fit(width)
+        (on ?? self).addSubview(words)
+        return words.at(x, y)
+    }
+
+    /// Side by side, shrunk together when a language is too long for the screen.
+    @discardableResult
+    func row(_ views: [UIView], gap: CGFloat, y: CGFloat, width: CGFloat? = nil, on: UIView? = nil) -> UIView {
+        let box = UIView(), all = views.reduce(0) { $0 + $1.bounds.width } + gap * CGFloat(views.count - 1)
+        let high = views.map(\.bounds.height).max() ?? 0
+        box.sized(all, high)
+        var x: CGFloat = 0
+        for view in views {
+            box.addSubview(view)
+            view.at(x + view.bounds.width / 2, high / 2)
+            x += view.bounds.width + gap
+        }
+        let room = width ?? W - 110
+        if all > room { box.transform = CGAffineTransform(scaleX: room / all, y: room / all) }
+        (on ?? self).addSubview(box)
+        return box.at((on?.bounds.width ?? W) / 2, y)
+    }
+
+    func key(_ title: String, _ name: String, _ action: @escaping () -> Void) -> Key {
+        let key = Key(title, paint).named(name)
+        key.onPress = action
+        return key
+    }
+
+    /// The card of the menu and of the end screen.
+    func crownicles() -> UIControl {
+        let card = Card()
+        card.backgroundColor = .clear
+        card.layer.borderWidth = 1
+        card.layer.borderColor = paint.line.cgColor
+        card.layer.cornerRadius = 12
+        let image = UIImageView(image: UIImage(named: "crownicles")).sized(36, 36)
+        let above = Text(text("same_author"), Fonts.medium(12), paint.ink).fit()
+        let below = Text(text("crownicles"), Fonts.heavy(15), paint.ink).fit()
+        let width = max(above.bounds.width, below.bounds.width)
+        [image, above, below].forEach(card.addSubview)
+        card.sized(58 + width + 18, 54)
+        image.at(28, 27)
+        above.at(58 + above.bounds.width / 2, 17)
+        below.at(58 + below.bounds.width / 2, 35)
+        card.isAccessibilityElement = true
+        card.accessibilityTraits = .link
+        card.accessibilityLabel = text("crownicles")
+        card.onPress = { URL(string: text("crownicles_url")).map { UIApplication.shared.open($0) } }
+        return card
+    }
+
+    // MARK: A question drawn over the screen
+
+    private(set) var question: UIView?
+
+    /// A card with a few words and keys. While it is there, nothing else on the screen reacts.
+    func ask(_ words: String, field: UITextField? = nil, atTop: Bool = false, _ keys: [Key]) {
+        dismissQuestion()
+        let veil = UIView(frame: bounds)
+        veil.backgroundColor = paint.ground.withAlphaComponent(0.88)
+        let card = UIView()
+        card.backgroundColor = paint.ground
+        card.layer.borderColor = paint.ink.cgColor
+        card.layer.borderWidth = 2
+        card.layer.cornerRadius = 26
+        let width: CGFloat = 480
+        let label = Text(words, Fonts.heavy(20), paint.ink).fit(width - 60)
+        let extra: CGFloat = field == nil ? 0 : 66
+        card.sized(width, label.bounds.height + extra + 64 + (atTop ? 50 : 76))
+        card.addSubview(label)
+        let margin: CGFloat = atTop ? 16 : 26
+        label.at(width / 2, margin + label.bounds.height / 2)
+        if let field {
+            card.addSubview(field)
+            field.sized(width - 80, 50).at(width / 2, margin + label.bounds.height + 12 + 25)
+        }
+        row(keys, gap: 20, y: card.bounds.height - margin - 32, width: width - 40, on: card)
+        veil.addSubview(card)
+        card.at(W / 2, atTop ? card.bounds.height / 2 + 10 : H / 2)
+        veil.accessibilityViewIsModal = true
+        addSubview(veil)
+        veil.alpha = 0
+        card.transform = CGAffineTransform(translationX: 0, y: 24)
+        UIView.animate(withDuration: 0.2) { veil.alpha = 1; card.transform = .identity }
+        question = veil
+        UIAccessibility.post(notification: .screenChanged, argument: label)
+    }
+
+    func dismissQuestion() {
+        question?.endEditing(true)
+        question?.removeFromSuperview()
+        question = nil
+    }
+}
+
+private final class Card: UIControl {
+    var onPress: (() -> Void)? { didSet { addTarget(self, action: #selector(pressed), for: .touchUpInside) } }
+    @objc private func pressed() { onPress?() }
+    override func accessibilityActivate() -> Bool { onPress?(); return true }
+    override var isHighlighted: Bool { didSet { alpha = isHighlighted ? 0.6 : 1 } }
+}
+
+/// What the screens share, and the one of them that is shown.
+final class Game: UIViewController {
+    let progress: Progress
+    let sensors: Sensors
+    private(set) var screen: Screen!
+    private var link: CADisplayLink?
+    private var last: CFTimeInterval = 0
+    private var leftAt: Date?
+
+    init(progress: Progress, sensors: Sensors) {
+        self.progress = progress
+        self.sensors = sensors
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    required init?(coder: NSCoder) { nil }
+
+    var size: CGSize { view.bounds.size }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = .black
+        let centre = NotificationCenter.default
+        centre.addObserver(self, selector: #selector(slept), name: UIApplication.didEnterBackgroundNotification, object: nil)
+        centre.addObserver(self, selector: #selector(woke), name: UIApplication.didBecomeActiveNotification, object: nil)
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        guard screen == nil, link == nil else { return }
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil { return }
+        #endif
+        run()
+        first()
+    }
+
+    private func first() {
+        #if DEBUG
+        if Debug.start(self) { return }
+        #endif
+        show(Splash(self))
+    }
+
+    private func run() {
+        let link = CADisplayLink(target: self, selector: #selector(step))
+        link.add(to: .main, forMode: .common)
+        self.link = link
+    }
+
+    @objc private func step(_ link: CADisplayLink) {
+        let dt = last == 0 ? 0 : min(0.05, link.timestamp - last)
+        last = link.timestamp
+        if UIApplication.shared.applicationState == .active { screen?.advance(dt) }
+    }
+
+    // MARK: Going from one screen to another
+
+    func show(_ next: Screen) {
+        screen?.closed()
+        screen?.removeFromSuperview()
+        screen = next
+        view.addSubview(next)
+        fit()
+        setNeedsStatusBarAppearanceUpdate()
+        setNeedsUpdateOfHomeIndicatorAutoHidden()
+        setNeedsUpdateOfScreenEdgesDeferringSystemGestures()
+        if #available(iOS 16, *) { setNeedsUpdateOfSupportedInterfaceOrientations() }
+        next.opened()
+        UIAccessibility.post(notification: .screenChanged, argument: nil)
+    }
+
+    func menu() { show(Menu(self)) }
+
+    /// A level by the number it was born with, or the end when there is none left.
+    func play(_ birth: Int?, from colour: UIColor? = nil) {
+        guard let birth, let type = Levels.type(birth) else { show(TheEnd(self)); return }
+        show(type.init(self, birth: birth, from: colour))
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        fit()
+    }
+
+    /// The canvas keeps the size it was drawn with, and is only enlarged differently if the window changes.
+    private func fit() {
+        guard let screen, size.width > 0 else { return }
+        screen.zoom = min(size.width / screen.W, size.height / screen.H)
+        screen.transform = CGAffineTransform(scaleX: screen.zoom, y: screen.zoom)
+        screen.center = CGPoint(x: size.width / 2, y: size.height / 2)
+        view.backgroundColor = screen.paint.ground
+    }
+
+    // MARK: What the system asks
+
+    override var prefersStatusBarHidden: Bool { true }
+    override var prefersHomeIndicatorAutoHidden: Bool { true }
+    override var preferredScreenEdgesDeferringSystemGestures: UIRectEdge { (screen as? Level)?.edges ?? [] }
+
+    /// A level played by turning the phone must not turn with it.
+    override var supportedInterfaceOrientations: UIInterfaceOrientationMask {
+        guard screen is Level, let now = view.window?.windowScene?.interfaceOrientation else { return .landscape }
+        return now == .landscapeLeft ? .landscapeLeft : now == .landscapeRight ? .landscapeRight : .landscape
+    }
+
+    @available(iOS 26, *)
+    override var prefersInterfaceOrientationLocked: Bool { screen is Level }
+
+    @objc private func slept() {
+        leftAt = Date()
+        (screen as? Level)?.slept()
+    }
+
+    @objc private func woke() {
+        last = 0
+        if let leftAt { (screen as? Level)?.woke(after: Date().timeIntervalSince(leftAt)) }
+        leftAt = nil
+    }
+}
+
+/// Tells the level of every touch, wherever it falls.
+final class GameWindow: UIWindow {
+    override func sendEvent(_ event: UIEvent) {
+        if event.type == .touches, let level = (rootViewController as? Game)?.screen as? ProgressBar.Level, let touches = event.allTouches {
+            level.felt(touches)
+        }
+        super.sendEvent(event)
+    }
+}
