@@ -10,6 +10,7 @@ import androidx.annotation.VisibleForTesting
 import androidx.core.graphics.withScale
 import androidx.core.graphics.withTranslation
 import com.bastlast.progressbar.R
+import com.bastlast.progressbar.Sound
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.hypot
@@ -76,6 +77,7 @@ class Level65 : Level() {
 
     private fun click() {
         clicked = 1f
+        play(Sound.CLICK)
         wave.set(arrow)
         if (isOver && hit == 0f) {
             hit = 1f

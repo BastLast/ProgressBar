@@ -37,7 +37,7 @@ Il faut `numpy`. Le script refuse un son trop fort, trop faible, décalé ou qui
 
 - Un pas franc (5 points ou plus) joue toujours `step`. Un remplissage continu ne le joue qu'en changeant de degré, à 60 % du volume.
 - Jamais deux `step` à moins de 90 ms. Une barre qui hésite autour d'un degré ne le répète pas : il faut qu'elle redescende d'un degré entier.
-- Le 26 (la mélodie) joue `step` pour ses cases, une note par case.
+- Le 26 (la mélodie) joue `step` pour ses cases, une note par case : 0, 4, 7 et 12 demi-tons.
 
 ## Les règles
 
@@ -48,7 +48,8 @@ Il faut `numpy`. Le script refuse un son trop fort, trop faible, décalé ou qui
 
 ## Les niveaux à part
 
+- 17 (volume) : `step` seulement après la bonne touche, rien avant ; le vrai volume ne bouge pas.
 - 20 (ne rien faire) : silence, ni `step` ni `press` ; seulement `fail` et `win`.
 - 35 (vibrations) : pas de `press`, et aucun son pendant le message, qui ne doit se sentir que dans la main.
 - 38 (toquer) : pas de `step` ; le jeu n'écoute pas les coups pendant qu'un son sort du haut-parleur.
-- 61 (répondre) : pas de `step` ; la sonnerie se tait dès que le capteur est couvert, et `win` est joué au quart de son volume, le téléphone étant encore près de l'oreille.
+- 61 (répondre) : pas de `step` ; deux coups de sonnette, à 540 ms d'écart, toutes les 2,6 s ; la sonnerie se tait dès que le capteur est couvert, et `win` est joué au quart de son volume, le téléphone étant encore près de l'oreille.

@@ -14,6 +14,7 @@
     <string name="look_colour">每关一种颜色</string>
     <string name="look_mono">黑白</string>
     <string name="look_full">全彩</string>
+    <string name="sound">声音</string>
     <string name="slider">滑块</string>
     <string name="plug">电源插头</string>
     <string name="swipe">滑槽里的小球</string>

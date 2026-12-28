@@ -25,12 +25,14 @@ object Tokens {
 
     fun spend(context: Context) = add(context, -1)
 
-    /** Gives back the token a level was passed over with, once, when it is won at last. */
-    fun giveBack(context: Context, birth: Int) {
-        if (Progress.skipped(context)[birth] == Payment.TOKEN) {
-            Progress.skip(context, birth, Payment.GIVEN_BACK)
-            add(context, 1)
+    /** Gives back the token a level was passed over with, once, when it is won at last. Whether there was one. */
+    fun giveBack(context: Context, birth: Int): Boolean {
+        if (Progress.skipped(context)[birth] != Payment.TOKEN) {
+            return false
         }
+        Progress.skip(context, birth, Payment.GIVEN_BACK)
+        add(context, 1)
+        return true
     }
 
     enum class Answer { WRONG, ALREADY_USED, GOOD }

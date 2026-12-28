@@ -10,6 +10,7 @@ import android.os.Bundle
 import android.view.MotionEvent
 import androidx.core.graphics.withSave
 import com.bastlast.progressbar.R
+import com.bastlast.progressbar.Sound
 import kotlin.math.PI
 import kotlin.math.hypot
 import kotlin.math.max
@@ -55,6 +56,7 @@ class Level63 : Level() {
                 pull.set((finger.x - it.x).coerceAtMost(-LIFTED / 2), (finger.y - it.y).coerceAtMost(-1f))
                 if (hypot(pull.x, pull.y) > sheet.width() * ENOUGH) {
                     leaving = true
+                    play(Sound.PEEL)
                     grip = null
                 }
             }

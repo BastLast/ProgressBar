@@ -13,6 +13,7 @@ import android.view.View
 import androidx.annotation.VisibleForTesting
 import androidx.core.content.getSystemService
 import com.bastlast.progressbar.R
+import com.bastlast.progressbar.Sound
 
 /**
  * Send back the short and long vibrations of the phone: three of them, then four, then five. Only the hand
@@ -33,6 +34,13 @@ class Level35 : Level(R.layout.one_button) {
     private var answered = 0
     private var pressedAt = 0L
     private var lastMove = 0L
+
+    /** Nothing is heard while the hand listens. */
+    override fun play(sound: Sound, speed: Float, share: Float) {
+        if (sound != Sound.PRESS && sound != Sound.HINT) {
+            super.play(sound, speed, share)
+        }
+    }
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onCreate(savedInstanceState: Bundle?) {

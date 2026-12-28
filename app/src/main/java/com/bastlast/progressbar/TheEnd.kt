@@ -14,6 +14,9 @@ import com.bastlast.progressbar.levels.LEVELS
 class TheEnd : Screen(R.layout.activity_the_end) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) {
+            play(Sound.ACHIEVEMENT)
+        }
         val bars = findViewById<GridLayout>(R.id.bars)
         repeat(LEVELS.size) { index ->
             look.inflater(this, index + 1).inflate(R.layout.end_bar, bars)

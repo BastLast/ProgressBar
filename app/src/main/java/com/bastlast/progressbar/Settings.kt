@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.CycleInterpolator
+import android.widget.CompoundButton
 import android.widget.EditText
 import android.widget.TextView
 import androidx.annotation.StringRes
@@ -24,6 +25,7 @@ class Settings : Screen(R.layout.activity_settings) {
                 setOnClickListener { choose(choice) }
             }
         }
+        findViewById<CompoundButton>(R.id.sound).isChecked = Sounds.isOn(this)
     }
 
     override fun onResume() {
@@ -34,10 +36,14 @@ class Settings : Screen(R.layout.activity_settings) {
                 Tokens.Answer.GOOD -> {
                     countTokens()
                     answer(field, R.string.code_good)
+                    play(Sound.TOKEN)
                 }
                 Tokens.Answer.ALREADY_USED -> answer(field, R.string.code_used)
-                Tokens.Answer.WRONG -> field.animate().translationX(SHAKE_PX).setInterpolator(CycleInterpolator(3f)).setDuration(SHAKE_MS)
-                    .withEndAction { field.translationX = 0f }
+                Tokens.Answer.WRONG -> {
+                    play(Sound.FAIL)
+                    field.animate().translationX(SHAKE_PX).setInterpolator(CycleInterpolator(3f)).setDuration(SHAKE_MS)
+                        .withEndAction { field.translationX = 0f }
+                }
             }
             true
         }
@@ -59,6 +65,11 @@ class Settings : Screen(R.layout.activity_settings) {
             Look.choose(this, choice)
             recreate()
         }
+    }
+
+    fun switchSound(view: View) {
+        Sounds.turn(this, (view as CompoundButton).isChecked)
+        play(Sound.MENU)
     }
 
     fun leave(view: View) {

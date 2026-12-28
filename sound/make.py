@@ -237,6 +237,11 @@ def main():
         rows.append(f"| `{name}` | {use} | {volume:g} | {seconds * 1000:.0f} ms | {peak:.1f} dB |")
     size = sum(path.stat().st_size for path in HERE.glob("*.wav"))
     print(f"{len(rows)} sounds, {size} bytes")
+    # Android repeats the volumes: they have to be the same
+    code = (HERE.parent / "app/src/main/java/com/bastlast/progressbar/Sounds.kt").read_text()
+    played = {name: float(volume) for name, volume in re.findall(r"R\.raw\.(\w+), ([\d.]+)f", code)}
+    if played != {make.__name__: volume for make, volume, _ in SOUNDS}:
+        sys.exit("Sounds.kt does not play these sounds at these volumes")
     if failed or size > MOST_BYTES:
         sys.exit("Some sounds are not right")
 
