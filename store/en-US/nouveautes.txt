@@ -1,5 +1,6 @@
-6 new levels, 36 in all!
-• A fresh design, and three looks to choose from in the settings
-• The game now speaks 14 languages
-• Small animations all over the game
-If you had finished the game, it goes on at level 31.
+60 levels, and we shook everything up!
+• 24 new levels, and the old ones reworked
+• To be frank: your progress starts over from zero. To make up for it, you get one more token to skip a level
+• A token you spend comes back if you return and win the level
+• Sound
+• Google Play Games achievements, optional and off to begin with

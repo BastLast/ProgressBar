@@ -1,17 +1,17 @@
 Progressbar
 ---
-Satu bilah, 36 cara mengisinya: teka-teki yang dipecahkan dengan tangan.
+Satu bilah, 60 cara mengisinya: teka-teki yang dipecahkan dengan tangan.
 ---
 Sebuah bilah untuk diisi. Itu saja. Tapi cara mengisinya berbeda di setiap level, dan tidak ada yang memberi tahu caranya.
 
 Tentu kamu harus menekan. Tapi juga mengguncang, memiringkan, membalik, mematikan, mencolokkan, mengarahkan… atau tidak melakukan apa-apa. Ponselmu adalah pengendalinya.
 
-• 36 level, masing-masing dengan idenya sendiri
+• 60 level, masing-masing dengan idenya sendiri
 • Teka-teki dengan kompas, giroskop, cahaya, atau baterai
-• Petunjuk saat kamu buntu, dan pilihan untuk melewati level
+• Petunjuk saat kamu buntu, dan token untuk melewati level
 • Semua level favoritmu bisa dimainkan lagi
 • Tiga gaya visual untuk dipilih
-• Tanpa akun, tanpa koneksi, tanpa izin yang harus diberikan, dan tanpa pengumpulan data
+• Tanpa akun, tanpa koneksi, dan tanpa izin yang harus diberikan. Tidak ada yang dikirim selama kamu tidak mengaktifkan pencapaian Google Play Game, yang opsional dan awalnya mati
 
 Jika ponselmu tidak punya suatu sensor, level yang membutuhkannya dilewati.
 

@@ -1,5 +1,6 @@
-6 nowych poziomów, razem 36!
-• Odświeżony wygląd i trzy style do wyboru w opcjach
-• Teraz po polsku i w 13 innych językach
-• Drobne animacje w całej grze
-Jeśli gra była już ukończona, ciąg dalszy czeka na poziomie 31.
+60 poziomów i wszystko pozmieniane!
+• 24 nowe poziomy, a stare mocno przerobione
+• Mówimy wprost: twoje postępy zaczynają się od zera. Na przeprosiny dajemy dodatkowy żeton na pominięcie poziomu
+• Wydany żeton wraca, gdy wrócisz i przejdziesz ten poziom
+• Dźwięk
+• Osiągnięcia Gier Google Play, opcjonalne i na początku wyłączone
