@@ -55,6 +55,9 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     private val question: View by lazy { findViewById(R.id.question) }
     private var clues = 0
 
+    /** How many clues belong to the way of the level: reading them does not count as being helped. */
+    protected open val freeClues = 0
+
     /** While the player is being asked something, the level holds its breath. */
     private val asking get() = question.isVisible
 
@@ -252,8 +255,12 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     }
 
     /** A player who has searched for a while is offered a clue, then a plainer one, and the way out. */
-    fun help(view: View) {
-        Achievements.readHint(this)
+    open fun help(view: View) = showHint()
+
+    protected open fun showHint() {
+        if (clues >= freeClues) {
+            Achievements.readHint(this)
+        }
         val hints = javaClass.hints(this)
         findViewById<TextView>(R.id.hint).text = hints[clues++]
         findViewById<View>(R.id.more).isVisible = clues < hints.size
@@ -314,7 +321,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
 
     /** The full bar is the reward of the game: it is given time to be seen, then overflows. */
     private fun win() {
-        Achievements.win(this, javaClass.birth, look, clues > 0, patience.seconds)
+        Achievements.win(this, javaClass.birth, look, clues > freeClues, patience.seconds)
         isNew = javaClass.birth !in Progress.won(this)
         Progress.win(this, javaClass.birth)
         if (Tokens.giveBack(this, javaClass.birth)) {
