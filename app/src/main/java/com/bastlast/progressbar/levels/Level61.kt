@@ -108,7 +108,7 @@ class Level61 : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) {
         } else {
             listened = (listened - seconds * 2).coerceAtLeast(0f)
         }
-        filled = (listened / LISTEN_SECONDS * (FULL - 1)).toInt()
+        filled = (listened / LISTEN_SECONDS * (FULL - 1)).toInt().coerceAtMost(FULL - 1)
         ringOn(seconds)
     }
 
