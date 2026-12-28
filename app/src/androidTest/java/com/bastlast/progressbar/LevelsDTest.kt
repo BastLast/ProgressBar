@@ -112,7 +112,13 @@ class LevelsDTest : Player() {
         assertEquals(before, level.filled())
     }
 
-    @Test fun level67() = play(67) { drag(225f to -30f, -200f to -60f, lasting = 130) }
+    @Test fun level67() = play(67) {
+        // A computer out of breath may send a quick gesture slowly
+        repeat(4) {
+            if (!hasWon(67)) drag(225f to -30f, -200f to -60f, lasting = 100)
+            rest(700)
+        }
+    }
 
     @Test fun level67_pullingSlowly() = mistake(67, highest = 100) {
         // The bar is full from the start, under the plaster

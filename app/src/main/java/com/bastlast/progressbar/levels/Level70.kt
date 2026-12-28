@@ -132,8 +132,8 @@ class Level70 : Level() {
 
     private fun Canvas.paint() {
         val walls = scene.line(scene.shade(0.45f), 4f)
-        drawLine(LEFT - 5, TOP - 60, LEFT - 5, FLOOR + 5, walls)
-        drawLine(-LEFT + 5, TOP - 60, -LEFT + 5, FLOOR + 5, walls)
+        drawLine(LEFT - 5, TOP - 34, LEFT - 5, FLOOR + 5, walls)
+        drawLine(-LEFT + 5, TOP - 34, -LEFT + 5, FLOOR + 5, walls)
         drawLine(LEFT - 5, FLOOR + 5, -LEFT + 5, FLOOR + 5, walls)
         for (row in 0 until ROWS) {
             for (column in 0 until COLUMNS) {

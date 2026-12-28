@@ -65,6 +65,9 @@ class Level67 : Level() {
             }
             MotionEvent.ACTION_MOVE -> if (isHeld) drag(finger)
             MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> if (isHeld) {
+                // The end of a quick gesture may only be known here
+                if (action == MotionEvent.ACTION_UP) drag(finger)
+                if (isTorn) return
                 isHeld = false
                 if (hypot(pull.x, pull.y) > HURTING) hurt()
             }

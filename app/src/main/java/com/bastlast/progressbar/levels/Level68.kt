@@ -11,6 +11,7 @@ import android.os.Bundle
 import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import androidx.annotation.VisibleForTesting
+import androidx.core.graphics.withScale
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.Sound
 import kotlin.math.hypot
@@ -150,20 +151,19 @@ class Level68 : Level() {
 
     private fun Canvas.bubble(shape: Path, size: Float, isFlat: Boolean, jolt: Float) {
         val box = bounds(shape)
-        save()
-        scale(size, size, box.centerX(), box.centerY())
-        if (isFlat) {
-            drawPath(shape, scene.line(scene.shade(0.5f), 2.5f).apply { pathEffect = DashPathEffect(floatArrayOf(5f, 6f), 0f) })
-            scene.line(scene.ink, 1f).pathEffect = null
-            // What is left of the plastic
-            drawLine(box.centerX() - 6, box.centerY() + 3, box.centerX() + 5, box.centerY() - 3, scene.line(scene.shade(0.5f), 2f))
-        } else {
-            drawPath(shape, scene.solid(scene.ground))
-            drawPath(shape, scene.solid(scene.fill.faded(0.24f)))
-            drawPath(shape, scene.line(scene.fill, 3f))
-            shine(box, 1f)
+        withScale(size, size, box.centerX(), box.centerY()) {
+            if (isFlat) {
+                drawPath(shape, scene.line(scene.shade(0.5f), 2.5f).apply { pathEffect = DashPathEffect(floatArrayOf(5f, 6f), 0f) })
+                scene.line(scene.ink, 1f).pathEffect = null
+                // What is left of the plastic
+                drawLine(box.centerX() - 6, box.centerY() + 3, box.centerX() + 5, box.centerY() - 3, scene.line(scene.shade(0.5f), 2f))
+            } else {
+                drawPath(shape, scene.solid(scene.ground))
+                drawPath(shape, scene.solid(scene.fill.faded(0.24f)))
+                drawPath(shape, scene.line(scene.fill, 3f))
+                shine(box, 1f)
+            }
         }
-        restore()
         if (isFlat && jolt > 0) {
             drawCircle(box.centerX(), box.centerY(), box.width() / 2 * (1.35f - jolt * 0.4f), scene.line(scene.ink.faded(jolt * 0.8f), 3f))
         }

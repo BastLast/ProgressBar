@@ -7,6 +7,7 @@ import android.graphics.PointF
 import android.os.Bundle
 import android.view.MotionEvent
 import androidx.core.graphics.withClip
+import androidx.core.graphics.withScale
 import com.bastlast.progressbar.R
 import java.util.Locale
 import kotlin.math.abs
@@ -132,10 +133,9 @@ class Level64 : Level() {
         for (arrow in -1..1) {
             // One after the other, the way the video goes
             val lit = if (abs((1 - skipped) * 6 % 3 - 1 - arrow * side) < 0.7f) 1f else 0.4f
-            save()
-            scale(side.toFloat(), 1f, x + arrow * 24, BUTTON_Y - 14)
-            drawPath(triangle(x + arrow * 24, BUTTON_Y - 14, 10f), scene.solid(scene.ink.faded(skipped * 2 * lit)))
-            restore()
+            withScale(side.toFloat(), 1f, x + arrow * 24, BUTTON_Y - 14) {
+                drawPath(triangle(x + arrow * 24, BUTTON_Y - 14, 10f), scene.solid(scene.ink.faded(skipped * 2 * lit)))
+            }
         }
         drawText(if (side > 0) "+10" else "\u221210", x, BUTTON_Y + 26, scene.lettering(scene.ink.faded(skipped * 2), 24f))
     }
