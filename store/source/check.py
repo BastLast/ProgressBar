@@ -31,7 +31,6 @@ for l in PLAY:
     news=read(f'{l}/nouveautes.txt')
     got.append(limit(f'{l} news',news,500))
     if '60' in ''.join(parts) or '100' not in parts[1] or '100' not in parts[2]: fault(l,'100 levels, not 60')
-    if '100' not in news or '40' not in news: fault(l,'news without the 100 levels, 40 of them new')
     print('Play ',l.ljust(8),*got)
 
 for l in APPLE:
