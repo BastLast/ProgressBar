@@ -41,7 +41,7 @@ Il faut `numpy`. Le script refuse un son trop fort, trop faible, décalé ou qui
 
 ## Les règles
 
-- Muet si le joueur a éteint « Son », ou si le téléphone est en silencieux ou en vibreur.
+- Muet si le joueur a éteint « Son ». Le mode silencieux ne le coupe pas : il est pour les appels, et le jeu suit le volume du téléphone.
 - Ne coupe ni ne baisse jamais la musique du joueur.
 - Rien quand le jeu n'est plus à l'écran.
 - Aucun niveau n'a besoin du son.

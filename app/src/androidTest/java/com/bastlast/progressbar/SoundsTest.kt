@@ -87,12 +87,12 @@ class SoundsTest : Player() {
     }
 
     @Test
-    fun aSilentPhoneStaysSilent() {
+    fun theGameIsHeardWhenThePhoneOnlyVibrates() {
         audio.ringerMode = AudioManager.RINGER_MODE_VIBRATE
         waitFor("the phone vibrates only") { audio.ringerMode != AudioManager.RINGER_MODE_NORMAL }
         val level = openQuietly(1)
         level.tap()
-        assertEquals("nothing on a silent phone", emptyList<Sound>(), names)
+        assertTrue("the silent mode is for calls", names.isNotEmpty())
         audio.ringerMode = AudioManager.RINGER_MODE_NORMAL
         waitFor("the phone rings again") { audio.ringerMode == AudioManager.RINGER_MODE_NORMAL }
         level.tap()

@@ -2,13 +2,11 @@ package com.bastlast.progressbar
 
 import android.content.Context
 import android.media.AudioAttributes
-import android.media.AudioManager
 import android.media.SoundPool
 import android.os.SystemClock
 import androidx.annotation.RawRes
 import androidx.annotation.VisibleForTesting
 import androidx.core.content.edit
-import androidx.core.content.getSystemService
 import kotlin.math.pow
 
 /** Every sound of the game, made by sound/make.py, and how loud it is; sound/README.md tells when each is heard. */
@@ -33,8 +31,9 @@ enum class Sound(@param:RawRes val file: Int, val volume: Float) {
 }
 
 /**
- * Plays the sounds of the game, over the music of the player, which it never asks to stop. Silent when the player
- * turned them off, when the phone is, and when no screen of the game is shown.
+ * Plays the sounds of the game, over the music of the player, which it never asks to stop. They follow the
+ * volume of the media and not the silent mode, which is for calls. Silent when the player turned them off, and when no
+ * screen of the game is shown.
  */
 object Sounds {
     private const val FILE = "settings"
@@ -94,9 +93,6 @@ object Sounds {
     fun play(context: Context, sound: Sound, speed: Float = 1f, share: Float = 1f) {
         val now = SystemClock.uptimeMillis()
         if (screens == 0 || !isOn(context) || now - (playedAt[sound] ?: -APART_MS) < APART_MS) {
-            return
-        }
-        if (context.getSystemService<AudioManager>()?.ringerMode != AudioManager.RINGER_MODE_NORMAL) {
             return
         }
         val volume = sound.volume * share

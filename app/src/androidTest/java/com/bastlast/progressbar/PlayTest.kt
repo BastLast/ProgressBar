@@ -15,6 +15,7 @@ import com.bastlast.progressbar.levels.birth
 import com.bastlast.progressbar.levels.Level35
 import com.bastlast.progressbar.levels.isPlayableOn
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
@@ -96,6 +97,35 @@ class PlayTest : Player() {
         shell("settings put system screen_brightness 60")
         rest(500)
         play(16) { shell("settings put system screen_brightness 255") }
+    }
+
+    private fun brighten(value: Int) {
+        shell("settings put system screen_brightness $value")
+        rest(700)
+    }
+
+    /** The slider at its end tells 100 on some phones, not 255. */
+    @Test fun level16_onAPhoneThatKeepsSomeForTheSun() {
+        shell("settings put system screen_brightness_mode 0")
+        brighten(100)
+        open(16)
+        rest(1_000)
+        assertFalse("already at its highest: nothing was turned up", hasWon(16))
+        brighten(20)
+        assertFalse(hasWon(16))
+        brighten(100)
+        assertWon(16)
+    }
+
+    @Test fun level16_atItsHighestFromTheStart() {
+        shell("settings put system screen_brightness_mode 0")
+        brighten(255)
+        open(16)
+        rest(1_000)
+        assertFalse(hasWon(16))
+        brighten(120)
+        brighten(255)
+        assertWon(16)
     }
 
     @Test fun level17() = play(17) {

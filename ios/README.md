@@ -56,7 +56,7 @@ convertit les textes d'Android (`strings.xml`, `hints.xml`, `tokens.xml`, `scene
 
 ## Son
 
-Les fichiers de `Resources/Sounds` sont une copie de ceux de `sound/`, dont le README dit quand chacun s'entend et à quel volume. `Sounds.swift` les joue : muets avec le bouton silencieux, sans couper la musique du joueur, rien hors de l'écran. Un niveau qui doit se taire redéfinit `loudness(of:)`.
+Les fichiers de `Resources/Sounds` sont une copie de ceux de `sound/`, dont le README dit quand chacun s'entend et à quel volume. `Sounds.swift` les joue : au volume du téléphone, même avec le bouton silencieux, sans couper la musique du joueur, rien hors de l'écran. Un niveau qui doit se taire redéfinit `loudness(of:)`.
 
 ## Les niveaux, comparés à Android
 

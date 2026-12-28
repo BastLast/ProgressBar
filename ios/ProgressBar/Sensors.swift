@@ -89,9 +89,7 @@ class Sensors {
         let session = AVAudioSession.sharedInstance()
         volume = nil
         guard on else { return }
-        // Ambient: whoever plays music keeps it
-        try? session.setCategory(.ambient)
-        try? session.setActive(true)
+        Sounds.openSession()
         volume = session.observe(\.outputVolume, options: [.old, .new]) { [weak self] _, change in
             guard let old = change.oldValue, let new = change.newValue, old != new else { return }
             DispatchQueue.main.async { self?.onVolume?(new > old ? 1 : -1, new >= 0.999) }

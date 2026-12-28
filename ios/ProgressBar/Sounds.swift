@@ -71,6 +71,13 @@ final class Sounds {
         set { store.set(newValue, forKey: "sound"); if !newValue { hush() } }
     }
 
+    /// Heard even with the silent switch on, which is for calls: a game has the volume of the phone, and its own switch.
+    /// Whoever plays music keeps it.
+    static func openSession() {
+        try? AVAudioSession.sharedInstance().setCategory(.playback, options: .mixWithOthers)
+        try? AVAudioSession.sharedInstance().setActive(true)
+    }
+
     func play(_ name: Name, share: Float = 1, degree: Int = 0) {
         let volume = name.volume * share * (level?(name) ?? 1)
         play(file: name.rawValue, volume, degree, every: name == .step ? 0.09 : 0.04)
@@ -115,9 +122,7 @@ final class Sounds {
             connect()
         }
         if engine.isRunning { return true }
-        // Ambient: silent with the switch on the side, and whoever plays music keeps it
-        try? AVAudioSession.sharedInstance().setCategory(.ambient)
-        try? AVAudioSession.sharedInstance().setActive(true)
+        Sounds.openSession()
         try? engine.start()
         return engine.isRunning
     }
