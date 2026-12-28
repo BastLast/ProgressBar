@@ -19,4 +19,4 @@ MOVING ON
 
 GAME CENTER is optional and off: nothing of GameKit starts until the player says yes to it.
 
-SPEEDRUN: once every level is won or skipped, the menu has a run of them all against the clock. Skipping adds 2 minutes. The best time goes to the Game Center leaderboard, only if Game Center was turned on.
+SPEEDRUN: once all levels are won or skipped, they can be run against the clock; best time to Game Center if on.
