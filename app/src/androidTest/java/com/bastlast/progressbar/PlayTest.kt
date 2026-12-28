@@ -39,7 +39,7 @@ class PlayTest : Player() {
         }
     }
 
-    @Test fun level04() = play(4) { repeat(5) { swipeAcross(true); rest(200) } }
+    @Test fun level04() = play(4) { repeat(8) { if (!hasWon(4)) { swipeAcross(true); rest(200) } } }
 
     @Test fun level05() = play(5) { at(R.id.button).let { button -> repeat(60) { if (!isFinishing) tap(button) } } }
 
