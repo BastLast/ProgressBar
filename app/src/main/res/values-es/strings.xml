@@ -5,7 +5,6 @@
     <string name="explain">Info</string>
     <string name="settings">Ajustes</string>
     <string name="back">Volver</string>
-    <string name="leave">Salir</string>
     <string name="help">Una pista</string>
     <string name="skip">Saltar este nivel ›</string>
     <string name="play_again">Repetir un nivel</string>
@@ -22,7 +21,7 @@
     <string name="same_author">Del mismo creador</string>
     <string name="crownicles">Crownicles, un juego de aventura medieval</string>
     <string name="the_end">¡Bravo, todas las barras están llenas!\nGracias por jugar. Llegarán más niveles.</string>
-    <string name="rules">Llena la barra para pasar al siguiente nivel. Cada vez se llena de otra manera: descubre cómo, con los dedos o con el teléfono.\n\n¿Atascado? Aparece un «?» al cabo de 30 segundos.</string>
+    <string name="rules">Llena la barra para pasar al siguiente nivel. Cada vez se llena de otra manera: descubre cómo, con los dedos o con el teléfono.\n\n¿Atascado? Al final aparece un «?». Te juzgará un poco.</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 
     <!-- One per level, in their order -->

@@ -4,4 +4,7 @@
     <string name="achievements">Conquistas ›</string>
     <string name="achievements_count">Conquistas %1$d/%2$d ›</string>
     <string name="play_games_silent">Não foi possível conectar ao Google Play Games</string>
+    <string name="offer_achievements">Primeira conquista!\nGuardar as suas no Google Play Games?\nSe não, nada sai do seu celular.</string>
+    <string name="offer_yes">Sim</string>
+    <string name="offer_no">Não, obrigado</string>
 </resources>

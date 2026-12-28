@@ -5,7 +5,6 @@
     <string name="explain">Info</string>
     <string name="settings">Setelan</string>
     <string name="back">Kembali</string>
-    <string name="leave">Keluar</string>
     <string name="help">Petunjuk</string>
     <string name="skip">Lewati level ini ›</string>
     <string name="play_again">Main ulang satu level</string>
@@ -22,7 +21,7 @@
     <string name="same_author">Dari pembuat yang sama</string>
     <string name="crownicles">Crownicles, gim petualangan abad pertengahan</string>
     <string name="the_end">Hebat, semua bilah sudah penuh!\nTerima kasih sudah bermain. Akan ada level baru.</string>
-    <string name="rules">Isi bilahnya untuk lanjut ke level berikutnya. Cara mengisinya selalu berbeda: temukan caranya, dengan jari atau dengan ponsel.\n\nBuntu? Tanda “?” muncul setelah 30 detik.</string>
+    <string name="rules">Isi bilahnya untuk lanjut ke level berikutnya. Cara mengisinya selalu berbeda: temukan caranya, dengan jari atau dengan ponsel.\n\nBuntu? Nanti “?” akan muncul. Ia akan sedikit menghakimimu.</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 
     <!-- One per level, in their order -->

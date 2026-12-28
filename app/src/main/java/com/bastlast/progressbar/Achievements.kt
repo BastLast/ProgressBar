@@ -40,6 +40,7 @@ enum class Achievement(@param:StringRes val id: Int, val steps: Int = 1) {
 object Achievements {
     private const val FILE = "achievements"
     private const val ON = "on"
+    private const val OFFERED = "offered"
     private const val EARNED = "earned"
     private const val LOOKS = "looks"
     private const val MISTAKES = "mistakes"
@@ -138,6 +139,12 @@ object Achievements {
     fun countEarned(context: Context): Int = Achievement.entries.count { steps(context, it) == it.steps }
 
     fun canBeOn(context: Context): Boolean = games.isHere(context)
+
+    /** Whether to tell, once, a player who has just earned something that it can be kept. Not one who already chose. */
+    fun mustOffer(context: Context): Boolean =
+        canBeOn(context) && !kept(context).contains(ON) && !kept(context).getBoolean(OFFERED, false) && countEarned(context) > 0
+
+    fun offered(context: Context) = kept(context).edit { putBoolean(OFFERED, true) }
 
     fun isOn(context: Context): Boolean = kept(context).getBoolean(ON, false)
 

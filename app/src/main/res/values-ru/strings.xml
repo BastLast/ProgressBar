@@ -5,7 +5,6 @@
     <string name="explain">Инфо</string>
     <string name="settings">Настройки</string>
     <string name="back">Назад</string>
-    <string name="leave">Выйти</string>
     <string name="help">Подсказка</string>
     <string name="skip">Пропустить уровень ›</string>
     <string name="play_again">Сыграть уровень снова</string>
@@ -22,7 +21,7 @@
     <string name="same_author">От того же автора</string>
     <string name="crownicles">Crownicles, средневековая приключенческая игра</string>
     <string name="the_end">Браво, все полоски заполнены!\nСпасибо за игру. Будут и новые уровни.</string>
-    <string name="rules">Заполните полоску, чтобы перейти на следующий уровень. Каждый раз она заполняется по-новому: догадайтесь как, пальцами или телефоном.\n\nЗастряли? Через 30 секунд появится «?».</string>
+    <string name="rules">Заполните полоску, чтобы перейти на следующий уровень. Каждый раз она заполняется по-новому: догадайтесь как, пальцами или телефоном.\n\nНе получается? Рано или поздно появится «?». Он вас немного осудит.</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 
     <!-- One per level, in their order -->

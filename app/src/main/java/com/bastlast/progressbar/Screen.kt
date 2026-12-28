@@ -100,6 +100,27 @@ abstract class Screen(@LayoutRes private val layout: Int) : AppCompatActivity() 
         countAchievements()
     }
 
+    /** Tells of Google Play Games in this [box], once; nothing starts unless the player says yes. */
+    protected fun offerAchievements(box: View) {
+        Achievements.offered(this)
+        box.findViewById<TextView>(R.id.question_text).setText(R.string.offer_achievements)
+        box.findViewById<TextView>(R.id.no).apply {
+            setText(R.string.offer_no)
+            setOnClickListener { box.isVisible = false }
+        }
+        box.findViewById<TextView>(R.id.yes).apply {
+            setText(R.string.offer_yes)
+            isVisible = true
+            setOnClickListener {
+                box.isVisible = false
+                Achievements.turnOn(this@Screen) { connected ->
+                    if (connected) countAchievements() else sayGoogleIsSilent()
+                }
+            }
+        }
+        box.isVisible = true
+    }
+
     /** The card of the menu and of the end screen; without the services of Google there is none. */
     private fun countAchievements() {
         findViewById<View>(R.id.achievements_card)?.isVisible = Achievements.canBeOn(this)

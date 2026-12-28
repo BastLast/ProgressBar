@@ -4,4 +4,7 @@
     <string name="achievements">Erfolge ›</string>
     <string name="achievements_count">Erfolge %1$d/%2$d ›</string>
     <string name="play_games_silent">Keine Verbindung zu Google Play Spiele</string>
+    <string name="offer_achievements">Erster Erfolg!\nDeine Erfolge bei Google Play Spiele behalten?\nSonst verlässt nichts dein Handy.</string>
+    <string name="offer_yes">Ja</string>
+    <string name="offer_no">Nein, danke</string>
 </resources>

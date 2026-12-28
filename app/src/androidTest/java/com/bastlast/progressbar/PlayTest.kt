@@ -200,15 +200,6 @@ class PlayTest : Player() {
 
     @Test fun level33() = play(33) { repeat(5) { instrumentation.uiAutomation.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK); rest(400) } }
 
-    @Test fun level33_canBeLeft() {
-        open(33).run {
-            tap(at(R.id.way_out))
-            rest(500)
-            assertTrue(isFinishing)
-        }
-        assertTrue(!hasWon(33))
-    }
-
     @Test fun level34() = play(34) {
         val (middle, y) = at(R.id.bar)
         val half = onScreen { findViewById<View>(R.id.bar).width } / 2f

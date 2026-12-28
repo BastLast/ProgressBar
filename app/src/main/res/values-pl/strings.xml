@@ -5,7 +5,6 @@
     <string name="explain">Info</string>
     <string name="settings">Opcje</string>
     <string name="back">Wróć</string>
-    <string name="leave">Wyjdź</string>
     <string name="help">Wskazówka</string>
     <string name="skip">Pomiń ten poziom ›</string>
     <string name="play_again">Zagraj poziom ponownie</string>
@@ -22,7 +21,7 @@
     <string name="same_author">Od tego samego twórcy</string>
     <string name="crownicles">Crownicles, średniowieczna gra przygodowa</string>
     <string name="the_end">Brawo, wszystkie paski są pełne!\nDziękujemy za grę. Będzie więcej poziomów.</string>
-    <string name="rules">Wypełnij pasek, aby przejść do następnego poziomu. Za każdym razem wypełnia się inaczej: odkryj jak, palcami albo telefonem.\n\nNie wiesz, co dalej? Po 30 sekundach pojawi się „?”.</string>
+    <string name="rules">Wypełnij pasek, aby przejść do następnego poziomu. Za każdym razem wypełnia się inaczej: odkryj jak, palcami albo telefonem.\n\nUtknęło? W końcu pojawi się „?”. Trochę cię oceni.</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 
     <!-- One per level, in their order -->
