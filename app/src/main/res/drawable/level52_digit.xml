@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same frame as around the digits of the number -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#4D808080">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="16dp" />
+            <solid android:color="?attr/ground" />
+            <stroke android:width="3dp" android:color="?attr/ink" />
+        </shape>
+    </item>
+</ripple>
