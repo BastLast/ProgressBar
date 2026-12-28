@@ -1,67 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources>
     <string name="scene37">A thick bar with a hole in it; the button below is as large as the hole</string>
     <string name="scene38">A closed door; someone knocks three times</string>
-    <string name="scene39" tools:ignore="MissingTranslation">A measuring tape in its case, with a button on top</string>
-    <string name="scene40" tools:ignore="MissingTranslation">Two bars, one under the other, each with its button; the one below is grey</string>
+    <string name="scene39">A measuring tape in its case, with a button on top</string>
+    <string name="scene40">Two bars, one under the other, each with its button; the one below is grey</string>
     <string name="scene41">The bar fills by itself, but leaks through a hole</string>
     <string name="scene42">Dashes where the bar should be, and a screen with an arrow coming down from its top edge</string>
     <string name="scene43">A thick bar that stops filling, and a pair of scissors</string>
     <string name="scene44">The number stands on the left end of the bar, which leans like a seesaw</string>
-    <string name="scene45" tools:ignore="MissingTranslation">Seven piano keys; a wave goes through them from left to right</string>
+    <string name="scene45">Seven piano keys; a wave goes through them from left to right</string>
     <string name="scene46">The number has sleepy eyes, above a cradle that rocks slowly</string>
-    <string name="scene47" tools:ignore="MissingTranslation">The bar is in five squares: the three in the middle are full, the two at the ends are empty</string>
-    <string name="scene48" tools:ignore="MissingTranslation">A coat covers everything; a scratched corner shows the end of a bar</string>
-    <string name="scene49" tools:ignore="MissingTranslation">A padlock, and a field where to write a password</string>
+    <string name="scene47">The bar is in five squares: the three in the middle are full, the two at the ends are empty</string>
+    <string name="scene48">A layer of paint to scratch covers everything; a scratched corner shows the end of a bar</string>
+    <string name="scene49">A padlock, and a field where to write a password</string>
     <string name="scene50">An hourglass with all its sand at the bottom</string>
-    <string name="scene51" tools:ignore="MissingTranslation">No bar, only two dots where it should start and end; the first one is beating</string>
+    <string name="scene51">No bar, only two dots where it should start and end; the first one is beating</string>
     <string name="scene53">It is raining, and an open umbrella covers the bar</string>
     <string name="scene54">A ball that rolls, and a ring pulsing around a hole at the edge of the screen</string>
-    <string name="scene55" tools:ignore="MissingTranslation">The level is seen from much too near: the bottom of the digits and a piece of the bar, huge</string>
-    <string name="scene56" tools:ignore="MissingTranslation">A frying pan with nine grains of corn</string>
-    <string name="scene57" tools:ignore="MissingTranslation">A snail at the start of the bar</string>
+    <string name="scene55">The level is seen from much too near: the bottom of the digits and a piece of the bar, huge</string>
+    <string name="scene56">A frying pan with nine grains of corn</string>
+    <string name="scene57">A snail at the start of the bar</string>
     <string name="scene58">A clock with hands</string>
-    <string name="scene59" tools:ignore="MissingTranslation">Three marbles that run away from the finger, and a pen open on its right side</string>
+    <string name="scene59">Three marbles that run away from the finger, and a fenced enclosure open on its right side</string>
     <string name="scene60">A ball lying on the bar, and a net under the zero</string>
     <string name="scene61">A telephone ringing</string>
     <string name="scene62">A pond under the bar: the number and a button are reflected in it</string>
     <string name="scene63">The whole level is printed on a sheet, and a corner of it curls up</string>
-    <string name="scene64" tools:ignore="MissingTranslation">A video playing: a pause button, and a time that goes up to 1:40</string>
+    <string name="scene64">A video playing: a pause button, and a time that goes up to 1:40</string>
     <string name="scene65">The arrow of a computer mouse, and a button</string>
-    <string name="scene66" tools:ignore="MissingTranslation">A die unfolded into six faces, and a phone with a die\'s dots that turns like yours</string>
-    <string name="scene67" tools:ignore="MissingTranslation">A plaster stuck on the bar, with a corner coming loose</string>
-    <string name="scene68" tools:ignore="MissingTranslation">A sheet of nineteen bubbles to burst, and a number whose loops shine like them</string>
+    <string name="scene66">A die unfolded into six faces, and a phone with a die\'s dots that turns like yours</string>
+    <string name="scene67">A plaster stuck on the bar, with a corner coming loose</string>
+    <string name="scene68">A sheet of nineteen bubbles to burst, and a number whose loops shine like them</string>
     <string name="scene69">Darkness, and the outline of a flashlight</string>
-    <string name="scene70" tools:ignore="MissingTranslation">Four rows of bricks with one empty column, and a long piece lying above them</string>
+    <string name="scene70">Four rows of bricks with one empty column, and a long piece lying above them</string>
     <string name="scene71">A number of two digits</string>
     <string name="scene72">A ball at the start of the bar, and an eye watching it</string>
-    <string name="scene74" tools:ignore="MissingTranslation">A wall that moves with the phone, and an arrow pointing to what is out of sight</string>
-    <string name="scene75" tools:ignore="MissingTranslation">It looks like the end of the game, but one of the small bars is not full</string>
-    <string name="scene76" tools:ignore="MissingTranslation">A large padlock with four digits; daylight shows under its shackle</string>
-    <string name="scene77" tools:ignore="MissingTranslation">Nothing under the bar, which beats once like a heart</string>
-    <string name="scene78" tools:ignore="MissingTranslation">Water held by a pin, a stone held by another one, and below them a slope that leads to the bar, with a hole in it</string>
-    <string name="scene79" tools:ignore="MissingTranslation">A bar that vibrates like a string</string>
-    <string name="scene80" tools:ignore="MissingTranslation">Six pieces of a bar floating at different depths</string>
+    <string name="scene74">A wall that moves with the phone, and an arrow pointing to what is out of sight</string>
+    <string name="scene75">It looks like the end of the game, but one of the small bars is not full</string>
+    <string name="scene76">A large padlock with four digits; daylight shows under its shackle</string>
+    <string name="scene77">Nothing under the bar, which beats once like a heart</string>
+    <string name="scene78">Water held by a pin, a stone held by another one, and below them a slope that leads to the bar, with a hole in it</string>
+    <string name="scene79">A bar that vibrates like a string</string>
+    <string name="scene80">Six pieces of a bar floating at different depths</string>
     <string name="scene81">A USB key in front of its socket</string>
-    <string name="scene82" tools:ignore="MissingTranslation">A road to the horizon, a tiny bar at the far end of it, and wide dashes in the foreground</string>
-    <string name="scene83" tools:ignore="MissingTranslation">The icon of the game, and a finger pressing it for a long time</string>
+    <string name="scene82">A road to the horizon, a tiny bar at the far end of it, and wide dashes in the foreground</string>
+    <string name="scene83">The icon of the game, and a finger pressing it for a long time</string>
     <string name="scene85">1 percent, and two large zeros</string>
-    <string name="scene86" tools:ignore="MissingTranslation">An open bottle standing under the bar, with some sauce left at the bottom</string>
-    <string name="scene87" tools:ignore="MissingTranslation">A full bar, very thin, that swells now and then</string>
-    <string name="scene88" tools:ignore="MissingTranslation">A counter that goes up to a million, and a button: plus 8. The 8 leans now and then</string>
-    <string name="scene89" tools:ignore="MissingTranslation">A safe with a dial; an arrow shows which way to turn</string>
-    <string name="scene90" tools:ignore="MissingTranslation">A ball in a slide without ends; a wall stands between it and a hole on its right</string>
+    <string name="scene86">An open bottle standing under the bar, with some sauce left at the bottom</string>
+    <string name="scene87">A full bar, very thin, that swells now and then</string>
+    <string name="scene88">A counter that goes up to a million, and a button: plus 8. The 8 leans now and then</string>
+    <string name="scene89">A safe with a dial; an arrow shows which way to turn</string>
+    <string name="scene90">A ball in a slide without ends; a wall stands between it and a hole on its right</string>
     <string name="scene91">A lace tied in a bow</string>
-    <string name="scene92" tools:ignore="MissingTranslation">The bar fills at a steady pace, then goes behind a wall that hides its second half</string>
-    <string name="scene93" tools:ignore="MissingTranslation">Nine dots, and a faint finger mark running over some of them</string>
-    <string name="scene94" tools:ignore="MissingTranslation">A bright room with a light switch, and a pale plastic star on the wall</string>
-    <string name="scene95" tools:ignore="MissingTranslation">A full tube of toothpaste lying down, its cap off</string>
-    <string name="scene96" tools:ignore="MissingTranslation">A full glass of five parts, an empty glass of three, and a bar of two</string>
+    <string name="scene92">The bar fills at a steady pace, then goes behind a wall that hides its second half</string>
+    <string name="scene93">Nine dots, and a faint finger mark running over some of them</string>
+    <string name="scene94">A bright room with a light switch, and a pale plastic star on the wall</string>
+    <string name="scene95">A full tube of toothpaste lying down, its cap off</string>
+    <string name="scene96">A full glass of five parts, an empty glass of three, and a bar of two</string>
     <string name="scene97">A cat sleeping on the bar</string>
-    <string name="scene98" tools:ignore="MissingTranslation">A button already pressed, stuck in its housing</string>
-    <string name="scene99" tools:ignore="MissingTranslation">99 percent, and a wheel that keeps turning</string>
-    <string name="scene100" tools:ignore="MissingTranslation">A bar in ten pieces, and under it a small drawing from an earlier level</string>
+    <string name="scene98">A button already pressed, stuck in its housing</string>
+    <string name="scene99">99 percent, and a wheel that keeps turning</string>
+    <string name="scene100">A bar in ten pieces, and under it a small drawing from an earlier level</string>
     <!-- The shortcut on the icon of the game, on the home screen -->
-    <string name="level83_shortcut" tools:ignore="MissingTranslation">100%</string>
+    <string name="level83_shortcut">100%</string>
 </resources>
