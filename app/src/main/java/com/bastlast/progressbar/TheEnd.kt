@@ -16,7 +16,7 @@ class TheEnd : Screen(R.layout.activity_the_end) {
         super.onCreate(savedInstanceState)
         val bars = findViewById<GridLayout>(R.id.bars)
         repeat(LEVELS.size) { index ->
-            layoutInflater.inflate(R.layout.end_bar, bars)
+            look.inflater(this, index + 1).inflate(R.layout.end_bar, bars)
             ObjectAnimator.ofInt(bars.getChildAt(index) as ProgressBar, "progress", 0, 100).apply {
                 startDelay = index * CASCADE_MS
                 duration = FILLING_MS

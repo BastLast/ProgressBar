@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="play">Graj</string>
+    <string name="levels">Poziomy</string>
+    <string name="explain">Info</string>
+    <string name="settings">Opcje</string>
+    <string name="back">Wróć</string>
+    <string name="leave">Wyjdź</string>
+    <string name="help">Wskazówka</string>
+    <string name="skip">Pomiń ten poziom ›</string>
+    <string name="play_again">Zagraj poziom ponownie</string>
+    <string name="rate">Oceń grę</string>
+    <string name="look">Styl</string>
+    <string name="look_colour">Kolor na każdy poziom</string>
+    <string name="look_mono">Czarno-biały</string>
+    <string name="look_full">Pełny kolor</string>
+    <string name="slider">Suwak</string>
+    <string name="plug">Wtyczka</string>
+    <string name="swipe">Kulka w prowadnicy</string>
+    <string name="frame">Ramka do wypełnienia</string>
+    <string name="same_author">Od tego samego twórcy</string>
+    <string name="crownicles">Crownicles, średniowieczna gra przygodowa</string>
+    <string name="the_end">Brawo, wszystkie paski są pełne!\nDziękujemy za grę. Będzie więcej poziomów.</string>
+    <string name="rules">Wypełnij pasek, aby przejść do następnego poziomu. Za każdym razem wypełnia się inaczej: odkryj jak, palcami albo telefonem.\n\nNie wiesz, co dalej? Po 30 sekundach pojawi się „?”.</string>
+    <string name="crownicles_url">https://crownicles.com/en/</string>
+
+    <!-- One per level, in their order -->
+    <string-array name="hints">
+        <item>Po prostu przycisk.</item>
+        <item>Nigdy dwa razy z rzędu ten sam.</item>
+        <item>Cierpliwości: poczekaj, aż przycisk znów się zaświeci.</item>
+        <item>Przesuń palcem w prawo.</item>
+        <item>Szybciej!</item>
+        <item>Pasek lubi ciemność.</item>
+        <item>Trzeba trafić dokładnie w 100.</item>
+        <item>Koniec suwaka to nie to miejsce.</item>
+        <item>Złap go.</item>
+        <item>Raz w prawo, raz w lewo.</item>
+        <item>Postaw telefon pionowo.</item>
+        <item>Naciśnij i nie puszczaj.</item>
+        <item>Po jednej cyfrze: pasek pokaże, czy jest cieplej.</item>
+        <item>Podłącz go, a potem odłącz.</item>
+        <item>Raz po prawej, dwa razy po lewej.</item>
+        <item>Dość ciemny ten ekran.</item>
+        <item>Przyciski z boku telefonu.</item>
+        <item>Trzęsie się. A ty?</item>
+        <item>Nie ma przycisku. A może jest?</item>
+        <item>A gdyby tak nic nie robić?</item>
+        <item>Przesuń dłonią nad ekranem, kilka razy.</item>
+        <item>Rozciągnij, dwoma palcami.</item>
+        <item>N jak północ.</item>
+        <item>Potrzebne są obie ręce.</item>
+        <item>Połóż go na stole i obróć o pełny obrót.</item>
+        <item>Patrz, a potem powtórz.</item>
+        <item>Z drugiej strony ta liczba wygląda normalnie.</item>
+        <item>Połóż go idealnie płasko.</item>
+        <item>Daj mu chwilę pospać: wyłącz ekran.</item>
+        <item>Gotowy do startu? Zajrzyj do szybkich ustawień.</item>
+        <item>Kopiuj, wklej.</item>
+        <item>Pasek podąża za sekundami. Naciśnij, gdy zacznie się minuta.</item>
+        <item>Cofnij się, bez obaw.</item>
+        <item>Już pełny? Kłamie. Przesuń go z powrotem na początek.</item>
+        <item>Weź go do ręki, zamknij oczy, a potem powtórz.</item>
+        <item>W powietrzu nic nie waży. Wystarczą malutkie rzuty, nad poduszką.</item>
+    </string-array>
+</resources>

@@ -17,13 +17,13 @@
         android:importantForAccessibility="no" />
 
     <TextView
+        style="@style/Heavy"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:gravity="center"
         android:text="@string/the_end"
-        android:textColor="@color/white"
-        android:textSize="26sp"
-        android:textStyle="bold" />
+        android:textColor="?attr/ink"
+        android:textSize="26sp" />
 
     <LinearLayout
         android:layout_width="wrap_content"

@@ -8,13 +8,13 @@
     android:paddingVertical="12dp">
 
     <TextView
+        style="@style/Heavy"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:gravity="center"
         android:text="@string/explain"
-        android:textColor="@color/white"
-        android:textSize="48sp"
-        android:textStyle="bold" />
+        android:textColor="?attr/ink"
+        android:textSize="48sp" />
 
     <TextView
         android:layout_width="wrap_content"
@@ -22,7 +22,7 @@
         android:layout_marginTop="20dp"
         android:gravity="center"
         android:text="@string/rules"
-        android:textColor="@color/white"
+        android:textColor="?attr/ink"
         android:textSize="20sp" />
 
     <LinearLayout

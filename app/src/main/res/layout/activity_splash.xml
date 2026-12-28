@@ -7,7 +7,7 @@
         android:id="@+id/bar"
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="match_parent"
-        android:layout_height="14dp"
+        android:layout_height="16dp"
         android:layout_gravity="center"
         android:layout_marginHorizontal="64dp" />
 </FrameLayout>

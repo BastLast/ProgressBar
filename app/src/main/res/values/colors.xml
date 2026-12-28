@@ -2,5 +2,21 @@
 <resources>
     <color name="black">#000</color>
     <color name="white">#FFF</color>
-    <color name="grey">#555</color>
+
+    <!-- The ink of the full colour style, and what is seen through it -->
+    <color name="night">#0B0B0C</color>
+    <color name="night_line">#660B0B0C</color>
+    <color name="night_track">#2B0B0B0C</color>
+
+    <color name="line">#555</color>
+    <color name="track">#262626</color>
+
+    <!-- One per level, in turn; the first is that of the menu -->
+    <color name="yellow">#FFD23F</color>
+    <color name="coral">#FF6B5E</color>
+    <color name="blue">#4CC9F0</color>
+    <color name="green">#7AE582</color>
+    <color name="violet">#C49BFF</color>
+    <color name="orange">#FF9F45</color>
+    <color name="pink">#FF8FC7</color>
 </resources>

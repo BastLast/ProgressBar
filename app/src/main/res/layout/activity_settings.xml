@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:paddingHorizontal="48dp"
+    android:paddingVertical="12dp">
+
+    <TextView
+        style="@style/Heavy"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:accessibilityHeading="true"
+        android:text="@string/look"
+        android:textSize="40sp" />
+
+    <LinearLayout
+        android:id="@+id/looks"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:divider="@drawable/gap_small"
+        android:orientation="horizontal"
+        android:showDividers="middle" />
+
+    <Button
+        style="@style/Key"
+        android:layout_marginTop="20dp"
+        android:onClick="leave"
+        android:text="@string/back" />
+</LinearLayout>

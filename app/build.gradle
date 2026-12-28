@@ -9,7 +9,7 @@ android {
         applicationId = 'com.bastlast.progressbar'
         minSdk = 24
         targetSdk = 36
-        versionCode = 11
+        versionCode = 12
         versionName = '1.1.0'
         testInstrumentationRunner = 'androidx.test.runner.AndroidJUnitRunner'
     }
@@ -31,6 +31,10 @@ android {
             shrinkResources = true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
         }
+    }
+    // Lets the player choose the language of the game alone, in the settings of Android 13 and later
+    androidResources {
+        generateLocaleConfig = true
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

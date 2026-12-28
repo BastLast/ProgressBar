@@ -12,7 +12,7 @@ class LevelChoice : Screen(R.layout.activity_level_choice) {
         super.onCreate(savedInstanceState)
         val grid = findViewById<GridLayout>(R.id.levels)
         LEVELS.forEachIndexed { index, _ ->
-            layoutInflater.inflate(R.layout.level_choice_item, grid)
+            look.inflater(this, index + 1).inflate(R.layout.level_choice_item, grid)
             (grid.getChildAt(index) as TextView).apply {
                 text = (index + 1).toString()
                 scaleX = 0f

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="play">Spielen</string>
+    <string name="levels">Level</string>
+    <string name="explain">Info</string>
+    <string name="settings">Optionen</string>
+    <string name="back">Zurück</string>
+    <string name="leave">Verlassen</string>
+    <string name="help">Ein Tipp</string>
+    <string name="skip">Level überspringen ›</string>
+    <string name="play_again">Level wiederholen</string>
+    <string name="rate">Spiel bewerten</string>
+    <string name="look">Stil</string>
+    <string name="look_colour">Eine Farbe pro Level</string>
+    <string name="look_mono">Schwarz-weiß</string>
+    <string name="look_full">Volle Farbe</string>
+    <string name="slider">Ein Schieberegler</string>
+    <string name="plug">Ein Netzstecker</string>
+    <string name="swipe">Eine Kugel in ihrer Bahn</string>
+    <string name="frame">Ein Rahmen zum Füllen</string>
+    <string name="same_author">Vom selben Entwickler</string>
+    <string name="crownicles">Crownicles, ein mittelalterliches Abenteuerspiel</string>
+    <string name="the_end">Bravo, alle Balken sind voll!\nDanke fürs Spielen. Weitere Level folgen.</string>
+    <string name="rules">Fülle den Balken, um ins nächste Level zu kommen. Er füllt sich jedes Mal anders: Finde heraus wie, mit den Fingern oder mit dem Handy.\n\nHängst du fest? Nach 30 Sekunden erscheint ein „?“.</string>
+    <string name="crownicles_url">https://crownicles.com/en/</string>
+
+    <!-- One per level, in their order -->
+    <string-array name="hints">
+        <item>Einfach der Knopf.</item>
+        <item>Nie zweimal denselben hintereinander.</item>
+        <item>Geduld: Warte, bis der Knopf wieder leuchtet.</item>
+        <item>Wische mit dem Finger nach rechts.</item>
+        <item>Schneller!</item>
+        <item>Der Balken mag es dunkel.</item>
+        <item>Du musst genau auf 100 kommen.</item>
+        <item>Das Ende des Reglers ist nicht die richtige Stelle.</item>
+        <item>Fang ihn.</item>
+        <item>Einmal nach rechts, einmal nach links.</item>
+        <item>Stell das Handy aufrecht.</item>
+        <item>Drücken und nicht loslassen.</item>
+        <item>Eine Ziffer nach der anderen: Der Balken zeigt, ob es wärmer wird.</item>
+        <item>Einstecken, dann wieder ausstecken.</item>
+        <item>Einmal rechts, zweimal links.</item>
+        <item>Ziemlich dunkel, dieser Bildschirm.</item>
+        <item>Die Tasten an der Seite des Handys.</item>
+        <item>Sie zittert. Und du?</item>
+        <item>Es gibt keinen Knopf. Oder doch?</item>
+        <item>Und wenn du einfach nichts tust?</item>
+        <item>Bewege die Hand mehrmals über den Bildschirm.</item>
+        <item>Auseinanderziehen, mit zwei Fingern.</item>
+        <item>N wie Norden.</item>
+        <item>Du brauchst beide Hände.</item>
+        <item>Leg es auf den Tisch und dreh es einmal ganz herum.</item>
+        <item>Zuschauen, dann wiederholen.</item>
+        <item>Von der anderen Seite gesehen ist diese Zahl richtig herum.</item>
+        <item>Leg es ganz flach hin.</item>
+        <item>Lass es ein wenig schlafen: Schalte den Bildschirm aus.</item>
+        <item>Bereit zum Abheben? Schau in die Schnelleinstellungen.</item>
+        <item>Kopieren, einfügen.</item>
+        <item>Der Balken folgt den Sekunden. Drücke, wenn die Minute umspringt.</item>
+        <item>Geh zurück, keine Angst.</item>
+        <item>Schon voll? Er lügt. Schieb ihn zurück bis zum Anfang.</item>
+        <item>Nimm es in die Hand, schließ die Augen und wiederhole.</item>
+        <item>In der Luft wiegt es nichts. Winzige Würfe reichen, über einem Kissen.</item>
+    </string-array>
+</resources>

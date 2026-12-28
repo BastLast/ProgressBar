@@ -22,6 +22,7 @@ import androidx.core.view.isVisible
 import com.bastlast.progressbar.Progress
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.Screen
+import com.bastlast.progressbar.paint
 
 /**
  * A level: one progress bar, and its own way of filling it. Under the bar come its [controls], or a [sign]
@@ -37,6 +38,8 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     private val curtain: View by lazy { findViewById(R.id.curtain) }
     protected val number: TextView by lazy { findViewById(R.id.number) }
     private val index by lazy { LEVELS.indexOf(javaClass) + 1 }
+
+    override val palette get() = index
 
     /** How full the bar is; reaching 100 wins the level. */
     protected var filled = 0
@@ -69,9 +72,10 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         }
     }
 
-    /** The white of the level just won shrinks back into a bar, then the rest of the screen comes in. */
+    /** The colour of the level just won shrinks back into a bar, then the rest of the screen comes in. */
     private fun enter() {
         if (intent.getBooleanExtra(FROM_A_WIN, false)) {
+            curtain.setBackgroundColor(intent.getIntExtra(COLOUR_WON, paint(R.attr.fill)))
             curtain.isVisible = true
             centreCurtainOnBar()
             curtain.animate().scaleX(bar.width.toFloat() / curtain.width).scaleY(0f).setDuration(CURTAIN_MS).setInterpolator(DecelerateInterpolator()).withEndAction { curtain.isVisible = false }
@@ -198,6 +202,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
             val size = it.get(number)
             ObjectAnimator.ofFloat(number, it, size, size * HOP, size).setDuration(FILLING_MS).start()
         }
+        curtain.setBackgroundColor(paint(R.attr.fill))
         centreCurtainOnBar()
         curtain.scaleX = bar.width.toFloat() / curtain.width.coerceAtLeast(1)
         curtain.scaleY = bar.height.toFloat() / curtain.height.coerceAtLeast(1)
@@ -209,13 +214,14 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     }
 
     private fun openNext() {
-        startActivity(Progress.screenOf(this, index + 1).putExtra(FROM_A_WIN, true))
+        startActivity(Progress.screenOf(this, index + 1).putExtra(FROM_A_WIN, true).putExtra(COLOUR_WON, paint(R.attr.fill)))
         finish()
     }
 
     companion object {
         const val FULL = 100
         private const val FROM_A_WIN = "fromAWin"
+        private const val COLOUR_WON = "colourWon"
         private const val FILLING_MS = 260L
         private const val CURTAIN_MS = 260L
         private const val ENTRANCE_MS = 320L

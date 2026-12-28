@@ -15,7 +15,7 @@
         android:paddingHorizontal="12dp"
         android:selectAllOnFocus="true"
         android:text="@string/piece"
-        android:textColor="@color/white"
+        android:textColor="?attr/fill"
         android:textIsSelectable="true"
         android:textSize="28sp" />
 
@@ -29,6 +29,6 @@
         android:importantForAutofill="no"
         android:inputType="textNoSuggestions"
         android:paddingHorizontal="12dp"
-        android:textColor="@color/white"
+        android:textColor="?attr/fill"
         android:textSize="28sp" />
 </LinearLayout>

@@ -42,6 +42,10 @@ class MainActivity : Screen(R.layout.activity_main) {
         startActivity(Intent(this, About::class.java))
     }
 
+    fun settings(view: View) {
+        startActivity(Intent(this, Settings::class.java))
+    }
+
     private companion object {
         const val FILLING_MS = 700L
         const val RISE_PX = 36f

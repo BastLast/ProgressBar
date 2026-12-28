@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="play">Играть</string>
+    <string name="levels">Уровни</string>
+    <string name="explain">Инфо</string>
+    <string name="settings">Настройки</string>
+    <string name="back">Назад</string>
+    <string name="leave">Выйти</string>
+    <string name="help">Подсказка</string>
+    <string name="skip">Пропустить уровень ›</string>
+    <string name="play_again">Сыграть уровень снова</string>
+    <string name="rate">Оценить игру</string>
+    <string name="look">Стиль</string>
+    <string name="look_colour">Свой цвет у уровня</string>
+    <string name="look_mono">Чёрно-белый</string>
+    <string name="look_full">Полный цвет</string>
+    <string name="slider">Ползунок</string>
+    <string name="plug">Вилка</string>
+    <string name="swipe">Шарик в жёлобе</string>
+    <string name="frame">Рамка, которую нужно заполнить</string>
+    <string name="same_author">От того же автора</string>
+    <string name="crownicles">Crownicles, средневековая приключенческая игра</string>
+    <string name="the_end">Браво, все полоски заполнены!\nСпасибо за игру. Будут и новые уровни.</string>
+    <string name="rules">Заполните полоску, чтобы перейти на следующий уровень. Каждый раз она заполняется по-новому: догадайтесь как, пальцами или телефоном.\n\nЗастряли? Через 30 секунд появится «?».</string>
+    <string name="crownicles_url">https://crownicles.com/en/</string>
+
+    <!-- One per level, in their order -->
+    <string-array name="hints">
+        <item>Просто кнопка.</item>
+        <item>Никогда одну и ту же дважды подряд.</item>
+        <item>Терпение: дождитесь, пока кнопка снова загорится.</item>
+        <item>Проведите пальцем вправо.</item>
+        <item>Быстрее!</item>
+        <item>Полоска любит темноту.</item>
+        <item>Нужно попасть ровно в 100.</item>
+        <item>Конец ползунка — не то место.</item>
+        <item>Поймайте её.</item>
+        <item>Раз вправо, раз влево.</item>
+        <item>Поставьте телефон вертикально.</item>
+        <item>Нажмите и не отпускайте.</item>
+        <item>По одной цифре: полоска подскажет, теплее или холоднее.</item>
+        <item>Подключите зарядку, а потом отключите.</item>
+        <item>Раз справа, два раза слева.</item>
+        <item>Темновато на этом экране.</item>
+        <item>Кнопки сбоку телефона.</item>
+        <item>Он дрожит. А вы?</item>
+        <item>Кнопки нет. Или всё-таки есть?</item>
+        <item>А если ничего не делать?</item>
+        <item>Проведите рукой над экраном несколько раз.</item>
+        <item>Растяните двумя пальцами.</item>
+        <item>N — это север.</item>
+        <item>Нужны обе руки.</item>
+        <item>Положите его на стол и поверните на полный оборот.</item>
+        <item>Смотрите, а потом повторите.</item>
+        <item>С другой стороны это число читается правильно.</item>
+        <item>Положите его совершенно ровно.</item>
+        <item>Дайте ему поспать: выключите экран.</item>
+        <item>Готовы к взлёту? Загляните в быстрые настройки.</item>
+        <item>Копировать, вставить.</item>
+        <item>Полоска следует за секундами. Нажмите, когда начнётся минута.</item>
+        <item>Вернитесь назад, не бойтесь.</item>
+        <item>Уже полная? Она врёт. Сдвиньте её обратно к началу.</item>
+        <item>Возьмите его в руку, закройте глаза и повторите.</item>
+        <item>В воздухе он ничего не весит. Хватит совсем маленьких бросков над подушкой.</item>
+    </string-array>
+</resources>

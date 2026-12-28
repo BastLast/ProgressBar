@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The font of the game lacks letters of this language: the one of the phone has them all -->
+<resources>
+    <style name="FontOfGame" parent="Theme.AppCompat.NoActionBar">
+        <item name="fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="FontOfTitles">
+        <item name="fontFamily">sans-serif-black</item>
+        <item name="android:fontFamily">sans-serif-black</item>
+    </style>
+
+    <style name="FontOfKeys" parent="Widget.AppCompat.Button.Borderless">
+        <item name="fontFamily">sans-serif-black</item>
+        <item name="android:fontFamily">sans-serif-black</item>
+    </style>
+</resources>

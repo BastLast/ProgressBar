@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="play">Main</string>
+    <string name="levels">Level</string>
+    <string name="explain">Info</string>
+    <string name="settings">Setelan</string>
+    <string name="back">Kembali</string>
+    <string name="leave">Keluar</string>
+    <string name="help">Petunjuk</string>
+    <string name="skip">Lewati level ini ›</string>
+    <string name="play_again">Main ulang satu level</string>
+    <string name="rate">Beri nilai</string>
+    <string name="look">Gaya</string>
+    <string name="look_colour">Satu warna per level</string>
+    <string name="look_mono">Hitam putih</string>
+    <string name="look_full">Penuh warna</string>
+    <string name="slider">Penggeser</string>
+    <string name="plug">Colokan listrik</string>
+    <string name="swipe">Bola di relnya</string>
+    <string name="frame">Bingkai untuk diisi</string>
+    <string name="same_author">Dari pembuat yang sama</string>
+    <string name="crownicles">Crownicles, gim petualangan abad pertengahan</string>
+    <string name="the_end">Hebat, semua bilah sudah penuh!\nTerima kasih sudah bermain. Akan ada level baru.</string>
+    <string name="rules">Isi bilahnya untuk lanjut ke level berikutnya. Cara mengisinya selalu berbeda: temukan caranya, dengan jari atau dengan ponsel.\n\nBuntu? Tanda “?” muncul setelah 30 detik.</string>
+    <string name="crownicles_url">https://crownicles.com/en/</string>
+
+    <!-- One per level, in their order -->
+    <string-array name="hints">
+        <item>Tombolnya, itu saja.</item>
+        <item>Jangan tombol yang sama dua kali berturut-turut.</item>
+        <item>Sabar: tunggu tombolnya menyala lagi.</item>
+        <item>Geser jarimu ke kanan.</item>
+        <item>Lebih cepat!</item>
+        <item>Bilahnya suka gelap.</item>
+        <item>Harus tepat 100.</item>
+        <item>Ujung penggeser bukan tempat yang benar.</item>
+        <item>Tangkap dia.</item>
+        <item>Sekali ke kanan, sekali ke kiri.</item>
+        <item>Tegakkan ponselnya.</item>
+        <item>Tekan, dan jangan dilepas.</item>
+        <item>Satu angka setiap kali: bilahnya memberi tahu jika sudah dekat.</item>
+        <item>Colokkan, lalu cabut.</item>
+        <item>Sekali di kanan, dua kali di kiri.</item>
+        <item>Layar ini agak gelap.</item>
+        <item>Tombol di sisi ponsel.</item>
+        <item>Dia bergetar. Kamu?</item>
+        <item>Tidak ada tombol. Atau ada?</item>
+        <item>Bagaimana kalau kamu diam saja?</item>
+        <item>Lewatkan tanganmu di atas layar, beberapa kali.</item>
+        <item>Rentangkan, dengan dua jari.</item>
+        <item>N berarti utara.</item>
+        <item>Butuh dua tangan.</item>
+        <item>Letakkan di meja dan putar satu putaran penuh.</item>
+        <item>Perhatikan, lalu ulangi.</item>
+        <item>Dilihat dari sisi lain, angka ini terbaca benar.</item>
+        <item>Letakkan benar-benar datar.</item>
+        <item>Biarkan dia tidur sebentar: matikan layar.</item>
+        <item>Siap lepas landas? Lihat di setelan cepat.</item>
+        <item>Salin, tempel.</item>
+        <item>Bilahnya mengikuti detik. Tekan saat menit berganti.</item>
+        <item>Kembali saja, jangan takut.</item>
+        <item>Sudah penuh? Dia bohong. Dorong kembali ke awal.</item>
+        <item>Pegang di tanganmu, pejamkan mata, lalu ulangi.</item>
+        <item>Di udara, dia tidak punya berat. Lemparan kecil saja cukup, di atas bantal.</item>
+    </string-array>
+</resources>

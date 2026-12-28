@@ -11,7 +11,7 @@
         android:id="@+id/square1"
         android:layout_width="72dp"
         android:layout_height="72dp"
-        android:background="@color/white"
+        android:background="@drawable/square"
         android:contentDescription="@string/square1"
         android:onClick="press" />
 
@@ -19,7 +19,7 @@
         android:id="@+id/square2"
         android:layout_width="72dp"
         android:layout_height="72dp"
-        android:background="@color/white"
+        android:background="@drawable/square"
         android:contentDescription="@string/square2"
         android:onClick="press" />
 
@@ -27,7 +27,7 @@
         android:id="@+id/square3"
         android:layout_width="72dp"
         android:layout_height="72dp"
-        android:background="@color/white"
+        android:background="@drawable/square"
         android:contentDescription="@string/square3"
         android:onClick="press" />
 
@@ -35,7 +35,7 @@
         android:id="@+id/square4"
         android:layout_width="72dp"
         android:layout_height="72dp"
-        android:background="@color/white"
+        android:background="@drawable/square"
         android:contentDescription="@string/square4"
         android:onClick="press" />
 </LinearLayout>

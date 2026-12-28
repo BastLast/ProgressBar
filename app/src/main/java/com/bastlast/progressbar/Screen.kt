@@ -11,13 +11,30 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 
-/** A screen of the game: black from edge to edge, without the system bars. */
+/** A screen of the game: painted from edge to edge, without the system bars. */
 abstract class Screen(@LayoutRes private val layout: Int) : AppCompatActivity() {
 
+    /** The look this screen is painted with. */
+    protected lateinit var look: Look
+        private set
+
+    /** The level whose colour this screen wears; 0 is the menu. */
+    protected open val palette = 0
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        look = Look.of(this)
+        look.dress(theme, palette)
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(layout)
+    }
+
+    /** Painted again when another look was chosen meanwhile. */
+    override fun onResume() {
+        super.onResume()
+        if (look != Look.of(this)) {
+            recreate()
+        }
     }
 
     /** The card of the menu and of the end screen. */
