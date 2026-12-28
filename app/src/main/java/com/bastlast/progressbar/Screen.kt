@@ -29,12 +29,13 @@ abstract class Screen(@LayoutRes private val layout: Int) : AppCompatActivity() 
         setContentView(layout)
     }
 
-    /** Painted again when another look was chosen meanwhile. */
+    /** Painted again when another look was chosen meanwhile. What was achieved on the screen before is sent from here. */
     override fun onResume() {
         super.onResume()
         if (look != Look.of(this)) {
             recreate()
         }
+        Achievements.send(this)
     }
 
     /** The card of the menu and of the end screen. */

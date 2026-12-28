@@ -8,7 +8,8 @@ import androidx.core.content.edit
 class Patience(context: Context, birth: Int) {
     private val kept = context.getSharedPreferences("patience", Context.MODE_PRIVATE)
     private val key = birth.toString()
-    private var seconds = kept.getInt(key, 0)
+    var seconds = kept.getInt(key, 0)
+        private set
     private var touchedAt = SystemClock.elapsedRealtime()
     private var movedAt = touchedAt
 

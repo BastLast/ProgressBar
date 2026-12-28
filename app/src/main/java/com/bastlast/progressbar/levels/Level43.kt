@@ -8,6 +8,8 @@ import androidx.core.graphics.withRotation
 import androidx.core.graphics.withTranslation
 import androidx.core.view.isInvisible
 import androidx.core.view.updateLayoutParams
+import com.bastlast.progressbar.Achievement
+import com.bastlast.progressbar.Achievements
 import com.bastlast.progressbar.R
 import kotlin.math.abs
 import kotlin.math.max
@@ -31,6 +33,7 @@ class Level43 : Level() {
     private var whole = 1f
     private var rest = 0f
     private var solved = false
+    private var cuts = 0
 
     /** What fills the bar pushes against the void in jolts. */
     private val content get() = min(end, FILLED + max(0f, sin(seconds * 4)) * PUSH)
@@ -69,11 +72,15 @@ class Level43 : Level() {
         if (solved || end < whole || place < 0.03f || place > end - 0.01f) {
             return
         }
+        cuts++
         if (place >= FILLED - TOO_SHORT) {
             offcuts += Offcut(place, end - place, sketch.track)
             end = place
             whole = place
             solved = place - FILLED < CLOSE_ENOUGH
+            if (solved && cuts == 1) {
+                Achievements.earn(this, Achievement.STEADY_HAND)
+            }
         } else {
             // Cut in what is full: it falls, and grows again
             offcuts += Offcut(place, end - place, sketch.track)

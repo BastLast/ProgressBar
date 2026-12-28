@@ -26,6 +26,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnLayout
 import androidx.core.view.isVisible
+import com.bastlast.progressbar.Achievements
 import com.bastlast.progressbar.Patience
 import com.bastlast.progressbar.Payment
 import com.bastlast.progressbar.Progress
@@ -86,6 +87,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
             findViewById<TextView>(R.id.sign).setText(sign)
         }
         if (savedInstanceState == null) {
+            Achievements.open(this, javaClass.birth)
             findViewById<View>(R.id.level).doOnLayout { enter() }
         }
     }
@@ -130,7 +132,11 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         filled = 0
     }
 
+    /** What a mistake is: every one shakes the bar, once. */
     protected fun shake() {
+        if (!won && !asking) {
+            Achievements.mistake(this)
+        }
         bar.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
         bar.animate().translationX(SHAKE_PX).setInterpolator(CycleInterpolator(3f)).setDuration(SHAKE_MS)
             .withEndAction { bar.translationX = 0f }
@@ -231,6 +237,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
 
     /** A player who has searched for a while is offered a clue, then a plainer one, and the way out. */
     fun help(view: View) {
+        Achievements.readHint(this)
         val hints = javaClass.hints(this)
         findViewById<TextView>(R.id.hint).text = hints[clues++]
         findViewById<View>(R.id.more).isVisible = clues < hints.size
@@ -289,6 +296,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
 
     /** The full bar is the reward of the game: it is given time to be seen, then overflows. */
     private fun win() {
+        Achievements.win(this, javaClass.birth, look, clues > 0, patience.seconds)
         Progress.win(this, javaClass.birth)
         Tokens.giveBack(this, javaClass.birth)
         leave()

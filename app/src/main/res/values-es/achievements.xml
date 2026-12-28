@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Google Play Games, in the settings -->
+<resources>
+    <string name="achievements">Logros ›</string>
+    <string name="play_games_silent">No se ha podido conectar con Google Play Juegos</string>
+</resources>

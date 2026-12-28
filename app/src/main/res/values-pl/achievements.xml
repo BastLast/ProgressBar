@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Google Play Games, in the settings -->
+<resources>
+    <string name="achievements">Osiągnięcia ›</string>
+    <string name="play_games_silent">Nie udało się połączyć z Grami Google Play</string>
+</resources>

@@ -33,11 +33,13 @@ object Tokens {
         }
     }
 
+    fun isCodeUsed(context: Context): Boolean = kept(context).getBoolean(CODE_USED, false)
+
     enum class Answer { WRONG, ALREADY_USED, GOOD }
 
     fun enter(context: Context, code: String): Answer = when {
         code.filterNot(Char::isWhitespace).lowercase() != CODE -> Answer.WRONG
-        kept(context).getBoolean(CODE_USED, false) -> Answer.ALREADY_USED
+        isCodeUsed(context) -> Answer.ALREADY_USED
         else -> {
             kept(context).edit { putBoolean(CODE_USED, true) }
             add(context, 1)

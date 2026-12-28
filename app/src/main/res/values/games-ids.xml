@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The identifiers of Google Play Games, in the format the Play Console gives them (Achievements, "Get resources"):
+  once store/succes is imported, copy here the 19 values starting with "Cgk". The names are those the console
+  makes from the English names of the achievements. An empty one is simply not sent.
+-->
+<resources>
+    <string name="app_id" translatable="false">656281208407</string>
+
+    <string name="achievement_first_drop" translatable="false"></string>
+    <string name="achievement_a_handful" translatable="false"></string>
+    <string name="achievement_on_the_rise" translatable="false"></string>
+    <string name="achievement_a_little_nudge" translatable="false"></string>
+    <string name="achievement_change_of_outfit" translatable="false"></string>
+    <string name="achievement_a_quarter_full" translatable="false"></string>
+    <string name="achievement_half_full" translatable="false"></string>
+    <string name="achievement_full_to_the_brim" translatable="false"></string>
+    <string name="achievement_no_safety_net" translatable="false"></string>
+    <string name="achievement_high_wire" translatable="false"></string>
+    <string name="achievement_against_the_clock" translatable="false"></string>
+    <string name="achievement_stubborn" translatable="false"></string>
+    <string name="achievement_rematch" translatable="false"></string>
+    <string name="achievement_practice_makes_perfect" translatable="false"></string>
+    <string name="achievement_just_for_fun" translatable="false"></string>
+    <string name="achievement_cool_head" translatable="false"></string>
+    <string name="achievement_steady_hand" translatable="false"></string>
+    <string name="achievement_purr" translatable="false"></string>
+    <string name="achievement_in_good_company" translatable="false"></string>
+</resources>
