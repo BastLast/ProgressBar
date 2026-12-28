@@ -23,11 +23,17 @@ xcodebuild test -project ios/ProgressBar.xcodeproj -scheme ProgressBar -destinat
 
 ## Comment c'est fait
 
-- `Screen` : chaque écran est dessiné sur une toile d'au moins 760 × 400, agrandie à la taille de l'appareil. Utiliser `W`, `H`, `barY`, `below`, jamais la taille de l'écran.
+- `Screen` : chaque écran est dessiné sur une toile d'au moins 760 × 400, agrandie à la taille de l'appareil et centrée dans la fenêtre. Utiliser `W`, `H`, `barY`, `below`, jamais la taille de l'écran.
 - `Level` : la barre, les indices, « Passer », la question « Hé, ça coince ? ». Un niveau remplit `build()` et `tick()`.
 - `Paint` : ne jamais écrire une couleur en dur, prendre celles du style.
 - `Sensors` : tout ce que le jeu sent de l'appareil.
 - `Progress` : la sauvegarde, par numéro de naissance. Le compte des jetons se déduit : 1, plus 1 avec le code, moins ceux qui sont prêtés.
+
+## Fenêtres et orientation
+
+L'iPhone reste en paysage. Un iPad, depuis iPadOS 26, ne tient plus compte de `UIRequiresFullScreen` ([TN3192](https://developer.apple.com/documentation/technotes/tn3192-migrating-your-app-from-the-deprecated-uirequiresfullscreen-key)) et peut refuser le verrou d'orientation. Le jeu accepte donc toute fenêtre : debout, partagée ou réduite, il se dessine entier au milieu. Un test joue les 60 niveaux dans cinq fenêtres difficiles.
+
+`Motion.up` suit l'écran tel qu'il est tourné. `Motion.held` garde les axes de l'ouverture du niveau : à prendre pour un niveau où l'on retourne ou redresse l'appareil, car la fenêtre peut tourner avec lui.
 
 ## Game Center
 

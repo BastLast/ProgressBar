@@ -180,10 +180,15 @@ class Level: Screen {
         if let colourWon {
             curtain.backgroundColor = colourWon
             curtain.isHidden = false
-            curtain.frame = bounds
+            curtain.frame = whole
+            clipsToBounds = false
             UIView.animate(withDuration: 0.26, delay: 0, options: .curveEaseOut, animations: {
                 self.curtain.frame = CGRect(x: self.barLeft, y: self.barY, width: self.barWidth, height: 0)
-            }, completion: { _ in if !self.isWon { self.curtain.isHidden = true } })
+            }, completion: { _ in
+                guard !self.isWon else { return }
+                self.curtain.isHidden = true
+                self.clipsToBounds = true
+            })
         }
         for view in subviews where view !== curtain && view !== bar && !(view is BackSign) && view.alpha == 1 {
             view.alpha = 0
@@ -226,8 +231,9 @@ class Level: Screen {
         curtain.layer.cornerRadius = 8
         curtain.isHidden = false
         bringSubviewToFront(curtain)
+        clipsToBounds = false
         UIView.animate(withDuration: 0.26, delay: 0, options: .curveEaseIn) {
-            self.curtain.frame = self.bounds
+            self.curtain.frame = self.whole
             self.curtain.layer.cornerRadius = 0
         }
     }

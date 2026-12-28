@@ -146,7 +146,7 @@ final class SolveTests: XCTestCase {
             wait(0.2); press("key"); XCTAssertFalse(isWon)
             level.now = { Date(timeIntervalSince1970: 1_800_000_060) }
             wait(0.2); press("key")
-        case 33: for _ in 0..<5 { drag([at(6, H / 2), at(180, H / 2)]) }
+        case 33: for _ in 0..<5 { drag([at(l.whole.minX + 6, H / 2), at(l.whole.minX + 190, H / 2)]) }
         case 34: drag([at(l.barLeft + l.barWidth, l.barY), at(l.barLeft, l.barY)], in: 0.5)
         case 35:
             let level = l as! Level35, key = find("key") as! Key
@@ -170,7 +170,7 @@ final class SolveTests: XCTestCase {
                 l.down(p); wait(1.2); l.up(p)
             }
             wait(2)
-        case 42: drag([at(W / 2, 8), at(W / 2, 200)]); wait(0.5)
+        case 42: drag([at(W / 2, l.whole.minY + 8), at(W / 2, l.whole.minY + 260)]); wait(0.5)
         case 43: let x = l.barLeft + l.barWidth * 0.63; drag([at(x, l.barY - 60), at(x, l.barY + 60)]); wait(1.2)
         case 44: drag([middle("weight"), at(W - 90, 100)], in: 0.8); wait(4)
         case 46: wait(12) { t in self.held(sin(t * .pi) * 0.35, 0.5, 0.8) }
@@ -238,11 +238,65 @@ final class SolveTests: XCTestCase {
     }
 
     func testEveryLevelIsWon() {
-        for size in [CGSize(width: 667, height: 375), CGSize(width: 956, height: 440), CGSize(width: 1180, height: 820)] {
+        play([CGSize(width: 667, height: 375), CGSize(width: 956, height: 440), CGSize(width: 1180, height: 820)])
+    }
+
+    /// An iPad held upright, half and a third of its screen, a window as flat as can be and the smallest one.
+    func testEveryLevelIsWonInAnyWindow() {
+        play([CGSize(width: 820, height: 1180), CGSize(width: 590, height: 820), CGSize(width: 375, height: 820), CGSize(width: 1180, height: 340), CGSize(width: 320, height: 320)])
+    }
+
+    /// The window may change while a level is played: it stays whole, and what is under the finger stays there.
+    func testALevelSurvivesItsWindow() {
+        for birth in [37, 44, 62, 90] {
+            open(birth, size: CGSize(width: 1180, height: 820))
+            wait(0.5)
+            window.frame.size = CGSize(width: 420, height: 820)
+            game.view.frame = window.bounds
+            game.view.setNeedsLayout()
+            game.view.layoutIfNeeded()
+            let shown = level.convert(level.bounds, to: game.view)
+            XCTAssertTrue(game.view.bounds.insetBy(dx: -1, dy: -1).contains(shown), "\(birth)")
+            XCTAssertEqual(shown.width, 420, accuracy: 1)
+            solve(birth)
+            XCTAssertTrue(isWon, "\(birth)")
+        }
+    }
+
+    /// An iPad held upright from the start: its screen may turn with it, the axes of the level do not.
+    func testTheLevelsPlayedUpright() {
+        func tablet(_ start: SIMD3<Double>, live: SIMD3<Double>? = nil) -> Motion {
+            Motion(up: live ?? start, fromStart: start, isPortrait: true, force: start)
+        }
+        let size = CGSize(width: 820, height: 1180)
+        open(11, size: size)
+        hold = tablet([0, 0.3, 0.95]); wait(1)
+        XCTAssertFalse(isWon)
+        hold = tablet([0, 0.98, 0.1]); wait(1)
+        XCTAssertTrue(isWon, "raised")
+        open(11, size: size)
+        hold = tablet([0, 0.95, 0.3]); wait(3)
+        XCTAssertFalse(isWon, "already standing")
+        hold = tablet([0.98, 0.1, 0.1], live: [0, 0.98, 0.1]); wait(1)
+        XCTAssertTrue(isWon, "turned")
+        open(50, size: size)
+        hold = tablet([0, 0.8, 0.6]); wait(3)
+        XCTAssertEqual(level.filled, 50)
+        hold = tablet([0, -0.9, 0.3], live: [0, 0.9, 0.3]); wait(5)
+        XCTAssertTrue(isWon, "upside down")
+        open(61, size: size)
+        hold = tablet([0, 0.3, 0.95]); wait(3)
+        XCTAssertFalse(isWon)
+        hold = tablet([0, 0.9, 0.4]); wait(3)
+        XCTAssertTrue(isWon, "at the ear")
+    }
+
+    private func play(_ sizes: [CGSize]) {
+        for size in sizes {
             for birth in Levels.order {
                 open(birth, size: size)
                 solve(birth)
-                XCTAssertTrue(isWon, "\(birth) at \(Int(size.width)): \(level.filled) %")
+                XCTAssertTrue(isWon, "\(birth) at \(Int(size.width)) x \(Int(size.height)): \(level.filled) %")
             }
         }
     }

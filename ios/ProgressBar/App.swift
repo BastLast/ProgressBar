@@ -15,6 +15,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         sensors = Debug.sensors() ?? sensors
         Debug.prepare()
         #endif
+        scene.sizeRestrictions?.minimumSize = CGSize(width: 570, height: 320)
         let window = GameWindow(windowScene: scene)
         window.rootViewController = Game(progress: Progress(playable: { Levels.isPlayable($0, on: sensors) }), sensors: sensors)
         window.makeKeyAndVisible()

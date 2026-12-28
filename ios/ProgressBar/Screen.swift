@@ -1,7 +1,8 @@
 import UIKit
 
 /// A screen of the game. It is drawn on a canvas at least 760 wide and 400 high, enlarged to the size of the
-/// device: the same level is as comfortable on a small iPhone as on a large iPad.
+/// device: the same level is as comfortable on a small iPhone as on a large iPad. It is always wider than high, and
+/// lies in the middle of a window that is not: an iPad held upright, or sharing its screen.
 class Screen: UIView {
     let paint: Paint
     /// The size of the canvas.
@@ -21,6 +22,7 @@ class Screen: UIView {
         backgroundColor = paint.ground
         isMultipleTouchEnabled = true
         isOpaque = true
+        clipsToBounds = true
     }
 
     required init?(coder: NSCoder) { nil }
@@ -28,8 +30,14 @@ class Screen: UIView {
     static func canvas(for size: CGSize) -> CGSize {
         guard size.width > 0, size.height > 0 else { return CGSize(width: 840, height: 400) }
         let scale = min(size.width / 760, size.height / 400)
-        return CGSize(width: size.width / scale, height: size.height / scale)
+        return CGSize(width: min(920, size.width / scale), height: min(570, size.height / scale))
     }
+
+    /// The whole window, seen from the canvas.
+    var whole: CGRect { superview.map { convert($0.bounds, from: $0) } ?? bounds }
+
+    /// A finger beside the canvas is on the level too: some are played from the edges of the screen.
+    override func point(inside point: CGPoint, with event: UIEvent?) -> Bool { true }
 
     /// Called at each frame while the screen is shown.
     func advance(_ dt: Double) {}
@@ -254,6 +262,7 @@ final class Game: UIViewController {
         setNeedsUpdateOfHomeIndicatorAutoHidden()
         setNeedsUpdateOfScreenEdgesDeferringSystemGestures()
         if #available(iOS 16, *) { setNeedsUpdateOfSupportedInterfaceOrientations() }
+        if #available(iOS 26, *) { setNeedsUpdateOfPrefersInterfaceOrientationLocked() }
         next.opened()
         // What was achieved on the screen before
         achievements.send()
@@ -276,7 +285,11 @@ final class Game: UIViewController {
     /// The canvas keeps the size it was drawn with, and is only enlarged differently if the window changes.
     private func fit() {
         guard let screen, size.width > 0 else { return }
-        screen.zoom = min(size.width / screen.W, size.height / screen.H)
+        let zoom = min(size.width / screen.W, size.height / screen.H)
+        if abs(zoom - screen.zoom) > 0.01 {
+            screen.zoom = zoom
+            screen.sharpenAll()
+        }
         screen.transform = CGAffineTransform(scaleX: screen.zoom, y: screen.zoom)
         screen.center = CGPoint(x: size.width / 2, y: size.height / 2)
         view.backgroundColor = screen.paint.ground
@@ -288,8 +301,10 @@ final class Game: UIViewController {
     override var prefersHomeIndicatorAutoHidden: Bool { true }
     override var preferredScreenEdgesDeferringSystemGestures: UIRectEdge { (screen as? Level)?.edges ?? [] }
 
-    /// A level played by turning the phone must not turn with it.
+    /// A level played by turning the phone should not turn with it; where the system lets it, `Motion.held` copes.
     override var supportedInterfaceOrientations: UIInterfaceOrientationMask {
+        // There an iPad no longer keeps to one side: the canvas makes do with any
+        if #available(iOS 26, *), traitCollection.userInterfaceIdiom == .pad { return .all }
         guard screen is Level, let now = view.window?.windowScene?.interfaceOrientation else { return .landscape }
         return now == .landscapeLeft ? .landscapeLeft : now == .landscapeRight ? .landscapeRight : .landscape
     }

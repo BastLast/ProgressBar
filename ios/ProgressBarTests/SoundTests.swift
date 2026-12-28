@@ -44,3 +44,16 @@ final class SoundTests: XCTestCase {
         XCTAssertTrue(Sounds.shared.isRunning)
     }
 }
+
+final class AxesTests: XCTestCase {
+    /// Whichever way the screen is turned, up is up: gravity pulls towards its bottom edge.
+    func testGravityFollowsTheScreen() {
+        // As the phone feels it, held upright in front of oneself in each of the four ways
+        let pulls: [(UIInterfaceOrientation, SIMD3<Double>)] = [
+            (.portrait, [0, -1, 0]), (.portraitUpsideDown, [0, 1, 0]), (.landscapeRight, [-1, 0, 0]), (.landscapeLeft, [1, 0, 0])
+        ]
+        for (orientation, pull) in pulls {
+            XCTAssertEqual(-Sensors.turned(pull.x, pull.y, pull.z, orientation), [0, 1, 0], "\(orientation.rawValue)")
+        }
+    }
+}

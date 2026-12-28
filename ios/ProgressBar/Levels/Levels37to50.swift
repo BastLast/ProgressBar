@@ -482,7 +482,9 @@ final class Level46: Level {
 
 /// The bar is half full: the other half is sand, down below. Turn the phone upside down, and wait.
 final class Level50: Level {
-    private var sand = 0.0, flow = false
+    private var sand = 0.0, flow = false, isTurned = false
+    /// Where a finger turned the glass to, and how much of that is still there once let go.
+    private var angle: CGFloat = 0, settle = 0.0
     private let top = Shape(), bottom = Shape(), stream = Shape()
     private let glass = Grip()
     override var usesMotion: Bool { true }
@@ -510,10 +512,11 @@ final class Level50: Level {
         add(glass, W / 2, below)
         // Turned with a finger, it comes back upright: this is not how it is done
         glass.onMove = { [unowned self] _, finger in
-            self.glass.transform = .init(rotationAngle: ((finger.x - self.W / 2) / 90).clamped(-2.4, 2.4))
+            self.angle = ((finger.x - self.W / 2) / 90).clamped(-2.4, 2.4)
+            self.settle = 0
         }
         glass.onEnd = { [unowned self] _, _, _ in
-            UIView.animate(withDuration: 0.5, delay: 0, usingSpringWithDamping: 0.45, initialSpringVelocity: 0) { self.glass.transform = .identity }
+            self.settle = 1
         }
         pour()
     }
@@ -541,10 +544,17 @@ final class Level50: Level {
         }
     }
 
-    override func moved(_ motion: Motion, _ dt: Double) { flow = motion.up.y < -0.5 }
+    override func moved(_ motion: Motion, _ dt: Double) {
+        flow = motion.held.y < -0.5
+        // Where the window turned with the tablet, the hourglass has to be turned over by hand
+        isTurned = flow && motion.up.y > 0
+    }
 
     override func tick(_ dt: Double) {
         if flow { sand = min(1, sand + dt / 4) }
+        settle = max(0, settle - dt * 2)
+        let swing = glass.isHeld ? angle : angle * CGFloat(settle * settle * cos((1 - settle) * 9))
+        glass.transform = .init(rotationAngle: swing + (isTurned ? .pi : 0))
         pour()
         filled = 50 + sand * 50
     }
