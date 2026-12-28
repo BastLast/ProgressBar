@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="scene37">A thick bar with a hole in it; the button below is as large as the hole</string>
     <string name="scene38">A closed door; someone knocks three times</string>
     <string name="scene41">The bar fills by itself, but leaks through a hole</string>
@@ -12,14 +12,23 @@
     <string name="scene53">It is raining, and an open umbrella covers the bar</string>
     <string name="scene54">A ball that rolls, and a ring pulsing around a hole at the edge of the screen</string>
     <string name="scene58">A clock with hands</string>
+    <string name="scene59" tools:ignore="MissingTranslation">Three marbles that run away from the finger, and a pen open on its right side</string>
     <string name="scene60">A ball lying on the bar, and a net under the zero</string>
     <string name="scene61">A telephone ringing</string>
     <string name="scene62">A pond under the bar: the number and a button are reflected in it</string>
     <string name="scene63">The whole level is printed on a sheet, and a corner of it curls up</string>
+    <string name="scene64" tools:ignore="MissingTranslation">A video playing: a pause button, and a time that goes up to 1:40</string>
     <string name="scene65">The arrow of a computer mouse, and a button</string>
+    <string name="scene66" tools:ignore="MissingTranslation">A die unfolded into six faces, and a phone with a die\'s dots that turns like yours</string>
+    <string name="scene67" tools:ignore="MissingTranslation">A plaster stuck on the bar, with a corner coming loose</string>
+    <string name="scene68" tools:ignore="MissingTranslation">A sheet of nineteen bubbles to burst, and a number whose loops shine like them</string>
     <string name="scene69">Darkness, and the outline of a flashlight</string>
+    <string name="scene70" tools:ignore="MissingTranslation">Four rows of bricks with one empty column, and a long piece lying above them</string>
     <string name="scene71">A number of two digits</string>
     <string name="scene72">A ball at the start of the bar, and an eye watching it</string>
+    <string name="scene74" tools:ignore="MissingTranslation">A wall that moves with the phone, and an arrow pointing to what is out of sight</string>
+    <string name="scene75" tools:ignore="MissingTranslation">It looks like the end of the game, but one of the small bars is not full</string>
+    <string name="scene76" tools:ignore="MissingTranslation">A large padlock with four digits; daylight shows under its shackle</string>
     <string name="scene81">A USB key in front of its socket</string>
     <string name="scene85">1 percent, and two large zeros</string>
     <string name="scene91">A lace tied in a bow</string>
