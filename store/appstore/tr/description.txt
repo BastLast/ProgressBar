@@ -10,5 +10,3 @@ Elbette basman gerekecek. Ama sallaman, eğmen, ters çevirmen, kilitlemen, şar
 • Hesap yok, bağlantı yok, verilecek izin yok. İsteğe bağlı olan ve başta kapalı duran Game Center başarılarını açmadıkça hiçbir şey gönderilmez
 
 Bölüm fikrin mi var? Discord’da paylaş: discord.gg/SQqX39r
-
-Orijinal grafikler: busybox11

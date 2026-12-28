@@ -16,5 +16,3 @@ Il faudra appuyer, bien sûr. Mais aussi secouer, incliner, retourner, éteindre
 Si votre téléphone n'a pas un capteur, le niveau qui s'en sert est sauté.
 
 Une idée de niveau ? Venez la proposer sur Discord : discord.gg/SQqX39r
-
-Éléments graphiques d'origine : busybox11

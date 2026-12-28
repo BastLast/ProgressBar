@@ -10,5 +10,3 @@ Il faudra appuyer, bien sûr. Mais aussi secouer, incliner, retourner, verrouill
 • Sans compte, sans connexion et sans autorisation à accorder. Rien n'est envoyé tant que vous n'activez pas les succès Game Center, facultatifs et éteints au départ
 
 Une idée de niveau ? Venez la proposer sur Discord : discord.gg/SQqX39r
-
-Éléments graphiques d'origine : busybox11

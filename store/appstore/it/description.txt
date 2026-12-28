@@ -10,5 +10,3 @@ Bisognerà premere, certo. Ma anche scuotere, inclinare, capovolgere, bloccare, 
 • Nessun account, nessuna connessione e nessuna autorizzazione. Non viene inviato nulla finché non attivi gli obiettivi di Game Center, facoltativi e spenti all’inizio
 
 Hai un’idea per un livello? Proponila su Discord: discord.gg/SQqX39r
-
-Grafica originale: busybox11

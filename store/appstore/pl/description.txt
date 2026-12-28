@@ -10,5 +10,3 @@ Trzeba będzie naciskać, jasne. Ale też potrząsać, przechylać, odwracać, b
 • Bez konta, bez połączenia i bez uprawnień do przyznania. Nic nie jest wysyłane, dopóki nie włączysz osiągnięć Game Center: są opcjonalne i na początku wyłączone
 
 Masz pomysł na poziom? Podziel się nim na Discordzie: discord.gg/SQqX39r
-
-Oryginalna grafika: busybox11

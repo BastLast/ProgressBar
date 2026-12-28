@@ -16,5 +16,3 @@ Progressbar
 如果手机缺少某个传感器，需要它的关卡会自动跳过。
 
 有关卡点子？来 Discord 告诉我们：discord.gg/SQqX39r
-
-原始图形：busybox11

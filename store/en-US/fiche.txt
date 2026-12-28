@@ -16,5 +16,3 @@ You will have to press, of course. But also shake, tilt, turn over, switch off, 
 If your phone lacks a sensor, the level that needs it is skipped.
 
 Got an idea for a level? Come and share it on Discord: discord.gg/SQqX39r
-
-Original artwork: busybox11
