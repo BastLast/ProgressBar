@@ -291,12 +291,19 @@ final class SolveTests: XCTestCase {
         XCTAssertTrue(isWon, "at the ear")
     }
 
+    /// A hurried player, on every key of a level already won.
+    private func pressEverything(in view: UIView) {
+        for _ in 0..<3 { (view as? Key)?.sendActions(for: .touchDown); (view as? Key)?.sendActions(for: .touchUpInside) }
+        view.subviews.forEach(pressEverything)
+    }
+
     private func play(_ sizes: [CGSize]) {
         for size in sizes {
             for birth in Levels.order {
                 open(birth, size: size)
                 solve(birth)
                 XCTAssertTrue(isWon, "\(birth) at \(Int(size.width)) x \(Int(size.height)): \(level.filled) %")
+                pressEverything(in: level)
             }
         }
     }

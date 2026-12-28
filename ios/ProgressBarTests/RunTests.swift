@@ -107,6 +107,20 @@ final class RunTests: XCTestCase {
         XCTAssertFalse(reads("run_text").contains(text("run_new_record")))
     }
 
+    /// The last note, then one more before the next level is there.
+    func testATouchAfterTheWinDoesNothing() {
+        game.play(26)
+        let level = game.screen as! Level26
+        for _ in 0..<3 {
+            while !level.isListening { pass(0.1) }
+            for square in level.melody { press("square\(square)") }
+        }
+        XCTAssertTrue(level.isWon)
+        for square in 0..<4 { (find("square\(square)") as! Key).sendActions(for: .touchUpInside) }
+        pass(1)
+        XCTAssertNotEqual(birth, 26)
+    }
+
     func testATimeIsWrittenAsOnAStopwatch() {
         XCTAssertEqual(Run.write(7.049), "0:07.0")
         XCTAssertEqual(Run.write(245.3), "4:05.3")

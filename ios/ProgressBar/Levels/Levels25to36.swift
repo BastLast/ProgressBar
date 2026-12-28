@@ -51,7 +51,7 @@ final class Level26: Level {
     }
 
     private func press(_ square: Int) {
-        guard isListening else { return }
+        guard isListening, played < melody.count else { return }
         guard square == melody[played] else { shake(squares[square]); play(); return }
         flash(square)
         played += 1

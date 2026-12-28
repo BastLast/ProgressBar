@@ -205,7 +205,18 @@ final class Key: UIControl {
 
     @objc private func pressed() { onPress?() }
 
-    override func accessibilityActivate() -> Bool { if isEnabled { onPress?() }; return isEnabled }
+    /// Whether it belongs to a level that is won: a finger may still be on it while the screen changes, to do nothing more.
+    private var isLate: Bool {
+        var view = superview
+        while let one = view, !(one is Level) { view = one.superview }
+        return (view as? Level)?.isWon ?? false
+    }
+
+    override func sendAction(_ action: Selector, to target: Any?, for event: UIEvent?) {
+        if !isLate { super.sendAction(action, to: target, for: event) }
+    }
+
+    override func accessibilityActivate() -> Bool { if isEnabled && !isLate { onPress?() }; return isEnabled }
 
     override var isEnabled: Bool {
         didSet {
