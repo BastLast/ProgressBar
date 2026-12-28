@@ -1,0 +1,96 @@
+#if DEBUG
+import UIKit
+
+/// What the tests and the screenshots ask of the game, by launch arguments. None of it is in the App Store.
+///
+///     -birth 62           opens the level born with this number
+///     -look full          paints the game with this look
+///     -clean YES          forgets every save
+///     -unlocked YES       every level won
+///     -gesture shake      a phone held as told by `FakeSensors`
+///     -clues 2            that many clues already asked for
+///     -screen settings    opens a screen
+///     -shots /a/folder    draws every screen and level into this folder, then stops
+enum Debug {
+    private static var options: UserDefaults { .standard }
+
+    static func sensors() -> Sensors? {
+        guard let gesture = options.string(forKey: "gesture") else { return nil }
+        let fake = FakeSensors()
+        fake.motion = FakeSensors.gesture(gesture)
+        return fake
+    }
+
+    static func prepare() {
+        if options.bool(forKey: "clean"), let id = Bundle.main.bundleIdentifier { options.removePersistentDomain(forName: id) }
+        if options.bool(forKey: "unlocked") { options.set(Levels.order.map(String.init).joined(separator: ","), forKey: "done") }
+    }
+
+    static func start(_ game: Game) -> Bool {
+        if let folder = options.string(forKey: "shots") {
+            shoot(game, folder)
+            return true
+        }
+        if let screen = options.string(forKey: "screen") {
+            game.show(self.screen(screen, game))
+            return true
+        }
+        guard options.integer(forKey: "birth") > 0 else { return false }
+        game.play(options.integer(forKey: "birth"))
+        for _ in 0..<options.integer(forKey: "clues") { askForClue(game) }
+        return true
+    }
+
+    private static func screen(_ name: String, _ game: Game) -> Screen {
+        switch name {
+        case "levels": return LevelChoice(game)
+        case "about": return About(game)
+        case "settings": return Settings(game)
+        case "end": return TheEnd(game)
+        default: return Menu(game)
+        }
+    }
+
+    static func askForClue(_ game: Game) {
+        guard let level = game.screen as? Level else { return }
+        level.offerHelp()
+        level.helpSign?.onPress?()
+    }
+
+    /// One picture per screen and level, for each look unless one is given.
+    private static func shoot(_ game: Game, _ folder: String) {
+        let looks = options.string(forKey: "look").flatMap(Look.init).map { [$0] } ?? Look.allCases
+        let clues = options.integer(forKey: "clues")
+        // -only 37,62 for a few levels and no other screen
+        let only = Set((options.string(forKey: "only") ?? "").split(separator: ",").compactMap { Int($0) })
+        var scenes: [(String, () -> Void)] = []
+        for look in looks {
+            for name in ["menu", "levels", "about", "settings", "end"] where only.isEmpty {
+                scenes.append(("\(look.rawValue)-\(name)", { game.progress.look = look; game.show(screen(name, game)) }))
+            }
+            for (index, birth) in Levels.order.enumerated() where only.isEmpty || only.contains(birth) {
+                scenes.append((String(format: "%@-%02d-%d", look.rawValue, index + 1, birth), {
+                    game.progress.look = look
+                    game.play(birth)
+                    for _ in 0..<min(clues, Levels.hints(birth)) { askForClue(game) }
+                }))
+            }
+        }
+        func next(_ index: Int) {
+            guard index < scenes.count else {
+                try? Data().write(to: URL(fileURLWithPath: folder + "/finished"))
+                return
+            }
+            scenes[index].1()
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+                let view = game.view!, format = UIGraphicsImageRendererFormat()
+                format.scale = 1.5
+                let picture = UIGraphicsImageRenderer(bounds: view.bounds, format: format).pngData { _ in view.drawHierarchy(in: view.bounds, afterScreenUpdates: false) }
+                try? picture.write(to: URL(fileURLWithPath: "\(folder)/\(scenes[index].0).png"))
+                next(index + 1)
+            }
+        }
+        next(0)
+    }
+}
+#endif

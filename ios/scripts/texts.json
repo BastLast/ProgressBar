@@ -1,0 +1,115 @@
+{
+  "_": "The texts only the iPhone game has, or says differently. Add a language next to en and fr, then run strings.py.",
+  "hint_6_1": {
+    "en": "The bar likes the dark. Your phone has a dark mode.",
+    "fr": "La barre aime le noir. Votre téléphone a un mode sombre."
+  },
+  "hint_33_1": {
+    "en": "Go back, without fear: swipe from the left edge of the screen.",
+    "fr": "Revenez en arrière, sans crainte : glissez depuis le bord gauche de l’écran."
+  },
+  "hint_35_seen": {
+    "en": "Watch the button blink, then repeat: short, or long.",
+    "fr": "Regardez le bouton clignoter, puis répétez : court, ou long."
+  },
+  "hint_36_1": {
+    "en": "It weighs nothing in a falling lift. Hold it tight and lower it all at once, a few times.",
+    "fr": "Dans un ascenseur qui tombe, il ne pèse rien. Tenez-le bien et baissez-le d’un coup, plusieurs fois.",
+    "de": "In einem fallenden Aufzug wiegt es nichts. Halte es gut fest und senke es ruckartig, mehrmals.",
+    "es": "En un ascensor que cae no pesa nada. Sujétalo bien y bájalo de golpe, varias veces.",
+    "id": "Di lift yang jatuh, ia tak berbobot. Pegang erat dan turunkan dengan cepat, beberapa kali.",
+    "it": "In un ascensore che cade non pesa nulla. Tienilo stretto e abbassalo di colpo, più volte.",
+    "ja": "落ちるエレベーターの中では重さゼロ。しっかり握ったまま、何度かすばやく下げてみて。",
+    "ko": "떨어지는 엘리베이터 안에서는 무게가 없어요. 꼭 쥔 채로 몇 번 빠르게 내려 보세요.",
+    "nl": "In een vallende lift weegt hij niets. Houd hem stevig vast en beweeg hem een paar keer snel omlaag.",
+    "pl": "W spadającej windzie nic nie waży. Trzymaj mocno i kilka razy szybko opuść rękę.",
+    "pt": "Num elevador em queda, não pesa nada. Segure bem e abaixe de uma vez, várias vezes.",
+    "ru": "В падающем лифте он ничего не весит. Держите крепко и резко опустите руку несколько раз.",
+    "tr": "Düşen bir asansörde ağırlığı yoktur. Sıkıca tut ve birkaç kez hızla aşağı indir.",
+    "zh-Hans": "在下坠的电梯里，它没有重量。握紧手机，快速向下移动几次。"
+  },
+  "hint_73_1": {
+    "en": "You play too well.",
+    "fr": "Vous jouez trop bien."
+  },
+  "hint_73_2": {
+    "en": "Make mistakes on purpose: always the same button.",
+    "fr": "Trompez-vous exprès : toujours le même bouton."
+  },
+  "hint_90_1": {
+    "en": "No way through on this side. And on the other?",
+    "fr": "Ça ne passe pas par là. Et par l’autre côté ?"
+  },
+  "hint_90_2": {
+    "en": "Swipe to the left.",
+    "fr": "Glissez vers la gauche."
+  },
+  "tokens": {
+    "en": "Tokens to skip a level: %d",
+    "fr": "Jetons pour passer un niveau : %d"
+  },
+  "skip_ask": {
+    "en": "Skip this level for a token? You get it back when you come back and win.",
+    "fr": "Passer ce niveau contre un jeton ? Il vous est rendu si vous revenez le gagner."
+  },
+  "skip_free": {
+    "en": "No token left, but this one is on the house. Skip this level?",
+    "fr": "Plus de jeton, mais celui-ci est offert. Passer ce niveau ?"
+  },
+  "stuck": {
+    "en": "Hey, stuck?",
+    "fr": "Hé, ça coince ?"
+  },
+  "skip_yes": {
+    "en": "Skip",
+    "fr": "Passer"
+  },
+  "skip_no": {
+    "en": "Keep trying",
+    "fr": "Continuer"
+  },
+  "code": {
+    "en": "Secret code",
+    "fr": "Code secret"
+  },
+  "code_right": {
+    "en": "One more token!",
+    "fr": "Un jeton de plus !"
+  },
+  "code_used": {
+    "en": "Code already used",
+    "fr": "Code déjà utilisé"
+  },
+  "achievements": {
+    "en": "Achievements ›",
+    "fr": "Succès ›",
+    "de": "Erfolge ›",
+    "es": "Logros ›",
+    "id": "Pencapaian ›",
+    "it": "Obiettivi ›",
+    "ja": "実績 ›",
+    "ko": "업적 ›",
+    "nl": "Prestaties ›",
+    "pl": "Osiągnięcia ›",
+    "pt": "Conquistas ›",
+    "ru": "Достижения ›",
+    "tr": "Başarılar ›",
+    "zh-Hans": "成就 ›"
+  },
+  "game_center_silent": {
+    "en": "Game Center did not connect",
+    "fr": "Game Center ne s’est pas connecté",
+    "de": "Keine Verbindung zu Game Center",
+    "es": "No se ha podido conectar con Game Center",
+    "id": "Tidak dapat terhubung ke Game Center",
+    "it": "Connessione a Game Center non riuscita",
+    "ja": "Game Centerに接続できませんでした",
+    "ko": "Game Center에 연결하지 못했어요",
+    "nl": "Geen verbinding met Game Center",
+    "pl": "Nie udało się połączyć z Game Center",
+    "pt": "Não foi possível conectar ao Game Center",
+    "ru": "Не удалось подключиться к Game Center",
+    "tr": "Game Center’a bağlanılamadı",
+    "zh-Hans": "无法连接到 Game Center"
+  }
+}

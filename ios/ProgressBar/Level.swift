@@ -1,0 +1,424 @@
+import UIKit
+
+/// A level: one progress bar, and its own way of filling it. `build` draws what is its own, `tick` makes it live.
+class Level: Screen {
+    let birth: Int
+    let place: Int
+    let bar: Bar
+    let number: Text
+    /// Where the bar is, and the middle of what is under it.
+    let barY: CGFloat, barLeft: CGFloat, barWidth: CGFloat, below: CGFloat
+    private let colourWon: UIColor?
+    private let curtain = UIView()
+    private(set) var isWon = false
+    /// How long the level has been played, questions and naps apart.
+    private(set) var time = 0.0
+    private var lastMistake = -1.0
+
+    required init(_ game: Game, birth: Int, from colour: UIColor? = nil) {
+        self.birth = birth
+        place = (Levels.order.firstIndex(of: birth) ?? 0) + 1
+        colourWon = colour
+        let paint = game.progress.look.paint(place), size = Screen.canvas(for: game.size)
+        bar = Bar(paint)
+        number = Text(String(place), Fonts.heavy(100), paint.ink, kern: -4)
+        number.accessibilityTraits = .header
+        number.accessibilityIdentifier = "number"
+        bar.accessibilityIdentifier = "bar"
+        barY = (size.height * 0.428).rounded()
+        barLeft = size.width * 0.07
+        barWidth = size.width * 0.86
+        below = barY + (size.height - barY) / 2
+        super.init(game, place: place)
+        add(bar.sized(barWidth, 16), W / 2, barY)
+        add(number.fit(), W / 2, barY / 2 + 2)
+    }
+
+    required init?(coder: NSCoder) { nil }
+
+    // MARK: What a level is made of
+
+    func build() {}
+    func tick(_ dt: Double) {}
+    /// A finger on what is neither a key nor a grip.
+    func down(_ p: CGPoint) {}
+    func move(_ p: CGPoint) {}
+    func up(_ p: CGPoint) {}
+    /// Any finger landing anywhere on the screen, even on a key.
+    func touched(_ p: CGPoint) {}
+    func moved(_ motion: Motion, _ dt: Double) {}
+    func woke(after nap: TimeInterval) {}
+    func slept() {}
+    /// Whether it is played with the way the phone is held.
+    var usesMotion: Bool { false }
+    var usesCompass: Bool { false }
+    /// The edges of the screen it is played with, where the system must wait.
+    var edges: UIRectEdge { [] }
+    /// Which text tells the clue of this rank, from 1.
+    func hint(_ rank: Int) -> String { "hint_\(birth)_\(rank)" }
+    /// What covers the screen once the level is won: the bar, unless it is hidden.
+    var overflow: CGRect { bar.frame }
+
+    // MARK: The bar
+
+    /// How full the bar is; reaching 100 wins the level.
+    var filled: Double = 0 {
+        didSet {
+            if isWon { filled = oldValue; return }
+            filled = filled.clamped(0, 100)
+            if filled - oldValue >= 5 { swell() }
+            bar.set(filled)
+            if filled >= 99.99 { win() }
+        }
+    }
+
+    /// Empties the bar with a shake, so a mistake is felt as one.
+    func fail() {
+        guard !isWon else { return }
+        if filled > 0 { shake() }
+        filled = 0
+    }
+
+    /// What a mistake is: every one shakes something, and counts once even when it shakes two.
+    func shake(_ view: UIView? = nil) {
+        if !isWon && question == nil && time != lastMistake {
+            lastMistake = time
+            game.achievements.mistake()
+        }
+        (view ?? bar).shakeSideways()
+        tap(.medium)
+    }
+
+    func tap(_ style: UIImpactFeedbackGenerator.FeedbackStyle = .light) { UIImpactFeedbackGenerator(style: style).impactOccurred() }
+
+    /// The bar thickens for an instant when it takes a step.
+    private func swell() {
+        let swell = CAKeyframeAnimation(keyPath: "transform.scale.y")
+        swell.values = [1, 2.2, 1]
+        swell.duration = 0.2
+        bar.layer.add(swell, forKey: "swell")
+    }
+
+    // MARK: Time
+
+    private var waiting: [(at: Double, action: () -> Void)] = []
+
+    /// Does something later, unless the level is won meanwhile.
+    func after(_ seconds: Double, _ action: @escaping () -> Void) { waiting.append((time + seconds, action)) }
+    func forget() { waiting.removeAll() }
+
+    private var idles: [(view: UIView, move: (Double) -> CGAffineTransform)] = []
+
+    /// A slow movement of a view, to hint at the gesture.
+    func idle(_ view: UIView, _ move: @escaping (Double) -> CGAffineTransform) { idles.append((view, move)) }
+
+    private var ending = 0.0
+    private var step = 0
+
+    override func advance(_ dt: Double) {
+        if isWon {
+            ending += dt
+            if step == 0 && ending >= 0.26 { step = 1; overflowScreen() }
+            if step == 1 && ending >= 0.56 { step = 2; game.play(game.progress.after(birth), from: paint.fill) }
+            return
+        }
+        if watchSearch(dt) || question != nil { return }
+        time += dt
+        if time > 0.35 { for idle in idles { idle.view.transform = idle.move(time - 0.35) } }
+        let due = waiting.filter { $0.at <= time }
+        waiting.removeAll { $0.at <= time }
+        for one in due where !isWon { one.action() }
+        if !isWon { tick(dt) }
+        if time > 30 && helpSign == nil && !isWon { offerHelp() }
+    }
+
+    // MARK: Coming and going
+
+    override func opened() {
+        game.achievements.open(birth)
+        build()
+        bar.layoutIfNeeded()
+        // The way back to the menu, but where finding the way back is the level
+        if birth != 33 { add(BackSign(self), 28, 32).layer.zPosition = 70 }
+        curtain.isUserInteractionEnabled = false
+        curtain.isHidden = true
+        curtain.layer.zPosition = 90
+        addSubview(curtain)
+        // The colour of the level just won shrinks back into a bar, then the rest comes in
+        if let colourWon {
+            curtain.backgroundColor = colourWon
+            curtain.isHidden = false
+            curtain.frame = bounds
+            UIView.animate(withDuration: 0.26, delay: 0, options: .curveEaseOut, animations: {
+                self.curtain.frame = CGRect(x: self.barLeft, y: self.barY, width: self.barWidth, height: 0)
+            }, completion: { _ in if !self.isWon { self.curtain.isHidden = true } })
+        }
+        for view in subviews where view !== curtain && view !== bar && !(view is BackSign) && view.alpha == 1 {
+            view.alpha = 0
+            UIView.animate(withDuration: 0.32, delay: 0, options: .allowUserInteraction) { view.alpha = 1 }
+        }
+        game.sensors.onMotion = { [weak self] in self?.feel($0, $1) }
+        game.sensors.startMotion(compass: usesCompass)
+        if usesMotion { UIApplication.shared.isIdleTimerDisabled = true }
+    }
+
+    override func closed() {
+        flushSearch()
+        game.sensors.onMotion = nil
+        game.sensors.stopMotion()
+        UIApplication.shared.isIdleTimerDisabled = false
+    }
+
+    /// The full bar is the reward of the game: it is given time to be seen, then overflows.
+    private func win() {
+        isWon = true
+        dismissQuestion()
+        helpSign?.removeFromSuperview()
+        clues?.removeFromSuperview()
+        flushSearch()
+        game.achievements.win(birth, hinted: rank > 0, searched: game.progress.searched(birth))
+        game.progress.win(birth)
+        tap(.heavy)
+        bar.set(100)
+        number.beat(1.15, 0.26)
+    }
+
+    private func overflowScreen() {
+        curtain.backgroundColor = paint.fill
+        curtain.frame = overflow
+        curtain.layer.cornerRadius = 8
+        curtain.isHidden = false
+        bringSubviewToFront(curtain)
+        UIView.animate(withDuration: 0.26, delay: 0, options: .curveEaseIn) {
+            self.curtain.frame = self.bounds
+            self.curtain.layer.cornerRadius = 0
+        }
+    }
+
+    // MARK: Motion
+
+    private var lastMotion: TimeInterval?
+    private var lastForce = SIMD3<Double>()
+
+    private func feel(_ motion: Motion, _ now: TimeInterval) {
+        let dt = lastMotion.map { (now - $0).clamped(0, 0.05) } ?? 0
+        lastMotion = now
+        let change = motion.force - lastForce
+        lastForce = lastForce + change * 0.2
+        if (change * change).sum() > 0.003 { still = 0 }
+        faceDown = motion.up.z < -0.5
+        if usesMotion && !isWon && question == nil && time > 0.3 { moved(motion, dt) }
+    }
+
+    // MARK: Fingers
+
+    private var finger: UITouch?
+
+    func felt(_ touches: Set<UITouch>) {
+        still = 0
+        calm = 0
+        guard !isWon, question == nil else { return }
+        for touch in touches where touch.phase == .began { touched(touch.location(in: self)) }
+    }
+
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        guard finger == nil, question == nil, !isWon, let touch = touches.first else { return }
+        finger = touch
+        down(touch.location(in: self))
+    }
+
+    override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
+        guard let finger, touches.contains(finger), !isWon else { return }
+        move(finger.location(in: self))
+    }
+
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
+        guard let finger, touches.contains(finger) else { return }
+        self.finger = nil
+        if !isWon { up(finger.location(in: self)) }
+    }
+
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) { touchesEnded(touches, with: event) }
+
+    // MARK: Help
+
+    private(set) var helpSign: HelpSign?
+    private(set) var clues: UIView?
+    private(set) var rank = 0
+
+    /// A player who has searched for a while is offered a clue, then the way out.
+    func offerHelp() {
+        guard helpSign == nil else { return }
+        let sign = HelpSign(paint)
+        sign.onPress = { [unowned self] in self.help() }
+        add(sign, barLeft + barWidth - 28, 34)
+        sign.layer.zPosition = 80
+        helpSign = sign
+        sign.alpha = 0
+        UIView.animate(withDuration: 0.32, delay: 0, options: .allowUserInteraction) { sign.alpha = 1 }
+    }
+
+    private func help() {
+        rank += 1
+        game.achievements.readHint()
+        clues?.removeFromSuperview()
+        helpSign?.isHidden = true
+        let box = Clues(), right = barLeft + barWidth, width: CGFloat = 232
+        let clue = Text(text(hint(rank)), Fonts.medium(14), paint.ink)
+        clue.textAlignment = .right
+        clue.fit(width)
+        clue.named("clue")
+        let more = Levels.hints(birth) > rank
+        box.sized(width, clue.bounds.height + 48)
+        box.addSubview(clue)
+        clue.at(width - clue.bounds.width / 2, clue.bounds.height / 2)
+        var edge = width
+        if more {
+            let sign = HelpSign(paint)
+            sign.sized(44, 44)
+            sign.onPress = { [unowned self] in self.help() }
+            box.addSubview(sign)
+            sign.at(width - 18, clue.bounds.height + 24)
+            edge -= 48
+        }
+        let skip = SkipSign(self, room: edge)
+        box.addSubview(skip)
+        skip.at(edge - skip.bounds.width / 2, clue.bounds.height + 24)
+        box.layer.zPosition = 80
+        add(box, right - width / 2, 10 + box.bounds.height / 2)
+        clues = box
+        box.alpha = 0
+        UIView.animate(withDuration: 0.32, delay: 0, options: .allowUserInteraction) { box.alpha = 1 }
+        UIAccessibility.post(notification: .layoutChanged, argument: clue)
+    }
+
+    // MARK: Passing over
+
+    fileprivate func askSkip(_ sign: UIView) {
+        let progress = game.progress
+        guard progress.canSkip(birth) else { sign.shakeSideways(); tap(.medium); return }
+        let words = progress.skipCosts(birth) ? "skip_ask" : progress.skipped[birth] == nil && !progress.won.contains(birth) ? "skip_free" : "skip"
+        ask(text(words), skipKeys())
+    }
+
+    private func skipKeys() -> [Key] {
+        [key(text("skip_no"), "stay") { [unowned self] in self.dismissQuestion() },
+         key(text("skip_yes"), "leave") { [unowned self] in self.skip() }]
+    }
+
+    private func skip() {
+        let progress = game.progress
+        guard progress.skip(birth) else { return }
+        dismissQuestion()
+        game.play(progress.after(birth))
+    }
+
+    /// Since a touch or a movement, since a touch, and what is not saved yet.
+    private var still = 0.0, calm = 0.0, unsaved = 0.0
+    private var faceDown = false
+
+    /// Counts the time spent searching, a phone forgotten on a table apart, and asks who is stuck.
+    private func watchSearch(_ dt: Double) -> Bool {
+        still += dt
+        calm += dt
+        guard question == nil else { return false }
+        if still < 60 { unsaved += dt }
+        if unsaved >= 5 { flushSearch() }
+        // At a quiet moment, on a screen that can be seen
+        guard calm > 2, unsaved == 0, !faceDown, !game.sensors.isNear, game.progress.shouldAsk(birth) else { return false }
+        endEditing(true)
+        game.progress.asked(birth)
+        ask(text("stuck") + "\n" + text(game.progress.skipCosts(birth) ? "skip_ask" : "skip_free"), skipKeys())
+        return true
+    }
+
+    private func flushSearch() {
+        if unsaved > 0 { game.progress.search(birth, for: unsaved) }
+        unsaved = 0
+    }
+}
+
+/// Lets through the touches that fall between its texts.
+private final class Clues: UIView {
+    override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+        let hit = super.hitTest(point, with: event)
+        return hit === self ? nil : hit
+    }
+}
+
+final class HelpSign: UIControl {
+    var onPress: (() -> Void)?
+    let sign: Text
+
+    init(_ paint: Paint) {
+        sign = Text("?", Fonts.heavy(26), paint.ink).fit()
+        super.init(frame: .zero)
+        sized(56, 56)
+        addSubview(sign)
+        isAccessibilityElement = true
+        accessibilityTraits = .button
+        accessibilityLabel = text("help")
+        named("help")
+        addTarget(self, action: #selector(pressed), for: .touchUpInside)
+    }
+
+    required init?(coder: NSCoder) { nil }
+
+    override func layoutSubviews() { super.layoutSubviews(); sign.at(bounds.midX, bounds.midY) }
+    @objc private func pressed() { onPress?() }
+    override func accessibilityActivate() -> Bool { onPress?(); return true }
+}
+
+/// The way out, with the tokens left; dim when there is nothing to pay with.
+private final class SkipSign: UIControl {
+    private unowned let level: Level
+
+    init(_ level: Level, room: CGFloat) {
+        self.level = level
+        super.init(frame: .zero)
+        let progress = level.game.progress, words = Text(text("skip"), Fonts.medium(14), level.paint.ink)
+        words.numberOfLines = 1
+        words.adjustsFontSizeToFitWidth = true
+        words.minimumScaleFactor = 0.6
+        words.fit(room - 30)
+        let count = Text(String(progress.tokens), Fonts.heavy(12), level.paint.ground).fit()
+        let coin = UIView().sized(22, 22)
+        coin.backgroundColor = level.paint.ink
+        coin.layer.cornerRadius = 11
+        coin.isUserInteractionEnabled = false
+        coin.addSubview(count)
+        count.at(11, 11)
+        sized(words.bounds.width + 30, 48)
+        addSubview(coin)
+        addSubview(words)
+        coin.at(11, 24)
+        words.at(30 + words.bounds.width / 2, 24)
+        alpha = progress.canSkip(level.birth) ? 1 : 0.4
+        isAccessibilityElement = true
+        accessibilityTraits = .button
+        accessibilityLabel = text("skip")
+        accessibilityValue = String(format: text("tokens"), progress.tokens)
+        named("skip")
+        addTarget(self, action: #selector(pressed), for: .touchUpInside)
+    }
+
+    required init?(coder: NSCoder) { nil }
+
+    @objc private func pressed() { level.askSkip(self) }
+}
+
+/// A level played by swiping, anywhere on the screen.
+class SwipeLevel: Level {
+    private var from: CGPoint?
+
+    func swiped(_ toTheRight: Bool) {}
+
+    override func down(_ p: CGPoint) { from = p }
+
+    override func up(_ p: CGPoint) {
+        guard let from else { return }
+        self.from = nil
+        let x = p.x - from.x
+        if abs(x) > abs(p.y - from.y), abs(x) > 40 { swiped(x > 0) }
+    }
+}
