@@ -1,0 +1,20 @@
+Progressbar
+---
+Tek çubuk, onu doldurmanın 36 yolu: ellerinle çözeceğin bir bulmaca.
+---
+Doldurulacak bir çubuk. Hepsi bu. Ama her bölümde farklı dolar ve kimse sana nasıl olduğunu söylemez.
+
+Elbette basman gerekecek. Ama sallaman, eğmen, ters çevirmen, kapatman, şarja takman, yönlendirmen… ya da hiçbir şey yapmaman da gerekebilir. Kumanda, telefonun.
+
+• Her biri kendi fikrine sahip 36 bölüm
+• Pusula, jiroskop, ışık veya pil kullanan bulmacalar
+• Takıldığında bir ipucu ve bölümü geçme imkânı
+• Sevdiğin tüm bölümleri yeniden oyna
+• Seçebileceğin üç görsel stil
+• Hesap yok, bağlantı yok, verilecek izin yok, veri toplama yok
+
+Telefonunda bir sensör yoksa, ona ihtiyaç duyan bölüm atlanır.
+
+Bölüm fikrin mi var? Discord’da paylaş: discord.gg/SQqX39r
+
+Orijinal grafikler: busybox11

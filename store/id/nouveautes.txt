@@ -1,0 +1,5 @@
+6 level baru, total 36!
+• Tampilan baru dan tiga gaya yang bisa dipilih di setelan
+• Kini dalam bahasa Indonesia dan 13 bahasa lain
+• Animasi kecil di seluruh permainan
+Kalau sudah tamat, permainan berlanjut di level 31.

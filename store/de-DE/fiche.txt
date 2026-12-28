@@ -1,0 +1,20 @@
+Progressbar
+---
+Ein Balken, 36 Arten, ihn zu füllen: ein Rätselspiel zum Anfassen.
+---
+Ein Balken, der gefüllt werden will. Mehr nicht. Nur füllt er sich in jedem Level anders, und niemand verrät dir, wie.
+
+Drücken gehört natürlich dazu. Aber auch schütteln, neigen, umdrehen, ausschalten, einstecken, ausrichten … oder einfach gar nichts tun. Dein Handy ist der Controller.
+
+• 36 Level, jedes mit einer eigenen Idee
+• Rätsel mit Kompass, Gyroskop, Licht oder Akku
+• Ein Tipp, wenn du festhängst, und die Möglichkeit, ein Level zu überspringen
+• Alle Lieblingslevel noch einmal spielen
+• Drei grafische Stile zur Auswahl
+• Kein Konto, keine Verbindung, keine Berechtigungen und keine Datenerfassung
+
+Fehlt deinem Handy ein Sensor, wird das passende Level übersprungen.
+
+Eine Idee für ein Level? Teile sie auf Discord: discord.gg/SQqX39r
+
+Originalgrafiken: busybox11

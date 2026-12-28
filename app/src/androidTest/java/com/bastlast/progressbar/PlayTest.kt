@@ -9,6 +9,7 @@ import android.view.InputDevice
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewGroup
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -329,6 +330,27 @@ class PlayTest {
         for (level in 1..LEVELS.size + 1) {
             val opened = open(level).javaClass
             assertEquals(Progress.screenOf(context, level).component?.className, opened.name)
+        }
+    }
+
+    @Test fun theLookIsChosenInTheSettings() {
+        try {
+            for (look in listOf(Look.FULL, Look.MONO, Look.COLOUR)) {
+                Look.choose(context, Look.entries.first { it != look })
+                context.startActivity(Intent(context, Settings::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+                instrumentation.waitForIdleSync()
+                rest(1_500)
+                val settings = shown()!!
+                onScreen { settings.findViewById<ViewGroup>(R.id.looks).getChildAt(look.ordinal).performClick() }
+                rest(1_000)
+                assertEquals(look, Look.of(context))
+                val level = open(8)
+                val tint = onScreen { level.getColor(R.color.coral) }
+                assertEquals(if (look == Look.FULL) tint else onScreen { level.getColor(R.color.black) }, onScreen { level.paint(R.attr.ground) })
+                assertEquals(look == Look.COLOUR, onScreen { level.paint(R.attr.fill) } == tint)
+            }
+        } finally {
+            Look.choose(context, Look.entries.first())
         }
     }
 

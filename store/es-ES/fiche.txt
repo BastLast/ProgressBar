@@ -1,0 +1,20 @@
+Progressbar
+---
+Una barra, 36 formas de llenarla: un rompecabezas para resolver con las manos.
+---
+Una barra que llenar. Nada más. Solo que en cada nivel se llena de otra manera, y nadie te dice cómo.
+
+Habrá que pulsar, claro. Pero también agitar, inclinar, dar la vuelta, apagar, enchufar, orientar… o no hacer nada en absoluto. Tu teléfono es el mando.
+
+• 36 niveles, cada uno con su propia idea
+• Enigmas que usan la brújula, el giroscopio, la luz o la batería
+• Una pista cuando te atascas, y la posibilidad de saltar un nivel
+• Todos tus niveles favoritos para repetir
+• Tres estilos gráficos a elegir
+• Sin cuenta, sin conexión, sin permisos que conceder y sin recogida de datos
+
+Si a tu teléfono le falta un sensor, se salta el nivel que lo necesita.
+
+¿Tienes una idea para un nivel? Ven a proponerla en Discord: discord.gg/SQqX39r
+
+Gráficos originales: busybox11

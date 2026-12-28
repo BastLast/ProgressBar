@@ -10,6 +10,7 @@ You will have to press, of course. But also shake, tilt, turn over, switch off, 
 • Puzzles that use the compass, the gyroscope, the light or the battery
 • A hint when you are stuck, and a way to skip a level
 • All your favourite levels to play again
+• Three looks to choose from
 • No account, no connection, no permission to grant and no data collected
 
 If your phone lacks a sensor, the level that needs it is skipped.
