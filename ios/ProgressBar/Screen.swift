@@ -339,24 +339,35 @@ final class Game: UIViewController {
     override var prefersHomeIndicatorAutoHidden: Bool { true }
     override var preferredScreenEdgesDeferringSystemGestures: UIRectEdge { (screen as? Level)?.edges ?? [] }
 
+    /// Left for another app. Coming back to a locked screen, the phone would stay upright with the game lying on it,
+    /// and the bar of the system on the wrong edge: until it is back, nothing is locked.
+    private var isAway = false {
+        didSet {
+            if #available(iOS 16, *) { setNeedsUpdateOfSupportedInterfaceOrientations() }
+            if #available(iOS 26, *) { setNeedsUpdateOfPrefersInterfaceOrientationLocked() }
+        }
+    }
+
     /// A level played by turning the phone should not turn with it; where the system lets it, `Motion.held` copes.
     override var supportedInterfaceOrientations: UIInterfaceOrientationMask {
         // There an iPad no longer keeps to one side: the canvas makes do with any
         if #available(iOS 26, *), traitCollection.userInterfaceIdiom == .pad { return .all }
-        guard screen is Level, let now = view.window?.windowScene?.interfaceOrientation else { return .landscape }
+        guard screen is Level, !isAway, let now = view.window?.windowScene?.interfaceOrientation else { return .landscape }
         return now == .landscapeLeft ? .landscapeLeft : now == .landscapeRight ? .landscapeRight : .landscape
     }
 
     @available(iOS 26, *)
-    override var prefersInterfaceOrientationLocked: Bool { screen is Level }
+    override var prefersInterfaceOrientationLocked: Bool { screen is Level && !isAway }
 
     @objc private func slept() {
+        isAway = true
         leftAt = Date()
         run.save()
         (screen as? Level)?.slept()
     }
 
     @objc private func woke() {
+        isAway = false
         last = 0
         if let leftAt { (screen as? Level)?.woke(after: Date().timeIntervalSince(leftAt)) }
         leftAt = nil

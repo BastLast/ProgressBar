@@ -120,6 +120,22 @@ final class PhoneTests: Player {
     func test61() { play(61, "ear") }
 }
 
+/// Left for another app in the middle of a level, then found again.
+final class ReturnTests: Player {
+    func testTheGameComesBackOnItsSide() throws {
+        try XCTSkipIf(UIDevice.current.userInterfaceIdiom == .pad)
+        open(14)
+        let other = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
+        other.launch()
+        XCTAssertTrue(other.wait(for: .runningForeground, timeout: 10))
+        app.activate()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
+        sleep(2)
+        let screen = XCUIScreen.main.screenshot().image.size
+        XCTAssertGreaterThan(screen.width, screen.height)
+    }
+}
+
 /// An iPad held upright, whose system no longer keeps the game on its side.
 final class UprightTests: Player {
     override func setUpWithError() throws {
