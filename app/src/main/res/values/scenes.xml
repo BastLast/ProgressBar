@@ -50,8 +50,18 @@
     <string name="scene86" tools:ignore="MissingTranslation">An open bottle standing under the bar, with some sauce left at the bottom</string>
     <string name="scene87" tools:ignore="MissingTranslation">A full bar, very thin, that swells now and then</string>
     <string name="scene88" tools:ignore="MissingTranslation">A counter that goes up to a million, and a button: plus 8. The 8 leans now and then</string>
+    <string name="scene89" tools:ignore="MissingTranslation">A safe with a dial; an arrow shows which way to turn</string>
+    <string name="scene90" tools:ignore="MissingTranslation">A ball in a slide without ends; a wall stands between it and a hole on its right</string>
     <string name="scene91">A lace tied in a bow</string>
+    <string name="scene92" tools:ignore="MissingTranslation">The bar fills at a steady pace, then goes behind a wall that hides its second half</string>
+    <string name="scene93" tools:ignore="MissingTranslation">Nine dots, and a faint finger mark running over some of them</string>
+    <string name="scene94" tools:ignore="MissingTranslation">A bright room with a light switch, and a pale plastic star on the wall</string>
+    <string name="scene95" tools:ignore="MissingTranslation">A full tube of toothpaste lying down, its cap off</string>
+    <string name="scene96" tools:ignore="MissingTranslation">A full glass of five parts, an empty glass of three, and a bar of two</string>
     <string name="scene97">A cat sleeping on the bar</string>
+    <string name="scene98" tools:ignore="MissingTranslation">A button already pressed, stuck in its housing</string>
+    <string name="scene99" tools:ignore="MissingTranslation">99 percent, and a wheel that keeps turning</string>
+    <string name="scene100" tools:ignore="MissingTranslation">A bar in ten pieces, and under it a small drawing from an earlier level</string>
     <!-- The shortcut on the icon of the game, on the home screen -->
     <string name="level83_shortcut" tools:ignore="MissingTranslation">100%</string>
 </resources>
