@@ -74,8 +74,8 @@
         <item>Acenda a lanterna do celular.</item>
     </string-array>
     <string-array name="hints_71">
-        <item>Esse é o número certo?</item>
-        <item>Troque os dois algarismos de lugar.</item>
+        <item>Esse é mesmo o número certo?</item>
+        <item>Troque os algarismos de lugar. O que ainda falta está lá em cima.</item>
     </string-array>
     <string-array name="hints_72">
         <item>Ninguém pode ver você.</item>
@@ -230,8 +230,8 @@
         <item>Conte de cabeça: ela leva o mesmo tempo atrás e na frente.</item>
     </string-array>
     <string-array name="hints_93">
-        <item>Alguém passou aqui antes de você.</item>
-        <item>Siga a marca de dedo em um só traço.</item>
+        <item>Alguém passou aqui antes de você. Procure a luz.</item>
+        <item>Incline o celular: a marca de dedo aparece. Siga-a em um só traço.</item>
     </string-array>
     <string-array name="hints_94">
         <item>A luz não mostra tudo.</item>

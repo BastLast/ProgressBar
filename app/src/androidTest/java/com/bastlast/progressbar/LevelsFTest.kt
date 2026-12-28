@@ -3,6 +3,7 @@ package com.bastlast.progressbar
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.hardware.SensorManager
 import android.os.SystemClock
 import android.view.KeyEvent
 import android.view.MotionEvent
@@ -24,7 +25,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import kotlin.math.cos
 import kotlin.math.min
+import kotlin.math.sin
 
 /**
  * Plays the levels born from 90 to 100 with real touches, and checks that the likely mistake does not win. Places
@@ -128,7 +131,40 @@ class LevelsFTest : Player() {
 
     private fun Level93.follow(path: List<Int>) = drag(*path.map { Level93.dotX(it) to Level93.dotY(it) }.toTypedArray(), steps = 5)
 
-    @Test fun level93() = win(93) { (this as Level93).follow(path) }
+    @Test fun level93() = win(93) {
+        live(600)
+        assertEquals("nothing is seen without tilting", 0f, onScreen { (this as Level93).gleam })
+        (this as Level93).follow(path)
+    }
+
+    /** What the accelerometer would say, held that far from flat; the real one would say otherwise. */
+    private fun Level93.hold(degrees: Double, milliseconds: Long) {
+        val angle = Math.toRadians(degrees)
+        val end = SystemClock.uptimeMillis() + milliseconds
+        while (SystemClock.uptimeMillis() < end) {
+            onScreen { feel(floatArrayOf(0f, (9.81 * sin(angle)).toFloat(), (9.81 * cos(angle)).toFloat())) }
+            rest(10)
+        }
+    }
+
+    @Test fun level93_tilting() = mistake(93) {
+        val level = this as Level93
+        onScreen { getSystemService(SensorManager::class.java).unregisterListener(level) }
+        onScreen { level.forget() }
+        fun gleamAt(degrees: Double) = level.run { hold(degrees, 1_500); onScreen { gleam } }
+        assertEquals(0f, gleamAt(30.0))
+        assertEquals("a hand that trembles", 0f, gleamAt(33.0))
+        val little = gleamAt(43.0)
+        assertTrue("little by little: $little", little in 0.05f..0.7f)
+        assertEquals(1f, gleamAt(55.0))
+        assertEquals("the other way", 1f, gleamAt(5.0))
+        assertEquals("too far", 0f, gleamAt(85.0))
+        // No sensor any more: the light passes by itself
+        onScreen { level.forget() }
+        val limit = SystemClock.uptimeMillis() + 15_000
+        while (onScreen { level.gleam } < 0.9f && SystemClock.uptimeMillis() < limit) rest(20)
+        assertTrue(onScreen { level.gleam } >= 0.9f)
+    }
 
     @Test fun level93_backwards() {
         // The mark is not always the same: a few of them

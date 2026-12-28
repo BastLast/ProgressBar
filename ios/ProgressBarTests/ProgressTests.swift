@@ -185,11 +185,9 @@ final class OrderTests: XCTestCase {
     func testTheNumbersSomeLevelsNeed() {
         func place(_ birth: Int) -> String { String(Levels.order.firstIndex(of: birth)! + 1) }
         XCTAssertEqual(place(60).last, "0")
-        for birth in [52, 71] {
-            XCTAssertEqual(place(birth).count, 2)
-            XCTAssertEqual(Set(place(birth)).count, 2)
-        }
-        XCTAssertFalse(place(71).contains("0"))
+        XCTAssertEqual(place(52).count, 2)
+        XCTAssertEqual(Set(place(52)).count, 2)
+        XCTAssertEqual(place(71), "95", "its last digit is what it lacks to reach 100")
         XCTAssertTrue(place(68).contains { "0689".contains($0) })
         XCTAssertEqual([place(50), place(99), place(100)], ["50", "99", "100"])
     }

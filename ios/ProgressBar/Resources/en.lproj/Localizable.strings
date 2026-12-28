@@ -120,8 +120,8 @@
 "hint_6_2" = "In Control Center, hold the brightness slider, then switch dark mode on or off.";
 "hint_70_1" = "Just the piece you needed.";
 "hint_70_2" = "Tap it to stand it up, then slide it into the empty column.";
-"hint_71_1" = "Is that the right number?";
-"hint_71_2" = "Swap the two digits.";
+"hint_71_1" = "Is that really the right number?";
+"hint_71_2" = "Swap the digits. What is still missing is up there.";
 "hint_72_1" = "Do not get caught.";
 "hint_72_2" = "Move while the eye is shut, freeze as soon as it opens.";
 "hint_73_1" = "You play too well.";
@@ -166,8 +166,8 @@
 "hint_91_2" = "Pull on an end, not on a loop.";
 "hint_92_1" = "It never slows down.";
 "hint_92_2" = "Count in your head: it takes as long behind as in front.";
-"hint_93_1" = "Someone was here before you.";
-"hint_93_2" = "Follow the finger mark in one stroke.";
+"hint_93_1" = "Someone was here before you. Catch the light.";
+"hint_93_2" = "Tilt the phone: the mark of the finger appears. Follow it in one go.";
 "hint_94_1" = "Light does not show everything.";
 "hint_94_2" = "Switch it off, then touch what glows.";
 "hint_95_1" = "Nothing comes out? Look at the other end.";
@@ -242,7 +242,7 @@
 "scene67" = "A plaster stuck on the bar, with a corner coming loose";
 "scene68" = "A sheet of nineteen bubbles to burst, and a number whose loops shine like them";
 "scene70" = "Four rows of bricks with one empty column, and a long piece lying above them";
-"scene71" = "A number of two digits";
+"scene71" = "A number of two digits, and a bar as full as it says";
 "scene72" = "A ball at the start of the bar, and an eye watching it";
 "scene74" = "A wall that moves with the phone, and an arrow pointing to what is out of sight";
 "scene75" = "It looks like the end of the game, but one of the small bars is not full";
@@ -262,7 +262,7 @@
 "scene90" = "A ball in a slide open at both ends, and a wall between it and a ring";
 "scene91" = "A lace tied in a bow";
 "scene92" = "The bar fills at a steady pace, then goes behind a wall that hides its second half";
-"scene93" = "Nine dots, and a faint finger mark running over some of them";
+"scene93" = "Nine dots on a screen that is not quite clean";
 "scene94" = "A bright room with a light switch, and a pale plastic star on the wall";
 "scene95" = "A full tube of toothpaste lying down, its cap on";
 "scene96" = "A full glass of five parts, an empty glass of three, and a bar of two";

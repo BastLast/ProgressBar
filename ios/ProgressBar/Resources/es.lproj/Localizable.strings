@@ -120,8 +120,8 @@
 "hint_6_2" = "En el Centro de control, mantén pulsado el brillo y cambia el modo oscuro.";
 "hint_70_1" = "Justo la pieza que necesitabas.";
 "hint_70_2" = "Tócala para ponerla de pie y deslízala a la columna vacía.";
-"hint_71_1" = "¿Es el número correcto?";
-"hint_71_2" = "Intercambia las dos cifras.";
+"hint_71_1" = "¿Seguro que es el número correcto?";
+"hint_71_2" = "Intercambia las cifras. Lo que aún falta está ahí arriba.";
 "hint_72_1" = "Que no te vean.";
 "hint_72_2" = "Avanza con el ojo cerrado y párate en cuanto se abra.";
 "hint_73_1" = "Juegas demasiado bien.";
@@ -166,8 +166,8 @@
 "hint_91_2" = "Tira de una punta, no de un lazo.";
 "hint_92_1" = "No frena nunca.";
 "hint_92_2" = "Cuenta mentalmente: tarda lo mismo por detrás que por delante.";
-"hint_93_1" = "Alguien ha pasado antes que tú.";
-"hint_93_2" = "Sigue la huella del dedo, de un solo trazo.";
+"hint_93_1" = "Alguien ha pasado antes que tú. Busca la luz.";
+"hint_93_2" = "Inclina el teléfono: aparece la huella del dedo. Síguela de un solo trazo.";
 "hint_94_1" = "La luz no lo muestra todo.";
 "hint_94_2" = "Apágala y toca lo que brilla.";
 "hint_95_1" = "¿No sale nada? Mira el otro extremo.";
@@ -242,7 +242,7 @@
 "scene67" = "Una tirita pegada en la barra, con una esquina que se despega";
 "scene68" = "Una lámina de diecinueve burbujas para reventar, y un número cuyos bucles brillan como ellas";
 "scene70" = "Cuatro filas de ladrillos con una columna vacía, y una pieza larga tumbada encima";
-"scene71" = "Un número de dos cifras";
+"scene71" = "Un número de dos cifras y una barra igual de llena";
 "scene72" = "Una canica al principio de la barra, y un ojo que la mira";
 "scene74" = "Una pared que se mueve con el teléfono, y una flecha hacia lo que no se ve";
 "scene75" = "Parece el final del juego, pero una de las barras pequeñas no está llena";
@@ -262,7 +262,7 @@
 "scene90" = "Una bola en un carril abierto por los dos lados, y un muro entre ella y un aro";
 "scene91" = "Un cordón atado con un lazo";
 "scene92" = "La barra se llena a ritmo constante, y luego pasa detrás de una pared que oculta su segunda mitad";
-"scene93" = "Nueve puntos, y una leve marca de dedo que pasa por algunos";
+"scene93" = "Nueve puntos en una pantalla no del todo limpia";
 "scene94" = "Una habitación iluminada con un interruptor, y una estrella de plástico pálido en la pared";
 "scene95" = "Un tubo de pasta de dientes lleno, tumbado, con su tapón puesto";
 "scene96" = "Un vaso lleno de cinco partes, un vaso vacío de tres, y una barra de dos";

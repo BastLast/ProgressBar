@@ -34,7 +34,7 @@
     <string name="scene68">つぶせる19個のプチプチのシートと、輪の部分が同じように光る数字</string>
     <string name="scene69">暗闇と、懐中電灯の輪郭</string>
     <string name="scene70">1列だけ空いた4段のブロックと、その上に横たわる長いブロック</string>
-    <string name="scene71">2けたの数字</string>
+    <string name="scene71">2けたの数字と、その分だけたまったバー</string>
     <string name="scene72">バーの始まりにある玉と、それを見つめる目</string>
     <string name="scene74">スマホと一緒に動く壁と、見えないものを指す矢印</string>
     <string name="scene75">ゲームの終わりのようだが、小さなバーの一つがいっぱいになっていない</string>
@@ -54,7 +54,7 @@
     <string name="scene90">端のないレールにのった玉。右にある穴との間に壁がある</string>
     <string name="scene91">ちょう結びの靴ひも</string>
     <string name="scene92">バーは一定の速さで増え、後ろ半分をかくす壁の裏に入っていく</string>
-    <string name="scene93">9つの点と、そのいくつかを通るうすい指のあと</string>
+    <string name="scene93">少し汚れた画面の上の9つの点</string>
     <string name="scene94">照明のスイッチがある明るい部屋と、壁の白っぽいプラスチックの星</string>
     <string name="scene95">横になった、中身がいっぱいの歯みがき粉のチューブ。キャップは閉まっている</string>
     <string name="scene96">5つ分のいっぱいのコップ、3つ分の空のコップ、そして2つ分のバー</string>

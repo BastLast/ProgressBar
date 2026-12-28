@@ -74,8 +74,8 @@
         <item>Turn on the flashlight of your phone.</item>
     </string-array>
     <string-array name="hints_71">
-        <item>Is that the right number?</item>
-        <item>Swap the two digits.</item>
+        <item>Is that really the right number?</item>
+        <item>Swap the digits. What is still missing is up there.</item>
     </string-array>
     <string-array name="hints_72">
         <item>Do not get caught.</item>
@@ -230,8 +230,8 @@
         <item>Count in your head: it takes as long behind as in front.</item>
     </string-array>
     <string-array name="hints_93">
-        <item>Someone was here before you.</item>
-        <item>Follow the finger mark in one stroke.</item>
+        <item>Someone was here before you. Catch the light.</item>
+        <item>Tilt the phone: the mark of the finger appears. Follow it in one go.</item>
     </string-array>
     <string-array name="hints_94">
         <item>Light does not show everything.</item>

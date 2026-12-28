@@ -34,7 +34,7 @@
     <string name="scene68">Arkusz z dziewiętnastoma bąbelkami do przebicia i liczba, której pętle błyszczą jak one</string>
     <string name="scene69">Ciemność i zarys latarki</string>
     <string name="scene70">Cztery rzędy klocków z jedną pustą kolumną i długi klocek leżący nad nimi</string>
-    <string name="scene71">Liczba dwucyfrowa</string>
+    <string name="scene71">Liczba dwucyfrowa i pasek wypełniony w takim samym stopniu</string>
     <string name="scene72">Kulka na początku paska i oko, które na nią patrzy</string>
     <string name="scene74">Ściana, która porusza się razem z telefonem, i strzałka ku temu, czego nie widać</string>
     <string name="scene75">Wygląda to na koniec gry, ale jeden z małych pasków nie jest pełny</string>
@@ -54,7 +54,7 @@
     <string name="scene90">Kulka w rynnie bez końców; ściana oddziela ją od dziury po jej prawej stronie</string>
     <string name="scene91">Sznurowadło zawiązane na kokardę</string>
     <string name="scene92">Pasek napełnia się w równym tempie, a potem znika za ścianą, która zasłania jego drugą połowę</string>
-    <string name="scene93">Dziewięć kropek i słaby ślad palca biegnący przez niektóre z nich</string>
+    <string name="scene93">Dziewięć kropek na niezbyt czystym ekranie</string>
     <string name="scene94">Jasny pokój z włącznikiem światła i blada plastikowa gwiazda na ścianie</string>
     <string name="scene95">Pełna tubka pasty do zębów, leżąca, z nakrętką</string>
     <string name="scene96">Pełna szklanka na pięć części, pusta szklanka na trzy i pasek na dwie</string>

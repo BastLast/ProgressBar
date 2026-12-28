@@ -120,8 +120,8 @@
 "hint_6_2" = "W Centrum sterowania przytrzymaj suwak jasności i przełącz tryb ciemny.";
 "hint_70_1" = "Właśnie tego klocka było ci trzeba.";
 "hint_70_2" = "Dotknij go, by stanął, a potem wsuń go do pustej kolumny.";
-"hint_71_1" = "Czy to właściwy numer?";
-"hint_71_2" = "Zamień cyfry miejscami.";
+"hint_71_1" = "Czy to na pewno właściwy numer?";
+"hint_71_2" = "Zamień cyfry miejscami. To, czego jeszcze brakuje, jest tam na górze.";
 "hint_72_1" = "Nie daj się zobaczyć.";
 "hint_72_2" = "Idź, gdy oko jest zamknięte, stań, gdy tylko się otworzy.";
 "hint_73_1" = "Grasz za dobrze.";
@@ -166,8 +166,8 @@
 "hint_91_2" = "Pociągnij za koniec, nie za pętlę.";
 "hint_92_1" = "Nigdy nie zwalnia.";
 "hint_92_2" = "Licz w myślach: z tyłu zajmuje mu to tyle samo co z przodu.";
-"hint_93_1" = "Ktoś tu był przed tobą.";
-"hint_93_2" = "Przejedź po śladzie palca, jednym ruchem.";
+"hint_93_1" = "Ktoś tu był przed tobą. Złap światło.";
+"hint_93_2" = "Przechyl telefon: pojawi się ślad palca. Przejedź po nim jednym ruchem.";
 "hint_94_1" = "Światło nie pokazuje wszystkiego.";
 "hint_94_2" = "Zgaś je, a potem dotknij tego, co świeci.";
 "hint_95_1" = "Nic nie wychodzi? Spójrz na drugi koniec.";
@@ -242,7 +242,7 @@
 "scene67" = "Plaster naklejony na pasek, z odklejającym się rogiem";
 "scene68" = "Arkusz z dziewiętnastoma bąbelkami do przebicia i liczba, której pętle błyszczą jak one";
 "scene70" = "Cztery rzędy klocków z jedną pustą kolumną i długi klocek leżący nad nimi";
-"scene71" = "Liczba dwucyfrowa";
+"scene71" = "Liczba dwucyfrowa i pasek wypełniony w takim samym stopniu";
 "scene72" = "Kulka na początku paska i oko, które na nią patrzy";
 "scene74" = "Ściana, która porusza się razem z telefonem, i strzałka ku temu, czego nie widać";
 "scene75" = "Wygląda to na koniec gry, ale jeden z małych pasków nie jest pełny";
@@ -262,7 +262,7 @@
 "scene90" = "Kulka w rynnie otwartej z obu stron i ściana między nią a pierścieniem";
 "scene91" = "Sznurowadło zawiązane na kokardę";
 "scene92" = "Pasek napełnia się w równym tempie, a potem znika za ścianą, która zasłania jego drugą połowę";
-"scene93" = "Dziewięć kropek i słaby ślad palca biegnący przez niektóre z nich";
+"scene93" = "Dziewięć kropek na niezbyt czystym ekranie";
 "scene94" = "Jasny pokój z włącznikiem światła i blada plastikowa gwiazda na ścianie";
 "scene95" = "Pełna tubka pasty do zębów, leżąca, z nakrętką";
 "scene96" = "Pełna szklanka na pięć części, pusta szklanka na trzy i pasek na dwie";

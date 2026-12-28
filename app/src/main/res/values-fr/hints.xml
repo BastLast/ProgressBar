@@ -74,8 +74,8 @@
         <item>Allumez la lampe de votre téléphone.</item>
     </string-array>
     <string-array name="hints_71">
-        <item>Est-ce le bon numéro ?</item>
-        <item>Échangez les deux chiffres.</item>
+        <item>Est-ce vraiment le bon numéro ?</item>
+        <item>Échangez les chiffres. Ce qui manque encore est là-haut.</item>
     </string-array>
     <string-array name="hints_72">
         <item>Il ne faut pas être vu.</item>
@@ -230,8 +230,8 @@
         <item>Comptez dans votre tête : elle met autant de temps derrière que devant.</item>
     </string-array>
     <string-array name="hints_93">
-        <item>Quelqu\'un est passé avant vous.</item>
-        <item>Suivez la trace de doigt, d\'un trait.</item>
+        <item>Quelqu\'un est passé avant vous. Cherchez la lumière.</item>
+        <item>Inclinez le téléphone : la trace de doigt apparaît. Suivez-la d\'un trait.</item>
     </string-array>
     <string-array name="hints_94">
         <item>La lumière ne montre pas tout.</item>

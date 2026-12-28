@@ -211,7 +211,12 @@ final class SolveTests: XCTestCase {
                 drag([start, at(start.x + far.x, start.y + far.y)]); tap(at(W / 2, 60)); wait(0.2)
                 tip = button
             }
-        case 71: drag([middle("digit0"), at(middle("digit1").x + 10, middle("digit1").y)]); wait(1)
+        case 71:
+            wait(0.5)
+            XCTAssertEqual(l.filled, 59)
+            drag([middle("digit0"), at(middle("digit1").x + 10, middle("digit1").y)]); wait(0.5)
+            XCTAssertEqual(l.filled, 95)
+            drag([middle("digit0"), at(W * 0.7, l.barY)]); wait(0.5)
         case 72:
             let ball = find("ball") as! Grip
             ball.start(ball.center, clock)
@@ -331,6 +336,19 @@ final class SolveTests: XCTestCase {
             61: { self.wait(1); self.sensors.near = true; self.wait(6) },
             62: { for _ in 0..<9 { self.tap(self.at(self.level.W * 0.24, self.level.barY + 54)) } },
             65: { for _ in 0..<9 { self.tap(self.at(self.level.W * 0.76, self.level.below)); self.wait(0.3) } },
+            71: {
+                // Too soon, then the wrong one, then there and back
+                for digit in ["digit0", "digit1"] { self.drag([self.middle(digit), self.at(300, self.level.barY)]); self.wait(0.5) }
+                XCTAssertEqual(self.level.filled, 59)
+                for _ in 0..<2 {
+                    self.press("digit0"); self.press("digit1"); self.wait(0.5)
+                    XCTAssertEqual(self.level.filled, 95)
+                    self.drag([self.middle("digit1"), self.at(300, self.level.barY)]); self.wait(0.5)
+                    XCTAssertEqual(self.level.filled, 95)
+                    self.press("digit1"); self.press("digit0"); self.wait(0.5)
+                    XCTAssertEqual(self.level.filled, 59)
+                }
+            },
             73: { for turn in 0..<12 { self.press(turn % 2 == 0 ? "left" : "right") } },
             90: { for _ in 0..<5 { self.swipe(200); self.wait(5) } },
             91: { for _ in 0..<6 { let p = self.at(self.level.W / 2 - 90, self.level.barY + 60); self.drag([p, self.at(p.x - 90, p.y)]) } }

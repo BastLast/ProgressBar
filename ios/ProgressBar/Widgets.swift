@@ -49,7 +49,7 @@ extension UIView {
 
     /// As sharp as the screen allows, although the whole game is drawn on a small canvas then enlarged.
     func sharpenAll() {
-        if self is Text || self is Shape || self is Cat || self is Zip {
+        if self is Text || self is Shape || self is Cat || self is Zip || self is Smear {
             sharpen()
             setNeedsDisplay()
         }
@@ -164,6 +164,11 @@ final class Bar: UIView {
     }
 
     func fill(for duration: Double, delay: Double = 0, to new: Double = 100) {
+        // Of its full height from the start: only its length is to grow
+        UIView.performWithoutAnimation {
+            layoutIfNeeded()
+            lay()
+        }
         value = new
         UIView.animate(withDuration: duration, delay: delay, options: .curveEaseInOut, animations: lay)
     }

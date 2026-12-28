@@ -4,8 +4,8 @@ import Foundation
 /// class, shared with the Android game: the save and the clues go by it. The order is that of `LEVELS` on
 /// Android, but for two levels no iPhone game can have (30 and 69, here 102 and 101), and for the 6 and the 91 that
 /// change places: the dark mode of an iPhone is too well hidden for a beginner. See ios/README.md.
-/// Some need a number of their own: 60 has a zero, 68 a digit with a loop, 52 and 71 have two different digits,
-/// 71 has no zero, 50 is halfway, 99 and 100 are the last two.
+/// Some need a number of their own: 60 has a zero, 68 a digit with a loop, 52 has two different digits, 71 can only
+/// be the 95th, which lacks its own 5 to reach 100, 50 is halfway, 99 and 100 are the last two.
 enum Levels {
     static let all: [Level.Type] = [
         Level1.self, Level2.self, Level3.self, Level4.self, Level5.self,

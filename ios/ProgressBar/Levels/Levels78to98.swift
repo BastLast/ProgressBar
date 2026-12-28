@@ -275,7 +275,9 @@ final class Level88: Level {
     }
 }
 
-/// An unlock pattern, and the greasy trace left on the glass by who drew it before.
+/// An unlock pattern, and the greasy trace left on the glass by who drew it before. As on a real screen, it is only
+/// seen when the light catches it: the phone has to be tilted a little, any way, from how it was held when the level
+/// opened. Where nothing can be felt, as on a Mac, the light passes by itself.
 final class Level93: Level {
     /// Each point next to the one before, so that no finger brushes another on its way.
     private static let patterns = [
@@ -284,9 +286,15 @@ final class Level93: Level {
     ]
     /// For the tests, which cannot see the trace.
     let pattern = Level93.patterns.randomElement()!
-    private let smear = UIView(), prints = Shape(), grid = UIView(), mine = Shape()
+    private lazy var smear = Smear(paint, pattern.map(spot))
+    private let grid = UIView(), mine = Shape()
     private var dots: [UIView] = [], drawn: [Int] = [], last: CGPoint?, isOpen = false
-    private var strength = 0.24
+    /// Where the sky is for the phone, then where it was when the level opened, and the seconds since then.
+    private var sky: SIMD3<Double>?, start: SIMD3<Double>?, awake = 0.0
+    /// How far the phone is tilted from there, in degrees.
+    private var tilt = 0.0
+    /// How much of the light the mark sends back, from 0 to 1.
+    var gleam: Double { smear.gleam }
     private var gap: CGFloat { min(130, H * 0.2625) }
 
     func spot(_ index: Int) -> CGPoint {
@@ -296,24 +304,7 @@ final class Level93: Level {
     override func build() {
         number.at(barLeft + number.bounds.width / 2, barY / 2 + 2)
         bar.center.y = H * 0.9
-        // Three strokes one on the other, softer at the edges
-        for width in [42, 32, 21] as [CGFloat] {
-            let trace = Shape(stroke: paint.ink.withAlphaComponent(0.36), width: width)
-            trace.draw { path in self.join(path, self.pattern.map(self.spot)) }
-            smear.addSubview(trace)
-        }
-        smear.isUserInteractionEnabled = false
-        add(smear, 0, 0)
-        prints.shape.fillColor = nil
-        prints.shape.strokeColor = paint.ink.cgColor
-        prints.shape.lineWidth = 2.5
-        prints.draw { path in
-            for end in [self.pattern[0], self.pattern[5]].map(self.spot) {
-                for ring in [15, 21, 27] as [CGFloat] { path.append(UIBezierPath(ovalIn: CGRect(x: end.x - ring * 0.84, y: end.y - ring, width: ring * 1.68, height: ring * 2))) }
-            }
-        }
-        prints.alpha = 0.36
-        add(prints, 0, 0)
+        add(smear.sized(W, H), W / 2, H / 2)
         mine.shape.fillColor = nil
         mine.shape.strokeColor = paint.fill.cgColor
         mine.shape.lineWidth = 8
@@ -327,7 +318,27 @@ final class Level93: Level {
             grid.addSubview(dot)
             dots.append(dot.at(spot(index).x, spot(index).y))
         }
-        tick(0)
+    }
+
+    override var usesMotion: Bool { true }
+
+    override func moved(_ motion: Motion, _ dt: Double) { sky = motion.held }
+
+    /// Held another way, perhaps, after a pause.
+    override func woke(after nap: TimeInterval) { sky = nil; start = nil; awake = 0 }
+
+    override func tick(_ dt: Double) {
+        awake += dt
+        if let sky {
+            // It is given an instant to be held still
+            let held = awake > 0.4 ? start ?? sky : sky
+            start = held
+            let cosine = (sky * held).sum() / max(0.001, ((sky * sky).sum() * (held * held).sum()).squareRoot())
+            tilt += (acos(cosine.clamped(-1, 1)) * 180 / .pi - tilt) * min(1, dt * 12)
+        } else {
+            tilt = (awake.truncatingRemainder(dividingBy: 5) - 2) * 18
+        }
+        smear.tilt = tilt
     }
 
     private func join(_ path: UIBezierPath, _ points: [CGPoint]) {
@@ -363,10 +374,7 @@ final class Level93: Level {
             after(0.35) { [unowned self] in self.filled = 100 }
             return
         }
-        if drawn.count > 1 {
-            strength = min(0.9, strength + 0.17)
-            shake(grid)
-        }
+        if drawn.count > 1 { shake(grid) }
         drawn.forEach(rest)
         drawn = []
         draw(nil)
@@ -386,12 +394,6 @@ final class Level93: Level {
             guard !self.drawn.isEmpty else { return }
             self.join(path, self.drawn.map(self.spot) + (finger.map { [$0] } ?? []))
         }
-    }
-
-    override func tick(_ dt: Double) {
-        // After twenty seconds it slowly gives itself away
-        smear.alpha = CGFloat(min(0.9, strength + ((time - 20) * 0.03).clamped(0, 0.3)))
-        prints.alpha = max(0.36, smear.alpha)
     }
 }
 

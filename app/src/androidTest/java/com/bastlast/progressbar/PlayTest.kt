@@ -256,7 +256,7 @@ class PlayTest : Player() {
         fun place(birth: Int) = (LEVELS.indexOfFirst { it.birth == birth } + 1).toString()
         assertTrue('0' in place(60))
         assertEquals(2, place(52).toSet().size)
-        assertTrue(place(71).toSet().size == 2 && '0' !in place(71))
+        assertEquals("its last digit is what it lacks to reach 100", "95", place(71))
         assertTrue(place(68).any { it in "0689" })
         assertEquals(listOf("50", "99", "100"), listOf(50, 99, 100).map(::place))
         assertEquals("no level is there twice", LEVELS.size, LEVELS.toSet().size)

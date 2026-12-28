@@ -144,21 +144,49 @@ class LevelsBTest : Player() {
         listOf(x - side to y, x + side to y)
     }
 
+    /** From a digit to the bar, on its empty end. */
+    private fun Activity.pour(digit: Int) {
+        swipe(digits()[digit], on(reach * 0.8f, 0f))
+        rest(700)
+    }
+
     @Test fun level71() = play(71) {
-        rest(1_200)
+        assertEquals("as full as the number says", 59, filled())
         val (left, right) = digits()
         swipe(left, right)
+        rest(500)
+        assertEquals(95, filled())
+        pour(1)
     }
 
     @Test fun level71_touchingEach() = play(71) {
-        rest(1_200)
         digits().forEach { press(it) }
+        rest(500)
+        assertEquals(95, filled())
+        // There and back, then the wrong digit
+        digits().forEach { press(it) }
+        rest(500)
+        assertEquals(59, filled())
+        swipe(digits()[1], digits()[0])
+        rest(500)
+        pour(0)
+        assertEquals("the 9 is too much", 95, filled())
+        pour(1)
     }
 
-    @Test fun level71_tappingOneDigit() = mistake(71) {
-        rest(1_200)
+    @Test fun level71_pouringTooSoon() = mistake(71, highest = 59) {
+        pour(0)
+        pour(1)
         repeat(6) { press(digits()[1]) }
-        assertEquals("a number of two digits, neither of them a zero", 2, onScreen { findViewById<android.widget.TextView>(R.id.number).text.toSet().size })
+        assertEquals(59, filled())
+    }
+
+    /** Swapped, but the screen is made again: nothing is lost, and it is not won yet. */
+    @Test fun level71_onlySwapping() = mistake(71, highest = 95) {
+        digits().forEach { press(it) }
+        onScreen { recreate() }
+        rest(1_500)
+        assertEquals(95, shown()!!.filled())
     }
 
     @Test fun level72() = play(72) {

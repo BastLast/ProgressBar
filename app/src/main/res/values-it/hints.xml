@@ -74,8 +74,8 @@
         <item>Accendi la torcia del telefono.</item>
     </string-array>
     <string-array name="hints_71">
-        <item>È il numero giusto?</item>
-        <item>Scambia le due cifre.</item>
+        <item>È davvero il numero giusto?</item>
+        <item>Scambia le cifre. Quello che manca ancora è lassù.</item>
     </string-array>
     <string-array name="hints_72">
         <item>Non farti vedere.</item>
@@ -230,8 +230,8 @@
         <item>Conta a mente: dietro ci mette lo stesso tempo che davanti.</item>
     </string-array>
     <string-array name="hints_93">
-        <item>Qualcuno è passato prima di te.</item>
-        <item>Segui la traccia del dito, in un solo tratto.</item>
+        <item>Qualcuno è passato prima di te. Cattura la luce.</item>
+        <item>Inclina il telefono: appare la traccia del dito. Seguila in un solo tratto.</item>
     </string-array>
     <string-array name="hints_94">
         <item>La luce non mostra tutto.</item>

@@ -120,8 +120,8 @@
 "hint_6_2" = "Dans le centre de contrôle, maintenez la luminosité, puis changez le mode sombre.";
 "hint_70_1" = "C'est la pièce qu'il vous fallait.";
 "hint_70_2" = "Touchez-la pour la dresser, puis glissez-la dans la colonne vide.";
-"hint_71_1" = "Est-ce le bon numéro ?";
-"hint_71_2" = "Échangez les deux chiffres.";
+"hint_71_1" = "Est-ce vraiment le bon numéro ?";
+"hint_71_2" = "Échangez les chiffres. Ce qui manque encore est là-haut.";
 "hint_72_1" = "Il ne faut pas être vu.";
 "hint_72_2" = "Avancez quand l'œil est fermé, arrêtez-vous dès qu'il s'ouvre.";
 "hint_73_1" = "Vous jouez trop bien.";
@@ -166,8 +166,8 @@
 "hint_91_2" = "Tirez sur un bout, pas sur une boucle.";
 "hint_92_1" = "Elle ne ralentit pas.";
 "hint_92_2" = "Comptez dans votre tête : elle met autant de temps derrière que devant.";
-"hint_93_1" = "Quelqu'un est passé avant vous.";
-"hint_93_2" = "Suivez la trace de doigt, d'un trait.";
+"hint_93_1" = "Quelqu'un est passé avant vous. Cherchez la lumière.";
+"hint_93_2" = "Inclinez le téléphone : la trace de doigt apparaît. Suivez-la d'un trait.";
 "hint_94_1" = "La lumière ne montre pas tout.";
 "hint_94_2" = "Éteignez, puis touchez ce qui brille.";
 "hint_95_1" = "Rien ne sort ? Regardez à l'autre bout.";
@@ -242,7 +242,7 @@
 "scene67" = "Un pansement collé sur la barre, dont un coin se décolle";
 "scene68" = "Une feuille de dix-neuf bulles à éclater, et un nombre dont les boucles brillent comme elles";
 "scene70" = "Quatre lignes de briques avec une colonne vide, et une longue pièce couchée au-dessus";
-"scene71" = "Un nombre à deux chiffres";
+"scene71" = "Un nombre à deux chiffres, et une barre remplie d'autant";
 "scene72" = "Une bille au début de la barre, et un œil qui la regarde";
 "scene74" = "Un mur qui bouge avec le téléphone, et une flèche vers ce qu'on ne voit pas";
 "scene75" = "On dirait la fin du jeu, mais une des petites barres n'est pas pleine";
@@ -262,7 +262,7 @@
 "scene90" = "Une bille dans une glissière ouverte aux deux bouts, et un mur entre elle et un anneau";
 "scene91" = "Un lacet noué";
 "scene92" = "La barre se remplit régulièrement, puis passe derrière un mur qui cache sa seconde moitié";
-"scene93" = "Neuf points, et une légère trace de doigt qui passe sur certains";
+"scene93" = "Neuf points sur un écran pas tout à fait propre";
 "scene94" = "Une pièce claire avec un interrupteur, et une étoile en plastique pâle au mur";
 "scene95" = "Un tube de dentifrice plein, couché, avec son bouchon";
 "scene96" = "Un verre plein de cinq parts, un verre vide de trois, et une barre de deux";

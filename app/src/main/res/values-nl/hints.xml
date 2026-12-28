@@ -74,8 +74,8 @@
         <item>Zet de zaklamp van je telefoon aan.</item>
     </string-array>
     <string-array name="hints_71">
-        <item>Is dat het juiste nummer?</item>
-        <item>Verwissel de twee cijfers.</item>
+        <item>Is dat echt het juiste nummer?</item>
+        <item>Verwissel de cijfers. Wat nog ontbreekt, staat daarboven.</item>
     </string-array>
     <string-array name="hints_72">
         <item>Laat je niet zien.</item>
@@ -230,8 +230,8 @@
         <item>Tel in je hoofd: erachter duurt het even lang als ervoor.</item>
     </string-array>
     <string-array name="hints_93">
-        <item>Iemand was hier vóór jou.</item>
-        <item>Volg het vingerspoor in één beweging.</item>
+        <item>Iemand was hier vóór jou. Vang het licht.</item>
+        <item>Kantel de telefoon: het vingerspoor verschijnt. Volg het in één beweging.</item>
     </string-array>
     <string-array name="hints_94">
         <item>Licht laat niet alles zien.</item>

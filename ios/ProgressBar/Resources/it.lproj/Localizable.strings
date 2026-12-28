@@ -120,8 +120,8 @@
 "hint_6_2" = "Nel Centro di Controllo, tieni premuta la luminosità, poi cambia la modalità scura.";
 "hint_70_1" = "Proprio il pezzo che ti serviva.";
 "hint_70_2" = "Toccalo per metterlo in piedi, poi portalo nella colonna vuota.";
-"hint_71_1" = "È il numero giusto?";
-"hint_71_2" = "Scambia le due cifre.";
+"hint_71_1" = "È davvero il numero giusto?";
+"hint_71_2" = "Scambia le cifre. Quello che manca ancora è lassù.";
 "hint_72_1" = "Non farti vedere.";
 "hint_72_2" = "Avanza quando l’occhio è chiuso, fermati appena si apre.";
 "hint_73_1" = "Giochi troppo bene.";
@@ -166,8 +166,8 @@
 "hint_91_2" = "Tira un capo, non un’asola.";
 "hint_92_1" = "Non rallenta mai.";
 "hint_92_2" = "Conta a mente: dietro ci mette lo stesso tempo che davanti.";
-"hint_93_1" = "Qualcuno è passato prima di te.";
-"hint_93_2" = "Segui la traccia del dito, in un solo tratto.";
+"hint_93_1" = "Qualcuno è passato prima di te. Cattura la luce.";
+"hint_93_2" = "Inclina il telefono: appare la traccia del dito. Seguila in un solo tratto.";
 "hint_94_1" = "La luce non mostra tutto.";
 "hint_94_2" = "Spegnila, poi tocca ciò che brilla.";
 "hint_95_1" = "Non esce niente? Guarda dall’altra parte.";
@@ -242,7 +242,7 @@
 "scene67" = "Un cerotto attaccato alla barra, con un angolo che si stacca";
 "scene68" = "Un foglio di diciannove bolle da scoppiare, e un numero i cui anelli brillano come loro";
 "scene70" = "Quattro file di mattoni con una colonna vuota, e un pezzo lungo sdraiato sopra";
-"scene71" = "Un numero di due cifre";
+"scene71" = "Un numero di due cifre e una barra piena altrettanto";
 "scene72" = "Una biglia all’inizio della barra, e un occhio che la guarda";
 "scene74" = "Un muro che si muove con il telefono, e una freccia verso ciò che non si vede";
 "scene75" = "Sembra la fine del gioco, ma una delle piccole barre non è piena";
@@ -262,7 +262,7 @@
 "scene90" = "Una pallina in una guida aperta alle due estremità, e un muro tra lei e un anello";
 "scene91" = "Un laccio annodato a fiocco";
 "scene92" = "La barra si riempie a ritmo costante, poi passa dietro un muro che nasconde la sua seconda metà";
-"scene93" = "Nove punti, e una leggera traccia di dito che passa su alcuni";
+"scene93" = "Nove punti su uno schermo non proprio pulito";
 "scene94" = "Una stanza luminosa con un interruttore, e una stella di plastica pallida sul muro";
 "scene95" = "Un tubetto di dentifricio pieno, sdraiato, con il suo tappo";
 "scene96" = "Un bicchiere pieno da cinque parti, un bicchiere vuoto da tre, e una barra da due";

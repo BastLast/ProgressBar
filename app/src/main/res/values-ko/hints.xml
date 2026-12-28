@@ -74,8 +74,8 @@
         <item>휴대폰 손전등을 켜세요.</item>
     </string-array>
     <string-array name="hints_71">
-        <item>이 번호가 맞나요?</item>
-        <item>두 숫자의 자리를 바꾸세요.</item>
+        <item>이 번호가 정말 맞나요?</item>
+        <item>두 숫자의 자리를 바꾸세요. 아직 모자란 것은 저 위에 있어요.</item>
     </string-array>
     <string-array name="hints_72">
         <item>들키면 안 돼요.</item>
@@ -230,8 +230,8 @@
         <item>속으로 세어 보세요. 뒤에서도 앞에서만큼 걸려요.</item>
     </string-array>
     <string-array name="hints_93">
-        <item>누군가 먼저 다녀갔어요.</item>
-        <item>손가락 자국을 한 번에 따라 그리세요.</item>
+        <item>누군가 먼저 다녀갔어요. 빛을 비춰 보세요.</item>
+        <item>휴대폰을 기울이면 손가락 자국이 나타나요. 한 번에 따라 그리세요.</item>
     </string-array>
     <string-array name="hints_94">
         <item>빛이 모든 걸 보여 주지는 않아요.</item>

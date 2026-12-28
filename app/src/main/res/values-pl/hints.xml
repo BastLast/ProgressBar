@@ -74,8 +74,8 @@
         <item>Włącz latarkę w telefonie.</item>
     </string-array>
     <string-array name="hints_71">
-        <item>Czy to właściwy numer?</item>
-        <item>Zamień cyfry miejscami.</item>
+        <item>Czy to na pewno właściwy numer?</item>
+        <item>Zamień cyfry miejscami. To, czego jeszcze brakuje, jest tam na górze.</item>
     </string-array>
     <string-array name="hints_72">
         <item>Nie daj się zobaczyć.</item>
@@ -230,8 +230,8 @@
         <item>Licz w myślach: z tyłu zajmuje mu to tyle samo co z przodu.</item>
     </string-array>
     <string-array name="hints_93">
-        <item>Ktoś tu był przed tobą.</item>
-        <item>Przejedź po śladzie palca, jednym ruchem.</item>
+        <item>Ktoś tu był przed tobą. Złap światło.</item>
+        <item>Przechyl telefon: pojawi się ślad palca. Przejedź po nim jednym ruchem.</item>
     </string-array>
     <string-array name="hints_94">
         <item>Światło nie pokazuje wszystkiego.</item>

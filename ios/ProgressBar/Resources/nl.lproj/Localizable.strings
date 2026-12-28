@@ -120,8 +120,8 @@
 "hint_6_2" = "Houd in het bedieningspaneel de helderheid ingedrukt en wissel de donkere modus.";
 "hint_70_1" = "Precies het stuk dat je nodig had.";
 "hint_70_2" = "Tik erop om het rechtop te zetten en schuif het in de lege kolom.";
-"hint_71_1" = "Is dat het juiste nummer?";
-"hint_71_2" = "Verwissel de twee cijfers.";
+"hint_71_1" = "Is dat echt het juiste nummer?";
+"hint_71_2" = "Verwissel de cijfers. Wat nog ontbreekt, staat daarboven.";
 "hint_72_1" = "Laat je niet zien.";
 "hint_72_2" = "Ga vooruit als het oog dicht is, stop zodra het opengaat.";
 "hint_73_1" = "Je speelt te goed.";
@@ -166,8 +166,8 @@
 "hint_91_2" = "Trek aan een uiteinde, niet aan een lus.";
 "hint_92_1" = "Hij gaat nooit langzamer.";
 "hint_92_2" = "Tel in je hoofd: erachter duurt het even lang als ervoor.";
-"hint_93_1" = "Iemand was hier vóór jou.";
-"hint_93_2" = "Volg het vingerspoor in één beweging.";
+"hint_93_1" = "Iemand was hier vóór jou. Vang het licht.";
+"hint_93_2" = "Kantel de telefoon: het vingerspoor verschijnt. Volg het in één beweging.";
 "hint_94_1" = "Licht laat niet alles zien.";
 "hint_94_2" = "Doe het uit en raak dan aan wat gloeit.";
 "hint_95_1" = "Komt er niets uit? Kijk eens aan de andere kant.";
@@ -242,7 +242,7 @@
 "scene67" = "Een pleister op de balk, waarvan een hoek loslaat";
 "scene68" = "Een vel met negentien bubbels om te laten knappen, en een getal waarvan de lussen net zo glanzen";
 "scene70" = "Vier rijen blokken met één lege kolom, en een lang stuk dat er plat boven ligt";
-"scene71" = "Een getal van twee cijfers";
+"scene71" = "Een getal van twee cijfers en een balk die even vol is";
 "scene72" = "Een knikker aan het begin van de balk, en een oog dat ernaar kijkt";
 "scene74" = "Een muur die met de telefoon meebeweegt, en een pijl naar wat niet te zien is";
 "scene75" = "Het lijkt het einde van het spel, maar een van de kleine balken is niet vol";
@@ -262,7 +262,7 @@
 "scene90" = "Een bal in een goot die aan beide kanten open is, en een muur tussen de bal en een ring";
 "scene91" = "Een veter in een strik";
 "scene92" = "De balk vult zich in een vast tempo, en gaat dan achter een muur die zijn tweede helft verbergt";
-"scene93" = "Negen stippen, en een vage vingerveeg die over sommige loopt";
+"scene93" = "Negen stippen op een scherm dat niet helemaal schoon is";
 "scene94" = "Een lichte kamer met een lichtschakelaar, en een bleke plastic ster aan de muur";
 "scene95" = "Een volle tube tandpasta die plat ligt, met de dop erop";
 "scene96" = "Een vol glas van vijf delen, een leeg glas van drie, en een balk van twee";
