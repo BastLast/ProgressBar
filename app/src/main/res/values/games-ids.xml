@@ -27,5 +27,5 @@
     <string name="achievement_purr" translatable="false">CgkI14yi64wTEAIQAg</string>
     <string name="achievement_in_good_company" translatable="false">CgkI14yi64wTEAIQCQ</string>
     <!-- The best times of the run -->
-    <string name="leaderboard_speedrun" translatable="false"></string>
+    <string name="leaderboard_speedrun" translatable="false">CgkI14yi64wTEAIQFA</string>
 </resources>
