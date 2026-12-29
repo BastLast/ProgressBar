@@ -384,7 +384,9 @@ final class LaterTests: Player {
 
     func test99() {
         open(99)
-        sleep(5)
+        // It has to be stuck before it is left
+        let stuck = expectation(for: NSPredicate(format: "label == '99 %'"), evaluatedWith: app.staticTexts["reading"])
+        wait(for: [stuck], timeout: 60)
         XCTAssertEqual(number.label, "99")
         XCUIDevice.shared.press(.home)
         sleep(1)
@@ -395,10 +397,14 @@ final class LaterTests: Player {
     private func pressTheIcon() {
         let home = XCUIApplication(bundleIdentifier: "com.apple.springboard"), icons = home.icons.matching(identifier: "ProgressBar")
         XCUIDevice.shared.press(.home)
-        sleep(2)
-        // The library of the phone has it too, out of sight
-        for page in 0..<2 where !icons.allElementsBoundByIndex.contains(where: \.isHittable) { page == 0 ? home.swipeLeft() : home.swipeRight() }
-        guard let icon = icons.allElementsBoundByIndex.first(where: \.isHittable) else { return XCTFail("no icon") }
+        // The library of the phone has it too, out of sight; and it is on this page or on the next
+        var found: XCUIElement?
+        for look in 1...12 where found == nil {
+            sleep(1)
+            found = icons.allElementsBoundByIndex.first(where: \.isHittable)
+            if found == nil, look % 2 == 0 { look % 4 == 2 ? home.swipeLeft() : home.swipeRight() }
+        }
+        guard let icon = found else { return XCTFail("no icon") }
         icon.press(forDuration: 1.3)
         let button = home.buttons["100 %"].firstMatch
         XCTAssertTrue(button.waitForExistence(timeout: 30))
