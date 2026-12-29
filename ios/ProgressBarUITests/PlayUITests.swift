@@ -111,7 +111,9 @@ final class ObjectTests: Player {
         for turn in 0..<8 { app.buttons["digit\(turn % 4)"].tap() }
         XCTAssertNotEqual(number.label, "1")
         // A pull too short to be felt is made again
-        for _ in 0..<4 where number.label == here { drag(W / 2, H * 0.26 + 30, W / 2, H * 0.26 - 70, hold: 0.3); sleep(1) }
+        // The lock is lower on a taller screen
+        let top = H * 0.26 + 30 + (H - 400) * 0.35
+        for _ in 0..<4 where number.label == here { drag(W / 2, top, W / 2, top - 100, hold: 0.3); sleep(1) }
         assertWon(76)
     }
     func test81() {

@@ -126,7 +126,8 @@ jobs:
       - uses: actions/checkout@v7
       - name: Start an iPhone
         run: |
-          id=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print(next(d['udid'] for r in reversed(json.load(sys.stdin)['devices'].values()) for d in r if d['name'].startswith('iPhone')))")
+          # Always the same: the first of the list may well be a folding one
+          id=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print([d['udid'] for r in json.load(sys.stdin)['devices'].values() for d in r if d['name'] == 'iPhone 17'][-1])")
           echo "PHONE=$id" >> "$GITHUB_ENV"
           xcrun simctl boot "$id" && xcrun simctl bootstatus "$id" -b
       # On a machine just started, the audio server may take longer to answer than iOS allows: it then stops the
