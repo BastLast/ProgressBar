@@ -83,7 +83,11 @@ class AchievementsTest : Player() {
 
     private fun steps(achievement: Achievement) = Achievements.steps(context, achievement)
 
-    private fun assertEarned(achievement: Achievement) = assertEquals("$achievement", achievement.steps, steps(achievement))
+    /** Counted right after the win, which the test may see first. */
+    private fun assertEarned(achievement: Achievement) {
+        waitUntil { steps(achievement) == achievement.steps }
+        assertEquals("$achievement", achievement.steps, steps(achievement))
+    }
 
     private fun assertNotEarned(achievement: Achievement) = assertTrue("$achievement", steps(achievement) < achievement.steps)
 
