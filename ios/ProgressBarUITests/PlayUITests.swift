@@ -43,6 +43,16 @@ class Player: XCTestCase {
         XCTAssertEqual(XCTWaiter.wait(for: [won], timeout: 90), .completed, "\(birth) is not won")
     }
 
+    /// Presses the Home button until the game has left the screen: the simulator may miss the first press.
+    func leave() {
+        for _ in 0..<6 {
+            XCUIDevice.shared.press(.home)
+            let gone = expectation(for: NSPredicate { app, _ in (app as? XCUIApplication)?.state != .runningForeground }, evaluatedWith: app)
+            if XCTWaiter.wait(for: [gone], timeout: 5) == .completed { return }
+        }
+        XCTFail("the game does not leave the screen")
+    }
+
     func at(_ x: CGFloat, _ y: CGFloat) -> XCUICoordinate {
         app.windows.firstMatch.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: corner.x + x * zoom, dy: corner.y + y * zoom))
     }
@@ -97,9 +107,11 @@ final class ObjectTests: Player {
     func test73() { open(73); for _ in 0..<6 { app.buttons["left"].tap() }; assertWon(73) }
     func test76() {
         open(76)
+        let here = number.label
         for turn in 0..<8 { app.buttons["digit\(turn % 4)"].tap() }
         XCTAssertNotEqual(number.label, "1")
-        drag(W / 2, H * 0.26 + 30, W / 2, H * 0.26 - 70)
+        // A pull too short to be felt is made again
+        for _ in 0..<4 where number.label == here { drag(W / 2, H * 0.26 + 30, W / 2, H * 0.26 - 70, hold: 0.3); sleep(1) }
         assertWon(76)
     }
     func test81() {
@@ -166,7 +178,7 @@ final class ReturnTests: Player {
 
     func testFromTheHomeScreen() {
         open(14)
-        XCUIDevice.shared.press(.home)
+        leave()
         sleep(2)
         app.activate()
         assertOnItsSide("home screen")
@@ -212,7 +224,7 @@ final class ReturnTests: Player {
     /// Whichever level follows, once back.
     func testTheNextLevelToo() {
         open(1)
-        XCUIDevice.shared.press(.home)
+        leave()
         sleep(1)
         app.activate()
         sleep(2)
@@ -256,7 +268,7 @@ final class SystemTests: Player {
     func test29() {
         open(29)
         sleep(1)
-        XCUIDevice.shared.press(.home)
+        leave()
         sleep(7)
         app.activate()
         assertWon(29)
@@ -388,7 +400,7 @@ final class LaterTests: Player {
         let stuck = expectation(for: NSPredicate(format: "label == '99 %'"), evaluatedWith: app.staticTexts["reading"])
         wait(for: [stuck], timeout: 60)
         XCTAssertEqual(number.label, "99")
-        XCUIDevice.shared.press(.home)
+        leave()
         sleep(1)
         app.activate()
         assertWon(99)
@@ -396,7 +408,7 @@ final class LaterTests: Player {
 
     private func pressTheIcon() {
         let home = XCUIApplication(bundleIdentifier: "com.apple.springboard"), icons = home.icons.matching(identifier: "ProgressBar")
-        XCUIDevice.shared.press(.home)
+        if app.state == .runningForeground { leave() }
         // The library of the phone has it too, out of sight; and it is on this page or on the next
         var found: XCUIElement?
         for look in 1...12 where found == nil {
