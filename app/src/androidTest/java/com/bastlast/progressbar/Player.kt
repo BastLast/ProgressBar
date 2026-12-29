@@ -94,10 +94,13 @@ abstract class Player {
         area.exactCenterX() to area.exactCenterY()
     }
 
-    protected fun send(action: Int, down: Long, vararg fingers: Pair<Float, Float>) {
+    protected fun send(action: Int, down: Long, vararg fingers: Pair<Float, Float>) = send(action, down, SystemClock.uptimeMillis(), *fingers)
+
+    /** A touch of that very instant, even if it is only told now. */
+    protected fun send(action: Int, down: Long, at: Long, vararg fingers: Pair<Float, Float>) {
         val properties = Array(fingers.size) { MotionEvent.PointerProperties().apply { id = it; toolType = MotionEvent.TOOL_TYPE_FINGER } }
         val places = Array(fingers.size) { MotionEvent.PointerCoords().apply { x = fingers[it].first; y = fingers[it].second; pressure = 1f; size = 1f } }
-        val event = MotionEvent.obtain(down, SystemClock.uptimeMillis(), action, fingers.size, properties, places, 0, 0, 1f, 1f, 0, 0, InputDevice.SOURCE_TOUCHSCREEN, 0)
+        val event = MotionEvent.obtain(down, at, action, fingers.size, properties, places, 0, 0, 1f, 1f, 0, 0, InputDevice.SOURCE_TOUCHSCREEN, 0)
         instrumentation.uiAutomation.injectInputEvent(event, true)
         event.recycle()
     }

@@ -70,14 +70,13 @@ class LevelsBTest : Player() {
     private fun Activity.flick(right: Float, up: Float) {
         val home = -reach * 0.64f
         val down = SystemClock.uptimeMillis()
-        send(MotionEvent.ACTION_DOWN, down, on(home, -27f))
-        val start = SystemClock.uptimeMillis()
-        fun place() = ((SystemClock.uptimeMillis() - start).coerceAtMost(150) / 1000f).let { on(home + right * it, -27f - up * it) }
-        while (SystemClock.uptimeMillis() - start < 100) {
-            send(MotionEvent.ACTION_MOVE, down, place())
-            rest(5)
+        fun place(milliseconds: Long) = on(home + right * milliseconds / 1000, -27f - up * milliseconds / 1000)
+        send(MotionEvent.ACTION_DOWN, down, down, place(0))
+        for (time in 10L..100L step 10) {
+            rest((down + time - SystemClock.uptimeMillis()).coerceAtLeast(0))
+            send(MotionEvent.ACTION_MOVE, down, down + time, place(time))
         }
-        send(MotionEvent.ACTION_UP, down, place())
+        send(MotionEvent.ACTION_UP, down, down + 101, place(101))
         rest(2_000)
     }
 
