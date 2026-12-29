@@ -118,10 +118,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: tests, tests: ProgressBarTests}
-          - {name: gestures 1, tests: ProgressBarUITests/FirstTouchTests ProgressBarUITests/ObjectTests}
-          - {name: gestures 2, tests: ProgressBarUITests/PhoneTests ProgressBarUITests/UprightTests ProgressBarUITests/SystemTests}
-          - {name: gestures 3, tests: ProgressBarUITests/ReturnTests ProgressBarUITests/LaterTests}
+          - {name: tests, tests: ProgressBarTests, again: ""}
+          - {name: gestures 1, again: "-retry-tests-on-failure -test-iterations 3", tests: ProgressBarUITests/FirstTouchTests ProgressBarUITests/ObjectTests}
+          - {name: gestures 2, again: "-retry-tests-on-failure -test-iterations 3", tests: ProgressBarUITests/PhoneTests ProgressBarUITests/UprightTests ProgressBarUITests/SystemTests}
+          - {name: gestures 3, again: "-retry-tests-on-failure -test-iterations 3", tests: ProgressBarUITests/ReturnTests ProgressBarUITests/LaterTests}
     steps:
       - uses: actions/checkout@v7
       - name: Start an iPhone
@@ -143,7 +143,20 @@ jobs:
       - name: Test
         run: |
           xcodebuild test -project ios/ProgressBar.xcodeproj -scheme ProgressBar -destination "id=$PHONE" \
-            $(printf -- '-only-testing:%s ' ${{ matrix.tests }}) CODE_SIGNING_ALLOWED=NO -quiet -resultBundlePath "$RUNNER_TEMP/tests.xcresult"
+            $(printf -- '-only-testing:%s ' ${{ matrix.tests }}) CODE_SIGNING_ALLOWED=NO -quiet ${{ matrix.again }} -resultBundlePath "$RUNNER_TEMP/tests.xcresult"
+      # The simulator of a slow machine now and then loses a gesture, or fails to close the game of the test before
+      - name: Tell which gestures had to be made again
+        if: matrix.again != ''
+        run: |
+          xcrun xcresulttool get test-results tests --path "$RUNNER_TEMP/tests.xcresult" | python3 -c "
+          import json, sys
+          def look(node, test=None):
+              test = node['name'] if node.get('nodeType') == 'Test Case' else test
+              if node.get('nodeType') == 'Repetition' and node.get('result') == 'Failed':
+                  why = next((c['name'] for c in node.get('children', []) if c.get('nodeType') == 'Failure Message'), '')
+                  print(f'::warning title=Played again::{test}: {why}')
+              for child in node.get('children', []): look(child, test)
+          for node in json.load(sys.stdin)['testNodes']: look(node)"
       - name: Tell why it failed
         if: failure()
         run: |

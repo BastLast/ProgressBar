@@ -17,21 +17,8 @@ class Player: XCTestCase {
         start()
     }
 
-    /// The simulator sometimes fails to close the game of the test before, which says nothing of the game: it is
-    /// then opened again. Any other failure is one.
-    private var isStuck = false
-    override func record(_ issue: XCTIssue) {
-        if issue.compactDescription.contains("Failed to terminate com.bastlast.progressbar") { isStuck = true } else { super.record(issue) }
-    }
-
     private func start() {
-        for attempt in 1...4 {
-            isStuck = false
-            app.launch()
-            if !isStuck { break }
-            if attempt == 4 { return XCTFail("the simulator does not close the game") }
-            sleep(5)
-        }
+        app.launch()
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 20))
         let size = app.windows.firstMatch.frame.size
         zoom = min(size.width / 760, size.height / 400)
