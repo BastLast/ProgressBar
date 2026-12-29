@@ -70,12 +70,12 @@ class LevelsATest : Player() {
         assertEquals("it does not rise past the leak", 35, filled())
         for (hole in listOf(35, 62, 86)) {
             waitUntilFull(hole)
-            tap(bar.left + bar.width * hole / 100 to bar.middle, heldFor = 1_100)
+            hold(bar.left + bar.width * hole / 100 to bar.middle) { filled() > hole || hasWon(41) }
         }
     }
 
     private fun Activity.waitUntilFull(percent: Int) {
-        val limit = SystemClock.uptimeMillis() + 6_000
+        val limit = SystemClock.uptimeMillis() + 20_000
         while (filled() < percent && SystemClock.uptimeMillis() < limit) {
             rest(30)
         }

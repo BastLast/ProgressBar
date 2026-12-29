@@ -83,7 +83,7 @@ class LevelsBTest : Player() {
 
     @Test fun level60() = play(60) {
         // As a player does, a little stronger or weaker until it goes in; a miss widens the basket
-        for (strength in listOf(1f, 1f, 1f, 0.95f, 1.05f, 0.9f, 1.1f, 1f, 1f, 1f)) {
+        for (strength in listOf(1f, 1f, 1f, 0.95f, 1.05f, 0.9f, 1.1f, 1f, 1f, 1f, 0.95f, 1.05f, 0.9f, 1.1f, 1f, 1f)) {
             if (!hasWon(60)) flick(500f * strength, 380f * strength)
         }
     }
@@ -193,7 +193,7 @@ class LevelsBTest : Player() {
         val level = this as Level72
         val length = 2 * (reach - 16)
         val start = 16 - reach
-        val limit = SystemClock.uptimeMillis() + 40_000
+        val limit = SystemClock.uptimeMillis() + 90_000
         while (!hasWon(72) && !isFinishing && SystemClock.uptimeMillis() < limit) {
             if (onScreen { level.eye } != Level72.Eye.SHUT) {
                 rest(15)

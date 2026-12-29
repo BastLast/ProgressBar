@@ -269,7 +269,12 @@ class AchievementsTest : Player() {
 
     private fun Activity.slice(place: Float) {
         val area = onScreen { IntArray(3).also { findViewById<View>(R.id.bar).run { getLocationOnScreen(it); it[2] = width } } }
+        // Heard once it is done: a second one before that would come too soon
+        var isCut = false
+        Sounds.listener = { sound, _ -> if (sound == Sound.SLICE) isCut = true }
         tap(area[0] + area[2] * place to at(R.id.bar).second)
+        assertTrue("cut at $place", waitUntil { isCut })
+        Sounds.listener = null
     }
 
     @Test fun oneCutIsEnough() {
@@ -286,11 +291,11 @@ class AchievementsTest : Player() {
         open(97).run {
             val cat = onScreen { (this as Level97).run { scene.toScreen(x, y - 40) } }
             val down = SystemClock.uptimeMillis()
-            fun stroke(milliseconds: Int) {
+            fun stroke(milliseconds: Int, isEnough: () -> Boolean = { false }) {
                 send(MotionEvent.ACTION_DOWN, down, cat)
                 val limit = SystemClock.uptimeMillis() + milliseconds
                 var side = 1
-                while (SystemClock.uptimeMillis() < limit) {
+                while (SystemClock.uptimeMillis() < limit && !isEnough()) {
                     side = -side
                     send(MotionEvent.ACTION_MOVE, down, cat.first + side * 30 to cat.second)
                     rest(50)
@@ -300,7 +305,7 @@ class AchievementsTest : Player() {
             stroke(2_000)
             rest(1_200)
             assertNotEarned(Achievement.PURR)
-            stroke(4_000)
+            stroke(30_000) { steps(Achievement.PURR) == Achievement.PURR.steps }
         }
         assertEarned(Achievement.PURR)
         assertFalse(hasWon(97))

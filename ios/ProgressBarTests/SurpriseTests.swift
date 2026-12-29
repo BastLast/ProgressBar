@@ -27,9 +27,9 @@ final class SurpriseTests: XCTestCase {
     func testBananasFallThenAreGone() {
         settings.play(.bananas)
         XCTAssertTrue(settings.subviews.contains { $0 is BananaRain })
-        let clean = expectation(description: "clean")
-        DispatchQueue.main.asyncAfter(deadline: .now() + 4.8) { clean.fulfill() }
-        wait(for: [clean], timeout: 8)
+        // The last one falls after 4.2 seconds, or later on a busy machine
+        let limit = Date().addingTimeInterval(30)
+        while settings.subviews.contains(where: { $0 is BananaRain }), Date() < limit { RunLoop.main.run(until: Date().addingTimeInterval(0.1)) }
         XCTAssertFalse(settings.subviews.contains { $0 is BananaRain })
     }
 

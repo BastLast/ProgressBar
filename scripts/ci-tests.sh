@@ -4,6 +4,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 shard=$1 shards=$2
 scripts/ci-install.sh
+# The same screen for the game, in dp, with half the pixels to draw: there is no graphics card here
+adb shell wm size 720x1600; adb shell wm density 280
 mkdir -p build/ci
 run() { adb shell am instrument -w -r "$@" com.bastlast.progressbar.test/androidx.test.runner.AndroidJUnitRunner; }
 run -e numShards "$shards" -e shardIndex "$shard" | tee build/ci/tests.txt | grep -E "^INSTRUMENTATION_STATUS: (class|test)=|stack=|^Time|^OK|^FAILURES|^Tests run" | awk '!seen[$0]++' || true

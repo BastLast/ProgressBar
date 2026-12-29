@@ -33,8 +33,25 @@ play() {
 }
 
 shake() { for _ in $(seq 10); do lean 14 0 9.81; sleep 0.12; lean -14 0 9.81; sleep 0.12; done; lean 0 0 9.81; }
-# The game is deaf while it knocks: three knocks right after its turn, wherever it is, need a few tries
-knock() { for _ in $(seq 6); do for _ in 1 2 3; do sensor acceleration 0:0:15; sensor acceleration 0:0:9.81; sleep 0.35; done; sleep 0.9; won 38 && return; done; }
+# The game is deaf while it knocks: three knocks right after its turn, wherever it is, need a few tries. A knock is over
+# at once, faster than two calls of adb on a slow machine: it goes through one connection to the emulator.
+knock() {
+	for _ in $(seq 6); do
+		python3 - "${ADB##*-}" <<-'PYTHON'
+			import pathlib, socket, sys, time
+			phone = socket.create_connection(("localhost", int(sys.argv[1])))
+			def say(line): phone.sendall((line + "\n").encode())
+			key = pathlib.Path.home() / ".emulator_console_auth_token"
+			if key.exists(): say("auth " + key.read_text().strip())
+			time.sleep(0.3)
+			for _ in range(3):
+			    say("sensor set acceleration 0:0:15"); time.sleep(0.03)
+			    say("sensor set acceleration 0:0:9.81"); time.sleep(0.4)
+			say("quit"); time.sleep(0.1)
+		PYTHON
+		sleep 0.9; won 38 && return
+	done
+}
 # Along a slow wave, 13 degrees on each side
 rock() {
 	for _ in $(seq 5); do
