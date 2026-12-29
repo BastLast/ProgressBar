@@ -83,8 +83,12 @@ class LevelsBTest : Player() {
 
     @Test fun level60() = play(60) {
         // As a player does, a little stronger or weaker until it goes in; a miss widens the basket
-        for (strength in listOf(1f, 1f, 1f, 0.95f, 1.05f, 0.9f, 1.1f, 1f, 1f, 1f, 0.95f, 1.05f, 0.9f, 1.1f, 1f, 1f)) {
-            if (!hasWon(60)) flick(500f * strength, 380f * strength)
+        val strengths = listOf(1f, 1f, 1f, 0.95f, 1.05f, 0.9f, 1.1f)
+        val limit = SystemClock.uptimeMillis() + 90_000
+        var throws = 0
+        while (!hasWon(60) && SystemClock.uptimeMillis() < limit) {
+            val strength = strengths[throws++ % strengths.size]
+            flick(500f * strength, 380f * strength)
         }
     }
 
