@@ -22,7 +22,8 @@ runs:
         profile: pixel_6
         cores: 4
         ram-size: 4096M
+        # The lamp of a level is that of the camera, hence a pretended one
         # The game is made of movement: it is tested with it
         disable-animations: false
-        emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -camera-back none -camera-front none
+        emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -camera-back emulated -camera-front none
         script: ${{ inputs.script }}

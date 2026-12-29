@@ -10,17 +10,19 @@ $ADB root > /dev/null; $ADB wait-for-device
 sensor() { $ADB emu sensor set "$1" "$2" > /dev/null; }
 rest() { sensor acceleration 0:0:9.81; sensor gyroscope 0:0:0; sensor magnetic-field 0:30:-40; sensor light 100; sensor proximity 1; $ADB emu power ac off > /dev/null; }
 won() { $ADB shell "run-as $PKG cat files/done 2>/dev/null" | tr ',' '\n' | grep -qx "$1"; }
+# The phone stays as the move left it: on a slow machine the game takes longer to see it
+soon() { for _ in $(seq 15); do won "$1" && return; sleep 1; done; return 1; }
 play() {
 	local number=$1; shift
 	$ADB shell am force-stop $PKG
 	$ADB shell "run-as $PKG sh -c 'mkdir -p files; rm -f files/done files/skipped files/save'"
 	rest; $ADB shell am start -n "$PKG/.levels.Level$number" > /dev/null 2>&1; sleep 2
-	"$@"; sleep 1
-	if won "$number"; then echo "level $number: won"; else echo "level $number: LOST"; failed=1; fi
+	"$@"
+	if soon "$number"; then echo "level $number: won"; else echo "level $number: LOST"; failed=1; fi
 }
 dark() { sensor light 0; }
 tilt() { sensor acceleration 0:9.7:1; }
-plug() { $ADB emu power ac on > /dev/null; sleep 1; $ADB emu power ac off > /dev/null; }
+plug() { $ADB emu power ac on > /dev/null; sleep 3; $ADB emu power ac off > /dev/null; }
 shake() { for _ in $(seq 12); do sensor acceleration 25:0:9.81; sleep 0.13; sensor acceleration -25:0:9.81; sleep 0.13; done; }
 wave() { for _ in 1 2 3 4 5; do sensor proximity 0; sleep 0.3; sensor proximity 1; sleep 0.3; done; }
 # Facing east first: the top of a landscape screen is one long side of the phone

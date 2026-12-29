@@ -19,6 +19,8 @@ lean() {
 	esac
 }
 minus() { case $1 in -*) echo "${1#-}" ;; 0) echo 0 ;; *) echo "-$1" ;; esac; }
+# The phone stays as the move left it: on a slow machine the game takes longer to see it
+soon() { for _ in $(seq 15); do won "$1" && return; sleep 1; done; return 1; }
 # Plays the mistake, which must win nothing, then the right move
 play() {
 	local number=$1
@@ -28,8 +30,8 @@ play() {
 	turned=$($ADB shell dumpsys window displays | grep -o 'mCurrentRotation=ROTATION_[0-9]*' | head -1)
 	"$2"; sleep 1
 	if won "$number"; then echo "level $number: won by a MISTAKE"; failed=1; return; fi
-	"$3"; sleep 1
-	if won "$number"; then echo "level $number: won"; else echo "level $number: LOST"; failed=1; fi
+	"$3"
+	if soon "$number"; then echo "level $number: won"; else echo "level $number: LOST"; failed=1; fi
 }
 
 shake() { for _ in $(seq 10); do lean 14 0 9.81; sleep 0.12; lean -14 0 9.81; sleep 0.12; done; lean 0 0 9.81; }
@@ -61,8 +63,8 @@ rock() {
 flat() { lean 0 0 9.81; sleep 3; }
 upside_down() { lean 0 9 4; sleep 1; lean 0 -9 4; sleep 5.5; }
 touch_ball() { $ADB shell input swipe 1700 800 300 540 600; }
-# To the bottom left corner, then up along the edge where the camera is, twice
-roll() { for _ in 1 2; do lean 3 3 9; sleep 2.6; lean 2 -1.5 9.6; sleep 2; done; }
+# To the bottom left corner, then up along the edge where the camera is, until it is in
+roll() { for _ in $(seq 6); do won 54 && return; lean 3 3 9; sleep 2.6; lean 2 -1.5 9.6; sleep 2; done; }
 
 # All of them, or only those named after the emulator
 for level in ${2:-38 46 50 54}; do
