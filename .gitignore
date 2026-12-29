@@ -1,5 +1,6 @@
 # Built files
 build/
+__pycache__/
 *.apk
 *.aab
 

@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Sends a version to Google Play, with its notes in every language, then brings back the APK Google signed.
 
-  scripts/play.py app-release.aab production completed ProgressBar.apk
+  scripts/play.py send app-release.aab production completed ProgressBar.apk
+  scripts/play.py hello
 
-The last two words are the track and the status: `draft` leaves the last step to a human, in the Play Console.
+`production` and `completed` are the track and the status: `draft` leaves the last step to a human, in the Play Console.
+`hello` only checks that Google Play lets us in, and changes nothing.
 Signs in with the credentials the environment gives (Application Default Credentials).
 """
 import pathlib, sys, time
@@ -16,15 +18,21 @@ API = f"https://androidpublisher.googleapis.com/androidpublisher/v3/applications
 STORE = pathlib.Path(__file__).resolve().parent.parent / "store"
 
 
-def main(bundle, track, status, apk):
-    web = AuthorizedSession(google.auth.default(scopes=["https://www.googleapis.com/auth/androidpublisher"])[0])
+def ask(method, address, **more):
+    answer = web.request(method, address, timeout=300, **more)
+    if not answer.ok:
+        sys.exit(f"{method} {address.split('?')[0]}: {answer.status_code} {answer.text[:2000]}")
+    return answer
 
-    def ask(method, address, **more):
-        answer = web.request(method, address, timeout=300, **more)
-        if not answer.ok:
-            sys.exit(f"{method} {address.split('?')[0]}: {answer.status_code} {answer.text[:2000]}")
-        return answer
 
+def hello():
+    edit = ask("POST", f"{API}/edits", json={}).json()["id"]
+    releases = ask("GET", f"{API}/edits/{edit}/tracks/production").json().get("releases", [])
+    ask("DELETE", f"{API}/edits/{edit}")
+    print("in production:", ", ".join(f"{release.get('name', '?')} ({release['status']})" for release in releases))
+
+
+def send(bundle, track, status, apk):
     edit = ask("POST", f"{API}/edits", json={}).json()["id"]
     sent = ask("POST", f"{API.replace('.com/', '.com/upload/', 1)}/edits/{edit}/bundles?uploadType=media",
                data=pathlib.Path(bundle).read_bytes(), headers={"Content-Type": "application/octet-stream"}).json()
@@ -45,4 +53,8 @@ def main(bundle, track, status, apk):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:]) if len(sys.argv) == 5 else sys.exit(__doc__)
+    order = {"hello": (hello, 0), "send": (send, 4)}.get(sys.argv[1] if len(sys.argv) > 1 else "")
+    if not order or len(sys.argv) != order[1] + 2:
+        sys.exit(__doc__)
+    web = AuthorizedSession(google.auth.default(scopes=["https://www.googleapis.com/auth/androidpublisher"])[0])
+    order[0](*sys.argv[2:])

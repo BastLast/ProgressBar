@@ -78,12 +78,14 @@ Every push runs all of it on GitHub ([CI](.github/workflows/ci.yml)): the 231 te
 
 1. The version: `versionCode` and `versionName` in `app/build.gradle`, or `CURRENT_PROJECT_VERSION` in the Xcode project.
 2. What is new: `CHANGELOG.md`, and `store/*/nouveautes.txt` for Google Play. `python3 scripts/release.py check` tells what is missing.
-3. Once on `master`, a tag does the rest: tests, signature, store, and a release on GitHub.
+3. Merge into `master`. Once the CI is green, the version that has no tag yet waits for an approval on GitHub, then goes to its store, and gets its tag and [its release](https://github.com/BastLast/ProgressBar/releases) ([how](.github/workflows/release.yml)).
 
-| Tag | Goes to |
-|---|---|
-| `v2.4.0` | Google Play, for everyone, once approved on GitHub |
-| `ios-v1.0.0-12` | TestFlight, once approved on GitHub; the App Store is then up to App Store Connect |
+| New | Goes to | Tag |
+|---|---|---|
+| Android version | Google Play, for everyone | `v2.4.0` |
+| iPhone version or build | TestFlight; the App Store is then up to App Store Connect | `ios-v1.0.0-12` |
+
+No tag is made by hand. A push without a new version sends nothing. Started by hand, the workflow builds, signs and asks both stores whether they would let it in, without sending.
 
 The keys are secrets of the two environments of the repository, `google-play` and `app-store`, set by `scripts/set-release-secrets.sh`. They never go into the repository.
 

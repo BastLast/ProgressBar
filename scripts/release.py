@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """What the workflows need to know of a version. Used by hand too:
 
-  scripts/release.py check              the version in the code is ready to be tagged
-  scripts/release.py check v2.4.0       ... and is the one of this tag (ios-v1.0.0-12 for the iPhone)
-  scripts/release.py notes v2.4.0       what CHANGELOG.md says of it
+  scripts/release.py check              the versions in the code are ready to be sent
+  scripts/release.py plan               the tags of what is to be sent, one line per store: those that do not exist yet
+  scripts/release.py notes v2.4.0       what CHANGELOG.md says of it (ios-v1.0.0-12 for the iPhone)
 """
 import pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PLAY = ROOT / "store"
+# On TestFlight since before the workflows sent the versions and tagged them
+BY_HAND = {"ios-v1.0.0-11"}
 
 
 def fail(*why):
@@ -40,28 +42,38 @@ def notes(name):
     return found[1].strip()
 
 
-def tagged():
-    tags = subprocess.run(["git", "tag", "--list", "v*"], cwd=ROOT, capture_output=True, text=True).stdout.split()
-    return sorted((tuple(map(int, tag[1:].split("."))) for tag in tags if re.fullmatch(r"v[\d.]+", tag)))
+def tags():
+    return set(subprocess.run(["git", "tag", "--list"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split())
 
 
-def check(tag=None):
+def number(name):
+    return tuple(map(int, name.split(".")))
+
+
+def check():
     (name, code), (phone, build) = android(), iphone()
-    if tag and tag not in (f"v{name}", f"ios-v{phone}-{build}"):
-        fail(f"{tag} is neither v{name} (app/build.gradle) nor ios-v{phone}-{build} (the Xcode project)")
     notes(name), notes(f"iPhone {phone}")
-    long = [f"{file.parent.name}: {len(text)} characters, 500 at most" for file in sorted(PLAY.glob("*/nouveautes.txt"))
-            if len(text := file.read_text().strip()) > 500 or not text]
+    long = [f"{file.parent.name}: {len(text)} characters of news, from 1 to 500 wanted" for file in sorted(PLAY.glob("*/nouveautes.txt"))
+            if not 0 < len(text := file.read_text().strip()) <= 500]
     if long:
         fail(*long)
-    if tagged() and tuple(map(int, name.split("."))) < tagged()[-1]:
+    last = max((number(tag[1:]) for tag in tags() if re.fullmatch(r"v[\d.]+", tag)), default=())
+    if number(name) < last:
         fail(f"{name} is older than the last tag")
     print(f"Android {name} ({code}), iPhone {phone} ({build})")
+
+
+def plan():
+    (name, _), (phone, build), done = android(), iphone(), tags() | BY_HAND
+    if not tags():
+        fail("no tag here: git fetch --tags first, or everything would look new")
+    for store, tag in (("android", f"v{name}"), ("iphone", f"ios-v{phone}-{build}")):
+        print(f"{store}={'' if tag in done else tag}")
 
 
 if __name__ == "__main__":
     match sys.argv[1:]:
         case ["check"]: check()
-        case ["check", tag]: check(tag)
+        case ["plan"]: plan()
         case ["notes", tag]: print(notes(title(tag)))
         case _: sys.exit(__doc__)

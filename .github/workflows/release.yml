@@ -1,0 +1,159 @@
+name: Release
+
+# Once the CI of master is green, a version that has no tag yet goes to its store, once approved, then gets its tag
+# and its release on GitHub. Without a new version, nothing happens.
+# By hand, builds and signs both games to see that it still can be done, and sends nothing.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# With pipefail, which the default shell leaves out
+defaults:
+  run:
+    shell: bash
+
+env:
+  SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+  SENT: ${{ github.event_name == 'workflow_run' }}
+
+jobs:
+  plan:
+    name: What is new
+    # The CI of a pull request from a fork whose branch is called master ends up here too: it is not ours
+    if: >-
+      github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      android: ${{ steps.plan.outputs.android }}
+      iphone: ${{ steps.plan.outputs.iphone }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.SHA }}
+          fetch-depth: 0
+      - id: plan
+        run: |
+          python3 scripts/release.py check
+          python3 scripts/release.py plan | tee -a "$GITHUB_OUTPUT" "$GITHUB_STEP_SUMMARY"
+
+  android:
+    name: Android
+    needs: plan
+    if: needs.plan.outputs.android || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency: release-android
+    # Holds the secrets, opens to master only, and waits for the go-ahead of its reviewer
+    environment: google-play
+    permissions:
+      contents: write
+      id-token: write
+    env:
+      TAG: ${{ needs.plan.outputs.android }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.SHA }}
+          fetch-depth: 0
+      - name: Nobody sent it while this was waiting
+        if: env.SENT == 'true'
+        run: test "$(python3 scripts/release.py plan | sed -n 's/^android=//p')" = "$TAG"
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Build and sign
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_UPLOAD_KEYSTORE }}
+          ORG_GRADLE_PROJECT_PROGRESSBAR_UPLOAD_STORE_FILE: ${{ runner.temp }}/upload.keystore
+          ORG_GRADLE_PROJECT_PROGRESSBAR_UPLOAD_STORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_STORE_PASSWORD }}
+          ORG_GRADLE_PROJECT_PROGRESSBAR_UPLOAD_KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
+          ORG_GRADLE_PROJECT_PROGRESSBAR_UPLOAD_KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
+        run: |
+          trap 'rm -f "$RUNNER_TEMP/upload.keystore"' EXIT
+          base64 -d <<< "$KEYSTORE" > "$RUNNER_TEMP/upload.keystore"
+          ./gradlew --no-daemon bundleRelease
+          jarsigner -verify app/build/outputs/bundle/release/app-release.aab | grep "jar verified"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: android-release
+          path: |
+            app/build/outputs/bundle/release/app-release.aab
+            app/build/outputs/mapping/release/mapping.txt
+      # No key of Google is kept here: it trusts this repository, in this environment, for a few minutes
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GOOGLE_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GOOGLE_SERVICE_ACCOUNT }}
+      - run: pip install --quiet 'google-auth==2.*' 'requests==2.*'
+      - name: Google Play lets it in
+        run: python3 scripts/play.py hello
+      - name: Send to Google Play
+        if: env.SENT == 'true'
+        run: python3 scripts/play.py send app/build/outputs/bundle/release/app-release.aab production completed "ProgressBar-${TAG#v}.apk"
+      - name: Publish on GitHub
+        if: env.SENT == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/release.py notes "$TAG" > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" "ProgressBar-${TAG#v}.apk" --target "$SHA" --title "ProgressBar ${TAG#v}" --notes-file "$RUNNER_TEMP/notes.md"
+
+  iphone:
+    name: iPhone
+    needs: plan
+    if: needs.plan.outputs.iphone || github.event_name == 'workflow_dispatch'
+    runs-on: xcode-27
+    timeout-minutes: 45
+    concurrency: release-iphone
+    environment: app-store
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ needs.plan.outputs.iphone }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.SHA }}
+          fetch-depth: 0
+      - name: Nobody sent it while this was waiting
+        if: env.SENT == 'true'
+        run: test "$(python3 scripts/release.py plan | sed -n 's/^iphone=//p')" = "$TAG"
+      - name: Build and sign
+        env:
+          CERTIFICATE: ${{ secrets.IOS_CERTIFICATE }}
+          CERTIFICATE_PASSWORD: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
+          PROFILE: ${{ secrets.IOS_PROFILE }}
+        run: ios/scripts/release.sh "$RUNNER_TEMP/release"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: iphone-release
+          path: ${{ runner.temp }}/release/*.dSYM.zip
+      - name: ${{ github.event_name == 'workflow_run' && 'Send to TestFlight' || 'Ask Apple whether it would take it' }}
+        env:
+          KEY: ${{ secrets.APP_STORE_KEY }}
+          KEY_ID: ${{ secrets.APP_STORE_KEY_ID }}
+          ISSUER: ${{ secrets.APP_STORE_ISSUER }}
+        run: |
+          export API_PRIVATE_KEYS_DIR="$RUNNER_TEMP/keys"
+          trap 'rm -rf "$API_PRIVATE_KEYS_DIR"' EXIT
+          mkdir -p "$API_PRIVATE_KEYS_DIR" && printf '%s' "$KEY" > "$API_PRIVATE_KEYS_DIR/AuthKey_$KEY_ID.p8"
+          if [ "$SENT" = true ]; then how=--upload-app; else how=--validate-app; fi
+          # A build already sent cannot pass twice: by hand, that refusal is as good as a yes
+          xcrun altool "$how" -f "$RUNNER_TEMP/release/ProgressBar.ipa" -t ios --apiKey "$KEY_ID" --apiIssuer "$ISSUER" 2>&1 | tee "$RUNNER_TEMP/apple.txt" ||
+            { [ "$SENT" = false ] && grep -qiE "already been (used|uploaded)|bundle version must be higher" "$RUNNER_TEMP/apple.txt"; }
+      - name: Publish on GitHub
+        if: env.SENT == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { python3 scripts/release.py notes "$TAG"; echo; echo "On TestFlight. The App Store follows once Apple has reviewed it."; } > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" --target "$SHA" --prerelease --title "ProgressBar for iPhone ${TAG#ios-v}" --notes-file "$RUNNER_TEMP/notes.md"
