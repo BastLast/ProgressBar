@@ -35,7 +35,8 @@ class PlayTest : Player() {
 
     @Test fun level03_tooFast() {
         open(3).run {
-            repeat(4) { tap(at(R.id.button)) }
+            // At once: a slow machine would leave the button the time to be lit again
+            onScreen { repeat(4) { findViewById<View>(R.id.button).performClick() } }
             assertTrue(filled() <= 20)
         }
     }
@@ -75,7 +76,7 @@ class PlayTest : Player() {
         android.util.Log.i("PlayTest", "level 10 took $swipes swipes")
     }
 
-    @Test fun level12() = play(12) { tap(at(R.id.button), heldFor = 3_600) }
+    @Test fun level12() = play(12) { hold(at(R.id.button)) { hasWon(12) } }
 
     /** Turns each digit all the way round and keeps the place where the bar was the fullest. */
     @Test fun level13() = play(13) {
@@ -164,33 +165,35 @@ class PlayTest : Player() {
         val down = SystemClock.uptimeMillis()
         send(MotionEvent.ACTION_DOWN, down, left)
         send(MotionEvent.ACTION_POINTER_DOWN or (1 shl MotionEvent.ACTION_POINTER_INDEX_SHIFT), down, left, right)
-        rest(2_500)
+        waitUntil { hasWon(24) }
         send(MotionEvent.ACTION_CANCEL, down, left, right)
     }
 
+    /** A note can be missed on a slow machine: as a player would, it is then played again after a mistake. */
     @Test fun level26() = play(26) {
         val squares = listOf(R.id.square1, R.id.square2, R.id.square3, R.id.square4)
-        for (length in 3..5) {
+        fun lit() = onScreen { squares.indexOfFirst { findViewById<View>(it).alpha == 1f } }
+        fun listen(length: Int): List<Int> {
             val heard = mutableListOf<Int>()
-            var lit = -1
-            val limit = SystemClock.uptimeMillis() + 8_000
-            while (heard.size < length && SystemClock.uptimeMillis() < limit) {
-                val now = onScreen { squares.indexOfFirst { findViewById<View>(it).alpha == 1f } }
-                if (now >= 0 && lit < 0) heard += now
-                lit = now
-                rest(15)
+            while (heard.size < length && waitUntil(3) { lit() >= 0 }) {
+                heard += lit()
+                waitUntil(1) { lit() < 0 }
             }
+            return heard
+        }
+        val limit = SystemClock.uptimeMillis() + 90_000
+        var guess = 0
+        while (!hasWon(26) && SystemClock.uptimeMillis() < limit) {
+            val length = 3 + filled() / 34
+            val heard = listen(length).filter { it >= 0 }
             rest(700)
-            heard.forEach { tap(at(squares[it])) }
-            rest(if (length < 5) 450 else 0)
+            if (heard.size == length) heard.forEach { tap(at(squares[it])) } else tap(at(squares[guess++ % 4]))
+            rest(400)
         }
     }
 
     @Test fun level29() = play(29) {
-        shell("input keyevent KEYCODE_SLEEP")
-        rest(6_500)
-        shell("input keyevent KEYCODE_WAKEUP")
-        shell("wm dismiss-keyguard")
+        sleep(5_500)
     }
 
     @Test fun level30() {

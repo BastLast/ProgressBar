@@ -37,10 +37,11 @@ abstract class Player {
 
     protected fun open(intent: Intent): Activity {
         context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
-        val limit = SystemClock.uptimeMillis() + 10_000
+        val limit = SystemClock.uptimeMillis() + 30_000
         while (SystemClock.uptimeMillis() < limit) {
             rest(100)
-            shown()?.takeIf { it.componentName == intent.component }?.let { return it.also { rest(500) } }
+            // Until its window has the focus, touches go to the one before
+            shown()?.takeIf { it.componentName == intent.component && onScreen { it.hasWindowFocus() } }?.let { return it.also { rest(500) } }
         }
         throw AssertionError("${intent.component?.shortClassName} did not open")
     }
@@ -50,6 +51,25 @@ abstract class Player {
     }
 
     protected fun rest(milliseconds: Long) = SystemClock.sleep(milliseconds)
+
+    /** Waits for something to be, however slow the machine, and tells whether it came. */
+    protected fun waitUntil(seconds: Int = 20, isTrue: () -> Boolean): Boolean {
+        val limit = SystemClock.uptimeMillis() + seconds * 1_000
+        while (!isTrue()) {
+            if (SystemClock.uptimeMillis() > limit) return false
+            rest(50)
+        }
+        return true
+    }
+
+    /** Puts the phone to sleep, for as long as asked once the game has really stopped, then wakes it up. */
+    protected fun Activity.sleep(milliseconds: Long) {
+        shell("input keyevent KEYCODE_SLEEP")
+        assertTrue("asleep", waitUntil { onScreen { ActivityLifecycleMonitorRegistry.getInstance().getLifecycleStageOf(this) } == Stage.STOPPED })
+        rest(milliseconds)
+        shell("input keyevent KEYCODE_WAKEUP")
+        shell("wm dismiss-keyguard")
+    }
 
     protected fun shell(command: String) {
         instrumentation.uiAutomation.executeShellCommand(command).close()
@@ -74,10 +94,13 @@ abstract class Player {
         area.exactCenterX() to area.exactCenterY()
     }
 
-    protected fun send(action: Int, down: Long, vararg fingers: Pair<Float, Float>) {
+    protected fun send(action: Int, down: Long, vararg fingers: Pair<Float, Float>) = send(action, down, SystemClock.uptimeMillis(), *fingers)
+
+    /** A touch of that very instant, even if it is only told now. */
+    protected fun send(action: Int, down: Long, at: Long, vararg fingers: Pair<Float, Float>) {
         val properties = Array(fingers.size) { MotionEvent.PointerProperties().apply { id = it; toolType = MotionEvent.TOOL_TYPE_FINGER } }
         val places = Array(fingers.size) { MotionEvent.PointerCoords().apply { x = fingers[it].first; y = fingers[it].second; pressure = 1f; size = 1f } }
-        val event = MotionEvent.obtain(down, SystemClock.uptimeMillis(), action, fingers.size, properties, places, 0, 0, 1f, 1f, 0, 0, InputDevice.SOURCE_TOUCHSCREEN, 0)
+        val event = MotionEvent.obtain(down, at, action, fingers.size, properties, places, 0, 0, 1f, 1f, 0, 0, InputDevice.SOURCE_TOUCHSCREEN, 0)
         instrumentation.uiAutomation.injectInputEvent(event, true)
         event.recycle()
     }
@@ -88,6 +111,14 @@ abstract class Player {
         rest(heldFor)
         send(MotionEvent.ACTION_UP, down, place)
         instrumentation.waitForIdleSync()
+    }
+
+    /** Holds until something happens, however slow the machine. */
+    protected fun hold(place: Pair<Float, Float>, seconds: Int = 20, until: () -> Boolean) {
+        val down = SystemClock.uptimeMillis()
+        send(MotionEvent.ACTION_DOWN, down, place)
+        waitUntil(seconds, until)
+        send(MotionEvent.ACTION_UP, down, place)
     }
 
     protected fun swipe(from: Pair<Float, Float>, to: Pair<Float, Float>) {
@@ -111,11 +142,7 @@ abstract class Player {
     protected fun hasWon(birth: Int) = birth in Progress.won(context)
 
     protected fun assertWon(birth: Int) {
-        val limit = SystemClock.uptimeMillis() + 4_000
-        while (!hasWon(birth) && SystemClock.uptimeMillis() < limit) {
-            rest(50)
-        }
-        assertTrue("level $birth is won", hasWon(birth))
+        assertTrue("level $birth is won", waitUntil { hasWon(birth) })
     }
 
     protected fun play(level: Int, moves: Activity.() -> Unit) {

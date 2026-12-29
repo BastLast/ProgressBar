@@ -30,6 +30,11 @@ jobs:
         run: python3 ios/scripts/strings.py && git diff --exit-code
       - name: The listings fit both stores
         run: python3 store/source/check.py
+      - name: Every group of gestures of the iPhone is in this file
+        run: |
+          for group in $(sed -nE 's/^final class ([A-Za-z]+Tests): Player.*/\1/p' ios/ProgressBarUITests/*.swift); do
+            grep -q "ProgressBarUITests/$group" .github/workflows/ci.yml || { echo "$group is not run"; exit 1; }
+          done
       - name: The scripts hold together
         run: |
           python3 -m compileall -q scripts ios/scripts store
@@ -106,24 +111,52 @@ jobs:
 
   # The 100 levels played with a clock of their own and a pretended phone, then real gestures on some of them
   iphone:
-    name: iPhone ${{ matrix.tests }}
+    name: iPhone ${{ matrix.name }}
     runs-on: xcode-27
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        tests: [ProgressBarTests, ProgressBarUITests]
+        include:
+          - {name: tests, tests: ProgressBarTests, again: ""}
+          - {name: gestures 1, again: "-retry-tests-on-failure -test-iterations 3", tests: ProgressBarUITests/FirstTouchTests ProgressBarUITests/ObjectTests}
+          - {name: gestures 2, again: "-retry-tests-on-failure -test-iterations 3", tests: ProgressBarUITests/PhoneTests ProgressBarUITests/UprightTests ProgressBarUITests/SystemTests}
+          - {name: gestures 3, again: "-retry-tests-on-failure -test-iterations 3", tests: ProgressBarUITests/ReturnTests ProgressBarUITests/LaterTests}
     steps:
       - uses: actions/checkout@v7
       - name: Start an iPhone
         run: |
-          id=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print(next(d['udid'] for r in reversed(json.load(sys.stdin)['devices'].values()) for d in r if d['name'].startswith('iPhone')))")
+          # Always the same: the first of the list may well be a folding one
+          id=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print([d['udid'] for r in json.load(sys.stdin)['devices'].values() for d in r if d['name'] == 'iPhone 17'][-1])")
           echo "PHONE=$id" >> "$GITHUB_ENV"
           xcrun simctl boot "$id" && xcrun simctl bootstatus "$id" -b
+      # On a machine just started, the audio server may take longer to answer than iOS allows: it then stops the
+      # game at its first sound ("RPC timeout. Apparently deadlocked. Aborting now.")
+      - name: Wait for the sound to work
+        run: |
+          for _ in $(seq 30); do
+            before=$SECONDS
+            afplay -t 0.2 /System/Library/Sounds/Ping.aiff && [ $((SECONDS - before)) -le 2 ] && exit 0
+            sleep 2
+          done
+          echo "no sound on this machine"; exit 1
       - name: Test
         run: |
           xcodebuild test -project ios/ProgressBar.xcodeproj -scheme ProgressBar -destination "id=$PHONE" \
-            -only-testing:${{ matrix.tests }} CODE_SIGNING_ALLOWED=NO -quiet -resultBundlePath "$RUNNER_TEMP/tests.xcresult"
+            $(printf -- '-only-testing:%s ' ${{ matrix.tests }}) CODE_SIGNING_ALLOWED=NO -quiet ${{ matrix.again }} -resultBundlePath "$RUNNER_TEMP/tests.xcresult"
+      # The simulator of a slow machine now and then loses a gesture, or fails to close the game of the test before
+      - name: Tell which gestures had to be made again
+        if: matrix.again != ''
+        run: |
+          xcrun xcresulttool get test-results tests --path "$RUNNER_TEMP/tests.xcresult" | python3 -c "
+          import json, sys
+          def look(node, test=None):
+              test = node['name'] if node.get('nodeType') == 'Test Case' else test
+              if node.get('nodeType') == 'Repetition' and node.get('result') == 'Failed':
+                  why = next((c['name'] for c in node.get('children', []) if c.get('nodeType') == 'Failure Message'), '')
+                  print(f'::warning title=Played again::{test}: {why}')
+              for child in node.get('children', []): look(child, test)
+          for node in json.load(sys.stdin)['testNodes']: look(node)"
       - name: Tell why it failed
         if: failure()
         run: |
@@ -132,7 +165,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: iphone-${{ matrix.tests }}
+          name: iphone ${{ matrix.name }}
           path: ${{ runner.temp }}/tests.xcresult
 
   iphone-release:

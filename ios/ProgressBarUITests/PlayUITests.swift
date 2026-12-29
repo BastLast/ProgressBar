@@ -36,10 +36,21 @@ class Player: XCTestCase {
     var number: XCUIElement { app.staticTexts["number"] }
 
     /// Nothing else is won: the first level comes next, or the second one after it.
-    func assertWon(_ birth: Int, within seconds: Double = 8) {
+    /// It takes a few seconds, or a good minute on the machines of GitHub.
+    func assertWon(_ birth: Int) {
         let next = NSPredicate(format: "label == %@", birth == 1 ? "2" : "1")
         let won = expectation(for: next, evaluatedWith: number)
-        XCTAssertEqual(XCTWaiter.wait(for: [won], timeout: seconds), .completed, "\(birth) is not won")
+        XCTAssertEqual(XCTWaiter.wait(for: [won], timeout: 90), .completed, "\(birth) is not won")
+    }
+
+    /// Presses the Home button until the game has left the screen: the simulator may miss the first press.
+    func leave() {
+        for _ in 0..<6 {
+            XCUIDevice.shared.press(.home)
+            let gone = expectation(for: NSPredicate { app, _ in (app as? XCUIApplication)?.state != .runningForeground }, evaluatedWith: app)
+            if XCTWaiter.wait(for: [gone], timeout: 5) == .completed { return }
+        }
+        XCTFail("the game does not leave the screen")
     }
 
     func at(_ x: CGFloat, _ y: CGFloat) -> XCUICoordinate {
@@ -56,7 +67,7 @@ final class FirstTouchTests: Player {
     func test2() { open(2); for turn in 0..<8 { app.buttons[turn % 2 == 0 ? "left" : "right"].tap() }; assertWon(2) }
     func test4() { open(4); for _ in 0..<5 { drag(W * 0.3, H * 0.8, W * 0.6, H * 0.8) }; assertWon(4) }
     func test8() { open(8); drag(W / 2 - 160, below, W / 2 - 160 + 256, below, hold: 0.3); assertWon(8) }
-    func test12() { open(12); app.buttons["key"].press(forDuration: 4); assertWon(12) }
+    func test12() { open(12); app.buttons["key"].press(forDuration: 15); assertWon(12) }
     func test19() { open(19); for _ in 0..<5 { at(W / 2, barY / 2).tap() }; assertWon(19) }
     func test21() { open(21); for _ in 0..<5 { drag(W * 0.2, H * 0.7, W * 0.8, H * 0.7) }; assertWon(21) }
     func test22() { open(22); app.windows.firstMatch.pinch(withScale: 4, velocity: 3); assertWon(22) }
@@ -75,7 +86,7 @@ final class FirstTouchTests: Player {
 final class ObjectTests: Player {
     func test37() { open(37); drag(W / 2, below, W / 2 + 10, barY); assertWon(37) }
     func test43() { open(43); drag(barLeft + barWidth * 0.63, barY - 60, barLeft + barWidth * 0.63, barY + 70); assertWon(43) }
-    func test44() { open(44); drag(W / 2 - barWidth / 2 + 70, barY + 30, W - 90, barY - 60); assertWon(44, within: 12) }
+    func test44() { open(44); drag(W / 2 - barWidth / 2 + 70, barY + 30, W - 90, barY - 60); assertWon(44) }
     func test52() {
         open(52)
         app.buttons["digit0"].tap()
@@ -85,7 +96,7 @@ final class ObjectTests: Player {
         for _ in 0..<4 { app.buttons["digit1"].tap() }
         assertWon(52)
     }
-    func test53() { open(53); drag(W / 2, H / 2, W / 2, H / 2 - 110); assertWon(53, within: 15) }
+    func test53() { open(53); drag(W / 2, H / 2, W / 2, H / 2 - 110); assertWon(53) }
     func test62() {
         open(62)
         for (x, y) in [(0.24, 54), (0.14, 100), (0.33, 76)] as [(CGFloat, CGFloat)] { at(W * x, barY - y).tap(); usleep(500_000) }
@@ -96,9 +107,13 @@ final class ObjectTests: Player {
     func test73() { open(73); for _ in 0..<6 { app.buttons["left"].tap() }; assertWon(73) }
     func test76() {
         open(76)
+        let here = number.label
         for turn in 0..<8 { app.buttons["digit\(turn % 4)"].tap() }
         XCTAssertNotEqual(number.label, "1")
-        drag(W / 2, H * 0.26 + 30, W / 2, H * 0.26 - 70)
+        // A pull too short to be felt is made again
+        // The lock is lower on a taller screen
+        let top = H * 0.26 + 30 + (H - 400) * 0.35
+        for _ in 0..<4 where number.label == here { drag(W / 2, top, W / 2, top - 100, hold: 0.3); sleep(1) }
         assertWon(76)
     }
     func test81() {
@@ -120,7 +135,7 @@ final class ObjectTests: Player {
 
 /// The phone held as the debug source of motion says.
 final class PhoneTests: Player {
-    private func play(_ birth: Int, _ gesture: String, _ seconds: Double = 15) { open(birth, "-gesture", gesture); assertWon(birth, within: seconds) }
+    private func play(_ birth: Int, _ gesture: String) { open(birth, "-gesture", gesture); assertWon(birth) }
 
     func test11() { play(11, "stand") }
     func test18() { play(18, "shake") }
@@ -129,10 +144,10 @@ final class PhoneTests: Player {
     func test27() { play(27, "face") }
     func test28() { play(28, "flat") }
     func test36() { play(36, "drop") }
-    func test38() { play(38, "knock", 20) }
-    func test46() { play(46, "rock", 20) }
+    func test38() { play(38, "knock") }
+    func test46() { play(46, "rock") }
     func test50() { play(50, "upside") }
-    func test54() { play(54, "steer", 40) }
+    func test54() { play(54, "steer") }
     func test61() { play(61, "ear") }
 }
 
@@ -143,7 +158,7 @@ final class ReturnTests: Player {
     private let system = XCUIApplication(bundleIdentifier: "com.apple.springboard")
 
     private func assertOnItsSide(_ way: String) {
-        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10), way)
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 30), way)
         sleep(2)
         let picture = XCUIScreen.main.screenshot(), screen = picture.image.size
         let kept = XCTAttachment(screenshot: picture)
@@ -157,7 +172,7 @@ final class ReturnTests: Player {
         open(14)
         let other = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
         other.launch()
-        XCTAssertTrue(other.wait(for: .runningForeground, timeout: 10))
+        XCTAssertTrue(other.wait(for: .runningForeground, timeout: 30))
         sleep(1)
         app.activate()
         assertOnItsSide("another app")
@@ -165,7 +180,7 @@ final class ReturnTests: Player {
 
     func testFromTheHomeScreen() {
         open(14)
-        XCUIDevice.shared.press(.home)
+        leave()
         sleep(2)
         app.activate()
         assertOnItsSide("home screen")
@@ -211,7 +226,7 @@ final class ReturnTests: Player {
     /// Whichever level follows, once back.
     func testTheNextLevelToo() {
         open(1)
-        XCUIDevice.shared.press(.home)
+        leave()
         sleep(1)
         app.activate()
         sleep(2)
@@ -248,14 +263,14 @@ final class UprightTests: Player {
         assertWon(42)
     }
 
-    func testTheMenu() { launch(); XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 10)); sleep(1); snap("menu") }
+    func testTheMenu() { launch(); XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 30)); sleep(1); snap("menu") }
 }
 
 final class SystemTests: Player {
     func test29() {
         open(29)
         sleep(1)
-        XCUIDevice.shared.press(.home)
+        leave()
         sleep(7)
         app.activate()
         assertWon(29)
@@ -266,14 +281,14 @@ final class SystemTests: Player {
         let piece = app.textViews["piece"], frame = app.textFields["frame"]
         piece.doubleTap()
         let copy = app.menuItems["Copy"]
-        XCTAssertTrue(copy.waitForExistence(timeout: 5))
+        XCTAssertTrue(copy.waitForExistence(timeout: 30))
         copy.tap()
         frame.tap()
         for _ in 0..<4 where number.label != "1" {
             let paste = app.menuItems["Paste"]
             if !paste.waitForExistence(timeout: 1) { frame.tap() }
             if !paste.waitForExistence(timeout: 2) { frame.press(forDuration: 1.2) }
-            XCTAssertTrue(paste.waitForExistence(timeout: 5))
+            XCTAssertTrue(paste.waitForExistence(timeout: 30))
             paste.tap()
         }
         assertWon(31)
@@ -281,22 +296,22 @@ final class SystemTests: Player {
 
     func testFromTheMenuToTheSecondLevelAndBack() {
         launch()
-        XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 30))
         app.buttons["play"].tap()
         for _ in 0..<5 { app.buttons["key"].tap() }
         assertWon(1)
         app.buttons["back"].tap()
-        XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 30))
         app.terminate()
         app.launchArguments = ["-AppleLanguages", "(en)"]
         app.launch()
-        XCTAssertTrue(app.buttons["levels"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["levels"].waitForExistence(timeout: 30))
         app.buttons["levels"].tap()
-        XCTAssertTrue(app.buttons["level2"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["level2"].waitForExistence(timeout: 30))
         XCTAssertTrue(app.buttons["level2"].isEnabled)
         XCTAssertFalse(app.buttons["level3"].isEnabled)
         app.buttons["back"].tap()
-        XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["play"].waitForExistence(timeout: 30))
     }
 
     func testTheSecretCodeAndTheLooks() {
@@ -305,7 +320,7 @@ final class SystemTests: Player {
         XCTAssertEqual(app.staticTexts["tokens"].label, "Tokens: 1")
         app.buttons["code"].tap()
         let field = app.textFields["field"]
-        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        XCTAssertTrue(field.waitForExistence(timeout: 30))
         field.typeText("FZBYE ifea\n")
         app.buttons["ok"].tap()
         XCTAssertEqual(app.staticTexts["tokens"].label, "Tokens: 2")
@@ -317,7 +332,7 @@ final class SystemTests: Player {
     func testGameCenterIsOfferedInTheMenu() {
         launch()
         let cup = app.buttons["cup"]
-        XCTAssertTrue(cup.waitForExistence(timeout: 10))
+        XCTAssertTrue(cup.waitForExistence(timeout: 30))
         XCTAssertTrue(cup.label.contains("0/19"))
         cup.tap()
         // Never silence: either the sign-in of Apple, which is another process, or the words of the game
@@ -383,9 +398,11 @@ final class LaterTests: Player {
 
     func test99() {
         open(99)
-        sleep(5)
+        // It has to be stuck before it is left
+        let stuck = expectation(for: NSPredicate(format: "label == '99 %'"), evaluatedWith: app.staticTexts["reading"])
+        wait(for: [stuck], timeout: 60)
         XCTAssertEqual(number.label, "99")
-        XCUIDevice.shared.press(.home)
+        leave()
         sleep(1)
         app.activate()
         assertWon(99)
@@ -393,14 +410,18 @@ final class LaterTests: Player {
 
     private func pressTheIcon() {
         let home = XCUIApplication(bundleIdentifier: "com.apple.springboard"), icons = home.icons.matching(identifier: "ProgressBar")
-        XCUIDevice.shared.press(.home)
-        sleep(2)
-        // The library of the phone has it too, out of sight
-        for page in 0..<2 where !icons.allElementsBoundByIndex.contains(where: \.isHittable) { page == 0 ? home.swipeLeft() : home.swipeRight() }
-        guard let icon = icons.allElementsBoundByIndex.first(where: \.isHittable) else { return XCTFail("no icon") }
+        if app.state == .runningForeground { leave() }
+        // The library of the phone has it too, out of sight; and it is on this page or on the next
+        var found: XCUIElement?
+        for look in 1...12 where found == nil {
+            sleep(1)
+            found = icons.allElementsBoundByIndex.first(where: \.isHittable)
+            if found == nil, look % 2 == 0 { look % 4 == 2 ? home.swipeLeft() : home.swipeRight() }
+        }
+        guard let icon = found else { return XCTFail("no icon") }
         icon.press(forDuration: 1.3)
         let button = home.buttons["100 %"].firstMatch
-        XCTAssertTrue(button.waitForExistence(timeout: 5))
+        XCTAssertTrue(button.waitForExistence(timeout: 30))
         button.tap()
     }
 
@@ -415,6 +436,6 @@ final class LaterTests: Player {
         open(83)
         app.terminate()
         pressTheIcon()
-        assertWon(83, within: 15)
+        assertWon(83)
     }
 }
