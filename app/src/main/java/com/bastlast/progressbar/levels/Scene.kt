@@ -51,6 +51,10 @@ class Scene(
     /** Whether the drawing is dark on a light ground: shadows and darkness are dark in any look. */
     val isInkDark = ColorUtils.calculateLuminance(ink) < ColorUtils.calculateLuminance(ground)
 
+    /** When the finger did what is being told, which a slow phone may only learn later. */
+    var touchedAt = 0L
+        private set
+
     /** Seconds the drawing has lived. */
     var time = 0f
         private set
@@ -115,6 +119,7 @@ class Scene(
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent): Boolean {
         finger.set(toX(event.x), toY(event.y))
+        touchedAt = event.eventTime
         touch(event.actionMasked, finger)
         return true
     }

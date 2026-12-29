@@ -5,7 +5,6 @@ import android.graphics.Path
 import android.graphics.PointF
 import android.graphics.RectF
 import android.os.Bundle
-import android.os.SystemClock
 import android.view.MotionEvent
 import androidx.core.graphics.withRotation
 import androidx.core.graphics.withTranslation
@@ -70,7 +69,7 @@ class Level60 : Level() {
     }
 
     private fun remember(finger: PointF) {
-        val now = SystemClock.uptimeMillis()
+        val now = scene.touchedAt
         trail.addLast(Sample(now, finger.x, finger.y))
         while (now - trail.first().at > FLICK_MS) {
             trail.removeFirst()

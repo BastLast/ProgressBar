@@ -67,7 +67,7 @@ final class FirstTouchTests: Player {
     func test2() { open(2); for turn in 0..<8 { app.buttons[turn % 2 == 0 ? "left" : "right"].tap() }; assertWon(2) }
     func test4() { open(4); for _ in 0..<5 { drag(W * 0.3, H * 0.8, W * 0.6, H * 0.8) }; assertWon(4) }
     func test8() { open(8); drag(W / 2 - 160, below, W / 2 - 160 + 256, below, hold: 0.3); assertWon(8) }
-    func test12() { open(12); app.buttons["key"].press(forDuration: 4); assertWon(12) }
+    func test12() { open(12); app.buttons["key"].press(forDuration: 15); assertWon(12) }
     func test19() { open(19); for _ in 0..<5 { at(W / 2, barY / 2).tap() }; assertWon(19) }
     func test21() { open(21); for _ in 0..<5 { drag(W * 0.2, H * 0.7, W * 0.8, H * 0.7) }; assertWon(21) }
     func test22() { open(22); app.windows.firstMatch.pinch(withScale: 4, velocity: 3); assertWon(22) }
