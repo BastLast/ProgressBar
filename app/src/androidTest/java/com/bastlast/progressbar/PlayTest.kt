@@ -35,7 +35,8 @@ class PlayTest : Player() {
 
     @Test fun level03_tooFast() {
         open(3).run {
-            repeat(4) { tap(at(R.id.button)) }
+            // At once: a slow machine would leave the button the time to be lit again
+            onScreen { repeat(4) { findViewById<View>(R.id.button).performClick() } }
             assertTrue(filled() <= 20)
         }
     }

@@ -36,10 +36,13 @@ turned_only() { sensor acceleration 2:9:3; sleep 4; }
 
 # From the quick settings, as a player does
 tile() {
-	$ADB shell cmd statusbar expand-settings; sleep 2
-	$ADB shell uiautomator dump /sdcard/tiles.xml > /dev/null 2>&1
-	local place
-	place=$($ADB shell cat /sdcard/tiles.xml | grep -oE 'content-desc="(Flashlight|Lampe)[^"]*"[^>]*bounds="[^"]*"' | grep -oE '[0-9]+' | tail -4 | xargs)
+	local place=""
+	for _ in 1 2 3 4 5; do
+		[ -n "$place" ] && break
+		$ADB shell cmd statusbar expand-settings; sleep 2
+		$ADB shell uiautomator dump /sdcard/tiles.xml > /dev/null 2>&1
+		place=$($ADB shell cat /sdcard/tiles.xml | grep -oE 'content-desc="(Flashlight|Lampe)[^"]*"[^>]*bounds="[^"]*"' | grep -oE '[0-9]+' | tail -4 | xargs)
+	done
 	set -- $place
 	[ $# = 4 ] && $ADB shell input tap $((($1 + $3) / 2)) $((($2 + $4) / 2)) || echo "no flashlight tile"
 	sleep 1; $ADB shell cmd statusbar collapse; sleep 2
