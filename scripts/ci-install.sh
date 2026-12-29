@@ -1,0 +1,7 @@
+#!/bin/bash
+# Puts the debug build on the one phone connected, and settles what covers the game on its first launch.
+set -euo pipefail
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+adb shell settings put global hide_error_dialogs 1
+adb shell settings put secure immersive_mode_confirmations confirmed

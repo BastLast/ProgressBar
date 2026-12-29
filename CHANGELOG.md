@@ -1,0 +1,123 @@
+# Changelog
+
+What each version brought to the players, with the date it reached Google Play. The iPhone and iPad game has its own numbers, under [iPhone](#iphone).
+
+## 2.3.1 (2026-12-28)
+
+Level 18 can be won on every phone again
+
+- On some recent phones it was stuck halfway: sorry!
+- Level 92 is now a piggy bank, and level 28 can be skipped for free without a charger
+- The door of level 59 only opens to real knocks
+- The game is heard in silent mode too: its sound has its own switch in the settings
+
+## 2.3.0 (2026-12-28)
+
+Trickier levels!
+
+- Seven levels near the end have a new trick up their sleeve: 54, 74, 91, 94, 95, 96 and 97
+- Already won? Play them again from the list of levels
+- The clock of the speedrun no longer hides the number
+
+## 2.2.0 (2026-12-28)
+
+New: the speedrun!
+
+- Finish the game to unlock it: every level in a row, against the clock
+- A world ranking, for those who turn on Google Play Games
+- And two surprises where the secret code goes…
+
+## 2.1.1 (2026-12-28)
+
+- Once the game is finished, it asks for a rating, once
+
+## 2.1.0 (2026-12-28)
+
+100 levels, 40 of them new!
+
+- Nobody starts over this time: your progress is kept
+- Press Play: the new levels come first
+- Pull, scratch, tear off, turn over… and still two hints when you are stuck
+
+## 2.0.0 (2026-12-28)
+
+60 levels, and we shook everything up!
+
+- 24 new levels, and the old ones reworked
+- To be frank: your progress starts over from zero. To make up for it, you get one more token to skip a level
+- A token you spend comes back if you return and win the level
+- Sound
+- Google Play Games achievements, optional and off to begin with
+
+## 1.1.0 (2026-12-28)
+
+6 new levels, 36 in all!
+
+- A bar that lies, one to copy and paste, one that follows the clock…
+- Vibrations to repeat, with your eyes closed
+- And the button nobody dares to press
+- Small animations all over the game
+
+If you had finished the game, it goes on at level 31.
+
+## 1.0.0 (2026-12-27)
+
+Almost seven years later, the big update!
+
+- 14 new levels, 30 in all, many of them played with the phone's sensors
+- Redesigned levels and animations throughout
+- A hint when you are stuck, and a way to skip a level
+- A screen to play your favourite levels again
+- Works on recent phones
+
+Your progress is kept.
+
+## 0.0.8 (2020-01-26)
+
+- An important bug fixed
+- A smaller app
+
+## 0.0.7 (2020-01-26)
+
+- 3 new levels, 16 in all
+- The app in English
+- A bug fixed in level 10
+- A better level 9
+- Clearer levels 4 and 10
+
+## 0.0.6 (2019-12-27)
+
+- 2 new levels
+- Light adjustments to levels 2 to 5
+- A better level 7
+- A better ending
+- A display bug of the tutorial fixed
+
+## 0.0.5 (2019-12-22)
+
+- Progress is now saved by itself
+- A short tutorial
+- Some screens look better
+
+New levels are coming soon!
+
+## 0.0.4 (2019-12-16)
+
+- 2 new levels
+
+## 0.0.3 (2019-12-14)
+
+- A bug fixed on some phones
+- A message at the end of the game
+
+## 0.0.2 (2019-12-13)
+
+The first version on Google Play.
+
+- 2 new levels
+
+# iPhone
+
+## iPhone 1.0.0 (not out yet)
+
+The first version for the App Store: the 100 levels, the speedrun, sounds, three looks and 14 languages.

@@ -1,0 +1,29 @@
+name: Emulator
+description: Starts the Android phone of the tests, the same everywhere, and runs a script on it
+inputs:
+  script:
+    description: What to run once it has started
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Let the emulator use the processor
+      shell: bash
+      run: |
+        echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+        sudo udevadm control --reload-rules
+        sudo udevadm trigger --name-match=kvm
+    # Pinned: it is the only action here that GitHub or Gradle does not make
+    - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+      with:
+        api-level: 36
+        target: google_apis
+        arch: x86_64
+        profile: pixel_6
+        cores: 4
+        ram-size: 4096M
+        # The lamp of a level is that of the camera, hence a pretended one
+        # The game is made of movement: it is tested with it
+        disable-animations: false
+        emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -camera-back emulated -camera-front none
+        script: ${{ inputs.script }}

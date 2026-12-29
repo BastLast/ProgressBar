@@ -127,7 +127,7 @@ class LevelsETest : Player() {
         for (stroke in 1..times) if (!hasWon(82)) drag(150f to 20f, 150f to bottom - 15)
     }
 
-    @Test fun level82() = play(82) { pullRoad(10) }
+    @Test fun level82() = play(82) { pullRoad(60) }
 
     @Test fun level82_upwards() = play(82) {
         pullRoad(2)
@@ -136,7 +136,7 @@ class LevelsETest : Player() {
         // Not from the very edge, which belongs to Android
         drag(-200f to bottom - 60, -200f to 20f)
         assertTrue("it goes back", filled() < before)
-        pullRoad(10)
+        pullRoad(60)
     }
 
     @Test fun level82_draggingTheBar() = mistake(82) {

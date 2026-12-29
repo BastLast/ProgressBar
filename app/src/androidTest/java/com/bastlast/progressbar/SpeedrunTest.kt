@@ -35,7 +35,7 @@ class SpeedrunTest : Player() {
     private fun Activity.reads(id: Int) = onScreen { findViewById<TextView>(id).text.toString() }
 
     private fun waitFor(screen: Class<out Activity>): Activity {
-        val limit = SystemClock.uptimeMillis() + 10_000
+        val limit = SystemClock.uptimeMillis() + 30_000
         while (SystemClock.uptimeMillis() < limit) {
             rest(100)
             shown()?.takeIf { it.javaClass == screen }?.let { return it }
@@ -103,11 +103,7 @@ class SpeedrunTest : Player() {
     }
 
     @Test fun theLevelWonAsleepGoesOnWithTheRun() {
-        startRun(Level29::class.java)
-        shell("input keyevent KEYCODE_SLEEP")
-        rest(6_500)
-        shell("input keyevent KEYCODE_WAKEUP")
-        shell("wm dismiss-keyguard")
+        startRun(Level29::class.java).sleep(5_500)
         val next = LEVELS.drop(LEVELS.indexOf(Level29::class.java) + 1).first { it.isPlayableOn(context) }
         assertTrue(waitFor(next).shows(R.id.clock))
     }

@@ -1,0 +1,188 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # What needs no phone at all: texts, listings, version, scripts
+  texts:
+    name: Texts and version
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: The version is told in the changelog and in the stores
+        run: python3 scripts/release.py check
+      - name: The texts of the iPhone are those of Android
+        run: python3 ios/scripts/strings.py && git diff --exit-code
+      - name: The listings fit both stores
+        run: python3 store/source/check.py
+      - name: Every group of gestures of the iPhone is in this file
+        run: |
+          for group in $(sed -nE 's/^final class ([A-Za-z]+Tests): Player.*/\1/p' ios/ProgressBarUITests/*.swift); do
+            grep -q "ProgressBarUITests/$group" .github/workflows/ci.yml || { echo "$group is not run"; exit 1; }
+          done
+      - name: The scripts hold together
+        run: |
+          python3 -m compileall -q scripts ios/scripts store
+          shellcheck --severity=error scripts/*.sh ios/scripts/*.sh
+
+  android:
+    name: Android build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Build, and lint
+        run: ./gradlew assembleDebug assembleDebugAndroidTest lintDebug
+      - name: Build what players get, shrunk, unsigned
+        run: ./gradlew bundleRelease
+      - uses: actions/upload-artifact@v7
+        with:
+          name: android-debug
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+          retention-days: 7
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: android-lint
+          path: app/build/reports/lint-results-debug.html
+
+  # Every level won by touch, and its most likely mistake made, on four emulators that share the work
+  android-tests:
+    name: Android tests ${{ matrix.shard }}
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: android-debug
+          path: app/build/outputs/apk
+      - uses: ./.github/actions/emulator
+        with:
+          script: scripts/ci-tests.sh ${{ matrix.shard }} 4
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: android-tests-${{ matrix.shard }}
+          path: build/ci
+
+  # The levels won with the sensors, by moving the emulator
+  android-sensors:
+    name: Android sensors
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: android-debug
+          path: app/build/outputs/apk
+      - uses: ./.github/actions/emulator
+        with:
+          script: scripts/ci-sensors.sh
+
+  # The 100 levels played with a clock of their own and a pretended phone, then real gestures on some of them
+  iphone:
+    name: iPhone ${{ matrix.name }}
+    runs-on: xcode-27
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: tests, tests: ProgressBarTests, again: ""}
+          - {name: gestures 1, again: "-retry-tests-on-failure -test-iterations 3", tests: ProgressBarUITests/FirstTouchTests ProgressBarUITests/ObjectTests}
+          - {name: gestures 2, again: "-retry-tests-on-failure -test-iterations 3", tests: ProgressBarUITests/PhoneTests ProgressBarUITests/UprightTests ProgressBarUITests/SystemTests}
+          - {name: gestures 3, again: "-retry-tests-on-failure -test-iterations 3", tests: ProgressBarUITests/ReturnTests ProgressBarUITests/LaterTests}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Start an iPhone
+        run: |
+          # Always the same: the first of the list may well be a folding one
+          id=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print([d['udid'] for r in json.load(sys.stdin)['devices'].values() for d in r if d['name'] == 'iPhone 17'][-1])")
+          echo "PHONE=$id" >> "$GITHUB_ENV"
+          xcrun simctl boot "$id" && xcrun simctl bootstatus "$id" -b
+      # On a machine just started, the audio server may take longer to answer than iOS allows: it then stops the
+      # game at its first sound ("RPC timeout. Apparently deadlocked. Aborting now.")
+      - name: Wait for the sound to work
+        run: |
+          for _ in $(seq 30); do
+            before=$SECONDS
+            afplay -t 0.2 /System/Library/Sounds/Ping.aiff && [ $((SECONDS - before)) -le 2 ] && exit 0
+            sleep 2
+          done
+          echo "no sound on this machine"; exit 1
+      - name: Test
+        run: |
+          xcodebuild test -project ios/ProgressBar.xcodeproj -scheme ProgressBar -destination "id=$PHONE" \
+            $(printf -- '-only-testing:%s ' ${{ matrix.tests }}) CODE_SIGNING_ALLOWED=NO -quiet ${{ matrix.again }} -resultBundlePath "$RUNNER_TEMP/tests.xcresult"
+      # The simulator of a slow machine now and then loses a gesture, or fails to close the game of the test before
+      - name: Tell which gestures had to be made again
+        if: matrix.again != ''
+        run: |
+          xcrun xcresulttool get test-results tests --path "$RUNNER_TEMP/tests.xcresult" | python3 -c "
+          import json, sys
+          def look(node, test=None):
+              test = node['name'] if node.get('nodeType') == 'Test Case' else test
+              if node.get('nodeType') == 'Repetition' and node.get('result') == 'Failed':
+                  why = next((c['name'] for c in node.get('children', []) if c.get('nodeType') == 'Failure Message'), '')
+                  print(f'::warning title=Played again::{test}: {why}')
+              for child in node.get('children', []): look(child, test)
+          for node in json.load(sys.stdin)['testNodes']: look(node)"
+      - name: Tell why it failed
+        if: failure()
+        run: |
+          xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/tests.xcresult" || true
+          find ~/Library/Logs/DiagnosticReports -name "ProgressBar*" -exec head -c 6000 {} \; || true
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: iphone ${{ matrix.name }}
+          path: ${{ runner.temp }}/tests.xcresult
+
+  iphone-release:
+    name: iPhone build
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build what players get, unsigned
+        run: ios/scripts/check.sh
+
+  # The one check to require before a merge
+  ci:
+    name: CI
+    if: always()
+    needs: [texts, android, android-tests, android-sensors, iphone, iphone-release]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: ${{ !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') && !contains(needs.*.result, 'skipped') }}

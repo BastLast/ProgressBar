@@ -15,6 +15,11 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/BastLast/ProgressBar/actions/workflows/ci.yml"><img src="https://github.com/BastLast/ProgressBar/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI"></a>
+  <a href="https://github.com/BastLast/ProgressBar/releases/latest"><img src="https://img.shields.io/github/v/release/BastLast/ProgressBar" alt="Latest release"></a>
+</p>
+
+<p align="center">
   <img src="store/en-US/screenshot-2.png" alt="A level to shake" width="32%">
   <img src="store/en-US/screenshot-6.png" alt="A cat to negotiate with" width="32%">
   <img src="store/en-US/screenshot-7.png" alt="A basket to score" width="32%">
@@ -67,11 +72,20 @@ On its very first launch, Android covers the game with a “Full screen” bubbl
 
 For the iPhone game, open `ios/ProgressBar.xcodeproj` in Xcode.
 
-<details>
-<summary>Signing a release for Google Play</summary>
+Every push runs all of it on GitHub ([CI](.github/workflows/ci.yml)): the 231 tests of Android on four emulators, the levels with sensors, the tests of the iPhone, the texts, the listings, and the builds players get.
 
-`./gradlew bundleRelease` signs with the upload key if `~/.gradle/gradle.properties` holds `PROGRESSBAR_UPLOAD_STORE_FILE`, `PROGRESSBAR_UPLOAD_STORE_PASSWORD`, `PROGRESSBAR_UPLOAD_KEY_ALIAS` and `PROGRESSBAR_UPLOAD_KEY_PASSWORD`. The key never goes into the repository.
-</details>
+## Release
+
+1. The version: `versionCode` and `versionName` in `app/build.gradle`, or `CURRENT_PROJECT_VERSION` in the Xcode project.
+2. What is new: `CHANGELOG.md`, and `store/*/nouveautes.txt` for Google Play. `python3 scripts/release.py check` tells what is missing.
+3. Once on `master`, a tag does the rest: tests, signature, store, and a release on GitHub.
+
+| Tag | Goes to |
+|---|---|
+| `v2.4.0` | Google Play, for everyone, once approved on GitHub |
+| `ios-v1.0.0-12` | TestFlight, once approved on GitHub; the App Store is then up to App Store Connect |
+
+The keys are secrets of the two environments of the repository, `google-play` and `app-store`, set by `scripts/set-release-secrets.sh`. They never go into the repository.
 
 ## Add a level
 
