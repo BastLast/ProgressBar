@@ -1,0 +1,155 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # What needs no phone at all: texts, listings, version, scripts
+  texts:
+    name: Texts and version
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: The version is told in the changelog and in the stores
+        run: python3 scripts/release.py check
+      - name: The texts of the iPhone are those of Android
+        run: python3 ios/scripts/strings.py && git diff --exit-code
+      - name: The listings fit both stores
+        run: python3 store/source/check.py
+      - name: The scripts hold together
+        run: |
+          python3 -m compileall -q scripts ios/scripts store
+          shellcheck --severity=error scripts/*.sh ios/scripts/*.sh
+
+  android:
+    name: Android build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Build, and lint
+        run: ./gradlew assembleDebug assembleDebugAndroidTest lintDebug
+      - name: Build what players get, shrunk, unsigned
+        run: ./gradlew bundleRelease
+      - uses: actions/upload-artifact@v7
+        with:
+          name: android-debug
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+          retention-days: 7
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: android-lint
+          path: app/build/reports/lint-results-debug.html
+
+  # Every level won by touch, and its most likely mistake made, on four emulators that share the work
+  android-tests:
+    name: Android tests ${{ matrix.shard }}
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: android-debug
+          path: app/build/outputs/apk
+      - uses: ./.github/actions/emulator
+        with:
+          script: scripts/ci-tests.sh ${{ matrix.shard }} 4
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: android-tests-${{ matrix.shard }}
+          path: build/ci
+
+  # The levels won with the sensors, by moving the emulator
+  android-sensors:
+    name: Android sensors
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: android-debug
+          path: app/build/outputs/apk
+      - uses: ./.github/actions/emulator
+        with:
+          script: scripts/ci-sensors.sh
+
+  # The 100 levels played with a clock of their own and a pretended phone, then real gestures on some of them
+  iphone:
+    name: iPhone ${{ matrix.tests }}
+    runs-on: xcode-27
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        tests: [ProgressBarTests, ProgressBarUITests]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Start an iPhone
+        run: |
+          id=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print(next(d['udid'] for r in reversed(json.load(sys.stdin)['devices'].values()) for d in r if d['name'].startswith('iPhone')))")
+          echo "PHONE=$id" >> "$GITHUB_ENV"
+          xcrun simctl boot "$id" && xcrun simctl bootstatus "$id" -b
+      - name: Test
+        run: |
+          xcodebuild test -project ios/ProgressBar.xcodeproj -scheme ProgressBar -destination "id=$PHONE" \
+            -only-testing:${{ matrix.tests }} CODE_SIGNING_ALLOWED=NO -quiet -resultBundlePath "$RUNNER_TEMP/tests.xcresult"
+      - name: Tell why it failed
+        if: failure()
+        run: |
+          xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/tests.xcresult" || true
+          find ~/Library/Logs/DiagnosticReports -name "ProgressBar*" -exec head -c 6000 {} \; || true
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: iphone-${{ matrix.tests }}
+          path: ${{ runner.temp }}/tests.xcresult
+
+  iphone-release:
+    name: iPhone build
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build what players get, unsigned
+        run: ios/scripts/check.sh
+
+  # The one check to require before a merge
+  ci:
+    name: CI
+    if: always()
+    needs: [texts, android, android-tests, android-sensors, iphone, iphone-release]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: ${{ !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') && !contains(needs.*.result, 'skipped') }}
