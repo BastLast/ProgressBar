@@ -27,7 +27,7 @@ shake() { for _ in $(seq 12); do sensor acceleration 25:0:9.81; sleep 0.13; sens
 wave() { for _ in 1 2 3 4 5; do sensor proximity 0; sleep 0.3; sensor proximity 1; sleep 0.3; done; }
 # Facing east first: the top of a landscape screen is one long side of the phone
 compass() { for field in 30:0:-40 0:30:-40 -30:0:-40 0:-30:-40; do sensor magnetic-field $field; sleep 3; won 23 && return; done; }
-spin() { sensor gyroscope 0:0:-3.2; sleep 2.6; sensor gyroscope 0:0:0; }
+spin() { sensor gyroscope 0:0:-3.2; soon 25; sensor gyroscope 0:0:0; }
 face_down() { sensor acceleration 0:0:-9.81; sleep 3; }
 flat() { sensor acceleration 2:2:9; sleep 1; sensor acceleration 0:0:9.81; sleep 4; }
 throws() { for _ in 1 2 3; do sensor acceleration 0:0:0; sleep 0.25; sensor acceleration 0:0:9.81; sleep 0.5; done; }
