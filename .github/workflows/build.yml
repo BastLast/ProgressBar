@@ -36,7 +36,12 @@ jobs:
           set -o pipefail
           id=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print(next(d['udid'] for r in json.load(sys.stdin)['devices'].values() for d in r if d['name'].startswith('iPhone')))")
           xcodebuild test -project ios/ProgressBar.xcodeproj -scheme ProgressBar -destination "id=$id" \
-            -only-testing:ProgressBarTests CODE_SIGNING_ALLOWED=NO -quiet
+            -only-testing:ProgressBarTests CODE_SIGNING_ALLOWED=NO -quiet -resultBundlePath "$RUNNER_TEMP/tests.xcresult"
+      - name: Tell why it failed
+        if: failure()
+        run: |
+          xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/tests.xcresult"
+          find ~/Library/Logs/DiagnosticReports -name "ProgressBar*" -exec head -c 6000 {} \; || true
 
   texts:
     runs-on: ubuntu-latest
