@@ -200,7 +200,7 @@ class LevelsBTest : Player() {
                 continue
             }
             val way = onScreen { level.way }
-            drag(start + way * length to 0f, start + (way + 0.14f).coerceAtMost(1f) * length to 0f, steps = 6, pace = 5)
+            drag(start + way * length to 0f, start + (way + 0.14f).coerceAtMost(1f) * length to 0f, steps = 2, pace = 1)
         }
     }
 

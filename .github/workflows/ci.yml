@@ -129,6 +129,16 @@ jobs:
           id=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print(next(d['udid'] for r in reversed(json.load(sys.stdin)['devices'].values()) for d in r if d['name'].startswith('iPhone')))")
           echo "PHONE=$id" >> "$GITHUB_ENV"
           xcrun simctl boot "$id" && xcrun simctl bootstatus "$id" -b
+      # On a machine just started, the audio server may take longer to answer than iOS allows: it then stops the
+      # game at its first sound ("RPC timeout. Apparently deadlocked. Aborting now.")
+      - name: Wait for the sound to work
+        run: |
+          for _ in $(seq 30); do
+            before=$SECONDS
+            afplay -t 0.2 /System/Library/Sounds/Ping.aiff && [ $((SECONDS - before)) -le 2 ] && exit 0
+            sleep 2
+          done
+          echo "no sound on this machine"; exit 1
       - name: Test
         run: |
           xcodebuild test -project ios/ProgressBar.xcodeproj -scheme ProgressBar -destination "id=$PHONE" \
