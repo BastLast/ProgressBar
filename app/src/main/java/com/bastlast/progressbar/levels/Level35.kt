@@ -131,7 +131,7 @@ class Level35 : Level(R.layout.one_button) {
         const val GAP_MS = 300L
         const val PAUSE_MS = 900L
         const val LONG_PRESS_MS = 280L
-        const val SILENCE_MS = 4_000L
+        const val SILENCE_MS = 7_000L
         const val DIM = 0.25f
     }
 }

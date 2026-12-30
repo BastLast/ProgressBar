@@ -332,11 +332,10 @@ final class Level35: Level {
     /// Only the hand listens.
     override func loudness(of sound: Sounds.Name) -> Float { sound == .press ? 0 : 1 }
 
-    private static let short = 0.09, long = 0.5, gap = 0.3, silence = 4.0
+    private static let short = 0.09, long = 0.5, gap = 0.3, silence = 7.0
     private lazy var button = key("+", "key") {}
     private var engine: CHHapticEngine?
     private var player: CHHapticPatternPlayer?
-    private let canVibrate = CHHapticEngine.capabilitiesForHardware().supportsHaptics
     /// The signals to send back, true for the long ones.
     private(set) var message: [Bool] = []
     private(set) var isListening = false
@@ -344,13 +343,14 @@ final class Level35: Level {
     private var pressedAt: Double?
     private var lastMove = 0.0
 
-    override func hint(_ rank: Int) -> String { canVibrate ? super.hint(rank) : "hint_35_seen" }
+    /// Asking for it makes the button blink, so it is about the blinking: unexplained, that looks like a fault.
+    override func hint(_ rank: Int) -> String { "hint_35_seen" }
 
     override func build() {
         add(button, W / 2, below)
         button.addTarget(self, action: #selector(pressed), for: .touchDown)
         button.addTarget(self, action: #selector(released), for: [.touchUpInside, .touchUpOutside])
-        if canVibrate { engine = try? CHHapticEngine(); engine?.playsHapticsOnly = true }
+        if CHHapticEngine.capabilitiesForHardware().supportsHaptics { engine = try? CHHapticEngine(); engine?.playsHapticsOnly = true }
         message = newMessage()
         send()
     }
@@ -370,20 +370,21 @@ final class Level35: Level {
         answered = 0
         pressedAt = nil
         button.alpha = 0.25
+        // The engine may refuse to start, whatever the device can do: the eyes then take over
+        let vibrates = engine.map { (try? $0.start()) != nil } ?? false
         var at = 0.9, events: [CHHapticEvent] = []
         for long in message {
             let lasts = long ? Level35.long : Level35.short
             events.append(CHHapticEvent(eventType: .hapticContinuous, parameters: [
                 .init(parameterID: .hapticIntensity, value: 1), .init(parameterID: .hapticSharpness, value: 0.6)
             ], relativeTime: at, duration: lasts))
-            if !canVibrate || rank > 0 {
+            if !vibrates || rank > 0 {
                 after(at) { [unowned self] in self.button.alpha = 1 }
                 after(at + lasts) { [unowned self] in self.button.alpha = 0.25 }
             }
             at += lasts + Level35.gap
         }
-        if let engine, let pattern = try? CHHapticPattern(events: events, parameters: []) {
-            try? engine.start()
+        if vibrates, let engine, let pattern = try? CHHapticPattern(events: events, parameters: []) {
             player = try? engine.makePlayer(with: pattern)
             try? player?.start(atTime: CHHapticTimeImmediate)
         }
