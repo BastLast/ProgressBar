@@ -242,8 +242,8 @@
         <item>Tire a tampa e aperte desde o fundo do tubo até a abertura.</item>
     </string-array>
     <string-array name="hints_96">
-        <item>O que sobra importa mais do que o que você despeja.</item>
-        <item>Encha o copo pequeno. O que sobra no grande vai para a barra.</item>
+        <item>A barra também pode ser despejada.</item>
+        <item>Esvazie a barra no copo grande, complete com o pequeno e despeje o grande de volta na barra.</item>
     </string-array>
     <string-array name="hints_98">
         <item>Ele já está apertado.</item>

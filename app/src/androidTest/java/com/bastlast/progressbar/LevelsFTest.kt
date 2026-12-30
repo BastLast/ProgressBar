@@ -250,29 +250,59 @@ class LevelsFTest : Player() {
         assertEquals("all goes back in", 0, filled())
     }
 
+    /** The bar, the big glass and the small one, where a finger takes them. */
+    private val tube = 0f to 0f
+    private val big = -262f to 120f
+    private val small = 262f to 150f
+
     @Test fun level96() = win(96) {
-        drag(-92f to -30f, 44f to -10f)
-        live(1_200)
-        drag(-92f to 0f, 0f to 150f)
-        live(1_000)
+        drag(tube, big)
+        live(1_500)
+        assertEquals("the bar is empty", 0, filled())
+        drag(small, big)
+        live(1_500)
+        drag(big, tube)
+        live(1_700)
     }
 
     @Test fun level96_touchingEach() = win(96) {
-        press(on(-92f, -30f))
-        press(on(44f, 0f))
-        live(1_200)
-        press(on(-92f, 0f))
-        press(on(0f, 150f))
-        live(1_000)
+        listOf(tube to big, small to big, big to tube).forEach { (from, to) ->
+            press(on(from.first, from.second))
+            press(on(to.first, to.second))
+            live(1_700)
+        }
     }
 
-    @Test fun level96_pouringItAll() = mistake(96) {
-        drag(-92f to -30f, 0f to 150f)
-        live(2_500)
-        drag(-92f to -30f, 44f to -10f)
-        live(1_200)
-        drag(44f to 0f, 0f to 150f)
-        live(2_500)
+    @Test fun level96_oneTooMany() {
+        mistake(96, highest = 60) {
+            drag(small, tube)
+            live(3_000)
+            assertEquals("as it was", 60, filled())
+        }
+        // Then won from there
+        shown()!!.run {
+            drag(tube, big)
+            live(1_500)
+            assertEquals(0, filled())
+            drag(small, big)
+            live(1_500)
+            drag(big, tube)
+            live(1_700)
+        }
+        assertWon(96)
+    }
+
+    @Test fun level96_whatDoesNotFitStays() = mistake(96, highest = 60) {
+        drag(tube, big)
+        live(1_500)
+        drag(small, big)
+        live(1_500)
+        // Back from the big glass, now full, to the small one, which still holds one: two of them fit
+        drag(big, small)
+        live(1_500)
+        drag(small, tube)
+        live(1_500)
+        assertEquals(60, filled())
     }
 
     @Test fun level98() = win(98) {

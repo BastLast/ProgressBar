@@ -242,8 +242,8 @@
         <item>Nimm den Deckel ab, dann drück vom Ende der Tube bis zur Öffnung.</item>
     </string-array>
     <string-array name="hints_96">
-        <item>Was übrig bleibt, zählt mehr als das, was du gießt.</item>
-        <item>Füll das kleine Glas. Der Rest im großen kommt in den Balken.</item>
+        <item>Auch der Balken lässt sich ausgießen.</item>
+        <item>Leer den Balken ins große Glas, füll es mit dem kleinen auf und gieß das große zurück in den Balken.</item>
     </string-array>
     <string-array name="hints_98">
         <item>Er ist schon gedrückt.</item>

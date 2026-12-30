@@ -242,8 +242,8 @@
         <item>Kapağı çıkar, sonra tüpü en dibinden ağzına kadar sık.</item>
     </string-array>
     <string-array name="hints_96">
-        <item>Kalan, döktüğünden daha önemli.</item>
-        <item>Küçük bardağı doldur. Büyükte kalan çubuğa gider.</item>
+        <item>Çubuk da boşaltılabilir.</item>
+        <item>Çubuğu büyük bardağa boşalt, küçük bardakla tamamla, sonra büyüğü yeniden çubuğa dök.</item>
     </string-array>
     <string-array name="hints_98">
         <item>Zaten basılı.</item>

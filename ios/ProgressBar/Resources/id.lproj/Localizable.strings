@@ -172,8 +172,8 @@
 "hint_94_2" = "Matikan, lalu sentuh yang berpendar.";
 "hint_95_1" = "Tidak ada yang keluar? Lihat ujung satunya.";
 "hint_95_2" = "Lepas tutupnya, lalu pencet dari pangkal tube sampai ke lubangnya.";
-"hint_96_1" = "Yang tersisa lebih penting daripada yang dituang.";
-"hint_96_2" = "Isi gelas kecil. Sisa di gelas besar masuk ke bar.";
+"hint_96_1" = "Bar juga bisa dituang.";
+"hint_96_2" = "Kosongkan bar ke gelas besar, penuhi dengan isi gelas kecil, lalu tuang gelas besar kembali ke bar.";
 "hint_97_1" = "Kucing tidak bisa dipindahkan.";
 "hint_97_2" = "Gerakkan jarimu agak jauh: ia akan datang mengejarnya.";
 "hint_98_1" = "Sudah tertekan.";
@@ -265,7 +265,7 @@
 "scene93" = "Sembilan titik di layar yang tidak begitu bersih";
 "scene94" = "Ruangan terang dengan sakelar lampu, dan bintang plastik pucat di dinding";
 "scene95" = "Tabung pasta gigi penuh yang tergeletak, dengan tutup terpasang";
-"scene96" = "Gelas penuh berisi lima bagian, gelas kosong untuk tiga bagian, dan bar untuk dua bagian";
+"scene96" = "Bar untuk lima bagian, gelas untuk lima bagian, dan gelas untuk tiga bagian";
 "scene97" = "Kucing yang tidur di atas bar";
 "scene98" = "Tombol yang sudah tertekan, tersangkut di rumahnya";
 "scene99" = "99 persen, dan roda yang terus berputar";

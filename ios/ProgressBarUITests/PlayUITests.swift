@@ -131,6 +131,26 @@ final class ObjectTests: Player {
     }
     func test90() { open(90); drag(W * 0.7, H * 0.9, W * 0.3, H * 0.9); assertWon(90) }
     func test91() { open(91); drag(W / 2 + 210, barY + 150, W / 2 + 290, H - 20); assertWon(91) }
+    /// One too many first, then all by the bar: dragged, then touched.
+    func test96() {
+        open(96)
+        let tank = app.otherElements["tank"], big = app.otherElements["glass5"], small = app.otherElements["glass3"]
+        func holds(_ element: XCUIElement, _ value: String) {
+            let told = expectation(for: NSPredicate(format: "value == %@", value), evaluatedWith: element)
+            XCTAssertEqual(XCTWaiter.wait(for: [told], timeout: 30), .completed, "\(element.value ?? "nothing") instead of \(value)")
+        }
+        drag(W / 2 + 262, barY + 150, W / 2, barY)
+        sleep(4)
+        holds(tank, "3/5")
+        holds(small, "3/3")
+        drag(W / 2, barY, W / 2 - 262, barY + 120)
+        holds(tank, "0/5")
+        small.tap()
+        big.tap()
+        holds(big, "5/5")
+        drag(W / 2 - 262, barY + 120, W / 2, barY)
+        assertWon(96)
+    }
 }
 
 /// The phone held as the debug source of motion says.

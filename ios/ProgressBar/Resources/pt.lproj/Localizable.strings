@@ -172,8 +172,8 @@
 "hint_94_2" = "Apague-a e toque no que brilha.";
 "hint_95_1" = "Não sai nada? Olhe a outra ponta.";
 "hint_95_2" = "Tire a tampa e aperte desde o fundo do tubo até a abertura.";
-"hint_96_1" = "O que sobra importa mais do que o que você despeja.";
-"hint_96_2" = "Encha o copo pequeno. O que sobra no grande vai para a barra.";
+"hint_96_1" = "A barra também pode ser despejada.";
+"hint_96_2" = "Esvazie a barra no copo grande, complete com o pequeno e despeje o grande de volta na barra.";
 "hint_97_1" = "Não se tira um gato do lugar.";
 "hint_97_2" = "Mexa o dedo um pouco mais longe: ele virá caçá-lo.";
 "hint_98_1" = "Ele já está apertado.";
@@ -265,7 +265,7 @@
 "scene93" = "Nove pontos em uma tela não muito limpa";
 "scene94" = "Um cômodo claro com um interruptor, e uma estrela de plástico pálido na parede";
 "scene95" = "Um tubo de pasta de dente cheio, deitado, com a tampa";
-"scene96" = "Um copo cheio de cinco partes, um copo vazio de três, e uma barra de duas";
+"scene96" = "Uma barra de cinco partes, um copo de cinco e um copo de três";
 "scene97" = "Um gato dormindo sobre a barra";
 "scene98" = "Um botão já apertado, preso no seu encaixe";
 "scene99" = "99 por cento, e uma roda que gira sem parar";

@@ -1,2 +1,3 @@
 The basket of level 80 is fairer
 • On a slow phone, the ball could fly too fast or too slow: it now follows your finger
+• Level 79 has been reworked: a new puzzle, and water that really flows

@@ -172,8 +172,8 @@
 "hint_94_2" = "Spegnila, poi tocca ciò che brilla.";
 "hint_95_1" = "Non esce niente? Guarda dall’altra parte.";
 "hint_95_2" = "Togli il tappo, poi premi dal fondo del tubetto fino all’apertura.";
-"hint_96_1" = "Quello che resta conta più di quello che versi.";
-"hint_96_2" = "Riempi il bicchiere piccolo. Ciò che resta nel grande va nella barra.";
+"hint_96_1" = "Anche la barra si può versare.";
+"hint_96_2" = "Svuota la barra nel bicchiere grande, riempilo con quello piccolo, poi versa il grande di nuovo nella barra.";
 "hint_97_1" = "Un gatto non si sposta.";
 "hint_97_2" = "Muovi il dito un po’ più in là: verrà a cacciarlo.";
 "hint_98_1" = "È già premuto.";
@@ -265,7 +265,7 @@
 "scene93" = "Nove punti su uno schermo non proprio pulito";
 "scene94" = "Una stanza luminosa con un interruttore, e una stella di plastica pallida sul muro";
 "scene95" = "Un tubetto di dentifricio pieno, sdraiato, con il suo tappo";
-"scene96" = "Un bicchiere pieno da cinque parti, un bicchiere vuoto da tre, e una barra da due";
+"scene96" = "Una barra da cinque parti, un bicchiere da cinque e un bicchiere da tre";
 "scene97" = "Un gatto che dorme sulla barra";
 "scene98" = "Un pulsante già premuto, incastrato nella sua sede";
 "scene99" = "99 per cento, e una rotella che gira senza fine";

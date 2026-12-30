@@ -242,8 +242,8 @@
         <item>Take the cap off, then press from the very bottom of the tube up to the opening.</item>
     </string-array>
     <string-array name="hints_96">
-        <item>What is left matters more than what you pour.</item>
-        <item>Fill the small glass. What stays in the big one goes into the bar.</item>
+        <item>The bar can be poured too.</item>
+        <item>Empty the bar into the big glass, top it up with the small one, then pour the big one back into the bar.</item>
     </string-array>
     <string-array name="hints_98">
         <item>It is already pressed.</item>

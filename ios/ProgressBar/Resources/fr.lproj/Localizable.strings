@@ -172,8 +172,8 @@
 "hint_94_2" = "Éteignez, puis touchez ce qui brille.";
 "hint_95_1" = "Rien ne sort ? Regardez à l'autre bout.";
 "hint_95_2" = "Retirez le bouchon, puis pressez depuis le fond du tube, jusqu'à l'ouverture.";
-"hint_96_1" = "Ce qui reste compte plus que ce qu'on verse.";
-"hint_96_2" = "Remplissez le petit verre. Ce qui reste dans le grand va dans la barre.";
+"hint_96_1" = "La barre se verse aussi.";
+"hint_96_2" = "Videz la barre dans le grand verre, complétez-le avec le petit, puis reversez le grand dans la barre.";
 "hint_97_1" = "On ne déplace pas un chat.";
 "hint_97_2" = "Remuez le doigt plus loin : il viendra le chasser.";
 "hint_98_1" = "Il est déjà appuyé.";
@@ -265,7 +265,7 @@
 "scene93" = "Neuf points sur un écran pas tout à fait propre";
 "scene94" = "Une pièce claire avec un interrupteur, et une étoile en plastique pâle au mur";
 "scene95" = "Un tube de dentifrice plein, couché, avec son bouchon";
-"scene96" = "Un verre plein de cinq parts, un verre vide de trois, et une barre de deux";
+"scene96" = "Une barre de cinq parts, un verre de cinq et un verre de trois";
 "scene97" = "Un chat qui dort sur la barre";
 "scene98" = "Un bouton déjà enfoncé, coincé dans son logement";
 "scene99" = "99 pour cent, et une roue qui tourne sans fin";

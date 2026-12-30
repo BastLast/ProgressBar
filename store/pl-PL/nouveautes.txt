@@ -1,2 +1,3 @@
 Kosz w poziomie 80 jest bardziej sprawiedliwy
 • Na wolnym telefonie piłka leciała czasem za szybko lub za wolno: teraz podąża za ruchem palca
+• Poziom 79 został przerobiony: nowa zagadka i woda, która naprawdę płynie
