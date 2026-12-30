@@ -242,8 +242,8 @@
         <item>뚜껑을 벗기고, 튜브 맨 끝에서부터 입구까지 짜세요.</item>
     </string-array>
     <string-array name="hints_96">
-        <item>따르는 것보다 남는 것이 중요해요.</item>
-        <item>작은 컵을 채우세요. 큰 컵에 남은 것을 막대에 부으세요.</item>
+        <item>막대도 따를 수 있어요.</item>
+        <item>막대를 큰 컵에 비우고, 작은 컵으로 큰 컵을 채운 다음, 큰 컵을 다시 막대에 부으세요.</item>
     </string-array>
     <string-array name="hints_98">
         <item>이미 눌려 있어요.</item>

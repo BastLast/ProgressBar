@@ -172,8 +172,8 @@
 "hint_94_2" = "Işığı kapat, sonra parlayana dokun.";
 "hint_95_1" = "Hiçbir şey çıkmıyor mu? Öbür uca bak.";
 "hint_95_2" = "Kapağı çıkar, sonra tüpü en dibinden ağzına kadar sık.";
-"hint_96_1" = "Kalan, döktüğünden daha önemli.";
-"hint_96_2" = "Küçük bardağı doldur. Büyükte kalan çubuğa gider.";
+"hint_96_1" = "Çubuk da boşaltılabilir.";
+"hint_96_2" = "Çubuğu büyük bardağa boşalt, küçük bardakla tamamla, sonra büyüğü yeniden çubuğa dök.";
 "hint_97_1" = "Bir kedi yerinden kaldırılmaz.";
 "hint_97_2" = "Parmağını biraz uzakta oynat: onu yakalamaya gelir.";
 "hint_98_1" = "Zaten basılı.";
@@ -265,7 +265,7 @@
 "scene93" = "Pek temiz olmayan bir ekranda dokuz nokta";
 "scene94" = "Işık düğmesi olan aydınlık bir oda ve duvarda soluk renkli plastik bir yıldız";
 "scene95" = "Yatık duran, kapağı takılı, dolu bir diş macunu tüpü";
-"scene96" = "Beş birimlik dolu bir bardak, üç birimlik boş bir bardak ve iki birimlik bir çubuk";
+"scene96" = "Beş birimlik bir çubuk, beş birimlik bir bardak ve üç birimlik bir bardak";
 "scene97" = "Çubuğun üstünde uyuyan bir kedi";
 "scene98" = "Zaten basılmış, yuvasına sıkışmış bir düğme";
 "scene99" = "Yüzde 99 ve durmadan dönen bir çark";

@@ -51,9 +51,12 @@ extension SolveTests {
             wait(1)
             squeeze(0.145, 0.7, up: false); wait(0.6)
         case 96:
-            // Dragged, then touched
-            drag([middle("glass5"), middle("glass3")]); wait(1)
-            press("glass5"); press("tank"); wait(1)
+            // Dragged, or touched
+            for (from, to) in [("tank", "glass5"), ("glass3", "glass5"), ("glass5", "tank")] {
+                XCTAssertFalse(isWon)
+                if W > 800 { press(from); press(to) } else { drag([middle(from), middle(to)]) }
+                wait(1.8)
+            }
         case 98: for _ in 0..<2 { let key = middle("key"); drag([key, at(key.x, key.y - 60)]); wait(0.3); press("key"); wait(0.3) }
         default: return false
         }
@@ -87,6 +90,17 @@ extension SolveTests {
         XCTAssertGreaterThan(seen, 0.9)
     }
 
+    /// What the bar and the glasses of level 96 say they hold.
+    private var holdings: [String?] { ["tank", "glass5", "glass3"].map { find($0).accessibilityValue } }
+
+    func testAfterAnOverflowTheGlassesCanStillBeWon() {
+        open(96)
+        drag([middle("glass3"), middle("tank")]); wait(3)
+        XCTAssertFalse(isWon)
+        XCTAssertTrue(solveD(96))
+        XCTAssertTrue(isWon)
+    }
+
     var mistakesD: [Int: () -> Void] {
         [
             78: { for _ in 0..<4 { self.zip([1.1]) } },
@@ -113,7 +127,21 @@ extension SolveTests {
                 self.press("cap"); self.wait(1)
                 for _ in 0..<3 { self.squeeze(0.4, 0.75); self.wait(1) }
             },
-            96: { self.drag([self.middle("glass5"), self.middle("tank")]); self.wait(1.5); self.press("glass5"); self.press("glass3"); self.wait(1); self.press("glass3"); self.press("tank"); self.wait(1.5) },
+            96: {
+                // One too many, dragged then touched: it overflows, and all is as it was
+                self.drag([self.middle("glass3"), self.middle("tank")]); self.wait(3)
+                XCTAssertEqual(self.holdings, ["3/5", "0/5", "3/3"])
+                self.press("glass3"); self.press("tank"); self.wait(3)
+                XCTAssertEqual(self.holdings, ["3/5", "0/5", "3/3"])
+                XCTAssertEqual(self.level.filled, 60)
+                // What does not fit stays
+                self.press("tank"); self.press("glass5"); self.wait(1.8)
+                XCTAssertEqual(self.level.filled, 0)
+                self.press("glass3"); self.press("glass5"); self.wait(1.8)
+                XCTAssertEqual(self.holdings, ["0/5", "5/5", "1/3"])
+                self.press("glass5"); self.press("glass3"); self.wait(1.8)
+                XCTAssertEqual(self.holdings, ["0/5", "3/5", "3/3"])
+            },
             98: { for _ in 0..<9 { self.press("key"); self.wait(0.2) } }
         ]
     }

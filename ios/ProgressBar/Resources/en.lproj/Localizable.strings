@@ -172,8 +172,8 @@
 "hint_94_2" = "Switch it off, then touch what glows.";
 "hint_95_1" = "Nothing comes out? Look at the other end.";
 "hint_95_2" = "Take the cap off, then press from the very bottom of the tube up to the opening.";
-"hint_96_1" = "What is left matters more than what you pour.";
-"hint_96_2" = "Fill the small glass. What stays in the big one goes into the bar.";
+"hint_96_1" = "The bar can be poured too.";
+"hint_96_2" = "Empty the bar into the big glass, top it up with the small one, then pour the big one back into the bar.";
 "hint_97_1" = "You do not move a cat.";
 "hint_97_2" = "Wiggle your finger further away: it will come and chase it.";
 "hint_98_1" = "It is already pressed.";
@@ -265,7 +265,7 @@
 "scene93" = "Nine dots on a screen that is not quite clean";
 "scene94" = "A bright room with a light switch, and a pale plastic star on the wall";
 "scene95" = "A full tube of toothpaste lying down, its cap on";
-"scene96" = "A full glass of five parts, an empty glass of three, and a bar of two";
+"scene96" = "A bar of five parts, a glass of five and a glass of three";
 "scene97" = "A cat sleeping on the bar";
 "scene98" = "A button already pressed, stuck in its housing";
 "scene99" = "99 percent, and a wheel that keeps turning";

@@ -242,8 +242,8 @@
         <item>Togli il tappo, poi premi dal fondo del tubetto fino all’apertura.</item>
     </string-array>
     <string-array name="hints_96">
-        <item>Quello che resta conta più di quello che versi.</item>
-        <item>Riempi il bicchiere piccolo. Ciò che resta nel grande va nella barra.</item>
+        <item>Anche la barra si può versare.</item>
+        <item>Svuota la barra nel bicchiere grande, riempilo con quello piccolo, poi versa il grande di nuovo nella barra.</item>
     </string-array>
     <string-array name="hints_98">
         <item>È già premuto.</item>

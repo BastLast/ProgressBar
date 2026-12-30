@@ -242,8 +242,8 @@
         <item>Quita el tapón y aprieta desde el fondo del tubo hasta la boca.</item>
     </string-array>
     <string-array name="hints_96">
-        <item>Lo que queda importa más que lo que viertes.</item>
-        <item>Llena el vaso pequeño. Lo que queda en el grande va a la barra.</item>
+        <item>La barra también se puede verter.</item>
+        <item>Vacía la barra en el vaso grande, complétalo con el pequeño y vuelve a verter el grande en la barra.</item>
     </string-array>
     <string-array name="hints_98">
         <item>Ya está pulsado.</item>

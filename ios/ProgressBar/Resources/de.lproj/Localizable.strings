@@ -172,8 +172,8 @@
 "hint_94_2" = "Schalte es aus und berühre dann, was leuchtet.";
 "hint_95_1" = "Es kommt nichts raus? Schau ans andere Ende.";
 "hint_95_2" = "Nimm den Deckel ab, dann drück vom Ende der Tube bis zur Öffnung.";
-"hint_96_1" = "Was übrig bleibt, zählt mehr als das, was du gießt.";
-"hint_96_2" = "Füll das kleine Glas. Der Rest im großen kommt in den Balken.";
+"hint_96_1" = "Auch der Balken lässt sich ausgießen.";
+"hint_96_2" = "Leer den Balken ins große Glas, füll es mit dem kleinen auf und gieß das große zurück in den Balken.";
 "hint_97_1" = "Eine Katze schiebt man nicht weg.";
 "hint_97_2" = "Wackle etwas weiter weg mit dem Finger: Sie kommt und jagt ihn.";
 "hint_98_1" = "Er ist schon gedrückt.";
@@ -265,7 +265,7 @@
 "scene93" = "Neun Punkte auf einem nicht ganz sauberen Bildschirm";
 "scene94" = "Ein heller Raum mit einem Lichtschalter und ein blasser Plastikstern an der Wand";
 "scene95" = "Eine volle Zahnpastatube, liegend, mit Deckel";
-"scene96" = "Ein volles Glas mit fünf Teilen, ein leeres mit drei und ein Balken mit zwei";
+"scene96" = "Ein Balken mit fünf Teilen, ein Glas mit fünf und ein Glas mit drei";
 "scene97" = "Eine Katze schläft auf dem Balken";
 "scene98" = "Ein schon gedrückter Knopf, der in seiner Fassung klemmt";
 "scene99" = "99 Prozent und ein Rad, das sich endlos dreht";

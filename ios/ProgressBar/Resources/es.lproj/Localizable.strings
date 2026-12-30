@@ -172,8 +172,8 @@
 "hint_94_2" = "Apágala y toca lo que brilla.";
 "hint_95_1" = "¿No sale nada? Mira el otro extremo.";
 "hint_95_2" = "Quita el tapón y aprieta desde el fondo del tubo hasta la boca.";
-"hint_96_1" = "Lo que queda importa más que lo que viertes.";
-"hint_96_2" = "Llena el vaso pequeño. Lo que queda en el grande va a la barra.";
+"hint_96_1" = "La barra también se puede verter.";
+"hint_96_2" = "Vacía la barra en el vaso grande, complétalo con el pequeño y vuelve a verter el grande en la barra.";
 "hint_97_1" = "A un gato no se le mueve.";
 "hint_97_2" = "Mueve el dedo un poco más lejos: vendrá a cazarlo.";
 "hint_98_1" = "Ya está pulsado.";
@@ -265,7 +265,7 @@
 "scene93" = "Nueve puntos en una pantalla no del todo limpia";
 "scene94" = "Una habitación iluminada con un interruptor, y una estrella de plástico pálido en la pared";
 "scene95" = "Un tubo de pasta de dientes lleno, tumbado, con su tapón puesto";
-"scene96" = "Un vaso lleno de cinco partes, un vaso vacío de tres, y una barra de dos";
+"scene96" = "Una barra de cinco partes, un vaso de cinco y un vaso de tres";
 "scene97" = "Un gato dormido sobre la barra";
 "scene98" = "Un botón ya pulsado, atascado en su hueco";
 "scene99" = "99 por ciento, y una rueda que gira sin parar";

@@ -242,8 +242,8 @@
         <item>先取下盖子，再从牙膏管的最底部一直挤到开口。</item>
     </string-array>
     <string-array name="hints_96">
-        <item>剩下的比倒出的更重要。</item>
-        <item>倒满小杯，大杯里剩下的倒进进度条。</item>
+        <item>进度条里的水也能倒出来。</item>
+        <item>把进度条倒进大杯，用小杯把它加满，再把大杯倒回进度条。</item>
     </string-array>
     <string-array name="hints_98">
         <item>它已经按下去了。</item>

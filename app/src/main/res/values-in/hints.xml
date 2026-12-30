@@ -242,8 +242,8 @@
         <item>Lepas tutupnya, lalu pencet dari pangkal tube sampai ke lubangnya.</item>
     </string-array>
     <string-array name="hints_96">
-        <item>Yang tersisa lebih penting daripada yang dituang.</item>
-        <item>Isi gelas kecil. Sisa di gelas besar masuk ke bar.</item>
+        <item>Bar juga bisa dituang.</item>
+        <item>Kosongkan bar ke gelas besar, penuhi dengan isi gelas kecil, lalu tuang gelas besar kembali ke bar.</item>
     </string-array>
     <string-array name="hints_98">
         <item>Sudah tertekan.</item>

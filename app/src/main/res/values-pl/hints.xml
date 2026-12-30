@@ -242,8 +242,8 @@
         <item>Zdejmij nakrętkę, a potem wyciskaj od samego końca tubki aż do otworu.</item>
     </string-array>
     <string-array name="hints_96">
-        <item>To, co zostaje, liczy się bardziej niż to, co wlewasz.</item>
-        <item>Napełnij małą szklankę. Resztę z dużej wlej do paska.</item>
+        <item>Z paska też można przelewać.</item>
+        <item>Przelej pasek do dużej szklanki, dopełnij ją z małej, a potem wlej dużą z powrotem do paska.</item>
     </string-array>
     <string-array name="hints_98">
         <item>Jest już wciśnięty.</item>

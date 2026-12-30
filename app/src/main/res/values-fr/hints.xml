@@ -242,8 +242,8 @@
         <item>Retirez le bouchon, puis pressez depuis le fond du tube, jusqu\'à l\'ouverture.</item>
     </string-array>
     <string-array name="hints_96">
-        <item>Ce qui reste compte plus que ce qu\'on verse.</item>
-        <item>Remplissez le petit verre. Ce qui reste dans le grand va dans la barre.</item>
+        <item>La barre se verse aussi.</item>
+        <item>Videz la barre dans le grand verre, complétez-le avec le petit, puis reversez le grand dans la barre.</item>
     </string-array>
     <string-array name="hints_98">
         <item>Il est déjà appuyé.</item>

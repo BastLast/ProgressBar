@@ -172,8 +172,8 @@
 "hint_94_2" = "Zgaś je, a potem dotknij tego, co świeci.";
 "hint_95_1" = "Nic nie wychodzi? Spójrz na drugi koniec.";
 "hint_95_2" = "Zdejmij nakrętkę, a potem wyciskaj od samego końca tubki aż do otworu.";
-"hint_96_1" = "To, co zostaje, liczy się bardziej niż to, co wlewasz.";
-"hint_96_2" = "Napełnij małą szklankę. Resztę z dużej wlej do paska.";
+"hint_96_1" = "Z paska też można przelewać.";
+"hint_96_2" = "Przelej pasek do dużej szklanki, dopełnij ją z małej, a potem wlej dużą z powrotem do paska.";
 "hint_97_1" = "Kota się nie przestawia.";
 "hint_97_2" = "Poruszaj palcem trochę dalej: przyjdzie na niego zapolować.";
 "hint_98_1" = "Jest już wciśnięty.";
@@ -265,7 +265,7 @@
 "scene93" = "Dziewięć kropek na niezbyt czystym ekranie";
 "scene94" = "Jasny pokój z włącznikiem światła i blada plastikowa gwiazda na ścianie";
 "scene95" = "Pełna tubka pasty do zębów, leżąca, z nakrętką";
-"scene96" = "Pełna szklanka na pięć części, pusta szklanka na trzy i pasek na dwie";
+"scene96" = "Pasek na pięć części, szklanka na pięć i szklanka na trzy";
 "scene97" = "Kot śpiący na pasku";
 "scene98" = "Przycisk już wciśnięty, zablokowany w obudowie";
 "scene99" = "99 procent i kółko, które kręci się bez końca";

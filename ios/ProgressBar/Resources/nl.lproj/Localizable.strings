@@ -172,8 +172,8 @@
 "hint_94_2" = "Doe het uit en raak dan aan wat gloeit.";
 "hint_95_1" = "Komt er niets uit? Kijk eens aan de andere kant.";
 "hint_95_2" = "Haal de dop eraf en knijp dan vanaf de onderkant van de tube tot aan de opening.";
-"hint_96_1" = "Wat overblijft telt meer dan wat je schenkt.";
-"hint_96_2" = "Vul het kleine glas. Wat in het grote overblijft, gaat in de balk.";
+"hint_96_1" = "Ook de balk kun je leegschenken.";
+"hint_96_2" = "Giet de balk leeg in het grote glas, vul het bij met het kleine en giet het grote terug in de balk.";
 "hint_97_1" = "Een kat verplaats je niet.";
 "hint_97_2" = "Beweeg je vinger iets verderop: hij komt erop jagen.";
 "hint_98_1" = "Hij is al ingedrukt.";
@@ -265,7 +265,7 @@
 "scene93" = "Negen stippen op een scherm dat niet helemaal schoon is";
 "scene94" = "Een lichte kamer met een lichtschakelaar, en een bleke plastic ster aan de muur";
 "scene95" = "Een volle tube tandpasta die plat ligt, met de dop erop";
-"scene96" = "Een vol glas van vijf delen, een leeg glas van drie, en een balk van twee";
+"scene96" = "Een balk van vijf delen, een glas van vijf en een glas van drie";
 "scene97" = "Een kat die op de balk slaapt";
 "scene98" = "Een knop die al ingedrukt is, vast in zijn houder";
 "scene99" = "99 procent, en een wieltje dat blijft draaien";
