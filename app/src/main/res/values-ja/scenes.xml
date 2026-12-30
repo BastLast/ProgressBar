@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene30">バーが滑走路になり、その端で飛行機が待っている。スマホから電波が広がっている</string>
+    <string name="scene30_air">滑走路になったバーの上を、飛行機が着陸せずに回り続けている</string>
     <string name="scene37">穴のあいた太いバー。下のボタンは穴と同じ大きさ</string>
     <string name="scene38">閉まったドア。誰かが3回ノックしている</string>
     <string name="scene39">ケースに入った巻き尺。上にボタンがついている</string>

@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene30">进度条是一条跑道，一架飞机在起点等待，手机正向外发出电波</string>
+    <string name="scene30_air">进度条是一条跑道，一架飞机在上空不停盘旋，无法降落</string>
     <string name="scene37">一根有缺口的粗进度条，下面的按钮和缺口一样大</string>
     <string name="scene38">一扇关着的门，有人敲了三下</string>
     <string name="scene39">一把装在盒子里的卷尺，上面有一个按钮</string>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The two clues of the levels born after the 36th: where to look, then what to do -->
+<!-- The two clues of the levels born after the 36th, and of the 30th made anew: where to look, then what to do -->
 <resources>
+    <string-array name="hints_30">
+        <item>Pesawat itu tertahan gara-gara ponsel.</item>
+        <item>Aktifkan mode pesawat, atau matikan jika sudah aktif. Setelah itu boleh dikembalikan.</item>
+    </string-array>
     <string-array name="hints_37">
         <item>Ada yang kurang dari bar ini.</item>
         <item>Seret tombol ke dalam lubang.</item>

@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene30">Un avión espera al principio de una pista que es la barra; del teléfono salen ondas</string>
+    <string name="scene30_air">Un avión da vueltas sobre una pista que es la barra, sin aterrizar</string>
     <string name="scene37">Una barra gruesa con un hueco; el botón de abajo es del tamaño del hueco</string>
     <string name="scene38">Una puerta cerrada; alguien llama tres veces</string>
     <string name="scene39">Una cinta métrica en su carcasa, con un botón encima</string>

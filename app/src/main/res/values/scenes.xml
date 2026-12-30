@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene30">A plane waits at the start of a runway that is the bar; waves spread from the phone</string>
+    <string name="scene30_air">A plane goes round and round above a runway that is the bar, without landing</string>
     <string name="scene37">A thick bar with a hole in it; the button below is as large as the hole</string>
     <string name="scene38">A closed door; someone knocks three times</string>
     <string name="scene39">A measuring tape in its case, with a button on top</string>

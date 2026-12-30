@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The two clues of the levels born after the 36th: where to look, then what to do -->
+<!-- The two clues of the levels born after the 36th, and of the 30th made anew: where to look, then what to do -->
 <resources>
+    <string-array name="hints_30">
+        <item>飞机被手机困住了。</item>
+        <item>打开飞行模式；如果本来就开着，就关掉。之后可以再调回来。</item>
+    </string-array>
     <string-array name="hints_37">
         <item>这根进度条少了点什么。</item>
         <item>把按钮拖进缺口里。</item>

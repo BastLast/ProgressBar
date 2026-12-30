@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The two clues of the levels born after the 36th: where to look, then what to do -->
+<!-- The two clues of the levels born after the 36th, and of the 30th made anew: where to look, then what to do -->
 <resources>
+    <string-array name="hints_30">
+        <item>Het vliegtuig zit vast door de telefoon.</item>
+        <item>Zet de vliegtuigstand aan, of uit als hij al aan stond. Daarna mag je hem terugzetten.</item>
+    </string-array>
     <string-array name="hints_37">
         <item>Er ontbreekt iets aan deze balk.</item>
         <item>Sleep de knop in het gat.</item>

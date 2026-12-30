@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene30">Ein Flugzeug wartet am Anfang einer Startbahn, die der Balken ist; vom Handy gehen Wellen aus</string>
+    <string name="scene30_air">Ein Flugzeug kreist über einer Landebahn, die der Balken ist, ohne zu landen</string>
     <string name="scene37">Ein dicker Balken mit einer Lücke; der Knopf darunter ist so groß wie die Lücke</string>
     <string name="scene38">Eine geschlossene Tür; jemand klopft dreimal</string>
     <string name="scene39">Ein Maßband in seinem Gehäuse, mit einem Knopf obendrauf</string>

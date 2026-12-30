@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The two clues of the levels born after the 36th: where to look, then what to do -->
+<!-- The two clues of the levels born after the 36th, and of the 30th made anew: where to look, then what to do -->
 <resources>
+    <string-array name="hints_30">
+        <item>L\'avion est bloqué à cause du téléphone.</item>
+        <item>Activez le mode avion, ou désactivez-le s\'il était déjà activé. Vous pourrez le remettre comme avant.</item>
+    </string-array>
     <string-array name="hints_37">
         <item>Il manque quelque chose à cette barre.</item>
         <item>Faites glisser le bouton dans le trou.</item>
