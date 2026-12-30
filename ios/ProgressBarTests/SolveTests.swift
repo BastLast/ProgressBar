@@ -551,6 +551,22 @@ final class SolveTests: XCTestCase {
         XCTAssertEqual(level.birth, 2)
     }
 
+    /// The button on the icon wins its level again and again, but takes nobody there once it is won.
+    func testTheIconWinsItsLevelPlayedAgain() {
+        open(83)
+        game.progress.win(83)
+        func pass() { for _ in 0..<60 { level.advance(1.0 / 60) } }
+        pass()
+        XCTAssertLessThan(level.filled, 100)
+        game.pressedOnIcon()
+        pass()
+        XCTAssertEqual((level as? Level83)?.filled, 100)
+        open(1)
+        game.progress.win(83)
+        game.pressedOnIcon()
+        XCTAssertEqual(level.birth, 1)
+    }
+
     /// The way back is the level: no other one is shown, and leaving the game leads to the menu.
     func testTheLevelOfTheWayBackHasNoOther() {
         open(33)

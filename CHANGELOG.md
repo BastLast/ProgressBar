@@ -7,6 +7,7 @@ What each version brought to the players, with the date it reached Google Play. 
 The basket of level 80 is fairer
 
 - On a slow Android phone, your throw could go too fast or too slow: it now follows your finger
+- On iPhone, level 84 can be won again when played from the list
 - Asking for a hint is simpler: the bar no longer comments
 - The iPhone and iPad game now has the same version numbers as the Android one
 
