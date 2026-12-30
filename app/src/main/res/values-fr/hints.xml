@@ -2,7 +2,7 @@
 <!-- The two clues of the levels born after the 36th, and of the 27th and the 30th made anew: where to look, then what to do -->
 <resources>
     <string-array name="hints_27">
-        <item>Le petit téléphone est posé sur son écran.</item>
+        <item>Un tampon est écrit à l\'envers. Votre écran aussi.</item>
         <item>Retournez le téléphone, écran vers le bas. Pas besoin de table.</item>
     </string-array>
     <string-array name="hints_30">

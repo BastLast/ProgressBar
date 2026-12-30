@@ -38,7 +38,7 @@
 "hint_24_1" = "Il faut deux mains.";
 "hint_25_1" = "Posez-le sur la table et faites-lui faire un tour.";
 "hint_26_1" = "Regardez, puis répétez.";
-"hint_27_1" = "Le petit téléphone est posé sur son écran.";
+"hint_27_1" = "Un tampon est écrit à l'envers. Votre écran aussi.";
 "hint_27_2" = "Retournez le téléphone, écran vers le bas. Pas besoin de table.";
 "hint_28_1" = "Posez-le bien à plat.";
 "hint_29_1" = "Laissez-le dormir un peu : éteignez l'écran.";
@@ -211,7 +211,7 @@
 "scene100" = "Une barre en dix morceaux et, dessous, un petit dessin repris d'un ancien niveau";
 "scene101" = "Une bille et un trou de chaque côté d’un miroir";
 "scene102" = "Une barre derrière une palissade, visible seulement entre les planches";
-"scene27" = "Un petit téléphone vu de dos ; de la lumière sort de dessous";
+"scene27" = "Le nombre est en miroir. Dessous, un tampon encreur penche avec le téléphone ; à côté, son empreinte : le nombre à l'endroit et une barre pleine";
 "scene37" = "Une barre épaisse avec un trou ; le bouton dessous a la taille du trou";
 "scene38" = "Une porte fermée ; on y frappe trois coups";
 "scene39" = "Un mètre ruban dans son boîtier, avec un bouton dessus";

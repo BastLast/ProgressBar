@@ -2,7 +2,7 @@
 <!-- The two clues of the levels born after the 36th, and of the 27th and the 30th made anew: where to look, then what to do -->
 <resources>
     <string-array name="hints_27">
-        <item>작은 휴대폰은 화면을 바닥에 대고 놓여 있어요.</item>
+        <item>도장의 글자는 뒤집혀 있어요. 이 화면도 그래요.</item>
         <item>휴대폰을 뒤집어 화면이 아래를 보게 하세요. 탁자는 없어도 돼요.</item>
     </string-array>
     <string-array name="hints_30">

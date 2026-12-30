@@ -2,7 +2,7 @@
 <!-- The two clues of the levels born after the 36th, and of the 27th and the 30th made anew: where to look, then what to do -->
 <resources>
     <string-array name="hints_27">
-        <item>Ponsel kecil itu terletak di atas layarnya.</item>
+        <item>Tulisan pada stempel selalu terbalik. Layarmu juga.</item>
         <item>Balikkan ponsel, layar menghadap ke bawah. Tidak perlu meja.</item>
     </string-array>
     <string-array name="hints_30">

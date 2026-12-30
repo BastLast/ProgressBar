@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
-    <string name="scene27">Маленький телефон, вид сзади; из-под него выходит свет</string>
+    <string name="scene27">Число отражено, как в зеркале. Ниже штамп наклоняется вместе с телефоном; рядом его оттиск: обычное число и полная полоса</string>
     <string name="scene30">Самолёт ждёт в начале полосы, которая стала взлётной; от телефона расходятся волны</string>
     <string name="scene30_air">Самолёт кружит над полосой, которая стала посадочной, и не садится</string>
     <string name="scene37">Толстая полоса с дырой; кнопка внизу такого же размера, как дыра</string>

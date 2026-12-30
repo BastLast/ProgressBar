@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
-    <string name="scene27">Ponsel kecil dilihat dari belakang; cahaya keluar dari bawahnya</string>
+    <string name="scene27">Angkanya terbalik seperti di cermin. Di bawahnya, stempel ikut miring bersama ponsel; di sebelahnya, hasil capnya: angka yang benar dan bilah penuh</string>
     <string name="scene30">Pesawat menunggu di ujung landasan, yaitu bar; gelombang menyebar dari ponsel</string>
     <string name="scene30_air">Pesawat berputar-putar di atas landasan, yaitu bar, tanpa mendarat</string>
     <string name="scene37">Bar tebal dengan sebuah lubang; tombol di bawahnya seukuran lubang itu</string>

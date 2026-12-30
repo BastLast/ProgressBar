@@ -2,7 +2,7 @@
 <!-- The two clues of the levels born after the 36th, and of the 27th and the 30th made anew: where to look, then what to do -->
 <resources>
     <string-array name="hints_27">
-        <item>Маленький телефон лежит на своём экране.</item>
+        <item>На штампе всё написано зеркально. На вашем экране тоже.</item>
         <item>Переверните телефон экраном вниз. Стол не нужен.</item>
     </string-array>
     <string-array name="hints_30">

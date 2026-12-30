@@ -2,7 +2,7 @@
 <!-- The two clues of the levels born after the 36th, and of the 27th and the 30th made anew: where to look, then what to do -->
 <resources>
     <string-array name="hints_27">
-        <item>O celular pequeno está apoiado sobre a tela.</item>
+        <item>Um carimbo é escrito ao contrário. Sua tela também.</item>
         <item>Vire o celular, com a tela para baixo. Não precisa de mesa.</item>
     </string-array>
     <string-array name="hints_30">

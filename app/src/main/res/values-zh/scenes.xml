@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
-    <string name="scene27">一部小手机的背面，光从它下面透出来</string>
+    <string name="scene27">数字是反的。下方的印章随手机一起倾斜；旁边是它印出的图案：正着的数字和满满的进度条</string>
     <string name="scene30">进度条是一条跑道，一架飞机在起点等待，手机正向外发出电波</string>
     <string name="scene30_air">进度条是一条跑道，一架飞机在上空不停盘旋，无法降落</string>
     <string name="scene37">一根有缺口的粗进度条，下面的按钮和缺口一样大</string>

@@ -2,7 +2,7 @@
 <!-- The two clues of the levels born after the 36th, and of the 27th and the 30th made anew: where to look, then what to do -->
 <resources>
     <string-array name="hints_27">
-        <item>小手机屏幕朝下趴着。</item>
+        <item>印章上的字是反的。你的屏幕也是。</item>
         <item>把手机翻过来，屏幕朝下。不需要桌子。</item>
     </string-array>
     <string-array name="hints_30">

@@ -2,7 +2,7 @@
 <!-- The two clues of the levels born after the 36th, and of the 27th and the 30th made anew: where to look, then what to do -->
 <resources>
     <string-array name="hints_27">
-        <item>Mały telefon leży na swoim ekranie.</item>
+        <item>Napis na pieczątce jest odwrócony. Na tym ekranie też.</item>
         <item>Odwróć telefon ekranem w dół. Stół nie jest potrzebny.</item>
     </string-array>
     <string-array name="hints_30">

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
-    <string name="scene27">뒤에서 본 작은 휴대폰, 아래에서 빛이 새어 나옴</string>
+    <string name="scene27">숫자가 거울처럼 뒤집혀 있음. 아래에는 휴대폰과 함께 기우는 도장, 옆에는 찍힌 자국: 똑바른 숫자와 가득 찬 막대</string>
     <string name="scene30">활주로가 된 막대 끝에서 비행기가 기다리고, 휴대폰에서 전파가 퍼져 나감</string>
     <string name="scene30_air">활주로가 된 막대 위를 비행기가 착륙하지 못하고 계속 돌고 있음</string>
     <string name="scene37">구멍이 난 두꺼운 막대. 아래 버튼은 구멍과 크기가 같음</string>

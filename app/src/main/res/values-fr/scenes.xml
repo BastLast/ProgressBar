@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
-    <string name="scene27">Un petit téléphone vu de dos ; de la lumière sort de dessous</string>
+    <string name="scene27">Le nombre est en miroir. Dessous, un tampon encreur penche avec le téléphone ; à côté, son empreinte : le nombre à l\'endroit et une barre pleine</string>
     <string name="scene30">Un avion attend au début d\'une piste qui est la barre ; des ondes partent du téléphone</string>
     <string name="scene30_air">Un avion tourne au-dessus d\'une piste qui est la barre, sans se poser</string>
     <string name="scene37">Une barre épaisse avec un trou ; le bouton dessous a la taille du trou</string>

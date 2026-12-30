@@ -2,7 +2,7 @@
 <!-- The two clues of the levels born after the 36th, and of the 27th and the 30th made anew: where to look, then what to do -->
 <resources>
     <string-array name="hints_27">
-        <item>El teléfono pequeño está apoyado sobre su pantalla.</item>
+        <item>Un sello de goma está escrito al revés. Tu pantalla también.</item>
         <item>Dale la vuelta al teléfono, con la pantalla hacia abajo. No hace falta una mesa.</item>
     </string-array>
     <string-array name="hints_30">

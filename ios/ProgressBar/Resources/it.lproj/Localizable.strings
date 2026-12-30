@@ -38,7 +38,7 @@
 "hint_24_1" = "Servono due mani.";
 "hint_25_1" = "Appoggialo sul tavolo e fagli fare un giro completo.";
 "hint_26_1" = "Guarda, poi ripeti.";
-"hint_27_1" = "Il piccolo telefono è appoggiato sullo schermo.";
+"hint_27_1" = "Un timbro è scritto al contrario. Anche il tuo schermo.";
 "hint_27_2" = "Gira il telefono, con lo schermo verso il basso. Non serve un tavolo.";
 "hint_28_1" = "Mettilo perfettamente in piano.";
 "hint_29_1" = "Lascialo dormire un po’: spegni lo schermo.";
@@ -211,7 +211,7 @@
 "scene100" = "Una barra in dieci pezzi e, sotto, un piccolo disegno di un livello precedente";
 "scene101" = "Una pallina e un buco su ogni lato di uno specchio";
 "scene102" = "Una barra dietro una staccionata, visibile solo tra le assi";
-"scene27" = "Un piccolo telefono visto da dietro; da sotto esce della luce";
+"scene27" = "Il numero è allo specchio. Sotto, un timbro si inclina con il telefono; accanto, la sua impronta: il numero dritto e una barra piena";
 "scene37" = "Una barra spessa con un buco; il pulsante sotto è grande quanto il buco";
 "scene38" = "Una porta chiusa; qualcuno bussa tre volte";
 "scene39" = "Un metro a nastro nella sua custodia, con un pulsante sopra";
