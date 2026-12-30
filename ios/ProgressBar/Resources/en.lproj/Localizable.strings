@@ -72,8 +72,8 @@
 "hint_46_2" = "Rock the phone very gently, from one side to the other.";
 "hint_47_1" = "Mind its neighbours too.";
 "hint_47_2" = "Touch the square that is beating.";
-"hint_48_1" = "There is something under there.";
-"hint_48_2" = "Scratch with your finger, from one end to the other.";
+"hint_48_1" = "Watch where the crumbs fall.";
+"hint_48_2" = "Scratch above the bar, so that they fall into it.";
 "hint_49_1" = "Not very strong, is it?";
 "hint_49_2" = "Longer, with letters, digits and signs.";
 "hint_4_1" = "Slide your finger to the right.";
@@ -221,7 +221,7 @@
 "scene45" = "Seven piano keys; a wave goes through them from left to right";
 "scene46" = "The number has sleepy eyes, above a cradle that rocks slowly";
 "scene47" = "The bar is in five squares: the three in the middle are full, the two at the ends are empty";
-"scene48" = "A layer of paint to scratch covers everything; a scratched corner shows the end of a bar";
+"scene48" = "A layer to scratch covers everything; a scratched corner shows the end of an empty bar, open at the top";
 "scene49" = "A padlock, and a field where to write a password";
 "scene50" = "An hourglass with all its sand at the bottom";
 "scene51" = "No bar, only two dots where it should start and end; the first one is beating";

@@ -9,6 +9,7 @@ The basket of level 80 is fairer
 - On a slow Android phone, your throw could go too fast or too slow: it now follows your finger
 - On iPhone, level 84 can be won again when played from the list
 - Level 79 has been reworked: a new puzzle, and water that really flows
+- Level 83 has been reworked: the crumbs of what you scratch really fall
 - Asking for a hint is simpler: the bar no longer comments
 - The iPhone and iPad game now has the same version numbers as the Android one
 

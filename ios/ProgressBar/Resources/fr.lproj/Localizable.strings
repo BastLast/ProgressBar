@@ -72,8 +72,8 @@
 "hint_46_2" = "Bercez le téléphone, tout doucement, d'un côté puis de l'autre.";
 "hint_47_1" = "Regardez aussi ses voisins.";
 "hint_47_2" = "Touchez la case qui bat.";
-"hint_48_1" = "Il y a quelque chose là-dessous.";
-"hint_48_2" = "Grattez avec le doigt, d'un bout à l'autre.";
+"hint_48_1" = "Regardez où tombent les miettes.";
+"hint_48_2" = "Grattez au-dessus de la barre, pour qu'elles tombent dedans.";
 "hint_49_1" = "Pas très solide, tout ça.";
 "hint_49_2" = "Plus long, avec des lettres, des chiffres et des signes.";
 "hint_4_1" = "Faites glisser votre doigt vers la droite.";
@@ -221,7 +221,7 @@
 "scene45" = "Sept touches de piano ; une vague les parcourt de gauche à droite";
 "scene46" = "Le nombre a les yeux qui se ferment, au-dessus d'un berceau qui balance lentement";
 "scene47" = "La barre est faite de cinq cases : les trois du milieu sont pleines, les deux des bouts sont vides";
-"scene48" = "Une couche recouvre tout ; un coin gratté laisse voir le bout d'une barre";
+"scene48" = "Une couche à gratter recouvre tout ; un coin gratté laisse voir le bout d'une barre vide, ouverte sur le dessus";
 "scene49" = "Un cadenas, et un champ où écrire un mot de passe";
 "scene50" = "Un sablier dont tout le sable est en bas";
 "scene51" = "Pas de barre, seulement deux points là où elle commence et finit ; le premier bat";

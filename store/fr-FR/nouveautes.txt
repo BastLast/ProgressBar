@@ -1,3 +1,3 @@
 Le panier du niveau 80 est plus juste
 • Sur un téléphone lent, le ballon partait parfois trop vite ou trop doucement : il suit maintenant ton doigt
-• Le niveau 79 a été retravaillé : une nouvelle énigme, et de l'eau qui coule vraiment
+• Les niveaux 79 et 83 ont été retravaillés : de l'eau qui coule vraiment, et des miettes qui tombent vraiment

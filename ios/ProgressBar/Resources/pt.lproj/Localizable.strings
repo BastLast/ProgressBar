@@ -72,8 +72,8 @@
 "hint_46_2" = "Balance o celular bem devagar, de um lado para o outro.";
 "hint_47_1" = "Olhe também as vizinhas.";
 "hint_47_2" = "Toque na casa que está pulsando.";
-"hint_48_1" = "Tem alguma coisa aí embaixo.";
-"hint_48_2" = "Raspe com o dedo, de uma ponta à outra.";
+"hint_48_1" = "Veja onde caem as migalhas.";
+"hint_48_2" = "Raspe acima da barra, para que elas caiam dentro.";
 "hint_49_1" = "Não é muito forte, hein.";
 "hint_49_2" = "Mais longa, com letras, números e símbolos.";
 "hint_4_1" = "Deslize o dedo para a direita.";
@@ -221,7 +221,7 @@
 "scene45" = "Sete teclas de piano; uma onda passa por elas da esquerda para a direita";
 "scene46" = "O número tem olhos sonolentos, acima de um berço que balança devagar";
 "scene47" = "A barra é feita de cinco quadrados: os três do meio estão cheios, os dois das pontas estão vazios";
-"scene48" = "Uma camada cobre tudo; um canto raspado deixa ver a ponta de uma barra";
+"scene48" = "Uma camada para raspar cobre tudo; um canto raspado deixa ver a ponta de uma barra vazia, aberta em cima";
 "scene49" = "Um cadeado, e um campo para escrever uma senha";
 "scene50" = "Uma ampulheta com toda a areia embaixo";
 "scene51" = "Nenhuma barra, só dois pontos onde ela deveria começar e terminar; o primeiro pulsa";

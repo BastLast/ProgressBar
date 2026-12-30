@@ -72,8 +72,8 @@
 "hint_46_2" = "Telefonu yavaşça bir yandan öbür yana salla.";
 "hint_47_1" = "Komşularına da dikkat et.";
 "hint_47_2" = "Atan kareye dokun.";
-"hint_48_1" = "Altında bir şey var.";
-"hint_48_2" = "Parmağınla kazı, bir uçtan öbür uca.";
+"hint_48_1" = "Kırıntıların nereye düştüğüne bak.";
+"hint_48_2" = "Çubuğun üstündeki yeri kazı ki içine düşsünler.";
 "hint_49_1" = "Pek güçlü değil bu.";
 "hint_49_2" = "Daha uzun olsun; harf, rakam ve işaret kullan.";
 "hint_4_1" = "Parmağını sağa kaydır.";
@@ -221,7 +221,7 @@
 "scene45" = "Yedi piyano tuşu; üzerlerinden soldan sağa bir dalga geçiyor";
 "scene46" = "Sayının gözleri uykulu, altında yavaşça sallanan bir beşik var";
 "scene47" = "Çubuk beş kareden oluşuyor: ortadaki üçü dolu, uçlardaki ikisi boş";
-"scene48" = "Bir katman her şeyi kaplıyor; kazınmış bir köşeden bir çubuğun ucu görünüyor";
+"scene48" = "Kazınacak bir katman her şeyi kaplıyor; kazınmış bir köşeden, üstü açık boş bir çubuğun ucu görünüyor";
 "scene49" = "Bir asma kilit ve parola yazılacak bir alan";
 "scene50" = "Tüm kumu altta olan bir kum saati";
 "scene51" = "Çubuk yok, yalnızca başlaması ve bitmesi gereken yerlerde iki nokta var; ilki atıyor";

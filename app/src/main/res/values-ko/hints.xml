@@ -114,8 +114,8 @@
         <item>두근거리는 칸을 누르세요.</item>
     </string-array>
     <string-array name="hints_48">
-        <item>그 아래에 뭔가 있어요.</item>
-        <item>한쪽 끝에서 반대쪽 끝까지 손가락으로 긁으세요.</item>
+        <item>부스러기가 어디로 떨어지는지 보세요.</item>
+        <item>막대 위쪽을 긁어서 안으로 떨어지게 하세요.</item>
     </string-array>
     <string-array name="hints_49">
         <item>그다지 튼튼하지 않네요.</item>

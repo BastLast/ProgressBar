@@ -72,8 +72,8 @@
 "hint_46_2" = "Wieg de telefoon heel zachtjes heen en weer.";
 "hint_47_1" = "Let ook op de buren.";
 "hint_47_2" = "Tik op het vakje dat klopt.";
-"hint_48_1" = "Er zit iets onder.";
-"hint_48_2" = "Kras met je vinger, van het ene eind naar het andere.";
+"hint_48_1" = "Kijk waar de kruimels vallen.";
+"hint_48_2" = "Kras boven de balk, zodat ze erin vallen.";
 "hint_49_1" = "Niet erg sterk, dit.";
 "hint_49_2" = "Langer, met letters, cijfers en tekens.";
 "hint_4_1" = "Veeg met je vinger naar rechts.";
@@ -221,7 +221,7 @@
 "scene45" = "Zeven pianotoetsen; een golf gaat er van links naar rechts doorheen";
 "scene46" = "Het getal heeft slaperige ogen, boven een wieg die langzaam schommelt";
 "scene47" = "De balk bestaat uit vijf vakjes: de drie in het midden zijn vol, de twee aan de uiteinden zijn leeg";
-"scene48" = "Een laag bedekt alles; een weggekraste hoek toont het uiteinde van een balk";
+"scene48" = "Een kraslaag bedekt alles; een weggekraste hoek toont het uiteinde van een lege balk, open aan de bovenkant";
 "scene49" = "Een hangslot, en een veld om een wachtwoord in te typen";
 "scene50" = "Een zandloper met al het zand onderin";
 "scene51" = "Geen balk, alleen twee stippen waar hij zou moeten beginnen en eindigen; de eerste klopt";

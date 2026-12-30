@@ -114,8 +114,8 @@
         <item>Коснитесь клетки, которая пульсирует.</item>
     </string-array>
     <string-array name="hints_48">
-        <item>Там что-то есть.</item>
-        <item>Сотрите слой пальцем, от края до края.</item>
+        <item>Посмотрите, куда падают крошки.</item>
+        <item>Стирайте слой над полосой, чтобы они падали в неё.</item>
     </string-array>
     <string-array name="hints_49">
         <item>Не очень-то надёжно.</item>
