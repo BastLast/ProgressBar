@@ -16,6 +16,7 @@ Seven levels made anew
 - On Android, the ball of level 80 follows your finger, even on a slow phone
 - The list of levels opens where it was left, and on iPhone it scrolls from anywhere
 - On iPhone, level 84 can be won again when played from the list
+- The rhythm of level 22 can be started from either side
 - Asking for a hint is simpler: the bar no longer comments
 - The iPhone and iPad game now has the same version numbers as the Android one
 
