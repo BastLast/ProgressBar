@@ -412,7 +412,12 @@ final class LaterTests: Player {
     }
     func test102() {
         open(102)
-        at(W / 2, barY + 72).press(forDuration: 0.05, thenDragTo: at(W / 2 + 40, barY + 72), withVelocity: .slow, thenHoldForDuration: 0.8)
+        let from = W / 2 - 120
+        // The wrong way, then too far, then back to the full bar
+        at(from, barY + 72).press(forDuration: 0.05, thenDragTo: at(from - 40, barY + 72), withVelocity: .slow, thenHoldForDuration: 0.3)
+        at(from, barY + 72).press(forDuration: 0.05, thenDragTo: at(from + 340, barY + 72), withVelocity: .slow, thenHoldForDuration: 0.3)
+        XCTAssertNotEqual(number.label, "1")
+        at(from + 240, barY + 72).press(forDuration: 0.05, thenDragTo: at(from + 180, barY + 72), withVelocity: .slow, thenHoldForDuration: 1)
         assertWon(102)
     }
 

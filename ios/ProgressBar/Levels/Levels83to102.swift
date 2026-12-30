@@ -452,104 +452,266 @@ final class Level101: Level {
     override func up(_ p: CGPoint) { last = nil }
 }
 
-/// The bar is cut in slices of five pictures, and a fence shows one at a time: slid along, it makes the bar fill.
+/// The bar is behind a fence, and is seen by its gaps alone, as in those pictures that move under a grid: slid along,
+/// the fence makes it flow and fill. The right way fills it, the other one empties it, too far empties it again; held
+/// full for an instant, the fence comes down.
 final class Level102: Level {
-    private static let slit: CGFloat = 10, pictures = 5
-    private var period: CGFloat { Level102.slit * CGFloat(Level102.pictures) }
-    private let thick: CGFloat = 52
-    private let fence = Grip()
-    private var shift: CGFloat = 0
-    private var held = 0.0
-    private var isOpen = false
-    private let full = UIView()
+    /// How far the fence goes to fill the bar, and how far it can go either way.
+    static let full: CGFloat = 240, range: ClosedRange<CGFloat> = -52...390
+    /// How full the bar looks at first, and how far from full the fence may be for it to look so.
+    private static let start: CGFloat = 0.16, ease: CGFloat = 15
+    /// The fence is heavy: a finger in a hurry leaves it behind, and its gaps never flicker.
+    private static let fastest: CGFloat = 460
+    private static let holding = 0.6
+    /// How long the front of the water is, and how far apart its waves are.
+    private static let front: CGFloat = 170, wave: CGFloat = 186
 
-    override var overflow: CGRect { CGRect(x: barLeft, y: barY - thick / 2, width: barWidth, height: thick) }
+    private let thick: CGFloat = 50
+    /// Lower than usual, for the fence not to touch the number.
+    private var line: CGFloat { barY + 14 }
+    private var gap: CGFloat = 6, pitch: CGFloat = 28, pixel: CGFloat = 0.5
+    private let fence = Fence(), tank = UIView(), back = Shape(), water = Shape()
+    /// Where the middle of the fence is when it has not been moved, and its first gap.
+    private var home = CGPoint.zero, first: CGFloat = 0
+    /// How far the fence is, and where it is going.
+    private var shift: CGFloat = 0, goal: CGFloat = 0
+    private var held = 0.0, rested = 0.0
+    private(set) var isOpen = false
+
+    override var overflow: CGRect { CGRect(x: barLeft, y: line - thick / 2, width: barWidth, height: thick) }
 
     override func build() {
         bar.isHidden = true
-        let slices = Shape(fill: paint.fill), rest = UIView(frame: overflow)
-        rest.backgroundColor = paint.track
-        rest.isUserInteractionEnabled = false
-        addSubview(rest)
-        slices.draw { path in
-            for picture in 0..<Level102.pictures {
-                let end = self.barLeft + self.barWidth * CGFloat(picture + 1) / CGFloat(Level102.pictures)
-                var x = self.barLeft + CGFloat(picture) * Level102.slit
-                while x < end - 0.5 {
-                    path.append(UIBezierPath(rect: CGRect(x: x, y: self.barY - self.thick / 2, width: min(Level102.slit, end - x), height: self.thick)))
-                    x += self.period
-                }
-            }
-        }
-        add(slices, 0, 0)
-        full.frame = overflow
-        full.backgroundColor = paint.fill
-        full.isHidden = true
-        full.isUserInteractionEnabled = false
-        addSubview(full)
+        // Whole pixels: every gap is as wide and as sharp as the others
+        pixel = 1 / max(1, (window?.screen.scale ?? 2) * zoom)
+        gap = (6 / pixel).rounded() * pixel
+        pitch = (28 / pixel).rounded() * pixel
+
+        tank.frame = overflow
+        tank.backgroundColor = paint.track
+        tank.layer.cornerRadius = 8
+        tank.clipsToBounds = true
+        tank.isUserInteractionEnabled = false
+        addSubview(tank)
+        back.shape.fillColor = paint.fill.over(paint.track, 0.42).cgColor
+        water.shape.fillColor = paint.fill.cgColor
+        tank.addSubview(back)
+        tank.addSubview(water)
+
+        // What it slides on
+        let top = line - thick / 2 - 17, high = 17 + thick + (H - line - thick / 2) * 0.72
+        let rail = UIView(frame: CGRect(x: 0, y: top + high, width: W, height: 4))
+        rail.backgroundColor = paint.ink.over(paint.ground, 0.6)
+        rail.isUserInteractionEnabled = false
+        addSubview(rail)
 
         // Wide enough to be slid without showing an end
-        let high = thick + 24, posts = Int((W + 2 * reach) / period) + 3, first = barLeft - CGFloat(Int((barLeft + reach) / period) + 1) * period
-        fence.sized(CGFloat(posts) * period, high + 80).named("fence")
-        let boards = Shape(fill: paint.mid)
-        boards.draw { path in
-            for post in 0..<posts {
-                path.append(UIBezierPath(roundedRect: CGRect(x: CGFloat(post) * self.period + Level102.slit, y: 0, width: self.period - Level102.slit, height: high), cornerRadius: 5))
-            }
+        let before = Int((Level102.range.upperBound + 20) / pitch) + 1, boards = before + Int((W - Level102.range.lowerBound + 20) / pitch) + 2
+        first = -CGFloat(before) * pitch
+        fence.build(boards, pitch: pitch, gap: gap, high: high, laths: [17 + thick + 20, high - 46], paint)
+        home = CGPoint(x: first + fence.bounds.width / 2, y: top + high / 2)
+        add(fence, home.x, home.y).named("fence")
+        fence.accessibilityLabel = text("slider")
+        head(for: 0)
+        fence.onStart = { [unowned self] _ in
+            // Taken where it is, swaying or not
+            self.goal = self.shift
+            self.rested = 0
         }
-        fence.addSubview(boards)
-        let handle = UIView().sized(120, 44)
-        handle.backgroundColor = paint.fill
-        handle.layer.cornerRadius = 16
-        handle.isUserInteractionEnabled = false
-        for x in [48, 60, 72] as [CGFloat] {
-            let line = UIView(frame: CGRect(x: x - 1.5, y: 13, width: 3, height: 18))
-            line.backgroundColor = paint.onFill
-            line.layer.cornerRadius = 1.5
-            handle.addSubview(line)
-        }
-        fence.addSubview(handle)
-        home = CGPoint(x: first + fence.bounds.width / 2, y: barY - high / 2 + fence.bounds.height / 2)
-        handle.at(W / 2 - first, high + 34)
-        add(fence, home.x, home.y)
-        fence.onMove = { [unowned self] centre, _ in self.slide(centre.x - self.home.x) }
+        fence.onMove = { [unowned self] centre, _ in self.head(for: centre.x - self.home.x) }
         fence.onEnd = { [unowned self] _, _, hasMoved in
-            if !hasMoved { self.fence.shakeSideways(6) }
-            self.slide((self.shift / Level102.slit).rounded() * Level102.slit)
+            if !hasMoved { self.fence.shakeSideways(5) }
+            // Let go of almost there, it settles
+            if abs(self.goal - Level102.full) < Level102.ease * 1.7 { self.goal = Level102.full }
         }
+        fence.onStep = { [unowned self] way in
+            let next = self.goal + way * Level102.full / 10, isPassing = (self.goal - Level102.full) * (next - Level102.full) < 0
+            self.rested = 0
+            self.head(for: isPassing || abs(next - Level102.full) < 1 ? Level102.full : next)
+        }
+        lay()
     }
 
-    private var home = CGPoint.zero
-    private let reach: CGFloat = 180
-    /// The picture seen through the fence, from 0, and how far it is from being seen whole.
-    private var picture: (Int, CGFloat) {
-        let near = (shift / Level102.slit).rounded(), count = Level102.pictures
-        return (((Int(near) % count) + count) % count, abs(shift - near * Level102.slit))
-    }
-
-    private func slide(_ x: CGFloat) {
+    private func head(for x: CGFloat) {
         guard !isOpen else { return }
-        shift = x.clamped(-reach, reach)
-        fence.center = CGPoint(x: home.x + shift, y: home.y)
-        held = 0
+        let to = x.clamped(Level102.range.lowerBound, Level102.range.upperBound)
+        if to != x && to != goal { tap() }
+        goal = to
+        fence.accessibilityValue = "\(Int((Level102.level(goal) * 100).rounded())) %"
+    }
+
+    /// How full the bar is, from 0 to 1, with the fence there.
+    static func level(_ shift: CGFloat) -> CGFloat {
+        let slope = (1 - start) / (full - ease), away = abs(shift - full)
+        return (1 - max(0, away - ease) * slope).clamped(0, 1)
+    }
+
+    /// How high the water is drawn at this place of the bar, from 0 to 1, with the fence there.
+    private func height(_ x: CGFloat, _ shift: CGFloat, _ isBehind: Bool) -> CGFloat {
+        let level = Level102.level(shift), edge = level * (barWidth + Level102.front)
+        let share = ((edge - x) / Level102.front).clamped(0, 1), body = share * share * (3 - 2 * share)
+        // One wave goes by every two boards; they die down in a bar that is full
+        let swell = min(1, (1 - level) * 5), turn = (x / Level102.wave - shift / pitch / 2) * 2 * .pi
+        let ripple = isBehind ? sin(turn + 2.4) * 0.13 + 0.05 : sin(turn) * 0.15 - 0.13
+        return (body * (1 + ripple * swell)).clamped(0, 1)
     }
 
     override func tick(_ dt: Double) {
         guard !isOpen else { return }
-        let (seen, off) = picture
-        // Trembles by itself: enough for the bar to seem to move
-        if shift == 0 && !fence.isHeld { fence.center.x = home.x + CGFloat(max(0, sin(time * 2.2))) * 7 }
-        filled = Double(seen) * 20
-        held = seen == Level102.pictures - 1 && off < 4 ? held + dt : 0
-        guard held > 0.4 else { return }
+        let step = Level102.fastest * CGFloat(dt)
+        shift += (goal - shift).clamped(-step, step)
+        rested = fence.isHeld ? 0 : rested + dt
+        let isFull = abs(shift - Level102.full) <= Level102.ease
+        // Sways by itself: enough for the bar to shimmer
+        if !fence.isHeld && !isFull && rested > 0.6 && abs(goal - shift) < 9 {
+            let calm = CGFloat(min(1, (rested - 0.6) / 1.2)), rest = goal + CGFloat(sin((rested - 0.6) * 1.9)) * 7 * calm
+            shift = rest
+        }
+        held = isFull ? held + dt : max(0, held - dt)
+        lay()
+        // The last hundredth is for the fence to come down
+        filled = min(99, Double(Level102.level(abs(goal - shift) < 9 && !fence.isHeld ? goal : shift) * 100))
+        if held > Level102.holding { open() }
+    }
+
+    private func lay() {
+        let at = (shift / pixel).rounded() * pixel
+        fence.center = CGPoint(x: home.x + at, y: home.y)
+        for (shape, isBehind) in [(back, true), (water, false)] {
+            shape.draw { path in
+                var left = self.first + at - self.barLeft
+                while left < self.barWidth {
+                    if left > -self.gap { self.see(path, left, at, isBehind) }
+                    left += self.pitch
+                }
+            }
+        }
+    }
+
+    /// What is seen by one gap: the boards hide the rest, which is not drawn.
+    private func see(_ path: UIBezierPath, _ left: CGFloat, _ at: CGFloat, _ isBehind: Bool) {
+        path.move(to: CGPoint(x: left, y: thick))
+        for part in 0...3 {
+            let across = gap * CGFloat(part) / 3
+            path.addLine(to: CGPoint(x: left + across, y: thick * (1 - height(left + across, at, isBehind))))
+        }
+        path.addLine(to: CGPoint(x: left + gap, y: thick))
+        path.close()
+    }
+
+    private func open() {
         isOpen = true
-        full.isHidden = false
+        tank.backgroundColor = paint.fill
         fence.isUserInteractionEnabled = false
         tap(.medium)
-        UIView.animate(withDuration: 0.45, delay: 0, options: .curveEaseIn) {
-            self.fence.center.y = self.H + self.fence.bounds.height
-            self.fence.transform = .init(rotationAngle: 0.06)
+        Sounds.shared.play(.knock)
+        let seconds = fence.fall(from: -fence.frame.minX, wide: W, by: H)
+        for beat in 1...4 { after(seconds * Double(beat) / 6) { [unowned self] in self.tap(); Sounds.shared.play(.knock, share: 0.5) } }
+        after(seconds) { [unowned self] in
+            self.fence.isHidden = true
+            self.filled = 100
         }
-        after(0.45) { [unowned self] in self.filled = 100 }
     }
+}
+
+/// Boards side by side, held by two laths. It is taken anywhere.
+private final class Fence: Grip {
+    /// For who moves it without seeing it: a step to the right, or to the left.
+    var onStep: ((CGFloat) -> Void)?
+    private var boards: [UIView] = [], laths: [UIView] = []
+
+    func build(_ count: Int, pitch: CGFloat, gap: CGFloat, high: CGFloat, laths heights: [CGFloat], _ paint: Paint) {
+        let wide = pitch - gap, shades = [0.3, 0.26, 0.33, 0.28, 0.31, 0.25, 0.29] as [CGFloat]
+        sized(CGFloat(count) * pitch, high)
+        isAccessibilityElement = true
+        accessibilityTraits = .adjustable
+        for index in 0..<count {
+            let board = UIView(frame: CGRect(x: CGFloat(index) * pitch + gap, y: 0, width: wide, height: high))
+            board.isUserInteractionEnabled = false
+            let wood = Shape(fill: paint.ink.over(paint.ground, shades[index % shades.count]))
+            let shade = Shape(fill: paint.ground.withAlphaComponent(0.3)), grain = Shape(stroke: paint.ground.withAlphaComponent(0.4), width: 1.5)
+            wood.draw { self.outline($0, 0, wide, high) }
+            // The side away from the light
+            shade.draw { path in
+                path.move(to: CGPoint(x: wide - 4, y: 5))
+                path.addLine(to: CGPoint(x: wide, y: 11))
+                path.addLine(to: CGPoint(x: wide, y: high))
+                path.addLine(to: CGPoint(x: wide - 4, y: high))
+                path.close()
+            }
+            grain.draw { self.grain($0, index, wide, high, heights) }
+            [wood, shade, grain].forEach(board.addSubview)
+            addSubview(board)
+            boards.append(board)
+        }
+        for y in heights {
+            let lath = UIView(frame: CGRect(x: 0, y: y, width: bounds.width, height: 15))
+            lath.backgroundColor = paint.ink.over(paint.ground, 0.42)
+            lath.isUserInteractionEnabled = false
+            let nails = Shape(fill: paint.ground.withAlphaComponent(0.75))
+            nails.draw { path in
+                for index in 0..<count {
+                    path.append(UIBezierPath(ovalIn: CGRect(x: CGFloat(index) * pitch + gap + wide / 2 - 2, y: 5.5, width: 4, height: 4)))
+                }
+            }
+            lath.addSubview(nails)
+            addSubview(lath)
+            laths.append(lath)
+        }
+    }
+
+    private func outline(_ path: UIBezierPath, _ x: CGFloat, _ wide: CGFloat, _ high: CGFloat) {
+        path.move(to: CGPoint(x: x, y: high))
+        path.addLine(to: CGPoint(x: x, y: 11))
+        path.addLine(to: CGPoint(x: x + wide / 2 - 3, y: 1))
+        path.addQuadCurve(to: CGPoint(x: x + wide / 2 + 3, y: 1), controlPoint: CGPoint(x: x + wide / 2, y: -1))
+        path.addLine(to: CGPoint(x: x + wide, y: 11))
+        path.addLine(to: CGPoint(x: x + wide, y: high))
+        path.close()
+    }
+
+    /// A few veins, and a knot here and there: never twice the same side by side.
+    private func grain(_ path: UIBezierPath, _ index: Int, _ wide: CGFloat, _ high: CGFloat, _ laths: [CGFloat]) {
+        let seed = index * 5 % 7, x = 5 + CGFloat(seed) * 1.2, top = 24 + CGFloat(seed) * 5
+        path.move(to: CGPoint(x: x, y: top))
+        path.addLine(to: CGPoint(x: x, y: top + 26))
+        let middle = (laths[0] + 15 + laths[1]) / 2, y = middle + CGFloat(seed - 3) * 3
+        if index % 5 == 1 {
+            path.move(to: CGPoint(x: wide / 2 + 1.5, y: y))
+            path.addEllipse(CGRect(x: wide / 2 - 5, y: y - 5, width: 7, height: 10))
+            path.addEllipse(CGRect(x: wide / 2 - 2.1, y: y - 1.2, width: 1.2, height: 2.4))
+        } else {
+            path.move(to: CGPoint(x: wide - x - 3, y: y - 12))
+            path.addLine(to: CGPoint(x: wide - x - 3, y: y + 10))
+        }
+    }
+
+    /// The laths let go, then the boards fall one by one. Tells how long it lasts.
+    func fall(from left: CGFloat, wide: CGFloat, by high: CGFloat) -> Double {
+        let each = 0.42, spread = 0.42
+        for (index, lath) in laths.enumerated() {
+            UIView.animate(withDuration: 0.4, delay: Double(1 - index) * 0.07, options: .curveEaseIn) {
+                lath.transform = CGAffineTransform(translationX: 0, y: high).rotated(by: index == 0 ? 0.08 : -0.06)
+            }
+        }
+        for (index, board) in boards.enumerated() {
+            let along = ((board.frame.midX - left) / wide).clamped(0, 1), lean = (CGFloat(index * 5 % 7) - 3) * 0.09
+            UIView.animate(withDuration: each, delay: 0.1 + Double(along) * spread, options: .curveEaseIn) {
+                board.transform = CGAffineTransform(translationX: 0, y: high + 60).rotated(by: lean == 0 ? 0.12 : lean)
+            }
+        }
+        return 0.1 + spread + each
+    }
+
+    override func accessibilityIncrement() { onStep?(1) }
+    override func accessibilityDecrement() { onStep?(-1) }
+    /// Only what is seen of it.
+    override var accessibilityFrame: CGRect {
+        get { superview.map { UIAccessibility.convertToScreenCoordinates(frame.intersection($0.bounds), in: $0) } ?? .zero }
+        set {}
+    }
+}
+
+private extension UIBezierPath {
+    func addEllipse(_ rect: CGRect) { append(UIBezierPath(ovalIn: rect)) }
 }
