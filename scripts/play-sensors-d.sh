@@ -3,6 +3,7 @@
 # checks that the likely mistakes do not win. The debug build has to be installed.
 # Usage: scripts/play-sensors-d.sh [emulator-5554]
 set -u
+. "$(dirname "$0")/level.sh"
 PKG=com.bastlast.progressbar
 ADB="${ANDROID_HOME:-$HOME/Library/Android/sdk}/platform-tools/adb -s ${1:-emulator-5554}"
 failed=0
@@ -17,7 +18,7 @@ try() {
 	$ADB shell am force-stop $PKG
 	$ADB shell "run-as $PKG sh -c 'mkdir -p files; rm -f files/done files/skipped files/save'"
 	hold "$start" 0
-	$ADB shell am start -W -n "$PKG/.levels.Level$number" > /dev/null 2>&1; sleep 2
+	$ADB shell am start -W -n "$PKG/$(activity "$number")" > /dev/null 2>&1; sleep 2
 	"$@"; sleep 1
 	has_won "$number" && got=done
 	if [ $got = "$expected" ]; then echo "level $number, $name: $got, as expected"; else echo "level $number, $name: $got INSTEAD OF $expected"; failed=1; fi

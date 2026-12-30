@@ -22,7 +22,7 @@ extension SolveTests {
             for _ in 0..<3 { let p = at(W / 2, H / 2); tap(p); wait(0.1); tap(p); wait(0.7) }
             wait(0.5)
         case 56:
-            let level = l as! Level56, p = at(W / 2, H - 60)
+            let level = l as! Popcorn, p = at(W / 2, H - 60)
             level.down(p); wait(3); level.up(p); wait(0.5)
             level.down(p)
             for _ in 0..<200 where !level.isQuiet { wait(0.1) }
@@ -33,7 +33,7 @@ extension SolveTests {
         case 70:
             wait(0.5); press("piece"); wait(0.5)
             let piece = middle("piece")
-            drag([piece, at((l as! Level70).well + 6, piece.y + 14)]); wait(1.6)
+            drag([piece, at((l as! LongBrick).well + 6, piece.y + 14)]); wait(1.6)
         case 75: wait(5); press("stuck"); wait(0.6)
         case 76: let shackle = middle("shackle"); drag([shackle, at(shackle.x, shackle.y - 80)]); wait(0.7)
         case 79: wait(0.5); drag([at(W / 2, l.barY), at(W / 2 + 20, l.barY + 140)]); wait(1)
@@ -55,7 +55,7 @@ extension SolveTests {
             68: { self.popAll(); self.popAll(); self.wait(3) },
             70: {
                 // Lying across the column, then standing beside it
-                let level = self.level as! Level70, side = (level.well - level.W / 2) / 2.5, piece = self.middle("piece")
+                let level = self.level as! LongBrick, side = (level.well - level.W / 2) / 2.5, piece = self.middle("piece")
                 self.drag([piece, self.at(level.well, piece.y + 40)]); self.wait(1.5)
                 self.press("piece"); self.wait(0.5)
                 let standing = self.middle("piece")

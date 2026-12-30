@@ -14,8 +14,8 @@ extension SolveTests {
             sensors.stopMotion()
             wait(2)
         case 100:
-            let last = l as! Level100
-            for expected in Level100.Move.allCases where !isWon {
+            let last = l as! GrandFinale
+            for expected in GrandFinale.Move.allCases where !isWon {
                 XCTAssertEqual(last.move, expected)
                 wait(0.3)
                 switch expected {

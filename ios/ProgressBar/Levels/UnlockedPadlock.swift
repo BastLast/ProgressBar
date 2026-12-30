@@ -1,0 +1,125 @@
+import CoreText
+import UIKit
+
+/// The third padlock with a code has none: it was never locked, and its shackle comes when pulled. It looks closed,
+/// but each digit turned makes the shackle jump, as only a loose one would.
+final class UnlockedPadlock: Level {
+    /// From the middle of the shackle to each of its legs.
+    private static let leg: CGFloat = 58
+    private let shackle = Shape(), grip = Grip(), lock = UIView()
+    private var values = [0, 0, 0, 0]
+    /// How far the finger holds the shackle up, from 0 to 1, and where it took it.
+    private var pulled: CGFloat = 0, from: CGFloat = 0
+    /// How high the shackle is, and how fast it goes up: let go, it falls.
+    private var lift: CGFloat = 0, speed: CGFloat = 0
+    private var turns = 0, open: CGFloat = 0, isOpen = false
+    /// The first jump, then the limit of the next ones, a point higher each time.
+    private static let lowest: CGFloat = 7, highest: CGFloat = 14, gravity: CGFloat = 460
+    /// How high the shackle is once out.
+    private static let out: CGFloat = 26
+
+    override func build() {
+        // Higher than usual, for a padlock this large
+        bar.center.y = (H * 0.26).rounded()
+        number.font = Fonts.heavy(64)
+        number.fit().at(W / 2, bar.center.y / 2 + 4)
+        let leg = UnlockedPadlock.leg, middle = bar.center.y + 186 + (H - 400) * 0.35, top = middle - 49
+        shackle.shape.fillColor = nil
+        shackle.shape.strokeColor = paint.ink.cgColor
+        shackle.shape.lineWidth = 20
+        shackle.shape.lineCap = .butt
+        // It turns around its left leg. The right one barely goes into the body: daylight shows under it at each jump
+        shackle.draw { path in
+            path.move(to: CGPoint(x: 0, y: 49))
+            path.addLine(to: CGPoint(x: 0, y: -39))
+            path.addArc(withCenter: CGPoint(x: leg, y: -39), radius: leg, startAngle: .pi, endAngle: 0, clockwise: true)
+            path.addLine(to: CGPoint(x: leg * 2, y: 6))
+        }
+        add(shackle, W / 2 - leg, top)
+        add(lock.sized(330, 98), W / 2, middle)
+        lock.backgroundColor = paint.fill
+        lock.layer.cornerRadius = 26
+        for index in values.indices {
+            let digit = wheel().named("digit\(index)"), before = Text("0", Fonts.heavy(40), paint.ink).fit()
+            // The digit that leaves while the next one rolls in
+            before.alpha = 0
+            digit.addSubview(before)
+            before.at(31, 34)
+            digit.onPress = { [unowned self, unowned digit] in
+                before.set(digit.title)
+                before.fit()
+                self.values[index] = (self.values[index] + 1) % 10
+                digit.title = String(self.values[index])
+                self.roll(digit.label, from: 64, to: 0)
+                self.roll(before, from: 0, to: -64)
+                self.jump(UnlockedPadlock.lowest + CGFloat(self.turns))
+                self.turns += 1
+            }
+            lock.addSubview(digit)
+            digit.at(165 + (CGFloat(index) - 1.5) * 76, 49)
+        }
+        grip.sized(216, 128).named("shackle")
+        add(grip, W / 2, top - 64)
+        grip.onStart = { [unowned self] in self.from = $0.y; self.jump(UnlockedPadlock.lowest) }
+        grip.onMove = { [unowned self] _, finger in self.pull(self.from - finger.y) }
+        grip.onEnd = { [unowned self] _, _, _ in self.pulled = 0 }
+    }
+
+    private func wheel() -> Key {
+        let digit = Key("0", paint, size: 40)
+        digit.sized(62, 68)
+        digit.backgroundColor = paint.ground
+        digit.label.textColor = paint.ink
+        digit.layer.borderColor = paint.ink.cgColor
+        digit.layer.borderWidth = 3
+        digit.layer.cornerRadius = 15
+        digit.clipsToBounds = true
+        return digit
+    }
+
+    private func roll(_ label: Text, from: CGFloat, to: CGFloat) {
+        let roll = CABasicAnimation(keyPath: "transform.translation.y"), show = CABasicAnimation(keyPath: "opacity"), both = CAAnimationGroup()
+        roll.fromValue = from
+        roll.toValue = to
+        show.fromValue = 1
+        show.toValue = 1
+        both.animations = [roll, show]
+        both.duration = 0.14
+        label.layer.add(both, forKey: "roll")
+    }
+
+    /// Just fast enough to reach this height, even when it is still in the air.
+    private func jump(_ height: CGFloat) {
+        speed = sqrt(2 * UnlockedPadlock.gravity * max(0, min(height, UnlockedPadlock.highest) - lift))
+    }
+
+    private func pull(_ by: CGFloat) {
+        guard !isOpen else { return }
+        pulled = (by / 56).clamped(0, 1)
+        guard pulled == 1 else { return }
+        lift = UnlockedPadlock.out
+        isOpen = true
+        grip.isUserInteractionEnabled = false
+        Sounds.shared.play(.click)
+        tap(.heavy)
+        lock.hop(8, 0.35)
+        after(0.45) { [unowned self] in self.filled = 100 }
+    }
+
+    override func tick(_ dt: Double) {
+        if isOpen {
+            open = min(1, open + CGFloat(dt) / 0.45)
+        } else {
+            speed -= UnlockedPadlock.gravity * CGFloat(dt)
+            lift += speed * CGFloat(dt)
+            let rest = pulled * UnlockedPadlock.out
+            if lift <= rest {
+                if lift < 0 && speed < -30 { Sounds.shared.play(.knock, share: 0.4) }
+                lift = rest
+                speed = 0
+            }
+        }
+        // It leans as it goes up, then swings open
+        shackle.transform = CGAffineTransform(translationX: 0, y: -lift).rotated(by: -lift * 0.0052 - open * 0.66)
+    }
+}

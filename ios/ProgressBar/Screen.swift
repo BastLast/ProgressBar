@@ -252,10 +252,10 @@ final class Game: UIViewController {
     /// The button of a level that is on the icon of the game was pressed: perhaps before the game was even there.
     func pressedOnIcon() {
         // Once won, it still wins the level played again, but takes nobody there from another screen
-        guard screen == nil || screen is Level83 || !progress.won.contains(83) || run.isPlaying(83) else { Level83.leaveIcon(); return }
+        guard screen == nil || screen is AppShortcut || !progress.won.contains(83) || run.isPlaying(83) else { AppShortcut.leaveIcon(); return }
         if screen == nil { isIconPressed = true; return }
-        if !(screen is Level83) { play(83) }
-        (screen as? Level83)?.isPressed = true
+        if !(screen is AppShortcut) { play(83) }
+        (screen as? AppShortcut)?.isPressed = true
     }
 
     private var isIconPressed = false

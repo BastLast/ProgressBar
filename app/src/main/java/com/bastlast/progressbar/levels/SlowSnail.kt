@@ -1,0 +1,206 @@
+package com.bastlast.progressbar.levels
+
+import android.graphics.Canvas
+import android.graphics.Path
+import android.graphics.PointF
+import android.os.Bundle
+import android.os.SystemClock
+import android.view.MotionEvent
+import androidx.core.graphics.withRotation
+import androidx.core.graphics.withScale
+import androidx.core.graphics.withTranslation
+import androidx.core.view.doOnLayout
+import com.bastlast.progressbar.R
+import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.cos
+import kotlin.math.min
+import kotlin.math.sin
+
+/** A snail crosses the bar, if it is not rushed: pulled too fast, it hides in its shell until left in peace. */
+class SlowSnail : Level() {
+    private val scene: Scene by lazy { Scene(this, R.string.scene57, step = ::step, draw = { paint() }, touch = ::touch) }
+
+    /** How far it is, from 0 to 1, as is the finger, whose speed is in bars per second. */
+    private var way = 0f
+    private var finger: Float? = null
+    private var last = 0f
+    private var grip = 0f
+    private var speed = 0f
+    private var measured = 0L
+
+    /** Seconds before it dares to come out; how far it is out of its shell, and its horns out of its head. */
+    private var afraid = 0f
+    private var out = 1f
+    private var horns = 0.6f
+    private var pace = 0f
+
+    private val length get() = 2 * (scene.reach - MARGIN)
+    private val x get() = -scene.reach + MARGIN + way * length
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        scene.keepScreenOn = true
+        // Lower than usual: the snail passes under the number
+        scene.doOnLayout { bar.translationY = BAR_Y * scene.unit }
+    }
+
+    private fun touch(action: Int, finger: PointF) {
+        val at = finger.x / length
+        when (action) {
+            MotionEvent.ACTION_DOWN -> if (abs(finger.x - x) < 80 && finger.y > BAR_Y - 105 && finger.y < BAR_Y + 45) {
+                this.finger = at
+                last = at
+                grip = at - way
+                speed = 0f
+            }
+            MotionEvent.ACTION_MOVE -> if (this.finger != null) this.finger = at
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> this.finger = null
+        }
+    }
+
+    private fun step(seconds: Float) {
+        val finger = finger
+        // By the clock: the steps of the drawing are cut short on a slow phone, which is not the finger's fault
+        val now = SystemClock.uptimeMillis()
+        val elapsed = ((now - measured) / 1000f).coerceAtLeast(0.001f)
+        measured = now
+        speed = speed.towards(if (finger == null) 0f else abs(finger - last) / elapsed, 9f, elapsed)
+        last = finger ?: last
+        if (speed > TOO_FAST) {
+            afraid = FEAR_SECONDS
+        }
+        afraid = (afraid - seconds).coerceAtLeast(0f)
+        out = out.towards(if (afraid > 0) 0f else 1f, if (afraid > 0) 22f else 5f, seconds)
+        horns = horns.towards(if (finger == null) 0.6f else 1.15f - speed / TOO_FAST, 10f, seconds)
+
+        var step = 0f
+        if (finger != null) {
+            // It neither catches up with a finger gone ahead, nor goes back
+            grip = grip.coerceIn(finger - way - AHEAD, finger - way)
+            if (afraid > 0 || out < 0.8f) {
+                grip = finger - way
+            } else {
+                step = min(finger - grip - way, FASTEST * seconds)
+            }
+        }
+        way = (way + step).coerceIn(0f, 1f)
+        pace = pace.towards(step / seconds.coerceAtLeast(0.001f) / FASTEST, 8f, seconds)
+        filled = if (way > 0.995f) FULL else (way * FULL).toInt().coerceAtMost(FULL - 1)
+    }
+
+    private fun Canvas.paint() = withTranslation(x, BAR_Y - scene.dp(8) + 1) {
+        withScale(SIZE, SIZE) {
+            // A wave goes through its foot as it crawls
+            val crawl = sin(way * 130) * pace
+            if (out > 0.04f) {
+                withScale(out * (1 + crawl * 0.05f), 0.5f + out / 2) { body(crawl) }
+            }
+            withTranslation(-6f - crawl * 1.5f, (1 - out) * 5) {
+                val shiver = if (afraid > 0) sin(scene.time * 70) * 0.9f else 0f
+                withTranslation(shiver) { withRotation(crawl * 3 + (1 - out) * -9) { shell() } }
+            }
+            if (afraid > 0 && out < 0.3f) eyesInTheDark()
+        }
+    }
+
+    /** Every part has a thin blank around it, which tells them apart in one ink. */
+    private fun Canvas.part(path: Path, colour: Int) {
+        drawPath(path, scene.line(scene.ground, 7f))
+        drawPath(path, scene.solid(colour))
+    }
+
+    private fun Canvas.body(crawl: Float) {
+        val nod = sin(scene.time * 1.6f) * 1.2f + crawl * 1.5f
+        // The far horn, behind the head
+        horn(39f, -31f + nod, 7f, -21f, 0.6f)
+        part(Path().apply {
+            moveTo(-50f, 0f)
+            cubicTo(-38f, -9f, -26f, -13f, -8f, -13f)
+            cubicTo(12f, -13f, 21f, -13f, 25f, -24f + nod)
+            cubicTo(28f, -36f + nod, 48f, -38f + nod, 51f, -25f + nod)
+            cubicTo(54f, -12f + nod, 44f, -6f, 42f, 0f)
+            close()
+        }, scene.ink)
+        horn(44f, -31f + nod, 13f, -19f, 1f)
+        // Feelers, cheek and smile
+        drawLine(50f, -20f + nod, 50f + 6 * horns.coerceIn(0f, 1f), -18f + nod, scene.line(scene.ink, 3.5f))
+        drawArc(37f, -28f + nod, 49f, -17f + nod, 25f, 90f, false, scene.line(scene.ground, 2.5f))
+        drawCircle(35f, -20f + nod, 2.4f, scene.solid(scene.ground.faded(0.45f)))
+        // The folds of its foot run backwards
+        for (fold in 0..5) {
+            val x = -34 + (fold * 12 + 72 - way * 900 % 12) % 72
+            if (x < 34) drawLine(x, -3f, x + 3, -6f, scene.line(scene.ground.faded(0.55f), 2f))
+        }
+    }
+
+    private fun Canvas.horn(x: Float, y: Float, reachX: Float, reachY: Float, shade: Float) {
+        val long = horns.coerceIn(0.12f, 1f)
+        val sway = sin(scene.time * 2.1f + reachX) * 2.5f * long
+        val tipX = x + reachX * long + sway
+        val tipY = y + reachY * long
+        val colour = scene.shade(shade)
+        drawPath(Path().apply {
+            moveTo(x, y + 4)
+            quadTo(x + reachX * 0.2f, y + reachY * long * 0.6f, tipX, tipY)
+        }, scene.line(colour, 4f))
+        drawCircle(tipX, tipY, 7.5f, scene.solid(scene.ground))
+        drawCircle(tipX, tipY, 6f, scene.solid(colour))
+        // It blinks now and then
+        if (scene.time % 3.7f > 0.14f) {
+            drawCircle(tipX + 1.6f, tipY, 2.6f, scene.solid(scene.ground))
+        } else {
+            drawLine(tipX - 2.5f, tipY, tipX + 3.5f, tipY, scene.line(scene.ground, 2f))
+        }
+    }
+
+    private fun Canvas.shell() {
+        part(SHELL, scene.fill)
+        drawPath(SPIRAL, scene.line(scene.onFill, 4f))
+    }
+
+    /** Hidden, it still looks out: two eyes in the mouth of the shell. */
+    private fun Canvas.eyesInTheDark() {
+        drawOval(-4f, -31f, 27f, -6f, scene.solid(scene.ground))
+        for (eye in listOf(6f, 17f)) {
+            if (scene.time % 0.9f > 0.12f) {
+                drawCircle(eye, -18f, 5f, scene.solid(scene.ink))
+                drawCircle(eye + 1.5f, -17.5f, 2.3f, scene.solid(scene.ground))
+            } else {
+                drawLine(eye - 4, -18f, eye + 4, -18f, scene.line(scene.ink, 2.5f))
+            }
+        }
+    }
+
+    private companion object {
+        const val BAR_Y = 92f
+        const val MARGIN = 62f
+        const val SIZE = 1.15f
+        const val AHEAD = 0.05f
+
+        /** Bars per second, for a tablet to be crossed in the same time as a phone. */
+        const val FASTEST = 0.19f
+        const val TOO_FAST = 0.36f
+        const val FEAR_SECONDS = 0.7f
+
+        val SHELL = Path().apply {
+            moveTo(-29f, -7f)
+            cubicTo(-46f, -34f, -22f, -65f, 4f, -60f)
+            cubicTo(32f, -55f, 40f, -22f, 22f, -7f)
+            quadTo(0f, 0f, -29f, -7f)
+            close()
+        }
+
+        /** From the mouth of the shell to its heart. */
+        val SPIRAL = Path().apply {
+            for (step in 0..60) {
+                val turn = step / 60f
+                val angle = (0.3f - turn * 4.2f) * PI.toFloat()
+                val radius = 26f * (1 - turn * 0.9f)
+                val x = -2 + cos(angle) * radius
+                val y = -31 + sin(angle) * radius * 0.92f
+                if (step == 0) moveTo(x, y) else lineTo(x, y)
+            }
+        }
+    }
+}

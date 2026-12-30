@@ -110,7 +110,7 @@ final class RunTests: XCTestCase {
     /// The last note, then one more before the next level is there.
     func testATouchAfterTheWinDoesNothing() {
         game.play(26)
-        let level = game.screen as! Level26
+        let level = game.screen as! Melody
         for _ in 0..<3 {
             while !level.isListening { pass(0.1) }
             for square in level.melody { press("square\(square)") }

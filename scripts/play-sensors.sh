@@ -2,6 +2,7 @@
 # Plays the levels that need the sensors or the plug, on a running emulator whose image allows `adb root`.
 # Usage: scripts/play-sensors.sh [emulator-5554]
 set -u
+. "$(dirname "$0")/level.sh"
 PKG=com.bastlast.progressbar
 ADB="${ANDROID_HOME:-$HOME/Library/Android/sdk}/platform-tools/adb -s ${1:-emulator-5554}"
 failed=0
@@ -16,7 +17,7 @@ play() {
 	local number=$1; shift
 	$ADB shell am force-stop $PKG
 	$ADB shell "run-as $PKG sh -c 'mkdir -p files; rm -f files/done files/skipped files/save'"
-	rest; $ADB shell am start -n "$PKG/.levels.Level$number" > /dev/null 2>&1; sleep 2
+	rest; $ADB shell am start -n "$PKG/$(activity "$number")" > /dev/null 2>&1; sleep 2
 	"$@"
 	if soon "$number"; then echo "level $number: won"; else echo "level $number: LOST"; failed=1; fi
 }

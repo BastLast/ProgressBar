@@ -175,11 +175,21 @@ final class ProgressTests: XCTestCase {
 }
 
 final class OrderTests: XCTestCase {
-    func testAHundredLevelsEachWithItsOwnNumber() {
+    func testAHundredLevelsEachWithItsOwnId() {
         XCTAssertEqual(Levels.order.count, 100)
         XCTAssertEqual(Set(Levels.order).count, 100)
         XCTAssertEqual(Array(Levels.order.prefix(12)), [1, 2, 3, 4, 5, 91, 7, 8, 9, 10, 18, 19])
-        for birth in Levels.order { XCTAssertEqual(Levels.birth(Levels.type(birth)!), birth) }
+        // The save goes by these ids. One may be added or moved, but never given to another level
+        XCTAssertEqual(Levels.order, [
+            1, 2, 3, 4, 5, 91, 7, 8, 9, 10, 18, 19, 37, 17, 11, 13, 12, 16, 20, 90,
+            23, 15, 34, 24, 26, 28, 22, 14, 74, 45, 42, 21, 70, 53, 31, 62, 27, 57, 33, 41,
+            6, 25, 56, 63, 47, 102, 44, 32, 81, 50, 29, 59, 46, 52, 39, 54, 43, 68, 38, 58,
+            79, 36, 40, 35, 65, 85, 92, 49, 64, 66, 75, 55, 80, 78, 97, 101, 61, 73, 96, 60,
+            72, 88, 48, 83, 67, 84, 89, 51, 94, 77, 76, 86, 98, 82, 71, 95, 93, 87, 99, 100
+        ])
+        XCTAssertTrue(Levels.type(27) == RubberStamp.self)
+        XCTAssertTrue(Levels.type(102) == PicketFence.self)
+        XCTAssertEqual(Set(Levels.order.map { ObjectIdentifier(Levels.type($0)!) }).count, 100)
     }
 
     func testTheNumbersSomeLevelsNeed() {

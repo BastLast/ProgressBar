@@ -43,7 +43,7 @@ class LevelsATest : Player() {
         assertTrue("this mistake must not win level $birth", !hasWon(birth) && !isFinishing)
     }
 
-    @Test fun level37() = play(37) {
+    @Test fun missingPiece() = play(37) {
         val piece = at(R.id.button)
         val bar = box(R.id.bar)
         repeat(3) { tap(piece) }
@@ -52,7 +52,7 @@ class LevelsATest : Player() {
         swipe(piece, bar.centre to bar.middle)
     }
 
-    @Test fun level37_withoutDragging() = play(37) {
+    @Test fun missingPiece_withoutDragging() = play(37) {
         val piece = at(R.id.button)
         val bar = box(R.id.bar)
         tap(bar.centre to bar.middle)
@@ -61,7 +61,7 @@ class LevelsATest : Player() {
         tap(bar.centre to bar.middle)
     }
 
-    @Test fun level41() = play(41) {
+    @Test fun leakyBar() = play(41) {
         val bar = box(R.id.bar)
         waitUntilFull(35)
         tap(bar.left + bar.width * 0.35f to bar.bottom + 90 * dp, heldFor = 1_100)
@@ -88,7 +88,7 @@ class LevelsATest : Player() {
         rest(300)
     }
 
-    @Test fun level42() = play(42) {
+    @Test fun hiddenBar() = play(42) {
         val bar = box(R.id.bar)
         swipe(bar.centre to bar.middle, bar.centre to bar.middle + 120 * dp)
         assertNotWonYet(42)
@@ -98,7 +98,7 @@ class LevelsATest : Player() {
     }
 
     /** Home shows the bars of the system too, but does not find them. */
-    @Test fun level42_leavingIsNoAnswer() {
+    @Test fun hiddenBar_leavingIsNoAnswer() {
         open(42).run {
             shell("input keyevent KEYCODE_HOME")
             rest(1_500)
@@ -106,7 +106,7 @@ class LevelsATest : Player() {
         assertTrue(!hasWon(42))
     }
 
-    @Test fun level43() = play(43) {
+    @Test fun sliceBar() = play(43) {
         val bar = box(R.id.bar)
         fun slice(place: Float) = (bar.left + bar.width * place).let { swipe(it to bar.top - 40 * dp, it to bar.bottom + 40 * dp) }
         slice(0.85f)
@@ -118,13 +118,13 @@ class LevelsATest : Player() {
         rest(800)
     }
 
-    @Test fun level43_aTouchCutsToo() = play(43) {
+    @Test fun sliceBar_aTouchCutsToo() = play(43) {
         val bar = box(R.id.bar)
         tap(bar.left + bar.width * 0.62f to bar.middle)
         rest(800)
     }
 
-    @Test fun level44() = play(44) {
+    @Test fun seesaw() = play(44) {
         rest(400)
         val bar = box(R.id.bar)
         val (x, y) = at(R.id.number)
@@ -138,7 +138,7 @@ class LevelsATest : Player() {
         rest(2_500)
     }
 
-    @Test fun level52() {
+    @Test fun numberPadlock() {
         val code = (LEVELS.indexOfFirst { it.birth == 52 } + 1).toString()
         play(52) {
             tap(at(R.id.digit1))
@@ -150,7 +150,7 @@ class LevelsATest : Player() {
     }
 
     /** A wrong code opens nothing and says nothing; the number only nods at the sixth stop. */
-    @Test fun level52_wrongCodes() {
+    @Test fun numberPadlock_wrongCodes() {
         val level = open(52)
         val number = level.findViewById<View>(R.id.number)
         fun nods(): Boolean {
@@ -170,7 +170,7 @@ class LevelsATest : Player() {
     }
 
     /** The shackle was held once: it still opens. */
-    @Test fun level52_afterAWrongCode() {
+    @Test fun numberPadlock_afterAWrongCode() {
         val code = (LEVELS.indexOfFirst { it.birth == 52 } + 1).toString()
         play(52) {
             tap(at(R.id.digit1))
@@ -180,7 +180,7 @@ class LevelsATest : Player() {
         }
     }
 
-    @Test fun level53() = play(53) {
+    @Test fun umbrella() = play(53) {
         val bar = box(R.id.bar)
         val umbrella = resources.displayMetrics.widthPixels / 2f to bar.top * 0.5f
         swipe(umbrella, umbrella.first + 190 * dp to umbrella.second)
@@ -192,7 +192,7 @@ class LevelsATest : Player() {
         rest(5_000)
     }
 
-    @Test fun level58() = play(58) {
+    @Test fun wrongClock() = play(58) {
         rest(200)
         turnTo(0)
         assertNotWonYet(58)

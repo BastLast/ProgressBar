@@ -14,7 +14,7 @@ import androidx.core.view.children
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.levels.LEVELS
 import com.bastlast.progressbar.levels.Level
-import com.bastlast.progressbar.levels.Level97
+import com.bastlast.progressbar.levels.SleepingCat
 import com.bastlast.progressbar.levels.birth
 import com.bastlast.progressbar.levels.isPlayableOn
 import org.junit.After
@@ -293,7 +293,7 @@ class AchievementsTest : Player() {
 
     @Test fun theCatIsStroked() {
         open(97).run {
-            val cat = onScreen { (this as Level97).run { scene.toScreen(x, y - 40) } }
+            val cat = onScreen { (this as SleepingCat).run { scene.toScreen(x, y - 40) } }
             val down = SystemClock.uptimeMillis()
             fun stroke(milliseconds: Int, isEnough: () -> Boolean = { false }) {
                 send(MotionEvent.ACTION_DOWN, down, cat)

@@ -2,6 +2,7 @@
 # Plays level 89, the safe, after its most likely mistakes, on a running emulator whose image allows `adb root`.
 # Usage: scripts/play-sensors-f.sh [emulator-5554]
 set -u
+. "$(dirname "$0")/level.sh"
 PKG=com.bastlast.progressbar
 ADB="${ANDROID_HOME:-$HOME/Library/Android/sdk}/platform-tools/adb -s ${1:-emulator-5554}"
 failed=0
@@ -23,7 +24,7 @@ try() {
 	$ADB shell "run-as $PKG sh -c 'mkdir -p files; rm -f files/done files/skipped files/save'"
 	# Upright before it opens: from there on, any change is a turn
 	hold 0 "$side"; sleep 0.5
-	$ADB shell am start -W -n "$PKG/.levels.Level89" > /dev/null 2>&1
+	$ADB shell am start -W -n "$PKG/$(activity 89)" > /dev/null 2>&1
 	side=1
 	$ADB shell dumpsys window displays | grep -q 'mCurrentRotation=ROTATION_270' && side=-1
 	hold 0 $side; sleep 2

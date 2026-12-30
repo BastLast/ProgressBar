@@ -8,6 +8,7 @@ import android.widget.CompoundButton
 import androidx.core.content.edit
 import androidx.core.content.getSystemService
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import java.util.concurrent.CopyOnWriteArrayList
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -17,7 +18,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.util.concurrent.CopyOnWriteArrayList
 
 /** The sounds are only known here to be asked for and taken by Android: nobody hears them. */
 @RunWith(AndroidJUnit4::class)
@@ -124,7 +124,7 @@ class SoundsTest : Player() {
 
     @Test
     fun theCatPurrsWithoutStuttering() {
-        val level = openQuietly(97) as com.bastlast.progressbar.levels.Level97
+        val level = openQuietly(97) as com.bastlast.progressbar.levels.SleepingCat
         val cat = onScreen { level.scene.toScreen(level.x, level.y - 40) }
         repeat(4) { swipe(cat, cat.first + 20 to cat.second) }
         rest(900)

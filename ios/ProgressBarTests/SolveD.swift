@@ -4,7 +4,7 @@ import XCTest
 extension SolveTests {
     /// Takes the slider of the zip to these places without letting it go.
     private func zip(_ places: [CGFloat]) {
-        let level = level as! Level78, from = level.slider
+        let level = level as! ZipFastener, from = level.slider
         drag([from] + places.map { at(level.barLeft + $0 * level.barWidth, from.y) }, in: 0.4 * Double(places.count))
     }
 
@@ -47,7 +47,7 @@ extension SolveTests {
             drag([at(eight.x, eight.y - 30), at(eight.x + 21, eight.y - 21), at(eight.x + 30, eight.y)])
             wait(0.5); press("key"); wait(1.5)
         case 93:
-            let level = l as! Level93
+            let level = l as! GreasyPattern
             // Either way round
             drag((W > 800 ? level.pattern.reversed() : level.pattern).map(level.spot), in: 1); wait(0.6)
         case 94:
@@ -79,7 +79,7 @@ extension SolveTests {
             let angle = (30 + (sideways ? 0 : degrees)) * .pi / 180, side = sideways ? degrees * .pi / 180 : 0
             return held(sin(side), sin(angle) * cos(side), cos(angle) * cos(side))
         }
-        func gleam(_ motion: Motion) -> Double { hold = motion; wait(1.5); return (level as! Level93).gleam }
+        func gleam(_ motion: Motion) -> Double { hold = motion; wait(1.5); return (level as! GreasyPattern).gleam }
         open(93)
         XCTAssertEqual(gleam(tilted(0)), 0)
         XCTAssertEqual(gleam(tilted(4)), 0, "a hand that trembles")
@@ -96,7 +96,7 @@ extension SolveTests {
         open(93)
         sensors.onMotion = nil
         var seen = 0.0
-        for _ in 0..<50 { wait(0.1); seen = max(seen, (level as! Level93).gleam) }
+        for _ in 0..<50 { wait(0.1); seen = max(seen, (level as! GreasyPattern).gleam) }
         XCTAssertGreaterThan(seen, 0.9)
     }
 
@@ -145,7 +145,7 @@ extension SolveTests {
                 XCTAssertLessThan(self.level.filled, far)
             },
             88: { for _ in 0..<60 { self.press("key"); self.wait(0.05) } },
-            93: { let level = self.level as! Level93; for _ in 0..<4 { self.drag([0, 1, 2, 5, 8].map(level.spot)); self.wait(0.5) } },
+            93: { let level = self.level as! GreasyPattern; for _ in 0..<4 { self.drag([0, 1, 2, 5, 8].map(level.spot)); self.wait(0.5) } },
             94: {
                 // Off at once, there is only a bit of light; and none is seen while the lamp is on
                 self.press("lamp"); self.wait(2)

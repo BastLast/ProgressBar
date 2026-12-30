@@ -5,11 +5,11 @@ import android.content.Intent
 import android.os.SystemClock
 import android.view.View
 import android.widget.TextView
+import com.bastlast.progressbar.levels.GameAsleep
 import com.bastlast.progressbar.levels.LEVELS
 import com.bastlast.progressbar.levels.Level
-import com.bastlast.progressbar.levels.Level1
-import com.bastlast.progressbar.levels.Level2
-import com.bastlast.progressbar.levels.Level29
+import com.bastlast.progressbar.levels.OneButton
+import com.bastlast.progressbar.levels.TwoButtons
 import com.bastlast.progressbar.levels.birth
 import com.bastlast.progressbar.levels.isPlayableOn
 import org.junit.Assert.assertEquals
@@ -57,7 +57,7 @@ class SpeedrunTest : Player() {
     }
 
     @Test fun itIsOnlyThereOnceTheGameIsFinished() {
-        reach(Level2::class.java)
+        reach(TwoButtons::class.java)
         assertFalse(open(Intent(context, MainActivity::class.java)).shows(R.id.speedrun))
         reach(null)
         open(Intent(context, MainActivity::class.java)).run {
@@ -69,42 +69,42 @@ class SpeedrunTest : Player() {
 
     @Test fun aLevelWonLeadsToTheNextAndTheClockRuns() {
         open(Intent(context, Speedrun::class.java)).press(R.id.start)
-        val level = waitFor(Level1::class.java)
+        val level = waitFor(OneButton::class.java)
         assertTrue(level.shows(R.id.clock))
         rest(1_000)
         assertTrue(Run.elapsed(context) in 900..5_000)
         val limit = SystemClock.uptimeMillis() + 10_000
         while (Run.isPlaying(context, 1) && SystemClock.uptimeMillis() < limit) tap(level.at(R.id.controls))
-        assertTrue(waitFor(Level2::class.java).shows(R.id.clock))
+        assertTrue(waitFor(TwoButtons::class.java).shows(R.id.clock))
         assertEquals(0, Run.passed(context))
     }
 
     @Test fun passingOverALevelCostsTime() {
-        startRun(Level1::class.java).passOver()
-        waitFor(Level2::class.java)
+        startRun(OneButton::class.java).passOver()
+        waitFor(TwoButtons::class.java)
         assertEquals(1, Run.passed(context))
         assertTrue(Run.elapsed(context) >= Run.PENALTY_MS)
     }
 
     @Test fun theClockWaitsForWhoLeaves() {
-        startRun(Level2::class.java)
+        startRun(TwoButtons::class.java)
         rest(500)
         open(Intent(context, MainActivity::class.java))
         val time = Run.elapsed(context)
         rest(1_000)
         assertEquals(time, Run.elapsed(context))
         // The same level from the list is not part of the run
-        assertFalse(open(Intent(context, Level2::class.java)).shows(R.id.clock))
+        assertFalse(open(Intent(context, TwoButtons::class.java)).shows(R.id.clock))
         open(Intent(context, Speedrun::class.java)).run {
             assertTrue(shows(R.id.go_on))
             press(R.id.go_on)
         }
-        assertTrue(waitFor(Level2::class.java).shows(R.id.clock))
+        assertTrue(waitFor(TwoButtons::class.java).shows(R.id.clock))
     }
 
     @Test fun theLevelWonAsleepGoesOnWithTheRun() {
-        startRun(Level29::class.java).sleep(5_500)
-        val next = LEVELS.drop(LEVELS.indexOf(Level29::class.java) + 1).first { it.isPlayableOn(context) }
+        startRun(GameAsleep::class.java).sleep(5_500)
+        val next = LEVELS.drop(LEVELS.indexOf(GameAsleep::class.java) + 1).first { it.isPlayableOn(context) }
         assertTrue(waitFor(next).shows(R.id.clock))
     }
 

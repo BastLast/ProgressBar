@@ -131,7 +131,7 @@ final class SolveTests: XCTestCase {
         case 24: (find("left") as! Key).isHighlighted = true; (find("right") as! Key).isHighlighted = true; wait(3)
         case 25: hold.spin = -3; wait(3)
         case 26:
-            let level = l as! Level26
+            let level = l as! Melody
             for _ in 0..<3 where !isWon {
                 while !level.isListening { wait(0.1) }
                 for square in level.melody { press("square\(square)"); wait(0.1) }
@@ -141,7 +141,7 @@ final class SolveTests: XCTestCase {
         case 29: wait(1); l.slept(); l.woke(after: 6)
         case 31: let field = find("frame") as! UITextField; field.text = String(repeating: "█", count: 20); field.sendActions(for: .editingChanged)
         case 32:
-            let level = l as! Level32
+            let level = l as! MinuteStrike
             level.now = { Date(timeIntervalSince1970: 1_800_000_030) }
             wait(0.2); press("key"); XCTAssertFalse(isWon)
             level.now = { Date(timeIntervalSince1970: 1_800_000_060) }
@@ -149,7 +149,7 @@ final class SolveTests: XCTestCase {
         case 33: for _ in 0..<5 { drag([at(l.whole.minX + 6, H / 2), at(l.whole.minX + 190, H / 2)]) }
         case 34: drag([at(l.barLeft + l.barWidth, l.barY), at(l.barLeft, l.barY)], in: 0.5)
         case 35:
-            let level = l as! Level35, key = find("key") as! Key
+            let level = l as! SecretSignals, key = find("key") as! Key
             for _ in 0..<3 where !isWon {
                 while !level.isListening { wait(0.1) }
                 for long in level.message { key.sendActions(for: .touchDown); wait(long ? 0.5 : 0.1); key.sendActions(for: .touchUpInside); wait(0.1) }
@@ -183,7 +183,7 @@ final class SolveTests: XCTestCase {
                 return self.held(-to.x * 0.4, to.y * 0.4, 0.8)
             }
         case 58:
-            let level = l as! Level58
+            let level = l as! WrongClock
             level.now = { Date(timeIntervalSince1970: 1_800_000_000) }
             let dial = level.middle, parts = Calendar.current.dateComponents([.hour, .minute], from: level.now())
             // The long hand, round and round until the right hour, then the right minute
@@ -225,7 +225,7 @@ final class SolveTests: XCTestCase {
                 wait(1.0 / 60)
                 if l.filled < before { x = ball.center.x }
                 before = l.filled
-                if (l as! Level72).isShut { x = min(x + 6, W); ball.move(at(x, l.barY), clock) }
+                if (l as! ShutEye).isShut { x = min(x + 6, W); ball.move(at(x, l.barY), clock) }
             }
         case 73: for _ in 0..<6 { press("left") }
         case 81:
@@ -623,7 +623,7 @@ final class SolveTests: XCTestCase {
         XCTAssertLessThan(level.filled, 100)
         game.pressedOnIcon()
         pass()
-        XCTAssertEqual((level as? Level83)?.filled, 100)
+        XCTAssertEqual((level as? AppShortcut)?.filled, 100)
         open(1)
         game.progress.win(83)
         game.pressedOnIcon()
