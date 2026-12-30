@@ -9,8 +9,8 @@ import pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PLAY = ROOT / "store"
-# On TestFlight since before the workflows sent the versions and tagged them
-BY_HAND = {"ios-v1.0.0-11"}
+# On TestFlight already, sent by hand
+BY_HAND = {"ios-v1.0.0-11", "ios-v2.4.0-15"}
 
 
 def fail(*why):
