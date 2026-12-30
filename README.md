@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://play.google.com/store/apps/details?id=com.bastlast.progressbar"><b>Google Play</b></a> ·
-  <b>App Store</b> (soon) ·
+  <a href="https://apps.apple.com/app/id6853058383"><b>App Store</b></a> ·
   <a href="https://progressbar.bastlast.com"><b>progressbar.bastlast.com</b></a>
 </p>
 
@@ -79,7 +79,7 @@ Every push runs all of it on GitHub ([CI](.github/workflows/ci.yml)): the 234 te
 ## Release
 
 1. The version, the same for both games: `versionName` in `app/build.gradle` and `MARKETING_VERSION` in the Xcode project. Each has its own build number, `versionCode` and `CURRENT_PROJECT_VERSION`, which goes up every time.
-2. What is new: `CHANGELOG.md`, which TestFlight and GitHub show, and `store/*/nouveautes.txt` for Google Play. `python3 scripts/release.py check` tells what is missing. Then `python3 store/fdroid/make.py` carries it over to F-Droid, which builds the game by itself from each tag `v*`.
+2. What is new: `CHANGELOG.md`, which TestFlight and GitHub show, `store/*/nouveautes.txt` for Google Play and `store/appstore/*/whatsnew.txt` for the App Store. `python3 scripts/release.py check` tells what is missing. Then `python3 store/fdroid/make.py` carries it over to F-Droid, which builds the game by itself from each tag `v*`.
 3. Merge into `master`. Once the CI is green, the version that has no tag yet waits for an approval on GitHub, then goes to its store, and gets its tag and [its release](https://github.com/BastLast/ProgressBar/releases) ([how](.github/workflows/release.yml)).
 
 | New | Goes to | Tag |

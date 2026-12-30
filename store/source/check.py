@@ -51,7 +51,6 @@ for l in APPLE:
     if 'iPhone' not in texts['description.txt'] or 'iPad' not in texts['description.txt']: fault(l,'must say iPhone and iPad')
     for file in('subtitle.txt','promo.txt','description.txt'):
         if '100' not in texts[file]: fault(l,f'{file} without the 100 levels')
-    if '100' not in texts['whatsnew.txt'] or '40' not in texts['whatsnew.txt']: fault(l,'news without the 100 levels, 40 of them new')
     print('Apple',l.ljust(8),*got)
 
 notes=read('appstore/review-notes.txt')

@@ -136,6 +136,6 @@ The first version on Google Play.
 
 # iPhone
 
-## iPhone 1.0.0 (not out yet)
+## iPhone 1.0.0 (2026-12-30)
 
 The first version for the App Store: the 100 levels, the speedrun, sounds, three looks and 14 languages.
