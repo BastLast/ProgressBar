@@ -73,8 +73,8 @@
 "hint_46_2" = "Kołysz telefonem bardzo delikatnie, z boku na bok.";
 "hint_47_1" = "Zwróć uwagę też na sąsiadów.";
 "hint_47_2" = "Dotknij pola, które pulsuje.";
-"hint_48_1" = "Coś jest pod spodem.";
-"hint_48_2" = "Zdrapuj palcem, od końca do końca.";
+"hint_48_1" = "Zobacz, gdzie spadają okruchy.";
+"hint_48_2" = "Zdrapuj nad paskiem, żeby wpadały do środka.";
 "hint_49_1" = "Niezbyt mocne to hasło.";
 "hint_49_2" = "Dłuższe, z literami, cyframi i znakami.";
 "hint_4_1" = "Przesuń palcem w prawo.";
@@ -223,7 +223,7 @@
 "scene45" = "Siedem klawiszy pianina; fala przebiega po nich od lewej do prawej";
 "scene46" = "Liczba ma senne oczy, a pod nią powoli kołysze się kołyska";
 "scene47" = "Pasek składa się z pięciu pól: trzy środkowe są pełne, dwa skrajne są puste";
-"scene48" = "Warstwa zakrywa wszystko; w zdrapanym rogu widać koniec paska";
+"scene48" = "Warstwa do zdrapania zakrywa wszystko; w zdrapanym rogu widać koniec pustego paska, otwartego od góry";
 "scene49" = "Kłódka i pole do wpisania hasła";
 "scene50" = "Klepsydra z całym piaskiem na dole";
 "scene51" = "Nie ma paska, tylko dwie kropki tam, gdzie powinien się zaczynać i kończyć; pierwsza pulsuje";

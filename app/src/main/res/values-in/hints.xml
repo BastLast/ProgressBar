@@ -122,8 +122,8 @@
         <item>Sentuh kotak yang berdenyut.</item>
     </string-array>
     <string-array name="hints_48">
-        <item>Ada sesuatu di bawahnya.</item>
-        <item>Gosok dengan jari, dari ujung ke ujung.</item>
+        <item>Perhatikan ke mana remahnya jatuh.</item>
+        <item>Gosok di atas bar, supaya remahnya jatuh ke dalamnya.</item>
     </string-array>
     <string-array name="hints_49">
         <item>Kurang kuat, nih.</item>

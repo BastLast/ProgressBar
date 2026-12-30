@@ -73,8 +73,8 @@
 "hint_46_2" = "Ayunkan ponsel pelan-pelan, dari satu sisi ke sisi lain.";
 "hint_47_1" = "Perhatikan juga tetangganya.";
 "hint_47_2" = "Sentuh kotak yang berdenyut.";
-"hint_48_1" = "Ada sesuatu di bawahnya.";
-"hint_48_2" = "Gosok dengan jari, dari ujung ke ujung.";
+"hint_48_1" = "Perhatikan ke mana remahnya jatuh.";
+"hint_48_2" = "Gosok di atas bar, supaya remahnya jatuh ke dalamnya.";
 "hint_49_1" = "Kurang kuat, nih.";
 "hint_49_2" = "Lebih panjang, dengan huruf, angka, dan simbol.";
 "hint_4_1" = "Geser jarimu ke kanan.";
@@ -223,7 +223,7 @@
 "scene45" = "Tujuh tuts piano; sebuah gelombang melewatinya dari kiri ke kanan";
 "scene46" = "Angka bermata mengantuk, di atas buaian yang berayun pelan";
 "scene47" = "Bar terdiri dari lima kotak: tiga di tengah penuh, dua di ujung kosong";
-"scene48" = "Sebuah lapisan menutupi semuanya; satu sudut yang tergores memperlihatkan ujung sebuah bar";
+"scene48" = "Lapisan yang bisa digosok menutupi semuanya; satu sudut yang tergores memperlihatkan ujung bar kosong yang terbuka di atas";
 "scene49" = "Gembok, dan kolom untuk menulis kata sandi";
 "scene50" = "Jam pasir dengan semua pasirnya di bawah";
 "scene51" = "Tidak ada bar, hanya dua titik di tempat bar seharusnya mulai dan berakhir; yang pertama berdenyut";

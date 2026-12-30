@@ -73,8 +73,8 @@
 "hint_46_2" = "Mece el teléfono muy despacio, de un lado a otro.";
 "hint_47_1" = "Fíjate también en sus vecinas.";
 "hint_47_2" = "Toca la casilla que late.";
-"hint_48_1" = "Hay algo ahí debajo.";
-"hint_48_2" = "Rasca con el dedo, de un extremo al otro.";
+"hint_48_1" = "Fíjate en dónde caen las migas.";
+"hint_48_2" = "Rasca por encima de la barra, para que caigan dentro.";
 "hint_49_1" = "No es muy segura, que digamos.";
 "hint_49_2" = "Más larga, con letras, cifras y signos.";
 "hint_4_1" = "Desliza el dedo hacia la derecha.";
@@ -223,7 +223,7 @@
 "scene45" = "Siete teclas de piano; una ola las recorre de izquierda a derecha";
 "scene46" = "El número tiene los ojos medio cerrados, sobre una cuna que se mece despacio";
 "scene47" = "La barra está hecha de cinco casillas: las tres del medio están llenas, las dos de los extremos están vacías";
-"scene48" = "Una capa lo cubre todo; una esquina rascada deja ver el extremo de una barra";
+"scene48" = "Una capa para rascar lo cubre todo; una esquina rascada deja ver el extremo de una barra vacía, abierta por arriba";
 "scene49" = "Un candado, y un campo donde escribir una contraseña";
 "scene50" = "Un reloj de arena con toda la arena abajo";
 "scene51" = "No hay barra, solo dos puntos donde debería empezar y acabar; el primero late";

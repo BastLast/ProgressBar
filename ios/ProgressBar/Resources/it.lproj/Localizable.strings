@@ -73,8 +73,8 @@
 "hint_46_2" = "Culla il telefono piano piano, da un lato all’altro.";
 "hint_47_1" = "Guarda anche le sue vicine.";
 "hint_47_2" = "Tocca la casella che pulsa.";
-"hint_48_1" = "C’è qualcosa lì sotto.";
-"hint_48_2" = "Gratta con il dito, da un’estremità all’altra.";
+"hint_48_1" = "Guarda dove cadono le briciole.";
+"hint_48_2" = "Gratta sopra la barra, così ci cadono dentro.";
 "hint_49_1" = "Non è molto sicura.";
 "hint_49_2" = "Più lunga, con lettere, cifre e simboli.";
 "hint_4_1" = "Fai scorrere il dito verso destra.";
@@ -223,7 +223,7 @@
 "scene45" = "Sette tasti di pianoforte; un’onda li percorre da sinistra a destra";
 "scene46" = "Il numero ha gli occhi assonnati, sopra una culla che dondola piano";
 "scene47" = "La barra è fatta di cinque caselle: le tre al centro sono piene, le due alle estremità sono vuote";
-"scene48" = "Uno strato copre tutto; un angolo grattato lascia vedere l’estremità di una barra";
+"scene48" = "Uno strato da grattare copre tutto; un angolo grattato lascia vedere l’estremità di una barra vuota, aperta in alto";
 "scene49" = "Un lucchetto, e un campo dove scrivere una password";
 "scene50" = "Una clessidra con tutta la sabbia in basso";
 "scene51" = "Nessuna barra, solo due punti dove dovrebbe iniziare e finire; il primo pulsa";

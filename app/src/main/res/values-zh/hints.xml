@@ -122,8 +122,8 @@
         <item>点那个正在跳动的格子。</item>
     </string-array>
     <string-array name="hints_48">
-        <item>下面藏着东西。</item>
-        <item>用手指从一头刮到另一头。</item>
+        <item>看看碎屑掉到哪里去了。</item>
+        <item>刮进度条上方的涂层，让碎屑掉进去。</item>
     </string-array>
     <string-array name="hints_49">
         <item>这可不太安全。</item>

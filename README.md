@@ -72,7 +72,7 @@ On its very first launch, Android covers the game with a “Full screen” bubbl
 
 For the iPhone game, open `ios/ProgressBar.xcodeproj` in Xcode.
 
-Every push runs all of it on GitHub ([CI](.github/workflows/ci.yml)): the 232 tests of Android on four emulators, the levels with sensors, the tests of the iPhone, the texts, the listings, and the builds players get.
+Every push runs all of it on GitHub ([CI](.github/workflows/ci.yml)): the 234 tests of Android on four emulators, the levels with sensors, the tests of the iPhone, the texts, the listings, and the builds players get.
 
 ## Release
 

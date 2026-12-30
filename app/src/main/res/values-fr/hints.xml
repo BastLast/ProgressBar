@@ -122,8 +122,8 @@
         <item>Touchez la case qui bat.</item>
     </string-array>
     <string-array name="hints_48">
-        <item>Il y a quelque chose là-dessous.</item>
-        <item>Grattez avec le doigt, d\'un bout à l\'autre.</item>
+        <item>Regardez où tombent les miettes.</item>
+        <item>Grattez au-dessus de la barre, pour qu\'elles tombent dedans.</item>
     </string-array>
     <string-array name="hints_49">
         <item>Pas très solide, tout ça.</item>

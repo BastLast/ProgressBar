@@ -122,8 +122,8 @@
         <item>Dotknij pola, które pulsuje.</item>
     </string-array>
     <string-array name="hints_48">
-        <item>Coś jest pod spodem.</item>
-        <item>Zdrapuj palcem, od końca do końca.</item>
+        <item>Zobacz, gdzie spadają okruchy.</item>
+        <item>Zdrapuj nad paskiem, żeby wpadały do środka.</item>
     </string-array>
     <string-array name="hints_49">
         <item>Niezbyt mocne to hasło.</item>
