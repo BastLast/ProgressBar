@@ -51,7 +51,7 @@
         <item>두 손이 필요해요.</item>
         <item>탁자에 놓고 한 바퀴 완전히 돌리세요.</item>
         <item>잘 보고 따라 하세요.</item>
-        <item>반대편에서 보면 이 숫자는 똑바로예요.</item>
+        <item /> <!-- The 27th has two, in hints.xml -->
         <item>완전히 평평하게 놓으세요.</item>
         <item>잠깐 재워 주세요. 화면을 끄세요.</item>
         <item />

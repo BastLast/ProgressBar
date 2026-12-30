@@ -51,7 +51,7 @@
         <item>両手が必要です。</item>
         <item>机に置いて、ぐるりと1回転。</item>
         <item>よく見て、まねして。</item>
-        <item>反対側から見ると、この数字は正しい向き。</item>
+        <item /> <!-- The 27th has two, in hints.xml -->
         <item>完全に水平に置いて。</item>
         <item>少し眠らせて。画面を消してみよう。</item>
         <item />

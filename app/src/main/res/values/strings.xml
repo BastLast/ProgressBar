@@ -51,7 +51,7 @@
         <item>You need both hands.</item>
         <item>Lay it on the table and spin it all the way round.</item>
         <item>Watch, then repeat.</item>
-        <item>Seen from the other side, this number reads right.</item>
+        <item /> <!-- The 27th has two, in hints.xml -->
         <item>Lay it perfectly flat.</item>
         <item>Let it sleep for a while: turn the screen off.</item>
         <item /> <!-- The 30th has two, in hints.xml -->

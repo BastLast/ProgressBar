@@ -51,7 +51,7 @@
         <item>Du brauchst beide Hände.</item>
         <item>Leg es auf den Tisch und dreh es einmal ganz herum.</item>
         <item>Zuschauen, dann wiederholen.</item>
-        <item>Von der anderen Seite gesehen ist diese Zahl richtig herum.</item>
+        <item /> <!-- The 27th has two, in hints.xml -->
         <item>Leg es ganz flach hin.</item>
         <item>Lass es ein wenig schlafen: Schalte den Bildschirm aus.</item>
         <item />

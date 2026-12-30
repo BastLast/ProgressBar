@@ -51,7 +51,7 @@
         <item>Butuh dua tangan.</item>
         <item>Letakkan di meja dan putar satu putaran penuh.</item>
         <item>Perhatikan, lalu ulangi.</item>
-        <item>Dilihat dari sisi lain, angka ini terbaca benar.</item>
+        <item /> <!-- The 27th has two, in hints.xml -->
         <item>Letakkan benar-benar datar.</item>
         <item>Biarkan dia tidur sebentar: matikan layar.</item>
         <item />

@@ -51,7 +51,7 @@
         <item>Il faut deux mains.</item>
         <item>Posez-le sur la table et faites-lui faire un tour.</item>
         <item>Regardez, puis répétez.</item>
-        <item>Vu de l\'autre côté, ce nombre est à l\'endroit.</item>
+        <item /> <!-- The 27th has two, in hints.xml -->
         <item>Posez-le bien à plat.</item>
         <item>Laissez-le dormir un peu : éteignez l\'écran.</item>
         <item />

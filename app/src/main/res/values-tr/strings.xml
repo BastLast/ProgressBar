@@ -51,7 +51,7 @@
         <item>İki elini de kullanmalısın.</item>
         <item>Masaya koy ve tam bir tur döndür.</item>
         <item>İzle, sonra tekrarla.</item>
-        <item>Öbür taraftan bakınca bu sayı düz.</item>
+        <item /> <!-- The 27th has two, in hints.xml -->
         <item>Tamamen düz bir yere koy.</item>
         <item>Biraz uyusun: ekranı kapat.</item>
         <item />

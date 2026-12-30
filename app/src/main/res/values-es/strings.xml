@@ -51,7 +51,7 @@
         <item>Hacen falta las dos manos.</item>
         <item>Déjalo en la mesa y dale una vuelta entera.</item>
         <item>Mira y luego repite.</item>
-        <item>Visto desde el otro lado, este número está al derecho.</item>
+        <item /> <!-- The 27th has two, in hints.xml -->
         <item>Déjalo completamente plano.</item>
         <item>Déjalo dormir un poco: apaga la pantalla.</item>
         <item />

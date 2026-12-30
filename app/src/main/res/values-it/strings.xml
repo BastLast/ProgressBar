@@ -51,7 +51,7 @@
         <item>Servono due mani.</item>
         <item>Appoggialo sul tavolo e fagli fare un giro completo.</item>
         <item>Guarda, poi ripeti.</item>
-        <item>Visto dall’altro lato, questo numero è dritto.</item>
+        <item /> <!-- The 27th has two, in hints.xml -->
         <item>Mettilo perfettamente in piano.</item>
         <item>Lascialo dormire un po’: spegni lo schermo.</item>
         <item />

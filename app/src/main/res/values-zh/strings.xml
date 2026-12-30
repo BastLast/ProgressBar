@@ -51,7 +51,7 @@
         <item>需要两只手。</item>
         <item>把它放在桌上，转一整圈。</item>
         <item>先看，再重复。</item>
-        <item>从另一面看，这个数字是正的。</item>
+        <item /> <!-- The 27th has two, in hints.xml -->
         <item>把它放得完全水平。</item>
         <item>让它睡一会儿：关掉屏幕。</item>
         <item />

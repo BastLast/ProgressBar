@@ -51,7 +51,7 @@
         <item>Je hebt twee handen nodig.</item>
         <item>Leg hem op tafel en draai hem helemaal rond.</item>
         <item>Kijk en doe het dan na.</item>
-        <item>Van de andere kant gezien staat dit getal goed.</item>
+        <item /> <!-- The 27th has two, in hints.xml -->
         <item>Leg hem perfect plat.</item>
         <item>Laat hem even slapen: zet het scherm uit.</item>
         <item />

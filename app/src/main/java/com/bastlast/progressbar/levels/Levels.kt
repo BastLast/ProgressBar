@@ -17,26 +17,26 @@ import com.bastlast.progressbar.R
  * be the 95th, which lacks its own 5 to reach 100, 50 is halfway, 99 and 100 are the last two.
  */
 val LEVELS: List<Class<out Level>> = listOf(
-    Level1::class.java, Level2::class.java, Level3::class.java, Level4::class.java, Level5::class.java,
-    Level6::class.java, Level7::class.java, Level8::class.java, Level9::class.java, Level10::class.java,
-    Level18::class.java, Level19::class.java, Level37::class.java, Level17::class.java, Level11::class.java,
-    Level13::class.java, Level12::class.java, Level16::class.java, Level20::class.java, Level90::class.java,
-    Level23::class.java, Level15::class.java, Level34::class.java, Level24::class.java, Level26::class.java,
-    Level28::class.java, Level22::class.java, Level14::class.java, Level74::class.java, Level45::class.java,
-    Level42::class.java, Level21::class.java, Level70::class.java, Level53::class.java, Level31::class.java,
-    Level62::class.java, Level27::class.java, Level57::class.java, Level33::class.java, Level41::class.java,
-    Level91::class.java, Level25::class.java, Level56::class.java, Level63::class.java, Level47::class.java,
-    Level30::class.java, Level44::class.java, Level32::class.java, Level81::class.java, Level50::class.java,
-    Level29::class.java, Level59::class.java, Level46::class.java, Level52::class.java, Level39::class.java,
-    Level54::class.java, Level43::class.java, Level68::class.java, Level38::class.java, Level58::class.java,
-    Level79::class.java, Level36::class.java, Level40::class.java, Level35::class.java, Level65::class.java,
-    Level85::class.java, Level92::class.java, Level49::class.java, Level64::class.java, Level66::class.java,
-    Level75::class.java, Level55::class.java, Level80::class.java, Level78::class.java, Level97::class.java,
-    Level69::class.java, Level61::class.java, Level73::class.java, Level96::class.java, Level60::class.java,
-    Level72::class.java, Level88::class.java, Level48::class.java, Level83::class.java, Level67::class.java,
-    Level84::class.java, Level89::class.java, Level51::class.java, Level94::class.java, Level77::class.java,
-    Level76::class.java, Level86::class.java, Level98::class.java, Level82::class.java, Level71::class.java,
-    Level95::class.java, Level93::class.java, Level87::class.java, Level99::class.java, Level100::class.java
+    Level1::class.java, Level2::class.java, Level3::class.java, Level4::class.java, Level5::class.java, // 1 to 5
+    Level6::class.java, Level7::class.java, Level8::class.java, Level9::class.java, Level10::class.java, // 6 to 10
+    Level18::class.java, Level19::class.java, Level37::class.java, Level17::class.java, Level11::class.java, // 11 to 15
+    Level13::class.java, Level12::class.java, Level16::class.java, Level20::class.java, Level90::class.java, // 16 to 20
+    Level23::class.java, Level15::class.java, Level34::class.java, Level24::class.java, Level26::class.java, // 21 to 25
+    Level28::class.java, Level22::class.java, Level14::class.java, Level74::class.java, Level45::class.java, // 26 to 30
+    Level42::class.java, Level21::class.java, Level70::class.java, Level53::class.java, Level31::class.java, // 31 to 35
+    Level62::class.java, Level27::class.java, Level57::class.java, Level33::class.java, Level41::class.java, // 36 to 40
+    Level91::class.java, Level25::class.java, Level56::class.java, Level63::class.java, Level47::class.java, // 41 to 45
+    Level30::class.java, Level44::class.java, Level32::class.java, Level81::class.java, Level50::class.java, // 46 to 50
+    Level29::class.java, Level59::class.java, Level46::class.java, Level52::class.java, Level39::class.java, // 51 to 55
+    Level54::class.java, Level43::class.java, Level68::class.java, Level38::class.java, Level58::class.java, // 56 to 60
+    Level79::class.java, Level36::class.java, Level40::class.java, Level35::class.java, Level65::class.java, // 61 to 65
+    Level85::class.java, Level92::class.java, Level49::class.java, Level64::class.java, Level66::class.java, // 66 to 70
+    Level75::class.java, Level55::class.java, Level80::class.java, Level78::class.java, Level97::class.java, // 71 to 75
+    Level69::class.java, Level61::class.java, Level73::class.java, Level96::class.java, Level60::class.java, // 76 to 80
+    Level72::class.java, Level88::class.java, Level48::class.java, Level83::class.java, Level67::class.java, // 81 to 85
+    Level84::class.java, Level89::class.java, Level51::class.java, Level94::class.java, Level77::class.java, // 86 to 90
+    Level76::class.java, Level86::class.java, Level98::class.java, Level82::class.java, Level71::class.java, // 91 to 95
+    Level95::class.java, Level93::class.java, Level87::class.java, Level99::class.java, Level100::class.java // 96 to 100
 )
 
 /** The number a level was born with, that of its class. */

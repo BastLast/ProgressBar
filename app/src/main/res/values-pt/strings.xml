@@ -51,7 +51,7 @@
         <item>É preciso usar as duas mãos.</item>
         <item>Deixe-o na mesa e gire uma volta completa.</item>
         <item>Observe e depois repita.</item>
-        <item>Visto do outro lado, este número está certo.</item>
+        <item /> <!-- The 27th has two, in hints.xml -->
         <item>Deixe-o perfeitamente plano.</item>
         <item>Deixe-o dormir um pouco: apague a tela.</item>
         <item />

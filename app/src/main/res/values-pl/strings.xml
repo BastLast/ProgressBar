@@ -51,7 +51,7 @@
         <item>Potrzebne są obie ręce.</item>
         <item>Połóż go na stole i obróć o pełny obrót.</item>
         <item>Patrz, a potem powtórz.</item>
-        <item>Z drugiej strony ta liczba wygląda normalnie.</item>
+        <item /> <!-- The 27th has two, in hints.xml -->
         <item>Połóż go idealnie płasko.</item>
         <item>Daj mu chwilę pospać: wyłącz ekran.</item>
         <item />
