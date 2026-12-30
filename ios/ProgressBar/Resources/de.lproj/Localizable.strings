@@ -181,9 +181,9 @@
 "hint_99_1" = "Er hängt. Das kennst du von anderswo.";
 "hint_99_2" = "Schon mal probiert, rauszugehen und wiederzukommen?";
 "hint_9_1" = "Fang ihn.";
-"hint_sure" = "Ein Tipp? Schon?\nDer Balken ist ein wenig enttäuscht.";
-"hint_sure_again" = "Noch einer?\nDer hier ist fast die Lösung. Der Balken verrät es niemandem.";
-"hint_yes" = "Na gut, sag schon";
+"hint_sure" = "Einen Tipp anzeigen?";
+"hint_sure_again" = "Noch einen Tipp anzeigen?\nDer hier ist fast die Lösung.";
+"hint_yes" = "Tipp anzeigen";
 "keep_searching" = "Ich suche weiter";
 "level83_shortcut" = "100 %";
 "levels" = "Level";

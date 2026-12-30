@@ -181,9 +181,9 @@
 "hint_99_1" = "Stuck. You have seen that happen elsewhere.";
 "hint_99_2" = "Have you tried leaving and coming back?";
 "hint_9_1" = "Catch it.";
-"hint_sure" = "A hint? Already?\nThe bar is a little disappointed.";
-"hint_sure_again" = "Another one?\nThis one is nearly the answer. The bar will not tell anyone.";
-"hint_yes" = "Go on, then";
+"hint_sure" = "Show a hint?";
+"hint_sure_again" = "Show another hint?\nThis one is nearly the answer.";
+"hint_yes" = "Show it";
 "keep_searching" = "Keep looking";
 "level83_shortcut" = "100%";
 "levels" = "Levels";

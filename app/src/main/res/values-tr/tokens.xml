@@ -15,8 +15,8 @@
     <string name="start_over_title">Her şeyi alt üst ettik</string>
     <string name="start_over">Her yerde yeni bölümler var, eskiler de o kadar değişti ki ilerlemenin bir anlamı kalmadı. Herkes baştan başlıyor!\n\nGönlünü almak için, bir bölüm atlaman için bir jeton daha.</string>
     <string name="start_over_go">Haydi</string>
-    <string name="hint_sure">İpucu mu? Şimdiden mi?\nÇubuk biraz hayal kırıklığına uğradı.</string>
-    <string name="hint_sure_again">Bir tane daha mı?\nBu neredeyse cevap. Çubuk kimseye söylemez.</string>
-    <string name="hint_yes">Peki, söyle</string>
+    <string name="hint_sure">Bir ipucu gösterilsin mi?</string>
+    <string name="hint_sure_again">Bir ipucu daha gösterilsin mi?\nBu neredeyse cevap.</string>
+    <string name="hint_yes">İpucunu göster</string>
     <string name="code_crownicles">Ah evet, harika oyun!</string>
 </resources>

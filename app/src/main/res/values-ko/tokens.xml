@@ -15,8 +15,8 @@
     <string name="start_over_title">전부 뒤섞었어요</string>
     <string name="start_over">새 레벨이 가득하고, 예전 레벨도 많이 바뀌어서 지금까지의 진행이 의미가 없어졌어요. 모두 처음부터 다시 시작해요!\n\n미안한 마음에, 레벨을 건너뛸 토큰을 하나 더 드려요.</string>
     <string name="start_over_go">시작하기</string>
-    <string name="hint_sure">힌트요? 벌써요?\n막대가 조금 실망했어요.</string>
-    <string name="hint_sure_again">하나 더요?\n이건 거의 정답이에요. 막대는 아무에게도 말하지 않을게요.</string>
-    <string name="hint_yes">그래도 알려 줘요</string>
+    <string name="hint_sure">힌트를 볼까요?</string>
+    <string name="hint_sure_again">힌트를 하나 더 볼까요?\n이건 거의 정답이에요.</string>
+    <string name="hint_yes">힌트 보기</string>
     <string name="code_crownicles">오, 그거 진짜 재밌는 게임이죠!</string>
 </resources>

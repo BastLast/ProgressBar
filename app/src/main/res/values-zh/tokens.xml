@@ -15,8 +15,8 @@
     <string name="start_over_title">我们把一切都打乱了</string>
     <string name="start_over">到处都是新关卡，旧关卡也大变样，原来的进度已经没有意义了。大家一起从头开始！\n\n作为补偿，再送你一枚可以跳过关卡的代币。</string>
     <string name="start_over_go">出发</string>
-    <string name="hint_sure">要提示？这么快？\n进度条有点失望。</string>
-    <string name="hint_sure_again">还要一条？\n这条几乎就是答案了。进度条不会告诉别人的。</string>
-    <string name="hint_yes">好吧，告诉我</string>
+    <string name="hint_sure">要看提示吗？</string>
+    <string name="hint_sure_again">要再看一条提示吗？\n这条几乎就是答案了。</string>
+    <string name="hint_yes">查看提示</string>
     <string name="code_crownicles">哦对，那游戏超棒！</string>
 </resources>

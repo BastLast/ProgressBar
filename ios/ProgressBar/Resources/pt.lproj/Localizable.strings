@@ -181,9 +181,9 @@
 "hint_99_1" = "Travada. Você já viu isso em outros lugares.";
 "hint_99_2" = "Já tentou sair e voltar?";
 "hint_9_1" = "Pegue-o.";
-"hint_sure" = "Uma dica? Já?\nA barra está um pouco decepcionada.";
-"hint_sure_again" = "Mais uma?\nEsta é quase a resposta. A barra não vai contar para ninguém.";
-"hint_yes" = "Vai, pode falar";
+"hint_sure" = "Ver uma dica?";
+"hint_sure_again" = "Ver outra dica?\nEsta é quase a resposta.";
+"hint_yes" = "Ver a dica";
 "keep_searching" = "Vou continuar";
 "level83_shortcut" = "100%";
 "levels" = "Níveis";

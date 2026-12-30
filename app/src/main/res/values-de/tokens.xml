@@ -15,8 +15,8 @@
     <string name="start_over_title">Alles durchgeschüttelt</string>
     <string name="start_over">Überall neue Level, und die alten so umgebaut, dass dein Fortschritt nichts mehr bedeutet hat. Alle fangen von vorne an!\n\nZur Entschädigung gibt es eine Marke mehr, um ein Level zu überspringen.</string>
     <string name="start_over_go">Los geht’s</string>
-    <string name="hint_sure">Ein Tipp? Schon?\nDer Balken ist ein wenig enttäuscht.</string>
-    <string name="hint_sure_again">Noch einer?\nDer hier ist fast die Lösung. Der Balken verrät es niemandem.</string>
-    <string name="hint_yes">Na gut, sag schon</string>
+    <string name="hint_sure">Einen Tipp anzeigen?</string>
+    <string name="hint_sure_again">Noch einen Tipp anzeigen?\nDer hier ist fast die Lösung.</string>
+    <string name="hint_yes">Tipp anzeigen</string>
     <string name="code_crownicles">Oh ja, super Spiel!</string>
 </resources>

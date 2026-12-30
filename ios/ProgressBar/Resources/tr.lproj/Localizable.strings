@@ -181,9 +181,9 @@
 "hint_99_1" = "Takıldı. Bu başka yerde de başına geldi.";
 "hint_99_2" = "Çıkıp geri gelmeyi denedin mi?";
 "hint_9_1" = "Yakala onu.";
-"hint_sure" = "İpucu mu? Şimdiden mi?\nÇubuk biraz hayal kırıklığına uğradı.";
-"hint_sure_again" = "Bir tane daha mı?\nBu neredeyse cevap. Çubuk kimseye söylemez.";
-"hint_yes" = "Peki, söyle";
+"hint_sure" = "Bir ipucu gösterilsin mi?";
+"hint_sure_again" = "Bir ipucu daha gösterilsin mi?\nBu neredeyse cevap.";
+"hint_yes" = "İpucunu göster";
 "keep_searching" = "Aramaya devam";
 "level83_shortcut" = "%100";
 "levels" = "Bölümler";

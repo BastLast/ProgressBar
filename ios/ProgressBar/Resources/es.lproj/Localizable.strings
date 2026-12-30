@@ -181,9 +181,9 @@
 "hint_99_1" = "Atascada. Ya te ha pasado en otros sitios.";
 "hint_99_2" = "¿Has probado a salir y volver a entrar?";
 "hint_9_1" = "Atrápalo.";
-"hint_sure" = "¿Una pista? ¿Ya?\nLa barra está un poco decepcionada.";
-"hint_sure_again" = "¿Otra?\nEsta es casi la respuesta. La barra no se lo dirá a nadie.";
-"hint_yes" = "Venga, dímela";
+"hint_sure" = "¿Ver una pista?";
+"hint_sure_again" = "¿Ver otra pista?\nEsta es casi la respuesta.";
+"hint_yes" = "Ver la pista";
 "keep_searching" = "Sigo buscando";
 "level83_shortcut" = "100 %";
 "levels" = "Niveles";

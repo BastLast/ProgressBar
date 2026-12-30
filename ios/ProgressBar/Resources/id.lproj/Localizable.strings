@@ -181,9 +181,9 @@
 "hint_99_1" = "Macet. Kamu pernah mengalaminya di tempat lain.";
 "hint_99_2" = "Sudah coba keluar, lalu kembali?";
 "hint_9_1" = "Tangkap dia.";
-"hint_sure" = "Petunjuk? Sudah?\nBarnya agak kecewa.";
-"hint_sure_again" = "Satu lagi?\nYang ini hampir jawabannya. Bar tidak akan bilang siapa-siapa.";
-"hint_yes" = "Ya sudah, katakan";
+"hint_sure" = "Lihat petunjuk?";
+"hint_sure_again" = "Lihat petunjuk lain?\nYang ini hampir jawabannya.";
+"hint_yes" = "Lihat petunjuk";
 "keep_searching" = "Cari lagi";
 "level83_shortcut" = "100%";
 "levels" = "Level";

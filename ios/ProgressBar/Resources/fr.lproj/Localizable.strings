@@ -181,9 +181,9 @@
 "hint_99_1" = "Bloquée. Cela vous est déjà arrivé ailleurs.";
 "hint_99_2" = "Avez-vous essayé de quitter, puis de revenir ?";
 "hint_9_1" = "Attrapez-le.";
-"hint_sure" = "Un indice ? Déjà ?\nLa barre est un peu déçue.";
-"hint_sure_again" = "Encore un ?\nCelui-ci donne presque la réponse. La barre n’en dira rien à personne.";
-"hint_yes" = "Tant pis, dites";
+"hint_sure" = "Voir un indice ?";
+"hint_sure_again" = "Voir un autre indice ?\nCelui-ci donne presque la réponse.";
+"hint_yes" = "Voir l’indice";
 "keep_searching" = "Je cherche encore";
 "level83_shortcut" = "100 %";
 "levels" = "Niveaux";

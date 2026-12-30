@@ -181,9 +181,9 @@
 "hint_99_1" = "Bloccata. Ti è già successo altrove.";
 "hint_99_2" = "Hai provato a uscire e poi rientrare?";
 "hint_9_1" = "Prendilo.";
-"hint_sure" = "Un indizio? Di già?\nLa barra è un po’ delusa.";
-"hint_sure_again" = "Un altro?\nQuesto è quasi la risposta. La barra non lo dirà a nessuno.";
-"hint_yes" = "E va bene, dimmi";
+"hint_sure" = "Vedere un indizio?";
+"hint_sure_again" = "Vedere un altro indizio?\nQuesto è quasi la risposta.";
+"hint_yes" = "Vedi l’indizio";
 "keep_searching" = "Continuo a cercare";
 "level83_shortcut" = "100%";
 "levels" = "Livelli";
