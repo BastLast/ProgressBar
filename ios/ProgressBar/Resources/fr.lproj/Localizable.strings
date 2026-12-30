@@ -158,8 +158,8 @@
 "hint_87_2" = "Tirez la barre vers le bas jusqu'à remplir l'écran.";
 "hint_88_1" = "À ce rythme-là, vous y serez demain.";
 "hint_88_2" = "Couchez le 8 sur le côté, puis appuyez.";
-"hint_89_1" = "Écoutez avec les mains.";
-"hint_89_2" = "Tournez le téléphone comme un volant. Au déclic, changez de sens.";
+"hint_89_1" = "Sentez avec les mains.";
+"hint_89_2" = "Tournez doucement le téléphone comme un volant, et arrêtez-vous là où il vibre le plus.";
 "hint_8_1" = "Le bout du curseur n'est pas le bon endroit.";
 "hint_90_1" = "Ça ne passe pas par là. Et par l’autre côté ?";
 "hint_90_2" = "Glissez vers la gauche.";
@@ -260,7 +260,7 @@
 "scene86" = "Une tirelire cochon sous la barre, une pièce à moitié sortie de la fente de son dos";
 "scene87" = "Une barre pleine, toute fine, qui gonfle par moments";
 "scene88" = "Un compteur qui va jusqu'à un million, et un bouton : plus 8. Le 8 penche par moments";
-"scene89" = "Un coffre-fort et son cadran ; une flèche montre dans quel sens tourner";
+"scene89" = "Un coffre-fort ; son cadran ressemble à un volant, et trois verrous tiennent la porte";
 "scene90" = "Une bille dans une glissière ouverte aux deux bouts, et un mur entre elle et un anneau";
 "scene91" = "Un lacet noué";
 "scene92" = "La barre se remplit régulièrement, puis passe derrière un mur qui cache sa seconde moitié";

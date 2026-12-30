@@ -16,13 +16,6 @@ hold() {
 	now=$1
 	sensor acceleration "$(awk -v a="$1" -v back="${2:-1}" 'BEGIN { a *= atan2(0, -1) / 180; printf "%.2f:%.2f:2", back * 9.6 * cos(a), back * 9.6 * sin(a) }')"
 }
-# Turns it from where it is, by steps small enough for a hand
-turn() {
-	local to=$1 way=3
-	[ "$to" -lt "$now" ] && way=-3
-	while [ $(((to - now) * way)) -gt 0 ]; do hold $((now + way)) "$side"; sleep 0.03; done
-	sleep 0.6
-}
 # try <won or nothing> <what is tried> <moves>
 try() {
 	local expected=$1 name=$2 got=nothing
@@ -39,22 +32,39 @@ try() {
 	if [ $got = "$expected" ]; then echo "level 89, $name: $got, as expected"; else echo "level 89, $name: $got INSTEAD OF $expected"; failed=1; fi
 }
 
-wheel() { turn 51; turn -42; turn 42; }
-one_way() { turn 57; turn 0; turn 57; }
-wrong_way() { turn -51; turn 0; }
+# The notches are not known here: searched for patiently, with a stop every 5 degrees, on one side then the other
+search() {
+	for _ in 1 2 3; do
+		for to in 5 10 15 20 10 0 -5 -10 -15 -20 -10 0; do hold $to $side; sleep 1; won && return; done
+	done
+}
+# From side to side, never stopping
+wipe() { for _ in 1 2 3; do sweep 27; sweep -27; done; sweep 0; }
+sweep() {
+	local to=$1 way=2
+	[ "$to" -lt "$now" ] && way=-2
+	while [ $(((to - now) * way)) -gt 0 ]; do hold $((now + way)) $side; done
+}
 finger() { for _ in 1 2 3; do $ADB shell input swipe 1200 600 1400 800 300; sleep 0.4; done; }
 shake() { for _ in 1 2 3 4 5 6 7 8; do sensor acceleration 9.6:14:2; sleep 0.1; sensor acceleration 9.6:-14:2; sleep 0.1; done; hold 0 $side; }
-# On a table only the gyroscope feels it turn: 1 radian per second, clockwise first
+still() { sleep 6; }
+# On a table only the gyroscope feels it turn
 on_a_table() {
 	sensor acceleration 0:0:9.81; sleep 1
-	sensor gyroscope 0:0:-1; sleep 1; sensor gyroscope 0:0:1; sleep 3; sensor gyroscope 0:0:-1; sleep 3; sensor gyroscope 0:0:0
+	local way
+	for _ in 1 2 3; do
+		for way in -1 -1 -1 -1 1 1 1 1 1 1 1 1 -1 -1 -1 -1; do
+			sensor gyroscope 0:0:$(awk -v w=$way 'BEGIN { print w * 0.4 }'); sleep 0.2; sensor gyroscope 0:0:0; sleep 0.9
+			won && return
+		done
+	done
 }
 
 try nothing "the dial turned with a finger" finger
-try nothing "always the same way" one_way
+try nothing "held still" still
+try nothing "from side to side without a stop" wipe
 try nothing "shaken" shake
-try nothing "the wrong way first" wrong_way
-try won "right, left, right" wheel
+try won "searched from side to side" search
 try won "lying on a table" on_a_table
 sensor gyroscope 0:0:0; sensor acceleration 0:0:9.81
 exit $failed

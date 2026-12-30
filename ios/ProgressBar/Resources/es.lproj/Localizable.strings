@@ -158,8 +158,8 @@
 "hint_87_2" = "Tira de la barra hacia abajo hasta llenar la pantalla.";
 "hint_88_1" = "A este ritmo, llegarás mañana.";
 "hint_88_2" = "Tumba el 8 de lado y luego pulsa.";
-"hint_89_1" = "Escucha con las manos.";
-"hint_89_2" = "Gira el teléfono como un volante. Cuando haga clic, cambia de sentido.";
+"hint_89_1" = "Siente con las manos.";
+"hint_89_2" = "Gira el teléfono despacio, como un volante, y detente donde más vibre.";
 "hint_8_1" = "El final del recorrido no es el lugar correcto.";
 "hint_90_1" = "Por este lado no se pasa. ¿Y por el otro?";
 "hint_90_2" = "Desliza hacia la izquierda.";
@@ -260,7 +260,7 @@
 "scene86" = "Una hucha con forma de cerdito bajo la barra, con una moneda asomando por la ranura del lomo";
 "scene87" = "Una barra llena, muy fina, que se hincha de vez en cuando";
 "scene88" = "Un contador que llega hasta un millón, y un botón: más 8. El 8 se inclina de vez en cuando";
-"scene89" = "Una caja fuerte con su dial; una flecha indica hacia dónde girar";
+"scene89" = "Una caja fuerte; su dial parece un volante, y tres cerrojos sujetan la puerta";
 "scene90" = "Una bola en un carril abierto por los dos lados, y un muro entre ella y un aro";
 "scene91" = "Un cordón atado con un lazo";
 "scene92" = "La barra se llena a ritmo constante, y luego pasa detrás de una pared que oculta su segunda mitad";

@@ -158,8 +158,8 @@
 "hint_87_2" = "Zieh den Balken nach unten, bis er den Bildschirm füllt.";
 "hint_88_1" = "In dem Tempo bist du morgen da.";
 "hint_88_2" = "Leg die 8 auf die Seite und drück dann.";
-"hint_89_1" = "Hör mit den Händen.";
-"hint_89_2" = "Dreh das Handy wie ein Lenkrad. Beim Klick wechselst du die Richtung.";
+"hint_89_1" = "Fühl es in den Händen.";
+"hint_89_2" = "Dreh das Handy sanft wie ein Lenkrad und halte dort an, wo es am stärksten vibriert.";
 "hint_8_1" = "Das Ende des Reglers ist nicht die richtige Stelle.";
 "hint_90_1" = "Hier geht es nicht durch. Und andersherum?";
 "hint_90_2" = "Wische nach links.";
@@ -260,7 +260,7 @@
 "scene86" = "Ein Sparschwein unter dem Balken, eine Münze ragt halb aus dem Schlitz auf seinem Rücken";
 "scene87" = "Ein voller, ganz dünner Balken, der ab und zu anschwillt";
 "scene88" = "Ein Zähler, der bis zu einer Million geht, und ein Knopf: plus 8. Die 8 neigt sich ab und zu";
-"scene89" = "Ein Tresor mit Drehscheibe; ein Pfeil zeigt die Drehrichtung";
+"scene89" = "Ein Tresor; seine Drehscheibe sieht aus wie ein Lenkrad, drei Riegel halten die Tür";
 "scene90" = "Eine Kugel in einer Schiene, die an beiden Enden offen ist, und eine Wand zwischen ihr und einem Ring";
 "scene91" = "Ein zur Schleife gebundener Schnürsenkel";
 "scene92" = "Der Balken füllt sich gleichmäßig und verschwindet dann hinter einer Wand, die seine zweite Hälfte verdeckt";

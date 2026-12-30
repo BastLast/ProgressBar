@@ -158,8 +158,8 @@
 "hint_87_2" = "Tira la barra in basso fino a riempire lo schermo.";
 "hint_88_1" = "Di questo passo, arriverai domani.";
 "hint_88_2" = "Corica l’8 su un fianco, poi premi.";
-"hint_89_1" = "Ascolta con le mani.";
-"hint_89_2" = "Gira il telefono come un volante. Allo scatto, cambia verso.";
+"hint_89_1" = "Senti con le mani.";
+"hint_89_2" = "Gira piano il telefono, come un volante, e fermati dove vibra di più.";
 "hint_8_1" = "La fine del cursore non è il punto giusto.";
 "hint_90_1" = "Di qua non si passa. E dall’altra parte?";
 "hint_90_2" = "Scorri verso sinistra.";
@@ -260,7 +260,7 @@
 "scene86" = "Un salvadanaio a forma di maialino sotto la barra, con una moneta che sporge dalla fessura sul dorso";
 "scene87" = "Una barra piena, sottilissima, che ogni tanto si gonfia";
 "scene88" = "Un contatore che arriva a un milione, e un pulsante: più 8. L’8 ogni tanto si inclina";
-"scene89" = "Una cassaforte con la sua manopola; una freccia mostra da che parte girare";
+"scene89" = "Una cassaforte; la manopola sembra un volante, e tre chiavistelli tengono la porta";
 "scene90" = "Una pallina in una guida aperta alle due estremità, e un muro tra lei e un anello";
 "scene91" = "Un laccio annodato a fiocco";
 "scene92" = "La barra si riempie a ritmo costante, poi passa dietro un muro che nasconde la sua seconda metà";

@@ -158,8 +158,8 @@
 "hint_87_2" = "Çubuğu ekranı doldurana kadar aşağı çek.";
 "hint_88_1" = "Bu hızla ancak yarın varırsın.";
 "hint_88_2" = "8’i yan yatır, sonra bas.";
-"hint_89_1" = "Ellerinle dinle.";
-"hint_89_2" = "Telefonu direksiyon gibi çevir. Tık edince yön değiştir.";
+"hint_89_1" = "Ellerinle hisset.";
+"hint_89_2" = "Telefonu direksiyon gibi yavaşça çevir ve en çok titrediği yerde dur.";
 "hint_8_1" = "Kaydırıcının sonu doğru yer değil.";
 "hint_90_1" = "Buradan geçilmiyor. Ya öbür taraftan?";
 "hint_90_2" = "Sola kaydır.";
@@ -260,7 +260,7 @@
 "scene86" = "Çubuğun altında bir domuz kumbara, sırtındaki delikten yarısı çıkmış bir madeni para";
 "scene87" = "Ara sıra şişen, dolu ve incecik bir çubuk";
 "scene88" = "Bir milyona kadar giden bir sayaç ve bir düğme: artı 8. 8 ara sıra eğiliyor";
-"scene89" = "Kadranlı bir kasa; bir ok hangi yöne çevrileceğini gösteriyor";
+"scene89" = "Bir kasa; kadranı direksiyona benziyor, kapıyı üç sürgü tutuyor";
 "scene90" = "İki ucu açık bir yuvada bir top ve topla halka arasında bir duvar";
 "scene91" = "Fiyonk yapılmış bir bağcık";
 "scene92" = "Çubuk sabit bir hızla doluyor, sonra ikinci yarısını gizleyen bir duvarın arkasına geçiyor";

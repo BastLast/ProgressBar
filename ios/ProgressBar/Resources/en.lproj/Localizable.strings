@@ -158,8 +158,8 @@
 "hint_87_2" = "Pull the bar down until it fills the screen.";
 "hint_88_1" = "At this rate, you will be there tomorrow.";
 "hint_88_2" = "Lay the 8 on its side, then press.";
-"hint_89_1" = "Listen with your hands.";
-"hint_89_2" = "Turn the phone like a steering wheel. When it clicks, change direction.";
+"hint_89_1" = "Feel it in your hands.";
+"hint_89_2" = "Turn the phone gently, like a steering wheel, and stop where it vibrates the most.";
 "hint_8_1" = "The end of the slider is not the right place.";
 "hint_90_1" = "No way through on this side. And on the other?";
 "hint_90_2" = "Swipe to the left.";
@@ -260,7 +260,7 @@
 "scene86" = "A piggy bank standing under the bar, a coin half out of the slot on its back";
 "scene87" = "A full bar, very thin, that swells now and then";
 "scene88" = "A counter that goes up to a million, and a button: plus 8. The 8 leans now and then";
-"scene89" = "A safe with a dial; an arrow shows which way to turn";
+"scene89" = "A safe; its dial looks like a steering wheel, and three bolts hold the door";
 "scene90" = "A ball in a slide open at both ends, and a wall between it and a ring";
 "scene91" = "A lace tied in a bow";
 "scene92" = "The bar fills at a steady pace, then goes behind a wall that hides its second half";

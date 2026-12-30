@@ -226,8 +226,8 @@
         <item>8을 옆으로 눕힌 다음 누르세요.</item>
     </string-array>
     <string-array name="hints_89">
-        <item>손으로 들어 보세요.</item>
-        <item>휴대폰을 운전대처럼 돌리다가 딸깍하면 방향을 바꾸세요.</item>
+        <item>손으로 느껴 보세요.</item>
+        <item>휴대폰을 운전대처럼 천천히 돌리다가 가장 세게 진동하는 곳에서 멈추세요.</item>
     </string-array>
     <string-array name="hints_90">
         <item>이쪽은 막혔어요. 반대쪽은요?</item>

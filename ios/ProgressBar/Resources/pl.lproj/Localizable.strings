@@ -158,8 +158,8 @@
 "hint_87_2" = "Pociągnij pasek w dół, aż wypełni ekran.";
 "hint_88_1" = "W tym tempie dotrzesz tam jutro.";
 "hint_88_2" = "Połóż 8 na boku, a potem naciśnij.";
-"hint_89_1" = "Słuchaj dłońmi.";
-"hint_89_2" = "Obracaj telefon jak kierownicę. Gdy kliknie, zmień kierunek.";
+"hint_89_1" = "Poczuj to w dłoniach.";
+"hint_89_2" = "Obracaj telefon powoli jak kierownicę i zatrzymaj się tam, gdzie wibruje najmocniej.";
 "hint_8_1" = "Koniec suwaka to nie to miejsce.";
 "hint_90_1" = "Tędy nie przejdzie. A z drugiej strony?";
 "hint_90_2" = "Przesuń w lewo.";
@@ -260,7 +260,7 @@
 "scene86" = "Skarbonka świnka pod paskiem, z monetą wystającą do połowy ze szczeliny na grzbiecie";
 "scene87" = "Pełny, bardzo cienki pasek, który co jakiś czas pęcznieje";
 "scene88" = "Licznik, który dochodzi do miliona, i przycisk: plus 8. Ósemka co jakiś czas się przechyla";
-"scene89" = "Sejf z pokrętłem; strzałka pokazuje, w którą stronę kręcić";
+"scene89" = "Sejf; pokrętło wygląda jak kierownica, a drzwi trzymają trzy rygle";
 "scene90" = "Kulka w rynnie otwartej z obu stron i ściana między nią a pierścieniem";
 "scene91" = "Sznurowadło zawiązane na kokardę";
 "scene92" = "Pasek napełnia się w równym tempie, a potem znika za ścianą, która zasłania jego drugą połowę";

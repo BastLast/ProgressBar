@@ -14,10 +14,12 @@ import androidx.core.view.children
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.levels.Level100
 import com.bastlast.progressbar.levels.Level100.Move
+import com.bastlast.progressbar.levels.Level89
 import com.bastlast.progressbar.levels.Level92
 import com.bastlast.progressbar.levels.Level93
 import com.bastlast.progressbar.levels.Level94
 import com.bastlast.progressbar.levels.Level99
+import com.bastlast.progressbar.levels.SafeLock
 import com.bastlast.progressbar.levels.Scene
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -25,13 +27,16 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import kotlin.math.PI
+import kotlin.math.asin
 import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.sin
+import kotlin.random.Random
 
 /**
- * Plays the levels born from 90 to 100 with real touches, and checks that the likely mistake does not win. Places
- * are given from the middle of the bar, in the units of the drawings. 89 is played by scripts/play-sensors-f.sh.
+ * Plays the levels born from 89 to 100 with real touches, and checks that the likely mistake does not win. Places
+ * are given from the middle of the bar, in the units of the drawings. scripts/play-sensors-f.sh plays 89 with the sensors.
  */
 @RunWith(AndroidJUnit4::class)
 class LevelsFTest : Player() {
@@ -96,6 +101,111 @@ class LevelsFTest : Player() {
         assertTrue("filled ${filled()}", filled() <= highest)
         assertFalse(hasWon(birth))
         assertFalse(isFinishing)
+    }
+
+    /**
+     * A hand that knows nothing: it turns from side to side, trembling, stops where it feels the notch, and comes back
+     * more slowly when it went past it. [turn] turns the phone, and tells how many bolts are drawn and whether it is on
+     * a notch.
+     */
+    private fun crack(speed: Float, trembling: Float, start: Float, seconds: Int, random: Random, turn: (angle: Float) -> Pair<Int, Boolean>): Boolean {
+        var x = start
+        var way = 1
+        var pace = speed
+        var bolts = 0
+        var stopped = 0f
+        repeat(seconds * 60) { frame ->
+            val time = frame / 60f
+            val (drawn, isOn) = turn(x + (sin(time * 38) * 0.4f + sin(time * 4) * 0.6f) * trembling + random.nextFloat() * 0.6f - 0.3f)
+            if (drawn == 3) return true
+            if (drawn > bolts) {
+                bolts = drawn
+                pace = speed
+                way = -way
+            }
+            if (isOn) {
+                stopped = 0.35f
+            } else if (stopped > 0) {
+                stopped -= 1 / 60f
+                if (stopped <= 0) {
+                    way = -way
+                    pace = maxOf(4f, pace * 0.6f)
+                }
+            } else {
+                x += way * pace / 60
+                if ((x - start) * way > 24) way = -way
+            }
+        }
+        return false
+    }
+
+    /** By the clock of the lock alone: many hands in an instant. */
+    @Test fun level89_anyHand() {
+        for ((speed, trembling, start) in listOf(Triple(8f, 0f, 0f), Triple(20f, 1f, 0f), Triple(60f, 1f, 0f), Triple(20f, 2.5f, 0f), Triple(20f, 1f, 90f), Triple(20f, 1f, -180f))) {
+            for (seed in 1..40) {
+                val lock = SafeLock(Random(seed))
+                val isOpen = crack(speed, trembling, start, 90, Random(seed)) {
+                    lock.turn(it, 1 / 60f)
+                    lock.drawn to lock.isOn
+                }
+                assertTrue("$speed degrees a second, trembling $trembling, from $start, seed $seed", isOpen)
+            }
+        }
+    }
+
+    @Test fun level89_neverStopping() {
+        val hands = mapOf<String, (Float) -> Float>(
+            "held still" to { sin(it * 30) * 0.6f + sin(it * 2) * 0.6f },
+            "from side to side" to { asin(sin(it)) * 2 / PI.toFloat() * 25 },
+            "from side to side, fast" to { sin(it * 6) * 25 },
+            "round and round" to { it * 40 }
+        )
+        for ((name, hand) in hands) {
+            for (seed in 1..40) {
+                val lock = SafeLock(Random(seed))
+                repeat(30 * 60) { lock.turn(hand(it / 60f), 1 / 60f) }
+                assertFalse("$name, seed $seed", lock.isOpen)
+            }
+        }
+    }
+
+    @Test fun level89_pastTheNotch() {
+        val lock = SafeLock(Random(1))
+        fun hold(angle: Float, frames: Int) = repeat(frames) { lock.turn(angle, 1 / 60f) }
+        val notch = lock.notches[0]
+        hold(0f, 60)
+        hold(notch * 2.2f, 90)
+        assertEquals(0, lock.drawn)
+        hold(notch, 72)
+        assertEquals(1, lock.drawn)
+        assertTrue("on the other side", lock.notches[0] * lock.notches[1] < 0 && lock.notches[1] * lock.notches[2] < 0)
+        // Settled elsewhere, the rest is at hand there
+        hold(100f, 240)
+        assertEquals(100f, lock.middle, 1f)
+        hold(100 + lock.notches[1], 72)
+        assertEquals(2, lock.drawn)
+    }
+
+    /** Without the real sensors, which would say otherwise. */
+    private fun Level89.letGo() = onScreen { getSystemService(SensorManager::class.java).unregisterListener(this) }
+
+    @Test fun level89() = win(89) {
+        this as Level89
+        letGo()
+        val opened = crack(20f, 1f, 0f, 60, Random(1)) {
+            rest(12)
+            onScreen {
+                angle = it
+                lock.drawn to lock.isOn
+            }
+        }
+        assertTrue(opened)
+    }
+
+    @Test fun level89_withAFinger() = mistake(89) {
+        (this as Level89).letGo()
+        repeat(3) { drag(0f to 70f, 52f to 122f, 0f to 174f, -52f to 122f) }
+        live(2_000)
     }
 
     @Test fun level90() = win(90) { drag(100f to 30f, -100f to 30f) }

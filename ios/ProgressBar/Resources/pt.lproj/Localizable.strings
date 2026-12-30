@@ -158,8 +158,8 @@
 "hint_87_2" = "Puxe a barra para baixo até encher a tela.";
 "hint_88_1" = "Nesse ritmo, você chega lá amanhã.";
 "hint_88_2" = "Deite o 8 de lado e depois aperte.";
-"hint_89_1" = "Escute com as mãos.";
-"hint_89_2" = "Gire o celular como um volante. No clique, mude de sentido.";
+"hint_89_1" = "Sinta com as mãos.";
+"hint_89_2" = "Gire o celular devagar, como um volante, e pare onde ele vibrar mais.";
 "hint_8_1" = "O fim do controle não é o lugar certo.";
 "hint_90_1" = "Por aqui não passa. E pelo outro lado?";
 "hint_90_2" = "Deslize para a esquerda.";
@@ -260,7 +260,7 @@
 "scene86" = "Um cofrinho de porquinho sob a barra, com uma moeda meio para fora da fenda nas costas";
 "scene87" = "Uma barra cheia, bem fina, que incha de vez em quando";
 "scene88" = "Um contador que vai até um milhão, e um botão: mais 8. O 8 se inclina de vez em quando";
-"scene89" = "Um cofre com seu disco; uma seta mostra para que lado girar";
+"scene89" = "Um cofre; o disco parece um volante, e três trincos seguram a porta";
 "scene90" = "Uma bola num trilho aberto nas duas pontas, e um muro entre ela e um anel";
 "scene91" = "Um cadarço amarrado em laço";
 "scene92" = "A barra se enche em ritmo constante, depois passa por trás de uma parede que esconde sua segunda metade";
