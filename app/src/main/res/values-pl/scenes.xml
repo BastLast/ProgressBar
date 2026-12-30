@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene27">Tył telefonu z aparatami; liczba prześwituje w lustrzanym odbiciu</string>
     <string name="scene37">Gruby pasek z dziurą; przycisk pod nim ma rozmiar tej dziury</string>
     <string name="scene38">Zamknięte drzwi; ktoś puka trzy razy</string>
     <string name="scene39">Miarka zwijana w obudowie, z przyciskiem na górze</string>

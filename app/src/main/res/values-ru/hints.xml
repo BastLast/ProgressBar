@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The two clues of the levels born after the 36th: where to look, then what to do -->
 <resources>
+    <string-array name="hints_27">
+        <item>Это задняя сторона телефона. Экран с другой стороны.</item>
+        <item>Переверните телефон экраном вниз. Стол не нужен.</item>
+    </string-array>
     <string-array name="hints_37">
         <item>Этой полосе чего-то не хватает.</item>
         <item>Перетащите кнопку в пустое место.</item>

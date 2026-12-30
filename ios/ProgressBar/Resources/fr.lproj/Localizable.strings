@@ -38,7 +38,8 @@
 "hint_24_1" = "Il faut deux mains.";
 "hint_25_1" = "Posez-le sur la table et faites-lui faire un tour.";
 "hint_26_1" = "Regardez, puis répétez.";
-"hint_27_1" = "Vu de l'autre côté, ce nombre est à l'endroit.";
+"hint_27_1" = "C'est le dos d'un téléphone. Son écran est de l'autre côté.";
+"hint_27_2" = "Retournez le téléphone, écran vers le bas. Pas besoin de table.";
 "hint_28_1" = "Posez-le bien à plat.";
 "hint_29_1" = "Laissez-le dormir un peu : éteignez l'écran.";
 "hint_2_1" = "Jamais deux fois de suite le même.";
@@ -210,6 +211,7 @@
 "scene100" = "Une barre en dix morceaux et, dessous, un petit dessin repris d'un ancien niveau";
 "scene101" = "Une bille et un trou de chaque côté d’un miroir";
 "scene102" = "Une palissade devant une barre en tranches, avec une poignée dessous";
+"scene27" = "Le dos d'un téléphone, avec ses appareils photo ; le nombre se voit à travers, à l'envers";
 "scene37" = "Une barre épaisse avec un trou ; le bouton dessous a la taille du trou";
 "scene38" = "Une porte fermée ; on y frappe trois coups";
 "scene39" = "Un mètre ruban dans son boîtier, avec un bouton dessus";

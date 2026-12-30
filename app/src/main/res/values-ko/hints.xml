@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The two clues of the levels born after the 36th: where to look, then what to do -->
 <resources>
+    <string-array name="hints_27">
+        <item>이건 휴대폰의 뒷면이에요. 화면은 반대쪽에 있어요.</item>
+        <item>휴대폰을 뒤집어 화면이 아래를 보게 하세요. 탁자는 없어도 돼요.</item>
+    </string-array>
     <string-array name="hints_37">
         <item>이 막대에는 뭔가 빠져 있어요.</item>
         <item>버튼을 구멍으로 끌어다 놓으세요.</item>

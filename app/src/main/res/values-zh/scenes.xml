@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene27">一部手机的背面，带有摄像头；数字反着透了出来</string>
     <string name="scene37">一根有缺口的粗进度条，下面的按钮和缺口一样大</string>
     <string name="scene38">一扇关着的门，有人敲了三下</string>
     <string name="scene39">一把装在盒子里的卷尺，上面有一个按钮</string>

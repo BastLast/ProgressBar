@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The two clues of the levels born after the 36th: where to look, then what to do -->
 <resources>
+    <string-array name="hints_27">
+        <item>これはスマホの裏側です。画面は反対側にあります。</item>
+        <item>スマホを裏返して、画面を下に向けてください。机はいりません。</item>
+    </string-array>
     <string-array name="hints_37">
         <item>このバーには何かが足りません。</item>
         <item>ボタンを穴までドラッグしましょう。</item>

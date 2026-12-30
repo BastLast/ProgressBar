@@ -38,7 +38,8 @@
 "hint_24_1" = "Potrzebne są obie ręce.";
 "hint_25_1" = "Połóż go na stole i obróć o pełny obrót.";
 "hint_26_1" = "Patrz, a potem powtórz.";
-"hint_27_1" = "Z drugiej strony ta liczba wygląda normalnie.";
+"hint_27_1" = "To tył telefonu. Ekran jest po drugiej stronie.";
+"hint_27_2" = "Odwróć telefon ekranem w dół. Stół nie jest potrzebny.";
 "hint_28_1" = "Połóż go idealnie płasko.";
 "hint_29_1" = "Daj mu chwilę pospać: wyłącz ekran.";
 "hint_2_1" = "Nigdy dwa razy z rzędu ten sam.";
@@ -210,6 +211,7 @@
 "scene100" = "Pasek w dziesięciu kawałkach, a pod nim mały rysunek z wcześniejszego poziomu";
 "scene101" = "Kulka i otwór po każdej stronie lustra";
 "scene102" = "Płot przed paskiem pociętym na plasterki, pod nim uchwyt";
+"scene27" = "Tył telefonu z aparatami; liczba prześwituje w lustrzanym odbiciu";
 "scene37" = "Gruby pasek z dziurą; przycisk pod nim ma rozmiar tej dziury";
 "scene38" = "Zamknięte drzwi; ktoś puka trzy razy";
 "scene39" = "Miarka zwijana w obudowie, z przyciskiem na górze";

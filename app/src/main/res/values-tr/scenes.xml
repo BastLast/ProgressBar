@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene27">Kameralarıyla bir telefonun arkası; sayı ters olarak içinden görünüyor</string>
     <string name="scene37">Ortasında boşluk olan kalın bir çubuk; alttaki düğme boşlukla aynı boyda</string>
     <string name="scene38">Kapalı bir kapı; biri üç kez vuruyor</string>
     <string name="scene39">Kutusunda bir şerit metre, üstünde bir düğme</string>

@@ -38,7 +38,8 @@
 "hint_24_1" = "You need both hands.";
 "hint_25_1" = "Lay it on the table and spin it all the way round.";
 "hint_26_1" = "Watch, then repeat.";
-"hint_27_1" = "Seen from the other side, this number reads right.";
+"hint_27_1" = "This is the back of a phone. Its screen is on the other side.";
+"hint_27_2" = "Turn the phone over, screen down. No table needed.";
 "hint_28_1" = "Lay it perfectly flat.";
 "hint_29_1" = "Let it sleep for a while: turn the screen off.";
 "hint_2_1" = "Never the same one twice in a row.";
@@ -210,6 +211,7 @@
 "scene100" = "A bar in ten pieces, and under it a small drawing from an earlier level";
 "scene101" = "A ball and a hole on each side of a mirror";
 "scene102" = "A fence in front of a bar cut in slices, with a handle below";
+"scene27" = "The back of a phone, with its cameras; the number shows through, back to front";
 "scene37" = "A thick bar with a hole in it; the button below is as large as the hole";
 "scene38" = "A closed door; someone knocks three times";
 "scene39" = "A measuring tape in its case, with a button on top";

@@ -64,12 +64,41 @@ final class Level26: Level {
     override func woke(after nap: TimeInterval) { play() }
 }
 
-/// Lay the phone on its face: its number is written the way it reads from behind.
+/// Lay the phone on its face: what is seen here is the back of one, and its number through it, back to front.
 final class Level27: Level {
     private var isFaceDown = false
     override var usesMotion: Bool { true }
 
-    override func build() { number.transform = .init(scaleX: -1, y: 1) }
+    override func build() {
+        let back = UIView(frame: CGRect(x: 14, y: 14, width: W - 28, height: H - 28))
+        back.backgroundColor = paint.ink.over(paint.ground, 0.08)
+        back.layer.cornerRadius = 40
+        back.isUserInteractionEnabled = false
+        insertSubview(back, at: 0)
+        // Its cameras, away from the hole of the real one
+        let block = UIView().sized(118, 118)
+        block.backgroundColor = paint.ink.over(paint.ground, 0.16)
+        block.layer.cornerRadius = 33
+        block.isUserInteractionEnabled = false
+        for (x, y) in [(36, 36), (36, 82), (82, 59)] as [(CGFloat, CGFloat)] {
+            let lens = UIView().sized(42, 42), glass = UIView().sized(16, 16)
+            lens.backgroundColor = paint.ground
+            lens.layer.cornerRadius = 21
+            lens.layer.borderWidth = 3.5
+            lens.layer.borderColor = paint.ink.over(paint.ground, 0.32).cgColor
+            glass.backgroundColor = paint.ink.over(paint.ground, 0.22)
+            glass.layer.cornerRadius = 8
+            lens.addSubview(glass.at(21, 21))
+            block.addSubview(lens.at(x, y))
+        }
+        let flash = UIView().sized(12, 12)
+        flash.backgroundColor = paint.ink.over(paint.ground, 0.4)
+        flash.layer.cornerRadius = 6
+        block.addSubview(flash.at(91, 24))
+        add(block, barLeft + 59, 14 + 24 + 59)
+        number.transform = .init(scaleX: -1, y: 1)
+    }
+
     override func tick(_ dt: Double) { filled += dt * (isFaceDown ? 60 : -60) }
     override func moved(_ motion: Motion, _ dt: Double) { isFaceDown = motion.up.z < -0.87 }
 }

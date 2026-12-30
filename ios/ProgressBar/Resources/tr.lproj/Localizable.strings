@@ -38,7 +38,8 @@
 "hint_24_1" = "İki elini de kullanmalısın.";
 "hint_25_1" = "Masaya koy ve tam bir tur döndür.";
 "hint_26_1" = "İzle, sonra tekrarla.";
-"hint_27_1" = "Öbür taraftan bakınca bu sayı düz.";
+"hint_27_1" = "Bu, bir telefonun arkası. Ekranı öbür tarafta.";
+"hint_27_2" = "Telefonu ekranı aşağı bakacak şekilde çevir. Masa gerekmez.";
 "hint_28_1" = "Tamamen düz bir yere koy.";
 "hint_29_1" = "Biraz uyusun: ekranı kapat.";
 "hint_2_1" = "Asla üst üste iki kez aynısı değil.";
@@ -210,6 +211,7 @@
 "scene100" = "On parça hâlinde bir çubuk ve altında önceki bir bölümden küçük bir çizim";
 "scene101" = "Aynanın her iki yanında bir top ve bir delik";
 "scene102" = "Dilimlenmiş bir çubuğun önünde çit, altında bir tutamak";
+"scene27" = "Kameralarıyla bir telefonun arkası; sayı ters olarak içinden görünüyor";
 "scene37" = "Ortasında boşluk olan kalın bir çubuk; alttaki düğme boşlukla aynı boyda";
 "scene38" = "Kapalı bir kapı; biri üç kez vuruyor";
 "scene39" = "Kutusunda bir şerit metre, üstünde bir düğme";

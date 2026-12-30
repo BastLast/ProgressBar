@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The two clues of the levels born after the 36th: where to look, then what to do -->
 <resources>
+    <string-array name="hints_27">
+        <item>Ini bagian belakang ponsel. Layarnya ada di sisi lain.</item>
+        <item>Balikkan ponsel, layar menghadap ke bawah. Tidak perlu meja.</item>
+    </string-array>
     <string-array name="hints_37">
         <item>Ada yang kurang dari bar ini.</item>
         <item>Seret tombol ke dalam lubang.</item>

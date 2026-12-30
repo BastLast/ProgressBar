@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The two clues of the levels born after the 36th: where to look, then what to do -->
 <resources>
+    <string-array name="hints_27">
+        <item>Das ist die Rückseite eines Handys. Der Bildschirm ist auf der anderen Seite.</item>
+        <item>Dreh das Handy um, Bildschirm nach unten. Ein Tisch ist nicht nötig.</item>
+    </string-array>
     <string-array name="hints_37">
         <item>Diesem Balken fehlt etwas.</item>
         <item>Zieh den Knopf in die Lücke.</item>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The two clues of the levels born after the 36th: where to look, then what to do -->
 <resources>
+    <string-array name="hints_27">
+        <item>Esta é a parte de trás de um celular. A tela fica do outro lado.</item>
+        <item>Vire o celular, com a tela para baixo. Não precisa de mesa.</item>
+    </string-array>
     <string-array name="hints_37">
         <item>Falta alguma coisa nesta barra.</item>
         <item>Arraste o botão até o buraco.</item>

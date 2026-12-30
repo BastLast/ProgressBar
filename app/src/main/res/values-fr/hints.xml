@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The two clues of the levels born after the 36th: where to look, then what to do -->
 <resources>
+    <string-array name="hints_27">
+        <item>C\'est le dos d\'un téléphone. Son écran est de l\'autre côté.</item>
+        <item>Retournez le téléphone, écran vers le bas. Pas besoin de table.</item>
+    </string-array>
     <string-array name="hints_37">
         <item>Il manque quelque chose à cette barre.</item>
         <item>Faites glisser le bouton dans le trou.</item>

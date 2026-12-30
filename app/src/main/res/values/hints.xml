@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The two clues of the levels born after the 36th: where to look, then what to do -->
 <resources>
+    <string-array name="hints_27">
+        <item>This is the back of a phone. Its screen is on the other side.</item>
+        <item>Turn the phone over, screen down. No table needed.</item>
+    </string-array>
     <string-array name="hints_37">
         <item>Something is missing from this bar.</item>
         <item>Drag the button into the hole.</item>
