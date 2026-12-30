@@ -58,7 +58,9 @@
     <string name="scene91">Fiyonk yapılmış bir bağcık</string>
     <string name="scene92">Çubuk sabit bir hızla doluyor, sonra ikinci yarısını gizleyen bir duvarın arkasına geçiyor</string>
     <string name="scene93">Pek temiz olmayan bir ekranda dokuz nokta</string>
-    <string name="scene94">Işık düğmesi olan aydınlık bir oda ve duvarda soluk renkli plastik bir yıldız</string>
+    <string name="scene94">Soluk plastikten bir çubuk ve üstündeki rayda kayan zincirli bir lamba</string>
+    <string name="scene94_on">Lamba açık, rayın %%%d noktasında</string>
+    <string name="scene94_off">Lamba kapalı, çubuğun %%%d kadarı parlıyor</string>
     <string name="scene95">Yatık duran, kapağı takılı, dolu bir diş macunu tüpü</string>
     <string name="scene96">Beş birimlik bir çubuk, beş birimlik bir bardak ve üç birimlik bir bardak</string>
     <string name="scene97">Çubuğun üstünde uyuyan bir kedi</string>

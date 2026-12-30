@@ -242,8 +242,8 @@
         <item>Inclinez le téléphone : la trace de doigt apparaît. Suivez-la d\'un trait.</item>
     </string-array>
     <string-array name="hints_94">
-        <item>La lumière ne montre pas tout.</item>
-        <item>Éteignez, puis touchez ce qui brille.</item>
+        <item>Cette barre garde la lumière qu\'elle reçoit.</item>
+        <item>Passez la lampe sur toute la barre, puis éteignez.</item>
     </string-array>
     <string-array name="hints_95">
         <item>Rien ne sort ? Regardez à l\'autre bout.</item>

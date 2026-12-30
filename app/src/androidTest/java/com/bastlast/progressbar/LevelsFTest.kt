@@ -297,30 +297,55 @@ class LevelsFTest : Player() {
         assertEquals("the same mark after the screen is made again", before, (shown() as Level93).path)
     }
 
-    private fun Activity.switch() {
-        press(on(0f, Level94.SWITCH_Y))
-        live(250)
-    }
+    /** On the lamp, wherever it is by now. */
+    private fun Activity.lamp() = on(onScreen { (this as Level94).lamp }, LAMP_Y)
 
-    private fun Activity.star(index: Int) {
-        press(on(Level94.STARS[index].first, Level94.STARS[index].second))
+    private fun Activity.switch() {
+        press(lamp())
         live(700)
     }
 
-    @Test fun level94() = win(94) {
-        switch()
-        star(0)
-        star(1)
-        live(3_000)
-        star(2)
-        assertEquals("the last one has faded", 66, filled())
-        switch()
-        live(1_000)
-        switch()
-        star(2)
+    /** Takes the lamp from an end of the bar to the other, without hurry. */
+    private fun Activity.sweep() {
+        for (end in listOf(-420f, 420f)) {
+            drag(onScreen { (this as Level94).lamp } to LAMP_Y, end to LAMP_Y, steps = 60)
+            live(400)
+        }
     }
 
-    @Test fun level94_inTheLight() = mistake(94) { repeat(3) { index -> star(index) } }
+    @Test fun level94() = win(94) {
+        sweep()
+        assertEquals("the light shows nothing", 0, filled())
+        switch()
+        live(1_000)
+    }
+
+    @Test fun level94_tooLate() = win(94) {
+        sweep()
+        switch()
+        // Seen, but not long enough: back in the light, all fades
+        switch()
+        assertFalse(hasWon(94))
+        live(13_000)
+        switch()
+        assertTrue("only where the lamp is", filled() in 10..30)
+        switch()
+        sweep()
+        val (x, y) = onScreen { (this as Level94).lamp } to LAMP_Y
+        drag(x to y, x to y + 60)
+        live(1_700)
+    }
+
+    @Test fun level94_offAtOnce() = mistake(94, highest = 25) {
+        switch()
+        live(1_500)
+        assertTrue("a bit of the bar glows", filled() in 15..25)
+    }
+
+    @Test fun level94_inTheLight() = mistake(94) {
+        sweep()
+        live(3_000)
+    }
 
     /** Two taps on the cap of the tube. */
     private fun Activity.unscrew() = repeat(2) {
@@ -547,4 +572,9 @@ class LevelsFTest : Player() {
     }
 
     @Test fun level100_onlyPressing() = mistake(100, highest = 10) { repeat(12) { press(on(0f, 118f)) } }
+
+    private companion object {
+        /** The shade of the lamp of level 94. */
+        const val LAMP_Y = 20f
+    }
 }

@@ -58,7 +58,9 @@
     <string name="scene91">A lace tied in a bow</string>
     <string name="scene92">The bar fills at a steady pace, then goes behind a wall that hides its second half</string>
     <string name="scene93">Nine dots on a screen that is not quite clean</string>
-    <string name="scene94">A bright room with a light switch, and a pale plastic star on the wall</string>
+    <string name="scene94">A bar of pale plastic, and a lamp with a chain that slides along a rail above it</string>
+    <string name="scene94_on">Lamp on, at %d%% of the rail</string>
+    <string name="scene94_off">Lamp off, %d%% of the bar glows</string>
     <string name="scene95">A full tube of toothpaste lying down, its cap on</string>
     <string name="scene96">A bar of five parts, a glass of five and a glass of three</string>
     <string name="scene97">A cat sleeping on the bar</string>

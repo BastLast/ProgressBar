@@ -169,8 +169,8 @@
 "hint_92_2" = "Conte de cabeça: ela leva o mesmo tempo atrás e na frente.";
 "hint_93_1" = "Alguém passou aqui antes de você. Procure a luz.";
 "hint_93_2" = "Incline o celular: a marca de dedo aparece. Siga-a em um só traço.";
-"hint_94_1" = "A luz não mostra tudo.";
-"hint_94_2" = "Apague-a e toque no que brilha.";
+"hint_94_1" = "Esta barra guarda a luz que recebe.";
+"hint_94_2" = "Passe a lâmpada por toda a barra e depois apague-a.";
 "hint_95_1" = "Não sai nada? Olhe a outra ponta.";
 "hint_95_2" = "Tire a tampa e aperte desde o fundo do tubo até a abertura.";
 "hint_96_1" = "A barra também pode ser despejada.";
@@ -265,7 +265,9 @@
 "scene91" = "Um cadarço amarrado em laço";
 "scene92" = "A barra se enche em ritmo constante, depois passa por trás de uma parede que esconde sua segunda metade";
 "scene93" = "Nove pontos em uma tela não muito limpa";
-"scene94" = "Um cômodo claro com um interruptor, e uma estrela de plástico pálido na parede";
+"scene94" = "Uma barra de plástico pálido e uma lâmpada com correntinha que desliza por um trilho acima dela";
+"scene94_off" = "Lâmpada apagada, %d%% da barra brilha";
+"scene94_on" = "Lâmpada acesa, a %d%% do trilho";
 "scene95" = "Um tubo de pasta de dente cheio, deitado, com a tampa";
 "scene96" = "Uma barra de cinco partes, um copo de cinco e um copo de três";
 "scene97" = "Um gato dormindo sobre a barra";

@@ -242,8 +242,8 @@
         <item>Przechyl telefon: pojawi się ślad palca. Przejedź po nim jednym ruchem.</item>
     </string-array>
     <string-array name="hints_94">
-        <item>Światło nie pokazuje wszystkiego.</item>
-        <item>Zgaś je, a potem dotknij tego, co świeci.</item>
+        <item>Ten pasek zatrzymuje światło, które dostaje.</item>
+        <item>Przesuń lampę nad całym paskiem, a potem ją zgaś.</item>
     </string-array>
     <string-array name="hints_95">
         <item>Nic nie wychodzi? Spójrz na drugi koniec.</item>

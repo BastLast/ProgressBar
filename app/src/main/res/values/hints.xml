@@ -242,8 +242,8 @@
         <item>Tilt the phone: the mark of the finger appears. Follow it in one go.</item>
     </string-array>
     <string-array name="hints_94">
-        <item>Light does not show everything.</item>
-        <item>Switch it off, then touch what glows.</item>
+        <item>This bar keeps the light it is given.</item>
+        <item>Take the lamp all along the bar, then switch it off.</item>
     </string-array>
     <string-array name="hints_95">
         <item>Nothing comes out? Look at the other end.</item>

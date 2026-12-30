@@ -242,8 +242,8 @@
         <item>Telefonu eğ: parmak izi belirir. Tek çizgide takip et.</item>
     </string-array>
     <string-array name="hints_94">
-        <item>Işık her şeyi göstermez.</item>
-        <item>Işığı kapat, sonra parlayana dokun.</item>
+        <item>Bu çubuk aldığı ışığı saklar.</item>
+        <item>Lambayı çubuğun tamamında gezdir, sonra söndür.</item>
     </string-array>
     <string-array name="hints_95">
         <item>Hiçbir şey çıkmıyor mu? Öbür uca bak.</item>

@@ -58,7 +58,9 @@
     <string name="scene91">Un lacet noué</string>
     <string name="scene92">La barre se remplit régulièrement, puis passe derrière un mur qui cache sa seconde moitié</string>
     <string name="scene93">Neuf points sur un écran pas tout à fait propre</string>
-    <string name="scene94">Une pièce claire avec un interrupteur, et une étoile en plastique pâle au mur</string>
+    <string name="scene94">Une barre en plastique pâle, et une lampe à chaînette qui coulisse sur un rail au-dessus</string>
+    <string name="scene94_on">Lampe allumée, à %d %% du rail</string>
+    <string name="scene94_off">Lampe éteinte, %d %% de la barre luit</string>
     <string name="scene95">Un tube de dentifrice plein, couché, avec son bouchon</string>
     <string name="scene96">Une barre de cinq parts, un verre de cinq et un verre de trois</string>
     <string name="scene97">Un chat qui dort sur la barre</string>

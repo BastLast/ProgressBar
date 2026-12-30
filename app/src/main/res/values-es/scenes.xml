@@ -58,7 +58,9 @@
     <string name="scene91">Un cordón atado con un lazo</string>
     <string name="scene92">La barra se llena a ritmo constante, y luego pasa detrás de una pared que oculta su segunda mitad</string>
     <string name="scene93">Nueve puntos en una pantalla no del todo limpia</string>
-    <string name="scene94">Una habitación iluminada con un interruptor, y una estrella de plástico pálido en la pared</string>
+    <string name="scene94">Una barra de plástico pálido y una lámpara con cadenita que se desliza por un riel encima</string>
+    <string name="scene94_on">Lámpara encendida, al %d %% del riel</string>
+    <string name="scene94_off">Lámpara apagada, brilla el %d %% de la barra</string>
     <string name="scene95">Un tubo de pasta de dientes lleno, tumbado, con su tapón puesto</string>
     <string name="scene96">Una barra de cinco partes, un vaso de cinco y un vaso de tres</string>
     <string name="scene97">Un gato dormido sobre la barra</string>

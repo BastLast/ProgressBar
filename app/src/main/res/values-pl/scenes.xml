@@ -58,7 +58,9 @@
     <string name="scene91">Sznurowadło zawiązane na kokardę</string>
     <string name="scene92">Pasek napełnia się w równym tempie, a potem znika za ścianą, która zasłania jego drugą połowę</string>
     <string name="scene93">Dziewięć kropek na niezbyt czystym ekranie</string>
-    <string name="scene94">Jasny pokój z włącznikiem światła i blada plastikowa gwiazda na ścianie</string>
+    <string name="scene94">Pasek z bladego plastiku, a nad nim lampa z łańcuszkiem, przesuwana po szynie</string>
+    <string name="scene94_on">Lampa włączona, na %d%% szyny</string>
+    <string name="scene94_off">Lampa wyłączona, świeci %d%% paska</string>
     <string name="scene95">Pełna tubka pasty do zębów, leżąca, z nakrętką</string>
     <string name="scene96">Pasek na pięć części, szklanka na pięć i szklanka na trzy</string>
     <string name="scene97">Kot śpiący na pasku</string>

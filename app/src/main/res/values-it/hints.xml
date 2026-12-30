@@ -242,8 +242,8 @@
         <item>Inclina il telefono: appare la traccia del dito. Seguila in un solo tratto.</item>
     </string-array>
     <string-array name="hints_94">
-        <item>La luce non mostra tutto.</item>
-        <item>Spegnila, poi tocca ciò che brilla.</item>
+        <item>Questa barra conserva la luce che riceve.</item>
+        <item>Passa la lampada su tutta la barra, poi spegnila.</item>
     </string-array>
     <string-array name="hints_95">
         <item>Non esce niente? Guarda dall’altra parte.</item>

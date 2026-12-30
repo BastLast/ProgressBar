@@ -58,7 +58,9 @@
     <string name="scene91">Tali sepatu yang diikat pita</string>
     <string name="scene92">Bar terisi dengan laju tetap, lalu masuk ke balik dinding yang menyembunyikan paruh keduanya</string>
     <string name="scene93">Sembilan titik di layar yang tidak begitu bersih</string>
-    <string name="scene94">Ruangan terang dengan sakelar lampu, dan bintang plastik pucat di dinding</string>
+    <string name="scene94">Bar dari plastik pucat, dan lampu berantai yang bergeser pada rel di atasnya</string>
+    <string name="scene94_on">Lampu menyala, di %d%% rel</string>
+    <string name="scene94_off">Lampu mati, %d%% bar berpendar</string>
     <string name="scene95">Tabung pasta gigi penuh yang tergeletak, dengan tutup terpasang</string>
     <string name="scene96">Bar untuk lima bagian, gelas untuk lima bagian, dan gelas untuk tiga bagian</string>
     <string name="scene97">Kucing yang tidur di atas bar</string>

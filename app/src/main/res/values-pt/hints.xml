@@ -242,8 +242,8 @@
         <item>Incline o celular: a marca de dedo aparece. Siga-a em um só traço.</item>
     </string-array>
     <string-array name="hints_94">
-        <item>A luz não mostra tudo.</item>
-        <item>Apague-a e toque no que brilha.</item>
+        <item>Esta barra guarda a luz que recebe.</item>
+        <item>Passe a lâmpada por toda a barra e depois apague-a.</item>
     </string-array>
     <string-array name="hints_95">
         <item>Não sai nada? Olhe a outra ponta.</item>

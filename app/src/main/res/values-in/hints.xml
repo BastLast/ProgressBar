@@ -242,8 +242,8 @@
         <item>Miringkan ponsel: bekas jarinya muncul. Ikuti dalam satu gerakan.</item>
     </string-array>
     <string-array name="hints_94">
-        <item>Cahaya tidak memperlihatkan semuanya.</item>
-        <item>Matikan, lalu sentuh yang berpendar.</item>
+        <item>Bar ini menyimpan cahaya yang diterimanya.</item>
+        <item>Gerakkan lampu di sepanjang bar, lalu matikan.</item>
     </string-array>
     <string-array name="hints_95">
         <item>Tidak ada yang keluar? Lihat ujung satunya.</item>

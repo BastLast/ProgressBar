@@ -242,8 +242,8 @@
         <item>Inclina el teléfono: aparece la huella del dedo. Síguela de un solo trazo.</item>
     </string-array>
     <string-array name="hints_94">
-        <item>La luz no lo muestra todo.</item>
-        <item>Apágala y toca lo que brilla.</item>
+        <item>Esta barra guarda la luz que recibe.</item>
+        <item>Pasa la lámpara por toda la barra y luego apágala.</item>
     </string-array>
     <string-array name="hints_95">
         <item>¿No sale nada? Mira el otro extremo.</item>

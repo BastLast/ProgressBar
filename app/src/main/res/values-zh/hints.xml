@@ -242,8 +242,8 @@
         <item>倾斜手机，指印就会显现。顺着它一笔画完。</item>
     </string-array>
     <string-array name="hints_94">
-        <item>光不会照出一切。</item>
-        <item>关掉灯，再点发光的东西。</item>
+        <item>这根进度条会留住它得到的光。</item>
+        <item>让灯照遍整根进度条，然后关灯。</item>
     </string-array>
     <string-array name="hints_95">
         <item>什么都挤不出来？看看另一头。</item>

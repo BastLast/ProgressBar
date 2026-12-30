@@ -58,7 +58,9 @@
     <string name="scene91">Ein zur Schleife gebundener Schnürsenkel</string>
     <string name="scene92">Der Balken füllt sich gleichmäßig und verschwindet dann hinter einer Wand, die seine zweite Hälfte verdeckt</string>
     <string name="scene93">Neun Punkte auf einem nicht ganz sauberen Bildschirm</string>
-    <string name="scene94">Ein heller Raum mit einem Lichtschalter und ein blasser Plastikstern an der Wand</string>
+    <string name="scene94">Ein Balken aus blassem Plastik und eine Lampe mit Kette, die auf einer Schiene darüber gleitet</string>
+    <string name="scene94_on">Lampe an, bei %d %% der Schiene</string>
+    <string name="scene94_off">Lampe aus, %d %% des Balkens leuchten</string>
     <string name="scene95">Eine volle Zahnpastatube, liegend, mit Deckel</string>
     <string name="scene96">Ein Balken mit fünf Teilen, ein Glas mit fünf und ein Glas mit drei</string>
     <string name="scene97">Eine Katze schläft auf dem Balken</string>

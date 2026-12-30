@@ -242,8 +242,8 @@
         <item>휴대폰을 기울이면 손가락 자국이 나타나요. 한 번에 따라 그리세요.</item>
     </string-array>
     <string-array name="hints_94">
-        <item>빛이 모든 걸 보여 주지는 않아요.</item>
-        <item>불을 끈 다음 빛나는 것을 누르세요.</item>
+        <item>이 막대는 받은 빛을 간직해요.</item>
+        <item>램프로 막대 전체를 비춘 다음 끄세요.</item>
     </string-array>
     <string-array name="hints_95">
         <item>아무것도 안 나오나요? 반대쪽 끝을 보세요.</item>

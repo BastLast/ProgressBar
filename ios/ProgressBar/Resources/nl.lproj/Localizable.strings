@@ -169,8 +169,8 @@
 "hint_92_2" = "Tel in je hoofd: erachter duurt het even lang als ervoor.";
 "hint_93_1" = "Iemand was hier vóór jou. Vang het licht.";
 "hint_93_2" = "Kantel de telefoon: het vingerspoor verschijnt. Volg het in één beweging.";
-"hint_94_1" = "Licht laat niet alles zien.";
-"hint_94_2" = "Doe het uit en raak dan aan wat gloeit.";
+"hint_94_1" = "Deze balk bewaart het licht dat hij krijgt.";
+"hint_94_2" = "Beweeg de lamp over de hele balk en doe hem dan uit.";
 "hint_95_1" = "Komt er niets uit? Kijk eens aan de andere kant.";
 "hint_95_2" = "Haal de dop eraf en knijp dan vanaf de onderkant van de tube tot aan de opening.";
 "hint_96_1" = "Ook de balk kun je leegschenken.";
@@ -265,7 +265,9 @@
 "scene91" = "Een veter in een strik";
 "scene92" = "De balk vult zich in een vast tempo, en gaat dan achter een muur die zijn tweede helft verbergt";
 "scene93" = "Negen stippen op een scherm dat niet helemaal schoon is";
-"scene94" = "Een lichte kamer met een lichtschakelaar, en een bleke plastic ster aan de muur";
+"scene94" = "Een balk van bleek plastic, en een lamp met een kettinkje die erboven over een rail schuift";
+"scene94_off" = "Lamp uit, %d%% van de balk gloeit";
+"scene94_on" = "Lamp aan, op %d%% van de rail";
 "scene95" = "Een volle tube tandpasta die plat ligt, met de dop erop";
 "scene96" = "Een balk van vijf delen, een glas van vijf en een glas van drie";
 "scene97" = "Een kat die op de balk slaapt";

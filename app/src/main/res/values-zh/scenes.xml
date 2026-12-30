@@ -58,7 +58,9 @@
     <string name="scene91">系成蝴蝶结的鞋带</string>
     <string name="scene92">进度条匀速填充，然后走到一堵墙后面，墙遮住了它的后半段</string>
     <string name="scene93">不太干净的屏幕上有九个点</string>
-    <string name="scene94">一个明亮的房间，有一个电灯开关，墙上有一颗浅色的塑料星星</string>
+    <string name="scene94">一根浅色塑料进度条，上方有一盏带拉链的灯，可沿轨道滑动</string>
+    <string name="scene94_on">灯开着，在轨道的 %d%% 处</string>
+    <string name="scene94_off">灯关着，进度条有 %d%% 在发光</string>
     <string name="scene95">一管满满的牙膏平放着，盖子盖着</string>
     <string name="scene96">一根五格的进度条，一个五格的杯子，和一个三格的杯子</string>
     <string name="scene97">一只睡在进度条上的猫</string>

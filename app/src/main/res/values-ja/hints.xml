@@ -242,8 +242,8 @@
         <item>スマホを傾けると、指のあとが見えます。一筆でなぞりましょう。</item>
     </string-array>
     <string-array name="hints_94">
-        <item>光がすべてを見せるとはかぎりません。</item>
-        <item>明かりを消して、光るものをタッチしましょう。</item>
+        <item>このバーは、受けた光をためます。</item>
+        <item>ランプをバー全体に当ててから、消しましょう。</item>
     </string-array>
     <string-array name="hints_95">
         <item>何も出てこない？反対のはしを見てみましょう。</item>

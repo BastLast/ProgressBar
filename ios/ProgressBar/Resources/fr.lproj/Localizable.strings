@@ -169,8 +169,8 @@
 "hint_92_2" = "Comptez dans votre tête : elle met autant de temps derrière que devant.";
 "hint_93_1" = "Quelqu'un est passé avant vous. Cherchez la lumière.";
 "hint_93_2" = "Inclinez le téléphone : la trace de doigt apparaît. Suivez-la d'un trait.";
-"hint_94_1" = "La lumière ne montre pas tout.";
-"hint_94_2" = "Éteignez, puis touchez ce qui brille.";
+"hint_94_1" = "Cette barre garde la lumière qu'elle reçoit.";
+"hint_94_2" = "Passez la lampe sur toute la barre, puis éteignez.";
 "hint_95_1" = "Rien ne sort ? Regardez à l'autre bout.";
 "hint_95_2" = "Retirez le bouchon, puis pressez depuis le fond du tube, jusqu'à l'ouverture.";
 "hint_96_1" = "La barre se verse aussi.";
@@ -265,7 +265,9 @@
 "scene91" = "Un lacet noué";
 "scene92" = "La barre se remplit régulièrement, puis passe derrière un mur qui cache sa seconde moitié";
 "scene93" = "Neuf points sur un écran pas tout à fait propre";
-"scene94" = "Une pièce claire avec un interrupteur, et une étoile en plastique pâle au mur";
+"scene94" = "Une barre en plastique pâle, et une lampe à chaînette qui coulisse sur un rail au-dessus";
+"scene94_off" = "Lampe éteinte, %d %% de la barre luit";
+"scene94_on" = "Lampe allumée, à %d %% du rail";
 "scene95" = "Un tube de dentifrice plein, couché, avec son bouchon";
 "scene96" = "Une barre de cinq parts, un verre de cinq et un verre de trois";
 "scene97" = "Un chat qui dort sur la barre";

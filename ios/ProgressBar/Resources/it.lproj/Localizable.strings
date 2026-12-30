@@ -169,8 +169,8 @@
 "hint_92_2" = "Conta a mente: dietro ci mette lo stesso tempo che davanti.";
 "hint_93_1" = "Qualcuno è passato prima di te. Cattura la luce.";
 "hint_93_2" = "Inclina il telefono: appare la traccia del dito. Seguila in un solo tratto.";
-"hint_94_1" = "La luce non mostra tutto.";
-"hint_94_2" = "Spegnila, poi tocca ciò che brilla.";
+"hint_94_1" = "Questa barra conserva la luce che riceve.";
+"hint_94_2" = "Passa la lampada su tutta la barra, poi spegnila.";
 "hint_95_1" = "Non esce niente? Guarda dall’altra parte.";
 "hint_95_2" = "Togli il tappo, poi premi dal fondo del tubetto fino all’apertura.";
 "hint_96_1" = "Anche la barra si può versare.";
@@ -265,7 +265,9 @@
 "scene91" = "Un laccio annodato a fiocco";
 "scene92" = "La barra si riempie a ritmo costante, poi passa dietro un muro che nasconde la sua seconda metà";
 "scene93" = "Nove punti su uno schermo non proprio pulito";
-"scene94" = "Una stanza luminosa con un interruttore, e una stella di plastica pallida sul muro";
+"scene94" = "Una barra di plastica pallida e una lampada con catenella che scorre su un binario sopra di essa";
+"scene94_off" = "Lampada spenta, brilla il %d%% della barra";
+"scene94_on" = "Lampada accesa, al %d%% del binario";
 "scene95" = "Un tubetto di dentifricio pieno, sdraiato, con il suo tappo";
 "scene96" = "Una barra da cinque parti, un bicchiere da cinque e un bicchiere da tre";
 "scene97" = "Un gatto che dorme sulla barra";

@@ -58,7 +58,9 @@
     <string name="scene91">Un laccio annodato a fiocco</string>
     <string name="scene92">La barra si riempie a ritmo costante, poi passa dietro un muro che nasconde la sua seconda metà</string>
     <string name="scene93">Nove punti su uno schermo non proprio pulito</string>
-    <string name="scene94">Una stanza luminosa con un interruttore, e una stella di plastica pallida sul muro</string>
+    <string name="scene94">Una barra di plastica pallida e una lampada con catenella che scorre su un binario sopra di essa</string>
+    <string name="scene94_on">Lampada accesa, al %d%% del binario</string>
+    <string name="scene94_off">Lampada spenta, brilla il %d%% della barra</string>
     <string name="scene95">Un tubetto di dentifricio pieno, sdraiato, con il suo tappo</string>
     <string name="scene96">Una barra da cinque parti, un bicchiere da cinque e un bicchiere da tre</string>
     <string name="scene97">Un gatto che dorme sulla barra</string>

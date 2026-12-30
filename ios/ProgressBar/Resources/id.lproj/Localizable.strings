@@ -169,8 +169,8 @@
 "hint_92_2" = "Hitung dalam hati: di belakang sama lamanya dengan di depan.";
 "hint_93_1" = "Ada yang pernah ke sini sebelum kamu. Tangkap cahayanya.";
 "hint_93_2" = "Miringkan ponsel: bekas jarinya muncul. Ikuti dalam satu gerakan.";
-"hint_94_1" = "Cahaya tidak memperlihatkan semuanya.";
-"hint_94_2" = "Matikan, lalu sentuh yang berpendar.";
+"hint_94_1" = "Bar ini menyimpan cahaya yang diterimanya.";
+"hint_94_2" = "Gerakkan lampu di sepanjang bar, lalu matikan.";
 "hint_95_1" = "Tidak ada yang keluar? Lihat ujung satunya.";
 "hint_95_2" = "Lepas tutupnya, lalu pencet dari pangkal tube sampai ke lubangnya.";
 "hint_96_1" = "Bar juga bisa dituang.";
@@ -265,7 +265,9 @@
 "scene91" = "Tali sepatu yang diikat pita";
 "scene92" = "Bar terisi dengan laju tetap, lalu masuk ke balik dinding yang menyembunyikan paruh keduanya";
 "scene93" = "Sembilan titik di layar yang tidak begitu bersih";
-"scene94" = "Ruangan terang dengan sakelar lampu, dan bintang plastik pucat di dinding";
+"scene94" = "Bar dari plastik pucat, dan lampu berantai yang bergeser pada rel di atasnya";
+"scene94_off" = "Lampu mati, %d%% bar berpendar";
+"scene94_on" = "Lampu menyala, di %d%% rel";
 "scene95" = "Tabung pasta gigi penuh yang tergeletak, dengan tutup terpasang";
 "scene96" = "Bar untuk lima bagian, gelas untuk lima bagian, dan gelas untuk tiga bagian";
 "scene97" = "Kucing yang tidur di atas bar";

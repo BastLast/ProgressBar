@@ -169,8 +169,8 @@
 "hint_92_2" = "İçinden say: arkada da öndeki kadar sürüyor.";
 "hint_93_1" = "Senden önce biri buradaydı. Işığı yakala.";
 "hint_93_2" = "Telefonu eğ: parmak izi belirir. Tek çizgide takip et.";
-"hint_94_1" = "Işık her şeyi göstermez.";
-"hint_94_2" = "Işığı kapat, sonra parlayana dokun.";
+"hint_94_1" = "Bu çubuk aldığı ışığı saklar.";
+"hint_94_2" = "Lambayı çubuğun tamamında gezdir, sonra söndür.";
 "hint_95_1" = "Hiçbir şey çıkmıyor mu? Öbür uca bak.";
 "hint_95_2" = "Kapağı çıkar, sonra tüpü en dibinden ağzına kadar sık.";
 "hint_96_1" = "Çubuk da boşaltılabilir.";
@@ -265,7 +265,9 @@
 "scene91" = "Fiyonk yapılmış bir bağcık";
 "scene92" = "Çubuk sabit bir hızla doluyor, sonra ikinci yarısını gizleyen bir duvarın arkasına geçiyor";
 "scene93" = "Pek temiz olmayan bir ekranda dokuz nokta";
-"scene94" = "Işık düğmesi olan aydınlık bir oda ve duvarda soluk renkli plastik bir yıldız";
+"scene94" = "Soluk plastikten bir çubuk ve üstündeki rayda kayan zincirli bir lamba";
+"scene94_off" = "Lamba kapalı, çubuğun %%%d kadarı parlıyor";
+"scene94_on" = "Lamba açık, rayın %%%d noktasında";
 "scene95" = "Yatık duran, kapağı takılı, dolu bir diş macunu tüpü";
 "scene96" = "Beş birimlik bir çubuk, beş birimlik bir bardak ve üç birimlik bir bardak";
 "scene97" = "Çubuğun üstünde uyuyan bir kedi";

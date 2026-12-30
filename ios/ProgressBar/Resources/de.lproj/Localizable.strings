@@ -169,8 +169,8 @@
 "hint_92_2" = "Zähl im Kopf: Er braucht hinten genauso lange wie vorne.";
 "hint_93_1" = "Jemand war vor dir hier. Fang das Licht ein.";
 "hint_93_2" = "Neige das Handy: Die Fingerspur erscheint. Folge ihr in einem Zug.";
-"hint_94_1" = "Licht zeigt nicht alles.";
-"hint_94_2" = "Schalte es aus und berühre dann, was leuchtet.";
+"hint_94_1" = "Dieser Balken behält das Licht, das er bekommt.";
+"hint_94_2" = "Führe die Lampe über den ganzen Balken, dann schalte sie aus.";
 "hint_95_1" = "Es kommt nichts raus? Schau ans andere Ende.";
 "hint_95_2" = "Nimm den Deckel ab, dann drück vom Ende der Tube bis zur Öffnung.";
 "hint_96_1" = "Auch der Balken lässt sich ausgießen.";
@@ -265,7 +265,9 @@
 "scene91" = "Ein zur Schleife gebundener Schnürsenkel";
 "scene92" = "Der Balken füllt sich gleichmäßig und verschwindet dann hinter einer Wand, die seine zweite Hälfte verdeckt";
 "scene93" = "Neun Punkte auf einem nicht ganz sauberen Bildschirm";
-"scene94" = "Ein heller Raum mit einem Lichtschalter und ein blasser Plastikstern an der Wand";
+"scene94" = "Ein Balken aus blassem Plastik und eine Lampe mit Kette, die auf einer Schiene darüber gleitet";
+"scene94_off" = "Lampe aus, %d %% des Balkens leuchten";
+"scene94_on" = "Lampe an, bei %d %% der Schiene";
 "scene95" = "Eine volle Zahnpastatube, liegend, mit Deckel";
 "scene96" = "Ein Balken mit fünf Teilen, ein Glas mit fünf und ein Glas mit drei";
 "scene97" = "Eine Katze schläft auf dem Balken";

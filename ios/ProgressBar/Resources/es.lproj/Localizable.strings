@@ -169,8 +169,8 @@
 "hint_92_2" = "Cuenta mentalmente: tarda lo mismo por detrás que por delante.";
 "hint_93_1" = "Alguien ha pasado antes que tú. Busca la luz.";
 "hint_93_2" = "Inclina el teléfono: aparece la huella del dedo. Síguela de un solo trazo.";
-"hint_94_1" = "La luz no lo muestra todo.";
-"hint_94_2" = "Apágala y toca lo que brilla.";
+"hint_94_1" = "Esta barra guarda la luz que recibe.";
+"hint_94_2" = "Pasa la lámpara por toda la barra y luego apágala.";
 "hint_95_1" = "¿No sale nada? Mira el otro extremo.";
 "hint_95_2" = "Quita el tapón y aprieta desde el fondo del tubo hasta la boca.";
 "hint_96_1" = "La barra también se puede verter.";
@@ -265,7 +265,9 @@
 "scene91" = "Un cordón atado con un lazo";
 "scene92" = "La barra se llena a ritmo constante, y luego pasa detrás de una pared que oculta su segunda mitad";
 "scene93" = "Nueve puntos en una pantalla no del todo limpia";
-"scene94" = "Una habitación iluminada con un interruptor, y una estrella de plástico pálido en la pared";
+"scene94" = "Una barra de plástico pálido y una lámpara con cadenita que se desliza por un riel encima";
+"scene94_off" = "Lámpara apagada, brilla el %d %% de la barra";
+"scene94_on" = "Lámpara encendida, al %d %% del riel";
 "scene95" = "Un tubo de pasta de dientes lleno, tumbado, con su tapón puesto";
 "scene96" = "Una barra de cinco partes, un vaso de cinco y un vaso de tres";
 "scene97" = "Un gato dormido sobre la barra";

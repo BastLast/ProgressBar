@@ -169,8 +169,8 @@
 "hint_92_2" = "Count in your head: it takes as long behind as in front.";
 "hint_93_1" = "Someone was here before you. Catch the light.";
 "hint_93_2" = "Tilt the phone: the mark of the finger appears. Follow it in one go.";
-"hint_94_1" = "Light does not show everything.";
-"hint_94_2" = "Switch it off, then touch what glows.";
+"hint_94_1" = "This bar keeps the light it is given.";
+"hint_94_2" = "Take the lamp all along the bar, then switch it off.";
 "hint_95_1" = "Nothing comes out? Look at the other end.";
 "hint_95_2" = "Take the cap off, then press from the very bottom of the tube up to the opening.";
 "hint_96_1" = "The bar can be poured too.";
@@ -265,7 +265,9 @@
 "scene91" = "A lace tied in a bow";
 "scene92" = "The bar fills at a steady pace, then goes behind a wall that hides its second half";
 "scene93" = "Nine dots on a screen that is not quite clean";
-"scene94" = "A bright room with a light switch, and a pale plastic star on the wall";
+"scene94" = "A bar of pale plastic, and a lamp with a chain that slides along a rail above it";
+"scene94_off" = "Lamp off, %d%% of the bar glows";
+"scene94_on" = "Lamp on, at %d%% of the rail";
 "scene95" = "A full tube of toothpaste lying down, its cap on";
 "scene96" = "A bar of five parts, a glass of five and a glass of three";
 "scene97" = "A cat sleeping on the bar";

@@ -242,8 +242,8 @@
         <item>Neige das Handy: Die Fingerspur erscheint. Folge ihr in einem Zug.</item>
     </string-array>
     <string-array name="hints_94">
-        <item>Licht zeigt nicht alles.</item>
-        <item>Schalte es aus und berühre dann, was leuchtet.</item>
+        <item>Dieser Balken behält das Licht, das er bekommt.</item>
+        <item>Führe die Lampe über den ganzen Balken, dann schalte sie aus.</item>
     </string-array>
     <string-array name="hints_95">
         <item>Es kommt nichts raus? Schau ans andere Ende.</item>
