@@ -38,7 +38,15 @@ extension SolveTests {
             let ball = middle("ball0"), wide = l.barWidth / 2 - 14, high = H - 24 - l.barY - 34
             drag([ball, at(W / 2 - 14 - wide * 0.6, l.barY + 34 + high * 0.42)])
             wait(0.6)
-        case 102: let p = at(W / 2, H * 0.43 + 50 + 30); drag([p, at(p.x + 40, p.y)], in: 0.8); wait(1)
+        case 102:
+            // Too far, then back, in several goes
+            let p = at(W / 2, l.barY + 72)
+            drag([p, at(p.x + 150, p.y)], in: 0.6)
+            XCTAssertGreaterThan(l.filled, 60)
+            drag([p, at(p.x + 170, p.y)], in: 0.6); wait(1)
+            XCTAssertFalse(isWon)
+            XCTAssertLessThan(l.filled, 85)
+            drag([p, at(p.x - 75, p.y)], in: 0.6); wait(2.5)
         default: return false
         }
         return true
@@ -55,8 +63,30 @@ extension SolveTests {
                 XCTAssertEqual(l.filled, 50)
                 self.wait(2)
             },
-            102: { let p = self.at(self.level.W / 2, self.level.barY + 60); self.drag([p, self.at(p.x + 20, p.y)]); self.wait(3) }
+            102: {
+                // A nudge, the wrong way to its end, then right past the full bar without stopping there
+                let p = self.at(self.level.W / 2, self.level.barY + 72)
+                self.drag([p, self.at(p.x + 40, p.y)]); self.wait(3)
+                self.drag([p, self.at(p.x - 300, p.y)]); self.wait(3)
+                XCTAssertEqual(self.level.filled, 0)
+                self.drag([p, self.at(p.x + 370, p.y)], in: 0.3); self.wait(3)
+            }
         ]
+    }
+
+    /// The fence is moved without being seen: step by step, up to the full bar, and never past it unknowingly.
+    func testTheFenceIsWonByVoiceOver() {
+        open(102)
+        let fence = find("fence")
+        XCTAssertTrue(fence.accessibilityTraits.contains(.adjustable))
+        XCTAssertEqual(fence.accessibilityValue, "16 %")
+        fence.accessibilityDecrement(); wait(0.3)
+        XCTAssertLessThan(level.filled, 10)
+        for _ in 0..<20 where fence.accessibilityValue != "100 %" { fence.accessibilityIncrement(); wait(0.2) }
+        XCTAssertEqual(fence.accessibilityValue, "100 %")
+        XCTAssertFalse(isWon)
+        wait(2.5)
+        XCTAssertTrue(isWon)
     }
 
     /// Leaving the whole game counts as well, a mere pause does not.
