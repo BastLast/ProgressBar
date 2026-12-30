@@ -1,14 +1,116 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The two clues of a level: where to look, then what to do. hints_27 is for the level whose id is 27 in Levels.kt, not for
-     the one that shows 27. The ids up to 36 that are missing have a single clue, in strings.xml -->
+<!-- The clues of a level, from the vaguest to the plainest: where to look, then what to do. Most of the first levels have
+     only one. hints_27 is for the level whose id is 27 in Levels.kt, not for the one that shows 27 -->
 <resources>
+    <string-array name="hints_1">
+        <item>O botão, só isso.</item>
+    </string-array>
+    <string-array name="hints_2">
+        <item>Nunca o mesmo duas vezes seguidas.</item>
+    </string-array>
+    <string-array name="hints_3">
+        <item>Paciência: espere o botão acender de novo.</item>
+    </string-array>
+    <string-array name="hints_4">
+        <item>Deslize o dedo para a direita.</item>
+    </string-array>
+    <string-array name="hints_5">
+        <item>Mais rápido!</item>
+    </string-array>
+    <string-array name="hints_6">
+        <item>A barra gosta do escuro.</item>
+    </string-array>
+    <string-array name="hints_7">
+        <item>É preciso chegar exatamente a 100.</item>
+    </string-array>
+    <string-array name="hints_8">
+        <item>O fim do controle não é o lugar certo.</item>
+    </string-array>
+    <string-array name="hints_9">
+        <item>Pegue-o.</item>
+    </string-array>
+    <string-array name="hints_10">
+        <item>Uma vez para a direita, uma vez para a esquerda.</item>
+    </string-array>
+    <string-array name="hints_11">
+        <item>Coloque o celular em pé.</item>
+    </string-array>
+    <string-array name="hints_12">
+        <item>Aperte e não solte.</item>
+    </string-array>
+    <string-array name="hints_13">
+        <item>Um número de cada vez: a barra avisa se está esquentando.</item>
+    </string-array>
+    <string-array name="hints_14">
+        <item>Conecte-o e depois desconecte.</item>
+    </string-array>
+    <string-array name="hints_15">
+        <item>Uma vez à direita, duas à esquerda.</item>
+    </string-array>
+    <string-array name="hints_16">
+        <item>Esta tela está bem escura.</item>
+    </string-array>
+    <string-array name="hints_17">
+        <item>Os botões na lateral do celular.</item>
+    </string-array>
+    <string-array name="hints_18">
+        <item>Ele está tremendo. E você?</item>
+    </string-array>
+    <string-array name="hints_19">
+        <item>Não há botão. Ou será que há?</item>
+    </string-array>
+    <string-array name="hints_20">
+        <item>E se você não fizesse nada?</item>
+    </string-array>
+    <string-array name="hints_21">
+        <item>Passe a mão sobre a tela, várias vezes.</item>
+    </string-array>
+    <string-array name="hints_22">
+        <item>Estique, com dois dedos.</item>
+    </string-array>
+    <string-array name="hints_23">
+        <item>N de norte.</item>
+    </string-array>
+    <string-array name="hints_24">
+        <item>É preciso usar as duas mãos.</item>
+    </string-array>
+    <string-array name="hints_25">
+        <item>Deixe-o na mesa e gire uma volta completa.</item>
+    </string-array>
+    <string-array name="hints_26">
+        <item>Observe e depois repita.</item>
+    </string-array>
     <string-array name="hints_27">
         <item>Um carimbo é escrito ao contrário. Sua tela também.</item>
         <item>Vire o celular, com a tela para baixo. Não precisa de mesa.</item>
     </string-array>
+    <string-array name="hints_28">
+        <item>Deixe-o perfeitamente plano.</item>
+    </string-array>
+    <string-array name="hints_29">
+        <item>Deixe-o dormir um pouco: apague a tela.</item>
+    </string-array>
     <string-array name="hints_30">
         <item>O avião está preso por causa do celular.</item>
         <item>Ative o modo avião, ou desative se já estava ativado. Depois você pode deixar como antes.</item>
+    </string-array>
+    <string-array name="hints_31">
+        <item>Copiar, colar.</item>
+    </string-array>
+    <string-array name="hints_32">
+        <item>A barra segue os segundos. Aperte na virada do minuto.</item>
+    </string-array>
+    <string-array name="hints_33">
+        <item>Volte, sem medo.</item>
+    </string-array>
+    <string-array name="hints_34">
+        <item>Já está cheia? É mentira. Empurre-a até o começo.</item>
+    </string-array>
+    <string-array name="hints_35">
+        <item>Veja o botão piscar e repita: curto ou longo.</item>
+    </string-array>
+    <string-array name="hints_36">
+        <item>Num elevador em queda, não pesa nada. Segure bem e abaixe de uma vez, várias vezes.</item>
     </string-array>
     <string-array name="hints_37">
         <item>Falta alguma coisa nesta barra.</item>
@@ -17,6 +119,14 @@
     <string-array name="hints_38">
         <item>Estão batendo. Responda.</item>
         <item>Dê três batidinhas nas costas do celular.</item>
+    </string-array>
+    <string-array name="hints_39">
+        <item>Ela se enrola sozinha.</item>
+        <item>Empurre o freio e depois puxe a fita até o fim.</item>
+    </string-array>
+    <string-array name="hints_40">
+        <item>A outra sempre anda mais.</item>
+        <item>Empurre a fila de baixo.</item>
     </string-array>
     <string-array name="hints_41">
         <item>Está vazando.</item>
@@ -34,13 +144,33 @@
         <item>Esse número pesa bastante.</item>
         <item>Leve o número até a outra ponta da barra.</item>
     </string-array>
+    <string-array name="hints_45">
+        <item>Um dedo basta, se ele não sair da tela.</item>
+        <item>Deslize de uma ponta à outra do teclado, de uma só vez.</item>
+    </string-array>
     <string-array name="hints_46">
         <item>Psiu. Ela está dormindo.</item>
         <item>Balance o celular bem devagar, de um lado para o outro.</item>
     </string-array>
+    <string-array name="hints_47">
+        <item>Olhe também as vizinhas.</item>
+        <item>Toque na casa que está pulsando.</item>
+    </string-array>
+    <string-array name="hints_48">
+        <item>Veja onde caem as migalhas.</item>
+        <item>Raspe acima da barra, para que elas caiam dentro.</item>
+    </string-array>
+    <string-array name="hints_49">
+        <item>Não é muito forte, hein.</item>
+        <item>Mais longa, com letras, números e símbolos.</item>
+    </string-array>
     <string-array name="hints_50">
         <item>A areia está embaixo.</item>
         <item>Vire o celular de cabeça para baixo e espere.</item>
+    </string-array>
+    <string-array name="hints_51">
+        <item>Onde foi parar a barra?</item>
+        <item>Desenhe-a, de um ponto ao outro, sem tirar o dedo.</item>
     </string-array>
     <string-array name="hints_52">
         <item>O código está bem na sua frente. Estava em todos os níveis.</item>
@@ -54,9 +184,25 @@
         <item>Ela rola. E há um buraco na sua tela.</item>
         <item>Incline o celular para levar a bolinha até a câmera.</item>
     </string-array>
+    <string-array name="hints_55">
+        <item>Afaste-se um pouco.</item>
+        <item>Faça pinça na tela com dois dedos, como em um mapa.</item>
+    </string-array>
+    <string-array name="hints_56">
+        <item>Espere acalmar.</item>
+        <item>Continue apertando e solte quando nada mais estourar.</item>
+    </string-array>
+    <string-array name="hints_57">
+        <item>Ele não gosta de pressa.</item>
+        <item>Arraste-o bem devagar.</item>
+    </string-array>
     <string-array name="hints_58">
         <item>Este relógio está errado.</item>
         <item>Acerte-o com a hora de agora.</item>
+    </string-array>
+    <string-array name="hints_59">
+        <item>Elas têm medo do seu dedo.</item>
+        <item>Empurre-as para o cercado, sem tocar nelas.</item>
     </string-array>
     <string-array name="hints_60">
         <item>Uma bola, uma rede…</item>
@@ -74,85 +220,13 @@
         <item>Olhe nos cantos.</item>
         <item>Puxe o canto levantado e descole a folha.</item>
     </string-array>
-    <string-array name="hints_65">
-        <item>Seu dedo não é a seta.</item>
-        <item>Deslize para mover a seta, toque para clicar.</item>
-    </string-array>
-    <string-array name="hints_69">
-        <item>Não dá para ver nada aqui.</item>
-        <item>Acenda a lanterna do celular.</item>
-    </string-array>
-    <string-array name="hints_71">
-        <item>Esse é mesmo o número certo?</item>
-        <item>Troque os algarismos de lugar. O que ainda falta está lá em cima.</item>
-    </string-array>
-    <string-array name="hints_72">
-        <item>Ninguém pode ver você.</item>
-        <item>Avance com o olho fechado e pare assim que ele abrir.</item>
-    </string-array>
-    <string-array name="hints_81">
-        <item>Tem certeza de que está do lado certo?</item>
-        <item>Vire e tente de novo. E depois mais uma vez.</item>
-    </string-array>
-    <string-array name="hints_85">
-        <item>Um zero não vale nada. Bem, depende de onde.</item>
-        <item>Coloque os dois zeros à direita do 1.</item>
-    </string-array>
-    <string-array name="hints_91">
-        <item>Quanto mais você puxa, mais aperta.</item>
-        <item>Puxe uma ponta, não uma alça.</item>
-    </string-array>
-    <string-array name="hints_97">
-        <item>Não se tira um gato do lugar.</item>
-        <item>Mexa o dedo um pouco mais longe: ele virá caçá-lo.</item>
-    </string-array>
-    <string-array name="hints_39">
-        <item>Ela se enrola sozinha.</item>
-        <item>Empurre o freio e depois puxe a fita até o fim.</item>
-    </string-array>
-    <string-array name="hints_40">
-        <item>A outra sempre anda mais.</item>
-        <item>Empurre a fila de baixo.</item>
-    </string-array>
-    <string-array name="hints_45">
-        <item>Um dedo basta, se ele não sair da tela.</item>
-        <item>Deslize de uma ponta à outra do teclado, de uma só vez.</item>
-    </string-array>
-    <string-array name="hints_47">
-        <item>Olhe também as vizinhas.</item>
-        <item>Toque na casa que está pulsando.</item>
-    </string-array>
-    <string-array name="hints_48">
-        <item>Veja onde caem as migalhas.</item>
-        <item>Raspe acima da barra, para que elas caiam dentro.</item>
-    </string-array>
-    <string-array name="hints_49">
-        <item>Não é muito forte, hein.</item>
-        <item>Mais longa, com letras, números e símbolos.</item>
-    </string-array>
-    <string-array name="hints_51">
-        <item>Onde foi parar a barra?</item>
-        <item>Desenhe-a, de um ponto ao outro, sem tirar o dedo.</item>
-    </string-array>
-    <string-array name="hints_55">
-        <item>Afaste-se um pouco.</item>
-        <item>Faça pinça na tela com dois dedos, como em um mapa.</item>
-    </string-array>
-    <string-array name="hints_56">
-        <item>Espere acalmar.</item>
-        <item>Continue apertando e solte quando nada mais estourar.</item>
-    </string-array>
-    <string-array name="hints_57">
-        <item>Ele não gosta de pressa.</item>
-        <item>Arraste-o bem devagar.</item>
-    </string-array>
-    <string-array name="hints_59">
-        <item>Elas têm medo do seu dedo.</item>
-        <item>Empurre-as para o cercado, sem tocar nelas.</item>
-    </string-array>
     <string-array name="hints_64">
         <item>É longo. O que você costuma fazer?</item>
         <item>Toque duas vezes, rápido, no lado direito da tela.</item>
+    </string-array>
+    <string-array name="hints_65">
+        <item>Seu dedo não é a seta.</item>
+        <item>Deslize para mover a seta, toque para clicar.</item>
     </string-array>
     <string-array name="hints_66">
         <item>Um dado tem seis faces. Seu celular também.</item>
@@ -166,9 +240,21 @@
         <item>Ainda falta uma.</item>
         <item>Olhe o número: há uma bolha escondida nele.</item>
     </string-array>
+    <string-array name="hints_69">
+        <item>Não dá para ver nada aqui.</item>
+        <item>Acenda a lanterna do celular.</item>
+    </string-array>
     <string-array name="hints_70">
         <item>Bem a peça de que você precisava.</item>
         <item>Toque nela para colocá-la em pé e deslize até a coluna vazia.</item>
+    </string-array>
+    <string-array name="hints_71">
+        <item>Esse é mesmo o número certo?</item>
+        <item>Troque os algarismos de lugar. O que ainda falta está lá em cima.</item>
+    </string-array>
+    <string-array name="hints_72">
+        <item>Ninguém pode ver você.</item>
+        <item>Avance com o olho fechado e pare assim que ele abrir.</item>
     </string-array>
     <string-array name="hints_73">
         <item>Você joga bem demais.</item>
@@ -202,6 +288,10 @@
         <item>Olhe de outro ângulo.</item>
         <item>Incline o celular devagar até as peças se alinharem.</item>
     </string-array>
+    <string-array name="hints_81">
+        <item>Tem certeza de que está do lado certo?</item>
+        <item>Vire e tente de novo. E depois mais uma vez.</item>
+    </string-array>
     <string-array name="hints_82">
         <item>Ela não virá até você.</item>
         <item>Puxe a estrada na sua direção, várias vezes: quem se move é você.</item>
@@ -213,6 +303,10 @@
     <string-array name="hints_84">
         <item>Pedir ajuda não é vergonha nenhuma.</item>
         <item>De novo! Aperte o “?” de novo.</item>
+    </string-array>
+    <string-array name="hints_85">
+        <item>Um zero não vale nada. Bem, depende de onde.</item>
+        <item>Coloque os dois zeros à direita do 1.</item>
     </string-array>
     <string-array name="hints_86">
         <item>Ainda tem mais lá dentro.</item>
@@ -234,6 +328,10 @@
         <item>Por aqui não passa. E pelo outro lado?</item>
         <item>Deslize para a esquerda.</item>
     </string-array>
+    <string-array name="hints_91">
+        <item>Quanto mais você puxa, mais aperta.</item>
+        <item>Puxe uma ponta, não uma alça.</item>
+    </string-array>
     <string-array name="hints_92">
         <item>Ela nunca desacelera.</item>
         <item>Conte de cabeça: ela leva o mesmo tempo atrás e na frente.</item>
@@ -253,6 +351,10 @@
     <string-array name="hints_96">
         <item>A barra também pode ser despejada.</item>
         <item>Esvazie a barra no copo grande, complete com o pequeno e despeje o grande de volta na barra.</item>
+    </string-array>
+    <string-array name="hints_97">
+        <item>Não se tira um gato do lugar.</item>
+        <item>Mexa o dedo um pouco mais longe: ele virá caçá-lo.</item>
     </string-array>
     <string-array name="hints_98">
         <item>Ele já está apertado.</item>

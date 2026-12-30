@@ -1,14 +1,116 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The two clues of a level: where to look, then what to do. hints_27 is for the level whose id is 27 in Levels.kt, not for
-     the one that shows 27. The ids up to 36 that are missing have a single clue, in strings.xml -->
+<!-- The clues of a level, from the vaguest to the plainest: where to look, then what to do. Most of the first levels have
+     only one. hints_27 is for the level whose id is 27 in Levels.kt, not for the one that shows 27 -->
 <resources>
+    <string-array name="hints_1">
+        <item>Sadece düğme.</item>
+    </string-array>
+    <string-array name="hints_2">
+        <item>Asla üst üste iki kez aynısı değil.</item>
+    </string-array>
+    <string-array name="hints_3">
+        <item>Sabır: düğmenin yeniden yanmasını bekle.</item>
+    </string-array>
+    <string-array name="hints_4">
+        <item>Parmağını sağa kaydır.</item>
+    </string-array>
+    <string-array name="hints_5">
+        <item>Daha hızlı!</item>
+    </string-array>
+    <string-array name="hints_6">
+        <item>Çubuk karanlığı sever.</item>
+    </string-array>
+    <string-array name="hints_7">
+        <item>Tam 100’e ulaşmalısın.</item>
+    </string-array>
+    <string-array name="hints_8">
+        <item>Kaydırıcının sonu doğru yer değil.</item>
+    </string-array>
+    <string-array name="hints_9">
+        <item>Yakala onu.</item>
+    </string-array>
+    <string-array name="hints_10">
+        <item>Bir sağa, bir sola.</item>
+    </string-array>
+    <string-array name="hints_11">
+        <item>Telefonu dik tut.</item>
+    </string-array>
+    <string-array name="hints_12">
+        <item>Bas ve bırakma.</item>
+    </string-array>
+    <string-array name="hints_13">
+        <item>Her seferinde bir rakam: çubuk yaklaştığını söyler.</item>
+    </string-array>
+    <string-array name="hints_14">
+        <item>Şarja tak, sonra çıkar.</item>
+    </string-array>
+    <string-array name="hints_15">
+        <item>Sağda bir kez, solda iki kez.</item>
+    </string-array>
+    <string-array name="hints_16">
+        <item>Bu ekran epey karanlık.</item>
+    </string-array>
+    <string-array name="hints_17">
+        <item>Telefonun yanındaki düğmeler.</item>
+    </string-array>
+    <string-array name="hints_18">
+        <item>O titriyor. Ya sen?</item>
+    </string-array>
+    <string-array name="hints_19">
+        <item>Düğme yok. Yoksa var mı?</item>
+    </string-array>
+    <string-array name="hints_20">
+        <item>Ya hiçbir şey yapmasan?</item>
+    </string-array>
+    <string-array name="hints_21">
+        <item>Elini ekranın üzerinden birkaç kez geçir.</item>
+    </string-array>
+    <string-array name="hints_22">
+        <item>İki parmağınla aç.</item>
+    </string-array>
+    <string-array name="hints_23">
+        <item>N, kuzey demek.</item>
+    </string-array>
+    <string-array name="hints_24">
+        <item>İki elini de kullanmalısın.</item>
+    </string-array>
+    <string-array name="hints_25">
+        <item>Masaya koy ve tam bir tur döndür.</item>
+    </string-array>
+    <string-array name="hints_26">
+        <item>İzle, sonra tekrarla.</item>
+    </string-array>
     <string-array name="hints_27">
         <item>Kaşenin yazısı terstir. Ekranınki de öyle.</item>
         <item>Telefonu ekranı aşağı bakacak şekilde çevir. Masa gerekmez.</item>
     </string-array>
+    <string-array name="hints_28">
+        <item>Tamamen düz bir yere koy.</item>
+    </string-array>
+    <string-array name="hints_29">
+        <item>Biraz uyusun: ekranı kapat.</item>
+    </string-array>
     <string-array name="hints_30">
         <item>Uçak telefon yüzünden takılıp kaldı.</item>
         <item>Uçak modunu aç, zaten açıksa kapat. Sonra eski haline getirebilirsin.</item>
+    </string-array>
+    <string-array name="hints_31">
+        <item>Kopyala, yapıştır.</item>
+    </string-array>
+    <string-array name="hints_32">
+        <item>Çubuk saniyeleri izler. Dakika başında bas.</item>
+    </string-array>
+    <string-array name="hints_33">
+        <item>Geri dön, korkma.</item>
+    </string-array>
+    <string-array name="hints_34">
+        <item>Zaten dolu mu? Yalan söylüyor. Onu başa kadar geri it.</item>
+    </string-array>
+    <string-array name="hints_35">
+        <item>Düğmenin yanıp sönüşünü izle, sonra tekrarla: kısa ya da uzun.</item>
+    </string-array>
+    <string-array name="hints_36">
+        <item>Düşen bir asansörde ağırlığı yoktur. Sıkıca tut ve birkaç kez hızla aşağı indir.</item>
     </string-array>
     <string-array name="hints_37">
         <item>Bu çubukta bir şey eksik.</item>
@@ -17,6 +119,14 @@
     <string-array name="hints_38">
         <item>Biri kapıyı çalıyor. Cevap ver.</item>
         <item>Telefonun arkasına üç kez vur.</item>
+    </string-array>
+    <string-array name="hints_39">
+        <item>Kendi kendine geri sarıyor.</item>
+        <item>Frene bas, sonra şeridi sonuna kadar çek.</item>
+    </string-array>
+    <string-array name="hints_40">
+        <item>Hep öbürü daha hızlı ilerler.</item>
+        <item>Alttaki sırayı it.</item>
     </string-array>
     <string-array name="hints_41">
         <item>Su sızdırıyor.</item>
@@ -34,13 +144,33 @@
         <item>Bu sayı epey ağır.</item>
         <item>Sayıyı çubuğun öbür ucuna taşı.</item>
     </string-array>
+    <string-array name="hints_45">
+        <item>Ekrandan hiç kalkmazsa tek parmak yeter.</item>
+        <item>Tuşların bir ucundan öbür ucuna tek seferde kaydır.</item>
+    </string-array>
     <string-array name="hints_46">
         <item>Şşş. Uykuya dalıyor.</item>
         <item>Telefonu yavaşça bir yandan öbür yana salla.</item>
     </string-array>
+    <string-array name="hints_47">
+        <item>Komşularına da dikkat et.</item>
+        <item>Atan kareye dokun.</item>
+    </string-array>
+    <string-array name="hints_48">
+        <item>Kırıntıların nereye düştüğüne bak.</item>
+        <item>Çubuğun üstündeki yeri kazı ki içine düşsünler.</item>
+    </string-array>
+    <string-array name="hints_49">
+        <item>Pek güçlü değil bu.</item>
+        <item>Daha uzun olsun; harf, rakam ve işaret kullan.</item>
+    </string-array>
     <string-array name="hints_50">
         <item>Kum aşağıda.</item>
         <item>Telefonu baş aşağı çevir ve bekle.</item>
+    </string-array>
+    <string-array name="hints_51">
+        <item>Çubuk nereye gitti?</item>
+        <item>Onu çiz, bir noktadan öbürüne, parmağını kaldırmadan.</item>
     </string-array>
     <string-array name="hints_52">
         <item>Kod gözünün önünde. Her bölümde vardı.</item>
@@ -54,9 +184,25 @@
         <item>Yuvarlanıyor. Ve ekranında bir delik var.</item>
         <item>Telefonu eğerek bilyeyi kameraya götür.</item>
     </string-array>
+    <string-array name="hints_55">
+        <item>Biraz geri çekil.</item>
+        <item>Ekranı iki parmağınla kıstır, haritadaki gibi.</item>
+    </string-array>
+    <string-array name="hints_56">
+        <item>Sakinleşmesini bekle.</item>
+        <item>Basılı tut, artık hiçbir şey patlamayınca bırak.</item>
+    </string-array>
+    <string-array name="hints_57">
+        <item>Aceleye getirilmeyi sevmez.</item>
+        <item>Çok yavaş sürükle.</item>
+    </string-array>
     <string-array name="hints_58">
         <item>Bu saat yanlış.</item>
         <item>Şu an saat kaçsa ona ayarla.</item>
+    </string-array>
+    <string-array name="hints_59">
+        <item>Parmağından korkuyorlar.</item>
+        <item>Onları dokunmadan ağıla doğru it.</item>
     </string-array>
     <string-array name="hints_60">
         <item>Bir top, bir file…</item>
@@ -74,85 +220,13 @@
         <item>Köşelere bak.</item>
         <item>Kalkık köşeden çek ve kâğıdı sök.</item>
     </string-array>
-    <string-array name="hints_65">
-        <item>Parmağın ok değil.</item>
-        <item>Oku hareket ettirmek için kaydır, tıklamak için dokun.</item>
-    </string-array>
-    <string-array name="hints_69">
-        <item>Burası zifiri karanlık.</item>
-        <item>Telefonunun fenerini aç.</item>
-    </string-array>
-    <string-array name="hints_71">
-        <item>Doğru numara gerçekten bu mu?</item>
-        <item>Rakamların yerini değiştir. Hâlâ eksik olan yukarıda.</item>
-    </string-array>
-    <string-array name="hints_72">
-        <item>Kimse seni görmesin.</item>
-        <item>Göz kapalıyken ilerle, açılır açılmaz dur.</item>
-    </string-array>
-    <string-array name="hints_81">
-        <item>Doğru taktığına emin misin?</item>
-        <item>Çevir ve yeniden dene. Sonra bir kez daha.</item>
-    </string-array>
-    <string-array name="hints_85">
-        <item>Sıfırın değeri yoktur. Yani, yerine bağlı.</item>
-        <item>İki sıfırı 1’in sağına koy.</item>
-    </string-array>
-    <string-array name="hints_91">
-        <item>Çektikçe daha çok sıkılıyor.</item>
-        <item>Bir ucundan çek, halkasından değil.</item>
-    </string-array>
-    <string-array name="hints_97">
-        <item>Bir kedi yerinden kaldırılmaz.</item>
-        <item>Parmağını biraz uzakta oynat: onu yakalamaya gelir.</item>
-    </string-array>
-    <string-array name="hints_39">
-        <item>Kendi kendine geri sarıyor.</item>
-        <item>Frene bas, sonra şeridi sonuna kadar çek.</item>
-    </string-array>
-    <string-array name="hints_40">
-        <item>Hep öbürü daha hızlı ilerler.</item>
-        <item>Alttaki sırayı it.</item>
-    </string-array>
-    <string-array name="hints_45">
-        <item>Ekrandan hiç kalkmazsa tek parmak yeter.</item>
-        <item>Tuşların bir ucundan öbür ucuna tek seferde kaydır.</item>
-    </string-array>
-    <string-array name="hints_47">
-        <item>Komşularına da dikkat et.</item>
-        <item>Atan kareye dokun.</item>
-    </string-array>
-    <string-array name="hints_48">
-        <item>Kırıntıların nereye düştüğüne bak.</item>
-        <item>Çubuğun üstündeki yeri kazı ki içine düşsünler.</item>
-    </string-array>
-    <string-array name="hints_49">
-        <item>Pek güçlü değil bu.</item>
-        <item>Daha uzun olsun; harf, rakam ve işaret kullan.</item>
-    </string-array>
-    <string-array name="hints_51">
-        <item>Çubuk nereye gitti?</item>
-        <item>Onu çiz, bir noktadan öbürüne, parmağını kaldırmadan.</item>
-    </string-array>
-    <string-array name="hints_55">
-        <item>Biraz geri çekil.</item>
-        <item>Ekranı iki parmağınla kıstır, haritadaki gibi.</item>
-    </string-array>
-    <string-array name="hints_56">
-        <item>Sakinleşmesini bekle.</item>
-        <item>Basılı tut, artık hiçbir şey patlamayınca bırak.</item>
-    </string-array>
-    <string-array name="hints_57">
-        <item>Aceleye getirilmeyi sevmez.</item>
-        <item>Çok yavaş sürükle.</item>
-    </string-array>
-    <string-array name="hints_59">
-        <item>Parmağından korkuyorlar.</item>
-        <item>Onları dokunmadan ağıla doğru it.</item>
-    </string-array>
     <string-array name="hints_64">
         <item>Uzun sürüyor. Normalde ne yaparsın?</item>
         <item>Ekranın sağ tarafına hızlıca iki kez dokun.</item>
+    </string-array>
+    <string-array name="hints_65">
+        <item>Parmağın ok değil.</item>
+        <item>Oku hareket ettirmek için kaydır, tıklamak için dokun.</item>
     </string-array>
     <string-array name="hints_66">
         <item>Zarın altı yüzü var. Telefonunun da.</item>
@@ -166,9 +240,21 @@
         <item>Bir tane kaldı.</item>
         <item>Sayıya bak: içinde bir baloncuk saklı.</item>
     </string-array>
+    <string-array name="hints_69">
+        <item>Burası zifiri karanlık.</item>
+        <item>Telefonunun fenerini aç.</item>
+    </string-array>
     <string-array name="hints_70">
         <item>Tam da ihtiyacın olan parça.</item>
         <item>Dikleştirmek için dokun, sonra boş sütuna kaydır.</item>
+    </string-array>
+    <string-array name="hints_71">
+        <item>Doğru numara gerçekten bu mu?</item>
+        <item>Rakamların yerini değiştir. Hâlâ eksik olan yukarıda.</item>
+    </string-array>
+    <string-array name="hints_72">
+        <item>Kimse seni görmesin.</item>
+        <item>Göz kapalıyken ilerle, açılır açılmaz dur.</item>
     </string-array>
     <string-array name="hints_73">
         <item>Fazla iyi oynuyorsun.</item>
@@ -202,6 +288,10 @@
         <item>Başka bir açıdan bak.</item>
         <item>Parçalar hizalanana kadar telefonu yavaşça eğ.</item>
     </string-array>
+    <string-array name="hints_81">
+        <item>Doğru taktığına emin misin?</item>
+        <item>Çevir ve yeniden dene. Sonra bir kez daha.</item>
+    </string-array>
     <string-array name="hints_82">
         <item>O sana gelmeyecek.</item>
         <item>Yolu tekrar tekrar kendine doğru çek: hareket eden sensin.</item>
@@ -213,6 +303,10 @@
     <string-array name="hints_84">
         <item>Yardım istemek ayıp değil.</item>
         <item>Bir daha! “?” düğmesine bir daha bas.</item>
+    </string-array>
+    <string-array name="hints_85">
+        <item>Sıfırın değeri yoktur. Yani, yerine bağlı.</item>
+        <item>İki sıfırı 1’in sağına koy.</item>
     </string-array>
     <string-array name="hints_86">
         <item>İçinde daha var.</item>
@@ -234,6 +328,10 @@
         <item>Buradan geçilmiyor. Ya öbür taraftan?</item>
         <item>Sola kaydır.</item>
     </string-array>
+    <string-array name="hints_91">
+        <item>Çektikçe daha çok sıkılıyor.</item>
+        <item>Bir ucundan çek, halkasından değil.</item>
+    </string-array>
     <string-array name="hints_92">
         <item>Hiç yavaşlamıyor.</item>
         <item>İçinden say: arkada da öndeki kadar sürüyor.</item>
@@ -253,6 +351,10 @@
     <string-array name="hints_96">
         <item>Çubuk da boşaltılabilir.</item>
         <item>Çubuğu büyük bardağa boşalt, küçük bardakla tamamla, sonra büyüğü yeniden çubuğa dök.</item>
+    </string-array>
+    <string-array name="hints_97">
+        <item>Bir kedi yerinden kaldırılmaz.</item>
+        <item>Parmağını biraz uzakta oynat: onu yakalamaya gelir.</item>
     </string-array>
     <string-array name="hints_98">
         <item>Zaten basılı.</item>

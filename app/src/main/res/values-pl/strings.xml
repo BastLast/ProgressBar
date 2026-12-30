@@ -22,44 +22,4 @@
     <string name="the_end">Brawo, wszystkie paski są pełne!\nDziękujemy za grę. Będzie więcej poziomów.</string>
     <string name="rules">Wypełnij pasek, aby przejść do następnego poziomu. Za każdym razem wypełnia się inaczej: odkryj jak, palcami albo telefonem.\n\nUtknęło? W końcu pojawi się „?”.</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
-
-    <!-- One per level, by its id in Levels.kt, from 1 to 36: not by the number it shows -->
-    <string-array name="hints">
-        <item>Po prostu przycisk.</item>
-        <item>Nigdy dwa razy z rzędu ten sam.</item>
-        <item>Cierpliwości: poczekaj, aż przycisk znów się zaświeci.</item>
-        <item>Przesuń palcem w prawo.</item>
-        <item>Szybciej!</item>
-        <item>Pasek lubi ciemność.</item>
-        <item>Trzeba trafić dokładnie w 100.</item>
-        <item>Koniec suwaka to nie to miejsce.</item>
-        <item>Złap go.</item>
-        <item>Raz w prawo, raz w lewo.</item>
-        <item>Postaw telefon pionowo.</item>
-        <item>Naciśnij i nie puszczaj.</item>
-        <item>Po jednej cyfrze: pasek pokaże, czy jest cieplej.</item>
-        <item>Podłącz go, a potem odłącz.</item>
-        <item>Raz po prawej, dwa razy po lewej.</item>
-        <item>Dość ciemny ten ekran.</item>
-        <item>Przyciski z boku telefonu.</item>
-        <item>Trzęsie się. A ty?</item>
-        <item>Nie ma przycisku. A może jest?</item>
-        <item>A gdyby tak nic nie robić?</item>
-        <item>Przesuń dłonią nad ekranem, kilka razy.</item>
-        <item>Rozciągnij, dwoma palcami.</item>
-        <item>N jak północ.</item>
-        <item>Potrzebne są obie ręce.</item>
-        <item>Połóż go na stole i obróć o pełny obrót.</item>
-        <item>Patrz, a potem powtórz.</item>
-        <item /> <!-- Id 27 has two, in hints.xml -->
-        <item>Połóż go idealnie płasko.</item>
-        <item>Daj mu chwilę pospać: wyłącz ekran.</item>
-        <item />
-        <item>Kopiuj, wklej.</item>
-        <item>Pasek podąża za sekundami. Naciśnij, gdy zacznie się minuta.</item>
-        <item>Cofnij się, bez obaw.</item>
-        <item>Już pełny? Kłamie. Przesuń go z powrotem na początek.</item>
-        <item>Patrz, jak miga przycisk, i powtórz: krótko lub długo.</item>
-        <item>W spadającej windzie nic nie waży. Trzymaj mocno i kilka razy szybko opuść rękę.</item>
-    </string-array>
 </resources>

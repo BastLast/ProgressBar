@@ -22,44 +22,4 @@
     <string name="the_end">¡Bravo, todas las barras están llenas!\nGracias por jugar. Llegarán más niveles.</string>
     <string name="rules">Llena la barra para pasar al siguiente nivel. Cada vez se llena de otra manera: descubre cómo, con los dedos o con el teléfono.\n\n¿Atascado? Al final aparece un «?».</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
-
-    <!-- One per level, by its id in Levels.kt, from 1 to 36: not by the number it shows -->
-    <string-array name="hints">
-        <item>El botón, sin más.</item>
-        <item>Nunca el mismo dos veces seguidas.</item>
-        <item>Paciencia: espera a que el botón se encienda de nuevo.</item>
-        <item>Desliza el dedo hacia la derecha.</item>
-        <item>¡Más rápido!</item>
-        <item>A la barra le gusta la oscuridad.</item>
-        <item>Hay que llegar a 100 exactos.</item>
-        <item>El final del recorrido no es el lugar correcto.</item>
-        <item>Atrápalo.</item>
-        <item>Una vez a la derecha, otra a la izquierda.</item>
-        <item>Pon el teléfono de pie.</item>
-        <item>Pulsa y no sueltes.</item>
-        <item>Una cifra cada vez: la barra te dice si te acercas.</item>
-        <item>Enchúfalo y luego desenchúfalo.</item>
-        <item>Una vez a la derecha, dos a la izquierda.</item>
-        <item>Esta pantalla está bastante oscura.</item>
-        <item>Los botones del lateral del teléfono.</item>
-        <item>Está temblando. ¿Y tú?</item>
-        <item>No hay botón. ¿O sí?</item>
-        <item>¿Y si no hicieras nada?</item>
-        <item>Pasa la mano por encima de la pantalla, varias veces.</item>
-        <item>Estira, con dos dedos.</item>
-        <item>N de norte.</item>
-        <item>Hacen falta las dos manos.</item>
-        <item>Déjalo en la mesa y dale una vuelta entera.</item>
-        <item>Mira y luego repite.</item>
-        <item /> <!-- Id 27 has two, in hints.xml -->
-        <item>Déjalo completamente plano.</item>
-        <item>Déjalo dormir un poco: apaga la pantalla.</item>
-        <item />
-        <item>Copiar, pegar.</item>
-        <item>La barra sigue los segundos. Pulsa cuando empiece el minuto.</item>
-        <item>Vuelve atrás, sin miedo.</item>
-        <item>¿Ya está llena? Miente. Empújala hasta el principio.</item>
-        <item>Mira cómo parpadea el botón y repite: corto o largo.</item>
-        <item>En un ascensor que cae no pesa nada. Sujétalo bien y bájalo de golpe, varias veces.</item>
-    </string-array>
 </resources>

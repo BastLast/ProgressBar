@@ -22,44 +22,4 @@
     <string name="same_author">From the same maker</string>
     <string name="crownicles">Crownicles, a medieval adventure game</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
-
-    <!-- One per level, by its id in Levels.kt, from 1 to 36: not by the number it shows -->
-    <string-array name="hints">
-        <item>Just the button.</item>
-        <item>Never the same one twice in a row.</item>
-        <item>Patience: wait for the button to light up again.</item>
-        <item>Slide your finger to the right.</item>
-        <item>Faster!</item>
-        <item>The bar likes the dark.</item>
-        <item>You have to land exactly on 100.</item>
-        <item>The end of the slider is not the right place.</item>
-        <item>Catch it.</item>
-        <item>Once to the right, once to the left.</item>
-        <item>Stand the phone up.</item>
-        <item>Press, and do not let go.</item>
-        <item>One digit at a time: the bar tells you when you are getting warmer.</item>
-        <item>Plug it in, then unplug it.</item>
-        <item>Once on the right, twice on the left.</item>
-        <item>This screen is rather dark.</item>
-        <item>The buttons on the side of the phone.</item>
-        <item>It is shaking. Are you?</item>
-        <item>There is no button. Or is there?</item>
-        <item>What if you did nothing?</item>
-        <item>Pass your hand over the screen, several times.</item>
-        <item>Stretch, with two fingers.</item>
-        <item>N is for north.</item>
-        <item>You need both hands.</item>
-        <item>Lay it on the table and spin it all the way round.</item>
-        <item>Watch, then repeat.</item>
-        <item /> <!-- Id 27 has two, in hints.xml -->
-        <item>Lay it perfectly flat.</item>
-        <item>Let it sleep for a while: turn the screen off.</item>
-        <item /> <!-- Id 30 has two, in hints.xml -->
-        <item>Copy, paste.</item>
-        <item>The bar follows the seconds. Press when the minute strikes.</item>
-        <item>Go back, without fear.</item>
-        <item>Already full? It is lying. Push it back to the start.</item>
-        <item>Watch the button blink, then repeat: short, or long.</item>
-        <item>It weighs nothing in a falling lift. Hold it tight and lower it all at once, a few times.</item>
-    </string-array>
 </resources>

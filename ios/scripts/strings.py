@@ -49,8 +49,6 @@ def read(folder):
                 id = re.fullmatch(r'hints_(\d+)', name)
                 if id:
                     texts.update({f'hint_{id[1]}_{rank}': item for rank, item in enumerate(items, 1)})
-                elif name == 'hints':
-                    texts.update({f'hint_{number}_1': item for number, item in enumerate(items, 1)})
     return {name: text for name, text in texts.items() if name not in LEFT_OUT}
 
 

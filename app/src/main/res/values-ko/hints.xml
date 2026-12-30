@@ -1,14 +1,116 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The two clues of a level: where to look, then what to do. hints_27 is for the level whose id is 27 in Levels.kt, not for
-     the one that shows 27. The ids up to 36 that are missing have a single clue, in strings.xml -->
+<!-- The clues of a level, from the vaguest to the plainest: where to look, then what to do. Most of the first levels have
+     only one. hints_27 is for the level whose id is 27 in Levels.kt, not for the one that shows 27 -->
 <resources>
+    <string-array name="hints_1">
+        <item>그냥 버튼이에요.</item>
+    </string-array>
+    <string-array name="hints_2">
+        <item>같은 버튼을 연속으로 누르지 마세요.</item>
+    </string-array>
+    <string-array name="hints_3">
+        <item>천천히, 버튼이 다시 켜질 때까지 기다리세요.</item>
+    </string-array>
+    <string-array name="hints_4">
+        <item>손가락을 오른쪽으로 미세요.</item>
+    </string-array>
+    <string-array name="hints_5">
+        <item>더 빨리!</item>
+    </string-array>
+    <string-array name="hints_6">
+        <item>바는 어둠을 좋아해요.</item>
+    </string-array>
+    <string-array name="hints_7">
+        <item>정확히 100을 맞춰야 해요.</item>
+    </string-array>
+    <string-array name="hints_8">
+        <item>슬라이더의 끝은 정답이 아니에요.</item>
+    </string-array>
+    <string-array name="hints_9">
+        <item>잡아 보세요.</item>
+    </string-array>
+    <string-array name="hints_10">
+        <item>오른쪽으로 한 번, 왼쪽으로 한 번.</item>
+    </string-array>
+    <string-array name="hints_11">
+        <item>휴대폰을 똑바로 세우세요.</item>
+    </string-array>
+    <string-array name="hints_12">
+        <item>누르고, 떼지 마세요.</item>
+    </string-array>
+    <string-array name="hints_13">
+        <item>한 번에 한 자리씩. 가까워지면 바가 알려 줘요.</item>
+    </string-array>
+    <string-array name="hints_14">
+        <item>충전기를 꽂았다가 빼세요.</item>
+    </string-array>
+    <string-array name="hints_15">
+        <item>오른쪽 한 번, 왼쪽 두 번.</item>
+    </string-array>
+    <string-array name="hints_16">
+        <item>이 화면은 좀 어둡네요.</item>
+    </string-array>
+    <string-array name="hints_17">
+        <item>휴대폰 옆면의 버튼.</item>
+    </string-array>
+    <string-array name="hints_18">
+        <item>떨고 있어요. 당신은요?</item>
+    </string-array>
+    <string-array name="hints_19">
+        <item>버튼이 없네요. 정말 그럴까요?</item>
+    </string-array>
+    <string-array name="hints_20">
+        <item>아무것도 하지 않으면 어떨까요?</item>
+    </string-array>
+    <string-array name="hints_21">
+        <item>화면 위로 손을 여러 번 지나가게 하세요.</item>
+    </string-array>
+    <string-array name="hints_22">
+        <item>두 손가락으로 벌리세요.</item>
+    </string-array>
+    <string-array name="hints_23">
+        <item>N은 북쪽.</item>
+    </string-array>
+    <string-array name="hints_24">
+        <item>두 손이 필요해요.</item>
+    </string-array>
+    <string-array name="hints_25">
+        <item>탁자에 놓고 한 바퀴 완전히 돌리세요.</item>
+    </string-array>
+    <string-array name="hints_26">
+        <item>잘 보고 따라 하세요.</item>
+    </string-array>
     <string-array name="hints_27">
         <item>도장의 글자는 뒤집혀 있어요. 이 화면도 그래요.</item>
         <item>휴대폰을 뒤집어 화면이 아래를 보게 하세요. 탁자는 없어도 돼요.</item>
     </string-array>
+    <string-array name="hints_28">
+        <item>완전히 평평하게 놓으세요.</item>
+    </string-array>
+    <string-array name="hints_29">
+        <item>잠깐 재워 주세요. 화면을 끄세요.</item>
+    </string-array>
     <string-array name="hints_30">
         <item>이 휴대폰 때문에 비행기가 꼼짝 못 해요.</item>
         <item>비행기 모드를 켜세요. 이미 켜져 있었다면 끄세요. 나중에 되돌려도 돼요.</item>
+    </string-array>
+    <string-array name="hints_31">
+        <item>복사, 붙여넣기.</item>
+    </string-array>
+    <string-array name="hints_32">
+        <item>바는 초를 따라가요. 정각 0초에 누르세요.</item>
+    </string-array>
+    <string-array name="hints_33">
+        <item>뒤로 가 보세요. 겁내지 말고요.</item>
+    </string-array>
+    <string-array name="hints_34">
+        <item>벌써 가득 찼다고요? 거짓말이에요. 처음까지 밀어내세요.</item>
+    </string-array>
+    <string-array name="hints_35">
+        <item>버튼이 깜빡이는 걸 보고 따라 하세요. 짧게, 또는 길게.</item>
+    </string-array>
+    <string-array name="hints_36">
+        <item>떨어지는 엘리베이터 안에서는 무게가 없어요. 꼭 쥔 채로 몇 번 빠르게 내려 보세요.</item>
     </string-array>
     <string-array name="hints_37">
         <item>이 막대에는 뭔가 빠져 있어요.</item>
@@ -17,6 +119,14 @@
     <string-array name="hints_38">
         <item>누가 노크해요. 대답해 주세요.</item>
         <item>휴대폰 뒷면을 세 번 두드리세요.</item>
+    </string-array>
+    <string-array name="hints_39">
+        <item>저절로 다시 감겨요.</item>
+        <item>브레이크를 누른 다음 줄자를 끝까지 당기세요.</item>
+    </string-array>
+    <string-array name="hints_40">
+        <item>늘 옆줄이 더 빨리 가요.</item>
+        <item>아래쪽 줄을 미세요.</item>
     </string-array>
     <string-array name="hints_41">
         <item>새고 있어요.</item>
@@ -34,13 +144,33 @@
         <item>이 숫자, 꽤 무거워요.</item>
         <item>숫자를 막대 반대쪽 끝으로 옮기세요.</item>
     </string-array>
+    <string-array name="hints_45">
+        <item>떼지만 않으면 손가락 하나로 충분해요.</item>
+        <item>건반 한쪽 끝에서 반대쪽 끝까지 한 번에 미세요.</item>
+    </string-array>
     <string-array name="hints_46">
         <item>쉿. 잠들고 있어요.</item>
         <item>휴대폰을 아주 천천히 좌우로 흔들어 주세요.</item>
     </string-array>
+    <string-array name="hints_47">
+        <item>이웃 칸도 살펴보세요.</item>
+        <item>두근거리는 칸을 누르세요.</item>
+    </string-array>
+    <string-array name="hints_48">
+        <item>부스러기가 어디로 떨어지는지 보세요.</item>
+        <item>막대 위쪽을 긁어서 안으로 떨어지게 하세요.</item>
+    </string-array>
+    <string-array name="hints_49">
+        <item>그다지 튼튼하지 않네요.</item>
+        <item>더 길게, 글자와 숫자와 기호를 섞어서요.</item>
+    </string-array>
     <string-array name="hints_50">
         <item>모래가 아래에 있어요.</item>
         <item>휴대폰을 위아래로 뒤집고 기다리세요.</item>
+    </string-array>
+    <string-array name="hints_51">
+        <item>막대가 어디 갔을까요?</item>
+        <item>점에서 점까지, 손가락을 떼지 말고 그리세요.</item>
     </string-array>
     <string-array name="hints_52">
         <item>비밀번호가 바로 눈앞에 있어요. 모든 레벨에 있었어요.</item>
@@ -54,9 +184,25 @@
         <item>굴러가요. 그리고 화면에 구멍이 있어요.</item>
         <item>휴대폰을 기울여 구슬을 카메라로 굴리세요.</item>
     </string-array>
+    <string-array name="hints_55">
+        <item>한 걸음 물러나 보세요.</item>
+        <item>지도에서처럼 두 손가락으로 화면을 오므리세요.</item>
+    </string-array>
+    <string-array name="hints_56">
+        <item>잠잠해질 때까지 기다리세요.</item>
+        <item>계속 누르고 있다가 더는 터지지 않을 때 놓으세요.</item>
+    </string-array>
+    <string-array name="hints_57">
+        <item>재촉받는 걸 싫어해요.</item>
+        <item>아주 천천히 끌어 주세요.</item>
+    </string-array>
     <string-array name="hints_58">
         <item>이 시계는 틀렸어요.</item>
         <item>지금 시각으로 맞추세요.</item>
+    </string-array>
+    <string-array name="hints_59">
+        <item>손가락을 무서워해요.</item>
+        <item>건드리지 말고 우리 쪽으로 몰아가세요.</item>
     </string-array>
     <string-array name="hints_60">
         <item>공 하나, 그물 하나…</item>
@@ -74,85 +220,13 @@
         <item>구석을 살펴보세요.</item>
         <item>들린 모서리를 당겨 종이를 떼어 내세요.</item>
     </string-array>
-    <string-array name="hints_65">
-        <item>손가락은 화살표가 아니에요.</item>
-        <item>밀어서 화살표를 움직이고, 톡 쳐서 클릭하세요.</item>
-    </string-array>
-    <string-array name="hints_69">
-        <item>여긴 너무 깜깜해요.</item>
-        <item>휴대폰 손전등을 켜세요.</item>
-    </string-array>
-    <string-array name="hints_71">
-        <item>이 번호가 정말 맞나요?</item>
-        <item>두 숫자의 자리를 바꾸세요. 아직 모자란 것은 저 위에 있어요.</item>
-    </string-array>
-    <string-array name="hints_72">
-        <item>들키면 안 돼요.</item>
-        <item>눈이 감겼을 때 움직이고, 뜨는 순간 멈추세요.</item>
-    </string-array>
-    <string-array name="hints_81">
-        <item>제대로 꽂은 거 맞아요?</item>
-        <item>뒤집어서 다시 해 보세요. 그리고 한 번 더.</item>
-    </string-array>
-    <string-array name="hints_85">
-        <item>0은 아무 가치가 없어요. 뭐, 자리에 따라 다르지만요.</item>
-        <item>0 두 개를 1의 오른쪽에 놓으세요.</item>
-    </string-array>
-    <string-array name="hints_91">
-        <item>당길수록 더 꽉 조여요.</item>
-        <item>고리 말고 끝을 당기세요.</item>
-    </string-array>
-    <string-array name="hints_97">
-        <item>고양이는 옮길 수 없어요.</item>
-        <item>조금 떨어진 곳에서 손가락을 움직이면 쫓아올 거예요.</item>
-    </string-array>
-    <string-array name="hints_39">
-        <item>저절로 다시 감겨요.</item>
-        <item>브레이크를 누른 다음 줄자를 끝까지 당기세요.</item>
-    </string-array>
-    <string-array name="hints_40">
-        <item>늘 옆줄이 더 빨리 가요.</item>
-        <item>아래쪽 줄을 미세요.</item>
-    </string-array>
-    <string-array name="hints_45">
-        <item>떼지만 않으면 손가락 하나로 충분해요.</item>
-        <item>건반 한쪽 끝에서 반대쪽 끝까지 한 번에 미세요.</item>
-    </string-array>
-    <string-array name="hints_47">
-        <item>이웃 칸도 살펴보세요.</item>
-        <item>두근거리는 칸을 누르세요.</item>
-    </string-array>
-    <string-array name="hints_48">
-        <item>부스러기가 어디로 떨어지는지 보세요.</item>
-        <item>막대 위쪽을 긁어서 안으로 떨어지게 하세요.</item>
-    </string-array>
-    <string-array name="hints_49">
-        <item>그다지 튼튼하지 않네요.</item>
-        <item>더 길게, 글자와 숫자와 기호를 섞어서요.</item>
-    </string-array>
-    <string-array name="hints_51">
-        <item>막대가 어디 갔을까요?</item>
-        <item>점에서 점까지, 손가락을 떼지 말고 그리세요.</item>
-    </string-array>
-    <string-array name="hints_55">
-        <item>한 걸음 물러나 보세요.</item>
-        <item>지도에서처럼 두 손가락으로 화면을 오므리세요.</item>
-    </string-array>
-    <string-array name="hints_56">
-        <item>잠잠해질 때까지 기다리세요.</item>
-        <item>계속 누르고 있다가 더는 터지지 않을 때 놓으세요.</item>
-    </string-array>
-    <string-array name="hints_57">
-        <item>재촉받는 걸 싫어해요.</item>
-        <item>아주 천천히 끌어 주세요.</item>
-    </string-array>
-    <string-array name="hints_59">
-        <item>손가락을 무서워해요.</item>
-        <item>건드리지 말고 우리 쪽으로 몰아가세요.</item>
-    </string-array>
     <string-array name="hints_64">
         <item>길어요. 평소에는 어떻게 하세요?</item>
         <item>화면 오른쪽을 빠르게 두 번 톡톡 치세요.</item>
+    </string-array>
+    <string-array name="hints_65">
+        <item>손가락은 화살표가 아니에요.</item>
+        <item>밀어서 화살표를 움직이고, 톡 쳐서 클릭하세요.</item>
     </string-array>
     <string-array name="hints_66">
         <item>주사위는 면이 여섯 개. 휴대폰도 그래요.</item>
@@ -166,9 +240,21 @@
         <item>하나가 남았어요.</item>
         <item>숫자를 보세요. 뽁뽁이 하나가 숨어 있어요.</item>
     </string-array>
+    <string-array name="hints_69">
+        <item>여긴 너무 깜깜해요.</item>
+        <item>휴대폰 손전등을 켜세요.</item>
+    </string-array>
     <string-array name="hints_70">
         <item>딱 필요했던 조각이에요.</item>
         <item>톡 쳐서 세운 다음 빈 세로줄로 밀어 넣으세요.</item>
+    </string-array>
+    <string-array name="hints_71">
+        <item>이 번호가 정말 맞나요?</item>
+        <item>두 숫자의 자리를 바꾸세요. 아직 모자란 것은 저 위에 있어요.</item>
+    </string-array>
+    <string-array name="hints_72">
+        <item>들키면 안 돼요.</item>
+        <item>눈이 감겼을 때 움직이고, 뜨는 순간 멈추세요.</item>
     </string-array>
     <string-array name="hints_73">
         <item>너무 잘하고 있어요.</item>
@@ -202,6 +288,10 @@
         <item>다른 각도에서 보세요.</item>
         <item>조각들이 나란히 맞을 때까지 휴대폰을 천천히 기울이세요.</item>
     </string-array>
+    <string-array name="hints_81">
+        <item>제대로 꽂은 거 맞아요?</item>
+        <item>뒤집어서 다시 해 보세요. 그리고 한 번 더.</item>
+    </string-array>
     <string-array name="hints_82">
         <item>막대가 와 주지는 않아요.</item>
         <item>길을 내 쪽으로 계속 당기세요. 움직이는 건 나예요.</item>
@@ -213,6 +303,10 @@
     <string-array name="hints_84">
         <item>도움을 청하는 건 부끄러운 일이 아니에요.</item>
         <item>한 번 더! “?”를 또 누르세요.</item>
+    </string-array>
+    <string-array name="hints_85">
+        <item>0은 아무 가치가 없어요. 뭐, 자리에 따라 다르지만요.</item>
+        <item>0 두 개를 1의 오른쪽에 놓으세요.</item>
     </string-array>
     <string-array name="hints_86">
         <item>안에 더 들어 있어요.</item>
@@ -234,6 +328,10 @@
         <item>이쪽은 막혔어요. 반대쪽은요?</item>
         <item>왼쪽으로 미세요.</item>
     </string-array>
+    <string-array name="hints_91">
+        <item>당길수록 더 꽉 조여요.</item>
+        <item>고리 말고 끝을 당기세요.</item>
+    </string-array>
     <string-array name="hints_92">
         <item>절대 느려지지 않아요.</item>
         <item>속으로 세어 보세요. 뒤에서도 앞에서만큼 걸려요.</item>
@@ -253,6 +351,10 @@
     <string-array name="hints_96">
         <item>막대도 따를 수 있어요.</item>
         <item>막대를 큰 컵에 비우고, 작은 컵으로 큰 컵을 채운 다음, 큰 컵을 다시 막대에 부으세요.</item>
+    </string-array>
+    <string-array name="hints_97">
+        <item>고양이는 옮길 수 없어요.</item>
+        <item>조금 떨어진 곳에서 손가락을 움직이면 쫓아올 거예요.</item>
     </string-array>
     <string-array name="hints_98">
         <item>이미 눌려 있어요.</item>

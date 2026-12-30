@@ -22,44 +22,4 @@
     <string name="the_end">Hebat, semua bilah sudah penuh!\nTerima kasih sudah bermain. Akan ada level baru.</string>
     <string name="rules">Isi bilahnya untuk lanjut ke level berikutnya. Cara mengisinya selalu berbeda: temukan caranya, dengan jari atau dengan ponsel.\n\nBuntu? Nanti “?” akan muncul.</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
-
-    <!-- One per level, by its id in Levels.kt, from 1 to 36: not by the number it shows -->
-    <string-array name="hints">
-        <item>Tombolnya, itu saja.</item>
-        <item>Jangan tombol yang sama dua kali berturut-turut.</item>
-        <item>Sabar: tunggu tombolnya menyala lagi.</item>
-        <item>Geser jarimu ke kanan.</item>
-        <item>Lebih cepat!</item>
-        <item>Bilahnya suka gelap.</item>
-        <item>Harus tepat 100.</item>
-        <item>Ujung penggeser bukan tempat yang benar.</item>
-        <item>Tangkap dia.</item>
-        <item>Sekali ke kanan, sekali ke kiri.</item>
-        <item>Tegakkan ponselnya.</item>
-        <item>Tekan, dan jangan dilepas.</item>
-        <item>Satu angka setiap kali: bilahnya memberi tahu jika sudah dekat.</item>
-        <item>Colokkan, lalu cabut.</item>
-        <item>Sekali di kanan, dua kali di kiri.</item>
-        <item>Layar ini agak gelap.</item>
-        <item>Tombol di sisi ponsel.</item>
-        <item>Dia bergetar. Kamu?</item>
-        <item>Tidak ada tombol. Atau ada?</item>
-        <item>Bagaimana kalau kamu diam saja?</item>
-        <item>Lewatkan tanganmu di atas layar, beberapa kali.</item>
-        <item>Rentangkan, dengan dua jari.</item>
-        <item>N berarti utara.</item>
-        <item>Butuh dua tangan.</item>
-        <item>Letakkan di meja dan putar satu putaran penuh.</item>
-        <item>Perhatikan, lalu ulangi.</item>
-        <item /> <!-- Id 27 has two, in hints.xml -->
-        <item>Letakkan benar-benar datar.</item>
-        <item>Biarkan dia tidur sebentar: matikan layar.</item>
-        <item />
-        <item>Salin, tempel.</item>
-        <item>Bilahnya mengikuti detik. Tekan saat menit berganti.</item>
-        <item>Kembali saja, jangan takut.</item>
-        <item>Sudah penuh? Dia bohong. Dorong kembali ke awal.</item>
-        <item>Lihat tombolnya berkedip, lalu ulangi: pendek atau panjang.</item>
-        <item>Di lift yang jatuh, ia tak berbobot. Pegang erat dan turunkan dengan cepat, beberapa kali.</item>
-    </string-array>
 </resources>

@@ -1,14 +1,116 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The two clues of a level: where to look, then what to do. hints_27 is for the level whose id is 27 in Levels.kt, not for
-     the one that shows 27. The ids up to 36 that are missing have a single clue, in strings.xml -->
+<!-- The clues of a level, from the vaguest to the plainest: where to look, then what to do. Most of the first levels have
+     only one. hints_27 is for the level whose id is 27 in Levels.kt, not for the one that shows 27 -->
 <resources>
+    <string-array name="hints_1">
+        <item>Le bouton, tout simplement.</item>
+    </string-array>
+    <string-array name="hints_2">
+        <item>Jamais deux fois de suite le même.</item>
+    </string-array>
+    <string-array name="hints_3">
+        <item>Patience : attendez que le bouton se rallume.</item>
+    </string-array>
+    <string-array name="hints_4">
+        <item>Faites glisser votre doigt vers la droite.</item>
+    </string-array>
+    <string-array name="hints_5">
+        <item>Plus vite !</item>
+    </string-array>
+    <string-array name="hints_6">
+        <item>La barre aime le noir.</item>
+    </string-array>
+    <string-array name="hints_7">
+        <item>Il faut tomber pile sur 100.</item>
+    </string-array>
+    <string-array name="hints_8">
+        <item>Le bout du curseur n\'est pas le bon endroit.</item>
+    </string-array>
+    <string-array name="hints_9">
+        <item>Attrapez-le.</item>
+    </string-array>
+    <string-array name="hints_10">
+        <item>Un coup à droite, un coup à gauche.</item>
+    </string-array>
+    <string-array name="hints_11">
+        <item>Redressez le téléphone.</item>
+    </string-array>
+    <string-array name="hints_12">
+        <item>Appuyez, et ne lâchez plus.</item>
+    </string-array>
+    <string-array name="hints_13">
+        <item>Un chiffre à la fois : la barre dit si vous chauffez.</item>
+    </string-array>
+    <string-array name="hints_14">
+        <item>Branchez-le, puis débranchez-le.</item>
+    </string-array>
+    <string-array name="hints_15">
+        <item>Une fois à droite, deux fois à gauche.</item>
+    </string-array>
+    <string-array name="hints_16">
+        <item>Il fait sombre, sur cet écran.</item>
+    </string-array>
+    <string-array name="hints_17">
+        <item>Les boutons sur le côté du téléphone.</item>
+    </string-array>
+    <string-array name="hints_18">
+        <item>Il tremble. Et vous ?</item>
+    </string-array>
+    <string-array name="hints_19">
+        <item>Il n\'y a pas de bouton. Vraiment ?</item>
+    </string-array>
+    <string-array name="hints_20">
+        <item>Et si vous ne faisiez rien ?</item>
+    </string-array>
+    <string-array name="hints_21">
+        <item>Passez la main au-dessus de l\'écran, plusieurs fois.</item>
+    </string-array>
+    <string-array name="hints_22">
+        <item>Étirez, avec deux doigts.</item>
+    </string-array>
+    <string-array name="hints_23">
+        <item>N comme nord.</item>
+    </string-array>
+    <string-array name="hints_24">
+        <item>Il faut deux mains.</item>
+    </string-array>
+    <string-array name="hints_25">
+        <item>Posez-le sur la table et faites-lui faire un tour.</item>
+    </string-array>
+    <string-array name="hints_26">
+        <item>Regardez, puis répétez.</item>
+    </string-array>
     <string-array name="hints_27">
         <item>Un tampon est écrit à l\'envers. Votre écran aussi.</item>
         <item>Retournez le téléphone, écran vers le bas. Pas besoin de table.</item>
     </string-array>
+    <string-array name="hints_28">
+        <item>Posez-le bien à plat.</item>
+    </string-array>
+    <string-array name="hints_29">
+        <item>Laissez-le dormir un peu : éteignez l\'écran.</item>
+    </string-array>
     <string-array name="hints_30">
         <item>L\'avion est bloqué à cause du téléphone.</item>
         <item>Activez le mode avion, ou désactivez-le s\'il était déjà activé. Vous pourrez le remettre comme avant.</item>
+    </string-array>
+    <string-array name="hints_31">
+        <item>Copier, coller.</item>
+    </string-array>
+    <string-array name="hints_32">
+        <item>La barre suit les secondes. Appuyez quand la minute sonne.</item>
+    </string-array>
+    <string-array name="hints_33">
+        <item>Revenez en arrière, sans crainte.</item>
+    </string-array>
+    <string-array name="hints_34">
+        <item>Elle est déjà pleine ? Elle ment. Repoussez-la jusqu\'au début.</item>
+    </string-array>
+    <string-array name="hints_35">
+        <item>Regardez le bouton clignoter, puis répétez : court, ou long.</item>
+    </string-array>
+    <string-array name="hints_36">
+        <item>Dans un ascenseur qui tombe, il ne pèse rien. Tenez-le bien et baissez-le d’un coup, plusieurs fois.</item>
     </string-array>
     <string-array name="hints_37">
         <item>Il manque quelque chose à cette barre.</item>
@@ -17,6 +119,14 @@
     <string-array name="hints_38">
         <item>On frappe. Répondez.</item>
         <item>Toquez trois fois au dos du téléphone.</item>
+    </string-array>
+    <string-array name="hints_39">
+        <item>Il se rembobine tout seul.</item>
+        <item>Poussez le frein, puis tirez le ruban jusqu\'au bout.</item>
+    </string-array>
+    <string-array name="hints_40">
+        <item>C\'est toujours l\'autre qui avance.</item>
+        <item>Poussez la file du bas.</item>
     </string-array>
     <string-array name="hints_41">
         <item>Elle fuit.</item>
@@ -34,13 +144,33 @@
         <item>Ce nombre est bien lourd.</item>
         <item>Portez le nombre à l\'autre bout de la barre.</item>
     </string-array>
+    <string-array name="hints_45">
+        <item>Un doigt suffit, s\'il ne se lève pas.</item>
+        <item>Glissez d\'un bout à l\'autre du clavier, d\'un seul trait.</item>
+    </string-array>
     <string-array name="hints_46">
         <item>Chut. Elle s\'endort.</item>
         <item>Bercez le téléphone, tout doucement, d\'un côté puis de l\'autre.</item>
     </string-array>
+    <string-array name="hints_47">
+        <item>Regardez aussi ses voisins.</item>
+        <item>Touchez la case qui bat.</item>
+    </string-array>
+    <string-array name="hints_48">
+        <item>Regardez où tombent les miettes.</item>
+        <item>Grattez au-dessus de la barre, pour qu\'elles tombent dedans.</item>
+    </string-array>
+    <string-array name="hints_49">
+        <item>Pas très solide, tout ça.</item>
+        <item>Plus long, avec des lettres, des chiffres et des signes.</item>
+    </string-array>
     <string-array name="hints_50">
         <item>Le sable est en bas.</item>
         <item>Tournez le téléphone, le haut en bas, et attendez.</item>
+    </string-array>
+    <string-array name="hints_51">
+        <item>Où est passée la barre ?</item>
+        <item>Tracez-la, d\'un point à l\'autre, sans lever le doigt.</item>
     </string-array>
     <string-array name="hints_52">
         <item>Vous avez le code sous les yeux. Il était dans chaque niveau.</item>
@@ -54,9 +184,25 @@
         <item>Elle roule. Et il y a un trou dans votre écran.</item>
         <item>Penchez le téléphone pour amener la bille dans l\'objectif.</item>
     </string-array>
+    <string-array name="hints_55">
+        <item>Prenez du recul.</item>
+        <item>Pincez l\'écran avec deux doigts, comme sur une carte.</item>
+    </string-array>
+    <string-array name="hints_56">
+        <item>Attendez que ça se calme.</item>
+        <item>Restez appuyé, et lâchez quand plus rien n\'éclate.</item>
+    </string-array>
+    <string-array name="hints_57">
+        <item>Il n\'aime pas qu\'on le presse.</item>
+        <item>Faites-le glisser très lentement.</item>
+    </string-array>
     <string-array name="hints_58">
         <item>Cette horloge n\'est pas à l\'heure.</item>
         <item>Réglez-la sur l\'heure qu\'il est, là, maintenant.</item>
+    </string-array>
+    <string-array name="hints_59">
+        <item>Elles ont peur du doigt.</item>
+        <item>Poussez-les vers l\'enclos, sans les toucher.</item>
     </string-array>
     <string-array name="hints_60">
         <item>Un ballon, un filet…</item>
@@ -74,85 +220,13 @@
         <item>Regardez dans les coins.</item>
         <item>Tirez sur le coin qui rebique et décollez la feuille.</item>
     </string-array>
-    <string-array name="hints_65">
-        <item>Votre doigt n\'est pas la flèche.</item>
-        <item>Glissez pour déplacer la flèche, touchez pour cliquer.</item>
-    </string-array>
-    <string-array name="hints_69">
-        <item>On n\'y voit rien ici.</item>
-        <item>Allumez la lampe de votre téléphone.</item>
-    </string-array>
-    <string-array name="hints_71">
-        <item>Est-ce vraiment le bon numéro ?</item>
-        <item>Échangez les chiffres. Ce qui manque encore est là-haut.</item>
-    </string-array>
-    <string-array name="hints_72">
-        <item>Il ne faut pas être vu.</item>
-        <item>Avancez quand l\'œil est fermé, arrêtez-vous dès qu\'il s\'ouvre.</item>
-    </string-array>
-    <string-array name="hints_81">
-        <item>Vous êtes sûr de l\'avoir bien mise ?</item>
-        <item>Retournez-la et réessayez. Puis encore une fois.</item>
-    </string-array>
-    <string-array name="hints_85">
-        <item>Un zéro ne vaut rien. Enfin, ça dépend où.</item>
-        <item>Posez les deux zéros à droite du 1.</item>
-    </string-array>
-    <string-array name="hints_91">
-        <item>Plus on tire dessus, plus il serre.</item>
-        <item>Tirez sur un bout, pas sur une boucle.</item>
-    </string-array>
-    <string-array name="hints_97">
-        <item>On ne déplace pas un chat.</item>
-        <item>Remuez le doigt plus loin : il viendra le chasser.</item>
-    </string-array>
-    <string-array name="hints_39">
-        <item>Il se rembobine tout seul.</item>
-        <item>Poussez le frein, puis tirez le ruban jusqu\'au bout.</item>
-    </string-array>
-    <string-array name="hints_40">
-        <item>C\'est toujours l\'autre qui avance.</item>
-        <item>Poussez la file du bas.</item>
-    </string-array>
-    <string-array name="hints_45">
-        <item>Un doigt suffit, s\'il ne se lève pas.</item>
-        <item>Glissez d\'un bout à l\'autre du clavier, d\'un seul trait.</item>
-    </string-array>
-    <string-array name="hints_47">
-        <item>Regardez aussi ses voisins.</item>
-        <item>Touchez la case qui bat.</item>
-    </string-array>
-    <string-array name="hints_48">
-        <item>Regardez où tombent les miettes.</item>
-        <item>Grattez au-dessus de la barre, pour qu\'elles tombent dedans.</item>
-    </string-array>
-    <string-array name="hints_49">
-        <item>Pas très solide, tout ça.</item>
-        <item>Plus long, avec des lettres, des chiffres et des signes.</item>
-    </string-array>
-    <string-array name="hints_51">
-        <item>Où est passée la barre ?</item>
-        <item>Tracez-la, d\'un point à l\'autre, sans lever le doigt.</item>
-    </string-array>
-    <string-array name="hints_55">
-        <item>Prenez du recul.</item>
-        <item>Pincez l\'écran avec deux doigts, comme sur une carte.</item>
-    </string-array>
-    <string-array name="hints_56">
-        <item>Attendez que ça se calme.</item>
-        <item>Restez appuyé, et lâchez quand plus rien n\'éclate.</item>
-    </string-array>
-    <string-array name="hints_57">
-        <item>Il n\'aime pas qu\'on le presse.</item>
-        <item>Faites-le glisser très lentement.</item>
-    </string-array>
-    <string-array name="hints_59">
-        <item>Elles ont peur du doigt.</item>
-        <item>Poussez-les vers l\'enclos, sans les toucher.</item>
-    </string-array>
     <string-array name="hints_64">
         <item>C\'est long. Vous faites comment, d\'habitude ?</item>
         <item>Touchez deux fois, vite, le côté droit de l\'écran.</item>
+    </string-array>
+    <string-array name="hints_65">
+        <item>Votre doigt n\'est pas la flèche.</item>
+        <item>Glissez pour déplacer la flèche, touchez pour cliquer.</item>
     </string-array>
     <string-array name="hints_66">
         <item>Un dé a six faces. Votre téléphone aussi.</item>
@@ -166,9 +240,21 @@
         <item>Il en reste une.</item>
         <item>Regardez le nombre : une bulle s\'y cache.</item>
     </string-array>
+    <string-array name="hints_69">
+        <item>On n\'y voit rien ici.</item>
+        <item>Allumez la lampe de votre téléphone.</item>
+    </string-array>
     <string-array name="hints_70">
         <item>C\'est la pièce qu\'il vous fallait.</item>
         <item>Touchez-la pour la dresser, puis glissez-la dans la colonne vide.</item>
+    </string-array>
+    <string-array name="hints_71">
+        <item>Est-ce vraiment le bon numéro ?</item>
+        <item>Échangez les chiffres. Ce qui manque encore est là-haut.</item>
+    </string-array>
+    <string-array name="hints_72">
+        <item>Il ne faut pas être vu.</item>
+        <item>Avancez quand l\'œil est fermé, arrêtez-vous dès qu\'il s\'ouvre.</item>
     </string-array>
     <string-array name="hints_73">
         <item>Vous jouez trop bien.</item>
@@ -202,6 +288,10 @@
         <item>Changez de point de vue.</item>
         <item>Inclinez doucement le téléphone jusqu\'à ce que les morceaux s\'alignent.</item>
     </string-array>
+    <string-array name="hints_81">
+        <item>Vous êtes sûr de l\'avoir bien mise ?</item>
+        <item>Retournez-la et réessayez. Puis encore une fois.</item>
+    </string-array>
     <string-array name="hints_82">
         <item>Elle ne viendra pas à vous.</item>
         <item>Tirez la route vers vous, encore et encore : c\'est vous qui avancez.</item>
@@ -213,6 +303,10 @@
     <string-array name="hints_84">
         <item>Demander de l\'aide n\'a rien de honteux.</item>
         <item>Encore ! Appuyez encore sur le « ? ».</item>
+    </string-array>
+    <string-array name="hints_85">
+        <item>Un zéro ne vaut rien. Enfin, ça dépend où.</item>
+        <item>Posez les deux zéros à droite du 1.</item>
     </string-array>
     <string-array name="hints_86">
         <item>Il y en a encore à l’intérieur.</item>
@@ -234,6 +328,10 @@
         <item>Ça ne passe pas par là. Et par là ?</item>
         <item>Glissez vers la gauche.</item>
     </string-array>
+    <string-array name="hints_91">
+        <item>Plus on tire dessus, plus il serre.</item>
+        <item>Tirez sur un bout, pas sur une boucle.</item>
+    </string-array>
     <string-array name="hints_92">
         <item>Elle ne ralentit pas.</item>
         <item>Comptez dans votre tête : elle met autant de temps derrière que devant.</item>
@@ -253,6 +351,10 @@
     <string-array name="hints_96">
         <item>La barre se verse aussi.</item>
         <item>Videz la barre dans le grand verre, complétez-le avec le petit, puis reversez le grand dans la barre.</item>
+    </string-array>
+    <string-array name="hints_97">
+        <item>On ne déplace pas un chat.</item>
+        <item>Remuez le doigt plus loin : il viendra le chasser.</item>
     </string-array>
     <string-array name="hints_98">
         <item>Il est déjà appuyé.</item>

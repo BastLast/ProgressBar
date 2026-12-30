@@ -1,14 +1,116 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The two clues of a level: where to look, then what to do. hints_27 is for the level whose id is 27 in Levels.kt, not for
-     the one that shows 27. The ids up to 36 that are missing have a single clue, in strings.xml -->
+<!-- The clues of a level, from the vaguest to the plainest: where to look, then what to do. Most of the first levels have
+     only one. hints_27 is for the level whose id is 27 in Levels.kt, not for the one that shows 27 -->
 <resources>
+    <string-array name="hints_1">
+        <item>Just the button.</item>
+    </string-array>
+    <string-array name="hints_2">
+        <item>Never the same one twice in a row.</item>
+    </string-array>
+    <string-array name="hints_3">
+        <item>Patience: wait for the button to light up again.</item>
+    </string-array>
+    <string-array name="hints_4">
+        <item>Slide your finger to the right.</item>
+    </string-array>
+    <string-array name="hints_5">
+        <item>Faster!</item>
+    </string-array>
+    <string-array name="hints_6">
+        <item>The bar likes the dark.</item>
+    </string-array>
+    <string-array name="hints_7">
+        <item>You have to land exactly on 100.</item>
+    </string-array>
+    <string-array name="hints_8">
+        <item>The end of the slider is not the right place.</item>
+    </string-array>
+    <string-array name="hints_9">
+        <item>Catch it.</item>
+    </string-array>
+    <string-array name="hints_10">
+        <item>Once to the right, once to the left.</item>
+    </string-array>
+    <string-array name="hints_11">
+        <item>Stand the phone up.</item>
+    </string-array>
+    <string-array name="hints_12">
+        <item>Press, and do not let go.</item>
+    </string-array>
+    <string-array name="hints_13">
+        <item>One digit at a time: the bar tells you when you are getting warmer.</item>
+    </string-array>
+    <string-array name="hints_14">
+        <item>Plug it in, then unplug it.</item>
+    </string-array>
+    <string-array name="hints_15">
+        <item>Once on the right, twice on the left.</item>
+    </string-array>
+    <string-array name="hints_16">
+        <item>This screen is rather dark.</item>
+    </string-array>
+    <string-array name="hints_17">
+        <item>The buttons on the side of the phone.</item>
+    </string-array>
+    <string-array name="hints_18">
+        <item>It is shaking. Are you?</item>
+    </string-array>
+    <string-array name="hints_19">
+        <item>There is no button. Or is there?</item>
+    </string-array>
+    <string-array name="hints_20">
+        <item>What if you did nothing?</item>
+    </string-array>
+    <string-array name="hints_21">
+        <item>Pass your hand over the screen, several times.</item>
+    </string-array>
+    <string-array name="hints_22">
+        <item>Stretch, with two fingers.</item>
+    </string-array>
+    <string-array name="hints_23">
+        <item>N is for north.</item>
+    </string-array>
+    <string-array name="hints_24">
+        <item>You need both hands.</item>
+    </string-array>
+    <string-array name="hints_25">
+        <item>Lay it on the table and spin it all the way round.</item>
+    </string-array>
+    <string-array name="hints_26">
+        <item>Watch, then repeat.</item>
+    </string-array>
     <string-array name="hints_27">
         <item>A rubber stamp is written back to front. So is your screen.</item>
         <item>Turn the phone over, screen down. No table needed.</item>
     </string-array>
+    <string-array name="hints_28">
+        <item>Lay it perfectly flat.</item>
+    </string-array>
+    <string-array name="hints_29">
+        <item>Let it sleep for a while: turn the screen off.</item>
+    </string-array>
     <string-array name="hints_30">
         <item>The plane is stuck because of the phone.</item>
         <item>Turn airplane mode on, or off if it was on. You can put it back afterwards.</item>
+    </string-array>
+    <string-array name="hints_31">
+        <item>Copy, paste.</item>
+    </string-array>
+    <string-array name="hints_32">
+        <item>The bar follows the seconds. Press when the minute strikes.</item>
+    </string-array>
+    <string-array name="hints_33">
+        <item>Go back, without fear.</item>
+    </string-array>
+    <string-array name="hints_34">
+        <item>Already full? It is lying. Push it back to the start.</item>
+    </string-array>
+    <string-array name="hints_35">
+        <item>Watch the button blink, then repeat: short, or long.</item>
+    </string-array>
+    <string-array name="hints_36">
+        <item>It weighs nothing in a falling lift. Hold it tight and lower it all at once, a few times.</item>
     </string-array>
     <string-array name="hints_37">
         <item>Something is missing from this bar.</item>
@@ -17,6 +119,14 @@
     <string-array name="hints_38">
         <item>Someone is knocking. Answer.</item>
         <item>Knock three times on the back of the phone.</item>
+    </string-array>
+    <string-array name="hints_39">
+        <item>It winds back all by itself.</item>
+        <item>Push the brake, then pull the tape all the way.</item>
+    </string-array>
+    <string-array name="hints_40">
+        <item>The other one always moves faster.</item>
+        <item>Push the queue at the bottom.</item>
     </string-array>
     <string-array name="hints_41">
         <item>It leaks.</item>
@@ -34,13 +144,33 @@
         <item>That number is quite heavy.</item>
         <item>Carry the number to the other end of the bar.</item>
     </string-array>
+    <string-array name="hints_45">
+        <item>One finger is enough, as long as it never leaves the screen.</item>
+        <item>Slide from one end of the keyboard to the other in one go.</item>
+    </string-array>
     <string-array name="hints_46">
         <item>Shh. It is falling asleep.</item>
         <item>Rock the phone very gently, from one side to the other.</item>
     </string-array>
+    <string-array name="hints_47">
+        <item>Mind its neighbours too.</item>
+        <item>Touch the square that is beating.</item>
+    </string-array>
+    <string-array name="hints_48">
+        <item>Watch where the crumbs fall.</item>
+        <item>Scratch above the bar, so that they fall into it.</item>
+    </string-array>
+    <string-array name="hints_49">
+        <item>Not very strong, is it?</item>
+        <item>Longer, with letters, digits and signs.</item>
+    </string-array>
     <string-array name="hints_50">
         <item>The sand is at the bottom.</item>
         <item>Turn the phone upside down, and wait.</item>
+    </string-array>
+    <string-array name="hints_51">
+        <item>Where has the bar gone?</item>
+        <item>Draw it, from one dot to the other, without lifting your finger.</item>
     </string-array>
     <string-array name="hints_52">
         <item>The code is in front of you. It was in every level.</item>
@@ -54,9 +184,25 @@
         <item>It rolls. And there is a hole in your screen.</item>
         <item>Tilt the phone to roll the marble into the camera.</item>
     </string-array>
+    <string-array name="hints_55">
+        <item>Take a step back.</item>
+        <item>Pinch the screen with two fingers, as on a map.</item>
+    </string-array>
+    <string-array name="hints_56">
+        <item>Wait for it to calm down.</item>
+        <item>Keep pressing, and let go once the popping stops.</item>
+    </string-array>
+    <string-array name="hints_57">
+        <item>It does not like to be rushed.</item>
+        <item>Drag it very slowly.</item>
+    </string-array>
     <string-array name="hints_58">
         <item>This clock is wrong.</item>
         <item>Set it to the time it is, right now.</item>
+    </string-array>
+    <string-array name="hints_59">
+        <item>They are afraid of your finger.</item>
+        <item>Push them towards the pen, without touching them.</item>
     </string-array>
     <string-array name="hints_60">
         <item>A ball, a net…</item>
@@ -74,85 +220,13 @@
         <item>Look in the corners.</item>
         <item>Pull the corner that curls up and peel the sheet off.</item>
     </string-array>
-    <string-array name="hints_65">
-        <item>Your finger is not the arrow.</item>
-        <item>Slide to move the arrow, tap to click.</item>
-    </string-array>
-    <string-array name="hints_69">
-        <item>It is pitch dark in here.</item>
-        <item>Turn on the flashlight of your phone.</item>
-    </string-array>
-    <string-array name="hints_71">
-        <item>Is that really the right number?</item>
-        <item>Swap the digits. What is still missing is up there.</item>
-    </string-array>
-    <string-array name="hints_72">
-        <item>Do not get caught.</item>
-        <item>Move while the eye is shut, freeze as soon as it opens.</item>
-    </string-array>
-    <string-array name="hints_81">
-        <item>Sure you had it the right way up?</item>
-        <item>Flip it and try again. Then once more.</item>
-    </string-array>
-    <string-array name="hints_85">
-        <item>A zero is worth nothing. Well, that depends where.</item>
-        <item>Put both zeros to the right of the 1.</item>
-    </string-array>
-    <string-array name="hints_91">
-        <item>The more you pull on it, the tighter it gets.</item>
-        <item>Pull on an end, not on a loop.</item>
-    </string-array>
-    <string-array name="hints_97">
-        <item>You do not move a cat.</item>
-        <item>Wiggle your finger further away: it will come and chase it.</item>
-    </string-array>
-    <string-array name="hints_39">
-        <item>It winds back all by itself.</item>
-        <item>Push the brake, then pull the tape all the way.</item>
-    </string-array>
-    <string-array name="hints_40">
-        <item>The other one always moves faster.</item>
-        <item>Push the queue at the bottom.</item>
-    </string-array>
-    <string-array name="hints_45">
-        <item>One finger is enough, as long as it never leaves the screen.</item>
-        <item>Slide from one end of the keyboard to the other in one go.</item>
-    </string-array>
-    <string-array name="hints_47">
-        <item>Mind its neighbours too.</item>
-        <item>Touch the square that is beating.</item>
-    </string-array>
-    <string-array name="hints_48">
-        <item>Watch where the crumbs fall.</item>
-        <item>Scratch above the bar, so that they fall into it.</item>
-    </string-array>
-    <string-array name="hints_49">
-        <item>Not very strong, is it?</item>
-        <item>Longer, with letters, digits and signs.</item>
-    </string-array>
-    <string-array name="hints_51">
-        <item>Where has the bar gone?</item>
-        <item>Draw it, from one dot to the other, without lifting your finger.</item>
-    </string-array>
-    <string-array name="hints_55">
-        <item>Take a step back.</item>
-        <item>Pinch the screen with two fingers, as on a map.</item>
-    </string-array>
-    <string-array name="hints_56">
-        <item>Wait for it to calm down.</item>
-        <item>Keep pressing, and let go once the popping stops.</item>
-    </string-array>
-    <string-array name="hints_57">
-        <item>It does not like to be rushed.</item>
-        <item>Drag it very slowly.</item>
-    </string-array>
-    <string-array name="hints_59">
-        <item>They are afraid of your finger.</item>
-        <item>Push them towards the pen, without touching them.</item>
-    </string-array>
     <string-array name="hints_64">
         <item>This is long. What do you usually do?</item>
         <item>Quickly double-tap the right side of the screen.</item>
+    </string-array>
+    <string-array name="hints_65">
+        <item>Your finger is not the arrow.</item>
+        <item>Slide to move the arrow, tap to click.</item>
     </string-array>
     <string-array name="hints_66">
         <item>A die has six faces. So does your phone.</item>
@@ -166,9 +240,21 @@
         <item>There is one left.</item>
         <item>Look at the number: a bubble is hiding in it.</item>
     </string-array>
+    <string-array name="hints_69">
+        <item>It is pitch dark in here.</item>
+        <item>Turn on the flashlight of your phone.</item>
+    </string-array>
     <string-array name="hints_70">
         <item>Just the piece you needed.</item>
         <item>Tap it to stand it up, then slide it into the empty column.</item>
+    </string-array>
+    <string-array name="hints_71">
+        <item>Is that really the right number?</item>
+        <item>Swap the digits. What is still missing is up there.</item>
+    </string-array>
+    <string-array name="hints_72">
+        <item>Do not get caught.</item>
+        <item>Move while the eye is shut, freeze as soon as it opens.</item>
     </string-array>
     <string-array name="hints_73">
         <item>You play too well.</item>
@@ -202,6 +288,10 @@
         <item>Look at it from another angle.</item>
         <item>Tilt the phone gently until the pieces line up.</item>
     </string-array>
+    <string-array name="hints_81">
+        <item>Sure you had it the right way up?</item>
+        <item>Flip it and try again. Then once more.</item>
+    </string-array>
     <string-array name="hints_82">
         <item>It will not come to you.</item>
         <item>Pull the road towards you, again and again: you are the one who moves.</item>
@@ -213,6 +303,10 @@
     <string-array name="hints_84">
         <item>There is no shame in asking for help.</item>
         <item>More! Press the “?” again.</item>
+    </string-array>
+    <string-array name="hints_85">
+        <item>A zero is worth nothing. Well, that depends where.</item>
+        <item>Put both zeros to the right of the 1.</item>
     </string-array>
     <string-array name="hints_86">
         <item>There is more inside.</item>
@@ -234,6 +328,10 @@
         <item>No way through on this side. And on the other?</item>
         <item>Swipe to the left.</item>
     </string-array>
+    <string-array name="hints_91">
+        <item>The more you pull on it, the tighter it gets.</item>
+        <item>Pull on an end, not on a loop.</item>
+    </string-array>
     <string-array name="hints_92">
         <item>It never slows down.</item>
         <item>Count in your head: it takes as long behind as in front.</item>
@@ -253,6 +351,10 @@
     <string-array name="hints_96">
         <item>The bar can be poured too.</item>
         <item>Empty the bar into the big glass, top it up with the small one, then pour the big one back into the bar.</item>
+    </string-array>
+    <string-array name="hints_97">
+        <item>You do not move a cat.</item>
+        <item>Wiggle your finger further away: it will come and chase it.</item>
     </string-array>
     <string-array name="hints_98">
         <item>It is already pressed.</item>

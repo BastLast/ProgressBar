@@ -22,44 +22,4 @@
     <string name="the_end">Bravo, alle balken zijn vol!\nBedankt voor het spelen. Er komen meer levels.</string>
     <string name="rules">Vul de balk om naar het volgende level te gaan. Hij vult zich elke keer anders: ontdek hoe, met je vingers of met de telefoon.\n\nZit je vast? Uiteindelijk verschijnt er een ‘?’.</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
-
-    <!-- One per level, by its id in Levels.kt, from 1 to 36: not by the number it shows -->
-    <string-array name="hints">
-        <item>Gewoon de knop.</item>
-        <item>Nooit twee keer achter elkaar dezelfde.</item>
-        <item>Geduld: wacht tot de knop weer oplicht.</item>
-        <item>Veeg met je vinger naar rechts.</item>
-        <item>Sneller!</item>
-        <item>De balk houdt van het donker.</item>
-        <item>Je moet precies op 100 uitkomen.</item>
-        <item>Het einde van de regelaar is niet de juiste plek.</item>
-        <item>Vang hem.</item>
-        <item>Eén keer naar rechts, één keer naar links.</item>
-        <item>Zet de telefoon rechtop.</item>
-        <item>Druk en laat niet los.</item>
-        <item>Eén cijfer tegelijk: de balk zegt of je warmer wordt.</item>
-        <item>Steek de stekker erin en haal hem er weer uit.</item>
-        <item>Eén keer rechts, twee keer links.</item>
-        <item>Dit scherm is nogal donker.</item>
-        <item>De knoppen aan de zijkant van de telefoon.</item>
-        <item>Hij trilt. En jij?</item>
-        <item>Er is geen knop. Of toch wel?</item>
-        <item>En als je nu eens niets deed?</item>
-        <item>Beweeg je hand een paar keer over het scherm.</item>
-        <item>Rek uit, met twee vingers.</item>
-        <item>N van noord.</item>
-        <item>Je hebt twee handen nodig.</item>
-        <item>Leg hem op tafel en draai hem helemaal rond.</item>
-        <item>Kijk en doe het dan na.</item>
-        <item /> <!-- Id 27 has two, in hints.xml -->
-        <item>Leg hem perfect plat.</item>
-        <item>Laat hem even slapen: zet het scherm uit.</item>
-        <item />
-        <item>Kopiëren, plakken.</item>
-        <item>De balk volgt de seconden. Druk als de minuut ingaat.</item>
-        <item>Ga terug, wees niet bang.</item>
-        <item>Al vol? Hij liegt. Duw hem terug naar het begin.</item>
-        <item>Kijk hoe de knop knippert en doe het na: kort of lang.</item>
-        <item>In een vallende lift weegt hij niets. Houd hem stevig vast en beweeg hem een paar keer snel omlaag.</item>
-    </string-array>
 </resources>

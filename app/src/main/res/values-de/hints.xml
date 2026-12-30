@@ -1,14 +1,116 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The two clues of a level: where to look, then what to do. hints_27 is for the level whose id is 27 in Levels.kt, not for
-     the one that shows 27. The ids up to 36 that are missing have a single clue, in strings.xml -->
+<!-- The clues of a level, from the vaguest to the plainest: where to look, then what to do. Most of the first levels have
+     only one. hints_27 is for the level whose id is 27 in Levels.kt, not for the one that shows 27 -->
 <resources>
+    <string-array name="hints_1">
+        <item>Einfach der Knopf.</item>
+    </string-array>
+    <string-array name="hints_2">
+        <item>Nie zweimal denselben hintereinander.</item>
+    </string-array>
+    <string-array name="hints_3">
+        <item>Geduld: Warte, bis der Knopf wieder leuchtet.</item>
+    </string-array>
+    <string-array name="hints_4">
+        <item>Wische mit dem Finger nach rechts.</item>
+    </string-array>
+    <string-array name="hints_5">
+        <item>Schneller!</item>
+    </string-array>
+    <string-array name="hints_6">
+        <item>Der Balken mag es dunkel.</item>
+    </string-array>
+    <string-array name="hints_7">
+        <item>Du musst genau auf 100 kommen.</item>
+    </string-array>
+    <string-array name="hints_8">
+        <item>Das Ende des Reglers ist nicht die richtige Stelle.</item>
+    </string-array>
+    <string-array name="hints_9">
+        <item>Fang ihn.</item>
+    </string-array>
+    <string-array name="hints_10">
+        <item>Einmal nach rechts, einmal nach links.</item>
+    </string-array>
+    <string-array name="hints_11">
+        <item>Stell das Handy aufrecht.</item>
+    </string-array>
+    <string-array name="hints_12">
+        <item>Drücken und nicht loslassen.</item>
+    </string-array>
+    <string-array name="hints_13">
+        <item>Eine Ziffer nach der anderen: Der Balken zeigt, ob es wärmer wird.</item>
+    </string-array>
+    <string-array name="hints_14">
+        <item>Einstecken, dann wieder ausstecken.</item>
+    </string-array>
+    <string-array name="hints_15">
+        <item>Einmal rechts, zweimal links.</item>
+    </string-array>
+    <string-array name="hints_16">
+        <item>Ziemlich dunkel, dieser Bildschirm.</item>
+    </string-array>
+    <string-array name="hints_17">
+        <item>Die Tasten an der Seite des Handys.</item>
+    </string-array>
+    <string-array name="hints_18">
+        <item>Sie zittert. Und du?</item>
+    </string-array>
+    <string-array name="hints_19">
+        <item>Es gibt keinen Knopf. Oder doch?</item>
+    </string-array>
+    <string-array name="hints_20">
+        <item>Und wenn du einfach nichts tust?</item>
+    </string-array>
+    <string-array name="hints_21">
+        <item>Bewege die Hand mehrmals über den Bildschirm.</item>
+    </string-array>
+    <string-array name="hints_22">
+        <item>Auseinanderziehen, mit zwei Fingern.</item>
+    </string-array>
+    <string-array name="hints_23">
+        <item>N wie Norden.</item>
+    </string-array>
+    <string-array name="hints_24">
+        <item>Du brauchst beide Hände.</item>
+    </string-array>
+    <string-array name="hints_25">
+        <item>Leg es auf den Tisch und dreh es einmal ganz herum.</item>
+    </string-array>
+    <string-array name="hints_26">
+        <item>Zuschauen, dann wiederholen.</item>
+    </string-array>
     <string-array name="hints_27">
         <item>Ein Stempel ist spiegelverkehrt. Dein Bildschirm auch.</item>
         <item>Dreh das Handy um, Bildschirm nach unten. Ein Tisch ist nicht nötig.</item>
     </string-array>
+    <string-array name="hints_28">
+        <item>Leg es ganz flach hin.</item>
+    </string-array>
+    <string-array name="hints_29">
+        <item>Lass es ein wenig schlafen: Schalte den Bildschirm aus.</item>
+    </string-array>
     <string-array name="hints_30">
         <item>Das Flugzeug sitzt wegen des Handys fest.</item>
         <item>Schalte den Flugmodus ein, oder aus, falls er an war. Danach kannst du ihn zurückstellen.</item>
+    </string-array>
+    <string-array name="hints_31">
+        <item>Kopieren, einfügen.</item>
+    </string-array>
+    <string-array name="hints_32">
+        <item>Der Balken folgt den Sekunden. Drücke, wenn die Minute umspringt.</item>
+    </string-array>
+    <string-array name="hints_33">
+        <item>Geh zurück, keine Angst.</item>
+    </string-array>
+    <string-array name="hints_34">
+        <item>Schon voll? Er lügt. Schieb ihn zurück bis zum Anfang.</item>
+    </string-array>
+    <string-array name="hints_35">
+        <item>Schau, wie der Knopf blinkt, und wiederhole: kurz oder lang.</item>
+    </string-array>
+    <string-array name="hints_36">
+        <item>In einem fallenden Aufzug wiegt es nichts. Halte es gut fest und senke es ruckartig, mehrmals.</item>
     </string-array>
     <string-array name="hints_37">
         <item>Diesem Balken fehlt etwas.</item>
@@ -17,6 +119,14 @@
     <string-array name="hints_38">
         <item>Es klopft. Antworte.</item>
         <item>Klopf dreimal auf die Rückseite des Handys.</item>
+    </string-array>
+    <string-array name="hints_39">
+        <item>Es rollt sich von selbst wieder auf.</item>
+        <item>Drück die Bremse und zieh dann das Band bis zum Ende.</item>
+    </string-array>
+    <string-array name="hints_40">
+        <item>Die andere ist immer schneller.</item>
+        <item>Schieb die untere Schlange an.</item>
     </string-array>
     <string-array name="hints_41">
         <item>Er ist undicht.</item>
@@ -34,13 +144,33 @@
         <item>Diese Zahl ist ganz schön schwer.</item>
         <item>Trag die Zahl ans andere Ende des Balkens.</item>
     </string-array>
+    <string-array name="hints_45">
+        <item>Ein Finger reicht, wenn er unten bleibt.</item>
+        <item>Wische in einem Zug von einem Ende der Tasten zum anderen.</item>
+    </string-array>
     <string-array name="hints_46">
         <item>Pst. Er schläft gerade ein.</item>
         <item>Wiege das Handy ganz sanft hin und her.</item>
     </string-array>
+    <string-array name="hints_47">
+        <item>Achte auch auf die Nachbarn.</item>
+        <item>Tippe auf das Feld, das pulsiert.</item>
+    </string-array>
+    <string-array name="hints_48">
+        <item>Achte darauf, wohin die Krümel fallen.</item>
+        <item>Rubble über dem Balken, damit sie hineinfallen.</item>
+    </string-array>
+    <string-array name="hints_49">
+        <item>Nicht gerade sicher, das Ganze.</item>
+        <item>Länger, mit Buchstaben, Ziffern und Zeichen.</item>
+    </string-array>
     <string-array name="hints_50">
         <item>Der Sand ist unten.</item>
         <item>Stell das Handy auf den Kopf und warte.</item>
+    </string-array>
+    <string-array name="hints_51">
+        <item>Wo ist der Balken geblieben?</item>
+        <item>Zeichne ihn, von Punkt zu Punkt, ohne den Finger zu heben.</item>
     </string-array>
     <string-array name="hints_52">
         <item>Du hast den Code vor Augen. Wie in jedem Level.</item>
@@ -54,9 +184,25 @@
         <item>Sie rollt. Und dein Bildschirm hat ein Loch.</item>
         <item>Neige das Handy, bis die Murmel in der Kamera landet.</item>
     </string-array>
+    <string-array name="hints_55">
+        <item>Geh mal auf Abstand.</item>
+        <item>Zieh zwei Finger auf dem Bildschirm zusammen, wie bei einer Karte.</item>
+    </string-array>
+    <string-array name="hints_56">
+        <item>Warte, bis es sich beruhigt.</item>
+        <item>Halte gedrückt und lass los, wenn nichts mehr platzt.</item>
+    </string-array>
+    <string-array name="hints_57">
+        <item>Sie mag keine Eile.</item>
+        <item>Zieh sie ganz langsam.</item>
+    </string-array>
     <string-array name="hints_58">
         <item>Diese Uhr geht falsch.</item>
         <item>Stell sie auf die Uhrzeit von jetzt.</item>
+    </string-array>
+    <string-array name="hints_59">
+        <item>Sie haben Angst vor deinem Finger.</item>
+        <item>Treib sie ins Gehege, ohne sie zu berühren.</item>
     </string-array>
     <string-array name="hints_60">
         <item>Ein Ball, ein Netz …</item>
@@ -74,85 +220,13 @@
         <item>Schau in die Ecken.</item>
         <item>Zieh an der abstehenden Ecke und löse das Blatt ab.</item>
     </string-array>
-    <string-array name="hints_65">
-        <item>Dein Finger ist nicht der Pfeil.</item>
-        <item>Wische, um den Pfeil zu bewegen, tippe zum Klicken.</item>
-    </string-array>
-    <string-array name="hints_69">
-        <item>Hier sieht man ja nichts.</item>
-        <item>Schalte die Taschenlampe deines Handys ein.</item>
-    </string-array>
-    <string-array name="hints_71">
-        <item>Ist das wirklich die richtige Nummer?</item>
-        <item>Vertausche die Ziffern. Was noch fehlt, steht da oben.</item>
-    </string-array>
-    <string-array name="hints_72">
-        <item>Lass dich nicht erwischen.</item>
-        <item>Geh, wenn das Auge zu ist, und bleib stehen, sobald es aufgeht.</item>
-    </string-array>
-    <string-array name="hints_81">
-        <item>Sicher, dass er richtig herum ist?</item>
-        <item>Dreh ihn um und versuch es noch mal. Und dann noch einmal.</item>
-    </string-array>
-    <string-array name="hints_85">
-        <item>Eine Null ist nichts wert. Kommt drauf an, wo.</item>
-        <item>Setz beide Nullen rechts neben die 1.</item>
-    </string-array>
-    <string-array name="hints_91">
-        <item>Je mehr du ziehst, desto fester wird er.</item>
-        <item>Zieh an einem Ende, nicht an einer Schlaufe.</item>
-    </string-array>
-    <string-array name="hints_97">
-        <item>Eine Katze schiebt man nicht weg.</item>
-        <item>Wackle etwas weiter weg mit dem Finger: Sie kommt und jagt ihn.</item>
-    </string-array>
-    <string-array name="hints_39">
-        <item>Es rollt sich von selbst wieder auf.</item>
-        <item>Drück die Bremse und zieh dann das Band bis zum Ende.</item>
-    </string-array>
-    <string-array name="hints_40">
-        <item>Die andere ist immer schneller.</item>
-        <item>Schieb die untere Schlange an.</item>
-    </string-array>
-    <string-array name="hints_45">
-        <item>Ein Finger reicht, wenn er unten bleibt.</item>
-        <item>Wische in einem Zug von einem Ende der Tasten zum anderen.</item>
-    </string-array>
-    <string-array name="hints_47">
-        <item>Achte auch auf die Nachbarn.</item>
-        <item>Tippe auf das Feld, das pulsiert.</item>
-    </string-array>
-    <string-array name="hints_48">
-        <item>Achte darauf, wohin die Krümel fallen.</item>
-        <item>Rubble über dem Balken, damit sie hineinfallen.</item>
-    </string-array>
-    <string-array name="hints_49">
-        <item>Nicht gerade sicher, das Ganze.</item>
-        <item>Länger, mit Buchstaben, Ziffern und Zeichen.</item>
-    </string-array>
-    <string-array name="hints_51">
-        <item>Wo ist der Balken geblieben?</item>
-        <item>Zeichne ihn, von Punkt zu Punkt, ohne den Finger zu heben.</item>
-    </string-array>
-    <string-array name="hints_55">
-        <item>Geh mal auf Abstand.</item>
-        <item>Zieh zwei Finger auf dem Bildschirm zusammen, wie bei einer Karte.</item>
-    </string-array>
-    <string-array name="hints_56">
-        <item>Warte, bis es sich beruhigt.</item>
-        <item>Halte gedrückt und lass los, wenn nichts mehr platzt.</item>
-    </string-array>
-    <string-array name="hints_57">
-        <item>Sie mag keine Eile.</item>
-        <item>Zieh sie ganz langsam.</item>
-    </string-array>
-    <string-array name="hints_59">
-        <item>Sie haben Angst vor deinem Finger.</item>
-        <item>Treib sie ins Gehege, ohne sie zu berühren.</item>
-    </string-array>
     <string-array name="hints_64">
         <item>Das dauert. Was machst du sonst immer?</item>
         <item>Tippe zweimal schnell auf die rechte Seite des Bildschirms.</item>
+    </string-array>
+    <string-array name="hints_65">
+        <item>Dein Finger ist nicht der Pfeil.</item>
+        <item>Wische, um den Pfeil zu bewegen, tippe zum Klicken.</item>
     </string-array>
     <string-array name="hints_66">
         <item>Ein Würfel hat sechs Seiten. Dein Handy auch.</item>
@@ -166,9 +240,21 @@
         <item>Eine ist noch übrig.</item>
         <item>Schau dir die Zahl an: Darin versteckt sich eine Blase.</item>
     </string-array>
+    <string-array name="hints_69">
+        <item>Hier sieht man ja nichts.</item>
+        <item>Schalte die Taschenlampe deines Handys ein.</item>
+    </string-array>
     <string-array name="hints_70">
         <item>Genau das Teil, das dir fehlte.</item>
         <item>Tippe es an, um es aufzustellen, und schieb es in die leere Spalte.</item>
+    </string-array>
+    <string-array name="hints_71">
+        <item>Ist das wirklich die richtige Nummer?</item>
+        <item>Vertausche die Ziffern. Was noch fehlt, steht da oben.</item>
+    </string-array>
+    <string-array name="hints_72">
+        <item>Lass dich nicht erwischen.</item>
+        <item>Geh, wenn das Auge zu ist, und bleib stehen, sobald es aufgeht.</item>
     </string-array>
     <string-array name="hints_73">
         <item>Du spielst zu gut.</item>
@@ -202,6 +288,10 @@
         <item>Sieh es aus einem anderen Blickwinkel.</item>
         <item>Neige das Handy sanft, bis die Teile auf einer Linie liegen.</item>
     </string-array>
+    <string-array name="hints_81">
+        <item>Sicher, dass er richtig herum ist?</item>
+        <item>Dreh ihn um und versuch es noch mal. Und dann noch einmal.</item>
+    </string-array>
     <string-array name="hints_82">
         <item>Er kommt nicht zu dir.</item>
         <item>Zieh die Straße zu dir, immer wieder: Du bist es, der sich bewegt.</item>
@@ -213,6 +303,10 @@
     <string-array name="hints_84">
         <item>Um Hilfe zu bitten ist keine Schande.</item>
         <item>Noch mal! Drück noch mal auf das „?“.</item>
+    </string-array>
+    <string-array name="hints_85">
+        <item>Eine Null ist nichts wert. Kommt drauf an, wo.</item>
+        <item>Setz beide Nullen rechts neben die 1.</item>
     </string-array>
     <string-array name="hints_86">
         <item>Da ist noch was drin.</item>
@@ -234,6 +328,10 @@
         <item>Hier geht es nicht durch. Und andersherum?</item>
         <item>Wische nach links.</item>
     </string-array>
+    <string-array name="hints_91">
+        <item>Je mehr du ziehst, desto fester wird er.</item>
+        <item>Zieh an einem Ende, nicht an einer Schlaufe.</item>
+    </string-array>
     <string-array name="hints_92">
         <item>Er wird nie langsamer.</item>
         <item>Zähl im Kopf: Er braucht hinten genauso lange wie vorne.</item>
@@ -253,6 +351,10 @@
     <string-array name="hints_96">
         <item>Auch der Balken lässt sich ausgießen.</item>
         <item>Leer den Balken ins große Glas, füll es mit dem kleinen auf und gieß das große zurück in den Balken.</item>
+    </string-array>
+    <string-array name="hints_97">
+        <item>Eine Katze schiebt man nicht weg.</item>
+        <item>Wackle etwas weiter weg mit dem Finger: Sie kommt und jagt ihn.</item>
     </string-array>
     <string-array name="hints_98">
         <item>Er ist schon gedrückt.</item>
