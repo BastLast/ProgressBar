@@ -70,11 +70,13 @@ The levels with sensors are played on an emulator with a “Google APIs” image
 ./gradlew installPlayDebug && scripts/play-sensors.sh emulator-5554
 ```
 
+`play-sensors.sh` has the levels won by one move, `play-sensors-*.sh` those that take more. The tests of Android and iPhone are sorted by the way a level is won: pressing, timing, dragging, strokes, or the phone itself.
+
 On its very first launch, Android covers the game with a “Full screen” bubble: dismiss it before running the tests.
 
 For the iPhone game, open `ios/ProgressBar.xcodeproj` in Xcode.
 
-Every push runs all of it on GitHub ([CI](.github/workflows/ci.yml)): the 234 tests of Android on four emulators, the levels with sensors, the tests of the iPhone, the texts, the listings, and the builds players get, that of F-Droid included.
+Every push runs all of it on GitHub ([CI](.github/workflows/ci.yml)): the tests of Android on four emulators, the levels with sensors, the tests of the iPhone, the texts, the listings, and the builds players get, that of F-Droid included.
 
 ## Release
 
@@ -97,10 +99,10 @@ A good level is understood by trying, takes less than ten seconds once understoo
 
 1. A class in `levels/`, named after its idea, which extends `Level`, `SensorLevel` or `SwipeLevel`. `filled` fills the bar, 100 wins, `fail()` empties it with a shake.
 2. What goes under the bar: a layout (`controls`), a symbol (`sign`), or a drawing (`Scene`), described for screen readers in `scenes.xml`.
-3. Its line in `AndroidManifest.xml`, its line in `Levels.kt`, where it is to be played, with the next free id. The id is for ever: the save, `hints_<id>` and `scene<id>` go by it, and it is not the number the player sees. And, if it cannot do without them, its sensors in `NEEDED_SENSORS`.
-4. Two clues in `hints.xml`, in each language.
+3. Its line in `AndroidManifest.xml`, its line in `Levels.kt`, where it is to be played: the next free id, the class and its clues. The id is for ever: the save, `hints_<id>` and `scene<id>` go by it, and it is not the number the player sees. And, if it cannot do without them, its sensors in `NEEDED_SENSORS`.
+4. Two clues, `hints_<id>` in `hints.xml`, in each language: where to look, then what to do. Then `python3 ios/scripts/strings.py`.
 5. No colour of its own: `?attr/fill`, `?attr/ink`, `?attr/ground`… are painted by each look and each level.
-6. The same level on iPhone, and tests on both sides: one that wins, one that makes the most likely mistake.
+6. The same level on iPhone, and tests on both sides, in the file of the way it is won: one that wins, one that makes the most likely mistake.
 
 ## Licence
 
