@@ -576,6 +576,22 @@ final class SolveTests: XCTestCase {
         XCTAssertTrue(game.screen is Menu)
     }
 
+    func testTheListIsFoundWhereItWasLeft() {
+        func list() -> UIScrollView { game.show(LevelChoice(game)); return game.screen.subviews.first { $0 is UIScrollView } as! UIScrollView }
+        open(1)
+        Levels.order.forEach(game.progress.win)
+        XCTAssertEqual(list().contentOffset.y, 0)
+        (game.screen.subviews.first { $0 is UIScrollView } as! UIScrollView).contentOffset.y = 200
+        game.play(83)
+        XCTAssertEqual(list().contentOffset.y, 200, accuracy: 1)
+        open(1)
+        Levels.order.prefix(80).forEach(game.progress.win)
+        let there = list().contentOffset.y
+        (game.screen.subviews.first { $0 is UIScrollView } as! UIScrollView).contentOffset.y = 0
+        game.progress.win(Levels.order[80])
+        XCTAssertGreaterThanOrEqual(list().contentOffset.y, there, "a new level is shown")
+    }
+
     func testTheListOfLevels() {
         func scroll(_ size: CGSize, won: Int) -> (UIScrollView, CGFloat) {
             open(1, size: size)

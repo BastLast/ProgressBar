@@ -12,6 +12,7 @@ Five levels made anew
 - Level 37 gives a better idea of what it wants
 - Level 26: the bubble goes every way the phone leans, and the bar fills when it is in its ring
 - On Android, the ball of level 80 follows your finger, even on a slow phone
+- The list of levels opens where it was left, and on iPhone it scrolls from anywhere
 - On iPhone, level 84 can be won again when played from the list
 - Asking for a hint is simpler: the bar no longer comments
 - The iPhone and iPad game now has the same version numbers as the Android one

@@ -11,6 +11,8 @@ import com.bastlast.progressbar.levels.birth
 
 /** Every level, to play one again; those passed over are paler, those not reached yet dim. */
 class LevelChoice : Screen(R.layout.activity_level_choice) {
+    private var current: Class<*>? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val grid = findViewById<GridLayout>(R.id.levels)
@@ -40,12 +42,22 @@ class LevelChoice : Screen(R.layout.activity_level_choice) {
                 setOnClickListener { startActivity(Intent(this@LevelChoice, screen)) }
             }
         }
-        // Opens where the player is, with the row above in sight
-        val current = LEVELS.indexOf(Progress.current(this)).coerceAtLeast(0)
-        grid.doOnLayout { (grid.parent as ScrollView).scrollTo(0, grid.getChildAt(current).top - grid.getChildAt(current).height) }
+        // Opens where the player is, with the row above in sight; or where the list was left, if no level was reached since
+        current = Progress.current(this)
+        val place = LEVELS.indexOf(current).coerceAtLeast(0)
+        val left = left?.takeIf { it.first == current }?.second
+        grid.doOnLayout { (grid.parent as ScrollView).scrollTo(0, left ?: (grid.getChildAt(place).top - grid.getChildAt(place).height)) }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        left = current to (findViewById<GridLayout>(R.id.levels).parent as ScrollView).scrollY
     }
 
     private companion object {
+        /** While the game is open: the next level when the list was left, and how far it was scrolled. */
+        var left: Pair<Class<*>?, Int>? = null
+
         const val CASCADE_MS = 15L
         const val POP_MS = 180L
     }

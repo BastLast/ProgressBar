@@ -450,6 +450,24 @@ final class LaterTests: Player {
         button.tap()
     }
 
+    /// The numbers cover nearly all of the list: it has to follow a finger that lands on one, fast or slow.
+    func testTheListOfLevelsFollowsTheFinger() {
+        launch("-unlocked", "YES", "-screen", "levels")
+        let last = app.buttons["level100"], first = app.buttons["level5"]
+        XCTAssertTrue(app.buttons["level50"].waitForExistence(timeout: 30))
+        func drag(_ from: String, _ far: CGFloat, holding: TimeInterval) {
+            let start = app.buttons[from].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            start.press(forDuration: holding, thenDragTo: start.withOffset(CGVector(dx: 0, dy: far)))
+        }
+        let before = app.buttons["level45"].frame.midY
+        drag("level45", -120, holding: 0.05)
+        XCTAssertLessThan(app.buttons["level45"].frame.midY, before - 60)
+        let then = app.buttons["level55"].frame.midY
+        drag("level55", 100, holding: 0.4)
+        XCTAssertGreaterThan(app.buttons["level55"].frame.midY, then + 50)
+        XCTAssertTrue(first.exists && last.exists, "no level was opened on the way")
+    }
+
     func test83() {
         open(83)
         pressTheIcon()

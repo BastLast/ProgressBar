@@ -260,6 +260,9 @@ final class Game: UIViewController {
 
     private var isIconPressed = false
 
+    /// Kept while the game is open: who plays a level again finds the list where it was.
+    var listLeft: LevelChoice.Place?
+
     private func first() {
         #if DEBUG
         if Debug.start(self) { return }
