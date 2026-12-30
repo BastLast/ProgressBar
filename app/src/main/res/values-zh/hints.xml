@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The two clues of the levels born after the 36th: where to look, then what to do -->
+<!-- The two clues of the levels born after the 36th, and of the 27th and the 30th made anew: where to look, then what to do -->
 <resources>
+    <string-array name="hints_27">
+        <item>这是手机的背面，屏幕在另一面。</item>
+        <item>把手机翻过来，屏幕朝下。不需要桌子。</item>
+    </string-array>
+    <string-array name="hints_30">
+        <item>飞机被手机困住了。</item>
+        <item>打开飞行模式；如果本来就开着，就关掉。之后可以再调回来。</item>
+    </string-array>
     <string-array name="hints_37">
         <item>这根进度条少了点什么。</item>
         <item>把按钮拖进缺口里。</item>
@@ -114,8 +122,8 @@
         <item>点那个正在跳动的格子。</item>
     </string-array>
     <string-array name="hints_48">
-        <item>下面藏着东西。</item>
-        <item>用手指从一头刮到另一头。</item>
+        <item>看看碎屑掉到哪里去了。</item>
+        <item>刮进度条上方的涂层，让碎屑掉进去。</item>
     </string-array>
     <string-array name="hints_49">
         <item>这可不太安全。</item>
@@ -218,8 +226,8 @@
         <item>把 8 放倒，然后按下。</item>
     </string-array>
     <string-array name="hints_89">
-        <item>用手去听。</item>
-        <item>像转方向盘一样转动手机。咔哒一响，就换方向。</item>
+        <item>用手去感受。</item>
+        <item>像转方向盘一样慢慢转动手机，在震动最强的地方停住。</item>
     </string-array>
     <string-array name="hints_90">
         <item>这边走不通。另一边呢？</item>
@@ -234,16 +242,16 @@
         <item>倾斜手机，指印就会显现。顺着它一笔画完。</item>
     </string-array>
     <string-array name="hints_94">
-        <item>光不会照出一切。</item>
-        <item>关掉灯，再点发光的东西。</item>
+        <item>这根进度条会留住它得到的光。</item>
+        <item>让灯照遍整根进度条，然后关灯。</item>
     </string-array>
     <string-array name="hints_95">
         <item>什么都挤不出来？看看另一头。</item>
         <item>先取下盖子，再从牙膏管的最底部一直挤到开口。</item>
     </string-array>
     <string-array name="hints_96">
-        <item>剩下的比倒出的更重要。</item>
-        <item>倒满小杯，大杯里剩下的倒进进度条。</item>
+        <item>进度条里的水也能倒出来。</item>
+        <item>把进度条倒进大杯，用小杯把它加满，再把大杯倒回进度条。</item>
     </string-array>
     <string-array name="hints_98">
         <item>它已经按下去了。</item>

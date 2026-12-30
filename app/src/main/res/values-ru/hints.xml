@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The two clues of the levels born after the 36th: where to look, then what to do -->
+<!-- The two clues of the levels born after the 36th, and of the 27th and the 30th made anew: where to look, then what to do -->
 <resources>
+    <string-array name="hints_27">
+        <item>Это задняя сторона телефона. Экран с другой стороны.</item>
+        <item>Переверните телефон экраном вниз. Стол не нужен.</item>
+    </string-array>
+    <string-array name="hints_30">
+        <item>Самолёт застрял из-за телефона.</item>
+        <item>Включите режим полёта или выключите, если он был включён. Потом можно вернуть как было.</item>
+    </string-array>
     <string-array name="hints_37">
         <item>Этой полосе чего-то не хватает.</item>
         <item>Перетащите кнопку в пустое место.</item>
@@ -114,8 +122,8 @@
         <item>Коснитесь клетки, которая пульсирует.</item>
     </string-array>
     <string-array name="hints_48">
-        <item>Там что-то есть.</item>
-        <item>Сотрите слой пальцем, от края до края.</item>
+        <item>Посмотрите, куда падают крошки.</item>
+        <item>Стирайте слой над полосой, чтобы они падали в неё.</item>
     </string-array>
     <string-array name="hints_49">
         <item>Не очень-то надёжно.</item>
@@ -218,8 +226,8 @@
         <item>Положите 8 на бок, потом нажмите.</item>
     </string-array>
     <string-array name="hints_89">
-        <item>Слушайте руками.</item>
-        <item>Поворачивайте телефон, как руль. Щёлкнуло — в другую сторону.</item>
+        <item>Почувствуйте руками.</item>
+        <item>Плавно поворачивайте телефон, как руль, и остановитесь там, где он вибрирует сильнее всего.</item>
     </string-array>
     <string-array name="hints_90">
         <item>Здесь не пройти. А с другой стороны?</item>
@@ -234,16 +242,16 @@
         <item>Наклоните телефон: появится след пальца. Проведите по нему одним движением.</item>
     </string-array>
     <string-array name="hints_94">
-        <item>Свет показывает не всё.</item>
-        <item>Выключите его и коснитесь того, что светится.</item>
+        <item>Эта полоса хранит свет, который получает.</item>
+        <item>Проведите лампой над всей полосой, затем выключите её.</item>
     </string-array>
     <string-array name="hints_95">
         <item>Ничего не выходит? Посмотрите на другой конец.</item>
         <item>Снимите крышку, затем давите от самого конца тюбика до отверстия.</item>
     </string-array>
     <string-array name="hints_96">
-        <item>Важнее то, что остаётся, а не то, что наливаете.</item>
-        <item>Наполните малый стакан. Остаток из большого — в полосу.</item>
+        <item>Из полосы тоже можно переливать.</item>
+        <item>Перелейте полосу в большой стакан, долейте его из малого, а потом вылейте большой обратно в полосу.</item>
     </string-array>
     <string-array name="hints_98">
         <item>Она уже нажата.</item>

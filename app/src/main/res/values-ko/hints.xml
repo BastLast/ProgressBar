@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The two clues of the levels born after the 36th: where to look, then what to do -->
+<!-- The two clues of the levels born after the 36th, and of the 27th and the 30th made anew: where to look, then what to do -->
 <resources>
+    <string-array name="hints_27">
+        <item>이건 휴대폰의 뒷면이에요. 화면은 반대쪽에 있어요.</item>
+        <item>휴대폰을 뒤집어 화면이 아래를 보게 하세요. 탁자는 없어도 돼요.</item>
+    </string-array>
+    <string-array name="hints_30">
+        <item>이 휴대폰 때문에 비행기가 꼼짝 못 해요.</item>
+        <item>비행기 모드를 켜세요. 이미 켜져 있었다면 끄세요. 나중에 되돌려도 돼요.</item>
+    </string-array>
     <string-array name="hints_37">
         <item>이 막대에는 뭔가 빠져 있어요.</item>
         <item>버튼을 구멍으로 끌어다 놓으세요.</item>
@@ -114,8 +122,8 @@
         <item>두근거리는 칸을 누르세요.</item>
     </string-array>
     <string-array name="hints_48">
-        <item>그 아래에 뭔가 있어요.</item>
-        <item>한쪽 끝에서 반대쪽 끝까지 손가락으로 긁으세요.</item>
+        <item>부스러기가 어디로 떨어지는지 보세요.</item>
+        <item>막대 위쪽을 긁어서 안으로 떨어지게 하세요.</item>
     </string-array>
     <string-array name="hints_49">
         <item>그다지 튼튼하지 않네요.</item>
@@ -218,8 +226,8 @@
         <item>8을 옆으로 눕힌 다음 누르세요.</item>
     </string-array>
     <string-array name="hints_89">
-        <item>손으로 들어 보세요.</item>
-        <item>휴대폰을 운전대처럼 돌리다가 딸깍하면 방향을 바꾸세요.</item>
+        <item>손으로 느껴 보세요.</item>
+        <item>휴대폰을 운전대처럼 천천히 돌리다가 가장 세게 진동하는 곳에서 멈추세요.</item>
     </string-array>
     <string-array name="hints_90">
         <item>이쪽은 막혔어요. 반대쪽은요?</item>
@@ -234,16 +242,16 @@
         <item>휴대폰을 기울이면 손가락 자국이 나타나요. 한 번에 따라 그리세요.</item>
     </string-array>
     <string-array name="hints_94">
-        <item>빛이 모든 걸 보여 주지는 않아요.</item>
-        <item>불을 끈 다음 빛나는 것을 누르세요.</item>
+        <item>이 막대는 받은 빛을 간직해요.</item>
+        <item>램프로 막대 전체를 비춘 다음 끄세요.</item>
     </string-array>
     <string-array name="hints_95">
         <item>아무것도 안 나오나요? 반대쪽 끝을 보세요.</item>
         <item>뚜껑을 벗기고, 튜브 맨 끝에서부터 입구까지 짜세요.</item>
     </string-array>
     <string-array name="hints_96">
-        <item>따르는 것보다 남는 것이 중요해요.</item>
-        <item>작은 컵을 채우세요. 큰 컵에 남은 것을 막대에 부으세요.</item>
+        <item>막대도 따를 수 있어요.</item>
+        <item>막대를 큰 컵에 비우고, 작은 컵으로 큰 컵을 채운 다음, 큰 컵을 다시 막대에 부으세요.</item>
     </string-array>
     <string-array name="hints_98">
         <item>이미 눌려 있어요.</item>

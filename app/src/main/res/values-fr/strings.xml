@@ -10,7 +10,7 @@
     <string name="look_full">Pleine couleur</string>
     <string name="sound">Son</string>
     <string name="back">Retour</string>
-    <string name="rules">Remplissez la barre pour passer au niveau suivant. Elle se remplit chaque fois autrement : à vous de trouver comment, avec les doigts ou avec le téléphone.\n\nVous séchez ? Un « ? » finit par apparaître. Il vous jugera un peu.</string>
+    <string name="rules">Remplissez la barre pour passer au niveau suivant. Elle se remplit chaque fois autrement : à vous de trouver comment, avec les doigts ou avec le téléphone.\n\nVous séchez ? Un « ? » finit par apparaître.</string>
     <string name="the_end">Bravo, toutes les barres sont pleines !\nMerci d\'avoir joué. D\'autres niveaux arriveront.</string>
     <string name="play_again">Rejouer un niveau</string>
     <string name="rate">Noter le jeu</string>
@@ -56,12 +56,12 @@
         <item>Vu de l\'autre côté, ce nombre est à l\'endroit.</item>
         <item>Posez-le bien à plat.</item>
         <item>Laissez-le dormir un peu : éteignez l\'écran.</item>
-        <item>Prêt pour le décollage ? Regardez dans les réglages rapides.</item>
+        <item />
         <item>Copier, coller.</item>
         <item>La barre suit les secondes. Appuyez quand la minute sonne.</item>
         <item>Revenez en arrière, sans crainte.</item>
         <item>Elle est déjà pleine ? Elle ment. Repoussez-la jusqu\'au début.</item>
         <item>Tenez-le bien en main, fermez les yeux, puis répétez.</item>
-        <item>En l\'air, il ne pèse plus rien. De tout petits lancers suffisent, au-dessus d\'un coussin.</item>
+        <item>Dans un ascenseur qui tombe, il ne pèse rien. Tenez-le bien et baissez-le d’un coup, plusieurs fois.</item>
     </string-array>
 </resources>

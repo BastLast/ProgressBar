@@ -121,12 +121,18 @@ final class Link: UIControl {
 
 /// Every level, to play one again; those not reached yet stay dim.
 final class LevelChoice: Screen {
+    /// Where the list was left, and which level was the next one then.
+    struct Place { let share: CGFloat, current: Int? }
+
+    private var scroll: UIScrollView!
+    private lazy var current = game.progress.current
+
     override func opened() {
-        let scroll = UIScrollView(frame: bounds).named("scroll"), columns = 10, cell = CGSize(width: 68, height: min(76, (H - 16) / 6))
+        _ = current
+        scroll = List(frame: bounds).named("scroll")
+        let columns = 10, cell = CGSize(width: 68, height: min(76, (H - 16) / 6))
         scroll.showsVerticalScrollIndicator = false
         scroll.contentInsetAdjustmentBehavior = .never
-        // Cancels what the enlarged canvas would do to a drag started on a number
-        scroll.delaysContentTouches = false
         addSubview(scroll)
         let rows = (Levels.order.count + columns - 1) / columns
         let high = CGFloat(rows) * cell.height, top = max(12, (H - high) / 2)
@@ -145,12 +151,25 @@ final class LevelChoice: Screen {
             tile.transform = CGAffineTransform(scaleX: 0.01, y: 0.01)
             UIView.animate(withDuration: 0.18, delay: Double(index % 50) * 0.01, options: .allowUserInteraction) { tile.transform = .identity }
         }
-        if let current = game.progress.current, let place = Levels.order.firstIndex(of: current) {
+        if let left = game.listLeft, left.current == current {
+            scroll.contentOffset.y = left.share * max(0, scroll.contentSize.height - H)
+        } else if let current, let place = Levels.order.firstIndex(of: current) {
             let y = top + (CGFloat(place / columns) + 0.5) * cell.height - H / 2
             scroll.contentOffset.y = y.clamped(0, max(0, scroll.contentSize.height - H))
         }
         add(BackSign(self), 34, 34)
     }
+
+    override func closed() {
+        super.closed()
+        let room = scroll.contentSize.height - H
+        if room > 0 { game.listLeft = Place(share: (scroll.contentOffset.y / room).clamped(0, 1), current: current) }
+    }
+}
+
+/// Its numbers cover nearly all of it: a finger that lands on one and moves scrolls, as anywhere else.
+private final class List: UIScrollView {
+    override func touchesShouldCancel(in view: UIView) -> Bool { true }
 }
 
 /// iPhones have no back button: a small arrow stands for it where a screen has no key to leave.

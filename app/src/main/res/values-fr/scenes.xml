@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene27">Le dos d\'un téléphone, avec ses appareils photo ; le nombre se voit à travers, à l\'envers</string>
+    <string name="scene30">Un avion attend au début d\'une piste qui est la barre ; des ondes partent du téléphone</string>
+    <string name="scene30_air">Un avion tourne au-dessus d\'une piste qui est la barre, sans se poser</string>
     <string name="scene37">Une barre épaisse avec un trou ; le bouton dessous a la taille du trou</string>
     <string name="scene38">Une porte fermée ; on y frappe trois coups</string>
     <string name="scene39">Un mètre ruban dans son boîtier, avec un bouton dessus</string>
@@ -12,7 +15,7 @@
     <string name="scene45">Sept touches de piano ; une vague les parcourt de gauche à droite</string>
     <string name="scene46">Le nombre a les yeux qui se ferment, au-dessus d\'un berceau qui balance lentement</string>
     <string name="scene47">La barre est faite de cinq cases : les trois du milieu sont pleines, les deux des bouts sont vides</string>
-    <string name="scene48">Une couche recouvre tout ; un coin gratté laisse voir le bout d\'une barre</string>
+    <string name="scene48">Une couche à gratter recouvre tout ; un coin gratté laisse voir le bout d\'une barre vide, ouverte sur le dessus</string>
     <string name="scene49">Un cadenas, et un champ où écrire un mot de passe</string>
     <string name="scene50">Un sablier dont tout le sable est en bas</string>
     <string name="scene51">Pas de barre, seulement deux points là où elle commence et finit ; le premier bat</string>
@@ -50,14 +53,16 @@
     <string name="scene86">Une tirelire cochon sous la barre, une pièce à moitié sortie de la fente de son dos</string>
     <string name="scene87">Une barre pleine, toute fine, qui gonfle par moments</string>
     <string name="scene88">Un compteur qui va jusqu\'à un million, et un bouton : plus 8. Le 8 penche par moments</string>
-    <string name="scene89">Un coffre-fort et son cadran ; une flèche montre dans quel sens tourner</string>
+    <string name="scene89">Un coffre-fort ; son cadran ressemble à un volant, et trois verrous tiennent la porte</string>
     <string name="scene90">Une bille dans une glissière sans bouts ; un mur la sépare d\'un trou, à sa droite</string>
     <string name="scene91">Un lacet noué</string>
     <string name="scene92">La barre se remplit régulièrement, puis passe derrière un mur qui cache sa seconde moitié</string>
     <string name="scene93">Neuf points sur un écran pas tout à fait propre</string>
-    <string name="scene94">Une pièce claire avec un interrupteur, et une étoile en plastique pâle au mur</string>
+    <string name="scene94">Une barre en plastique pâle, et une lampe à chaînette qui coulisse sur un rail au-dessus</string>
+    <string name="scene94_on">Lampe allumée, à %d %% du rail</string>
+    <string name="scene94_off">Lampe éteinte, %d %% de la barre luit</string>
     <string name="scene95">Un tube de dentifrice plein, couché, avec son bouchon</string>
-    <string name="scene96">Un verre plein de cinq parts, un verre vide de trois, et une barre de deux</string>
+    <string name="scene96">Une barre de cinq parts, un verre de cinq et un verre de trois</string>
     <string name="scene97">Un chat qui dort sur la barre</string>
     <string name="scene98">Un bouton déjà enfoncé, coincé dans son logement</string>
     <string name="scene99">99 pour cent, et une roue qui tourne sans fin</string>

@@ -720,161 +720,269 @@ final class Level87: Level {
     }
 }
 
-/// A safe opened by touch: turn the phone as a wheel, and change direction at each click. Its dial stays upright.
+/// What is inside the door of level 89, in degrees the phone is turned, clockwise. A notch hides on one side, the next
+/// one on the other: nothing tells where, but the teeth felt on the way are closer and harder around it, and roll once
+/// on it. Staying there for an instant draws a bolt. Going past it costs nothing, and going round and round wins nothing.
+/// The same rule as `SafeLock` on Android.
+struct SafeLock {
+    /// How far the notches are from the middle, and the third from the first.
+    static let low = 9.0, high = 17.0, apart = 3.0
+    /// A notch is felt from this far; it is this wide on each side, and a little more for who already is on it.
+    static let felt = 14.0, wide = 3.5, grace = 2.0
+    /// Who searches for longer than that gets a wider notch, by so much a second, up to so much more.
+    static let long = 12.0, widening = 0.15, wider = 3.0
+    /// Seconds to stay, and those that each degree turned takes away: over 4.5 degrees a second, none is left.
+    static let hold = 0.55, cost = 0.22, forgetting = 0.4, smoothing = 0.12, slack = 1.5
+    /// Over `high` and `felt` together: no notch moves while it is felt.
+    static let reach = 32.0, elsewhere = 22.0, settled = 2.5
+    /// Degrees between two teeth, far from the notch and beside it, then seconds.
+    static let sparse = 4.0, dense = 1.2, quickest = 0.045, roll = 0.07
+
+    /// From the `middle`: on one side then the other, within easy reach, and never twice at the same place.
+    let notches: [Double]
+    /// Where the phone was comfortable: it follows who turns much further, or settles elsewhere.
+    private(set) var middle = 0.0
+    /// How many bolts are drawn, and how far the next one is, from 0 to 1.
+    private(set) var drawn = 0, held = 0.0
+    /// From 0, where nothing is felt, to 1, on the notch.
+    private(set) var near = 0.0, isOn = false
+    var isOpen: Bool { drawn == notches.count }
+
+    /// The hand without what makes it tremble; and what it pulls along as by a slack rope: what trembles in place does
+    /// not move it, what turns does.
+    private var hand: Double?, rope = 0.0
+    private var rest = 0.0, searching = 0.0, tooth = 0.0, sinceTooth = 0.0
+
+    init() {
+        let side: Double = Bool.random() ? 1 : -1, first = Double.random(in: SafeLock.low...SafeLock.high)
+        var third = first
+        while abs(third - first) < SafeLock.apart { third = .random(in: SafeLock.low...SafeLock.high) }
+        notches = [side * first, -side * .random(in: SafeLock.low...SafeLock.high), side * third]
+    }
+
+    /// Lets the time pass with the phone turned that far; tells how hard a tooth is felt, from 0 for none to 1.
+    mutating func turn(_ angle: Double, _ dt: Double) -> Double {
+        guard !isOpen else { return 0 }
+        let from = hand ?? angle, hand = from + (angle - from) * (1 - exp(-dt / SafeLock.smoothing))
+        self.hand = hand
+        let pulled = rope.clamped(hand - SafeLock.slack, hand + SafeLock.slack), moved = abs(pulled - rope)
+        rope = pulled
+        middle = middle.clamped(hand - SafeLock.reach, hand + SafeLock.reach)
+        rest = max(0, rest + dt - moved)
+        if rest > SafeLock.settled, abs(hand - middle) > SafeLock.elsewhere, abs(hand - middle - notches[drawn]) > SafeLock.felt { middle = hand }
+
+        searching += dt
+        let wide = SafeLock.wide + ((searching - SafeLock.long) * SafeLock.widening).clamped(0, SafeLock.wider)
+        let distance = abs(hand - middle - notches[drawn])
+        isOn = distance <= (held > 0 ? wide + SafeLock.grace : wide)
+        near = isOn ? 1 : (1 - (distance - wide) / (SafeLock.felt - wide)).clamped(0, 1)
+        held = max(0, held + (isOn ? (dt - moved * SafeLock.cost) / SafeLock.hold : -dt / SafeLock.forgetting))
+        if held >= 1 {
+            drawn += 1
+            held = 0
+            searching = 0
+            isOn = false
+            near = 0
+            tooth = hand
+            return 0
+        }
+        sinceTooth += dt
+        let step = SafeLock.sparse + (SafeLock.dense - SafeLock.sparse) * near
+        guard isOn ? sinceTooth >= SafeLock.roll : sinceTooth >= SafeLock.quickest && abs(hand - tooth) >= step else { return 0 }
+        tooth = hand
+        sinceTooth = 0
+        return isOn ? 0.8 + 0.2 * held : 0.12 + 0.5 * near
+    }
+}
+
+/// A safe to crack: the phone is turned like a steering wheel, and its dial goes the same way, only faster. Its three
+/// notches are not shown but felt, as `SafeLock` tells, in the hand first, then by the pointer, the ring around the dial
+/// and a faint noise. Staying on one draws its bolt and fills a third of the bar. Gravity tells how far the phone is
+/// turned, or the gyroscope when it lies flat. A finger does not turn the dial: the safe leans, as the phone should.
 final class Level89: Level {
-    /// The door is drawn 360 wide and 186 high, 26 under the bar.
-    private let door = UIView(), dial = UIView(), ring = UIView(), mark = Shape(), pointer = UIView(), arrow = UIView()
-    private var bolts: [UIView] = [], drawn: [CGFloat] = [1, 1, 1], check: Shape!
-    private var notches: [Double] = [], found: [Double] = []
-    /// How far the phone was turned clockwise, in degrees, and from where it was turning the wrong way.
-    private var angle = 0.0, base = 0.0, before: Double?, ticks = 0
-    private var from: Double?, push = 0.0, thick: CGFloat = 0, opening = 0.0
+    /// How much faster than the phone the dial turns.
+    private static let gear = 3.0
+    private(set) var lock = SafeLock()
+    /// How far the phone is turned clockwise, in degrees.
+    private var angle = 0.0, before: Double?
+
+    /// All is drawn around the middle of the dial; the door is 360 wide and 186 high.
+    private let safe = UIView(), treasure = UIView(), door = UIView(), dial = UIView(), knob = UIView()
+    private let mark = Shape(), pointer = UIView(), halo = Shape()
+    private var bolts: [UIView] = [], drawn: [CGFloat] = [1, 1, 1]
     private var size: CGFloat = 1
-    private var way: Double { found.count % 2 == 0 ? 1 : -1 }
+    private var shownAngle = 0.0, opening = 0.0
+    /// The last tooth felt, fading: it kicks the pointer to one side and lights the ring.
+    private var kick = 0.0, side = 1.0, ring = 0.0, clack = 0.0
+    /// The dial gives way a little under the finger, never more, and the safe leans with it.
+    private var from: Double?, give = 0.0
+    /// The safe leans one way then the other, now and then, for who does not turn the phone: how far along that is.
+    private var leaning = 1.0, leaningWay = 1.0, stillFor = 3.3, stillAt = 0.0
+    /// From 1 to 0 as soon as the phone turns: the safe then stands still, and only the dial moves.
+    private var calm = 1.0
+    private let teeth = UIImpactFeedbackGenerator(style: .rigid)
     override var usesMotion: Bool { true }
 
     override func build() {
-        notches = [.random(in: 32...52), -.random(in: 18...48), .random(in: 25...55)]
         size = (H - barY) / 229
-        let metal = paint.ink.over(paint.ground, 0.12), safe = UIView(), body = CGRect(x: -180, y: 26, width: 360, height: 186)
-        for view in [safe, door, dial] { view.isUserInteractionEnabled = false }
-        add(safe, W / 2, barY)
-        // Behind the door, what it leaves when it opens; beside it, the wall its bolts go into
-        safe.piece(size, stroke: paint.line, width: 3) { $0.append(UIBezierPath(roundedRect: body, cornerRadius: 18)) }
-        for y in [72, 126, 180] as [CGFloat] {
-            safe.piece(size, fill: paint.ink.over(paint.ground, 0.3)) { $0.append(UIBezierPath(roundedRect: CGRect(x: 188, y: y - 17, width: 32, height: 34), cornerRadius: 6)) }
+        let metal = paint.ink.over(paint.ground, 0.12), body = CGRect(x: -180, y: -93, width: 360, height: 186), rows = [-54, 0, 54] as [CGFloat]
+        func box(_ x: CGFloat, _ y: CGFloat, _ width: CGFloat, _ height: CGFloat, _ round: CGFloat) -> (UIBezierPath) -> Void {
+            { $0.append(UIBezierPath(roundedRect: CGRect(x: x, y: y, width: width, height: height), cornerRadius: round)) }
         }
+        for view in [safe, treasure, door, dial] { view.isUserInteractionEnabled = false }
+        add(safe, W / 2, barY + 122 * size)
+        // What was worth so many bolts: bars
+        safe.addSubview(treasure)
+        treasure.isHidden = true
+        treasure.piece(size, fill: paint.ink.over(paint.ground, 0.05), stroke: paint.ink.over(paint.ground, 0.4), width: 4) { $0.append(UIBezierPath(roundedRect: body, cornerRadius: 18)) }
+        for (x, y) in [(-20, 74), (88, 74), (34, 42)] as [(CGFloat, CGFloat)] { treasure.piece(size, fill: paint.fill, box(x - 48, y - 13, 96, 26, 8)) }
+        // The wall the bolts go into
+        for y in rows { safe.piece(size, fill: paint.ink.over(paint.ground, 0.3), box(188, y - 17, 32, 34, 6)) }
+        for y in rows { bolts.append(safe.piece(size, fill: paint.ink, box(160, y - 10, 50, 20, 5))) }
         safe.addSubview(door)
-        for y in [72, 126, 180] as [CGFloat] {
-            let bolt = UIView()
-            bolt.piece(size, fill: paint.ink) { $0.append(UIBezierPath(roundedRect: CGRect(x: 160, y: y - 10, width: 50, height: 20), cornerRadius: 5)) }
-            door.addSubview(bolt)
-            bolts.append(bolt)
-        }
         door.piece(size, fill: metal, stroke: paint.ink, width: 4) { $0.append(UIBezierPath(roundedRect: body, cornerRadius: 18)) }
         door.piece(size, stroke: paint.ink, width: 8) { path in
-            for hinge in [74, 178] as [CGFloat] { path.move(to: CGPoint(x: -188, y: hinge - 14)); path.addLine(to: CGPoint(x: -188, y: hinge + 14)) }
+            for hinge in [-52, 52] as [CGFloat] { path.move(to: CGPoint(x: -188, y: hinge - 14)); path.addLine(to: CGPoint(x: -188, y: hinge + 14)) }
         }
-        door.addSubview(dial.at(0, 126 * size))
-        dial.piece(size, fill: paint.ground, stroke: paint.ink, width: 4) { $0.append(UIBezierPath(ovalIn: CGRect(x: -70, y: -70, width: 140, height: 140))) }
+        door.addSubview(dial)
+        // What the hand feels, for who feels nothing
+        halo.draw { $0.append(UIBezierPath(ovalIn: CGRect(x: -77 * self.size, y: -77 * self.size, width: 154 * self.size, height: 154 * self.size))) }
+        halo.shape.fillColor = nil
+        halo.alpha = 0
+        dial.addSubview(halo)
+        dial.piece(size, fill: paint.ground, stroke: paint.ink, width: 4) { $0.append(UIBezierPath(ovalIn: CGRect(x: -68, y: -68, width: 136, height: 136))) }
+        dial.addSubview(knob)
         for (width, isLong) in [(2.5, false), (3.5, true)] as [(CGFloat, Bool)] {
-            ring.piece(size, stroke: paint.ink.over(paint.ground, 0.7), width: width) { path in
+            knob.piece(size, stroke: paint.ink.over(paint.ground, 0.7), width: width) { path in
                 for step in 1..<36 where (step % 3 == 0) == isLong {
-                    path.move(to: self.point(Double(step) * 10, 61))
-                    path.addLine(to: self.point(Double(step) * 10, isLong ? 48 : 54))
+                    let turn = CGFloat(step) * .pi / 18, inside: CGFloat = isLong ? 48 : 53
+                    path.move(to: CGPoint(x: sin(turn) * 59, y: -cos(turn) * 59))
+                    path.addLine(to: CGPoint(x: sin(turn) * inside, y: -cos(turn) * inside))
                 }
             }
         }
         mark.shape.strokeColor = paint.fill.cgColor
         mark.draw { path in
-            path.move(to: CGPoint(x: 0, y: -60 * self.size))
-            path.addLine(to: CGPoint(x: 0, y: -43 * self.size))
+            path.move(to: CGPoint(x: 0, y: -58 * self.size))
+            path.addLine(to: CGPoint(x: 0, y: -44 * self.size))
         }
-        ring.addSubview(mark)
-        dial.addSubview(ring)
+        knob.addSubview(mark)
+        // The knob is a steering wheel
+        knob.piece(size, stroke: paint.ink, width: 7) { path in
+            path.append(UIBezierPath(ovalIn: CGRect(x: -32, y: -32, width: 64, height: 64)))
+            path.move(to: CGPoint(x: -32, y: 0))
+            path.addLine(to: CGPoint(x: 32, y: 0))
+            path.move(to: .zero)
+            path.addLine(to: CGPoint(x: 0, y: 32))
+        }
+        knob.piece(size, fill: paint.ink) { $0.append(UIBezierPath(ovalIn: CGRect(x: -9, y: -9, width: 18, height: 18))) }
         func triangle(_ path: UIBezierPath) {
-            path.move(to: CGPoint(x: -10, y: -16))
-            path.addLine(to: CGPoint(x: 10, y: -16))
-            path.addLine(to: .zero)
+            path.move(to: CGPoint(x: -10, y: 0))
+            path.addLine(to: CGPoint(x: 10, y: 0))
+            path.addLine(to: CGPoint(x: 0, y: 17))
             path.close()
         }
         pointer.piece(size, stroke: metal, width: 5, triangle)
         pointer.piece(size, fill: paint.ink, triangle)
-        dial.addSubview(pointer.at(0, -72 * size))
-        arrow.piece(size, stroke: paint.ink, width: 7) { path in
-            path.append(UIBezierPath(arcCenter: .zero, radius: 28, startAngle: -150 * .pi / 180, endAngle: 60 * .pi / 180, clockwise: true))
-            let head = UIBezierPath()
-            head.move(to: CGPoint(x: 15, y: -3))
-            head.addLine(to: CGPoint(x: 28, y: 12))
-            head.addLine(to: CGPoint(x: 41, y: -3))
-            head.apply(.init(rotationAngle: .pi / 3))
-            path.append(head)
-        }
-        dial.addSubview(arrow)
-        // Which way to turn now
-        idle(arrow) { [unowned self] t in
-            let rest = 1 - CGFloat(t.truncatingRemainder(dividingBy: 1.6) / 1.6)
-            return .init(scaleX: CGFloat(self.way), y: 1).rotated(by: (-50 + 34 * (1 - rest * rest)) * .pi / 180)
-        }
-        check = dial.piece(size, stroke: paint.ink, width: 8) { path in
-            path.move(to: CGPoint(x: -18, y: 0))
-            path.addLine(to: CGPoint(x: -5, y: 14))
-            path.addLine(to: CGPoint(x: 20, y: -14))
-        }
-        check.isHidden = true
+        dial.addSubview(pointer.at(0, -88 * size))
         lay()
     }
 
-    /// A point of the dial, by its angle clockwise from the top.
-    private func point(_ degrees: Double, _ far: CGFloat) -> CGPoint {
-        let turn = CGFloat(degrees * .pi / 180)
-        return CGPoint(x: sin(turn) * far, y: -cos(turn) * far)
-    }
-
     override func moved(_ motion: Motion, _ dt: Double) {
-        guard found.count < 3 else { return }
         let x = motion.held.x, y = motion.held.y
         // Upright enough, gravity tells how it is turned; lying down, only the gyroscope does
         let now = hypot(x, y) > 0.35 ? atan2(-x, y) * 180 / .pi : nil
-        if let now, let before { angle += remainder(now - before, 360) } else if abs(motion.spin) > 0.03 { angle -= motion.spin * dt * 180 / .pi }
+        if let now, let before { angle += remainder(now - before, 360) } else if now == nil && abs(motion.spin) > 0.015 { angle -= motion.spin * dt * 180 / .pi }
         before = now
-        let passed = Int((angle / 10).rounded())
-        if passed != ticks {
-            ticks = passed
-            tap()
-            Sounds.shared.play(.press, share: 0.5)
-            thick = max(thick, 3)
-        }
-        if (angle - notches[found.count]) * way >= 0 { click() }
-        else if (angle - base) * way < -25 { base = angle; shake(dial) }
     }
 
-    private func click() {
-        found.append(angle)
-        base = angle
-        thick = 10
-        tap(.heavy)
-        if found.count < 3 {
-            filled = Double(found.count) * 34
-            arrow.beat(1.4, 0.3)
-        } else {
-            filled = 90
-            arrow.isHidden = true
-            check.isHidden = false
-            check.beat(1.4, 0.3)
-            after(0.6) { [unowned self] in self.filled = 100 }
-        }
-    }
+    override func slept() { before = nil }
 
-    /// Turned with a finger, the dial resists and comes back.
-    private var middle: CGPoint { CGPoint(x: W / 2, y: barY + 126 * size) }
-    override func down(_ p: CGPoint) { from = p.distance(to: middle) < 70 * size + 30 ? turn(p) : nil }
-    override func move(_ p: CGPoint) { if let from { push = (remainder(turn(p) - from, 360) * 0.2).clamped(-10, 10) } }
+    private var middle: CGPoint { CGPoint(x: W / 2, y: barY + 122 * size) }
+    override func down(_ p: CGPoint) { from = p.distance(to: middle) < 92 * size ? turn(p) : nil }
+    override func move(_ p: CGPoint) { if let from { give = remainder(turn(p) - from, 360).clamped(-7, 7) } }
     override func up(_ p: CGPoint) {
-        if from != nil { dial.shakeSideways(4) }
+        if from != nil {
+            tap()
+            lean(give < 0 ? -1 : 1)
+        }
         from = nil
     }
 
     private func turn(_ p: CGPoint) -> Double { Double(atan2(p.x - middle.x, middle.y - p.y)) * 180 / .pi }
 
+    private func lean(_ way: Double) {
+        leaning = 0
+        leaningWay = way
+        stillAt = angle
+        stillFor = 0
+    }
+
     override func tick(_ dt: Double) {
-        if from == nil { push *= exp(-dt * 10) }
-        thick *= CGFloat(exp(-dt * 6))
-        // Each click pulls a bolt, and the third one opens the door
-        for index in drawn.indices { drawn[index] += ((index < found.count ? 0 : 1) - drawn[index]) * CGFloat(1 - exp(-dt * 14)) }
-        if found.count == 3 { opening = min(1, opening + dt / 0.6) }
+        let bolt = lock.drawn, tooth = lock.turn(angle, dt)
+        if tooth > 0 { feel(tooth) }
+        if lock.drawn > bolt {
+            clack = 1
+            tap(.heavy)
+            Sounds.shared.play(.click)
+        }
+
+        let turned = (angle - shownAngle) * (1 - exp(-dt * 18))
+        shownAngle += turned
+        if abs(turned) > 0.02 { side = turned > 0 ? -1 : 1 }
+        kick = max(0, kick - dt * 7)
+        ring = max(0, ring - dt * 4)
+        clack = max(0, clack - dt * 2.2)
+        if from == nil { give *= exp(-dt * 14) }
+        for index in drawn.indices {
+            let goal = index < lock.drawn ? 0 : index == lock.drawn ? 1 - lock.held * 0.7 : 1
+            drawn[index] += (CGFloat(goal) - drawn[index]) * CGFloat(1 - exp(-dt * 18))
+        }
+        leaning = min(1, leaning + dt / 1.5)
+        invite(dt)
+        if lock.isOpen { opening += dt }
         lay()
+        // The last point is that of the door
+        let share = opening >= 1.1 ? 100 : (Double(lock.drawn) + lock.held) * 33
+        if share != filled { filled = share }
+    }
+
+    private func invite(_ dt: Double) {
+        stillFor += dt
+        calm += ((abs(angle - stillAt) < 1.5 ? 1 : 0) - calm) * (1 - exp(-dt * 12))
+        if abs(angle - stillAt) > 4 || lock.isOn || lock.isOpen || from != nil {
+            stillAt = angle
+            stillFor = 0
+        }
+        if stillFor > 4.5 { lean(-leaningWay) }
+    }
+
+    private func feel(_ tooth: Double) {
+        kick = tooth
+        ring = max(ring, tooth)
+        if lock.isOn { side = -side }
+        teeth.impactOccurred(intensity: CGFloat(tooth))
+        teeth.prepare()
+        Sounds.shared.play(.press, share: Float(tooth * 0.8), degree: Int(lock.held * 5))
     }
 
     private func lay() {
-        for (index, bolt) in bolts.enumerated() { bolt.center.x = (drawn[index] - 1) * 30 * size }
-        mark.shape.lineWidth = (9 + thick) * size
-        ring.transform = .init(rotationAngle: CGFloat((push - angle) * .pi / 180))
-        // It grows when the notch is near
-        let near = found.count < 3 ? CGFloat(1 - abs(angle - notches[found.count]) / 16).clamped(0, 1) : 1, grown = 1 + near * 0.25 + thick * 0.01
-        pointer.transform = .init(scaleX: grown, y: grown)
+        let lean = leaning < 1 ? leaningWay * 4 * sin(2 * .pi * leaning) * (1 - leaning * 0.5) * calm : 0
+        safe.transform = .init(rotationAngle: CGFloat((lean + give * 0.4) * .pi / 180))
+        knob.transform = .init(rotationAngle: CGFloat(((shownAngle + lean) * Level89.gear + give) * .pi / 180))
+        mark.shape.lineWidth = (9 + clack * 9) * size
+        halo.alpha = CGFloat(ring * 0.8)
+        halo.shape.strokeColor = (lock.isOn ? paint.fill : paint.ink).cgColor
+        halo.shape.lineWidth = CGFloat(3 + 3 * ring) * size
+        let grown = CGFloat(1 + lock.near * 0.2 + clack * 0.3)
+        pointer.transform = CGAffineTransform(rotationAngle: CGFloat(side * kick * 20 * .pi / 180)).scaledBy(x: grown, y: grown)
         // Seen turning on its hinges
-        let ajar = CGFloat(opening * 1.6 - 0.6).clamped(0, 1) * 0.35
+        let swing = CGFloat((opening - 0.12) / 0.6).clamped(0, 1), ajar = swing * swing * (3 - 2 * swing) * 0.86
+        treasure.isHidden = ajar == 0
+        for (index, bolt) in bolts.enumerated() {
+            bolt.center.x = (drawn[index] - 1) * 30 * size
+            bolt.isHidden = ajar > 0
+        }
         door.transform = CGAffineTransform(translationX: -180 * size * ajar, y: 0).scaledBy(x: 1 - ajar, y: 1)
     }
 }

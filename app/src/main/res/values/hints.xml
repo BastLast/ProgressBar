@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The two clues of the levels born after the 36th: where to look, then what to do -->
+<!-- The two clues of the levels born after the 36th, and of the 27th and the 30th made anew: where to look, then what to do -->
 <resources>
+    <string-array name="hints_27">
+        <item>This is the back of a phone. Its screen is on the other side.</item>
+        <item>Turn the phone over, screen down. No table needed.</item>
+    </string-array>
+    <string-array name="hints_30">
+        <item>The plane is stuck because of the phone.</item>
+        <item>Turn airplane mode on, or off if it was on. You can put it back afterwards.</item>
+    </string-array>
     <string-array name="hints_37">
         <item>Something is missing from this bar.</item>
         <item>Drag the button into the hole.</item>
@@ -114,8 +122,8 @@
         <item>Touch the square that is beating.</item>
     </string-array>
     <string-array name="hints_48">
-        <item>There is something under there.</item>
-        <item>Scratch with your finger, from one end to the other.</item>
+        <item>Watch where the crumbs fall.</item>
+        <item>Scratch above the bar, so that they fall into it.</item>
     </string-array>
     <string-array name="hints_49">
         <item>Not very strong, is it?</item>
@@ -218,8 +226,8 @@
         <item>Lay the 8 on its side, then press.</item>
     </string-array>
     <string-array name="hints_89">
-        <item>Listen with your hands.</item>
-        <item>Turn the phone like a steering wheel. When it clicks, change direction.</item>
+        <item>Feel it in your hands.</item>
+        <item>Turn the phone gently, like a steering wheel, and stop where it vibrates the most.</item>
     </string-array>
     <string-array name="hints_90">
         <item>No way through on this side. And on the other?</item>
@@ -234,16 +242,16 @@
         <item>Tilt the phone: the mark of the finger appears. Follow it in one go.</item>
     </string-array>
     <string-array name="hints_94">
-        <item>Light does not show everything.</item>
-        <item>Switch it off, then touch what glows.</item>
+        <item>This bar keeps the light it is given.</item>
+        <item>Take the lamp all along the bar, then switch it off.</item>
     </string-array>
     <string-array name="hints_95">
         <item>Nothing comes out? Look at the other end.</item>
         <item>Take the cap off, then press from the very bottom of the tube up to the opening.</item>
     </string-array>
     <string-array name="hints_96">
-        <item>What is left matters more than what you pour.</item>
-        <item>Fill the small glass. What stays in the big one goes into the bar.</item>
+        <item>The bar can be poured too.</item>
+        <item>Empty the bar into the big glass, top it up with the small one, then pour the big one back into the bar.</item>
     </string-array>
     <string-array name="hints_98">
         <item>It is already pressed.</item>

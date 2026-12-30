@@ -22,7 +22,7 @@
     <string name="same_author">Del mismo creador</string>
     <string name="crownicles">Crownicles, un juego de aventura medieval</string>
     <string name="the_end">¡Bravo, todas las barras están llenas!\nGracias por jugar. Llegarán más niveles.</string>
-    <string name="rules">Llena la barra para pasar al siguiente nivel. Cada vez se llena de otra manera: descubre cómo, con los dedos o con el teléfono.\n\n¿Atascado? Al final aparece un «?». Te juzgará un poco.</string>
+    <string name="rules">Llena la barra para pasar al siguiente nivel. Cada vez se llena de otra manera: descubre cómo, con los dedos o con el teléfono.\n\n¿Atascado? Al final aparece un «?».</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 
     <!-- One per level, in their order -->
@@ -56,12 +56,12 @@
         <item>Visto desde el otro lado, este número está al derecho.</item>
         <item>Déjalo completamente plano.</item>
         <item>Déjalo dormir un poco: apaga la pantalla.</item>
-        <item>¿Listo para despegar? Mira en los ajustes rápidos.</item>
+        <item />
         <item>Copiar, pegar.</item>
         <item>La barra sigue los segundos. Pulsa cuando empiece el minuto.</item>
         <item>Vuelve atrás, sin miedo.</item>
         <item>¿Ya está llena? Miente. Empújala hasta el principio.</item>
         <item>Tenlo en la mano, cierra los ojos y luego repite.</item>
-        <item>En el aire no pesa nada. Bastan lanzamientos muy pequeños, sobre un cojín.</item>
+        <item>En un ascensor que cae no pesa nada. Sujétalo bien y bájalo de golpe, varias veces.</item>
     </string-array>
 </resources>

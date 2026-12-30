@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The two clues of the levels born after the 36th: where to look, then what to do -->
+<!-- The two clues of the levels born after the 36th, and of the 27th and the 30th made anew: where to look, then what to do -->
 <resources>
+    <string-array name="hints_27">
+        <item>To tył telefonu. Ekran jest po drugiej stronie.</item>
+        <item>Odwróć telefon ekranem w dół. Stół nie jest potrzebny.</item>
+    </string-array>
+    <string-array name="hints_30">
+        <item>Samolot utknął przez telefon.</item>
+        <item>Włącz tryb samolotowy albo wyłącz, jeśli był włączony. Potem możesz go przywrócić.</item>
+    </string-array>
     <string-array name="hints_37">
         <item>Temu paskowi czegoś brakuje.</item>
         <item>Przeciągnij przycisk do dziury.</item>
@@ -114,8 +122,8 @@
         <item>Dotknij pola, które pulsuje.</item>
     </string-array>
     <string-array name="hints_48">
-        <item>Coś jest pod spodem.</item>
-        <item>Zdrapuj palcem, od końca do końca.</item>
+        <item>Zobacz, gdzie spadają okruchy.</item>
+        <item>Zdrapuj nad paskiem, żeby wpadały do środka.</item>
     </string-array>
     <string-array name="hints_49">
         <item>Niezbyt mocne to hasło.</item>
@@ -218,8 +226,8 @@
         <item>Połóż 8 na boku, a potem naciśnij.</item>
     </string-array>
     <string-array name="hints_89">
-        <item>Słuchaj dłońmi.</item>
-        <item>Obracaj telefon jak kierownicę. Gdy kliknie, zmień kierunek.</item>
+        <item>Poczuj to w dłoniach.</item>
+        <item>Obracaj telefon powoli jak kierownicę i zatrzymaj się tam, gdzie wibruje najmocniej.</item>
     </string-array>
     <string-array name="hints_90">
         <item>Tędy nie przejdzie. A z drugiej strony?</item>
@@ -234,16 +242,16 @@
         <item>Przechyl telefon: pojawi się ślad palca. Przejedź po nim jednym ruchem.</item>
     </string-array>
     <string-array name="hints_94">
-        <item>Światło nie pokazuje wszystkiego.</item>
-        <item>Zgaś je, a potem dotknij tego, co świeci.</item>
+        <item>Ten pasek zatrzymuje światło, które dostaje.</item>
+        <item>Przesuń lampę nad całym paskiem, a potem ją zgaś.</item>
     </string-array>
     <string-array name="hints_95">
         <item>Nic nie wychodzi? Spójrz na drugi koniec.</item>
         <item>Zdejmij nakrętkę, a potem wyciskaj od samego końca tubki aż do otworu.</item>
     </string-array>
     <string-array name="hints_96">
-        <item>To, co zostaje, liczy się bardziej niż to, co wlewasz.</item>
-        <item>Napełnij małą szklankę. Resztę z dużej wlej do paska.</item>
+        <item>Z paska też można przelewać.</item>
+        <item>Przelej pasek do dużej szklanki, dopełnij ją z małej, a potem wlej dużą z powrotem do paska.</item>
     </string-array>
     <string-array name="hints_98">
         <item>Jest już wciśnięty.</item>

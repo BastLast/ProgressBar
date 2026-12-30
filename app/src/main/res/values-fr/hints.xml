@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The two clues of the levels born after the 36th: where to look, then what to do -->
+<!-- The two clues of the levels born after the 36th, and of the 27th and the 30th made anew: where to look, then what to do -->
 <resources>
+    <string-array name="hints_27">
+        <item>C\'est le dos d\'un téléphone. Son écran est de l\'autre côté.</item>
+        <item>Retournez le téléphone, écran vers le bas. Pas besoin de table.</item>
+    </string-array>
+    <string-array name="hints_30">
+        <item>L\'avion est bloqué à cause du téléphone.</item>
+        <item>Activez le mode avion, ou désactivez-le s\'il était déjà activé. Vous pourrez le remettre comme avant.</item>
+    </string-array>
     <string-array name="hints_37">
         <item>Il manque quelque chose à cette barre.</item>
         <item>Faites glisser le bouton dans le trou.</item>
@@ -114,8 +122,8 @@
         <item>Touchez la case qui bat.</item>
     </string-array>
     <string-array name="hints_48">
-        <item>Il y a quelque chose là-dessous.</item>
-        <item>Grattez avec le doigt, d\'un bout à l\'autre.</item>
+        <item>Regardez où tombent les miettes.</item>
+        <item>Grattez au-dessus de la barre, pour qu\'elles tombent dedans.</item>
     </string-array>
     <string-array name="hints_49">
         <item>Pas très solide, tout ça.</item>
@@ -218,8 +226,8 @@
         <item>Couchez le 8 sur le côté, puis appuyez.</item>
     </string-array>
     <string-array name="hints_89">
-        <item>Écoutez avec les mains.</item>
-        <item>Tournez le téléphone comme un volant. Au déclic, changez de sens.</item>
+        <item>Sentez avec les mains.</item>
+        <item>Tournez doucement le téléphone comme un volant, et arrêtez-vous là où il vibre le plus.</item>
     </string-array>
     <string-array name="hints_90">
         <item>Ça ne passe pas par là. Et par là ?</item>
@@ -234,16 +242,16 @@
         <item>Inclinez le téléphone : la trace de doigt apparaît. Suivez-la d\'un trait.</item>
     </string-array>
     <string-array name="hints_94">
-        <item>La lumière ne montre pas tout.</item>
-        <item>Éteignez, puis touchez ce qui brille.</item>
+        <item>Cette barre garde la lumière qu\'elle reçoit.</item>
+        <item>Passez la lampe sur toute la barre, puis éteignez.</item>
     </string-array>
     <string-array name="hints_95">
         <item>Rien ne sort ? Regardez à l\'autre bout.</item>
         <item>Retirez le bouchon, puis pressez depuis le fond du tube, jusqu\'à l\'ouverture.</item>
     </string-array>
     <string-array name="hints_96">
-        <item>Ce qui reste compte plus que ce qu\'on verse.</item>
-        <item>Remplissez le petit verre. Ce qui reste dans le grand va dans la barre.</item>
+        <item>La barre se verse aussi.</item>
+        <item>Videz la barre dans le grand verre, complétez-le avec le petit, puis reversez le grand dans la barre.</item>
     </string-array>
     <string-array name="hints_98">
         <item>Il est déjà appuyé.</item>

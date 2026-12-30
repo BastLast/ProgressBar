@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene27">一部手机的背面，带有摄像头；数字反着透了出来</string>
+    <string name="scene30">进度条是一条跑道，一架飞机在起点等待，手机正向外发出电波</string>
+    <string name="scene30_air">进度条是一条跑道，一架飞机在上空不停盘旋，无法降落</string>
     <string name="scene37">一根有缺口的粗进度条，下面的按钮和缺口一样大</string>
     <string name="scene38">一扇关着的门，有人敲了三下</string>
     <string name="scene39">一把装在盒子里的卷尺，上面有一个按钮</string>
@@ -12,7 +15,7 @@
     <string name="scene45">七个琴键，一道波浪从左到右经过</string>
     <string name="scene46">数字睡眼惺忪，下面的摇篮慢慢摇晃</string>
     <string name="scene47">进度条由五个格子组成：中间三格是满的，两端两格是空的</string>
-    <string name="scene48">一层涂层盖住了一切，刮开的一角露出进度条的一端</string>
+    <string name="scene48">一层可以刮掉的涂层盖住了一切，刮开的一角露出一根空进度条的一端，它的上方是敞开的</string>
     <string name="scene49">一把挂锁，和一个输入密码的框</string>
     <string name="scene50">沙子全在下面的沙漏</string>
     <string name="scene51">没有进度条，只有两个点，在它本该开始和结束的地方，第一个点在跳动</string>
@@ -50,14 +53,16 @@
     <string name="scene86">进度条下方有一只小猪存钱罐，背上的投币口露出半枚硬币</string>
     <string name="scene87">一根满的、非常细的进度条，不时鼓起来</string>
     <string name="scene88">一个数到一百万的计数器，和一个按钮：加 8。这个 8 不时倾斜</string>
-    <string name="scene89">一个带转盘的保险箱，箭头指示转动的方向</string>
+    <string name="scene89">一个保险箱，转盘像方向盘，三根插销锁着门</string>
     <string name="scene90">一颗弹珠在没有尽头的滑槽里，一堵墙把它和右边的洞隔开</string>
     <string name="scene91">系成蝴蝶结的鞋带</string>
     <string name="scene92">进度条匀速填充，然后走到一堵墙后面，墙遮住了它的后半段</string>
     <string name="scene93">不太干净的屏幕上有九个点</string>
-    <string name="scene94">一个明亮的房间，有一个电灯开关，墙上有一颗浅色的塑料星星</string>
+    <string name="scene94">一根浅色塑料进度条，上方有一盏带拉链的灯，可沿轨道滑动</string>
+    <string name="scene94_on">灯开着，在轨道的 %d%% 处</string>
+    <string name="scene94_off">灯关着，进度条有 %d%% 在发光</string>
     <string name="scene95">一管满满的牙膏平放着，盖子盖着</string>
-    <string name="scene96">一个装满的五格杯子，一个空的三格杯子，和一根两格的进度条</string>
+    <string name="scene96">一根五格的进度条，一个五格的杯子，和一个三格的杯子</string>
     <string name="scene97">一只睡在进度条上的猫</string>
     <string name="scene98">一个已经按下的按钮，卡在底座里</string>
     <string name="scene99">百分之九十九，和一个转个不停的圆圈</string>

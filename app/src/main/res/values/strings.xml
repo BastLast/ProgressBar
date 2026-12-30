@@ -10,7 +10,7 @@
     <string name="look_full">Full colour</string>
     <string name="sound">Sound</string>
     <string name="back">Back</string>
-    <string name="rules">Fill the bar to reach the next level. It fills differently every time: it is up to you to find out how, with your fingers or with the phone.\n\nStuck? A “?” shows up in the end. It may judge you a little.</string>
+    <string name="rules">Fill the bar to reach the next level. It fills differently every time: it is up to you to find out how, with your fingers or with the phone.\n\nStuck? A “?” shows up in the end.</string>
     <string name="the_end">Well done, every bar is full!\nThank you for playing. More levels will come.</string>
     <string name="play_again">Play a level again</string>
     <string name="rate">Rate the game</string>
@@ -56,12 +56,12 @@
         <item>Seen from the other side, this number reads right.</item>
         <item>Lay it perfectly flat.</item>
         <item>Let it sleep for a while: turn the screen off.</item>
-        <item>Ready for take-off? Look in the quick settings.</item>
+        <item /> <!-- The 30th has two, in hints.xml -->
         <item>Copy, paste.</item>
         <item>The bar follows the seconds. Press when the minute strikes.</item>
         <item>Go back, without fear.</item>
         <item>Already full? It is lying. Push it back to the start.</item>
         <item>Hold it in your hand, close your eyes, then repeat.</item>
-        <item>In the air, it weighs nothing. Tiny throws are enough, over a cushion.</item>
+        <item>It weighs nothing in a falling lift. Hold it tight and lower it all at once, a few times.</item>
     </string-array>
 </resources>

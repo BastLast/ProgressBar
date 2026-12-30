@@ -22,7 +22,7 @@
     <string name="same_author">同一作者的作品</string>
     <string name="crownicles">Crownicles，一款中世纪冒险游戏</string>
     <string name="the_end">太棒了，所有进度条都满了！\n感谢游玩，还会有更多关卡。</string>
-    <string name="rules">填满进度条，进入下一关。每次填满的方法都不同：用手指或手机，自己找出来吧。\n\n卡住了吗？“？”最后会出现的，它会有一点点看不起你。</string>
+    <string name="rules">填满进度条，进入下一关。每次填满的方法都不同：用手指或手机，自己找出来吧。\n\n卡住了吗？“？”最后会出现的。</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 
     <!-- One per level, in their order -->
@@ -56,12 +56,12 @@
         <item>从另一面看，这个数字是正的。</item>
         <item>把它放得完全水平。</item>
         <item>让它睡一会儿：关掉屏幕。</item>
-        <item>准备起飞了吗？看看快捷设置。</item>
+        <item />
         <item>复制，粘贴。</item>
         <item>进度条跟着秒数走。整分钟时按下。</item>
         <item>返回吧，别怕。</item>
         <item>已经满了？它在撒谎。把它推回起点。</item>
         <item>握在手里，闭上眼睛，然后重复。</item>
-        <item>在空中，它没有重量。在垫子上方轻轻抛几下就够了。</item>
+        <item>在下坠的电梯里，它没有重量。握紧手机，快速向下移动几次。</item>
     </string-array>
 </resources>

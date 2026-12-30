@@ -29,8 +29,13 @@ wave() { for _ in 1 2 3 4 5; do sensor proximity 0; sleep 0.3; sensor proximity 
 compass() { for field in 30:0:-40 0:30:-40 -30:0:-40 0:-30:-40; do sensor magnetic-field $field; sleep 3; won 23 && return; done; }
 spin() { sensor gyroscope 0:0:-3.2; soon 25; sensor gyroscope 0:0:0; }
 face_down() { sensor acceleration 0:0:-9.81; sleep 3; }
-flat() { sensor acceleration 2:2:9; sleep 1; sensor acceleration 0:0:9.81; sleep 4; }
-throws() { for _ in 1 2 3; do sensor acceleration 0:0:0; sleep 0.25; sensor acceleration 0:0:9.81; sleep 0.5; done; }
+# Leaning one way only, whichever it is, is not flat
+flat() {
+	for lean in 3:0:9.3 0:3:9.3; do sensor acceleration $lean; sleep 4; won 28 && { echo "level 28 is won while leaning"; failed=1; }; done
+	sensor acceleration 0:0:9.81; sleep 4
+}
+# Lowered all at once, in the hand: it still weighs a little
+lowers() { for _ in 1 2 3 4; do sensor acceleration 0:0:4; sleep 0.25; sensor acceleration 0:0:9.81; sleep 0.5; done; }
 
 play 6 dark
 play 11 tilt
@@ -41,6 +46,6 @@ play 23 compass
 play 25 spin
 play 27 face_down
 play 28 flat
-play 36 throws
+play 36 lowers
 rest
 exit $failed

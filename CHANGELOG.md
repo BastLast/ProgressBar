@@ -1,6 +1,24 @@
 # Changelog
 
-What each version brought to the players, with the date it reached Google Play. The iPhone and iPad game has its own numbers, under [iPhone](#iphone).
+What each version brought to the players, with the date it reached Google Play. Since 2.4.0, the iPhone and iPad game has the same versions; its first one is under [iPhone](#iphone).
+
+## 2.4.0 (2026-12-30)
+
+Seven levels made anew
+
+- Level 79: a new puzzle, and water that really flows
+- Level 83: scratch, and watch where the crumbs fall
+- Level 87: feel for the notches of the safe, the dial follows your hand
+- Level 89: a lamp, a bar, and what is left once the light is off
+- Level 46: a runway and a plane that waits for you on Android, a livelier fence on iPhone
+- Level 37 gives a better idea of what it wants
+- Level 26: the bubble goes every way the phone leans, and the bar fills when it is in its ring
+- On Android, the ball of level 80 follows your finger, even on a slow phone
+- The list of levels opens where it was left, and on iPhone it scrolls from anywhere
+- On iPhone, level 84 can be won again when played from the list
+- The rhythm of level 22 can be started from either side
+- Asking for a hint is simpler: the bar no longer comments
+- The iPhone and iPad game now has the same version numbers as the Android one
 
 ## 2.3.1 (2026-12-28)
 

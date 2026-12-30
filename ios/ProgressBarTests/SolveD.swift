@@ -14,6 +14,13 @@ extension SolveTests {
         for _ in 0..<times { drag([at(level.W * 0.7, H * 0.45), at(level.W * 0.7, H - 30)], in: 0.35); wait(0.2) }
     }
 
+    /// Takes the lamp from an end of the bar to the other, without hurry.
+    func sweepLamp() {
+        let y = middle("lamp").y, end = level.barLeft + level.barWidth
+        drag([middle("lamp"), at(level.barLeft, y)], in: 1); wait(0.3)
+        drag([middle("lamp"), at(end, y)], in: 4); wait(0.3)
+    }
+
     private var tubeY: CGFloat { level.below + 12 }
 
     /// Squeezes the tube, from there to there along the width of the screen.
@@ -43,7 +50,10 @@ extension SolveTests {
             let level = l as! Level93
             // Either way round
             drag((W > 800 ? level.pattern.reversed() : level.pattern).map(level.spot), in: 1); wait(0.6)
-        case 94: wait(0.5); press("switch"); for index in 0..<3 { wait(0.3); press("star\(index)") }; wait(0.6)
+        case 94:
+            sweepLamp()
+            XCTAssertEqual(l.filled, 0, "the light shows nothing")
+            press("lamp"); wait(2)
         case 95:
             // Pulled off, or unscrewed
             let cap = middle("cap")
@@ -51,9 +61,12 @@ extension SolveTests {
             wait(1)
             squeeze(0.145, 0.7, up: false); wait(0.6)
         case 96:
-            // Dragged, then touched
-            drag([middle("glass5"), middle("glass3")]); wait(1)
-            press("glass5"); press("tank"); wait(1)
+            // Dragged, or touched
+            for (from, to) in [("tank", "glass5"), ("glass3", "glass5"), ("glass5", "tank")] {
+                XCTAssertFalse(isWon)
+                if W > 800 { press(from); press(to) } else { drag([middle(from), middle(to)]) }
+                wait(1.8)
+            }
         case 98: for _ in 0..<2 { let key = middle("key"); drag([key, at(key.x, key.y - 60)]); wait(0.3); press("key"); wait(0.3) }
         default: return false
         }
@@ -87,6 +100,36 @@ extension SolveTests {
         XCTAssertGreaterThan(seen, 0.9)
     }
 
+    /// What the bar and the glasses of level 96 say they hold.
+    private var holdings: [String?] { ["tank", "glass5", "glass3"].map { find($0).accessibilityValue } }
+
+    func testAfterAnOverflowTheGlassesCanStillBeWon() {
+        open(96)
+        drag([middle("glass3"), middle("tank")]); wait(3)
+        XCTAssertFalse(isWon)
+        XCTAssertTrue(solveD(96))
+        XCTAssertTrue(isWon)
+    }
+
+    /// The glow fades, first where the light came first: the lamp then completes it.
+    func testWhatHasFadedIsLitAgain() {
+        open(94)
+        sweepLamp()
+        wait(9.5)
+        press("lamp"); wait(1)
+        XCTAssertGreaterThan(level.filled, 10)
+        XCTAssertLessThan(level.filled, 90)
+        wait(12)
+        XCTAssertEqual(level.filled, 0, "all has faded")
+        press("lamp"); wait(1)
+        sweepLamp()
+        XCTAssertFalse(isWon)
+        // Pulled this time, not touched
+        let lamp = middle("lamp")
+        drag([lamp, at(lamp.x, lamp.y + 60)]); wait(2)
+        XCTAssertTrue(isWon)
+    }
+
     var mistakesD: [Int: () -> Void] {
         [
             78: { for _ in 0..<4 { self.zip([1.1]) } },
@@ -103,7 +146,15 @@ extension SolveTests {
             },
             88: { for _ in 0..<60 { self.press("key"); self.wait(0.05) } },
             93: { let level = self.level as! Level93; for _ in 0..<4 { self.drag([0, 1, 2, 5, 8].map(level.spot)); self.wait(0.5) } },
-            94: { for turn in 0..<9 { self.press("star\(turn % 3)"); self.wait(0.3) } },
+            94: {
+                // Off at once, there is only a bit of light; and none is seen while the lamp is on
+                self.press("lamp"); self.wait(2)
+                XCTAssertGreaterThan(self.level.filled, 15)
+                XCTAssertLessThan(self.level.filled, 25)
+                self.press("lamp"); self.wait(1)
+                self.sweepLamp(); self.wait(4)
+                XCTAssertEqual(self.level.filled, 0)
+            },
             95: {
                 // The cap is on, then loose; and off, but squeezed from the middle
                 for _ in 0..<3 { self.squeeze(0.145, 0.68); XCTAssertEqual(self.level.filled, 0); self.wait(1) }
@@ -113,7 +164,21 @@ extension SolveTests {
                 self.press("cap"); self.wait(1)
                 for _ in 0..<3 { self.squeeze(0.4, 0.75); self.wait(1) }
             },
-            96: { self.drag([self.middle("glass5"), self.middle("tank")]); self.wait(1.5); self.press("glass5"); self.press("glass3"); self.wait(1); self.press("glass3"); self.press("tank"); self.wait(1.5) },
+            96: {
+                // One too many, dragged then touched: it overflows, and all is as it was
+                self.drag([self.middle("glass3"), self.middle("tank")]); self.wait(3)
+                XCTAssertEqual(self.holdings, ["3/5", "0/5", "3/3"])
+                self.press("glass3"); self.press("tank"); self.wait(3)
+                XCTAssertEqual(self.holdings, ["3/5", "0/5", "3/3"])
+                XCTAssertEqual(self.level.filled, 60)
+                // What does not fit stays
+                self.press("tank"); self.press("glass5"); self.wait(1.8)
+                XCTAssertEqual(self.level.filled, 0)
+                self.press("glass3"); self.press("glass5"); self.wait(1.8)
+                XCTAssertEqual(self.holdings, ["0/5", "5/5", "1/3"])
+                self.press("glass5"); self.press("glass3"); self.wait(1.8)
+                XCTAssertEqual(self.holdings, ["0/5", "3/5", "3/3"])
+            },
             98: { for _ in 0..<9 { self.press("key"); self.wait(0.2) } }
         ]
     }

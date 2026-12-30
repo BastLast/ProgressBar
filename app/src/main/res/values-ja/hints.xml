@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The two clues of the levels born after the 36th: where to look, then what to do -->
+<!-- The two clues of the levels born after the 36th, and of the 27th and the 30th made anew: where to look, then what to do -->
 <resources>
+    <string-array name="hints_27">
+        <item>これはスマホの裏側です。画面は反対側にあります。</item>
+        <item>スマホを裏返して、画面を下に向けてください。机はいりません。</item>
+    </string-array>
+    <string-array name="hints_30">
+        <item>飛行機が動けないのは、このスマホのせい。</item>
+        <item>機内モードをオンに。すでにオンならオフに。あとで元に戻せるよ。</item>
+    </string-array>
     <string-array name="hints_37">
         <item>このバーには何かが足りません。</item>
         <item>ボタンを穴までドラッグしましょう。</item>
@@ -114,8 +122,8 @@
         <item>脈打っているマスをタッチしましょう。</item>
     </string-array>
     <string-array name="hints_48">
-        <item>この下に何かあります。</item>
-        <item>端から端まで、指でこすりましょう。</item>
+        <item>かけらがどこに落ちるか見てみましょう。</item>
+        <item>バーの上のほうをこすって、中に落としましょう。</item>
     </string-array>
     <string-array name="hints_49">
         <item>あまり強くないですね。</item>
@@ -218,8 +226,8 @@
         <item>8を横に倒してから、押しましょう。</item>
     </string-array>
     <string-array name="hints_89">
-        <item>手で聞いてみましょう。</item>
-        <item>スマホをハンドルのように回し、カチッときたら逆向きに。</item>
+        <item>手で感じてみましょう。</item>
+        <item>スマホをハンドルのようにゆっくり回し、いちばん強く震えるところで止めて。</item>
     </string-array>
     <string-array name="hints_90">
         <item>こちらは行き止まり。では、反対側は？</item>
@@ -234,16 +242,16 @@
         <item>スマホを傾けると、指のあとが見えます。一筆でなぞりましょう。</item>
     </string-array>
     <string-array name="hints_94">
-        <item>光がすべてを見せるとはかぎりません。</item>
-        <item>明かりを消して、光るものをタッチしましょう。</item>
+        <item>このバーは、受けた光をためます。</item>
+        <item>ランプをバー全体に当ててから、消しましょう。</item>
     </string-array>
     <string-array name="hints_95">
         <item>何も出てこない？反対のはしを見てみましょう。</item>
         <item>キャップをはずして、チューブのおしりから口まで、しぼりましょう。</item>
     </string-array>
     <string-array name="hints_96">
-        <item>注いだ量より、残った量が大事。</item>
-        <item>小さいグラスを満たして、大きいほうの残りをバーへ。</item>
+        <item>バーの中身も注げる。</item>
+        <item>バーの中身を大きいグラスに移し、小さいグラスで満たしてから、大きいほうをバーに戻す。</item>
     </string-array>
     <string-array name="hints_98">
         <item>もう押されています。</item>

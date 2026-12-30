@@ -22,7 +22,7 @@
     <string name="same_author">Vom selben Entwickler</string>
     <string name="crownicles">Crownicles, ein mittelalterliches Abenteuerspiel</string>
     <string name="the_end">Bravo, alle Balken sind voll!\nDanke fürs Spielen. Weitere Level folgen.</string>
-    <string name="rules">Fülle den Balken, um ins nächste Level zu kommen. Er füllt sich jedes Mal anders: Finde heraus wie, mit den Fingern oder mit dem Handy.\n\nHängst du fest? Irgendwann erscheint ein „?“. Es urteilt ein bisschen über dich.</string>
+    <string name="rules">Fülle den Balken, um ins nächste Level zu kommen. Er füllt sich jedes Mal anders: Finde heraus wie, mit den Fingern oder mit dem Handy.\n\nHängst du fest? Irgendwann erscheint ein „?“.</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 
     <!-- One per level, in their order -->
@@ -56,12 +56,12 @@
         <item>Von der anderen Seite gesehen ist diese Zahl richtig herum.</item>
         <item>Leg es ganz flach hin.</item>
         <item>Lass es ein wenig schlafen: Schalte den Bildschirm aus.</item>
-        <item>Bereit zum Abheben? Schau in die Schnelleinstellungen.</item>
+        <item />
         <item>Kopieren, einfügen.</item>
         <item>Der Balken folgt den Sekunden. Drücke, wenn die Minute umspringt.</item>
         <item>Geh zurück, keine Angst.</item>
         <item>Schon voll? Er lügt. Schieb ihn zurück bis zum Anfang.</item>
         <item>Nimm es in die Hand, schließ die Augen und wiederhole.</item>
-        <item>In der Luft wiegt es nichts. Winzige Würfe reichen, über einem Kissen.</item>
+        <item>In einem fallenden Aufzug wiegt es nichts. Halte es gut fest und senke es ruckartig, mehrmals.</item>
     </string-array>
 </resources>

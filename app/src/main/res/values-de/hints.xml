@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The two clues of the levels born after the 36th: where to look, then what to do -->
+<!-- The two clues of the levels born after the 36th, and of the 27th and the 30th made anew: where to look, then what to do -->
 <resources>
+    <string-array name="hints_27">
+        <item>Das ist die Rückseite eines Handys. Der Bildschirm ist auf der anderen Seite.</item>
+        <item>Dreh das Handy um, Bildschirm nach unten. Ein Tisch ist nicht nötig.</item>
+    </string-array>
+    <string-array name="hints_30">
+        <item>Das Flugzeug sitzt wegen des Handys fest.</item>
+        <item>Schalte den Flugmodus ein, oder aus, falls er an war. Danach kannst du ihn zurückstellen.</item>
+    </string-array>
     <string-array name="hints_37">
         <item>Diesem Balken fehlt etwas.</item>
         <item>Zieh den Knopf in die Lücke.</item>
@@ -114,8 +122,8 @@
         <item>Tippe auf das Feld, das pulsiert.</item>
     </string-array>
     <string-array name="hints_48">
-        <item>Da ist etwas darunter.</item>
-        <item>Rubble mit dem Finger, von einem Ende zum anderen.</item>
+        <item>Achte darauf, wohin die Krümel fallen.</item>
+        <item>Rubble über dem Balken, damit sie hineinfallen.</item>
     </string-array>
     <string-array name="hints_49">
         <item>Nicht gerade sicher, das Ganze.</item>
@@ -218,8 +226,8 @@
         <item>Leg die 8 auf die Seite und drück dann.</item>
     </string-array>
     <string-array name="hints_89">
-        <item>Hör mit den Händen.</item>
-        <item>Dreh das Handy wie ein Lenkrad. Beim Klick wechselst du die Richtung.</item>
+        <item>Fühl es in den Händen.</item>
+        <item>Dreh das Handy sanft wie ein Lenkrad und halte dort an, wo es am stärksten vibriert.</item>
     </string-array>
     <string-array name="hints_90">
         <item>Hier geht es nicht durch. Und andersherum?</item>
@@ -234,16 +242,16 @@
         <item>Neige das Handy: Die Fingerspur erscheint. Folge ihr in einem Zug.</item>
     </string-array>
     <string-array name="hints_94">
-        <item>Licht zeigt nicht alles.</item>
-        <item>Schalte es aus und berühre dann, was leuchtet.</item>
+        <item>Dieser Balken behält das Licht, das er bekommt.</item>
+        <item>Führe die Lampe über den ganzen Balken, dann schalte sie aus.</item>
     </string-array>
     <string-array name="hints_95">
         <item>Es kommt nichts raus? Schau ans andere Ende.</item>
         <item>Nimm den Deckel ab, dann drück vom Ende der Tube bis zur Öffnung.</item>
     </string-array>
     <string-array name="hints_96">
-        <item>Was übrig bleibt, zählt mehr als das, was du gießt.</item>
-        <item>Füll das kleine Glas. Der Rest im großen kommt in den Balken.</item>
+        <item>Auch der Balken lässt sich ausgießen.</item>
+        <item>Leer den Balken ins große Glas, füll es mit dem kleinen auf und gieß das große zurück in den Balken.</item>
     </string-array>
     <string-array name="hints_98">
         <item>Er ist schon gedrückt.</item>

@@ -5,12 +5,19 @@ import android.hardware.SensorEvent
 import android.os.Bundle
 import android.view.View
 import com.bastlast.progressbar.R
-import kotlin.math.abs
+import kotlin.math.hypot
 
-/** Keep the phone perfectly flat: the bubble of a spirit level has to stay in its middle. */
+/**
+ * Keep the phone perfectly flat: the bubble of a spirit level has to stay in its ring. It goes every way the phone
+ * leans, and the bar fills whenever it is seen inside, never otherwise.
+ */
 class Level28 : SensorLevel(Sensor.TYPE_ACCELEROMETER, controls = R.layout.spirit_level) {
     private var flat = false
     private val bubble by lazy { findViewById<View>(R.id.bubble) }
+
+    /** How far the phone leans to the right and to the top, in g, without the trembling of the hand. */
+    private var right = 0f
+    private var top = 0f
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -18,16 +25,28 @@ class Level28 : SensorLevel(Sensor.TYPE_ACCELEROMETER, controls = R.layout.spiri
     }
 
     override fun onSensorChanged(event: SensorEvent) {
-        val (x, y, z) = event.values
-        flat = z > 0 && abs(x) < FLAT && abs(y) < FLAT
+        val (toRight, toTop) = event.onScreen(this)
+        right += (toRight / GRAVITY - right) * SMOOTHING
+        top += (toTop / GRAVITY - top) * SMOOTHING
+        val lean = hypot(right, top)
+        flat = event.values[2] > 0 && lean < FLAT
 
-        // Held in landscape, the width of the screen is the length of the phone; a bubble goes up
-        val span = (bubble.parent as View).width * 0.45f
-        bubble.translationX = (y / 9.81f * SENSITIVITY).coerceIn(-1f, 1f) * -span
+        // A bubble goes up
+        val room = bubble.parent as View
+        val away = if (lean < FLAT) lean / FLAT * EDGE_DP else EDGE_DP + (lean - FLAT) * FAR_DP
+        val far = if (lean > 0) away / lean * resources.displayMetrics.density else 0f
+        val (across, along) = (room.width - bubble.width) / 2f to (room.height - bubble.height) / 2f
+        bubble.translationX = (right * far).coerceIn(-across, across)
+        bubble.translationY = (-top * far).coerceIn(-along, along)
     }
 
     private companion object {
-        const val FLAT = 0.45f
-        const val SENSITIVITY = 3f
+        const val GRAVITY = 9.81f
+        const val SMOOTHING = 0.25f
+
+        /** In g: some three degrees, which bring the bubble to the edge of its ring. Beyond, it goes away faster. */
+        const val FLAT = 0.05f
+        const val EDGE_DP = 8f
+        const val FAR_DP = 600f
     }
 }

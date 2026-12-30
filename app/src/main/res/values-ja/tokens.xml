@@ -15,8 +15,8 @@
     <string name="start_over_title">ぜんぶ入れ替えました</string>
     <string name="start_over">新しいレベルがたくさん増え、以前のレベルも大きく変わったため、これまでの進み具合は意味がなくなってしまいました。みんな最初からスタートです！\n\nおわびに、レベルをスキップできるトークンをもう1枚どうぞ。</string>
     <string name="start_over_go">はじめる</string>
-    <string name="hint_sure">ヒント？もう？\nバーは少しがっかりしています。</string>
-    <string name="hint_sure_again">もう一つ？\nこれはほとんど答えです。バーは誰にも言いません。</string>
-    <string name="hint_yes">いいから教えて</string>
+    <string name="hint_sure">ヒントを見ますか？</string>
+    <string name="hint_sure_again">もう一つヒントを見ますか？\nこれはほとんど答えです。</string>
+    <string name="hint_yes">ヒントを見る</string>
     <string name="code_crownicles">おお、あれは最高のゲーム！</string>
 </resources>

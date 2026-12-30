@@ -14,10 +14,12 @@ import androidx.core.view.children
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.levels.Level100
 import com.bastlast.progressbar.levels.Level100.Move
+import com.bastlast.progressbar.levels.Level89
 import com.bastlast.progressbar.levels.Level92
 import com.bastlast.progressbar.levels.Level93
 import com.bastlast.progressbar.levels.Level94
 import com.bastlast.progressbar.levels.Level99
+import com.bastlast.progressbar.levels.SafeLock
 import com.bastlast.progressbar.levels.Scene
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -25,13 +27,16 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import kotlin.math.PI
+import kotlin.math.asin
 import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.sin
+import kotlin.random.Random
 
 /**
- * Plays the levels born from 90 to 100 with real touches, and checks that the likely mistake does not win. Places
- * are given from the middle of the bar, in the units of the drawings. 89 is played by scripts/play-sensors-f.sh.
+ * Plays the levels born from 89 to 100 with real touches, and checks that the likely mistake does not win. Places
+ * are given from the middle of the bar, in the units of the drawings. scripts/play-sensors-f.sh plays 89 with the sensors.
  */
 @RunWith(AndroidJUnit4::class)
 class LevelsFTest : Player() {
@@ -96,6 +101,111 @@ class LevelsFTest : Player() {
         assertTrue("filled ${filled()}", filled() <= highest)
         assertFalse(hasWon(birth))
         assertFalse(isFinishing)
+    }
+
+    /**
+     * A hand that knows nothing: it turns from side to side, trembling, stops where it feels the notch, and comes back
+     * more slowly when it went past it. [turn] turns the phone, and tells how many bolts are drawn and whether it is on
+     * a notch.
+     */
+    private fun crack(speed: Float, trembling: Float, start: Float, seconds: Int, random: Random, turn: (angle: Float) -> Pair<Int, Boolean>): Boolean {
+        var x = start
+        var way = 1
+        var pace = speed
+        var bolts = 0
+        var stopped = 0f
+        repeat(seconds * 60) { frame ->
+            val time = frame / 60f
+            val (drawn, isOn) = turn(x + (sin(time * 38) * 0.4f + sin(time * 4) * 0.6f) * trembling + random.nextFloat() * 0.6f - 0.3f)
+            if (drawn == 3) return true
+            if (drawn > bolts) {
+                bolts = drawn
+                pace = speed
+                way = -way
+            }
+            if (isOn) {
+                stopped = 0.35f
+            } else if (stopped > 0) {
+                stopped -= 1 / 60f
+                if (stopped <= 0) {
+                    way = -way
+                    pace = maxOf(4f, pace * 0.6f)
+                }
+            } else {
+                x += way * pace / 60
+                if ((x - start) * way > 24) way = -way
+            }
+        }
+        return false
+    }
+
+    /** By the clock of the lock alone: many hands in an instant. */
+    @Test fun level89_anyHand() {
+        for ((speed, trembling, start) in listOf(Triple(8f, 0f, 0f), Triple(20f, 1f, 0f), Triple(60f, 1f, 0f), Triple(20f, 2.5f, 0f), Triple(20f, 1f, 90f), Triple(20f, 1f, -180f))) {
+            for (seed in 1..40) {
+                val lock = SafeLock(Random(seed))
+                val isOpen = crack(speed, trembling, start, 90, Random(seed)) {
+                    lock.turn(it, 1 / 60f)
+                    lock.drawn to lock.isOn
+                }
+                assertTrue("$speed degrees a second, trembling $trembling, from $start, seed $seed", isOpen)
+            }
+        }
+    }
+
+    @Test fun level89_neverStopping() {
+        val hands = mapOf<String, (Float) -> Float>(
+            "held still" to { sin(it * 30) * 0.6f + sin(it * 2) * 0.6f },
+            "from side to side" to { asin(sin(it)) * 2 / PI.toFloat() * 25 },
+            "from side to side, fast" to { sin(it * 6) * 25 },
+            "round and round" to { it * 40 }
+        )
+        for ((name, hand) in hands) {
+            for (seed in 1..40) {
+                val lock = SafeLock(Random(seed))
+                repeat(30 * 60) { lock.turn(hand(it / 60f), 1 / 60f) }
+                assertFalse("$name, seed $seed", lock.isOpen)
+            }
+        }
+    }
+
+    @Test fun level89_pastTheNotch() {
+        val lock = SafeLock(Random(1))
+        fun hold(angle: Float, frames: Int) = repeat(frames) { lock.turn(angle, 1 / 60f) }
+        val notch = lock.notches[0]
+        hold(0f, 60)
+        hold(notch * 2.2f, 90)
+        assertEquals(0, lock.drawn)
+        hold(notch, 72)
+        assertEquals(1, lock.drawn)
+        assertTrue("on the other side", lock.notches[0] * lock.notches[1] < 0 && lock.notches[1] * lock.notches[2] < 0)
+        // Settled elsewhere, the rest is at hand there
+        hold(100f, 240)
+        assertEquals(100f, lock.middle, 1f)
+        hold(100 + lock.notches[1], 72)
+        assertEquals(2, lock.drawn)
+    }
+
+    /** Without the real sensors, which would say otherwise. */
+    private fun Level89.letGo() = onScreen { getSystemService(SensorManager::class.java).unregisterListener(this) }
+
+    @Test fun level89() = win(89) {
+        this as Level89
+        letGo()
+        val opened = crack(20f, 1f, 0f, 60, Random(1)) {
+            rest(12)
+            onScreen {
+                angle = it
+                lock.drawn to lock.isOn
+            }
+        }
+        assertTrue(opened)
+    }
+
+    @Test fun level89_withAFinger() = mistake(89) {
+        (this as Level89).letGo()
+        repeat(3) { drag(0f to 70f, 52f to 122f, 0f to 174f, -52f to 122f) }
+        live(2_000)
     }
 
     @Test fun level90() = win(90) { drag(100f to 30f, -100f to 30f) }
@@ -187,30 +297,52 @@ class LevelsFTest : Player() {
         assertEquals("the same mark after the screen is made again", before, (shown() as Level93).path)
     }
 
-    private fun Activity.switch() {
-        press(on(0f, Level94.SWITCH_Y))
-        live(250)
-    }
+    /** On the lamp, wherever it is by now. */
+    private fun Activity.lamp() = on(onScreen { (this as Level94).lamp }, LAMP_Y)
 
-    private fun Activity.star(index: Int) {
-        press(on(Level94.STARS[index].first, Level94.STARS[index].second))
+    private fun Activity.switch() {
+        press(lamp())
         live(700)
     }
 
-    @Test fun level94() = win(94) {
-        switch()
-        star(0)
-        star(1)
-        live(3_000)
-        star(2)
-        assertEquals("the last one has faded", 66, filled())
-        switch()
-        live(1_000)
-        switch()
-        star(2)
+    /** Takes the lamp from an end of the bar to the other, without hurry. */
+    private fun Activity.sweep() {
+        for (end in listOf(-420f, 420f)) {
+            drag(onScreen { (this as Level94).lamp } to LAMP_Y, end to LAMP_Y, steps = 60)
+            live(400)
+        }
     }
 
-    @Test fun level94_inTheLight() = mistake(94) { repeat(3) { index -> star(index) } }
+    @Test fun level94() = win(94) {
+        sweep()
+        assertEquals("the light shows nothing", 0, filled())
+        switch()
+        live(1_000)
+    }
+
+    @Test fun level94_tooLate() = win(94) {
+        sweep()
+        // Left in the light, all fades but what the lamp still lights
+        live(14_000)
+        switch()
+        assertTrue("only where the lamp is", filled() in 10..30)
+        switch()
+        sweep()
+        val (x, y) = onScreen { (this as Level94).lamp } to LAMP_Y
+        drag(x to y, x to y + 60)
+        live(1_700)
+    }
+
+    @Test fun level94_offAtOnce() = mistake(94, highest = 25) {
+        switch()
+        live(1_500)
+        assertTrue("a bit of the bar glows", filled() in 15..25)
+    }
+
+    @Test fun level94_inTheLight() = mistake(94) {
+        sweep()
+        live(3_000)
+    }
 
     /** Two taps on the cap of the tube. */
     private fun Activity.unscrew() = repeat(2) {
@@ -250,29 +382,59 @@ class LevelsFTest : Player() {
         assertEquals("all goes back in", 0, filled())
     }
 
+    /** The bar, the big glass and the small one, where a finger takes them. */
+    private val tube = 0f to 0f
+    private val big = -262f to 120f
+    private val small = 262f to 150f
+
     @Test fun level96() = win(96) {
-        drag(-92f to -30f, 44f to -10f)
-        live(1_200)
-        drag(-92f to 0f, 0f to 150f)
-        live(1_000)
+        drag(tube, big)
+        live(1_500)
+        assertEquals("the bar is empty", 0, filled())
+        drag(small, big)
+        live(1_500)
+        drag(big, tube)
+        live(1_700)
     }
 
     @Test fun level96_touchingEach() = win(96) {
-        press(on(-92f, -30f))
-        press(on(44f, 0f))
-        live(1_200)
-        press(on(-92f, 0f))
-        press(on(0f, 150f))
-        live(1_000)
+        listOf(tube to big, small to big, big to tube).forEach { (from, to) ->
+            press(on(from.first, from.second))
+            press(on(to.first, to.second))
+            live(1_700)
+        }
     }
 
-    @Test fun level96_pouringItAll() = mistake(96) {
-        drag(-92f to -30f, 0f to 150f)
-        live(2_500)
-        drag(-92f to -30f, 44f to -10f)
-        live(1_200)
-        drag(44f to 0f, 0f to 150f)
-        live(2_500)
+    @Test fun level96_oneTooMany() {
+        mistake(96, highest = 60) {
+            drag(small, tube)
+            live(3_000)
+            assertEquals("as it was", 60, filled())
+        }
+        // Then won from there
+        shown()!!.run {
+            drag(tube, big)
+            live(1_500)
+            assertEquals(0, filled())
+            drag(small, big)
+            live(1_500)
+            drag(big, tube)
+            live(1_700)
+        }
+        assertWon(96)
+    }
+
+    @Test fun level96_whatDoesNotFitStays() = mistake(96, highest = 60) {
+        drag(tube, big)
+        live(1_500)
+        drag(small, big)
+        live(1_500)
+        // Back from the big glass, now full, to the small one, which still holds one: two of them fit
+        drag(big, small)
+        live(1_500)
+        drag(small, tube)
+        live(1_500)
+        assertEquals(60, filled())
     }
 
     @Test fun level98() = win(98) {
@@ -407,4 +569,9 @@ class LevelsFTest : Player() {
     }
 
     @Test fun level100_onlyPressing() = mistake(100, highest = 10) { repeat(12) { press(on(0f, 118f)) } }
+
+    private companion object {
+        /** The shade of the lamp of level 94. */
+        const val LAMP_Y = 20f
+    }
 }

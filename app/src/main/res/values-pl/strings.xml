@@ -22,7 +22,7 @@
     <string name="same_author">Od tego samego twórcy</string>
     <string name="crownicles">Crownicles, średniowieczna gra przygodowa</string>
     <string name="the_end">Brawo, wszystkie paski są pełne!\nDziękujemy za grę. Będzie więcej poziomów.</string>
-    <string name="rules">Wypełnij pasek, aby przejść do następnego poziomu. Za każdym razem wypełnia się inaczej: odkryj jak, palcami albo telefonem.\n\nUtknęło? W końcu pojawi się „?”. Trochę cię oceni.</string>
+    <string name="rules">Wypełnij pasek, aby przejść do następnego poziomu. Za każdym razem wypełnia się inaczej: odkryj jak, palcami albo telefonem.\n\nUtknęło? W końcu pojawi się „?”.</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 
     <!-- One per level, in their order -->
@@ -56,12 +56,12 @@
         <item>Z drugiej strony ta liczba wygląda normalnie.</item>
         <item>Połóż go idealnie płasko.</item>
         <item>Daj mu chwilę pospać: wyłącz ekran.</item>
-        <item>Gotowy do startu? Zajrzyj do szybkich ustawień.</item>
+        <item />
         <item>Kopiuj, wklej.</item>
         <item>Pasek podąża za sekundami. Naciśnij, gdy zacznie się minuta.</item>
         <item>Cofnij się, bez obaw.</item>
         <item>Już pełny? Kłamie. Przesuń go z powrotem na początek.</item>
         <item>Weź go do ręki, zamknij oczy, a potem powtórz.</item>
-        <item>W powietrzu nic nie waży. Wystarczą malutkie rzuty, nad poduszką.</item>
+        <item>W spadającej windzie nic nie waży. Trzymaj mocno i kilka razy szybko opuść rękę.</item>
     </string-array>
 </resources>

@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The two clues of the levels born after the 36th: where to look, then what to do -->
+<!-- The two clues of the levels born after the 36th, and of the 27th and the 30th made anew: where to look, then what to do -->
 <resources>
+    <string-array name="hints_27">
+        <item>Ini bagian belakang ponsel. Layarnya ada di sisi lain.</item>
+        <item>Balikkan ponsel, layar menghadap ke bawah. Tidak perlu meja.</item>
+    </string-array>
+    <string-array name="hints_30">
+        <item>Pesawat itu tertahan gara-gara ponsel.</item>
+        <item>Aktifkan mode pesawat, atau matikan jika sudah aktif. Setelah itu boleh dikembalikan.</item>
+    </string-array>
     <string-array name="hints_37">
         <item>Ada yang kurang dari bar ini.</item>
         <item>Seret tombol ke dalam lubang.</item>
@@ -114,8 +122,8 @@
         <item>Sentuh kotak yang berdenyut.</item>
     </string-array>
     <string-array name="hints_48">
-        <item>Ada sesuatu di bawahnya.</item>
-        <item>Gosok dengan jari, dari ujung ke ujung.</item>
+        <item>Perhatikan ke mana remahnya jatuh.</item>
+        <item>Gosok di atas bar, supaya remahnya jatuh ke dalamnya.</item>
     </string-array>
     <string-array name="hints_49">
         <item>Kurang kuat, nih.</item>
@@ -218,8 +226,8 @@
         <item>Rebahkan angka 8, lalu tekan.</item>
     </string-array>
     <string-array name="hints_89">
-        <item>Dengarkan dengan tanganmu.</item>
-        <item>Putar ponsel seperti setir. Saat berbunyi klik, ganti arah.</item>
+        <item>Rasakan dengan tanganmu.</item>
+        <item>Putar ponsel perlahan seperti setir, lalu berhenti di tempat getarannya paling kuat.</item>
     </string-array>
     <string-array name="hints_90">
         <item>Lewat sini buntu. Kalau lewat sisi lain?</item>
@@ -234,16 +242,16 @@
         <item>Miringkan ponsel: bekas jarinya muncul. Ikuti dalam satu gerakan.</item>
     </string-array>
     <string-array name="hints_94">
-        <item>Cahaya tidak memperlihatkan semuanya.</item>
-        <item>Matikan, lalu sentuh yang berpendar.</item>
+        <item>Bar ini menyimpan cahaya yang diterimanya.</item>
+        <item>Gerakkan lampu di sepanjang bar, lalu matikan.</item>
     </string-array>
     <string-array name="hints_95">
         <item>Tidak ada yang keluar? Lihat ujung satunya.</item>
         <item>Lepas tutupnya, lalu pencet dari pangkal tube sampai ke lubangnya.</item>
     </string-array>
     <string-array name="hints_96">
-        <item>Yang tersisa lebih penting daripada yang dituang.</item>
-        <item>Isi gelas kecil. Sisa di gelas besar masuk ke bar.</item>
+        <item>Bar juga bisa dituang.</item>
+        <item>Kosongkan bar ke gelas besar, penuhi dengan isi gelas kecil, lalu tuang gelas besar kembali ke bar.</item>
     </string-array>
     <string-array name="hints_98">
         <item>Sudah tertekan.</item>

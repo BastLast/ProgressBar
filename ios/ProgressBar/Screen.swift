@@ -251,13 +251,17 @@ final class Game: UIViewController {
 
     /// The button of a level that is on the icon of the game was pressed: perhaps before the game was even there.
     func pressedOnIcon() {
-        guard !progress.won.contains(83) || run.isPlaying(83) else { Level83.leaveIcon(); return }
+        // Once won, it still wins the level played again, but takes nobody there from another screen
+        guard screen == nil || screen is Level83 || !progress.won.contains(83) || run.isPlaying(83) else { Level83.leaveIcon(); return }
         if screen == nil { isIconPressed = true; return }
         if !(screen is Level83) { play(83) }
         (screen as? Level83)?.isPressed = true
     }
 
     private var isIconPressed = false
+
+    /// Kept while the game is open: who plays a level again finds the list where it was.
+    var listLeft: LevelChoice.Place?
 
     private func first() {
         #if DEBUG

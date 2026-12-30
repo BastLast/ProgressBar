@@ -22,7 +22,7 @@
     <string name="same_author">같은 제작자의 게임</string>
     <string name="crownicles">Crownicles, 중세 모험 게임</string>
     <string name="the_end">축하합니다, 모든 바가 가득 찼어요!\n플레이해 주셔서 감사합니다. 새 레벨이 추가될 거예요.</string>
-    <string name="rules">바를 가득 채우면 다음 레벨로 넘어갑니다. 채우는 방법은 매번 달라요. 손가락이나 휴대폰으로 직접 찾아보세요.\n\n막혔나요? 기다리면 “?”가 나타나요. 살짝 한심하게 볼지도 몰라요.</string>
+    <string name="rules">바를 가득 채우면 다음 레벨로 넘어갑니다. 채우는 방법은 매번 달라요. 손가락이나 휴대폰으로 직접 찾아보세요.\n\n막혔나요? 기다리면 “?”가 나타나요.</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 
     <!-- One per level, in their order -->
@@ -56,12 +56,12 @@
         <item>반대편에서 보면 이 숫자는 똑바로예요.</item>
         <item>완전히 평평하게 놓으세요.</item>
         <item>잠깐 재워 주세요. 화면을 끄세요.</item>
-        <item>이륙 준비됐나요? 빠른 설정을 보세요.</item>
+        <item />
         <item>복사, 붙여넣기.</item>
         <item>바는 초를 따라가요. 정각 0초에 누르세요.</item>
         <item>뒤로 가 보세요. 겁내지 말고요.</item>
         <item>벌써 가득 찼다고요? 거짓말이에요. 처음까지 밀어내세요.</item>
         <item>손에 쥐고, 눈을 감고, 따라 하세요.</item>
-        <item>공중에서는 무게가 없어요. 쿠션 위에서 아주 살짝만 던지면 돼요.</item>
+        <item>떨어지는 엘리베이터 안에서는 무게가 없어요. 꼭 쥔 채로 몇 번 빠르게 내려 보세요.</item>
     </string-array>
 </resources>

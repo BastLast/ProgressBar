@@ -42,13 +42,15 @@ val LEVELS: List<Class<out Level>> = listOf(
 /** The number a level was born with, that of its class. */
 val Class<out Level>.birth: Int get() = simpleName.removePrefix("Level").toInt()
 
-/** The clues of a level, from the vaguest to the plainest; the first levels have only one. */
+/** The clues of a level, from the vaguest to the plainest; most of the first levels have only one. */
 fun Class<out Level>.hints(context: Context): List<String> {
     val own = OWN_HINTS[birth] ?: return listOf(context.resources.getStringArray(R.array.hints)[birth - 1])
     return context.resources.getStringArray(own).toList()
 }
 
 private val OWN_HINTS = mapOf(
+    27 to R.array.hints_27,
+    30 to R.array.hints_30,
     37 to R.array.hints_37, 38 to R.array.hints_38, 39 to R.array.hints_39, 40 to R.array.hints_40,
     41 to R.array.hints_41, 42 to R.array.hints_42, 43 to R.array.hints_43, 44 to R.array.hints_44,
     45 to R.array.hints_45, 46 to R.array.hints_46, 47 to R.array.hints_47, 48 to R.array.hints_48,

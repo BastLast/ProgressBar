@@ -405,128 +405,329 @@ private extension UIColor {
     }
 }
 
-/// Stars that glow in the dark, once they have had some light: switch it off and touch them.
+/// The bar itself glows in the dark: it keeps the light it is given, and shows it only once the lamp is off. The lamp
+/// slides along a rail and lights a fifth of the bar; its chain is pulled, or touched, to switch it. It is taken all along
+/// the bar, then switched off. The glow lasts far more than a quiet stroll of the lamp: too late, the lamp comes back on and
+/// lights again what has faded.
 final class Level94: Level {
-    private let veil = UIView(), lever = Grip(), plate = UIView(), rocker = UIView()
-    private var stars: [(grip: Grip, body: Shape, halo: Shape)] = [], caught: Set<Int> = []
-    private var isLit = true, charge = 1.0
+    /// The rail and the bar, from where the bar of the other levels is; then the mouth of the lamp.
+    static let rail: CGFloat = -16, low: CGFloat = 132, mouth: CGFloat = 38
+    private static let half: CGFloat = 27, thick: CGFloat = 10, chainAt: CGFloat = 17, chainLong: CGFloat = 26
+    /// The share of the bar that is lit at once, and where the lamp first hangs, to the left.
+    private static let wide: CGFloat = 0.2, start: CGFloat = 0.46
+    private static let pieces = 96
+    /// How long the light takes to be stored, and how long it is given back; under `faded`, a piece is out.
+    private static let charging = 0.2, lasting = 13.0, faded = 1.0
+    /// What counts as the whole bar, and the seconds it is looked at.
+    private static let nearly = 0.95, enjoying = 0.9, dimming = 0.4
+    /// How far a finger goes before it slides or pulls, and how far the chain is pulled.
+    private static let slop: CGFloat = 9, pulled: CGFloat = 26
 
-    /// Two looks are already black: there the light turns the wall grey, and the dark is their own. In the third
-    /// the wall is the colour of the level, and the dark is its ink.
-    private var isBlack: Bool { paint.ground.light < paint.ink.light }
-    private var wall: UIColor { isBlack ? paint.ink.over(paint.ground, 0.42) : paint.ground }
-    private var night: UIColor { isBlack ? paint.ground : paint.ink }
-    private var white: UIColor { isBlack ? paint.ink : paint.onFill }
-    private var glow: UIColor { isBlack ? paint.fill : paint.ground }
+    private let room = UIView(), beam = Shape(), shadow = UIView(), track = UIView(), plastic = Stripe()
+    private let trolley = UIView(), hanging = UIView(), rod = UIView(), shade = Shape(), bulb = UIView(), chain = UIView(), cord = UIView(), bead = UIView()
+    private let grip = Slider()
+    private let halos: [(view: Stripe, wider: CGFloat, strength: CGFloat)] = [(38, 0.04), (30, 0.05), (23, 0.06), (16, 0.08), (10, 0.1), (5, 0.14), (0, 1)].map { (Stripe(), $0.0, $0.1) }
+
+    private(set) var isLit = true
+    /// How bright the room is, from 0 to 1. It never changes fast, however the chain is pulled: nothing flashes.
+    private var light: CGFloat = 1
+    /// Along the rail, from the middle of the bar: where the lamp is, and where the finger wants it.
+    private(set) var lamp: CGFloat = 0
+    private var goal: CGFloat = 0, speed: CGFloat = 0
+    /// How far the lamp and its chain hang from upright, to the right, and how fast that changes.
+    private var tilt: CGFloat = 0, tilting: CGFloat = 0, swing: CGFloat = 0, swinging: CGFloat = 0
+    /// The seconds each piece of the bar still glows, from its left end; and for how long the whole of it was enjoyed.
+    private var left = [Double](repeating: 0, count: pieces), enjoyed = 0.0
+
+    private enum Hold { case none, taken, slides, pulls }
+    private var hold = Hold.none, from = CGPoint.zero, grabbed: CGFloat = 0, pull: CGFloat = 0
+
+    /// The wall is lit or dark in any look; the light and the darkness are those of the theme.
+    private lazy var isInkDark = paint.ink.light < paint.ground.light
+    private lazy var night = isInkDark ? paint.ink : paint.ground
+    private lazy var white = isInkDark ? paint.onFill : paint.ink
+    private lazy var glow = isInkDark ? paint.ground : paint.fill
+    private lazy var wall = paint.ink.over(paint.ground, isInkDark ? 0.2 : 0.24)
+    private lazy var ray = isInkDark ? white.over(paint.ground, 0.3) : paint.ink.over(paint.ground, 0.46)
+
+    private var reach: CGFloat { barWidth / 2 }
+    /// The farthest the lamp goes: its light then reaches a little beyond the end of the bar.
+    private var farthest: CGFloat { reach * (1 - Level94.wide * 0.7) }
+    /// Where the light falls on the bar, the lamp hanging as it does.
+    private var spot: CGFloat { lamp + tan(tilt) * (Level94.low - Level94.rail) }
 
     override func build() {
-        let room = UIView(frame: bounds), floor = UIView(frame: CGRect(x: 0, y: H * 0.93, width: W, height: H * 0.07))
-        room.backgroundColor = wall
-        floor.backgroundColor = night.over(wall, 0.22)
+        room.frame = bounds
         room.isUserInteractionEnabled = false
-        room.addSubview(floor)
         insertSubview(room, at: 0)
-        veil.frame = bounds
-        veil.backgroundColor = night
-        veil.isUserInteractionEnabled = false
-        veil.alpha = 0
-        addSubview(veil)
-        bringSubviewToFront(bar)
-        for (index, place) in [CGPoint(x: 0.21, y: 0.73), CGPoint(x: 0.81, y: 0.69), CGPoint(x: 0.28, y: 0.21)].enumerated() {
-            let grip = Grip().sized(96, 96).named("star\(index)"), body = Shape(), halo = Shape()
-            for (shape, size) in [(halo, 46), (body, 30)] as [(Shape, CGFloat)] {
-                shape.draw { path in
-                    for point in 0..<10 {
-                        let far = point % 2 == 0 ? size : size * 0.5, angle = CGFloat(point) * .pi / 5 - .pi / 2
-                        let p = CGPoint(x: cos(angle) * far, y: sin(angle) * far)
-                        if point == 0 { path.move(to: p) } else { path.addLine(to: p) }
-                    }
-                    path.close()
-                }
-                grip.addSubview(shape)
-                shape.at(48, 48)
-            }
-            halo.shape.fillColor = glow.cgColor
-            halo.shape.strokeColor = glow.cgColor
-            halo.shape.lineWidth = 12
-            body.shape.lineWidth = 5
-            grip.transform = .init(rotationAngle: [-0.2, 0.25, 0.1][index])
-            grip.isAccessibilityElement = true
-            grip.accessibilityLabel = "★"
-            grip.onMove = { _, _ in }
-            grip.onEnd = { [unowned self] _, _, _ in self.touch(index) }
-            add(grip, W * place.x, H * place.y)
-            stars.append((grip, body, halo))
+        // There has to be room for the lamp between the number and the bar: what overflows starts from there too
+        let y = barY + Level94.low, thick = Level94.thick
+        bar.center.y = y
+        bar.isHidden = true
+        for view in [shadow, track, trolley, hanging, rod, bulb, chain, cord, bead] { view.isUserInteractionEnabled = false }
+        add(beam, 0, 0)
+        shadow.layer.cornerRadius = thick
+        add(shadow.sized(barWidth, thick * 2), W / 2 + 5, y + 9)
+        add(plastic.sized(barWidth, thick * 2), W / 2, y).inset = 0
+        for halo in halos {
+            add(halo.view.sized(barWidth + halo.wider * 2, (thick + halo.wider) * 2), W / 2, y).inset = halo.wider
         }
-        lever.sized(88, 112).named("switch")
-        lever.isAccessibilityElement = true
-        plate.frame = CGRect(x: 13, y: 8, width: 62, height: 96)
-        plate.backgroundColor = white
-        plate.layer.borderColor = night.cgColor
-        plate.layer.borderWidth = 3
-        plate.layer.cornerRadius = 14
-        plate.isUserInteractionEnabled = false
-        rocker.frame = CGRect(x: 14, y: 12, width: 34, height: 36)
-        rocker.backgroundColor = night
-        rocker.layer.cornerRadius = 8
-        plate.addSubview(rocker)
-        lever.addSubview(plate)
-        add(lever, W / 2, H * 0.77)
-        lever.onMove = { _, _ in }
-        lever.onEnd = { [unowned self] _, _, _ in self.flip() }
-        tick(0)
+        track.layer.cornerRadius = 2.5
+        // As long as the lamp goes
+        add(track.sized(farthest * 2 + 65, 5), W / 2, barY + Level94.rail)
+        trolley.layer.cornerRadius = 6
+        add(trolley.sized(26, 12), W / 2, barY + Level94.rail)
+        hang()
+        grip.sized(148, Level94.low - Level94.rail + 80).named("lamp")
+        grip.accessibilityLabel = text("scene94")
+        // It says what the drawing shows, and more: once is enough
+        subviews.first { $0.accessibilityLabel == text("scene94") && $0 !== grip }?.isAccessibilityElement = false
+        grip.onStart = { [unowned self] in self.take($0) }
+        grip.onMove = { [unowned self] _, finger in self.drag(finger) }
+        grip.onEnd = { [unowned self] _, _, _ in self.leave() }
+        grip.onSwitch = { [unowned self] in self.flip() }
+        grip.onStep = { [unowned self] in self.slide(to: self.goal + $0 * self.farthest / 3) }
+        add(grip, W / 2, barY + (Level94.low + Level94.rail) / 2)
+        goal = -reach * Level94.start
+        lamp = goal
+        shine(1, spot)
+        lay()
     }
+
+    /// The lamp turns around the rail, and its chain around the edge of the lamp.
+    private func hang() {
+        let long = Level94.mouth - Level94.rail, half = Level94.half
+        add(hanging, W / 2, barY + Level94.rail)
+        rod.frame = CGRect(x: -2, y: 0, width: 4, height: long - 28)
+        bulb.frame = CGRect(x: -11, y: long - 11, width: 22, height: 22)
+        bulb.layer.cornerRadius = 11
+        shade.shape.lineWidth = 4
+        shade.draw { path in
+            path.move(to: CGPoint(x: -9, y: long - 32))
+            for p in [CGPoint(x: 9, y: long - 32), CGPoint(x: half, y: long), CGPoint(x: -half, y: long)] { path.addLine(to: p) }
+            path.close()
+        }
+        chain.at(Level94.chainAt, long)
+        cord.frame = CGRect(x: -1.25, y: 0, width: 2.5, height: Level94.chainLong)
+        bead.frame = CGRect(x: -6.5, y: Level94.chainLong - 1.5, width: 13, height: 13)
+        bead.layer.cornerRadius = 6.5
+        [cord, bead].forEach(chain.addSubview)
+        [rod, bulb, shade, chain].forEach(hanging.addSubview)
+    }
+
+    // MARK: The hand
+
+    private func take(_ finger: CGPoint) {
+        from = finger
+        hold = .taken
+    }
+
+    private func drag(_ finger: CGPoint) {
+        let across = finger.x - from.x, down = finger.y - from.y
+        if hold == .taken && hypot(across, down) > Level94.slop {
+            hold = down > abs(across) ? .pulls : .slides
+            grabbed = finger.x - lamp
+        }
+        if hold == .slides { slide(to: finger.x - grabbed) }
+        if hold == .pulls {
+            pull = min(down, Level94.pulled)
+            if down > Level94.pulled {
+                hold = .none
+                flip()
+            }
+        }
+    }
+
+    private func leave() {
+        if hold == .taken && from.y < barY + Level94.low - 24 {
+            pull = Level94.pulled
+            flip()
+        }
+        hold = .none
+    }
+
+    /// Touched elsewhere, the lamp shivers: that is what moves here.
+    override func down(_ p: CGPoint) { swinging += 1.6 }
+
+    private func slide(to x: CGFloat) { goal = x.clamped(-farthest, farthest) }
 
     private func flip() {
+        guard !isWon else { return }
         isLit.toggle()
-        tap(.medium)
-        Sounds.shared.play(.click)
-        UIView.animate(withDuration: 0.15, delay: 0, options: [.allowUserInteraction, .beginFromCurrentState]) {
-            self.rocker.center.y = self.isLit ? 30 : 66
-            self.veil.alpha = self.isLit ? 0 : 0.86
-            self.plate.alpha = self.isLit ? 1 : 0.4
-            self.bar.alpha = self.isLit ? 1 : 0.6
-        }
-    }
-
-    /// Nobody reads in the dark.
-    override func help() {
-        if !isLit { flip() }
-        super.help()
-    }
-
-    private func touch(_ index: Int) {
-        guard !caught.contains(index) else { return }
-        let star = stars[index].grip
-        guard !isLit, charge > 0.08 else {
-            // A mere piece of plastic, or one that has given all its light
-            star.shakeSideways(5)
-            if !isLit { rocker.hop(8, 0.4) }
-            return
-        }
-        caught.insert(index)
+        swinging += 2
         tap()
-        star.isUserInteractionEnabled = false
-        UIView.animate(withDuration: 0.3, delay: 0, options: [.allowUserInteraction, .curveEaseIn]) {
-            star.center = CGPoint(x: self.barLeft + self.barWidth * CGFloat(self.caught.count) * 0.32, y: self.barY)
-            star.transform = .init(rotationAngle: 3).scaledBy(x: 0.2, y: 0.2)
-            star.alpha = 0
-        }
-        after(0.28) { [unowned self] in
-            if self.caught.count == 3 { self.bar.alpha = 1 }
-            self.filled += 34
-        }
+        Sounds.shared.play(.click)
+        if UIAccessibility.isVoiceOverRunning { UIAccessibility.post(notification: .announcement, argument: state) }
     }
+
+    // MARK: The light
 
     override func tick(_ dt: Double) {
-        charge = (charge + (isLit ? dt * 1.2 : -dt / 6)).clamped(0, 1)
-        for (index, star) in stars.enumerated() {
-            let shown = CGFloat(min(1, charge * 1.3))
-            star.body.shape.fillColor = (isLit ? white.over(wall, 0.3) : glow).cgColor
-            star.body.shape.strokeColor = (isLit ? white.over(wall, 0.6) : glow).cgColor
-            star.body.alpha = isLit ? 1 : shown
-            star.halo.alpha = isLit ? 0 : shown * CGFloat(0.26 + sin(time * 3 + Double(index) * 2) * 0.06)
+        let before = lamp, lightBefore = spot
+        lamp += (goal - lamp) * min(1, 20 * CGFloat(dt))
+        sway(lamp - before, CGFloat(dt))
+        light = (light + CGFloat((isLit ? dt : -dt) / Level94.dimming)).clamped(0, 1)
+        if hold != .pulls { pull -= pull * min(1, 12 * CGFloat(dt)) }
+        for piece in left.indices { left[piece] = max(0, left[piece] - dt) }
+        if isLit {
+            // All the way between two frames, however fast the hand
+            let lightAfter = spot, steps = max(1, Int((abs(lightAfter - lightBefore) / 6).rounded(.up)))
+            for step in 1...steps { shine(dt / Double(steps), lightBefore + (lightAfter - lightBefore) * CGFloat(step) / CGFloat(steps)) }
         }
+        lay()
+        fill(dt)
+    }
+
+    private func shine(_ seconds: Double, _ at: CGFloat) {
+        for piece in left.indices {
+            let middle = reach * (2 * (CGFloat(piece) + 0.5) / CGFloat(Level94.pieces) - 1)
+            if abs(middle - at) < reach * Level94.wide { left[piece] = min(Level94.lasting, left[piece] + seconds * Level94.lasting / Level94.charging) }
+        }
+    }
+
+    private func sway(_ moved: CGFloat, _ dt: CGFloat) {
+        let now = moved / max(dt, 0.001), push = (now - speed).clamped(-900, 900)
+        speed = now
+        tilting -= push * 0.0011
+        swinging -= push * 0.002
+        // In small steps, for the slow frames
+        for _ in 0..<4 {
+            let part = dt / 4
+            tilting += (-46 * tilt - 4.5 * tilting + 1.1 * CGFloat(sin(time * 1.9))) * part
+            tilt = (tilt + tilting * part).clamped(-0.2, 0.2)
+            swinging += (-90 * swing - 3 * swinging + 9 * CGFloat(sin(time * 2.7))) * part
+            swing = (swing + swinging * part).clamped(-0.7, 0.7)
+        }
+    }
+
+    /// The share of the bar that still glows.
+    private var glowing: Double { Double(left.filter { $0 > Level94.faded }.count) / Double(Level94.pieces) }
+
+    /// What the dark shows; the light shows an empty bar.
+    private func fill(_ dt: Double) {
+        let share = isLit || light > 0.5 ? 0 : glowing
+        enjoyed = share >= Level94.nearly || (enjoyed > 0 && !isLit) ? enjoyed + dt : 0
+        let now = enjoyed > Level94.enjoying ? 100 : min(99, (share * 100).rounded())
+        if now != filled { filled = now }
+    }
+
+    /// From 0 to 1, how brightly a piece of the bar glows. It is seen to go out when it no longer counts.
+    private func glow(of piece: Int) -> CGFloat {
+        let seconds = left[piece], faded = Level94.faded
+        let own = ((seconds - faded / 2) / faded).clamped(0, 1) * (0.45 + 0.55 * seconds / Level94.lasting)
+        return CGFloat(max(own, min(1, enjoyed / Level94.enjoying * 1.6)))
+    }
+
+    private func mix(_ from: UIColor, _ to: UIColor, _ share: CGFloat) -> UIColor { to.over(from, share) }
+    /// A colour of the dark room, and what it is in the lit one.
+    private func lit(_ dark: UIColor, _ bright: UIColor) -> UIColor { mix(dark, bright, light) }
+
+    private func lay() {
+        let middle = W / 2, y = barY + Level94.low, light = self.light
+        room.backgroundColor = lit(night, wall)
+        number.textColor = lit(mix(night, white, 0.13), paint.ink)
+        // It stops at the bar, which takes it all
+        let mouth = middle + lamp + sin(tilt) * (Level94.mouth - Level94.rail), wide = reach * Level94.wide, spot = self.spot
+        beam.draw { path in
+            path.move(to: CGPoint(x: mouth - Level94.half, y: self.barY + Level94.mouth))
+            for p in [CGPoint(x: mouth + Level94.half, y: self.barY + Level94.mouth), CGPoint(x: middle + spot + wide, y: y - Level94.thick), CGPoint(x: middle + spot - wide, y: y - Level94.thick)] { path.addLine(to: p) }
+            path.close()
+        }
+        beam.shape.fillColor = ray.withAlphaComponent(light).cgColor
+        shadow.backgroundColor = mix(wall, night, 0.35).withAlphaComponent(light)
+        // Pale and empty, whatever light it holds
+        let off = lit(mix(night, white, 0.13), mix(wall, white, 0.16)), on = lit(off, mix(ray, white, 0.5))
+        let start = ((spot - wide + reach) / barWidth).clamped(0, 1), end = ((spot + wide + reach) / barWidth).clamped(0, 1)
+        plastic.show([off, off, on, on, off, off], [0, start, start, end, end, 1])
+        let shown = (1 - light) * (1 - light), glows = left.indices.map { glow(of: $0) * shown }
+        for halo in halos {
+            halo.view.isHidden = shown == 0
+            guard shown > 0 else { continue }
+            // As far beyond what glows as above it
+            let far = Int((halo.wider / barWidth * CGFloat(glows.count)).rounded())
+            halo.view.show(glows.indices.map { piece in
+                let around = glows[max(0, piece - far)...min(glows.count - 1, piece + far)]
+                return glow.withAlphaComponent(around.reduce(0, +) / CGFloat(around.count) * halo.strength)
+            })
+        }
+        let metal = lit(mix(night, white, 0.24), night)
+        track.backgroundColor = lit(mix(night, white, 0.14), mix(wall, night, 0.55))
+        for view in [trolley, rod, cord, bead] { view.backgroundColor = metal }
+        shade.shape.fillColor = metal.cgColor
+        shade.shape.strokeColor = metal.cgColor
+        bulb.backgroundColor = lit(mix(night, white, 0.3), white)
+        trolley.center.x = middle + lamp
+        hanging.center.x = middle + lamp
+        hanging.transform = CGAffineTransform(rotationAngle: -tilt)
+        chain.transform = CGAffineTransform(rotationAngle: -swing)
+        cord.frame.size.height = Level94.chainLong + pull * 0.7
+        bead.frame.origin.y = Level94.chainLong + pull * 0.7 - 1.5
+        grip.center.x = middle + lamp
+        grip.accessibilityValue = state
+        recolour()
+    }
+
+    /// What is written on the wall has to be read in the dark too, where the ink may be as dark as the room.
+    private func recolour() {
+        guard isInkDark else { return }
+        let ink = lit(paint.ground, paint.ink), ground = lit(paint.ink, paint.ground)
+        func wear(_ view: UIView) {
+            if let words = view as? Text {
+                words.textColor = words.superview?.backgroundColor == nil ? ink : ground
+            } else if let sign = view as? UIImageView {
+                if sign.image?.renderingMode != .alwaysTemplate { sign.image = sign.image?.withRenderingMode(.alwaysTemplate) }
+                sign.tintColor = ink
+            } else if view.backgroundColor != nil {
+                view.backgroundColor = ink
+            }
+            view.subviews.forEach(wear)
+        }
+        for view in subviews where view === helpSign || view === clues || view is BackSign { wear(view) }
+    }
+
+    /// For who hears the screen.
+    private var state: String {
+        isLit ? String(format: text("scene94_on"), Int(((goal / farthest + 1) * 50).rounded())) : String(format: text("scene94_off"), Int(glowing * 100))
+    }
+
+    /// As long as the bar, in colours that follow one another.
+    private final class Stripe: UIView {
+        override class var layerClass: AnyClass { CAGradientLayer.self }
+        /// How much it goes beyond each end of the bar.
+        var inset: CGFloat = 0
+
+        override init(frame: CGRect) {
+            super.init(frame: frame)
+            isUserInteractionEnabled = false
+        }
+
+        required init?(coder: NSCoder) { nil }
+
+        func show(_ colours: [UIColor], _ places: [CGFloat]? = nil) {
+            guard let layer = layer as? CAGradientLayer, bounds.width > 0 else { return }
+            layer.cornerRadius = bounds.height / 2
+            layer.startPoint = CGPoint(x: inset / bounds.width, y: 0.5)
+            layer.endPoint = CGPoint(x: 1 - inset / bounds.width, y: 0.5)
+            layer.colors = colours.map(\.cgColor)
+            layer.locations = places?.map { NSNumber(value: Double($0)) }
+        }
+    }
+
+    /// The lamp under the finger, or a slider that can be switched for who does not see it.
+    private final class Slider: Grip {
+        var onStep: ((CGFloat) -> Void)?, onSwitch: (() -> Void)?
+
+        override init(frame: CGRect) {
+            super.init(frame: frame)
+            isAccessibilityElement = true
+            accessibilityTraits = .adjustable
+        }
+
+        required init?(coder: NSCoder) { nil }
+
+        override func accessibilityIncrement() { onStep?(1) }
+        override func accessibilityDecrement() { onStep?(-1) }
+        override func accessibilityActivate() -> Bool { onSwitch?(); return true }
     }
 }
 
@@ -733,213 +934,488 @@ final class Level95: Level {
     }
 }
 
-/// The bar holds two: fill the glass of three with the one of five, two are left.
+/// A bar of 5 that holds 3, an empty glass of 5 and a full glass of 3. The bar is poured as the glasses are: into the
+/// big one, topped up with the small one, then back. The small one into the bar is one part too many: it overflows, and
+/// all is as it was. Drag what is to be poured, or touch it, then what it goes into.
 final class Level96: Level {
-    private static let holds = [5, 3]
-    private let tank = Grip(), stream = Shape(), spill = Shape()
-    private var spilling: Double?
-    private var halves: [UIView] = [], glasses: [Grip] = [], waters: [UIView] = []
-    private var amounts = [5, 0], poured = 0
-    private var picked: Int?, isBusy = false
-    private var unit: CGFloat = 32, floor: CGFloat = 0
-    private var line: CGFloat { (H * 0.35).rounded() }
-    private var half: CGFloat { (barWidth - 6) / 2 }
-    override var overflow: CGRect { CGRect(x: barLeft, y: line - 17, width: barWidth, height: 34) }
+    /// A part of water, as wide and as high in the glasses as in the bar.
+    private static let wide: CGFloat = 96, part: CGFloat = 30
+    /// What a glass has above its last mark, and from the water to the middle of the outline.
+    private static let brim: CGFloat = 8, edge: CGFloat = 6.5
+    /// From the middle to each glass, and the bottom of their water, from the middle of the bar.
+    private static let apart: CGFloat = 262, floor: CGFloat = 195
+    /// How high above a glass another one is poured, and how far the bar leans.
+    private static let lip: CGFloat = 16, tubeTilt: CGFloat = 10
+    private static let lifting: CGFloat = 0.32, falling: CGFloat = 0.13, spillingTime: CGFloat = 1.1, nodding: CGFloat = 0.35
+    private static let spills: [CGFloat] = [-184, -138, -94, 77, 123, 167]
+    private static let tube = 0, big = 1, small = 2
+
+    /// What holds water: its place is its middle, and a part of water has the same size in all of them.
+    private final class Vessel: UIView {
+        let size: Int, start: Int, wide: CGFloat, high: CGFloat, home: CGPoint
+        let water = Shape(), outline = Shape()
+        var place: CGPoint, before: CGPoint, tilt: CGFloat = 0
+        /// What it holds, and what is seen of it, a little late.
+        var held: Int, shown: CGFloat
+        /// Its water, stirred when it moves: how it leans, how fast that changes, and how much it ripples.
+        var lean: CGFloat = 0, sway: CGFloat = 0, ripple: CGFloat = 0, speed: CGFloat = 0
+        /// From 0 to 1, whether it is taken or aimed at; and the seconds left to nod.
+        var taken: CGFloat = 0, nod: CGFloat = 0
+        var rim: CGFloat { home.y - high / 2 }
+
+        init(_ size: Int, _ start: Int, wide: CGFloat, high: CGFloat, home: CGPoint) {
+            self.size = size
+            self.start = start
+            self.wide = wide
+            self.high = high
+            self.home = home
+            place = home
+            before = home
+            held = start
+            shown = CGFloat(start)
+            super.init(frame: .zero)
+        }
+
+        required init?(coder: NSCoder) { nil }
+    }
+
+    private struct Pour {
+        let from: Int, to: Int, amount: Int
+        var age: CGFloat = 0
+        /// To the right, or to the left.
+        var way: CGFloat { from == Level96.big || to == Level96.small ? 1 : -1 }
+        var seconds: CGFloat { 0.25 + 0.11 * CGFloat(amount) }
+        /// What has left, and what has fallen where it goes.
+        var gone: CGFloat { ((age - Level96.lifting) / seconds).clamped(0, 1) * CGFloat(amount) }
+        var arrived: CGFloat { ((age - Level96.lifting - Level96.falling) / seconds).clamped(0, 1) * CGFloat(amount) }
+        var isRunning: Bool { age > Level96.lifting }
+        var isOver: Bool { age > Level96.lifting + seconds + Level96.falling }
+    }
+
+    private struct Drop { var place: CGPoint, speed: CGPoint, size: CGFloat, floor: CGFloat }
+
+    private let vessels = [
+        Vessel(5, 3, wide: 5 * Level96.wide, high: Level96.part, home: .zero),
+        Level96.glass(5, 0, x: -Level96.apart),
+        Level96.glass(3, 3, x: Level96.apart)
+    ]
+    private static func glass(_ size: Int, _ start: Int, x: CGFloat) -> Vessel {
+        let high = CGFloat(size) * part + brim
+        return Vessel(size, start, wide: wide, high: high, home: CGPoint(x: x, y: floor - high / 2))
+    }
+    private var tube: Vessel { vessels[Level96.tube] }
+    /// Everything is drawn from the middle of the bar.
+    private let stage = UIView(), stream = Shape(), holes = Shape(), spill = Shape(), splashes = Shape()
+    private var grips: [Grip] = []
+    private var chosen: Int?, dragged: Int?, aimed: Int?, moved = false
+    private var from = CGPoint.zero, finger = CGPoint.zero
+    private var pour: Pour?, drops: [Drop] = [], nextDrop: CGFloat = 0
+    /// From 0 to 1, how far the water of the bar has run to its right end.
+    private var slide: CGFloat = 0
+    /// Seconds since the bar began to overflow.
+    private var spilling: CGFloat = 0
+    override var overflow: CGRect {
+        let long = tube.wide / 2 + Level96.edge, thick = Level96.part / 2 + Level96.edge
+        return CGRect(x: W / 2 - long, y: barY - thick, width: long * 2, height: thick * 2)
+    }
 
     override func build() {
+        let edge = Level96.edge, floor = Level96.floor
         bar.isHidden = true
-        number.font = Fonts.heavy(76)
-        number.fit().at(W / 2, H * 0.14)
-        let room = H - 28 - (line + 17) - 46
-        unit = min(44, (room - 16) / 5)
-        floor = H - 28 - (room - 16 - unit * 5) / 2
-        tank.sized(barWidth, 60).named("tank")
-        tank.isAccessibilityElement = true
-        for index in 0..<2 {
-            let part = UIView(frame: CGRect(x: CGFloat(index) * (half + 6), y: 13, width: half, height: 34)), full = UIView()
-            part.backgroundColor = paint.track
-            part.layer.cornerRadius = 17
-            part.layer.maskedCorners = index == 0 ? [.layerMinXMinYCorner, .layerMinXMaxYCorner] : [.layerMaxXMinYCorner, .layerMaxXMaxYCorner]
-            part.clipsToBounds = true
-            part.isUserInteractionEnabled = false
-            full.backgroundColor = paint.fill
-            full.frame = CGRect(x: 0, y: 0, width: 0, height: 34)
-            part.addSubview(full)
-            tank.addSubview(part)
-            halves.append(full)
+        // The number stands between the glasses, and leaves room above the bar to pour into it
+        number.center.y = barY + floor + edge - number.font.ascender + number.bounds.height / 2
+        stage.isUserInteractionEnabled = false
+        add(stage, W / 2, barY)
+        let shelf = Shape(stroke: paint.ink.over(paint.ground, 0.6), width: 4)
+        shelf.draw { path in
+            path.move(to: CGPoint(x: -Level96.apart - 74, y: floor + edge + 4.5))
+            path.addLine(to: CGPoint(x: Level96.apart + 74, y: floor + edge + 4.5))
         }
-        add(tank, W / 2, line)
-        tank.onMove = { _, _ in }
-        tank.onEnd = { [unowned self] _, _, _ in
-            if let picked = self.picked { self.pour(picked, nil) } else if !self.isBusy { self.tank.beat(1.02) }
-        }
+        stage.addSubview(shelf)
+        vessels.forEach(fit)
+        holes.shape.fillColor = paint.ground.cgColor
+        spill.shape.fillColor = paint.fill.cgColor
+        splashes.shape.fillColor = paint.fill.cgColor
         stream.shape.strokeColor = paint.fill.cgColor
-        stream.shape.lineWidth = 9
-        stream.isHidden = true
-        // What is too much runs off both ends
-        spill.shape.strokeColor = paint.fill.cgColor
-        spill.shape.fillColor = nil
-        spill.shape.lineWidth = 12
-        spill.draw { path in
-            for side in [-1, 1] as [CGFloat] {
-                let end = self.W / 2 + side * (self.barWidth / 2 - 4)
-                path.move(to: CGPoint(x: end, y: self.line))
-                path.addQuadCurve(to: CGPoint(x: end + side * 14, y: self.line + 26), controlPoint: CGPoint(x: end + side * 14, y: self.line))
-                path.addLine(to: CGPoint(x: end + side * 14, y: self.H + 20))
-            }
+        stream.shape.fillColor = nil
+        for part in [holes, spill, stream, splashes] {
+            part.layer.zPosition = 2
+            stage.addSubview(part)
         }
-        spill.isHidden = true
-        add(spill, 0, 0)
-        for index in 0..<2 { glass(index) }
-        add(stream, 0, 0)
-        show()
+        // What the finger lands on, with room around
+        grip(Level96.tube, "tank", CGRect(x: -tube.wide / 2 - 40, y: -60, width: tube.wide + 80, height: 94))
+        for (index, name) in [(Level96.big, "glass5"), (Level96.small, "glass3")] {
+            grip(index, name, CGRect(x: vessels[index].home.x - 98, y: 34, width: 196, height: H - barY - 34))
+        }
+        tell()
+        lay()
     }
 
-    private func home(_ index: Int) -> CGPoint { CGPoint(x: W / 2 + (index == 0 ? -110 : 110), y: floor - high(index) / 2) }
-    private func high(_ index: Int) -> CGFloat { unit * CGFloat(Level96.holds[index]) + 16 }
-
-    private func glass(_ index: Int) {
-        let high = high(index), holds = Level96.holds[index]
-        let glass = Grip().sized(104, high).named("glass\(holds)"), water = UIView(), edge = Shape(stroke: paint.ink, width: 5), marks = Shape(stroke: paint.mid, width: 3)
-        // A thin gap keeps the water apart from the glass where both have one colour
-        water.backgroundColor = paint.fill
-        water.layer.cornerRadius = 9
-        water.layer.maskedCorners = [.layerMinXMaxYCorner, .layerMaxXMaxYCorner]
-        water.isUserInteractionEnabled = false
-        water.frame = CGRect(x: 7, y: high - 7, width: 90, height: 0)
-        edge.draw { path in
-            path.move(to: CGPoint(x: 1, y: 0))
-            path.addLine(to: CGPoint(x: 1, y: high - 15))
-            path.addQuadCurve(to: CGPoint(x: 15, y: high - 1), controlPoint: CGPoint(x: 1, y: high - 1))
-            path.addLine(to: CGPoint(x: 89, y: high - 1))
-            path.addQuadCurve(to: CGPoint(x: 103, y: high - 15), controlPoint: CGPoint(x: 103, y: high - 1))
-            path.addLine(to: CGPoint(x: 103, y: 0))
-        }
-        marks.draw { path in
-            for mark in 1...holds {
-                let y = high - 7 - self.unit * CGFloat(mark) + 1.5
-                path.move(to: CGPoint(x: 12, y: y))
-                path.addLine(to: CGPoint(x: 36, y: y))
-            }
-        }
-        for part in [water, marks, edge] as [UIView] { glass.addSubview(part) }
-        glass.isAccessibilityElement = true
-        glass.accessibilityLabel = String(holds)
-        glasses.append(glass)
-        waters.append(water)
-        add(glass, home(index).x, home(index).y)
-        glass.onStart = { [unowned self, unowned glass] _ in self.bringSubviewToFront(glass) }
-        glass.onMove = { [unowned self, unowned glass] centre, _ in
-            guard !self.isBusy, centre.distance(to: self.home(index)) > 6 else { return }
-            if self.picked != nil { self.pick(nil) }
-            glass.center = centre
-        }
-        glass.onEnd = { [unowned self] centre, _, moved in
-            guard !self.isBusy else { self.goBack(index); return }
-            if moved { self.drop(index, centre) } else { self.touch(index) }
-        }
-    }
-
-    private func drop(_ index: Int, _ centre: CGPoint) {
-        let other = 1 - index
-        if abs(centre.x - home(other).x) < 90 && centre.y > line + 45 {
-            pour(index, other)
-        } else if centre.y - high(index) / 2 < line + 34 {
-            pour(index, nil)
+    /// The parts of a vessel that never change.
+    private func fit(_ vessel: Vessel) {
+        let edge = Level96.edge, part = Level96.part, half = vessel.wide / 2, high = vessel.high / 2, isTube = vessel === tube
+        let ground = Shape(fill: paint.ground), track = Shape(fill: isTube ? paint.track : nil), marks = Shape(stroke: paint.ink, width: 3.5), gaps = Shape(stroke: paint.ground, width: 9)
+        let inside = CAShapeLayer(), inner = UIBezierPath(), outer = UIBezierPath()
+        if isTube {
+            // By this path, whose ends are true half circles
+            inner.append(UIBezierPath(cgPath: CGPath(roundedRect: CGRect(x: -half, y: -high, width: half * 2, height: high * 2), cornerWidth: high, cornerHeight: high, transform: nil)))
+            outer.append(UIBezierPath(cgPath: CGPath(roundedRect: CGRect(x: -half - edge, y: -high - edge, width: (half + edge) * 2, height: (high + edge) * 2), cornerWidth: high + edge, cornerHeight: high + edge, transform: nil)))
         } else {
-            goBack(index)
+            cup(inner, half, high, 9)
+            cup(outer, half + edge, high, 15, under: edge)
+        }
+        inside.path = inner.cgPath
+        track.shape.path = inner.cgPath
+        ground.shape.path = outer.cgPath
+        vessel.outline.shape.path = outer.cgPath
+        vessel.outline.shape.strokeColor = paint.ink.cgColor
+        vessel.outline.shape.fillColor = nil
+        vessel.water.shape.fillColor = paint.fill.cgColor
+        vessel.water.layer.mask = inside
+        for shape in [gaps, marks] {
+            shape.draw { path in
+                for mark in 1...(isTube ? vessel.size - 1 : vessel.size) {
+                    if isTube {
+                        let x = -half + CGFloat(mark) * Level96.wide
+                        path.move(to: CGPoint(x: x, y: -high - edge))
+                        path.addLine(to: CGPoint(x: x, y: -high + 11))
+                    } else {
+                        let y = high - CGFloat(mark) * part
+                        path.move(to: CGPoint(x: -half - edge, y: y))
+                        path.addLine(to: CGPoint(x: -half + 20, y: y))
+                    }
+                }
+            }
+        }
+        for one in [ground, track, vessel.water, gaps, marks, vessel.outline] { vessel.addSubview(one) }
+        stage.addSubview(vessel)
+    }
+
+    /// The shape of a glass, open at the top.
+    private func cup(_ path: UIBezierPath, _ half: CGFloat, _ high: CGFloat, _ round: CGFloat, under: CGFloat = 0) {
+        let low = high + under
+        path.move(to: CGPoint(x: -half, y: -high))
+        path.addLine(to: CGPoint(x: -half, y: low - round))
+        path.addQuadCurve(to: CGPoint(x: -half + round, y: low), controlPoint: CGPoint(x: -half, y: low))
+        path.addLine(to: CGPoint(x: half - round, y: low))
+        path.addQuadCurve(to: CGPoint(x: half, y: low - round), controlPoint: CGPoint(x: half, y: low))
+        path.addLine(to: CGPoint(x: half, y: -high))
+    }
+
+    /// Fills the real bar, and says what each holds for who cannot see it.
+    private func tell() {
+        for (grip, vessel) in zip(grips, vessels) { grip.accessibilityValue = "\(vessel.held)/\(vessel.size)" }
+        filled = Double(tube.held) * 100 / Double(tube.size)
+    }
+
+    // MARK: The finger
+
+    private func grip(_ index: Int, _ name: String, _ area: CGRect) {
+        let grip = Grip().sized(area.width, area.height).named(name)
+        grip.isAccessibilityElement = true
+        if index == Level96.tube { grip.accessibilityLabel = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String }
+        grips.append(grip)
+        add(grip, W / 2 + area.midX, barY + area.midY)
+        let place = { [unowned self] (finger: CGPoint) in CGPoint(x: finger.x - self.W / 2, y: finger.y - self.barY) }
+        grip.onStart = { [unowned self] finger in
+            guard self.pour == nil, self.spilling == 0, self.dragged == nil else { return }
+            self.dragged = index
+            self.moved = false
+            self.from = place(finger)
+            self.finger = self.from
+        }
+        grip.onMove = { [unowned self] _, finger in
+            guard self.dragged == index else { return }
+            self.finger = place(finger)
+            if !self.moved && self.finger.distance(to: self.from) > 14 && self.vessels[index].held > 0 {
+                self.moved = true
+                self.chosen = nil
+            }
+            self.aimed = self.moved ? self.aim(index) : nil
+        }
+        grip.onEnd = { [unowned self] _, _, _ in
+            guard self.dragged == index else { return }
+            let to = self.moved ? self.aim(index) : nil
+            self.dragged = nil
+            self.aimed = nil
+            if let to { self.pour(index, to) } else if !self.moved { self.choose(index) }
         }
     }
 
-    private func touch(_ index: Int) {
-        if let from = picked, from != index { pour(from, index); return }
-        if picked == index { pick(nil) } else if amounts[index] > 0 { pick(index) } else { glasses[index].hop(8, 0.3) }
+    /// What would be filled if the finger let go there.
+    private func aim(_ source: Int) -> Int? {
+        let isTube = source == Level96.tube
+        let glass = [Level96.big, Level96.small].first { $0 != source && abs(finger.x - vessels[$0].home.x) < (finger.y > 34 ? 120 : 62) }
+        if let glass, finger.y > (isTube ? 28 : -25) { return glass }
+        return !isTube && (finger.y < 40 || vessels[source].place.y - vessels[source].high / 2 < -8) ? Level96.tube : nil
     }
 
-    /// Lifted, it waits for where to go.
-    private func pick(_ index: Int?) {
-        picked = index
-        UIView.animate(withDuration: 0.15, delay: 0, options: .allowUserInteraction) {
-            for (each, glass) in self.glasses.enumerated() { glass.transform = each == index ? .init(translationX: 0, y: -16) : .identity }
-        }
-    }
-
-    private func goBack(_ index: Int) {
-        UIView.animate(withDuration: 0.2, delay: 0, options: [.allowUserInteraction, .curveEaseOut]) {
-            self.glasses[index].transform = .identity
-            self.glasses[index].center = self.home(index)
-        }
-    }
-
-    /// Into the other glass, or into the bar when there is none.
-    private func pour(_ index: Int, _ other: Int?) {
-        guard !isBusy else { return }
-        pick(nil)
-        let glass = glasses[index]
-        let given = other.map { min(amounts[index], Level96.holds[$0] - amounts[$0]) } ?? amounts[index]
-        guard given > 0 else {
-            goBack(index)
-            shake(amounts[index] == 0 ? glass : glasses[other ?? index])
-            return
-        }
-        isBusy = true
-        // Tipped so that its lip is over what it fills
-        let x = other.map { home($0).x } ?? glass.center.x.clamped(W * 0.3, W * 0.7), side: CGFloat = x >= home(index).x ? 1 : -1
-        let top = other.map { floor - high($0) } ?? line - 17, bottom = other == nil ? line : floor - 12
-        let lip = CGPoint(x: x - side * 18, y: top - 20), turn: CGFloat = 1.1, long = high(index) / 2
-        let centre = CGPoint(x: lip.x - side * (52 * cos(turn) + long * sin(turn)), y: lip.y - 52 * sin(turn) + long * cos(turn))
-        bringSubviewToFront(glass)
-        bringSubviewToFront(stream)
-        UIView.animate(withDuration: 0.2, delay: 0, options: .curveEaseOut) {
-            glass.transform = .init(rotationAngle: side * turn)
-            glass.center = centre
-        }
-        stream.draw { path in
-            path.move(to: lip)
-            path.addQuadCurve(to: CGPoint(x: x, y: bottom), controlPoint: CGPoint(x: x, y: lip.y))
-        }
-        after(0.2) { [unowned self] in
-            self.stream.isHidden = false
-            self.amounts[index] -= given
-            if let other { self.amounts[other] += given } else { self.poured = given }
-            Sounds.shared.play(.drop)
-            self.show()
-        }
-        after(0.55) { [unowned self] in
-            self.stream.isHidden = true
-            self.goBack(index)
-            if other != nil { self.isBusy = false } else { self.judge() }
+    private func choose(_ what: Int) {
+        let first = chosen
+        chosen = nil
+        if let first {
+            if first != what { pour(first, what) }
+        } else if vessels[what].held > 0 {
+            chosen = what
+        } else {
+            vessels[what].nod = Level96.nodding
         }
     }
 
-    private func judge() {
-        if poured == 2 { filled = 100; return }
-        shake(tank)
-        spilling = 0
-        after(0.6) { [unowned self] in
-            self.spilling = nil
-            self.spill.isHidden = true
-            self.amounts = [5, 0]
-            self.poured = 0
-            self.isBusy = false
-            self.show()
-        }
+    private func pour(_ source: Int, _ to: Int) {
+        let amount = to == Level96.tube ? vessels[source].held : min(vessels[source].held, vessels[to].size - vessels[to].held)
+        guard amount > 0 else { vessels[to].nod = Level96.nodding; return }
+        pour = Pour(from: source, to: to, amount: amount)
+        Sounds.shared.play(.drop)
     }
+
+    // MARK: Time
 
     override func tick(_ dt: Double) {
-        guard let long = spilling else { return }
-        spilling = long + dt
-        spill.isHidden = false
-        spill.alpha = CGFloat(min(1, long * 8))
+        let seconds = CGFloat(dt)
+        if pour != nil { flow(seconds) }
+        for (index, vessel) in vessels.enumerated() {
+            if pour?.from != index { rest(index, vessel, seconds) }
+            stir(index, vessel, seconds)
+        }
+        if pour?.from != Level96.tube { slide = near(slide, 0, 9, seconds) }
+        if spilling > 0 {
+            spilling += seconds
+            if spilling > Level96.spillingTime && pour == nil {
+                spilling = 0
+                vessels.forEach { $0.held = $0.start }
+                tell()
+            }
+        } else if pour == nil {
+            vessels.forEach { $0.shown = near($0.shown, CGFloat($0.held), 9, seconds) }
+        }
+        for index in drops.indices {
+            drops[index].speed.y += 760 * seconds
+            drops[index].place.x += drops[index].speed.x * seconds
+            drops[index].place.y += drops[index].speed.y * seconds
+        }
+        drops.removeAll { $0.speed.y > 0 && $0.place.y > $0.floor }
+        lay()
+        // Once the last drop is seen in the bar
+        if pour == nil && spilling == 0 && tube.held == tube.size { tell() }
     }
 
-    private func show() {
-        UIView.animate(withDuration: time == 0 ? 0 : 0.3, delay: 0, options: [.allowUserInteraction, .beginFromCurrentState]) {
-            for (index, water) in self.waters.enumerated() {
-                let deep = self.unit * CGFloat(self.amounts[index])
-                water.frame = CGRect(x: 7, y: self.high(index) - 7 - deep, width: 90, height: deep)
+    /// Goes towards a goal, faster when it is far.
+    private func near(_ value: CGFloat, _ goal: CGFloat, _ speed: CGFloat, _ seconds: CGFloat) -> CGFloat { value + (goal - value) * min(1, speed * seconds) }
+
+    /// Goes back to its place, or follows the finger.
+    private func rest(_ index: Int, _ vessel: Vessel, _ seconds: CGFloat) {
+        let isTube = index == Level96.tube, isTaken = chosen == index || dragged == index
+        vessel.taken = near(vessel.taken, isTaken || aimed == index ? 1 : 0, 18, seconds)
+        vessel.nod = max(0, vessel.nod - seconds)
+        var to = CGPoint(x: vessel.home.x, y: vessel.home.y - (isTaken ? 11 : 0)), tilt: CGFloat = 0
+        if dragged == index && moved {
+            let far = finger - from
+            guard isTube else {
+                vessel.place = vessel.home + far
+                vessel.tilt = near(vessel.tilt, 0, 14, seconds)
+                return
             }
-            for (index, full) in self.halves.enumerated() { full.frame.size.width = self.half * CGFloat((self.poured - index).clamped(0, 1)) }
+            // Too long to be carried about: it comes a little, and leans over the glass it is taken to
+            to.x += (far.x * 0.3).clamped(-26, 26)
+            to.y += (far.y * 0.3).clamped(-40, 0)
+            tilt = aimed.map { vessels[$0].home.x < 0 ? -4 : 4 } ?? (far.x / 90).clamped(-2, 2)
+        }
+        // From one glass to the other, the bar makes room
+        if let pour, isTube, pour.to != index { to.y = min(to.y, vessels[pour.to].rim - Level96.lip - Level96.wide - 44) }
+        vessel.place = CGPoint(x: near(vessel.place.x, to.x, 13, seconds), y: near(vessel.place.y, to.y, 13, seconds))
+        vessel.tilt = near(vessel.tilt, tilt, 13, seconds)
+    }
+
+    /// Water lags behind what carries it, then swings until it is still.
+    private func stir(_ index: Int, _ vessel: Vessel, _ seconds: CGFloat) {
+        guard seconds > 0 else { return }
+        let speed = (vessel.place.x - vessel.before.x) / seconds, push = (speed - vessel.speed).clamped(-600, 600), lift = abs(vessel.place.y - vessel.before.y)
+        vessel.speed = speed
+        vessel.before = vessel.place
+        vessel.sway += push * 0.006 - (vessel.lean * 170 + vessel.sway * 4.5) * seconds
+        vessel.lean = (vessel.lean + vessel.sway * seconds).clamped(-0.3, 0.3)
+        if let pour, pour.to == index, pour.isRunning {
+            vessel.ripple = near(vessel.ripple, 3, 12, seconds)
+        } else {
+            vessel.ripple = min(3.2, vessel.ripple * exp(-2.2 * seconds) + abs(push) * 0.0012 + lift * 0.03)
+        }
+    }
+
+    private func flow(_ seconds: CGFloat) {
+        guard var pour else { return }
+        let source = vessels[pour.from], target = vessels[pour.to], way = pour.way, half = tube.wide / 2
+        source.taken = near(source.taken, 1, 18, seconds)
+        if source === tube {
+            // Its low end comes above the glass
+            let low = turned(way * half, 0, way * Level96.tubeTilt)
+            source.tilt = near(source.tilt, way * Level96.tubeTilt, 10, seconds)
+            source.place.x = near(source.place.x, target.home.x - way * 14 - low.x, 12, seconds)
+            source.place.y = near(source.place.y, min(target.rim - 34, 40) - low.y, 12, seconds)
+            slide = near(slide, way > 0 ? 1 : 0, 13, seconds)
+        } else {
+            // Its lip comes above what it fills, and it leans more and more as it empties
+            source.tilt = near(source.tilt, way * max(80, lipAngle(source) + 6), 13, seconds)
+            let lip = turned(way * source.wide / 2, -source.high / 2, source.tilt)
+            // Along the bar, it follows the end of the water
+            let along = target === tube ? (-half + tube.shown * Level96.wide - 8).clamped(-half + 14, half - 14) : target.home.x
+            source.place.x = near(source.place.x, along - way * 12 - lip.x, 18, seconds)
+            source.place.y = near(source.place.y, (target === tube ? -54 : target.rim - Level96.lip) - lip.y, 15, seconds)
+        }
+        let gone = pour.gone, arrived = pour.arrived
+        pour.age += seconds
+        source.shown -= pour.gone - gone
+        target.shown += pour.arrived - arrived
+        self.pour = pour
+        if pour.arrived > 0 && pour.arrived < CGFloat(pour.amount) { splash(pour, seconds) }
+        if target === tube && spilling == 0 && target.shown > CGFloat(target.size) + 0.02 {
+            spilling = 0.001
+            shake()
+        }
+        if pour.isOver {
+            source.held -= pour.amount
+            target.held += pour.amount
+            self.pour = nil
+            if spilling == 0 && tube.held < tube.size { tell() }
+        }
+    }
+
+    /// Where the water falls: in the middle of a glass, or just beyond the lip that is above the bar.
+    private func landing(_ pour: Pour) -> CGFloat {
+        guard pour.to == Level96.tube else { return vessels[pour.to].home.x }
+        let source = vessels[pour.from], lip = source.place.x + turned(pour.way * source.wide / 2, -source.high / 2, source.tilt).x
+        return (lip + pour.way * 12).clamped(-tube.wide / 2 + 14, tube.wide / 2 - 14)
+    }
+
+    private func splash(_ pour: Pour, _ seconds: CGFloat) {
+        nextDrop -= seconds
+        guard nextDrop <= 0 else { return }
+        nextDrop = 0.035
+        let y = pour.to == Level96.tube ? -Level96.part / 2 - 6 : surface(pour.to)
+        drops.append(Drop(place: CGPoint(x: landing(pour), y: y - 2), speed: CGPoint(x: .random(in: -75...75), y: .random(in: -160 ... -70)), size: .random(in: 1.8...3.6), floor: y))
+    }
+
+    private func surface(_ index: Int) -> CGFloat { Level96.floor - vessels[index].shown * Level96.part }
+
+    /// How far a glass leans for its water to reach its lip.
+    private func lipAngle(_ glass: Vessel) -> CGFloat {
+        let water = max(0.01, glass.shown) * Level96.part * Level96.wide, all = glass.wide * glass.high
+        return atan(water > all / 2 ? 2 * (all - water) / (glass.wide * glass.wide) : glass.high * glass.high / (2 * water)) * 180 / .pi
+    }
+
+    /// From the middle of a leaning glass down to its water, which keeps its volume.
+    private func level(_ glass: Vessel) -> CGFloat {
+        let angle = glass.tilt * .pi / 180, across = glass.wide * abs(sin(angle)), along = glass.high * abs(cos(angle))
+        let water = glass.shown.clamped(0, CGFloat(glass.size)) * Level96.part * Level96.wide, all = glass.wide * glass.high
+        let corner = min(across, along), width = all / max(across, along), inCorner = corner * width / 2, deep: CGFloat
+        if water < inCorner {
+            deep = sqrt(2 * water * corner / width)
+        } else if water > all - inCorner {
+            deep = across + along - sqrt(2 * (all - water) * corner / width)
+        } else {
+            deep = corner + (water - inCorner) / width
+        }
+        return (across + along) / 2 - deep
+    }
+
+    private func turned(_ x: CGFloat, _ y: CGFloat, _ degrees: CGFloat) -> CGPoint { CGPoint(x: x, y: y).applying(.init(rotationAngle: degrees * .pi / 180)) }
+
+    // MARK: What is seen
+
+    private func lay() {
+        let front = pour?.from ?? dragged, now = CGFloat(time)
+        for (index, vessel) in vessels.enumerated() {
+            let nod = vessel.nod / Level96.nodding
+            let shaken = vessel === tube && spilling > 0 ? sin(spilling * 45) * max(0, 0.6 - spilling) * 14 : 0
+            vessel.center = CGPoint(x: vessel.place.x + shaken, y: vessel.place.y - abs(sin(nod * 2 * .pi)) * 9 * nod)
+            vessel.transform = .init(rotationAngle: vessel.tilt * .pi / 180)
+            vessel.layer.zPosition = index == front ? 1 : 0
+            vessel.outline.shape.lineWidth = 5 + 4 * vessel.taken
+            vessel.water.isHidden = vessel.shown <= 0.02
+            vessel.water.draw { vessel === tube ? water($0, now) : sea($0, vessel, now) }
+        }
+        let opened = UIBezierPath()
+        pourOut(opened, now)
+        overflow(opened)
+        holes.shape.path = opened.cgPath
+        splashes.draw { path in
+            for drop in drops { path.append(UIBezierPath(ovalIn: CGRect(x: drop.place.x - drop.size, y: drop.place.y - drop.size, width: drop.size * 2, height: drop.size * 2))) }
+        }
+    }
+
+    /// Level whatever the glass does, but for its waves.
+    private func sea(_ path: UIBezierPath, _ glass: Vessel, _ now: CGFloat) {
+        let level = level(glass)
+        path.move(to: CGPoint(x: -200, y: 200))
+        for x in stride(from: CGFloat(-200), through: 200, by: 8) { path.addLine(to: CGPoint(x: x, y: level + glass.lean * x + glass.ripple * sin(x * 0.09 + now * 11))) }
+        path.addLine(to: CGPoint(x: 200, y: 200))
+        path.close()
+        path.apply(.init(rotationAngle: -glass.tilt * .pi / 180))
+    }
+
+    /// That of the bar: its end stands straight at rest, and lies down as the bar leans, for the water to stay level.
+    private func water(_ path: UIBezierPath, _ now: CGFloat) {
+        let half = tube.wide / 2, amount = min(tube.shown, CGFloat(tube.size)) * Level96.wide
+        let left = -half + slide * (tube.wide - amount), lying = min(abs(tube.tilt) / Level96.tubeTilt, 1) * 5.6, end = end(amount, lying)
+        let heights = (0...6).map { Level96.part / 2 * (CGFloat($0) / 3 - 1) }
+        for y in heights {
+            let wave = tube.lean * y + tube.ripple * sin(y * 0.3 + now * 11) * 0.8
+            let x = amount > tube.wide - 2 ? half + 1 : max(left - 1, left + wave + (tube.tilt < 0 ? end + lying * y : amount)), p = CGPoint(x: x, y: y)
+            if path.isEmpty { path.move(to: p) } else { path.addLine(to: p) }
+        }
+        for y in heights.reversed() {
+            let x = slide > 0.01 && tube.tilt > 0 ? min(half + 1, left + amount - end - lying * y) : left - 1
+            path.addLine(to: CGPoint(x: x, y: y))
+        }
+        path.close()
+    }
+
+    /// How far the water goes from the low end, half way up the bar: near either end, it only fills a corner.
+    private func end(_ amount: CGFloat, _ lying: CGFloat) -> CGFloat {
+        let corner = lying * Level96.part / 2, rest = tube.wide - amount
+        if amount < corner { return sqrt(2 * lying * amount * Level96.part) - corner }
+        if rest < corner { return tube.wide - sqrt(2 * lying * rest * Level96.part) + corner }
+        return amount
+    }
+
+    /// From the lip of the glass, or out of the end of the bar: it opens the outline where it goes through.
+    private func pourOut(_ opened: UIBezierPath, _ now: CGFloat) {
+        guard let pour, pour.isRunning else { stream.isHidden = true; return }
+        let source = vessels[pour.from], way = pour.way, thick = Level96.part / 2, edge = Level96.edge, x = landing(pour)
+        let lip = source.place + (source === tube ? turned(way * (tube.wide / 2 - 12), 3, source.tilt) : turned(way * (source.wide / 2 - 5), -source.high / 2 + 2, source.tilt))
+        let end = pour.to == Level96.tube ? 8 : max(surface(pour.to) + 6, lip.y + 20)
+        // Its head falls first, and its tail last
+        let fallen = ((pour.age - Level96.lifting) / Level96.falling).clamped(0, 1), gone = ((pour.age - Level96.lifting - pour.seconds) / Level96.falling).clamped(0, 1)
+        if source === tube {
+            let hole = source.place + turned(way * (tube.wide / 2 + edge), 3, source.tilt)
+            opened.append(UIBezierPath(ovalIn: CGRect(x: hole.x - 9, y: hole.y - 9, width: 18, height: 18)))
+        } else if pour.to == Level96.tube && fallen > 0.8 {
+            opened.append(UIBezierPath(rect: CGRect(x: x - 9, y: -thick - edge - 5, width: 18, height: edge + 5)))
+        }
+        stream.isHidden = false
+        stream.shape.lineWidth = 9 + sin(now * 34)
+        stream.draw { path in
+            path.move(to: lip)
+            path.addQuadCurve(to: CGPoint(x: x, y: lip.y + 22), controlPoint: CGPoint(x: x, y: lip.y))
+            path.addLine(to: CGPoint(x: x, y: end))
+        }
+        stream.shape.strokeStart = gone * gone
+        stream.shape.strokeEnd = fallen * fallen
+    }
+
+    /// What is too much runs over the side of the bar, on both sides of the number.
+    private func overflow(_ opened: UIBezierPath) {
+        spill.draw { path in
+            guard spilling > 0 else { return }
+            let top = Level96.part / 2, edge = Level96.edge, count = Level96.spills.count
+            for drip in 0..<2 * count {
+                let x = Level96.spills[drip % count] + CGFloat(drip / count) * 17
+                let age = spilling - (CGFloat(drip) * 0.37).truncatingRemainder(dividingBy: 0.3) - CGFloat(drip / count) * 0.2
+                guard age > 0 else { continue }
+                let late = max(0, age - 0.11 - CGFloat(drip % 3) * 0.04), head = top + 700 * age * age, tail = top + 700 * late * late, wide = 6 + CGFloat(drip % 3) * 2
+                if tail < top + edge { opened.append(UIBezierPath(rect: CGRect(x: x - 9, y: top, width: 18, height: min(head - top, edge + 5)))) }
+                if tail < H - barY { path.append(UIBezierPath(roundedRect: CGRect(x: x - wide / 2, y: tail - wide / 2, width: wide, height: head - tail + wide), cornerRadius: wide / 2)) }
+            }
         }
     }
 }

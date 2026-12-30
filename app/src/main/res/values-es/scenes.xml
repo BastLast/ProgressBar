@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene27">La parte trasera de un teléfono, con sus cámaras; el número se ve a través, al revés</string>
+    <string name="scene30">Un avión espera al principio de una pista que es la barra; del teléfono salen ondas</string>
+    <string name="scene30_air">Un avión da vueltas sobre una pista que es la barra, sin aterrizar</string>
     <string name="scene37">Una barra gruesa con un hueco; el botón de abajo es del tamaño del hueco</string>
     <string name="scene38">Una puerta cerrada; alguien llama tres veces</string>
     <string name="scene39">Una cinta métrica en su carcasa, con un botón encima</string>
@@ -12,7 +15,7 @@
     <string name="scene45">Siete teclas de piano; una ola las recorre de izquierda a derecha</string>
     <string name="scene46">El número tiene los ojos medio cerrados, sobre una cuna que se mece despacio</string>
     <string name="scene47">La barra está hecha de cinco casillas: las tres del medio están llenas, las dos de los extremos están vacías</string>
-    <string name="scene48">Una capa lo cubre todo; una esquina rascada deja ver el extremo de una barra</string>
+    <string name="scene48">Una capa para rascar lo cubre todo; una esquina rascada deja ver el extremo de una barra vacía, abierta por arriba</string>
     <string name="scene49">Un candado, y un campo donde escribir una contraseña</string>
     <string name="scene50">Un reloj de arena con toda la arena abajo</string>
     <string name="scene51">No hay barra, solo dos puntos donde debería empezar y acabar; el primero late</string>
@@ -50,14 +53,16 @@
     <string name="scene86">Una hucha con forma de cerdito bajo la barra, con una moneda asomando por la ranura del lomo</string>
     <string name="scene87">Una barra llena, muy fina, que se hincha de vez en cuando</string>
     <string name="scene88">Un contador que llega hasta un millón, y un botón: más 8. El 8 se inclina de vez en cuando</string>
-    <string name="scene89">Una caja fuerte con su dial; una flecha indica hacia dónde girar</string>
+    <string name="scene89">Una caja fuerte; su dial parece un volante, y tres cerrojos sujetan la puerta</string>
     <string name="scene90">Una canica en un carril sin extremos; una pared la separa de un agujero, a su derecha</string>
     <string name="scene91">Un cordón atado con un lazo</string>
     <string name="scene92">La barra se llena a ritmo constante, y luego pasa detrás de una pared que oculta su segunda mitad</string>
     <string name="scene93">Nueve puntos en una pantalla no del todo limpia</string>
-    <string name="scene94">Una habitación iluminada con un interruptor, y una estrella de plástico pálido en la pared</string>
+    <string name="scene94">Una barra de plástico pálido y una lámpara con cadenita que se desliza por un riel encima</string>
+    <string name="scene94_on">Lámpara encendida, al %d %% del riel</string>
+    <string name="scene94_off">Lámpara apagada, brilla el %d %% de la barra</string>
     <string name="scene95">Un tubo de pasta de dientes lleno, tumbado, con su tapón puesto</string>
-    <string name="scene96">Un vaso lleno de cinco partes, un vaso vacío de tres, y una barra de dos</string>
+    <string name="scene96">Una barra de cinco partes, un vaso de cinco y un vaso de tres</string>
     <string name="scene97">Un gato dormido sobre la barra</string>
     <string name="scene98">Un botón ya pulsado, atascado en su hueco</string>
     <string name="scene99">99 por ciento, y una rueda que gira sin parar</string>

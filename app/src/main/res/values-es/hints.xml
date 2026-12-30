@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The two clues of the levels born after the 36th: where to look, then what to do -->
+<!-- The two clues of the levels born after the 36th, and of the 27th and the 30th made anew: where to look, then what to do -->
 <resources>
+    <string-array name="hints_27">
+        <item>Es la parte trasera de un teléfono. La pantalla está al otro lado.</item>
+        <item>Dale la vuelta al teléfono, con la pantalla hacia abajo. No hace falta una mesa.</item>
+    </string-array>
+    <string-array name="hints_30">
+        <item>El avión está bloqueado por culpa del teléfono.</item>
+        <item>Activa el modo avión, o desactívalo si ya lo estaba. Después puedes dejarlo como antes.</item>
+    </string-array>
     <string-array name="hints_37">
         <item>A esta barra le falta algo.</item>
         <item>Arrastra el botón hasta el hueco.</item>
@@ -114,8 +122,8 @@
         <item>Toca la casilla que late.</item>
     </string-array>
     <string-array name="hints_48">
-        <item>Hay algo ahí debajo.</item>
-        <item>Rasca con el dedo, de un extremo al otro.</item>
+        <item>Fíjate en dónde caen las migas.</item>
+        <item>Rasca por encima de la barra, para que caigan dentro.</item>
     </string-array>
     <string-array name="hints_49">
         <item>No es muy segura, que digamos.</item>
@@ -218,8 +226,8 @@
         <item>Tumba el 8 de lado y luego pulsa.</item>
     </string-array>
     <string-array name="hints_89">
-        <item>Escucha con las manos.</item>
-        <item>Gira el teléfono como un volante. Cuando haga clic, cambia de sentido.</item>
+        <item>Siente con las manos.</item>
+        <item>Gira el teléfono despacio, como un volante, y detente donde más vibre.</item>
     </string-array>
     <string-array name="hints_90">
         <item>Por este lado no se pasa. ¿Y por el otro?</item>
@@ -234,16 +242,16 @@
         <item>Inclina el teléfono: aparece la huella del dedo. Síguela de un solo trazo.</item>
     </string-array>
     <string-array name="hints_94">
-        <item>La luz no lo muestra todo.</item>
-        <item>Apágala y toca lo que brilla.</item>
+        <item>Esta barra guarda la luz que recibe.</item>
+        <item>Pasa la lámpara por toda la barra y luego apágala.</item>
     </string-array>
     <string-array name="hints_95">
         <item>¿No sale nada? Mira el otro extremo.</item>
         <item>Quita el tapón y aprieta desde el fondo del tubo hasta la boca.</item>
     </string-array>
     <string-array name="hints_96">
-        <item>Lo que queda importa más que lo que viertes.</item>
-        <item>Llena el vaso pequeño. Lo que queda en el grande va a la barra.</item>
+        <item>La barra también se puede verter.</item>
+        <item>Vacía la barra en el vaso grande, complétalo con el pequeño y vuelve a verter el grande en la barra.</item>
     </string-array>
     <string-array name="hints_98">
         <item>Ya está pulsado.</item>

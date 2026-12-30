@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene27">The back of a phone, with its cameras; the number shows through, back to front</string>
+    <string name="scene30">A plane waits at the start of a runway that is the bar; waves spread from the phone</string>
+    <string name="scene30_air">A plane goes round and round above a runway that is the bar, without landing</string>
     <string name="scene37">A thick bar with a hole in it; the button below is as large as the hole</string>
     <string name="scene38">A closed door; someone knocks three times</string>
     <string name="scene39">A measuring tape in its case, with a button on top</string>
@@ -12,7 +15,7 @@
     <string name="scene45">Seven piano keys; a wave goes through them from left to right</string>
     <string name="scene46">The number has sleepy eyes, above a cradle that rocks slowly</string>
     <string name="scene47">The bar is in five squares: the three in the middle are full, the two at the ends are empty</string>
-    <string name="scene48">A layer of paint to scratch covers everything; a scratched corner shows the end of a bar</string>
+    <string name="scene48">A layer to scratch covers everything; a scratched corner shows the end of an empty bar, open at the top</string>
     <string name="scene49">A padlock, and a field where to write a password</string>
     <string name="scene50">An hourglass with all its sand at the bottom</string>
     <string name="scene51">No bar, only two dots where it should start and end; the first one is beating</string>
@@ -50,14 +53,16 @@
     <string name="scene86">A piggy bank standing under the bar, a coin half out of the slot on its back</string>
     <string name="scene87">A full bar, very thin, that swells now and then</string>
     <string name="scene88">A counter that goes up to a million, and a button: plus 8. The 8 leans now and then</string>
-    <string name="scene89">A safe with a dial; an arrow shows which way to turn</string>
+    <string name="scene89">A safe; its dial looks like a steering wheel, and three bolts hold the door</string>
     <string name="scene90">A ball in a slide without ends; a wall stands between it and a hole on its right</string>
     <string name="scene91">A lace tied in a bow</string>
     <string name="scene92">The bar fills at a steady pace, then goes behind a wall that hides its second half</string>
     <string name="scene93">Nine dots on a screen that is not quite clean</string>
-    <string name="scene94">A bright room with a light switch, and a pale plastic star on the wall</string>
+    <string name="scene94">A bar of pale plastic, and a lamp with a chain that slides along a rail above it</string>
+    <string name="scene94_on">Lamp on, at %d%% of the rail</string>
+    <string name="scene94_off">Lamp off, %d%% of the bar glows</string>
     <string name="scene95">A full tube of toothpaste lying down, its cap on</string>
-    <string name="scene96">A full glass of five parts, an empty glass of three, and a bar of two</string>
+    <string name="scene96">A bar of five parts, a glass of five and a glass of three</string>
     <string name="scene97">A cat sleeping on the bar</string>
     <string name="scene98">A button already pressed, stuck in its housing</string>
     <string name="scene99">99 percent, and a wheel that keeps turning</string>

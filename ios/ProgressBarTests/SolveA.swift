@@ -9,7 +9,7 @@ extension SolveTests {
         case 40: for _ in 0..<6 { press("bottom"); wait(0.2) }
         case 45: wait(1); drag([middle("note0"), middle("note6")], in: 0.4); wait(0.1)
         case 47: for piece in [0, 2, 3] { press("piece\(piece)"); wait(0.2) }; wait(0.5)
-        case 48: drag([at(l.barLeft + 6, l.barY), at(l.barLeft + l.barWidth - 6, l.barY)], in: 1); wait(0.6)
+        case 48: scratch(stride(from: l.barY - 30, to: 24, by: -26)); wait(3)
         case 51: drag([middle("dot0"), middle("dot1")], in: 0.6); wait(0.6)
         case 57:
             // Slowly, in small steps, with a rest halfway
@@ -38,6 +38,31 @@ extension SolveTests {
         return true
     }
 
+    /// From one end of the bar to the other, at these heights.
+    private func scratch(_ heights: StrideTo<CGFloat>) {
+        for y in heights { drag([at(level.barLeft + 10, y), at(level.barLeft + level.barWidth - 10, y)], in: 0.5) }
+    }
+
+    /// What is lost beside the bar never makes the level impossible, and a stroke gives what it has only once.
+    func testTheCoatIsAlwaysEnough() {
+        for size in [CGSize(width: 667, height: 375), CGSize(width: 1180, height: 820)] {
+            open(48, size: size)
+            let y = level.barY - 90
+            scratch(stride(from: y, to: y + 1, by: 26))
+            wait(3)
+            let once = level.filled
+            XCTAssertTrue((10...50).contains(once), "\(once) %")
+            scratch(stride(from: y, to: y + 1, by: 26))
+            wait(3)
+            XCTAssertEqual(level.filled, once, accuracy: 0.5)
+            scratch(stride(from: level.barY, to: level.H - 15, by: 26))
+            XCTAssertFalse(isWon)
+            scratch(stride(from: level.barY - 30, to: 24, by: -26))
+            wait(3)
+            XCTAssertTrue(isWon, "\(level.filled) %")
+        }
+    }
+
     private func pullTape() { let hook = middle("hook"); drag([hook, at(level.barLeft + level.barWidth + 10, hook.y)]) }
 
     var mistakesA: [Int: () -> Void] {
@@ -46,7 +71,7 @@ extension SolveTests {
             40: { for _ in 0..<15 { self.press("top"); self.wait(0.3) } },
             45: { for turn in 0..<28 { self.press("note\(turn % 7)"); self.wait(0.13) } },
             47: { self.press("piece0"); self.press("piece4"); self.wait(1) },
-            48: { let y = self.level.barY / 2; for _ in 0..<3 { self.drag([self.at(60, y), self.at(self.level.W - 60, y)]) }; self.wait(1) },
+            48: { self.scratch(stride(from: self.level.barY, to: self.level.H - 15, by: 26)); self.wait(3); XCTAssertLessThan(self.level.filled, 3) },
             51: {
                 let a = self.middle("dot0"), b = self.middle("dot1")
                 self.tap(a); self.wait(0.5); self.tap(b); self.wait(0.5)

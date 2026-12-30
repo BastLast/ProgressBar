@@ -217,7 +217,7 @@ class Level: Screen {
             curtain.frame = whole
             clipsToBounds = false
             UIView.animate(withDuration: 0.26, delay: 0, options: .curveEaseOut, animations: {
-                self.curtain.frame = CGRect(x: self.barLeft, y: self.barY, width: self.barWidth, height: 0)
+                self.curtain.frame = CGRect(x: self.barLeft, y: self.bar.center.y, width: self.barWidth, height: 0)
             }, completion: { _ in
                 guard !self.isWon else { return }
                 self.curtain.isHidden = true

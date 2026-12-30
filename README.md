@@ -27,7 +27,7 @@
 
 Press, of course. But also shake, tilt, turn over, plug in, knock… or do nothing at all. Nobody tells you how.
 
-- **100 levels**, each with an idea of its own, and hints that judge you a little
+- **100 levels**, each with an idea of its own, and hints when you are stuck
 - A **speedrun** of them all once the game is finished, with a world ranking
 - 14 languages, three looks, sounds made for the game
 - No account, no ad network, no permission to grant. Nothing is sent unless you turn on Google Play Games or Game Center
@@ -72,18 +72,18 @@ On its very first launch, Android covers the game with a “Full screen” bubbl
 
 For the iPhone game, open `ios/ProgressBar.xcodeproj` in Xcode.
 
-Every push runs all of it on GitHub ([CI](.github/workflows/ci.yml)): the 231 tests of Android on four emulators, the levels with sensors, the tests of the iPhone, the texts, the listings, and the builds players get.
+Every push runs all of it on GitHub ([CI](.github/workflows/ci.yml)): the 234 tests of Android on four emulators, the levels with sensors, the tests of the iPhone, the texts, the listings, and the builds players get.
 
 ## Release
 
-1. The version: `versionCode` and `versionName` in `app/build.gradle`, or `CURRENT_PROJECT_VERSION` in the Xcode project.
-2. What is new: `CHANGELOG.md`, and `store/*/nouveautes.txt` for Google Play. `python3 scripts/release.py check` tells what is missing.
+1. The version, the same for both games: `versionName` in `app/build.gradle` and `MARKETING_VERSION` in the Xcode project. Each has its own build number, `versionCode` and `CURRENT_PROJECT_VERSION`, which goes up every time.
+2. What is new: `CHANGELOG.md`, which TestFlight and GitHub show, and `store/*/nouveautes.txt` for Google Play. `python3 scripts/release.py check` tells what is missing.
 3. Merge into `master`. Once the CI is green, the version that has no tag yet waits for an approval on GitHub, then goes to its store, and gets its tag and [its release](https://github.com/BastLast/ProgressBar/releases) ([how](.github/workflows/release.yml)).
 
 | New | Goes to | Tag |
 |---|---|---|
 | Android version | Google Play, for everyone | `v2.4.0` |
-| iPhone version or build | TestFlight; the App Store is then up to App Store Connect | `ios-v1.0.0-12` |
+| iPhone version or build | TestFlight; the App Store is then up to App Store Connect | `ios-v2.4.0-12` |
 
 No tag is made by hand. A push without a new version sends nothing. Started by hand, the workflow builds, signs and asks both stores whether they would let it in, without sending.
 

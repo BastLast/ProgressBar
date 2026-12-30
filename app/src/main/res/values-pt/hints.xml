@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The two clues of the levels born after the 36th: where to look, then what to do -->
+<!-- The two clues of the levels born after the 36th, and of the 27th and the 30th made anew: where to look, then what to do -->
 <resources>
+    <string-array name="hints_27">
+        <item>Esta é a parte de trás de um celular. A tela fica do outro lado.</item>
+        <item>Vire o celular, com a tela para baixo. Não precisa de mesa.</item>
+    </string-array>
+    <string-array name="hints_30">
+        <item>O avião está preso por causa do celular.</item>
+        <item>Ative o modo avião, ou desative se já estava ativado. Depois você pode deixar como antes.</item>
+    </string-array>
     <string-array name="hints_37">
         <item>Falta alguma coisa nesta barra.</item>
         <item>Arraste o botão até o buraco.</item>
@@ -114,8 +122,8 @@
         <item>Toque na casa que está pulsando.</item>
     </string-array>
     <string-array name="hints_48">
-        <item>Tem alguma coisa aí embaixo.</item>
-        <item>Raspe com o dedo, de uma ponta à outra.</item>
+        <item>Veja onde caem as migalhas.</item>
+        <item>Raspe acima da barra, para que elas caiam dentro.</item>
     </string-array>
     <string-array name="hints_49">
         <item>Não é muito forte, hein.</item>
@@ -218,8 +226,8 @@
         <item>Deite o 8 de lado e depois aperte.</item>
     </string-array>
     <string-array name="hints_89">
-        <item>Escute com as mãos.</item>
-        <item>Gire o celular como um volante. No clique, mude de sentido.</item>
+        <item>Sinta com as mãos.</item>
+        <item>Gire o celular devagar, como um volante, e pare onde ele vibrar mais.</item>
     </string-array>
     <string-array name="hints_90">
         <item>Por aqui não passa. E pelo outro lado?</item>
@@ -234,16 +242,16 @@
         <item>Incline o celular: a marca de dedo aparece. Siga-a em um só traço.</item>
     </string-array>
     <string-array name="hints_94">
-        <item>A luz não mostra tudo.</item>
-        <item>Apague-a e toque no que brilha.</item>
+        <item>Esta barra guarda a luz que recebe.</item>
+        <item>Passe a lâmpada por toda a barra e depois apague-a.</item>
     </string-array>
     <string-array name="hints_95">
         <item>Não sai nada? Olhe a outra ponta.</item>
         <item>Tire a tampa e aperte desde o fundo do tubo até a abertura.</item>
     </string-array>
     <string-array name="hints_96">
-        <item>O que sobra importa mais do que o que você despeja.</item>
-        <item>Encha o copo pequeno. O que sobra no grande vai para a barra.</item>
+        <item>A barra também pode ser despejada.</item>
+        <item>Esvazie a barra no copo grande, complete com o pequeno e despeje o grande de volta na barra.</item>
     </string-array>
     <string-array name="hints_98">
         <item>Ele já está apertado.</item>

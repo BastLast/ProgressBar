@@ -126,12 +126,32 @@ class LevelsCTest : Player() {
         }
     }
 
-    @Test fun level48() = play(48) { drag(-reach to 0f, reach to 0f, during = 500) }
+    /** From one end of the bar to the other, at that height. */
+    private fun Activity.scratch(vararg heights: Float) = heights.forEach { drag(10 - reach to it, reach - 10 to it, during = 500) }
 
-    @Test fun level48_scratchingElsewhere() = mistake(48, highest = 20) {
-        drag(-200f to -90f, 200f to -90f)
-        drag(-200f to 90f, 200f to 90f)
-        rest(300)
+    @Test fun level48() = play(48) { scratch(-135f, -108f, -81f, -54f, -30f) }
+
+    @Test fun level48_onceAllTheRestIsScratched() = play(48) {
+        scratch(0f, 30f, 60f, 90f, 120f, 150f, 180f)
+        // What fell beside the bar is no loss for it
+        scratch(-30f, -54f, -81f, -108f, -135f)
+    }
+
+    @Test fun level48_scratchingTheBarAndUnderIt() = mistake(48, highest = 3) {
+        scratch(0f, 30f, 60f, 90f, 120f, 150f, 180f)
+        rest(1500)
+    }
+
+    @Test fun level48_aSingleStroke() = mistake(48, highest = 50) {
+        scratch(-100f)
+        waitUntil(5) { filled() > 20 }
+        rest(1500)
+        val once = filled()
+        assertTrue("filled $once", once > 20)
+        // Nothing is left to fall from there
+        scratch(-100f)
+        rest(1500)
+        assertEquals(once.toFloat(), filled().toFloat(), 2f)
     }
 
     private fun Activity.write(text: String) {

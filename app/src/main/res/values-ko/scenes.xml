@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene27">카메라가 달린 휴대폰의 뒷면, 숫자가 뒤집혀 비쳐 보임</string>
+    <string name="scene30">활주로가 된 막대 끝에서 비행기가 기다리고, 휴대폰에서 전파가 퍼져 나감</string>
+    <string name="scene30_air">활주로가 된 막대 위를 비행기가 착륙하지 못하고 계속 돌고 있음</string>
     <string name="scene37">구멍이 난 두꺼운 막대. 아래 버튼은 구멍과 크기가 같음</string>
     <string name="scene38">닫힌 문. 누군가 세 번 노크함</string>
     <string name="scene39">케이스에 든 줄자. 위에 버튼이 있음</string>
@@ -12,7 +15,7 @@
     <string name="scene45">피아노 건반 일곱 개. 물결이 왼쪽에서 오른쪽으로 지나감</string>
     <string name="scene46">졸린 눈을 한 숫자와 천천히 흔들리는 요람</string>
     <string name="scene47">막대가 다섯 칸으로 되어 있음. 가운데 세 칸은 차 있고 양 끝 두 칸은 비어 있음</string>
-    <string name="scene48">막이 전체를 덮고 있고, 긁힌 모서리로 막대 끝이 보임</string>
+    <string name="scene48">긁어낼 수 있는 막이 전체를 덮고 있고, 긁힌 모서리로 위가 열린 빈 막대의 끝이 보임</string>
     <string name="scene49">자물쇠와 비밀번호 입력란</string>
     <string name="scene50">모래가 모두 아래에 있는 모래시계</string>
     <string name="scene51">막대는 없고, 시작과 끝이 있어야 할 곳에 점 두 개만 있음. 첫 번째 점이 뛰고 있음</string>
@@ -50,14 +53,16 @@
     <string name="scene86">바 아래에 서 있는 돼지 저금통, 등의 구멍으로 동전이 반쯤 나와 있음</string>
     <string name="scene87">가득 찬 아주 가는 막대. 가끔 부풀어 오름</string>
     <string name="scene88">백만까지 올라가는 계수기와 더하기 8 버튼. 8이 가끔 기울어짐</string>
-    <string name="scene89">다이얼이 달린 금고. 화살표가 돌리는 방향을 알려 줌</string>
+    <string name="scene89">금고. 다이얼은 운전대처럼 생겼고, 빗장 세 개가 문을 잠그고 있음</string>
     <string name="scene90">끝이 없는 홈에 놓인 구슬. 오른쪽에 있는 구멍과의 사이를 벽이 막고 있음</string>
     <string name="scene91">리본으로 묶인 신발 끈</string>
     <string name="scene92">막대가 일정한 속도로 차오르다가, 뒤쪽 절반을 가리는 벽 뒤로 들어감</string>
     <string name="scene93">그다지 깨끗하지 않은 화면 위의 점 아홉 개</string>
-    <string name="scene94">전등 스위치가 있는 밝은 방과 벽에 붙은 옅은 색 플라스틱 별</string>
+    <string name="scene94">옅은 색 플라스틱 막대와, 그 위 레일을 따라 움직이는 줄 달린 램프</string>
+    <string name="scene94_on">램프 켜짐, 레일의 %d%% 위치</string>
+    <string name="scene94_off">램프 꺼짐, 막대의 %d%%가 빛남</string>
     <string name="scene95">뚜껑이 닫힌 채로 누워 있는 가득 찬 치약</string>
-    <string name="scene96">다섯 칸짜리 가득 찬 컵, 세 칸짜리 빈 컵, 두 칸짜리 막대</string>
+    <string name="scene96">다섯 칸짜리 막대, 다섯 칸짜리 컵, 세 칸짜리 컵</string>
     <string name="scene97">막대 위에서 자는 고양이</string>
     <string name="scene98">이미 눌린 채 틀에 끼인 버튼</string>
     <string name="scene99">99퍼센트와 계속 돌아가는 바퀴</string>

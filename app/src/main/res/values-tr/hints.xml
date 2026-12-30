@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The two clues of the levels born after the 36th: where to look, then what to do -->
+<!-- The two clues of the levels born after the 36th, and of the 27th and the 30th made anew: where to look, then what to do -->
 <resources>
+    <string-array name="hints_27">
+        <item>Bu, bir telefonun arkası. Ekranı öbür tarafta.</item>
+        <item>Telefonu ekranı aşağı bakacak şekilde çevir. Masa gerekmez.</item>
+    </string-array>
+    <string-array name="hints_30">
+        <item>Uçak telefon yüzünden takılıp kaldı.</item>
+        <item>Uçak modunu aç, zaten açıksa kapat. Sonra eski haline getirebilirsin.</item>
+    </string-array>
     <string-array name="hints_37">
         <item>Bu çubukta bir şey eksik.</item>
         <item>Düğmeyi boşluğa sürükle.</item>
@@ -114,8 +122,8 @@
         <item>Atan kareye dokun.</item>
     </string-array>
     <string-array name="hints_48">
-        <item>Altında bir şey var.</item>
-        <item>Parmağınla kazı, bir uçtan öbür uca.</item>
+        <item>Kırıntıların nereye düştüğüne bak.</item>
+        <item>Çubuğun üstündeki yeri kazı ki içine düşsünler.</item>
     </string-array>
     <string-array name="hints_49">
         <item>Pek güçlü değil bu.</item>
@@ -218,8 +226,8 @@
         <item>8’i yan yatır, sonra bas.</item>
     </string-array>
     <string-array name="hints_89">
-        <item>Ellerinle dinle.</item>
-        <item>Telefonu direksiyon gibi çevir. Tık edince yön değiştir.</item>
+        <item>Ellerinle hisset.</item>
+        <item>Telefonu direksiyon gibi yavaşça çevir ve en çok titrediği yerde dur.</item>
     </string-array>
     <string-array name="hints_90">
         <item>Buradan geçilmiyor. Ya öbür taraftan?</item>
@@ -234,16 +242,16 @@
         <item>Telefonu eğ: parmak izi belirir. Tek çizgide takip et.</item>
     </string-array>
     <string-array name="hints_94">
-        <item>Işık her şeyi göstermez.</item>
-        <item>Işığı kapat, sonra parlayana dokun.</item>
+        <item>Bu çubuk aldığı ışığı saklar.</item>
+        <item>Lambayı çubuğun tamamında gezdir, sonra söndür.</item>
     </string-array>
     <string-array name="hints_95">
         <item>Hiçbir şey çıkmıyor mu? Öbür uca bak.</item>
         <item>Kapağı çıkar, sonra tüpü en dibinden ağzına kadar sık.</item>
     </string-array>
     <string-array name="hints_96">
-        <item>Kalan, döktüğünden daha önemli.</item>
-        <item>Küçük bardağı doldur. Büyükte kalan çubuğa gider.</item>
+        <item>Çubuk da boşaltılabilir.</item>
+        <item>Çubuğu büyük bardağa boşalt, küçük bardakla tamamla, sonra büyüğü yeniden çubuğa dök.</item>
     </string-array>
     <string-array name="hints_98">
         <item>Zaten basılı.</item>

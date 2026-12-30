@@ -9,6 +9,70 @@ extension SolveTests {
         return held(-sin(turn) * 0.9, cos(turn) * 0.9, 0.43)
     }
 
+    /// A hand that knows nothing: it turns from side to side, trembling, stops where it feels the notch, and comes
+    /// back more slowly when it went past it.
+    private func crack(isFlat: Bool = false, at speed: Double, trembling: Double = 1, from start: Double = 0, for seconds: Double = 60) {
+        let level = self.level as! Level89
+        var x = start, before = start, way = 1.0, pace = speed, time = 0.0, stopped = 0.0, bolts = 0
+        while time < seconds && !isWon {
+            time += 1.0 / 60
+            if time > 1.0 {
+                if level.lock.drawn > bolts { bolts = level.lock.drawn; pace = speed; way = -way }
+                if level.lock.isOn {
+                    stopped = 0.35
+                } else if stopped > 0 {
+                    stopped -= 1.0 / 60
+                    if stopped <= 0 { way = -way; pace = max(4, pace * 0.6) }
+                } else {
+                    x += way * pace / 60
+                    if (x - start) * way > 24 { way = -way }
+                }
+            }
+            let hand = x + (sin(time * 38) * 0.4 + sin(time * 4) * 0.6) * trembling + .random(in: -0.3...0.3)
+            var now = isFlat ? held(0, 0, 1) : wheel(hand)
+            now.spin = isFlat ? -(hand - before) * 60 * .pi / 180 : 0
+            before = hand
+            wait(1.0 / 60) { _ in now }
+        }
+    }
+
+    func testAnyHandOpensTheSafe() {
+        for (speed, trembling, start) in [(8, 0, 0), (20, 1, 0), (60, 1, 0), (20, 2.5, 0), (20, 1, 35), (20, 1, -90), (20, 1, 180)] as [(Double, Double, Double)] {
+            for isFlat in [false, true] {
+                open(89)
+                crack(isFlat: isFlat, at: speed, trembling: trembling, from: start)
+                XCTAssertTrue(isWon, "\(speed) degrees a second, trembling \(trembling), from \(start), flat: \(isFlat)")
+            }
+        }
+    }
+
+    func testGoingPastTheNotchCostsNothing() {
+        open(89)
+        let lock = (level as! Level89).lock, notch = lock.notches[0]
+        wait(1) { _ in self.wheel(0) }
+        wait(0.25) { _ in self.wheel(notch) }
+        wait(1) { _ in self.wheel(notch * 2.2) }
+        XCTAssertEqual((level as! Level89).lock.drawn, 0)
+        XCTAssertFalse(level.filled > 33)
+        wait(1.2) { _ in self.wheel(notch) }
+        XCTAssertEqual((level as! Level89).lock.drawn, 1)
+        XCTAssertGreaterThanOrEqual(level.filled, 33)
+    }
+
+    /// Who now lies on a sofa has the notches at hand again; and lying the phone down on the way changes nothing.
+    func testTheSafeFollowsWhoSettlesElsewhere() {
+        open(89)
+        wait(1) { _ in self.wheel(0) }
+        wait(1) { t in self.wheel(t * 90) }
+        wait(4) { _ in self.wheel(90) }
+        XCTAssertEqual((level as! Level89).lock.middle, 90, accuracy: 1)
+        wait(2) { _ in self.held(0, 0, 1) }
+        wait(1) { _ in self.wheel(90) }
+        XCTAssertEqual((level as! Level89).lock.middle, 90, accuracy: 1)
+        crack(at: 20, from: 90)
+        XCTAssertTrue(isWon)
+    }
+
     func solveC(_ birth: Int) -> Bool {
         let l = level, W = l.W, H = l.H
         switch birth {
@@ -60,17 +124,7 @@ extension SolveTests {
         case 87:
             let y = W > 800 ? l.whole.maxY - 30 : l.whole.minY + 30
             drag([at(W / 2, l.barY), at(W / 2 + 10, y)], in: 0.5)
-        case 89:
-            hold = W > 800 ? held(0, 0, 1) : wheel(0)
-            wait(0.6)
-            wait(6) { t in
-                let turn = t * .pi / 2
-                guard W > 800 else { return self.wheel(sin(turn) * 70) }
-                var now = self.hold
-                now.spin = -70 * .pi / 180 * .pi / 2 * cos(turn)
-                return now
-            }
-            wait(1)
+        case 89: crack(isFlat: W > 800, at: 20)
         case 92:
             let level = l as! Level92
             press("key")
@@ -110,10 +164,13 @@ extension SolveTests {
             },
             89: {
                 self.hold = self.wheel(0)
-                self.wait(0.6)
-                self.wait(8) { t in self.wheel(abs(sin(t)) * 60) }
-                let p = self.middle("bar"), y = self.level.below
-                for _ in 0..<4 { self.drag([self.at(p.x, y - 80), self.at(p.x + 80, y), self.at(p.x, y + 80), self.at(p.x - 80, y)], in: 0.5) }
+                self.wait(6) { t in self.wheel(sin(t * 5) * 0.8) }
+                XCTAssertEqual(self.level.filled, 0, "held still")
+                // From side to side without a stop, then round and round
+                self.wait(14) { t in self.wheel(asin(sin(t)) * 2 / .pi * 25) }
+                self.wait(14) { t in self.wheel(t * 40) }
+                let y = self.level.barY + 126
+                for _ in 0..<4 { self.drag([self.at(self.level.W / 2, y - 60), self.at(self.level.W / 2 + 60, y), self.at(self.level.W / 2, y + 60), self.at(self.level.W / 2 - 60, y)], in: 0.5) }
             },
             92: { for _ in 0..<6 { self.wait(2.6); self.press("key") } }
         ]

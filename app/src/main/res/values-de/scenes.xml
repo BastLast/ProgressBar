@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene27">Die Rückseite eines Handys mit seinen Kameras; die Zahl scheint spiegelverkehrt durch</string>
+    <string name="scene30">Ein Flugzeug wartet am Anfang einer Startbahn, die der Balken ist; vom Handy gehen Wellen aus</string>
+    <string name="scene30_air">Ein Flugzeug kreist über einer Landebahn, die der Balken ist, ohne zu landen</string>
     <string name="scene37">Ein dicker Balken mit einer Lücke; der Knopf darunter ist so groß wie die Lücke</string>
     <string name="scene38">Eine geschlossene Tür; jemand klopft dreimal</string>
     <string name="scene39">Ein Maßband in seinem Gehäuse, mit einem Knopf obendrauf</string>
@@ -12,7 +15,7 @@
     <string name="scene45">Sieben Klaviertasten; eine Welle läuft von links nach rechts hindurch</string>
     <string name="scene46">Die Zahl hat müde Augen, darunter schaukelt langsam eine Wiege</string>
     <string name="scene47">Der Balken besteht aus fünf Feldern: Die drei mittleren sind voll, die zwei äußeren leer</string>
-    <string name="scene48">Eine Schicht bedeckt alles; eine freigekratzte Ecke zeigt das Ende eines Balkens</string>
+    <string name="scene48">Eine Schicht zum Rubbeln bedeckt alles; eine freigekratzte Ecke zeigt das Ende eines leeren, oben offenen Balkens</string>
     <string name="scene49">Ein Vorhängeschloss und ein Feld für ein Passwort</string>
     <string name="scene50">Eine Sanduhr, deren Sand ganz unten liegt</string>
     <string name="scene51">Kein Balken, nur zwei Punkte, wo er anfangen und enden sollte; der erste pulsiert</string>
@@ -50,14 +53,16 @@
     <string name="scene86">Ein Sparschwein unter dem Balken, eine Münze ragt halb aus dem Schlitz auf seinem Rücken</string>
     <string name="scene87">Ein voller, ganz dünner Balken, der ab und zu anschwillt</string>
     <string name="scene88">Ein Zähler, der bis zu einer Million geht, und ein Knopf: plus 8. Die 8 neigt sich ab und zu</string>
-    <string name="scene89">Ein Tresor mit Drehscheibe; ein Pfeil zeigt die Drehrichtung</string>
+    <string name="scene89">Ein Tresor; seine Drehscheibe sieht aus wie ein Lenkrad, drei Riegel halten die Tür</string>
     <string name="scene90">Eine Murmel in einer Rinne ohne Enden; eine Wand trennt sie von einem Loch rechts von ihr</string>
     <string name="scene91">Ein zur Schleife gebundener Schnürsenkel</string>
     <string name="scene92">Der Balken füllt sich gleichmäßig und verschwindet dann hinter einer Wand, die seine zweite Hälfte verdeckt</string>
     <string name="scene93">Neun Punkte auf einem nicht ganz sauberen Bildschirm</string>
-    <string name="scene94">Ein heller Raum mit einem Lichtschalter und ein blasser Plastikstern an der Wand</string>
+    <string name="scene94">Ein Balken aus blassem Plastik und eine Lampe mit Kette, die auf einer Schiene darüber gleitet</string>
+    <string name="scene94_on">Lampe an, bei %d %% der Schiene</string>
+    <string name="scene94_off">Lampe aus, %d %% des Balkens leuchten</string>
     <string name="scene95">Eine volle Zahnpastatube, liegend, mit Deckel</string>
-    <string name="scene96">Ein volles Glas mit fünf Teilen, ein leeres mit drei und ein Balken mit zwei</string>
+    <string name="scene96">Ein Balken mit fünf Teilen, ein Glas mit fünf und ein Glas mit drei</string>
     <string name="scene97">Eine Katze schläft auf dem Balken</string>
     <string name="scene98">Ein schon gedrückter Knopf, der in seiner Fassung klemmt</string>
     <string name="scene99">99 Prozent und ein Rad, das sich endlos dreht</string>

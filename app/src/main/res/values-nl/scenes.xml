@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene27">De achterkant van een telefoon, met zijn camera\'s; het getal schijnt er in spiegelbeeld doorheen</string>
+    <string name="scene30">Een vliegtuig wacht aan het begin van een startbaan, die de balk is; de telefoon zendt golven uit</string>
+    <string name="scene30_air">Een vliegtuig cirkelt boven een landingsbaan, die de balk is, zonder te landen</string>
     <string name="scene37">Een dikke balk met een gat; de knop eronder is even groot als het gat</string>
     <string name="scene38">Een gesloten deur; iemand klopt drie keer</string>
     <string name="scene39">Een rolmaat in zijn behuizing, met een knop erop</string>
@@ -12,7 +15,7 @@
     <string name="scene45">Zeven pianotoetsen; een golf gaat er van links naar rechts doorheen</string>
     <string name="scene46">Het getal heeft slaperige ogen, boven een wieg die langzaam schommelt</string>
     <string name="scene47">De balk bestaat uit vijf vakjes: de drie in het midden zijn vol, de twee aan de uiteinden zijn leeg</string>
-    <string name="scene48">Een laag bedekt alles; een weggekraste hoek toont het uiteinde van een balk</string>
+    <string name="scene48">Een kraslaag bedekt alles; een weggekraste hoek toont het uiteinde van een lege balk, open aan de bovenkant</string>
     <string name="scene49">Een hangslot, en een veld om een wachtwoord in te typen</string>
     <string name="scene50">Een zandloper met al het zand onderin</string>
     <string name="scene51">Geen balk, alleen twee stippen waar hij zou moeten beginnen en eindigen; de eerste klopt</string>
@@ -50,14 +53,16 @@
     <string name="scene86">Een spaarvarken onder de balk, met een munt half uit de gleuf op zijn rug</string>
     <string name="scene87">Een volle, heel dunne balk, die af en toe opzwelt</string>
     <string name="scene88">Een teller die tot een miljoen gaat, en een knop: plus 8. De 8 helt af en toe over</string>
-    <string name="scene89">Een kluis met een draaischijf; een pijl toont welke kant je op moet draaien</string>
+    <string name="scene89">Een kluis; de draaischijf lijkt op een stuur, en drie grendels houden de deur dicht</string>
     <string name="scene90">Een knikker in een goot zonder uiteinden; een muur scheidt hem van een gat aan zijn rechterkant</string>
     <string name="scene91">Een veter in een strik</string>
     <string name="scene92">De balk vult zich in een vast tempo, en gaat dan achter een muur die zijn tweede helft verbergt</string>
     <string name="scene93">Negen stippen op een scherm dat niet helemaal schoon is</string>
-    <string name="scene94">Een lichte kamer met een lichtschakelaar, en een bleke plastic ster aan de muur</string>
+    <string name="scene94">Een balk van bleek plastic, en een lamp met een kettinkje die erboven over een rail schuift</string>
+    <string name="scene94_on">Lamp aan, op %d%% van de rail</string>
+    <string name="scene94_off">Lamp uit, %d%% van de balk gloeit</string>
     <string name="scene95">Een volle tube tandpasta die plat ligt, met de dop erop</string>
-    <string name="scene96">Een vol glas van vijf delen, een leeg glas van drie, en een balk van twee</string>
+    <string name="scene96">Een balk van vijf delen, een glas van vijf en een glas van drie</string>
     <string name="scene97">Een kat die op de balk slaapt</string>
     <string name="scene98">Een knop die al ingedrukt is, vast in zijn houder</string>
     <string name="scene99">99 procent, en een wieltje dat blijft draaien</string>

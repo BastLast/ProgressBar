@@ -22,7 +22,7 @@
     <string name="same_author">同じ作者のゲーム</string>
     <string name="crownicles">Crownicles、中世の冒険ゲーム</string>
     <string name="the_end">おめでとう、すべてのバーが満タンです！\n遊んでくれてありがとう。新しいレベルも登場します。</string>
-    <string name="rules">バーを満タンにすると次のレベルに進みます。ため方は毎回ちがいます。指やスマホを使って見つけてください。\n\n行き詰まったら、そのうち「？」が現れます。少しだけあきれられるかも。</string>
+    <string name="rules">バーを満タンにすると次のレベルに進みます。ため方は毎回ちがいます。指やスマホを使って見つけてください。\n\n行き詰まったら、そのうち「？」が現れます。</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 
     <!-- One per level, in their order -->
@@ -56,12 +56,12 @@
         <item>反対側から見ると、この数字は正しい向き。</item>
         <item>完全に水平に置いて。</item>
         <item>少し眠らせて。画面を消してみよう。</item>
-        <item>離陸の準備は？ クイック設定を見て。</item>
+        <item />
         <item>コピーして、貼り付け。</item>
         <item>バーは秒を追いかけます。ちょうど0秒で押して。</item>
         <item>戻ってみて。こわくないよ。</item>
         <item>もう満タン？ それはうそ。はじめまで押し戻して。</item>
         <item>手に持って、目を閉じて、まねして。</item>
-        <item>空中では重さがなくなります。クッションの上で、ほんの少し投げるだけ。</item>
+        <item>落ちるエレベーターの中では重さゼロ。しっかり握ったまま、何度かすばやく下げてみて。</item>
     </string-array>
 </resources>

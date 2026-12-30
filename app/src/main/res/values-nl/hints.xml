@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The two clues of the levels born after the 36th: where to look, then what to do -->
+<!-- The two clues of the levels born after the 36th, and of the 27th and the 30th made anew: where to look, then what to do -->
 <resources>
+    <string-array name="hints_27">
+        <item>Dit is de achterkant van een telefoon. Het scherm zit aan de andere kant.</item>
+        <item>Draai de telefoon om, met het scherm naar beneden. Een tafel is niet nodig.</item>
+    </string-array>
+    <string-array name="hints_30">
+        <item>Het vliegtuig zit vast door de telefoon.</item>
+        <item>Zet de vliegtuigstand aan, of uit als hij al aan stond. Daarna mag je hem terugzetten.</item>
+    </string-array>
     <string-array name="hints_37">
         <item>Er ontbreekt iets aan deze balk.</item>
         <item>Sleep de knop in het gat.</item>
@@ -114,8 +122,8 @@
         <item>Tik op het vakje dat klopt.</item>
     </string-array>
     <string-array name="hints_48">
-        <item>Er zit iets onder.</item>
-        <item>Kras met je vinger, van het ene eind naar het andere.</item>
+        <item>Kijk waar de kruimels vallen.</item>
+        <item>Kras boven de balk, zodat ze erin vallen.</item>
     </string-array>
     <string-array name="hints_49">
         <item>Niet erg sterk, dit.</item>
@@ -218,8 +226,8 @@
         <item>Leg de 8 op zijn kant en druk dan.</item>
     </string-array>
     <string-array name="hints_89">
-        <item>Luister met je handen.</item>
-        <item>Draai de telefoon als een stuur. Bij de klik verander je van richting.</item>
+        <item>Voel met je handen.</item>
+        <item>Draai de telefoon rustig als een stuur en stop waar hij het sterkst trilt.</item>
     </string-array>
     <string-array name="hints_90">
         <item>Hier kom je er niet door. En aan de andere kant?</item>
@@ -234,16 +242,16 @@
         <item>Kantel de telefoon: het vingerspoor verschijnt. Volg het in één beweging.</item>
     </string-array>
     <string-array name="hints_94">
-        <item>Licht laat niet alles zien.</item>
-        <item>Doe het uit en raak dan aan wat gloeit.</item>
+        <item>Deze balk bewaart het licht dat hij krijgt.</item>
+        <item>Beweeg de lamp over de hele balk en doe hem dan uit.</item>
     </string-array>
     <string-array name="hints_95">
         <item>Komt er niets uit? Kijk eens aan de andere kant.</item>
         <item>Haal de dop eraf en knijp dan vanaf de onderkant van de tube tot aan de opening.</item>
     </string-array>
     <string-array name="hints_96">
-        <item>Wat overblijft telt meer dan wat je schenkt.</item>
-        <item>Vul het kleine glas. Wat in het grote overblijft, gaat in de balk.</item>
+        <item>Ook de balk kun je leegschenken.</item>
+        <item>Giet de balk leeg in het grote glas, vul het bij met het kleine en giet het grote terug in de balk.</item>
     </string-array>
     <string-array name="hints_98">
         <item>Hij is al ingedrukt.</item>
