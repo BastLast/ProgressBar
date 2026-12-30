@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by store/fdroid/make.py: do not edit -->
+<resources>
+    <string-array name="trophy_names">
+        <item>最初のひとしずく</item>
+        <item>ひとつかみ</item>
+        <item>上昇中</item>
+        <item>ちょっとひと押し</item>
+        <item>お着替え</item>
+        <item>4分の1</item>
+        <item>半分も入っている</item>
+        <item>なみなみと</item>
+        <item>命綱なし</item>
+        <item>綱渡り</item>
+        <item>時間との勝負</item>
+        <item>がんこ者</item>
+        <item>リベンジ</item>
+        <item>失敗は成功のもと</item>
+        <item>ただ楽しいから</item>
+        <item>冷静沈着</item>
+        <item>確かな手つき</item>
+        <item>ゴロゴロ</item>
+        <item>よき仲間</item>
+    </string-array>
+    <string-array name="trophy_texts">
+        <item>レベルを1つクリアする。</item>
+        <item>レベルを5つクリアする。</item>
+        <item>レベルを10個クリアする。</item>
+        <item>ヒントを読む。</item>
+        <item>ゲームの3つのスタイルそれぞれでレベルをクリアする。</item>
+        <item>レベルを25個クリアする。</item>
+        <item>レベルを50個クリアする。</item>
+        <item>お使いのスマホで遊べるレベルをすべてクリアする。</item>
+        <item>ヒントを読まずに10種類のレベルを続けてクリアする。</item>
+        <item>ヒントを読まずに25種類のレベルを続けてクリアする。</item>
+        <item>10分以内に10種類のレベルをクリアする。</item>
+        <item>10分かけたレベルをクリアする。</item>
+        <item>途中でやめたレベルに戻ってクリアする。</item>
+        <item>100回まちがえる。</item>
+        <item>クリア済みのレベルを10個もう一度クリアする。</item>
+        <item>ボタンの誘惑に負けなかった。</item>
+        <item>ひと振りで十分だった。</item>
+        <item>何の役にも立たない。でもやさしい。</item>
+        <item>ついに役に立った。</item>
+    </string-array>
+</resources>

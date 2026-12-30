@@ -2,6 +2,8 @@
 
 > Les conditions des quatre succès cachés sont dans `Achievements.kt` et les niveaux 20, 43 et 97.
 
+Le jeu de F-Droid montre les mêmes succès dans un écran à lui, sans Google : après tout changement ici, `python3 store/fdroid/make.py`.
+
 `python3 store/succes/make.py` refait les trois CSV, les 19 icônes et `succes.zip`. Les textes sont dans `textes/`, une langue par fichier, un succès par ligne, dans l'ordre de `ACHIEVEMENTS`. Pas de virgule : Google la refuse. Pas de guillemet droit non plus, par prudence.
 
 ## Dans la Play Console
@@ -9,7 +11,7 @@
 1. Services de jeux Play → Configuration : ajouter les 13 traductions (de-DE, es-ES, fr-FR, id, it-IT, ja-JP, ko-KR, nl-NL, pl-PL, pt-BR, ru-RU, tr-TR, zh-CN), langue par défaut en-US. Google demande de les ajouter avant l'import.
 2. Succès → Importer des succès → `succes.zip`. La documentation de Google écrit le nom du troisième fichier de deux façons ; si la console le refuse, `python3 store/succes/make.py --csv --help-page` refait le zip avec l'autre.
 3. Vérifier 19 succès, 520 points, 4 cachés, 7 progressifs. **Après publication**, un succès ne se supprime plus et ne change plus de type ni de visibilité.
-4. « Obtenir les ressources » : recopier les 19 identifiants dans `app/src/main/res/values/games-ids.xml`. Un identifiant vide n'est pas envoyé.
+4. « Obtenir les ressources » : recopier les 19 identifiants dans `app/src/play/res/values/games-ids.xml`. Un identifiant vide n'est pas envoyé.
 5. Vérifier que l'identifiant Android porte l'empreinte SHA-1 de la clé de **signature d'application** de Google Play, et ajouter les testeurs.
 6. Publier le projet Play Games, puis la version.
 

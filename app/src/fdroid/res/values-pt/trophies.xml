@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by store/fdroid/make.py: do not edit -->
+<resources>
+    <string-array name="trophy_names">
+        <item>Primeira gota</item>
+        <item>Uma mão cheia</item>
+        <item>Está subindo</item>
+        <item>Um empurrãozinho</item>
+        <item>Troca de roupa</item>
+        <item>Um quarto cheia</item>
+        <item>Meio cheia</item>
+        <item>Até a borda</item>
+        <item>Sem rede de proteção</item>
+        <item>Na corda bamba</item>
+        <item>Contra o relógio</item>
+        <item>Cabeça-dura</item>
+        <item>A revanche</item>
+        <item>Errando se aprende</item>
+        <item>Só por diversão</item>
+        <item>Sangue-frio</item>
+        <item>Mão firme</item>
+        <item>Ronrom</item>
+        <item>Em boa companhia</item>
+    </string-array>
+    <string-array name="trophy_texts">
+        <item>Vença um nível.</item>
+        <item>Vença 5 níveis.</item>
+        <item>Vença 10 níveis.</item>
+        <item>Leia uma dica.</item>
+        <item>Vença um nível em cada um dos três estilos do jogo.</item>
+        <item>Vença 25 níveis.</item>
+        <item>Vença 50 níveis.</item>
+        <item>Vença todos os níveis que o seu celular consegue jogar.</item>
+        <item>Vença 10 níveis diferentes seguidos sem ler nenhuma dica.</item>
+        <item>Vença 25 níveis diferentes seguidos sem ler nenhuma dica.</item>
+        <item>Vença 10 níveis diferentes em dez minutos.</item>
+        <item>Vença um nível depois de passar dez minutos nele.</item>
+        <item>Volte e vença um nível que você tinha deixado.</item>
+        <item>Erre 100 vezes.</item>
+        <item>Vença de novo 10 níveis já vencidos.</item>
+        <item>O botão era tentador.</item>
+        <item>Um só gesto bastava.</item>
+        <item>Não servia para nada. Foi gentil.</item>
+        <item>No fim das contas serviu para algo.</item>
+    </string-array>
+</resources>

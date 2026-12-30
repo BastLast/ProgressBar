@@ -80,14 +80,14 @@ jobs:
         run: |
           trap 'rm -f "$RUNNER_TEMP/upload.keystore"' EXIT
           base64 -d <<< "$KEYSTORE" > "$RUNNER_TEMP/upload.keystore"
-          ./gradlew --no-daemon bundleRelease
-          jarsigner -verify app/build/outputs/bundle/release/app-release.aab | grep "jar verified"
+          ./gradlew --no-daemon bundlePlayRelease
+          jarsigner -verify app/build/outputs/bundle/playRelease/app-play-release.aab | grep "jar verified"
       - uses: actions/upload-artifact@v7
         with:
           name: android-release
           path: |
-            app/build/outputs/bundle/release/app-release.aab
-            app/build/outputs/mapping/release/mapping.txt
+            app/build/outputs/bundle/playRelease/app-play-release.aab
+            app/build/outputs/mapping/playRelease/mapping.txt
       # No key of Google is kept here: it trusts this repository, in this environment, for a few minutes
       - uses: google-github-actions/auth@v3
         with:
@@ -98,7 +98,7 @@ jobs:
         run: python3 scripts/play.py hello
       - name: Send to Google Play
         if: env.SENT == 'true'
-        run: python3 scripts/play.py send app/build/outputs/bundle/release/app-release.aab production completed "ProgressBar-${TAG#v}.apk"
+        run: python3 scripts/play.py send app/build/outputs/bundle/playRelease/app-play-release.aab production completed "ProgressBar-${TAG#v}.apk"
       - name: Publish on GitHub
         if: env.SENT == 'true'
         env:

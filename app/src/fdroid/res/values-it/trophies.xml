@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by store/fdroid/make.py: do not edit -->
+<resources>
+    <string-array name="trophy_names">
+        <item>Prima goccia</item>
+        <item>Una bella manciata</item>
+        <item>Si sale</item>
+        <item>Una spintarella</item>
+        <item>Cambio d’abito</item>
+        <item>Un quarto pieno</item>
+        <item>Mezza piena</item>
+        <item>Piena fino all’orlo</item>
+        <item>Senza rete</item>
+        <item>Sul filo</item>
+        <item>Contro il tempo</item>
+        <item>Testa dura</item>
+        <item>La rivincita</item>
+        <item>Sbagliando si impara</item>
+        <item>Per il gusto di farlo</item>
+        <item>Sangue freddo</item>
+        <item>Mano ferma</item>
+        <item>Ron ron</item>
+        <item>In buona compagnia</item>
+    </string-array>
+    <string-array name="trophy_texts">
+        <item>Vinci un livello.</item>
+        <item>Vinci 5 livelli.</item>
+        <item>Vinci 10 livelli.</item>
+        <item>Leggi un indizio.</item>
+        <item>Vinci un livello in ognuno dei tre stili del gioco.</item>
+        <item>Vinci 25 livelli.</item>
+        <item>Vinci 50 livelli.</item>
+        <item>Vinci tutti i livelli che il tuo telefono può giocare.</item>
+        <item>Vinci 10 livelli diversi di fila senza leggere indizi.</item>
+        <item>Vinci 25 livelli diversi di fila senza leggere indizi.</item>
+        <item>Vinci 10 livelli diversi in dieci minuti.</item>
+        <item>Vinci un livello dopo averci passato dieci minuti.</item>
+        <item>Torna a vincere un livello che avevi lasciato.</item>
+        <item>Sbaglia 100 volte.</item>
+        <item>Rivinci 10 livelli già vinti.</item>
+        <item>Il pulsante era invitante.</item>
+        <item>Bastava un solo gesto.</item>
+        <item>Non serviva a niente. È stato gentile.</item>
+        <item>Alla fine è servito.</item>
+    </string-array>
+</resources>

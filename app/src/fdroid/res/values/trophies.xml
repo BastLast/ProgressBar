@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by store/fdroid/make.py: do not edit -->
+<resources>
+    <string-array name="trophy_names">
+        <item>First Drop</item>
+        <item>A Handful</item>
+        <item>On the Rise</item>
+        <item>A Little Nudge</item>
+        <item>Change of Outfit</item>
+        <item>A Quarter Full</item>
+        <item>Half Full</item>
+        <item>Full to the Brim</item>
+        <item>No Safety Net</item>
+        <item>High Wire</item>
+        <item>Against the Clock</item>
+        <item>Stubborn</item>
+        <item>Rematch</item>
+        <item>Practice Makes Perfect</item>
+        <item>Just for Fun</item>
+        <item>Cool Head</item>
+        <item>Steady Hand</item>
+        <item>Purr</item>
+        <item>In Good Company</item>
+    </string-array>
+    <string-array name="trophy_texts">
+        <item>Win a level.</item>
+        <item>Win 5 levels.</item>
+        <item>Win 10 levels.</item>
+        <item>Read a hint.</item>
+        <item>Win a level in each of the three styles of the game.</item>
+        <item>Win 25 levels.</item>
+        <item>Win 50 levels.</item>
+        <item>Win every level your phone can play.</item>
+        <item>Win 10 different levels in a row without reading a hint.</item>
+        <item>Win 25 different levels in a row without reading a hint.</item>
+        <item>Win 10 different levels within ten minutes.</item>
+        <item>Win a level after spending ten minutes on it.</item>
+        <item>Come back and win a level you had left.</item>
+        <item>Make 100 mistakes.</item>
+        <item>Replay and win 10 levels you had already won.</item>
+        <item>The button was tempting.</item>
+        <item>One move was enough.</item>
+        <item>It was no use at all. It was kind.</item>
+        <item>It came in handy after all.</item>
+    </string-array>
+</resources>

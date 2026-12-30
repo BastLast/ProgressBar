@@ -35,6 +35,10 @@ object TheShop : Shop {
             isVisible = Sharing.canBeOn(screen)
             setOnClickListener { open(screen, it, Sharing::list) }
         }
+        screen.findViewById<TextView>(R.id.achievements_shop)?.apply {
+            setText(R.string.play_games)
+            isVisible = true
+        }
         screen.findViewById<TextView>(R.id.achievements_count)?.text =
             screen.getString(R.string.achievements_count, Achievements.countEarned(screen), Achievement.entries.size)
     }

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="achievements_title">Obiettivi %1$d/%2$d</string>
+    <string name="achievement_new">Nuovo obiettivo</string>
+    <string name="achievement_secret">Obiettivo segreto</string>
+    <string name="achievement_earned">Ottenuto</string>
+</resources>

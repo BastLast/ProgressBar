@@ -37,7 +37,7 @@ class Level35 : Level(R.layout.one_button) {
 
     /** Nothing is heard while the hand listens. */
     override fun play(sound: Sound, speed: Float, share: Float) {
-        if (sound != Sound.PRESS && sound != Sound.HINT) {
+        if (sound != Sound.PRESS && sound != Sound.HINT && sound != Sound.ACHIEVEMENT) {
             super.play(sound, speed, share)
         }
     }

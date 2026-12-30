@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="achievements_title">업적 %1$d/%2$d</string>
+    <string name="achievement_new">새 업적</string>
+    <string name="achievement_secret">비밀 업적</string>
+    <string name="achievement_earned">달성함</string>
+</resources>

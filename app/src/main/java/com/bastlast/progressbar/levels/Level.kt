@@ -165,6 +165,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     protected fun shake() {
         if (!won && !asking) {
             Achievements.mistake(this)
+            TheShop.count(this)
         }
         bar.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
         bar.animate().translationX(SHAKE_PX).setInterpolator(CycleInterpolator(3f)).setDuration(SHAKE_MS)
@@ -307,6 +308,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     protected open fun showHint() {
         if (clues >= freeClues) {
             Achievements.readHint(this)
+            TheShop.count(this)
         }
         val hints = javaClass.hints(this)
         findViewById<TextView>(R.id.hint).run {

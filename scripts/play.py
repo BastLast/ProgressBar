@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Sends a version to Google Play, with its notes in every language, then brings back the APK Google signed.
 
-  scripts/play.py send app-release.aab production completed ProgressBar.apk
+  scripts/play.py send app-play-release.aab production completed ProgressBar.apk
   scripts/play.py hello
 
 `production` and `completed` are the track and the status: `draft` leaves the last step to a human, in the Play Console.

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Under the menu and at the end: that of the shop, if any, then the other game -->
+<!-- Under the menu and at the end: the achievements, for nobody to miss them, then the other game -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/cards"
     android:layout_width="wrap_content"
@@ -9,7 +9,51 @@
     android:orientation="horizontal"
     android:showDividers="middle">
 
-    <include layout="@layout/achievements_card" />
+    <LinearLayout
+        android:id="@+id/achievements_card"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/key"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="8dp"
+        android:stateListAnimator="@animator/pressed">
+
+        <ImageView
+            android:layout_width="30dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="10dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/trophy" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- The shop that keeps them, if one does -->
+            <TextView
+                android:id="@+id/achievements_shop"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="?attr/on_fill"
+                android:textSize="12sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/achievements_count"
+                style="@style/Heavy"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="?attr/on_fill"
+                android:textSize="15sp" />
+        </LinearLayout>
+    </LinearLayout>
 
     <include layout="@layout/crownicles" />
 </LinearLayout>

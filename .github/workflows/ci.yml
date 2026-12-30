@@ -28,6 +28,8 @@ jobs:
         run: python3 scripts/release.py check
       - name: The texts of the iPhone are those of Android
         run: python3 ios/scripts/strings.py && git diff --exit-code
+      - name: What F-Droid shows and its achievements are those of the stores
+        run: python3 store/fdroid/make.py && test -z "$(git status --porcelain | tee /dev/stderr)"
       - name: The listings fit both stores
         run: python3 store/source/check.py
       - name: Every group of gestures of the iPhone is in this file
@@ -52,21 +54,38 @@ jobs:
           java-version: 17
       - uses: gradle/actions/setup-gradle@v6
       - name: Build, and lint
-        run: ./gradlew assembleDebug assembleDebugAndroidTest lintDebug
+        run: ./gradlew assemblePlayDebug assemblePlayDebugAndroidTest lintPlayDebug
       - name: Build what players get, shrunk, unsigned
-        run: ./gradlew bundleRelease
+        run: ./gradlew bundlePlayRelease
       - uses: actions/upload-artifact@v7
         with:
           name: android-debug
           path: |
-            app/build/outputs/apk/debug/app-debug.apk
-            app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+            app/build/outputs/apk/play/debug/app-play-debug.apk
+            app/build/outputs/apk/androidTest/play/debug/app-play-debug-androidTest.apk
           retention-days: 7
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: android-lint
-          path: app/build/reports/lint-results-debug.html
+          path: app/build/reports/lint-results-playDebug.html
+
+  # The game as F-Droid builds it, by itself and without any key
+  fdroid:
+    name: F-Droid build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Build, and lint
+        run: ./gradlew assembleFdroidRelease assembleFdroidDebugAndroidTest lintFdroidDebug
+      - name: Nothing of Google in it
+        run: scripts/check-fdroid.sh
 
   # Every level won by touch, and its most likely mistake made, on four emulators that share the work
   android-tests:
@@ -181,7 +200,7 @@ jobs:
   ci:
     name: CI
     if: always()
-    needs: [texts, android, android-tests, android-sensors, iphone, iphone-release]
+    needs: [texts, android, fdroid, android-tests, android-sensors, iphone, iphone-release]
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:

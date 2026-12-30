@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by store/fdroid/make.py: do not edit -->
+<resources>
+    <string-array name="trophy_names">
+        <item>第一滴</item>
+        <item>满满一把</item>
+        <item>节节上升</item>
+        <item>推你一把</item>
+        <item>换身衣服</item>
+        <item>四分之一</item>
+        <item>半满</item>
+        <item>满到杯沿</item>
+        <item>没有安全网</item>
+        <item>高空走钢丝</item>
+        <item>争分夺秒</item>
+        <item>倔脾气</item>
+        <item>再战一场</item>
+        <item>熟能生巧</item>
+        <item>只为好玩</item>
+        <item>冷静的头脑</item>
+        <item>稳稳的手</item>
+        <item>呼噜呼噜</item>
+        <item>良朋好友</item>
+    </string-array>
+    <string-array name="trophy_texts">
+        <item>通过一个关卡。</item>
+        <item>通过 5 个关卡。</item>
+        <item>通过 10 个关卡。</item>
+        <item>看一条提示。</item>
+        <item>用游戏的三种风格各通过一个关卡。</item>
+        <item>通过 25 个关卡。</item>
+        <item>通过 50 个关卡。</item>
+        <item>通过你的手机能玩的所有关卡。</item>
+        <item>不看提示连续通过 10 个不同的关卡。</item>
+        <item>不看提示连续通过 25 个不同的关卡。</item>
+        <item>在十分钟内通过 10 个不同的关卡。</item>
+        <item>在一个关卡上花了十分钟后通过它。</item>
+        <item>回来通过一个你曾离开的关卡。</item>
+        <item>犯 100 次错误。</item>
+        <item>再次通过 10 个已通过的关卡。</item>
+        <item>那个按钮真诱人。</item>
+        <item>一下就够了。</item>
+        <item>毫无用处。但很温柔。</item>
+        <item>它终于派上了用场。</item>
+    </string-array>
+</resources>

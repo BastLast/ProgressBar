@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by store/fdroid/make.py: do not edit -->
+<resources>
+    <string-array name="trophy_names">
+        <item>Pierwsza kropla</item>
+        <item>Pełna garść</item>
+        <item>Pnie się w górę</item>
+        <item>Mała podpowiedź</item>
+        <item>Zmiana stroju</item>
+        <item>Ćwierć paska</item>
+        <item>Do połowy pełny</item>
+        <item>Po brzegi</item>
+        <item>Bez siatki</item>
+        <item>Na wysokiej linie</item>
+        <item>Wyścig z czasem</item>
+        <item>Uparciuch</item>
+        <item>Rewanż</item>
+        <item>Trening czyni mistrza</item>
+        <item>Dla samej zabawy</item>
+        <item>Zimna krew</item>
+        <item>Pewna ręka</item>
+        <item>Mruczek</item>
+        <item>W dobrym towarzystwie</item>
+    </string-array>
+    <string-array name="trophy_texts">
+        <item>Wygraj poziom.</item>
+        <item>Wygraj 5 poziomów.</item>
+        <item>Wygraj 10 poziomów.</item>
+        <item>Przeczytaj wskazówkę.</item>
+        <item>Wygraj po jednym poziomie w każdym z trzech stylów gry.</item>
+        <item>Wygraj 25 poziomów.</item>
+        <item>Wygraj 50 poziomów.</item>
+        <item>Wygraj wszystkie poziomy dostępne na twoim telefonie.</item>
+        <item>Wygraj 10 różnych poziomów z rzędu bez czytania wskazówek.</item>
+        <item>Wygraj 25 różnych poziomów z rzędu bez czytania wskazówek.</item>
+        <item>Wygraj 10 różnych poziomów w dziesięć minut.</item>
+        <item>Wygraj poziom po spędzeniu nad nim dziesięciu minut.</item>
+        <item>Wróć i wygraj porzucony wcześniej poziom.</item>
+        <item>Pomyl się 100 razy.</item>
+        <item>Wygraj ponownie 10 wygranych już poziomów.</item>
+        <item>Przycisk kusił.</item>
+        <item>Wystarczył jeden ruch.</item>
+        <item>To nic nie dawało. To było miłe.</item>
+        <item>W końcu się przydało.</item>
+    </string-array>
+</resources>

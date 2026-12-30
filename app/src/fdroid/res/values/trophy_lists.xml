@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by store/fdroid/make.py: do not edit -->
+<resources>
+    <array name="trophy_icons">
+        <item>@drawable/trophy_first_drop</item>
+        <item>@drawable/trophy_a_handful</item>
+        <item>@drawable/trophy_on_the_rise</item>
+        <item>@drawable/trophy_a_little_nudge</item>
+        <item>@drawable/trophy_change_of_outfit</item>
+        <item>@drawable/trophy_a_quarter_full</item>
+        <item>@drawable/trophy_half_full</item>
+        <item>@drawable/trophy_full_to_the_brim</item>
+        <item>@drawable/trophy_no_safety_net</item>
+        <item>@drawable/trophy_high_wire</item>
+        <item>@drawable/trophy_against_the_clock</item>
+        <item>@drawable/trophy_stubborn</item>
+        <item>@drawable/trophy_rematch</item>
+        <item>@drawable/trophy_practice_makes_perfect</item>
+        <item>@drawable/trophy_just_for_fun</item>
+        <item>@drawable/trophy_cool_head</item>
+        <item>@drawable/trophy_steady_hand</item>
+        <item>@drawable/trophy_purr</item>
+        <item>@drawable/trophy_in_good_company</item>
+    </array>
+    <integer-array name="trophy_secrets">
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>1</item>
+        <item>1</item>
+        <item>1</item>
+        <item>1</item>
+    </integer-array>
+</resources>

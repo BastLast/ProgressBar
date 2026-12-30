@@ -15,6 +15,7 @@ import com.bastlast.progressbar.Achievement
 import com.bastlast.progressbar.Achievements
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.Sound
+import com.bastlast.progressbar.TheShop
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.atan2
@@ -152,6 +153,7 @@ class Level97 : Level() {
         stroked += seconds
         if (stroked >= LONG_STROKED) {
             Achievements.earn(this, Achievement.PURR)
+            TheShop.count(this)
         }
     }
 

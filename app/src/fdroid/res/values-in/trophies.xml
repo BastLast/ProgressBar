@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by store/fdroid/make.py: do not edit -->
+<resources>
+    <string-array name="trophy_names">
+        <item>Tetes Pertama</item>
+        <item>Segenggam Penuh</item>
+        <item>Mulai Naik</item>
+        <item>Sedikit Dorongan</item>
+        <item>Ganti Kostum</item>
+        <item>Seperempat Penuh</item>
+        <item>Setengah Penuh</item>
+        <item>Penuh Sampai Bibir</item>
+        <item>Tanpa Jaring Pengaman</item>
+        <item>Meniti Tali</item>
+        <item>Berpacu dengan Waktu</item>
+        <item>Keras Kepala</item>
+        <item>Balas Dendam</item>
+        <item>Belajar dari Kesalahan</item>
+        <item>Demi Kesenangan</item>
+        <item>Kepala Dingin</item>
+        <item>Tangan Mantap</item>
+        <item>Dengkur Kucing</item>
+        <item>Teman yang Baik</item>
+    </string-array>
+    <string-array name="trophy_texts">
+        <item>Menangkan satu level.</item>
+        <item>Menangkan 5 level.</item>
+        <item>Menangkan 10 level.</item>
+        <item>Baca satu petunjuk.</item>
+        <item>Menangkan satu level di setiap gaya dari tiga gaya game ini.</item>
+        <item>Menangkan 25 level.</item>
+        <item>Menangkan 50 level.</item>
+        <item>Menangkan semua level yang bisa dimainkan ponselmu.</item>
+        <item>Menangkan 10 level berbeda berturut-turut tanpa membaca petunjuk.</item>
+        <item>Menangkan 25 level berbeda berturut-turut tanpa membaca petunjuk.</item>
+        <item>Menangkan 10 level berbeda dalam sepuluh menit.</item>
+        <item>Menangkan level setelah sepuluh menit mencobanya.</item>
+        <item>Kembali dan menangkan level yang pernah kamu tinggalkan.</item>
+        <item>Buat 100 kesalahan.</item>
+        <item>Menangkan lagi 10 level yang sudah dimenangkan.</item>
+        <item>Tombolnya memang menggoda.</item>
+        <item>Satu gerakan saja cukup.</item>
+        <item>Tidak ada gunanya. Tapi baik hati.</item>
+        <item>Akhirnya berguna juga.</item>
+    </string-array>
+</resources>
