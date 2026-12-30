@@ -132,6 +132,10 @@ final class Sounds {
             engine.connect(voice.player, to: voice.pitch, format: format)
             engine.connect(voice.pitch, to: engine.mainMixerNode, format: format)
         }
+        #if DEBUG && targetEnvironment(simulator)
+        // Played in full, but not on the speakers of who runs the tests
+        if !UserDefaults.standard.bool(forKey: "heard") { engine.mainMixerNode.outputVolume = 0 }
+        #endif
     }
 
     /// Headphones came or went.

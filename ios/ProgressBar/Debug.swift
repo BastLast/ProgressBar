@@ -11,6 +11,7 @@ import UIKit
 ///     -clues 2            that many clues already asked for
 ///     -screen settings    opens a screen
 ///     -offer YES          lets the game propose Game Center, which would cover the rest
+///     -heard YES          lets the noises out of the simulator, mute otherwise
 ///     -shots /a/folder    draws every screen and level into this folder, then stops
 enum Debug {
     private static var options: UserDefaults { .standard }

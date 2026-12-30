@@ -7,6 +7,7 @@ What each version brought to the players, with the date it reached Google Play. 
 The basket of level 80 is fairer
 
 - On a slow Android phone, your throw could go too fast or too slow: it now follows your finger
+- On Android, the bubble of level 26 now moves every way the phone leans, not only sideways
 - On iPhone, level 84 can be won again when played from the list
 - Level 79 has been reworked: a new puzzle, and water that really flows
 - Asking for a hint is simpler: the bar no longer comments
