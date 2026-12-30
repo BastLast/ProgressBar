@@ -193,8 +193,8 @@ final class Level73: Level {
                     self.bar.shakeSideways()
                     self.tap(.medium)
                     self.filled += 13
-                } else if self.last != nil {
-                    self.filled -= 12
+                } else {
+                    self.filled -= 13
                     key.title = "−"
                     self.after(0.5) { key.title = "+" }
                 }
