@@ -28,11 +28,13 @@ class Level28 : SensorLevel(Sensor.TYPE_ACCELEROMETER, controls = R.layout.spiri
         val (toRight, toTop) = event.onScreen(this)
         right += (toRight / GRAVITY - right) * SMOOTHING
         top += (toTop / GRAVITY - top) * SMOOTHING
-        flat = event.values[2] > 0 && hypot(right, top) < FLAT
+        val lean = hypot(right, top)
+        flat = event.values[2] > 0 && lean < FLAT
 
         // A bubble goes up
         val room = bubble.parent as View
-        val far = FAR_DP * resources.displayMetrics.density
+        val away = if (lean < FLAT) lean / FLAT * EDGE_DP else EDGE_DP + (lean - FLAT) * FAR_DP
+        val far = if (lean > 0) away / lean * resources.displayMetrics.density else 0f
         val (across, along) = (room.width - bubble.width) / 2f to (room.height - bubble.height) / 2f
         bubble.translationX = (right * far).coerceIn(-across, across)
         bubble.translationY = (-top * far).coerceIn(-along, along)
@@ -42,8 +44,9 @@ class Level28 : SensorLevel(Sensor.TYPE_ACCELEROMETER, controls = R.layout.spiri
         const val GRAVITY = 9.81f
         const val SMOOTHING = 0.25f
 
-        /** In g: some three degrees, which bring the bubble to the edge of its ring, 22 dp away. */
+        /** In g: some three degrees, which bring the bubble to the edge of its ring. Beyond, it goes away faster. */
         const val FLAT = 0.05f
-        const val FAR_DP = 22 / FLAT
+        const val EDGE_DP = 8f
+        const val FAR_DP = 600f
     }
 }
