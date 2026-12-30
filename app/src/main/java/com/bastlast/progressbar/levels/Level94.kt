@@ -320,6 +320,7 @@ class Level94 : Level() {
         override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfoCompat) {
             super.onInitializeAccessibilityNodeInfo(host, info)
             info.className = SeekBar::class.java.name
+            info.isClickable = true
             info.addAction(AccessibilityActionCompat.ACTION_CLICK)
             info.addAction(AccessibilityActionCompat.ACTION_SCROLL_FORWARD)
             info.addAction(AccessibilityActionCompat.ACTION_SCROLL_BACKWARD)
