@@ -64,22 +64,6 @@
     "tr": "Düğmenin yanıp sönüşünü izle, sonra tekrarla: kısa ya da uzun.",
     "zh-Hans": "看按钮闪烁，然后重复：短按或长按。"
   },
-  "hint_36_1": {
-    "en": "It weighs nothing in a falling lift. Hold it tight and lower it all at once, a few times.",
-    "fr": "Dans un ascenseur qui tombe, il ne pèse rien. Tenez-le bien et baissez-le d’un coup, plusieurs fois.",
-    "de": "In einem fallenden Aufzug wiegt es nichts. Halte es gut fest und senke es ruckartig, mehrmals.",
-    "es": "En un ascensor que cae no pesa nada. Sujétalo bien y bájalo de golpe, varias veces.",
-    "id": "Di lift yang jatuh, ia tak berbobot. Pegang erat dan turunkan dengan cepat, beberapa kali.",
-    "it": "In un ascensore che cade non pesa nulla. Tienilo stretto e abbassalo di colpo, più volte.",
-    "ja": "落ちるエレベーターの中では重さゼロ。しっかり握ったまま、何度かすばやく下げてみて。",
-    "ko": "떨어지는 엘리베이터 안에서는 무게가 없어요. 꼭 쥔 채로 몇 번 빠르게 내려 보세요.",
-    "nl": "In een vallende lift weegt hij niets. Houd hem stevig vast en beweeg hem een paar keer snel omlaag.",
-    "pl": "W spadającej windzie nic nie waży. Trzymaj mocno i kilka razy szybko opuść rękę.",
-    "pt": "Num elevador em queda, não pesa nada. Segure bem e abaixe de uma vez, várias vezes.",
-    "ru": "В падающем лифте он ничего не весит. Держите крепко и резко опустите руку несколько раз.",
-    "tr": "Düşen bir asansörde ağırlığı yoktur. Sıkıca tut ve birkaç kez hızla aşağı indir.",
-    "zh-Hans": "在下坠的电梯里，它没有重量。握紧手机，快速向下移动几次。"
-  },
   "hint_73_1": {
     "en": "You play too well.",
     "fr": "Vous jouez trop bien.",
@@ -367,5 +351,21 @@
     "ru": "Три шарика, убегающие от пальца, и загон, открытый слева",
     "tr": "Parmaktan kaçan üç bilye ve sol tarafı açık bir ağıl",
     "zh-Hans": "三颗躲避手指的弹珠，和一个左边开口的围栏"
+  },
+  "scene60": {
+    "en": "A ball under the bar, and a net under the zero",
+    "fr": "Un ballon sous la barre, et un filet sous le zéro",
+    "de": "Ein Ball unter dem Balken und ein Netz unter der Null",
+    "es": "Un balón bajo la barra, y una red bajo el cero",
+    "id": "Bola di bawah bar, dan jaring di bawah angka nol",
+    "it": "Un pallone sotto la barra, e una rete sotto lo zero",
+    "ja": "バーの下のボールと、ゼロの下のネット",
+    "ko": "막대 아래의 공과 0 아래의 그물",
+    "nl": "Een bal onder de balk, en een net onder de nul",
+    "pl": "Piłka pod paskiem i siatka pod zerem",
+    "pt": "Uma bola embaixo da barra, e uma rede embaixo do zero",
+    "ru": "Мяч под полосой и сетка под нулём",
+    "tr": "Çubuğun altında bir top ve sıfırın altında bir file",
+    "zh-Hans": "进度条下面有一个球，零的下面有一张网"
   }
 }
