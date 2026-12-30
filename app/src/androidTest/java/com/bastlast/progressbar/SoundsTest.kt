@@ -127,9 +127,10 @@ class SoundsTest : Player() {
         val level = openQuietly(97) as com.bastlast.progressbar.levels.Level97
         val cat = onScreen { level.scene.toScreen(level.x, level.y - 40) }
         repeat(4) { swipe(cat, cat.first + 20 to cat.second) }
-        rest(900)
-        assertTrue("it purrs", names.count { it == Sound.PURR } in 2..12)
-        assertTrue("and nothing else", names.all { it == Sound.PURR })
+        assertEquals("one purr, which goes on", listOf(Sound.PURR), names)
+        rest(1_200)
+        swipe(cat, cat.first + 20 to cat.second)
+        assertEquals("another once it had fallen silent", listOf(Sound.PURR, Sound.PURR), names)
     }
 
     @Test

@@ -271,6 +271,28 @@ class LevelsBTest : Player() {
         send(MotionEvent.ACTION_UP, down, on(220f, 190f))
     }
 
+    /** A finger that only rests on it, lifted for an instant: the cat ends up on its back, and the level is still to be won. */
+    @Test fun level97_strokingTheCat() = mistake(97) {
+        val level = this as Level97
+        fun touch(milliseconds: Long) {
+            val down = SystemClock.uptimeMillis()
+            send(MotionEvent.ACTION_DOWN, down, on(0f, 60f))
+            rest(milliseconds)
+            send(MotionEvent.ACTION_UP, down, on(0f, 60f))
+        }
+        touch(1_000)
+        rest(900)
+        val before = onScreen { level.stroked }
+        assertTrue("resting on it counts: $before", before > 0.5f)
+        val limit = SystemClock.uptimeMillis() + 15_000
+        val down = SystemClock.uptimeMillis()
+        send(MotionEvent.ACTION_DOWN, down, on(0f, 60f))
+        while (onScreen { level.rolled } == null && SystemClock.uptimeMillis() < limit) rest(50)
+        assertTrue("it rolls over", onScreen { level.rolled } != null)
+        send(MotionEvent.ACTION_UP, down, on(0f, 60f))
+        assertTrue("it has not moved", hypot(onScreen { level.x }, onScreen { level.y } - Level97.ON_THE_BAR) < 1)
+    }
+
     @Test fun level97_pushingTheCat() = mistake(97) {
         val level = this as Level97
         repeat(3) {

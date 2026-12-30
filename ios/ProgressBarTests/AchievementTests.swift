@@ -57,6 +57,16 @@ final class AchievementTests: XCTestCase {
         return game.screen
     }
 
+    /// Not on the next screen: the cat has just rolled over.
+    func testThePurrIsSentAtOnce() {
+        achievements.turnOn(from: UIViewController()) { _ in }
+        let level = show(Levels.order.firstIndex(of: 97)! + 1) as! Level97, cat = CGPoint(x: level.W / 2, y: level.H - 138)
+        let before = centre.given.count
+        level.down(cat)
+        for _ in 0..<(60 * 4) { level.advance(1.0 / 60) }
+        XCTAssertEqual(centre.given.dropFirst(before).map { $0[Achievement.purr.id] }, [100])
+    }
+
     private func press(_ name: String, on screen: Screen) {
         func search(_ view: UIView) -> UIView? { view.accessibilityIdentifier == name ? view : view.subviews.lazy.compactMap(search).first }
         (search(screen) as! Key).onPress!()

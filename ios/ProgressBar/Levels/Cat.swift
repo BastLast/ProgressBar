@@ -11,6 +11,10 @@ final class Cat: UIView {
     /// From -1 looking left to 1 looking right.
     var face: CGFloat = 1
     var isAwake = false, isPurring = false
+    /// How pleased it is of being stroked, from 0 to 1, and seconds since it rolled over, if it does.
+    var pleased: CGFloat = 0, rolled: CGFloat?
+    /// Seconds it takes to roll over, enjoy it, and lie down again.
+    static let onItsBack = 3.6
     /// How high it is in its leap, and whether it is off the bar, where it casts a shadow.
     var leap: CGFloat = 0, hasShadow = false
     /// Where what it looks at is, from its paws.
@@ -56,13 +60,14 @@ final class Cat: UIView {
             let wide = 72 - leap * 0.5
             UIBezierPath(ovalIn: CGRect(x: -wide, y: -5, width: wide * 2, height: 12)).fill()
         }
-        on.translateBy(x: isPurring ? sin(time * 90) * 1.3 : 0, y: -leap)
+        on.translateBy(x: isPurring ? sin(time * 90) * (0.8 + pleased) : 0, y: -leap)
         on.saveGState()
         // Turning round, it is seen thinner for an instant
         on.scaleBy(x: (abs(face) < 0.25 ? (face < 0 ? -0.25 : 0.25) : face) * Cat.size, y: Cat.size)
-        if up < 0.5 { lying(on) } else { standing(on) }
+        if up >= 0.5 { standing(on) } else if let rolled { rolling(on, rolled) } else { lying(on) }
         on.restoreGState()
-        if !isAwake && up == 0 && !isPurring { snore() }
+        if let rolled { heart(on, rolled) }
+        if rolled == nil && !isAwake && up == 0 && !isPurring { snore() }
     }
 
     // MARK: Its parts
@@ -90,7 +95,78 @@ final class Cat: UIView {
         stroke(path(from.x, from.y) { $0.addQuadCurve(to: to, controlPoint: self.p((from.x + to.x) / 2 + bend, (from.y + to.y) / 2)) }, paint.ground, 4.5)
     }
 
-    /// Curled up, its chin on its paws and its tail around it.
+    /// From 0 to 1 while a value goes from one to another, without a jolt.
+    private func ease(_ value: CGFloat, _ from: CGFloat, _ to: CGFloat) -> CGFloat {
+        let share = ((value - from) / (to - from)).clamped(0, 1)
+        return share * share * (3 - 2 * share)
+    }
+
+    /// It gathers itself, turns over, wriggles on its back, and turns back.
+    private func rolling(_ on: CGContext, _ since: CGFloat) {
+        let end = CGFloat(Cat.onItsBack), over = min(ease(since, 0, 0.5), 1 - ease(since, end - 0.5, end))
+        // Flat in the middle of the turn, where one drawing gives way to the other
+        on.saveGState()
+        on.translateBy(x: 0, y: -16 * sin(over * .pi))
+        on.scaleBy(x: 1, y: 1 - 0.45 * sin(over * .pi))
+        if over < 0.5 { lying(on) } else { onItsBack(on) }
+        on.restoreGState()
+    }
+
+    /// Its belly to the sky, its paws in the air.
+    private func onItsBack(_ on: CGContext) {
+        let wriggle = sin(time * 7)
+        limb(path(-68, -14) {
+            $0.addCurve(to: self.p(-114 + wriggle * 3, -34 - wriggle * 5), controlPoint1: self.p(-92, -4), controlPoint2: self.p(-112, -12))
+        }, 13)
+        on.saveGState()
+        on.rotate(by: wriggle * 0.028)
+        part(path(-62, 0) {
+            $0.addCurve(to: self.p(-54, -52), controlPoint1: self.p(-92, -4), controlPoint2: self.p(-88, -44))
+            $0.addCurve(to: self.p(48, -42), controlPoint1: self.p(-20, -60), controlPoint2: self.p(22, -54))
+            $0.addCurve(to: self.p(46, 0), controlPoint1: self.p(70, -30), controlPoint2: self.p(70, 0))
+            $0.close()
+        })
+        // The fur of the belly
+        for (across, down) in [(-34, -20), (-10, -25), (14, -20)] as [(CGFloat, CGFloat)] {
+            stroke(path(across - 7, down) { $0.addQuadCurve(to: self.p(across + 7, down), controlPoint: self.p(across, down + 9)) }, paint.ground, 3.5)
+        }
+        on.restoreGState()
+        for (index, hip) in ([-56, -34, 22, 42] as [CGFloat]).enumerated() {
+            let kick = sin(time * 7 + CGFloat(index) * 1.7) * 5, side: CGFloat = index < 2 ? -1 : 1
+            limb(path(hip, -44) {
+                $0.addQuadCurve(to: self.p(hip + kick, -72), controlPoint: self.p(hip + side * 3, -62))
+                // The paw hangs
+                $0.addLine(to: self.p(hip + kick + 7, -70))
+            }, 12)
+        }
+        on.saveGState()
+        on.translateBy(x: 76, y: -34)
+        on.rotate(by: (158 + wriggle * 4) * .pi / 180)
+        head(on, open: 0, tilt: 0)
+        on.restoreGState()
+    }
+
+    /// Out of its belly, once it is over; its outline tells it from the cat, whatever the look.
+    private func heart(_ on: CGContext, _ since: CGFloat) {
+        let age = since - 0.55, end = CGFloat(Cat.onItsBack)
+        let size = ease(age, 0, 0.25) * (1 + 0.25 * sin(ease(age, 0.1, 0.5) * .pi)) * (1 - ease(since, end - 0.6, end - 0.3))
+        guard size > 0.05 else { return }
+        on.saveGState()
+        on.translateBy(x: -8 + sin(age * 3) * 4, y: -112 - age * 11)
+        on.scaleBy(x: size * 1.4, y: size * 1.4)
+        let heart = path(0, 13) {
+            $0.addCurve(to: self.p(0, -7), controlPoint1: self.p(-22, -2), controlPoint2: self.p(-13, -17))
+            $0.addCurve(to: self.p(0, 13), controlPoint1: self.p(13, -17), controlPoint2: self.p(22, -2))
+            $0.close()
+        }
+        stroke(heart, paint.ground, 11)
+        stroke(heart, paint.ink, 5)
+        paint.fill.setFill()
+        heart.fill()
+        on.restoreGState()
+    }
+
+    /// Curled up, its chin on its paws and its tail around it. Stroked, its tail, its head, then its paws answer.
     private func lying(_ on: CGContext) {
         let breath = sin(time * 1.9), rise = up * 2
         on.saveGState()
@@ -107,14 +183,20 @@ final class Cat: UIView {
         // The thigh
         stroke(path(-20, -8) { $0.addCurve(to: self.p(-62, -36), controlPoint1: self.p(-10, -34), controlPoint2: self.p(-40, -50)) }, paint.ground, 4)
         on.restoreGState()
-        let flick = max(0.6, sin(time * 1.1)) - 0.6
+        let tail = ease(pleased, 0.1, 0.35), cuddle = ease(pleased, 0.35, 0.6), stretch = ease(pleased, 0.6, 0.9)
+        let flick = (max(0.6, sin(time * 1.1)) - 0.6) * (1 - tail) + tail * (0.9 + 0.35 * sin(time * 4))
         limb(path(-74, -12) {
             $0.addCurve(to: self.p(-10, -7), controlPoint1: self.p(-66, 4), controlPoint2: self.p(-34, -4))
             $0.addQuadCurve(to: self.p(14, -8 - flick * 26), controlPoint: self.p(4, -9))
         }, 13)
-        limb(path(40, -6) { $0.addLine(to: self.p(82, -6)) }, 11)
+        // One paw after the other, as on a cushion
+        for paw in (stretch > 0 ? [0, .pi] : [0]) as [CGFloat] {
+            let push = max(0, sin(time * 6 + paw)) * stretch
+            limb(path(40, -6) { $0.addLine(to: self.p(82 + stretch * 16 + push * 9, -6 - push * 9)) }, 11)
+        }
         on.saveGState()
-        on.translateBy(x: 54, y: -30 - breath * 0.8 - rise * 8)
+        on.translateBy(x: 54, y: -30 - breath * 0.8 - rise * 8 - cuddle * 9)
+        on.rotate(by: cuddle * (-7 + 8 * sin(time * 2.6)) * .pi / 180)
         head(on, open: isAwake ? min(1, rise * 1.6) : 0, tilt: 0)
         on.restoreGState()
     }

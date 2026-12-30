@@ -306,7 +306,7 @@ class AchievementsTest : Player() {
                 }
                 send(MotionEvent.ACTION_UP, down, cat)
             }
-            stroke(2_000)
+            stroke(1_000)
             rest(1_200)
             assertNotEarned(Achievement.PURR)
             stroke(30_000) { steps(Achievement.PURR) == Achievement.PURR.steps }

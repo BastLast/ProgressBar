@@ -15,6 +15,7 @@ import com.bastlast.progressbar.Achievement
 import com.bastlast.progressbar.Achievements
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.Sound
+import com.bastlast.progressbar.Sounds
 import com.bastlast.progressbar.TheShop
 import kotlin.math.PI
 import kotlin.math.abs
@@ -27,6 +28,8 @@ import kotlin.math.sin
 /**
  * A cat sleeps on the bar. It is not to be pushed: it purrs. A finger wriggling further away leads a spot of
  * light, which the cat gets up to chase; once it is off the bar, the bar fills.
+ *
+ * Stroked for a while, for nothing, it is more and more pleased, and ends up on its back: a secret achievement.
  */
 class Level97 : Level() {
     @VisibleForTesting
@@ -53,12 +56,25 @@ class Level97 : Level() {
     private var spot: PointF? = null
     private var wriggled = 0f
     private var pushing = false
+
+    /** Whether the finger that strokes it has gone well beyond its body. */
+    private var isBeside = false
+
+    /** Seconds it still purrs. */
     private var purring = 0f
+    private var loudness = 0f
     private var lastPurr = 0f
 
-    /** Seconds it was stroked while asleep. */
-    private var stroked = 0f
-    private var lastBreath = -BREATH
+    /** Seconds it purred, which is all that counts, and how pleased it looks, from 0 to 1. */
+    @VisibleForTesting
+    internal var stroked = 0f
+        private set
+    private var pleased = 0f
+
+    /** Seconds since it rolled over, or null when it does not. */
+    @VisibleForTesting
+    internal var rolled: Float? = null
+        private set
     private var amount = 0f
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -70,12 +86,13 @@ class Level97 : Level() {
         when (action) {
             MotionEvent.ACTION_DOWN -> {
                 wriggled = 0f
-                pushing = isOnTheCat(finger)
+                pushing = isOnTheCat(finger, AROUND)
+                isBeside = false
                 if (!pushing) spot = PointF(finger.x, finger.y)
             }
             MotionEvent.ACTION_MOVE -> {
                 if (pushing) {
-                    purring = 0.8f
+                    isBeside = !isOnTheCat(finger, AROUND)
                     return
                 }
                 val before = spot ?: return
@@ -87,7 +104,6 @@ class Level97 : Level() {
                 if (awake <= 0) awake = 0f
             }
             MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
-                if (pushing) purring = 0.8f
                 pushing = false
                 spot = null
                 wriggled = 0f
@@ -95,15 +111,14 @@ class Level97 : Level() {
         }
     }
 
-    private fun isOnTheCat(finger: PointF) = abs(finger.x - x) < 122 && finger.y > y - 112 && finger.y < y + 24
+    private fun isOnTheCat(finger: PointF, around: Float = 0f) =
+        abs(finger.x - x) < 122 + around && finger.y > y - 112 - around && finger.y < y + 24 + around
 
     private fun step(seconds: Float) {
         awake -= seconds
-        purring = (purring - seconds).coerceAtLeast(0f)
         up = (up + (if (awake > 0) seconds else -seconds) / RISING_SECONDS).coerceIn(0f, 1f)
         chase(seconds)
-        purr()
-        stroke(seconds)
+        purr(seconds)
         val isOnTheBar = abs(y - ON_THE_BAR) < CLEAR && abs(x) < scene.reach + 50
         amount = (amount + seconds * if (isOnTheBar) -60 else 75).coerceIn(0f, FULL.toFloat())
         filled = amount.toInt()
@@ -135,26 +150,58 @@ class Level97 : Level() {
         walked += speed * seconds
     }
 
-    private fun purr() {
-        if (purring > 0 && scene.time - lastBreath >= BREATH) {
-            lastBreath = scene.time
-            play(Sound.PURR)
+    /** A finger on it is enough, even still; it goes on for an instant without. As long as it purrs, it counts. */
+    private fun purr(seconds: Float) {
+        purring = when {
+            awake > 0 || up > 0 -> 0f
+            pushing && !isBeside -> LINGERS
+            else -> (purring - seconds).coerceAtLeast(0f)
         }
-        if (purring > 0 && scene.time - lastPurr > 0.11f) {
+        rolled = rolled?.plus(seconds)?.takeIf { it < ON_ITS_BACK && awake <= 0 }
+        if (purring > 0 && rolled == null) {
+            stroked += seconds
+            if (stroked >= LONG_STROKED) {
+                rollOver()
+            }
+        }
+        val share = (stroked / LONG_STROKED).coerceAtMost(1f)
+        pleased = pleased.towards(if (purring > 0) share else 0f, if (purring > 0) 8f else 2f, seconds)
+        val strength = if (rolled == null) share else 1f
+        loudness = if (purring > 0) loudness.towards(SOFTLY + (1 - SOFTLY) * strength, 7f, seconds) else (loudness - seconds / FADES).coerceAtLeast(0f)
+        hum(loudness)
+        // Under the finger too, it beats faster and faster
+        if (purring > 0 && scene.time - lastPurr > 0.13f - 0.06f * strength) {
             lastPurr = scene.time
             scene.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
         }
     }
 
-    private fun stroke(seconds: Float) {
-        if (purring == 0f || awake > 0 || up > 0 || stroked >= LONG_STROKED) {
-            return
-        }
-        stroked += seconds
-        if (stroked >= LONG_STROKED) {
-            Achievements.earn(this, Achievement.PURR)
-            TheShop.count(this)
-        }
+    /** It could be stroked again, and would do it again. */
+    private fun rollOver() {
+        rolled = 0f
+        stroked = 0f
+        scene.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+        Achievements.earn(this, Achievement.PURR)
+        TheShop.count(this)
+    }
+
+    /** The drawing may still move for an instant once the screen is left, but nothing is heard. */
+    private fun hum(share: Float) = Sounds.loop(this, Sound.PURR, if (isShown) share else 0f)
+
+    private var isShown = false
+
+    override fun onResume() {
+        super.onResume()
+        isShown = true
+    }
+
+    override fun onPause() {
+        super.onPause()
+        isShown = false
+        pushing = false
+        purring = 0f
+        loudness = 0f
+        hum(0f)
     }
 
     private fun Canvas.paint() {
@@ -163,11 +210,19 @@ class Level97 : Level() {
             val size = 76 - height * 0.5f
             drawOval(x - size, y - 5, x + size, y + 7, scene.solid(scene.ink.faded(0.16f)))
         }
-        withTranslation(x + if (purring > 0) sin(scene.time * 90) * 1.3f else 0f, y - height) {
+        withTranslation(x + if (purring > 0) sin(scene.time * 90) * (0.8f + pleased) else 0f, y - height) {
             // Turning round, it is seen thinner for an instant
             val turn = if (abs(facing) < 0.25f) 0.25f * (if (facing < 0) -1 else 1) else facing
-            withScale(turn * SIZE, SIZE) { if (up < 0.5f) lying() else standing() }
-            if (awake <= 0 && up == 0f && purring == 0f) snore()
+            withScale(turn * SIZE, SIZE) {
+                val roll = rolled
+                when {
+                    up >= 0.5f -> standing()
+                    roll != null -> rolling(roll)
+                    else -> lying()
+                }
+            }
+            rolled?.let { heart(it) }
+            if (rolled == null && awake <= 0 && up == 0f && purring == 0f) snore()
         }
         spot?.let {
             for (halo in 3 downTo 1) {
@@ -196,7 +251,76 @@ class Level97 : Level() {
         }, scene.line(scene.ground, 4.5f))
     }
 
-    /** Curled up, its chin on its paws and its tail around it. */
+    /** From 0 to 1 while a value goes from one to another, without a jolt. */
+    private fun ease(value: Float, from: Float, to: Float): Float {
+        val share = ((value - from) / (to - from)).coerceIn(0f, 1f)
+        return share * share * (3 - 2 * share)
+    }
+
+    /** It gathers itself, turns over, wriggles on its back, and turns back. */
+    private fun Canvas.rolling(since: Float) {
+        val over = min(ease(since, 0f, 0.5f), 1 - ease(since, ON_ITS_BACK - 0.5f, ON_ITS_BACK))
+        // Flat in the middle of the turn, where one drawing gives way to the other
+        val flat = 1 - 0.45f * sin(over * PI.toFloat())
+        withTranslation(0f, -16 * sin(over * PI.toFloat())) {
+            withScale(1f, flat) { if (over < 0.5f) lying() else onItsBack() }
+        }
+    }
+
+    /** Its belly to the sky, its paws in the air. */
+    private fun Canvas.onItsBack() {
+        val wriggle = sin(scene.time * 7)
+        limb(Path().apply {
+            moveTo(-68f, -14f)
+            cubicTo(-92f, -4f, -112f, -12f, -114f + wriggle * 3, -34f - wriggle * 5)
+        }, 13f)
+        withRotation(wriggle * 1.6f) {
+            part(Path().apply {
+                moveTo(-62f, 0f)
+                cubicTo(-92f, -4f, -88f, -44f, -54f, -52f)
+                cubicTo(-20f, -60f, 22f, -54f, 48f, -42f)
+                cubicTo(70f, -30f, 70f, 0f, 46f, 0f)
+                close()
+            })
+            // The fur of the belly
+            for ((across, down) in listOf(-34f to -20f, -10f to -25f, 14f to -20f)) {
+                drawPath(Path().apply {
+                    moveTo(across - 7, down)
+                    quadTo(across, down + 9, across + 7, down)
+                }, scene.line(scene.ground, 3.5f))
+            }
+        }
+        for ((index, hip) in listOf(-56f, -34f, 22f, 42f).withIndex()) {
+            val kick = sin(scene.time * 7 + index * 1.7f) * 5
+            val side = if (index < 2) -1 else 1
+            limb(Path().apply {
+                moveTo(hip, -44f)
+                quadTo(hip + side * 3, -62f, hip + kick, -72f)
+                // The paw hangs
+                lineTo(hip + kick + 7, -70f)
+            }, 12f)
+        }
+        withTranslation(76f, -34f) { withRotation(158f + wriggle * 4) { head(0f, 0f) } }
+    }
+
+    /** Out of its belly, once it is over; its outline tells it from the cat, whatever the look. */
+    private fun Canvas.heart(since: Float) {
+        val age = since - 0.55f
+        val size = ease(age, 0f, 0.25f) * (1 + 0.25f * sin(ease(age, 0.1f, 0.5f) * PI.toFloat())) * (1 - ease(since, ON_ITS_BACK - 0.6f, ON_ITS_BACK - 0.3f))
+        if (size <= 0.05f) {
+            return
+        }
+        // Beside the number, which is just above
+        withTranslation(-104f + sin(age * 3) * 4, -118f - age * 12) {
+            withScale(size * 1.5f, size * 1.5f) {
+                drawPath(HEART, scene.line(scene.ground, 11f))
+                drawPath(HEART, scene.line(scene.ink, 5f))
+                drawPath(HEART, scene.solid(scene.fill))
+            }
+        }
+    }
+
+    /** Curled up, its chin on its paws and its tail around it. Stroked, its tail, its head, then its paws answer. */
     private fun Canvas.lying() {
         val breath = sin(scene.time * 1.9f)
         val rise = up * 2
@@ -217,17 +341,26 @@ class Level97 : Level() {
                 cubicTo(-10f, -34f, -40f, -50f, -62f, -36f)
             }, scene.line(scene.ground, 4f))
         }
-        val flick = sin(scene.time * 1.1f).coerceAtLeast(0.6f) - 0.6f
+        val tail = ease(pleased, 0.1f, 0.35f)
+        val cuddle = ease(pleased, 0.35f, 0.6f)
+        val stretch = ease(pleased, 0.6f, 0.9f)
+        val flick = (sin(scene.time * 1.1f).coerceAtLeast(0.6f) - 0.6f) * (1 - tail) + tail * (0.9f + 0.35f * sin(scene.time * 4))
         limb(Path().apply {
             moveTo(-74f, -12f)
             cubicTo(-66f, 4f, -34f, -4f, -10f, -7f)
             quadTo(4f, -9f, 14f, -8f - flick * 26)
         }, 13f)
-        limb(Path().apply {
-            moveTo(40f, -6f)
-            lineTo(82f, -6f)
-        }, 11f)
-        withTranslation(54f, -30f - breath * 0.8f - rise * 8) { head(if (awake > 0) (rise * 1.6f).coerceAtMost(1f) else 0f, 0f) }
+        // One paw after the other, as on a cushion
+        for (paw in if (stretch > 0) listOf(0f, PI.toFloat()) else listOf(0f)) {
+            val push = sin(scene.time * 6 + paw).coerceAtLeast(0f) * stretch
+            limb(Path().apply {
+                moveTo(40f, -6f)
+                lineTo(82f + stretch * 16 + push * 9, -6f - push * 9)
+            }, 11f)
+        }
+        withTranslation(54f, -30f - breath * 0.8f - rise * 8 - cuddle * 9) {
+            withRotation(cuddle * (-7 + 8 * sin(scene.time * 2.6f))) { head(if (awake > 0) (rise * 1.6f).coerceAtMost(1f) else 0f, 0f) }
+        }
     }
 
     private fun Canvas.standing() {
@@ -348,10 +481,29 @@ class Level97 : Level() {
         private const val ENTICING = 90f
         private const val CURIOSITY = 1.3f
         private const val RISING_SECONDS = 0.45f
-        private const val BREATH = 0.27f
         private const val CAUGHT = 70f
         private const val FASTEST = 330f
-        private const val LONG_STROKED = 5f
+
+        /** How far beyond its body a stroke may go. */
+        private const val AROUND = 30f
+
+        /** Seconds of purring it takes, those it purrs without a finger, and those it takes to fall silent. */
+        private const val LONG_STROKED = 3f
+        private const val LINGERS = 0.35f
+        private const val FADES = 0.4f
+
+        /** How loud the first purr is. */
+        private const val SOFTLY = 0.45f
+
+        /** Seconds it takes to roll over, enjoy it, and lie down again. */
+        private const val ON_ITS_BACK = 3.6f
+
+        private val HEART = Path().apply {
+            moveTo(0f, 13f)
+            cubicTo(-22f, -2f, -13f, -17f, 0f, -7f)
+            cubicTo(13f, -17f, 22f, -2f, 0f, 13f)
+            close()
+        }
 
         private val NOSE = Path().apply {
             moveTo(-4.5f, 7f)
