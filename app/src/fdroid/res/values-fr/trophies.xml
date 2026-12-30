@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by store/fdroid/make.py: do not edit -->
+<resources>
+    <string-array name="trophy_names">
+        <item>Première goutte</item>
+        <item>Une main pleine</item>
+        <item>Ça monte</item>
+        <item>Un coup de pouce</item>
+        <item>Changement de tenue</item>
+        <item>Le quart</item>
+        <item>À moitié pleine</item>
+        <item>Toutes pleines</item>
+        <item>Sans filet</item>
+        <item>Haute voltige</item>
+        <item>Pris de vitesse</item>
+        <item>Têtu</item>
+        <item>La revanche</item>
+        <item>Cent fois sur le métier</item>
+        <item>Pour le plaisir</item>
+        <item>Sang-froid</item>
+        <item>Main sûre</item>
+        <item>Ronron</item>
+        <item>Gens de bonne compagnie</item>
+    </string-array>
+    <string-array name="trophy_texts">
+        <item>Gagnez un niveau.</item>
+        <item>Gagnez 5 niveaux.</item>
+        <item>Gagnez 10 niveaux.</item>
+        <item>Lisez un indice.</item>
+        <item>Gagnez un niveau dans chacun des trois styles du jeu.</item>
+        <item>Gagnez 25 niveaux.</item>
+        <item>Gagnez 50 niveaux.</item>
+        <item>Gagnez tous les niveaux que votre téléphone sait jouer.</item>
+        <item>Gagnez 10 niveaux différents de suite sans lire d’indice.</item>
+        <item>Gagnez 25 niveaux différents de suite sans lire d’indice.</item>
+        <item>Gagnez 10 niveaux différents en dix minutes.</item>
+        <item>Gagnez un niveau après y avoir passé dix minutes.</item>
+        <item>Revenez gagner un niveau que vous aviez laissé.</item>
+        <item>Trompez-vous 100 fois.</item>
+        <item>Regagnez 10 niveaux déjà gagnés.</item>
+        <item>Le bouton était tentant.</item>
+        <item>Un seul geste suffisait.</item>
+        <item>Ça ne servait à rien. C’était gentil.</item>
+        <item>Il a fini par servir.</item>
+    </string-array>
+</resources>

@@ -8,17 +8,11 @@ import android.widget.CompoundButton
 import android.widget.EditText
 import android.widget.TextView
 import androidx.annotation.StringRes
-import androidx.appcompat.widget.SwitchCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.isInvisible
-import androidx.core.view.isVisible
 
 /** Where the player chooses how the game looks: each look is shown as a small level painted with it. */
 class Settings : Screen(R.layout.activity_settings) {
-    /** Google is being asked: the switch waits where the player put it. */
-    private var connecting = false
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val looks = findViewById<ViewGroup>(R.id.looks)
@@ -37,7 +31,6 @@ class Settings : Screen(R.layout.activity_settings) {
     override fun onResume() {
         super.onResume()
         countTokens()
-        showAchievements()
         findViewById<EditText>(R.id.code).setOnEditorActionListener { field, _, _ ->
             val surprise = Surprise.of(field.text.toString())
             if (surprise != null) {
@@ -48,7 +41,7 @@ class Settings : Screen(R.layout.activity_settings) {
             when (Tokens.enter(this, field.text.toString())) {
                 Tokens.Answer.GOOD -> {
                     countTokens()
-                    Achievements.send(this)
+                    TheShop.show(this)
                     answer(field, R.string.code_good)
                     play(Sound.TOKEN)
                 }
@@ -77,37 +70,6 @@ class Settings : Screen(R.layout.activity_settings) {
 
     private fun countTokens() {
         findViewById<TextView>(R.id.tokens).text = getString(R.string.tokens, Tokens.left(this))
-    }
-
-    private fun showAchievements() {
-        val isOn = Achievements.isOn(this)
-        findViewById<SwitchCompat>(R.id.play_games).apply {
-            isInvisible = !Achievements.canBeOn(this@Settings)
-            isChecked = isOn || connecting
-        }
-        findViewById<View>(R.id.achievements).isVisible = isOn
-    }
-
-    fun switchAchievements(view: View) {
-        if (!(view as SwitchCompat).isChecked) {
-            connecting = false
-            Achievements.turnOff(this)
-            showAchievements()
-            return
-        }
-        connecting = true
-        Achievements.turnOn(this) { connected -> connected(connected) }
-    }
-
-    private fun connected(isConnected: Boolean) {
-        connecting = false
-        if (isDestroyed) {
-            return
-        }
-        showAchievements()
-        if (!isConnected) {
-            sayGoogleIsSilent()
-        }
     }
 
     private fun answer(field: TextView, @StringRes text: Int) {

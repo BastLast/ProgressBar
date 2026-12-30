@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Google Play Games, in the menu, at the end and in the settings -->
+<resources>
+    <string name="play_games" translatable="false">Google Play Games</string>
+    <string name="achievements">Achievements ›</string>
+    <string name="play_games_silent">Google Play Games did not connect</string>
+    <string name="offer_achievements">First achievement!\nKeep yours on Google Play Games?\nOtherwise nothing leaves your phone.</string>
+</resources>

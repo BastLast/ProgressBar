@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by store/fdroid/make.py: do not edit -->
+<resources>
+    <string-array name="trophy_names">
+        <item>İlk damla</item>
+        <item>Bir avuç dolusu</item>
+        <item>Yükseliyor</item>
+        <item>Ufak bir destek</item>
+        <item>Kıyafet değişimi</item>
+        <item>Çeyreği dolu</item>
+        <item>Yarısı dolu</item>
+        <item>Ağzına kadar</item>
+        <item>Ağ yok</item>
+        <item>İp cambazı</item>
+        <item>Zamana karşı</item>
+        <item>İnatçı</item>
+        <item>Rövanş</item>
+        <item>Hata yapa yapa</item>
+        <item>Sırf keyif için</item>
+        <item>Soğukkanlı</item>
+        <item>Sağlam el</item>
+        <item>Mırmır</item>
+        <item>İyi dostlar arasında</item>
+    </string-array>
+    <string-array name="trophy_texts">
+        <item>Bir bölüm kazan.</item>
+        <item>5 bölüm kazan.</item>
+        <item>10 bölüm kazan.</item>
+        <item>Bir ipucu oku.</item>
+        <item>Oyunun üç stilinin her birinde bir bölüm kazan.</item>
+        <item>25 bölüm kazan.</item>
+        <item>50 bölüm kazan.</item>
+        <item>Telefonunda oynanabilen bütün bölümleri kazan.</item>
+        <item>Hiç ipucu okumadan art arda 10 farklı bölüm kazan.</item>
+        <item>Hiç ipucu okumadan art arda 25 farklı bölüm kazan.</item>
+        <item>On dakika içinde 10 farklı bölüm kazan.</item>
+        <item>Bir bölümü üzerinde on dakika geçirdikten sonra kazan.</item>
+        <item>Bıraktığın bir bölüme dönüp kazan.</item>
+        <item>100 kez yanıl.</item>
+        <item>Kazandığın 10 bölümü yeniden kazan.</item>
+        <item>Düğme çok cezbediciydi.</item>
+        <item>Tek bir hareket yetti.</item>
+        <item>Hiçbir işe yaramadı. Nazik bir hareketti.</item>
+        <item>Sonunda işe yaradı.</item>
+    </string-array>
+</resources>

@@ -50,7 +50,6 @@ class Speedrun : Screen(R.layout.activity_speedrun) {
             isVisible = isUnderWay
             text = getString(R.string.run_resume, Run.write(Run.elapsed(context)))
         }
-        findViewById<View>(R.id.ranking).isVisible = Achievements.canBeOn(this)
         findViewById<TextView>(R.id.start).setText(if (isUnderWay || isOver) R.string.run_restart else R.string.run_go)
     }
 

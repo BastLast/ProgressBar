@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rate">Oyunu değerlendir</string>
+    <string name="ask_stars">Dolacak bir çubuk daha var:\n★★★★★\nBana 5 yıldız verir misin?</string>
+    <string name="run_ranking">Dünya sıralaması ›</string>
+</resources>

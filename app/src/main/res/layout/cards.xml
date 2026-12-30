@@ -17,7 +17,6 @@
         android:clickable="true"
         android:focusable="true"
         android:gravity="center_vertical"
-        android:onClick="openAchievements"
         android:orientation="horizontal"
         android:paddingStart="12dp"
         android:paddingTop="8dp"
@@ -37,12 +36,14 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
+            <!-- The shop that keeps them, if one does -->
             <TextView
+                android:id="@+id/achievements_shop"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/play_games"
                 android:textColor="?attr/on_fill"
-                android:textSize="12sp" />
+                android:textSize="12sp"
+                android:visibility="gone" />
 
             <TextView
                 android:id="@+id/achievements_count"

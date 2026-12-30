@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="achievements_title">Succès %1$d/%2$d</string>
+    <string name="achievement_new">Nouveau succès</string>
+    <string name="achievement_secret">Succès secret</string>
+    <string name="achievement_earned">Gagné</string>
+</resources>

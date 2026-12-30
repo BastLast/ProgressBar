@@ -45,7 +45,7 @@ Started in 2019 to learn Kotlin, finished seven years later.
 | [`app/`](app) | The Android game, in Kotlin |
 | [`ios/`](ios) | The iPhone and iPad game, in Swift and UIKit, with [its own README](ios/README.md) |
 | [`sound/`](sound) | The sounds of both games, and [when each is heard](sound/README.md) |
-| [`store/`](store) | The listings of both stores, their images and the [achievements](store/succes/README.md) |
+| [`store/`](store) | The listings of both stores, their images and the [achievements](store/succes/README.md); `store/fdroid` makes [`fastlane/`](fastlane/metadata/android), the listing F-Droid reads, out of them |
 | [`scripts/`](scripts) | Players that move an emulator for the levels with sensors |
 
 The texts of both games are those of `app/src/main/res/values*`: `python3 ios/scripts/strings.py` turns them into those of the iPhone.
@@ -55,29 +55,31 @@ The texts of both games are those of `app/src/main/res/values*`: `python3 ios/sc
 Android needs JDK 17 and the Android SDK 36:
 
 ```bash
-./gradlew assembleDebug
+./gradlew assemblePlayDebug
 ```
 
+The game comes in two variants, `play` and `fdroid`. What only one of them has is in its folder: `app/src/play` holds all that is Google's (Play Games, the world ranking, the stars), `app/src/fdroid` the list of achievements inside the game. Both answer to the same small interface, `Shop`. `scripts/check-fdroid.sh` checks that nothing of Google is left in the second.
+
 ```bash
-./gradlew connectedDebugAndroidTest
+./gradlew connectedPlayDebugAndroidTest
 ```
 
 The levels with sensors are played on an emulator with a “Google APIs” image:
 
 ```bash
-./gradlew installDebug && scripts/play-sensors.sh emulator-5554
+./gradlew installPlayDebug && scripts/play-sensors.sh emulator-5554
 ```
 
 On its very first launch, Android covers the game with a “Full screen” bubble: dismiss it before running the tests.
 
 For the iPhone game, open `ios/ProgressBar.xcodeproj` in Xcode.
 
-Every push runs all of it on GitHub ([CI](.github/workflows/ci.yml)): the 234 tests of Android on four emulators, the levels with sensors, the tests of the iPhone, the texts, the listings, and the builds players get.
+Every push runs all of it on GitHub ([CI](.github/workflows/ci.yml)): the 234 tests of Android on four emulators, the levels with sensors, the tests of the iPhone, the texts, the listings, and the builds players get, that of F-Droid included.
 
 ## Release
 
 1. The version, the same for both games: `versionName` in `app/build.gradle` and `MARKETING_VERSION` in the Xcode project. Each has its own build number, `versionCode` and `CURRENT_PROJECT_VERSION`, which goes up every time.
-2. What is new: `CHANGELOG.md`, which TestFlight and GitHub show, and `store/*/nouveautes.txt` for Google Play. `python3 scripts/release.py check` tells what is missing.
+2. What is new: `CHANGELOG.md`, which TestFlight and GitHub show, and `store/*/nouveautes.txt` for Google Play. `python3 scripts/release.py check` tells what is missing. Then `python3 store/fdroid/make.py` carries it over to F-Droid, which builds the game by itself from each tag `v*`.
 3. Merge into `master`. Once the CI is green, the version that has no tag yet waits for an approval on GitHub, then goes to its store, and gets its tag and [its release](https://github.com/BastLast/ProgressBar/releases) ([how](.github/workflows/release.yml)).
 
 | New | Goes to | Tag |
@@ -100,8 +102,13 @@ A good level is understood by trying, takes less than ten seconds once understoo
 5. No colour of its own: `?attr/fill`, `?attr/ink`, `?attr/ground`… are painted by each look and each level.
 6. The same level on iPhone, and tests on both sides: one that wins, one that makes the most likely mistake.
 
-## Thanks
+## Licence
 
-The font is [Inter](https://github.com/rsms/inter), under the SIL Open Font License 1.1.
+Copyright © 2019-2026 BastLast. ProgressBar is free software: you can redistribute it and/or modify it under the terms of the [GNU General Public License](LICENSE), version 3 or, at your option, any later version. This holds for everything here unless stated otherwise.
+
+- The font is [Inter](https://github.com/rsms/inter), copyright The Inter Project Authors, under the [SIL Open Font License 1.1](app/src/main/inter-OFL.txt).
+- The sounds are made by [`sound/make.py`](sound/make.py), and nothing in them is recorded or downloaded.
+
+## Thanks
 
 By the maker of [Crownicles](https://crownicles.com/en/), a medieval adventure game. Privacy: [PRIVACY.md](PRIVACY.md). Help: [SUPPORT.md](SUPPORT.md).

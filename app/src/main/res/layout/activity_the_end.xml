@@ -44,10 +44,7 @@
             android:onClick="speedrun"
             android:text="@string/speedrun" />
 
-        <Button
-            style="@style/Key"
-            android:onClick="rate"
-            android:text="@string/rate" />
+        <include layout="@layout/rate" />
     </LinearLayout>
 
     <include

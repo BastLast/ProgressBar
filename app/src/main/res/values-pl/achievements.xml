@@ -1,10 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Google Play Games, in the menu, at the end and in the settings -->
 <resources>
-    <string name="achievements">Osiągnięcia ›</string>
     <string name="achievements_count">Osiągnięcia %1$d/%2$d ›</string>
-    <string name="play_games_silent">Nie udało się połączyć z Grami Google Play</string>
-    <string name="offer_achievements">Pierwsze osiągnięcie!\nZachować swoje w Grach Google Play?\nInaczej nic nie opuści twojego telefonu.</string>
-    <string name="offer_yes">Tak</string>
-    <string name="offer_no">Nie, dziękuję</string>
 </resources>

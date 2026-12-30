@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rate">Beoordeel het spel</string>
+    <string name="ask_stars">Nog één balk te vullen:\n★★★★★\nGeef je me 5 sterren?</string>
+    <string name="run_ranking">Wereldranglijst ›</string>
+</resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by store/fdroid/make.py: do not edit -->
+<resources>
+    <string-array name="trophy_names">
+        <item>Eerste druppel</item>
+        <item>Een handvol</item>
+        <item>Het stijgt</item>
+        <item>Een duwtje in de rug</item>
+        <item>Andere outfit</item>
+        <item>Kwart vol</item>
+        <item>Halfvol</item>
+        <item>Tot de rand gevuld</item>
+        <item>Zonder vangnet</item>
+        <item>Op het slappe koord</item>
+        <item>Tegen de klok</item>
+        <item>Stijfkop</item>
+        <item>De revanche</item>
+        <item>Oefening baart kunst</item>
+        <item>Gewoon voor de lol</item>
+        <item>Koel hoofd</item>
+        <item>Vaste hand</item>
+        <item>Prrr</item>
+        <item>In goed gezelschap</item>
+    </string-array>
+    <string-array name="trophy_texts">
+        <item>Win een level.</item>
+        <item>Win 5 levels.</item>
+        <item>Win 10 levels.</item>
+        <item>Lees een hint.</item>
+        <item>Win een level in elk van de drie stijlen van het spel.</item>
+        <item>Win 25 levels.</item>
+        <item>Win 50 levels.</item>
+        <item>Win alle levels die je telefoon kan spelen.</item>
+        <item>Win 10 verschillende levels op rij zonder een hint te lezen.</item>
+        <item>Win 25 verschillende levels op rij zonder een hint te lezen.</item>
+        <item>Win 10 verschillende levels in tien minuten.</item>
+        <item>Win een level nadat je er tien minuten aan hebt besteed.</item>
+        <item>Kom terug en win een level dat je had verlaten.</item>
+        <item>Maak 100 fouten.</item>
+        <item>Win 10 al gewonnen levels nog een keer.</item>
+        <item>De knop was verleidelijk.</item>
+        <item>Eén beweging was genoeg.</item>
+        <item>Het had geen enkel nut. Het was lief.</item>
+        <item>Het kwam toch nog van pas.</item>
+    </string-array>
+</resources>

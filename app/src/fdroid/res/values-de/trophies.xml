@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by store/fdroid/make.py: do not edit -->
+<resources>
+    <string-array name="trophy_names">
+        <item>Der erste Tropfen</item>
+        <item>Eine Handvoll</item>
+        <item>Es geht aufwärts</item>
+        <item>Kleiner Schubs</item>
+        <item>Kleiderwechsel</item>
+        <item>Viertel voll</item>
+        <item>Halb voll</item>
+        <item>Randvoll</item>
+        <item>Ohne Netz</item>
+        <item>Hochseilakt</item>
+        <item>Gegen die Uhr</item>
+        <item>Dickkopf</item>
+        <item>Revanche</item>
+        <item>Übung macht den Meister</item>
+        <item>Nur zum Spaß</item>
+        <item>Kühler Kopf</item>
+        <item>Ruhige Hand</item>
+        <item>Schnurr</item>
+        <item>In guter Gesellschaft</item>
+    </string-array>
+    <string-array name="trophy_texts">
+        <item>Gewinne ein Level.</item>
+        <item>Gewinne 5 Level.</item>
+        <item>Gewinne 10 Level.</item>
+        <item>Lies einen Tipp.</item>
+        <item>Gewinne in jedem der drei Stile des Spiels ein Level.</item>
+        <item>Gewinne 25 Level.</item>
+        <item>Gewinne 50 Level.</item>
+        <item>Gewinne alle Level die dein Handy spielen kann.</item>
+        <item>Gewinne 10 verschiedene Level in Folge ohne einen Tipp zu lesen.</item>
+        <item>Gewinne 25 verschiedene Level in Folge ohne einen Tipp zu lesen.</item>
+        <item>Gewinne 10 verschiedene Level in zehn Minuten.</item>
+        <item>Gewinne ein Level nach zehn Minuten Knobeln.</item>
+        <item>Kehre zurück und gewinne ein Level das du verlassen hattest.</item>
+        <item>Mache 100 Fehler.</item>
+        <item>Gewinne 10 schon gewonnene Level noch einmal.</item>
+        <item>Der Knopf war verlockend.</item>
+        <item>Eine Bewegung genügte.</item>
+        <item>Es hat nichts gebracht. Es war lieb.</item>
+        <item>Am Ende war es doch zu etwas gut.</item>
+    </string-array>
+</resources>

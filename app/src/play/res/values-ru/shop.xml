@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rate">Оценить игру</string>
+    <string name="ask_stars">Осталась ещё одна полоска:\n★★★★★\nПоставите мне 5 звёзд?</string>
+    <string name="run_ranking">Мировой рейтинг ›</string>
+</resources>

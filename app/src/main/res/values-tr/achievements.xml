@@ -1,10 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Google Play Games, in the menu, at the end and in the settings -->
 <resources>
-    <string name="achievements">Başarılar ›</string>
     <string name="achievements_count">Başarılar %1$d/%2$d ›</string>
-    <string name="play_games_silent">Google Play Games’e bağlanılamadı</string>
-    <string name="offer_achievements">İlk başarı!\nBaşarıların Google Play Games’te saklansın mı?\nYoksa telefonundan hiçbir şey çıkmaz.</string>
-    <string name="offer_yes">Evet</string>
-    <string name="offer_no">Hayır, sağ ol</string>
 </resources>

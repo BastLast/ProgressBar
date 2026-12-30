@@ -25,18 +25,6 @@
         <property
             android:name="android.window.PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY"
             android:value="true" />
-        <!-- Google Play Games, off until the player turns it on: its library must not start with the game -->
-        <provider
-            android:name="com.google.android.gms.games.provider.PlayGamesInitProvider"
-            android:authorities="${applicationId}.playgamesinitprovider"
-            tools:node="remove" />
-        <meta-data
-            android:name="com.google.android.gms.games.APP_ID"
-            android:value="@string/app_id" />
-        <!-- Only the player's own gesture may bring up the creation of a profile -->
-        <meta-data
-            android:name="com.google.android.gms.games.SUPPRESS_GAME_PROFILE_CREATION"
-            android:value="true" />
         <!-- Would ask the services of Google for a font of emojis at each start: the game shows none.
              Its class comes through another library, where lint does not look -->
         <provider

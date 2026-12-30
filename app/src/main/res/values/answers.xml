@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The answers to what the game asks -->
+<resources>
+    <string name="offer_yes">Yes</string>
+    <string name="offer_no">No, thanks</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rate">Spiel bewerten</string>
+    <string name="ask_stars">Ein letzter Balken fehlt noch:\n★★★★★\nSchenkst du mir 5 Sterne?</string>
+    <string name="run_ranking">Weltrangliste ›</string>
+</resources>

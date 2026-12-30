@@ -10,5 +10,4 @@
     <string name="run_restart">Start again</string>
     <string name="run_skip">Skip this level?\nIt adds %1$s to your time.</string>
     <string name="run_passed">Levels skipped: %1$d</string>
-    <string name="run_ranking">World ranking ›</string>
 </resources>

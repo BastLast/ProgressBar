@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rate">给游戏评分</string>
+    <string name="ask_stars">还有最后一条要填满：\n★★★★★\n能给我五颗星吗？</string>
+    <string name="run_ranking">世界排行榜 ›</string>
+</resources>
