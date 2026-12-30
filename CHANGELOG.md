@@ -4,16 +4,15 @@ What each version brought to the players, with the date it reached Google Play. 
 
 ## 2.4.0 (not out yet)
 
-The basket of level 80 is fairer
+Five levels made anew
 
-- On a slow Android phone, your throw could go too fast or too slow: it now follows your finger
-- On Android, the bubble of level 26 now moves every way the phone leans, not only sideways
+- Level 79: a new puzzle, and water that really flows
+- Level 83: scratch, and watch where the crumbs fall
+- Level 46: a runway and a plane that waits for you on Android, a livelier fence on iPhone
 - Level 37 gives a better idea of what it wants
-- On Android, level 46 has a runway and a plane that waits for you
-- On iPhone, the fence of level 46 now hides a bar that really flows
+- Level 26: the bubble goes every way the phone leans, and the bar fills when it is in its ring
+- On Android, the ball of level 80 follows your finger, even on a slow phone
 - On iPhone, level 84 can be won again when played from the list
-- Level 79 has been reworked: a new puzzle, and water that really flows
-- Level 83 has been reworked: the crumbs of what you scratch really fall
 - Asking for a hint is simpler: the bar no longer comments
 - The iPhone and iPad game now has the same version numbers as the Android one
 

@@ -1,3 +1,5 @@
-Le panier du niveau 80 est plus juste
-• Sur un téléphone lent, le ballon partait parfois trop vite ou trop doucement : il suit maintenant ton doigt
-• Les niveaux 79 et 83 ont été retravaillés : de l'eau qui coule vraiment, et des miettes qui tombent vraiment
+Cinq niveaux refaits : 26, 37, 46, 79 et 83
+• Une piste de décollage, de l’eau qui se verse, des miettes qui tombent…
+• La bulle du 26 va enfin dans tous les sens
+• Le panier du 80 est plus juste sur les téléphones lents
+• Demander un indice est plus simple
