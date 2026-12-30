@@ -196,7 +196,7 @@
 "play_again" = "Play a level again";
 "plug" = "A power plug";
 "rate" = "Rate the game";
-"rules" = "Fill the bar to reach the next level. It fills differently every time: it is up to you to find out how, with your fingers or with the phone.\n\nStuck? A “?” shows up in the end. It may judge you a little.";
+"rules" = "Fill the bar to reach the next level. It fills differently every time: it is up to you to find out how, with your fingers or with the phone.\n\nStuck? A “?” shows up in the end.";
 "run_go" = "Let's go";
 "run_new_record" = "A new best time!";
 "run_passed" = "Levels skipped: %1$d";

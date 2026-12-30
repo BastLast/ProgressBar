@@ -10,7 +10,7 @@
     <string name="look_full">Pleine couleur</string>
     <string name="sound">Son</string>
     <string name="back">Retour</string>
-    <string name="rules">Remplissez la barre pour passer au niveau suivant. Elle se remplit chaque fois autrement : à vous de trouver comment, avec les doigts ou avec le téléphone.\n\nVous séchez ? Un « ? » finit par apparaître. Il vous jugera un peu.</string>
+    <string name="rules">Remplissez la barre pour passer au niveau suivant. Elle se remplit chaque fois autrement : à vous de trouver comment, avec les doigts ou avec le téléphone.\n\nVous séchez ? Un « ? » finit par apparaître.</string>
     <string name="the_end">Bravo, toutes les barres sont pleines !\nMerci d\'avoir joué. D\'autres niveaux arriveront.</string>
     <string name="play_again">Rejouer un niveau</string>
     <string name="rate">Noter le jeu</string>

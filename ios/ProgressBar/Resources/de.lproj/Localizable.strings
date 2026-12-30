@@ -196,7 +196,7 @@
 "play_again" = "Level wiederholen";
 "plug" = "Ein Netzstecker";
 "rate" = "Spiel bewerten";
-"rules" = "Fülle den Balken, um ins nächste Level zu kommen. Er füllt sich jedes Mal anders: Finde heraus wie, mit den Fingern oder mit dem Handy.\n\nHängst du fest? Irgendwann erscheint ein „?“. Es urteilt ein bisschen über dich.";
+"rules" = "Fülle den Balken, um ins nächste Level zu kommen. Er füllt sich jedes Mal anders: Finde heraus wie, mit den Fingern oder mit dem Handy.\n\nHängst du fest? Irgendwann erscheint ein „?“.";
 "run_go" = "Los geht’s";
 "run_new_record" = "Neue Bestzeit!";
 "run_passed" = "Übersprungene Level: %1$d";

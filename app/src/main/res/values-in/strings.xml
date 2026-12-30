@@ -22,7 +22,7 @@
     <string name="same_author">Dari pembuat yang sama</string>
     <string name="crownicles">Crownicles, gim petualangan abad pertengahan</string>
     <string name="the_end">Hebat, semua bilah sudah penuh!\nTerima kasih sudah bermain. Akan ada level baru.</string>
-    <string name="rules">Isi bilahnya untuk lanjut ke level berikutnya. Cara mengisinya selalu berbeda: temukan caranya, dengan jari atau dengan ponsel.\n\nBuntu? Nanti “?” akan muncul. Ia akan sedikit menghakimimu.</string>
+    <string name="rules">Isi bilahnya untuk lanjut ke level berikutnya. Cara mengisinya selalu berbeda: temukan caranya, dengan jari atau dengan ponsel.\n\nBuntu? Nanti “?” akan muncul.</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 
     <!-- One per level, in their order -->

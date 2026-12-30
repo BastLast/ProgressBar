@@ -196,7 +196,7 @@
 "play_again" = "Rejouer un niveau";
 "plug" = "Une prise électrique";
 "rate" = "Noter le jeu";
-"rules" = "Remplissez la barre pour passer au niveau suivant. Elle se remplit chaque fois autrement : à vous de trouver comment, avec les doigts ou avec le téléphone.\n\nVous séchez ? Un « ? » finit par apparaître. Il vous jugera un peu.";
+"rules" = "Remplissez la barre pour passer au niveau suivant. Elle se remplit chaque fois autrement : à vous de trouver comment, avec les doigts ou avec le téléphone.\n\nVous séchez ? Un « ? » finit par apparaître.";
 "run_go" = "C'est parti";
 "run_new_record" = "Nouveau record !";
 "run_passed" = "Niveaux passés : %1$d";

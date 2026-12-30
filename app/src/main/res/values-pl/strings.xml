@@ -22,7 +22,7 @@
     <string name="same_author">Od tego samego twórcy</string>
     <string name="crownicles">Crownicles, średniowieczna gra przygodowa</string>
     <string name="the_end">Brawo, wszystkie paski są pełne!\nDziękujemy za grę. Będzie więcej poziomów.</string>
-    <string name="rules">Wypełnij pasek, aby przejść do następnego poziomu. Za każdym razem wypełnia się inaczej: odkryj jak, palcami albo telefonem.\n\nUtknęło? W końcu pojawi się „?”. Trochę cię oceni.</string>
+    <string name="rules">Wypełnij pasek, aby przejść do następnego poziomu. Za każdym razem wypełnia się inaczej: odkryj jak, palcami albo telefonem.\n\nUtknęło? W końcu pojawi się „?”.</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 
     <!-- One per level, in their order -->

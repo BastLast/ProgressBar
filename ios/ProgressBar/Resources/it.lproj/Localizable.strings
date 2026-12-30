@@ -196,7 +196,7 @@
 "play_again" = "Rigioca un livello";
 "plug" = "Una spina elettrica";
 "rate" = "Valuta il gioco";
-"rules" = "Riempi la barra per passare al livello successivo. Si riempie ogni volta in modo diverso: scopri come, con le dita o con il telefono.\n\nBloccato? Prima o poi appare un «?». Ti giudicherà un pochino.";
+"rules" = "Riempi la barra per passare al livello successivo. Si riempie ogni volta in modo diverso: scopri come, con le dita o con il telefono.\n\nBloccato? Prima o poi appare un «?».";
 "run_go" = "Andiamo";
 "run_new_record" = "Nuovo record!";
 "run_passed" = "Livelli saltati: %1$d";

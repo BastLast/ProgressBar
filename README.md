@@ -27,7 +27,7 @@
 
 Press, of course. But also shake, tilt, turn over, plug in, knock… or do nothing at all. Nobody tells you how.
 
-- **100 levels**, each with an idea of its own, and hints that judge you a little
+- **100 levels**, each with an idea of its own, and hints when you are stuck
 - A **speedrun** of them all once the game is finished, with a world ranking
 - 14 languages, three looks, sounds made for the game
 - No account, no ad network, no permission to grant. Nothing is sent unless you turn on Google Play Games or Game Center

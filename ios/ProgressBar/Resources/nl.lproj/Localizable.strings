@@ -196,7 +196,7 @@
 "play_again" = "Level opnieuw spelen";
 "plug" = "Een stekker";
 "rate" = "Beoordeel het spel";
-"rules" = "Vul de balk om naar het volgende level te gaan. Hij vult zich elke keer anders: ontdek hoe, met je vingers of met de telefoon.\n\nZit je vast? Uiteindelijk verschijnt er een ‘?’. Hij oordeelt een beetje over je.";
+"rules" = "Vul de balk om naar het volgende level te gaan. Hij vult zich elke keer anders: ontdek hoe, met je vingers of met de telefoon.\n\nZit je vast? Uiteindelijk verschijnt er een ‘?’.";
 "run_go" = "Aan de slag";
 "run_new_record" = "Nieuw record!";
 "run_passed" = "Overgeslagen levels: %1$d";

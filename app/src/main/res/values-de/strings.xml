@@ -22,7 +22,7 @@
     <string name="same_author">Vom selben Entwickler</string>
     <string name="crownicles">Crownicles, ein mittelalterliches Abenteuerspiel</string>
     <string name="the_end">Bravo, alle Balken sind voll!\nDanke fürs Spielen. Weitere Level folgen.</string>
-    <string name="rules">Fülle den Balken, um ins nächste Level zu kommen. Er füllt sich jedes Mal anders: Finde heraus wie, mit den Fingern oder mit dem Handy.\n\nHängst du fest? Irgendwann erscheint ein „?“. Es urteilt ein bisschen über dich.</string>
+    <string name="rules">Fülle den Balken, um ins nächste Level zu kommen. Er füllt sich jedes Mal anders: Finde heraus wie, mit den Fingern oder mit dem Handy.\n\nHängst du fest? Irgendwann erscheint ein „?“.</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 
     <!-- One per level, in their order -->

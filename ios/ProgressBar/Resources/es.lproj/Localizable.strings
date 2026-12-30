@@ -196,7 +196,7 @@
 "play_again" = "Repetir un nivel";
 "plug" = "Un enchufe";
 "rate" = "Valorar el juego";
-"rules" = "Llena la barra para pasar al siguiente nivel. Cada vez se llena de otra manera: descubre cómo, con los dedos o con el teléfono.\n\n¿Atascado? Al final aparece un «?». Te juzgará un poco.";
+"rules" = "Llena la barra para pasar al siguiente nivel. Cada vez se llena de otra manera: descubre cómo, con los dedos o con el teléfono.\n\n¿Atascado? Al final aparece un «?».";
 "run_go" = "¡Vamos!";
 "run_new_record" = "¡Nuevo récord!";
 "run_passed" = "Niveles saltados: %1$d";

@@ -196,7 +196,7 @@
 "play_again" = "Bir bölümü yeniden oyna";
 "plug" = "Bir elektrik fişi";
 "rate" = "Oyunu değerlendir";
-"rules" = "Sonraki bölüme geçmek için çubuğu doldur. Her seferinde farklı dolar: nasıl olduğunu parmaklarınla ya da telefonla sen bul.\n\nTakıldın mı? Sonunda bir “?” belirir. Seni birazcık yargılar.";
+"rules" = "Sonraki bölüme geçmek için çubuğu doldur. Her seferinde farklı dolar: nasıl olduğunu parmaklarınla ya da telefonla sen bul.\n\nTakıldın mı? Sonunda bir “?” belirir.";
 "run_go" = "Haydi";
 "run_new_record" = "Yeni rekor!";
 "run_passed" = "Geçilen bölümler: %1$d";
