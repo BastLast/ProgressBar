@@ -4,11 +4,12 @@ What each version brought to the players, with the date it reached Google Play. 
 
 ## 2.4.0 (not out yet)
 
-Six levels made anew
+Seven levels made anew
 
 - Level 79: a new puzzle, and water that really flows
 - Level 83: scratch, and watch where the crumbs fall
 - Level 87: feel for the notches of the safe, the dial follows your hand
+- Level 89: a lamp, a bar, and what is left once the light is off
 - Level 46: a runway and a plane that waits for you on Android, a livelier fence on iPhone
 - Level 37 gives a better idea of what it wants
 - Level 26: the bubble goes every way the phone leans, and the bar fills when it is in its ring
