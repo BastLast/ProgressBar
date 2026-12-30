@@ -3,7 +3,7 @@
 
   scripts/release.py check              the versions in the code are ready to be sent
   scripts/release.py plan               the tags of what is to be sent, one line per store: those that do not exist yet
-  scripts/release.py notes v2.4.0       what CHANGELOG.md says of it (ios-v1.0.0-12 for the iPhone)
+  scripts/release.py notes v2.4.0       what CHANGELOG.md says of it (ios-v2.4.0-12 for the iPhone)
 """
 import pathlib, re, subprocess, sys
 
@@ -31,8 +31,9 @@ def iphone():
 
 
 def title(tag):
+    """The version a tag is of. Both games share their numbers; the one of the build is up to each store."""
     phone = re.fullmatch(r"ios-v([\d.]+)-(\d+)", tag)
-    return f"iPhone {phone[1]}" if phone else tag.removeprefix("v")
+    return phone[1] if phone else tag.removeprefix("v")
 
 
 def notes(name):
@@ -59,7 +60,9 @@ def number(name):
 
 def check():
     (name, code), (phone, build) = android(), iphone()
-    notes(name), notes(f"iPhone {phone}")
+    if name != phone:
+        fail(f"Android is at {name} and the iPhone at {phone}: both games share their versions")
+    notes(name)
     long = [f"{file.parent.name}: {len(text)} characters of news, from 1 to 500 wanted" for file in sorted(PLAY.glob("*/nouveautes.txt"))
             if not 0 < len(text := file.read_text().strip()) <= 500]
     if long:
@@ -71,7 +74,7 @@ def check():
         before = "v" + ".".join(map(str, last))
         if old := stale(before):
             fail(f"store/*/nouveautes.txt still tells the news of {before}: {', '.join(old)}")
-    print(f"Android {name} ({code}), iPhone {phone} ({build})")
+    print(f"{name}: Android build {code}, iPhone build {build}")
 
 
 def plan():

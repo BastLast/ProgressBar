@@ -1,6 +1,13 @@
 # Changelog
 
-What each version brought to the players, with the date it reached Google Play. The iPhone and iPad game has its own numbers, under [iPhone](#iphone).
+What each version brought to the players, with the date it reached Google Play. Since 2.4.0, the iPhone and iPad game has the same versions; its first one is under [iPhone](#iphone).
+
+## 2.4.0 (not out yet)
+
+The basket of level 80 is fairer
+
+- On a slow Android phone, your throw could go too fast or too slow: it now follows your finger
+- The iPhone and iPad game now has the same version numbers as the Android one
 
 ## 2.3.1 (2026-12-28)
 
