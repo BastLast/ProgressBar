@@ -1,4 +1,5 @@
-100 level, 40 di antaranya baru!
-• Kali ini tidak ada yang mulai dari awal: progresmu tetap tersimpan
-• Tekan Main: level baru muncul lebih dulu
-• Tarik, gosok, cabut, balik… dan tetap ada dua petunjuk saat kamu buntu
+Tujuh level dibuat ulang: 26, 37, 46, 79, 83, 87, dan 89
+• Air yang dituang, remah yang berjatuhan, brankas yang dibuka dengan meraba…
+• Gelembung di level 26 akhirnya bergerak ke segala arah
+• Daftar level terbuka di tempat terakhir kamu melihatnya
+• Meminta petunjuk kini lebih sederhana
