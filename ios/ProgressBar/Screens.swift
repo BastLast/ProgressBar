@@ -137,15 +137,15 @@ final class LevelChoice: Screen {
         let rows = (Levels.order.count + columns - 1) / columns
         let high = CGFloat(rows) * cell.height, top = max(12, (H - high) / 2)
         scroll.contentSize = CGSize(width: W, height: high + 2 * top)
-        for (index, birth) in Levels.order.enumerated() {
-            let own = game.progress.look.paint(index + 1), open = game.progress.isOpen(birth)
+        for (index, id) in Levels.order.enumerated() {
+            let own = game.progress.look.paint(index + 1), open = game.progress.isOpen(id)
             let tile = Tile(String(index + 1), own.fill).sized(cell.width - 6, cell.height - 6).named("level\(index + 1)")
             // The ink of the full look is that of every level: the colour goes behind instead
             if game.progress.look == .full { tile.backgroundColor = own.ground; tile.layer.cornerRadius = 16 }
             tile.isEnabled = open
             if !open { tile.accessibilityTraits = [.button, .notEnabled] }
             tile.alpha = open ? 1 : 0.25
-            tile.onPress = { [game] in game.play(birth) }
+            tile.onPress = { [game] in game.play(id) }
             scroll.addSubview(tile)
             tile.at(W / 2 + (CGFloat(index % columns) - 4.5) * cell.width, top + (CGFloat(index / columns) + 0.5) * cell.height)
             tile.transform = CGAffineTransform(scaleX: 0.01, y: 0.01)

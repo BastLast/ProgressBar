@@ -6,7 +6,7 @@ import android.os.SystemClock
 import androidx.core.content.edit
 import com.bastlast.progressbar.levels.LEVELS
 import com.bastlast.progressbar.levels.Level
-import com.bastlast.progressbar.levels.birth
+import com.bastlast.progressbar.levels.id
 import com.bastlast.progressbar.levels.isPlayableOn
 import java.util.Locale
 
@@ -17,7 +17,7 @@ import java.util.Locale
 object Run {
     private const val FILE = "run"
 
-    /** The level to play now, by the number it was born with; 0 when no run is under way. */
+    /** The level to play now, by its id; 0 when no run is under way. */
     private const val NEXT = "next"
     private const val ELAPSED = "elapsed"
     private const val PASSED = "passed"
@@ -42,15 +42,15 @@ object Run {
 
     /** The level a run left halfway goes on with. */
     private fun next(context: Context): Class<out Level>? {
-        val birth = kept(context).getInt(NEXT, 0)
-        return levels(context).firstOrNull { it.birth == birth }
+        val id = kept(context).getInt(NEXT, 0)
+        return levels(context).firstOrNull { it.id == id }
     }
 
     fun isUnderWay(context: Context) = next(context) != null
 
     fun start(context: Context): Intent {
         kept(context).edit {
-            putInt(NEXT, levels(context).first().birth)
+            putInt(NEXT, levels(context).first().id)
             putLong(ELAPSED, 0)
             putInt(PASSED, 0)
         }
@@ -65,7 +65,7 @@ object Run {
     /** Back in the menu: the levels opened from there are not part of the run. */
     fun putAside(context: Context) = kept(context).edit { putBoolean(ON, false) }
 
-    fun isPlaying(context: Context, birth: Int) = kept(context).run { getBoolean(ON, false) && getInt(NEXT, 0) == birth }
+    fun isPlaying(context: Context, id: Int) = kept(context).run { getBoolean(ON, false) && getInt(NEXT, 0) == id }
 
     fun startClock() {
         startedAt = SystemClock.elapsedRealtime()
@@ -83,12 +83,12 @@ object Run {
     fun passed(context: Context) = kept(context).getInt(PASSED, 0)
 
     /** The level is behind; what follows is told by [after]. */
-    fun leave(context: Context, birth: Int, isPassedOver: Boolean) {
+    fun leave(context: Context, id: Int, isPassedOver: Boolean) {
         stopClock(context)
         val levels = levels(context)
-        val next = levels.getOrNull(levels.indexOfFirst { it.birth == birth } + 1)
+        val next = levels.getOrNull(levels.indexOfFirst { it.id == id } + 1)
         kept(context).edit {
-            putInt(NEXT, next?.birth ?: 0)
+            putInt(NEXT, next?.id ?: 0)
             if (isPassedOver) {
                 putInt(PASSED, passed(context) + 1)
                 putLong(ELAPSED, elapsed(context) + PENALTY_MS)

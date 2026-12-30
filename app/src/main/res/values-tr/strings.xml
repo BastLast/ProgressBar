@@ -23,7 +23,7 @@
     <string name="rules">Sonraki bölüme geçmek için çubuğu doldur. Her seferinde farklı dolar: nasıl olduğunu parmaklarınla ya da telefonla sen bul.\n\nTakıldın mı? Sonunda bir “?” belirir.</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 
-    <!-- One per level, in their order -->
+    <!-- One per level, by its id in Levels.kt, from 1 to 36: not by the number it shows -->
     <string-array name="hints">
         <item>Sadece düğme.</item>
         <item>Asla üst üste iki kez aynısı değil.</item>
@@ -51,7 +51,7 @@
         <item>İki elini de kullanmalısın.</item>
         <item>Masaya koy ve tam bir tur döndür.</item>
         <item>İzle, sonra tekrarla.</item>
-        <item /> <!-- The 27th has two, in hints.xml -->
+        <item /> <!-- Id 27 has two, in hints.xml -->
         <item>Tamamen düz bir yere koy.</item>
         <item>Biraz uyusun: ekranı kapat.</item>
         <item />
@@ -59,7 +59,7 @@
         <item>Çubuk saniyeleri izler. Dakika başında bas.</item>
         <item>Geri dön, korkma.</item>
         <item>Zaten dolu mu? Yalan söylüyor. Onu başa kadar geri it.</item>
-        <item>Eline al, gözlerini kapat, sonra tekrarla.</item>
+        <item>Düğmenin yanıp sönüşünü izle, sonra tekrarla: kısa ya da uzun.</item>
         <item>Düşen bir asansörde ağırlığı yoktur. Sıkıca tut ve birkaç kez hızla aşağı indir.</item>
     </string-array>
 </resources>

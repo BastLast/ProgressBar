@@ -5,21 +5,21 @@ import android.hardware.camera2.CameraManager
 import android.os.SystemClock
 import android.view.MotionEvent
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.bastlast.progressbar.levels.Level62
-import com.bastlast.progressbar.levels.Level65
-import com.bastlast.progressbar.levels.Level69
-import com.bastlast.progressbar.levels.Level72
-import com.bastlast.progressbar.levels.Level97
+import com.bastlast.progressbar.levels.Flashlight
+import com.bastlast.progressbar.levels.MouseArrow
+import com.bastlast.progressbar.levels.PondReflection
+import com.bastlast.progressbar.levels.ShutEye
+import com.bastlast.progressbar.levels.SleepingCat
+import kotlin.math.hypot
+import kotlin.math.min
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import kotlin.math.hypot
-import kotlin.math.min
 
 /**
- * Plays the drawn levels born from 60 to 97 with real touches, and checks that the likely mistake does not win.
+ * Plays the drawn levels of ids 60 to 97 with real touches, and checks that the likely mistake does not win.
  * Places are given from the middle of the bar, in the units of the drawings. 61 and 69 are played by
  * scripts/play-sensors-b.sh.
  */
@@ -60,10 +60,10 @@ class LevelsBTest : Player() {
         rest(50)
     }
 
-    private fun mistake(birth: Int, highest: Int = 0, moves: Activity.() -> Unit) = open(birth).run {
+    private fun mistake(id: Int, highest: Int = 0, moves: Activity.() -> Unit) = open(id).run {
         moves()
         assertTrue("filled ${filled()}", filled() <= highest)
-        assertFalse(hasWon(birth))
+        assertFalse(hasWon(id))
     }
 
     /** A flick at this speed, in units per second, however slow the phone is. */
@@ -80,7 +80,7 @@ class LevelsBTest : Player() {
         rest(2_000)
     }
 
-    @Test fun level60() = play(60) {
+    @Test fun zeroBasket() = play(60) {
         // As a player does, a little stronger or weaker until it goes in; a miss widens the basket
         val strengths = listOf(1f, 1f, 1f, 0.95f, 1.05f, 0.9f, 1.1f)
         val limit = SystemClock.uptimeMillis() + 90_000
@@ -91,20 +91,20 @@ class LevelsBTest : Player() {
         }
     }
 
-    @Test fun level60_tappingTheZero() = mistake(60) { repeat(4) { press(at(R.id.number)); press(on(30f, -85f)) } }
+    @Test fun zeroBasket_tappingTheZero() = mistake(60) { repeat(4) { press(at(R.id.number)); press(on(30f, -85f)) } }
 
-    @Test fun level62() = play(62) { Level62.SPOTS.forEach { (x, y) -> press(on(x, y)); rest(700) } }
+    @Test fun pondReflection() = play(62) { PondReflection.SPOTS.forEach { (x, y) -> press(on(x, y)); rest(700) } }
 
-    @Test fun level62_pressingTheReflection() = mistake(62) { repeat(4) { Level62.SPOTS.forEach { (x, y) -> press(on(x, -y)) } } }
+    @Test fun pondReflection_pressingTheReflection() = mistake(62) { repeat(4) { PondReflection.SPOTS.forEach { (x, y) -> press(on(x, -y)) } } }
 
-    @Test fun level63() = play(63) {
+    @Test fun sticker() = play(63) {
         val corner = corner()
         drag(corner, -120f to 20f, -260f to -60f)
     }
 
     private fun Activity.corner() = reach - 20 to (resources.displayMetrics.heightPixels - middle().second - 62 * resources.displayMetrics.density) / unit
 
-    @Test fun level63_pressingThePrintedButton() = mistake(63, highest = 100) {
+    @Test fun sticker_pressingThePrintedButton() = mistake(63, highest = 100) {
         // Under the sheet, the bar is full from the start
         repeat(5) { press(on(0f, 88f)) }
         rest(1_500)
@@ -113,26 +113,26 @@ class LevelsBTest : Player() {
         rest(600)
     }
 
-    private fun Level65.pointAt() {
+    private fun MouseArrow.pointAt() {
         val place = onScreen { floatArrayOf(arrow.x, arrow.y, key.first, key.second) }
         val x = (place[2] - place[0]) / 1.25f
         val y = (place[3] - place[1]) / 1.25f
         drag(-x / 2 to 60 - y / 2, x / 2 to 60 + y / 2)
     }
 
-    @Test fun level65() = play(65) {
+    @Test fun mouseArrow() = play(65) {
         repeat(3) {
-            (this as Level65).pointAt()
+            (this as MouseArrow).pointAt()
             press(on(-250f, 20f))
             rest(400)
         }
     }
 
-    @Test fun level65_pressingTheButton() = mistake(65) { repeat(5) { onScreen { (this as Level65).key }.let { (x, y) -> press(on(x, y)) } } }
+    @Test fun mouseArrow_pressingTheButton() = mistake(65) { repeat(5) { onScreen { (this as MouseArrow).key }.let { (x, y) -> press(on(x, y)) } } }
 
     /** Another app holds the camera, or the battery is low: the level gives way, without costing anything. */
-    @Test fun level69_withoutLamp() {
-        val level = open(69) as Level69
+    @Test fun flashlight_withoutLamp() {
+        val level = open(69) as Flashlight
         onScreen { context.getSystemService(CameraManager::class.java).cameraIdList.forEach(level.lamps::onTorchModeUnavailable) }
         rest(2_000)
         assertFalse(level.isFinishing)
@@ -153,7 +153,7 @@ class LevelsBTest : Player() {
         rest(700)
     }
 
-    @Test fun level71() = play(71) {
+    @Test fun swappedDigits() = play(71) {
         assertEquals("as full as the number says", 59, filled())
         val (left, right) = digits()
         swipe(left, right)
@@ -162,7 +162,7 @@ class LevelsBTest : Player() {
         pour(1)
     }
 
-    @Test fun level71_touchingEach() = play(71) {
+    @Test fun swappedDigits_touchingEach() = play(71) {
         digits().forEach { press(it) }
         rest(500)
         assertEquals(95, filled())
@@ -177,7 +177,7 @@ class LevelsBTest : Player() {
         pour(1)
     }
 
-    @Test fun level71_pouringTooSoon() = mistake(71, highest = 59) {
+    @Test fun swappedDigits_pouringTooSoon() = mistake(71, highest = 59) {
         pour(0)
         pour(1)
         repeat(6) { press(digits()[1]) }
@@ -185,20 +185,20 @@ class LevelsBTest : Player() {
     }
 
     /** Swapped, but the screen is made again: nothing is lost, and it is not won yet. */
-    @Test fun level71_onlySwapping() = mistake(71, highest = 95) {
+    @Test fun swappedDigits_onlySwapping() = mistake(71, highest = 95) {
         digits().forEach { press(it) }
         onScreen { recreate() }
         rest(1_500)
         assertEquals(95, shown()!!.filled())
     }
 
-    @Test fun level72() = play(72) {
-        val level = this as Level72
+    @Test fun shutEye() = play(72) {
+        val level = this as ShutEye
         val length = 2 * (reach - 16)
         val start = 16 - reach
         val limit = SystemClock.uptimeMillis() + 90_000
         while (!hasWon(72) && !isFinishing && SystemClock.uptimeMillis() < limit) {
-            if (onScreen { level.eye } != Level72.Eye.SHUT) {
+            if (onScreen { level.eye } != ShutEye.Eye.SHUT) {
                 rest(15)
                 continue
             }
@@ -207,7 +207,7 @@ class LevelsBTest : Player() {
         }
     }
 
-    @Test fun level72_neverStopping() = mistake(72, highest = 67) {
+    @Test fun shutEye_neverStopping() = mistake(72, highest = 67) {
         val start = 16 - reach
         repeat(3) { drag(start to 0f, reach to 0f, steps = 50, pace = 50) }
     }
@@ -217,7 +217,7 @@ class LevelsBTest : Player() {
         rest(700)
     }
 
-    @Test fun level81() = play(81) {
+    @Test fun usbKey() = play(81) {
         pushKey()
         press(on(-250f, 45f))
         rest(300)
@@ -227,37 +227,37 @@ class LevelsBTest : Player() {
         pushKey()
     }
 
-    @Test fun level81_pushingHarder() = mistake(81) {
+    @Test fun usbKey_pushingHarder() = mistake(81) {
         repeat(4) { pushKey() }
         press(on(-250f, 45f))
         repeat(2) { pushKey() }
     }
 
-    @Test fun level85() = play(85) {
+    @Test fun twoZeros() = play(85) {
         drag(-285f to 112f, 60f to 78f)
         rest(500)
         assertEquals(10, filled())
         drag(285f to 112f, 120f to 78f)
     }
 
-    @Test fun level85_onTheLeft() = mistake(85, highest = 1) {
+    @Test fun twoZeros_onTheLeft() = mistake(85, highest = 1) {
         drag(-285f to 112f, -60f to 78f)
         rest(400)
         drag(285f to 112f, -90f to 78f)
         rest(400)
     }
 
-    @Test fun level91() = play(91) { drag(205f to 152f, 280f to 180f) }
+    @Test fun shoeLace() = play(91) { drag(205f to 152f, 280f to 180f) }
 
-    @Test fun level91_pullingTheLoops() = mistake(91) {
+    @Test fun shoeLace_pullingTheLoops() = mistake(91) {
         repeat(3) {
             drag(-170f to 40f, -260f to 20f)
             drag(170f to 40f, 260f to 20f)
         }
     }
 
-    @Test fun level97() = play(97) {
-        val level = this as Level97
+    @Test fun sleepingCat() = play(97) {
+        val level = this as SleepingCat
         val down = SystemClock.uptimeMillis()
         val limit = down + 12_000
         var turn = 0
@@ -272,8 +272,8 @@ class LevelsBTest : Player() {
     }
 
     /** A finger that only rests on it, lifted for an instant: the cat ends up on its back, and the level is still to be won. */
-    @Test fun level97_strokingTheCat() = mistake(97) {
-        val level = this as Level97
+    @Test fun sleepingCat_strokingTheCat() = mistake(97) {
+        val level = this as SleepingCat
         fun touch(milliseconds: Long) {
             val down = SystemClock.uptimeMillis()
             send(MotionEvent.ACTION_DOWN, down, on(0f, 60f))
@@ -290,15 +290,15 @@ class LevelsBTest : Player() {
         while (onScreen { level.rolled } == null && SystemClock.uptimeMillis() < limit) rest(50)
         assertTrue("it rolls over", onScreen { level.rolled } != null)
         send(MotionEvent.ACTION_UP, down, on(0f, 60f))
-        assertTrue("it has not moved", hypot(onScreen { level.x }, onScreen { level.y } - Level97.ON_THE_BAR) < 1)
+        assertTrue("it has not moved", hypot(onScreen { level.x }, onScreen { level.y } - SleepingCat.ON_THE_BAR) < 1)
     }
 
-    @Test fun level97_pushingTheCat() = mistake(97) {
-        val level = this as Level97
+    @Test fun sleepingCat_pushingTheCat() = mistake(97) {
+        val level = this as SleepingCat
         repeat(3) {
             drag(-40f to 70f, 250f to 70f)
             drag(0f to 60f, 0f to 190f)
         }
-        assertTrue("it has not moved", hypot(onScreen { level.x }, onScreen { level.y } - Level97.ON_THE_BAR) < 1)
+        assertTrue("it has not moved", hypot(onScreen { level.x }, onScreen { level.y } - SleepingCat.ON_THE_BAR) < 1)
     }
 }

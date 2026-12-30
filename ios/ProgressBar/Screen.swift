@@ -252,10 +252,10 @@ final class Game: UIViewController {
     /// The button of a level that is on the icon of the game was pressed: perhaps before the game was even there.
     func pressedOnIcon() {
         // Once won, it still wins the level played again, but takes nobody there from another screen
-        guard screen == nil || screen is Level83 || !progress.won.contains(83) || run.isPlaying(83) else { Level83.leaveIcon(); return }
+        guard screen == nil || screen is AppShortcut || !progress.won.contains(83) || run.isPlaying(83) else { AppShortcut.leaveIcon(); return }
         if screen == nil { isIconPressed = true; return }
-        if !(screen is Level83) { play(83) }
-        (screen as? Level83)?.isPressed = true
+        if !(screen is AppShortcut) { play(83) }
+        (screen as? AppShortcut)?.isPressed = true
     }
 
     private var isIconPressed = false
@@ -310,16 +310,16 @@ final class Game: UIViewController {
         show(Menu(self))
     }
 
-    /// A level by the number it was born with, or the end when there is none left.
-    func play(_ birth: Int?, from colour: UIColor? = nil) {
-        guard let birth, let type = Levels.type(birth) else { show(TheEnd(self)); return }
-        show(type.init(self, birth: birth, from: colour))
+    /// A level by its id, or the end when there is none left.
+    func play(_ id: Int?, from colour: UIColor? = nil) {
+        guard let id, let type = Levels.type(id) else { show(TheEnd(self)); return }
+        show(type.init(self, id: id, from: colour))
     }
 
     /// The next level of the run, or the time made once there is none left.
     func playRun(from colour: UIColor? = nil) {
-        guard let birth = run.goOn() else { show(Speedrun(self, isOver: true)); return }
-        play(birth, from: colour)
+        guard let id = run.goOn() else { show(Speedrun(self, isOver: true)); return }
+        play(id, from: colour)
     }
 
     override func viewDidLayoutSubviews() {

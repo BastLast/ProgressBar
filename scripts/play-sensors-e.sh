@@ -3,6 +3,8 @@
 # on a running emulator whose image allows `adb root`, and checks that the likely mistakes do not win.
 # Usage: scripts/play-sensors-e.sh [emulator-5554]
 set -u
+# The numbers of the levels are their ids, not those they show
+. "$(dirname "$0")/level.sh"
 PKG=com.bastlast.progressbar
 ADB="${ANDROID_HOME:-$HOME/Library/Android/sdk}/platform-tools/adb -s ${1:-emulator-5554}"
 failed=0
@@ -18,7 +20,7 @@ try() {
 	# All those before it are won, or its shortcut would not open it
 	[ "$number" = 83 ] && $ADB shell "run-as $PKG sh -c 'seq -s, 1 100 | sed s/,83,/,/ > files/done'"
 	hold "$start"
-	$ADB shell am start -W -n "$PKG/.levels.Level$number" > /dev/null 2>&1; sleep 2
+	$ADB shell am start -W -n "$PKG/$(activity "$number")" > /dev/null 2>&1; sleep 2
 	"$@"; sleep 1
 	won "$number" && got=done
 	if [ $got = "$expected" ]; then echo "level $number, $name: $got, as expected"; else echo "level $number, $name: $got INSTEAD OF $expected"; failed=1; fi

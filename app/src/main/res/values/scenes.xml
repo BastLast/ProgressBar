@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
+<!-- What the drawing of a level shows, for the players who hear the screen rather than see it.
+     scene27 is for the level whose id is 27 in Levels.kt, not for the one that shows 27 -->
 <resources>
     <string name="scene27">The number is back to front. Below, a rubber stamp leans as the phone does; next to it, its print: the number the right way round, and a full bar</string>
     <string name="scene30">A plane waits at the start of a runway that is the bar; waves spread from the phone</string>

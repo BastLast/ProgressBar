@@ -95,9 +95,9 @@ The keys are secrets of the two environments of the repository, `google-play` an
 
 A good level is understood by trying, takes less than ten seconds once understood, and looks like no other.
 
-1. A class `LevelN` in `levels/`, which extends `Level`, `SensorLevel` or `SwipeLevel`. `N` is the number it is born with and keeps for ever, wherever it is played: the save goes by it. `filled` fills the bar, 100 wins, `fail()` empties it with a shake.
+1. A class in `levels/`, named after its idea, which extends `Level`, `SensorLevel` or `SwipeLevel`. `filled` fills the bar, 100 wins, `fail()` empties it with a shake.
 2. What goes under the bar: a layout (`controls`), a symbol (`sign`), or a drawing (`Scene`), described for screen readers in `scenes.xml`.
-3. Its line in `AndroidManifest.xml`, its place in `LEVELS` and, if it cannot do without them, its sensors in `NEEDED_SENSORS`.
+3. Its line in `AndroidManifest.xml`, its line in `Levels.kt`, where it is to be played, with the next free id. The id is for ever: the save, `hints_<id>` and `scene<id>` go by it, and it is not the number the player sees. And, if it cannot do without them, its sensors in `NEEDED_SENSORS`.
 4. Two clues in `hints.xml`, in each language.
 5. No colour of its own: `?attr/fill`, `?attr/ink`, `?attr/ground`… are painted by each look and each level.
 6. The same level on iPhone, and tests on both sides: one that wins, one that makes the most likely mistake.

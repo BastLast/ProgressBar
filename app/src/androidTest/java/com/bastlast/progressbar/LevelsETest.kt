@@ -9,20 +9,20 @@ import android.widget.TextView
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.view.isVisible
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.bastlast.progressbar.levels.AskForHelp
+import com.bastlast.progressbar.levels.BlindSearch
 import com.bastlast.progressbar.levels.Level
-import com.bastlast.progressbar.levels.Level77
-import com.bastlast.progressbar.levels.Level78
-import com.bastlast.progressbar.levels.Level84
+import com.bastlast.progressbar.levels.ZipFastener
 import com.bastlast.progressbar.levels.hints
+import kotlin.math.min
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import kotlin.math.min
 
 /**
- * Plays levels born from 77 to 88 with real touches, and checks that the likely mistake does not win. Places are given
+ * Plays levels of ids 77 to 88 with real touches, and checks that the likely mistake does not win. Places are given
  * from the middle of the bar, in the units of the drawings. 80, 83 and 86 are played by scripts/play-sensors-e.sh.
  */
 @RunWith(AndroidJUnit4::class)
@@ -63,22 +63,22 @@ class LevelsETest : Player() {
         assertTrue(isDone())
     }
 
-    private fun mistake(birth: Int, highest: Int = 0, moves: Activity.() -> Unit) = open(birth).run {
+    private fun mistake(id: Int, highest: Int = 0, moves: Activity.() -> Unit) = open(id).run {
         moves()
         assertTrue("filled ${filled()}", filled() <= highest)
-        assertFalse(hasWon(birth))
+        assertFalse(hasWon(id))
     }
 
-    private fun Activity.spot() = onScreen { (this as Level77).spot.let { it.x to it.y } }
+    private fun Activity.spot() = onScreen { (this as BlindSearch).spot.let { it.x to it.y } }
 
-    @Test fun level77() = play(77) {
+    @Test fun blindSearch() = play(77) {
         repeat(2) {
             val (x, y) = spot()
             press(on(x + 10, y), heldFor = 1_500)
         }
     }
 
-    @Test fun level77_tappingAtRandom() = mistake(77) {
+    @Test fun blindSearch_tappingAtRandom() = mistake(77) {
         for (x in -300..300 step 100) press(on(x.toFloat(), 105f))
         // Right on it, but not for long enough
         val (x, y) = spot()
@@ -89,7 +89,7 @@ class LevelsETest : Player() {
 
     /** Takes the slider of the zip to these places, from 0 to 1, without letting it go. */
     private fun Activity.zip(vararg places: Float) {
-        val level = this as Level78
+        val level = this as ZipFastener
         val reach = onScreen { level.scene.reach }
         val start = onScreen { level.sliderX }
         val path = (listOf(start) + places.map { (it * 2 - 1) * reach }).map { on(it, 20f) }
@@ -103,18 +103,18 @@ class LevelsETest : Player() {
         rest(50)
     }
 
-    @Test fun level78() = play(78) {
-        val back = Level78.BACK + 0.04f
-        zip(0.6f, Level78.THREADS[0] - back, 0.9f, Level78.THREADS[1] - back, 1.05f)
+    @Test fun zipFastener() = play(78) {
+        val back = ZipFastener.BACK + 0.04f
+        zip(0.6f, ZipFastener.THREADS[0] - back, 0.9f, ZipFastener.THREADS[1] - back, 1.05f)
     }
 
-    @Test fun level78_pulledHarder() = mistake(78, highest = 47) { repeat(4) { zip(1.1f) } }
+    @Test fun zipFastener_pulledHarder() = mistake(78, highest = 47) { repeat(4) { zip(1.1f) } }
 
-    @Test fun level79() = play(79) { drag(40f to 0f, 60f to bottom * 0.75f) }
+    @Test fun rubberBand() = play(79) { drag(40f to 0f, 60f to bottom * 0.75f) }
 
-    @Test fun level79_upwards() = play(79) { drag(-150f to 0f, -150f to -130f) }
+    @Test fun rubberBand_upwards() = play(79) { drag(-150f to 0f, -150f to -130f) }
 
-    @Test fun level79_notFarEnough() = mistake(79) {
+    @Test fun rubberBand_notFarEnough() = mistake(79) {
         repeat(4) { drag(0f to 0f, 0f to 70f) }
         // It empties at once
         rest(1_500)
@@ -127,9 +127,9 @@ class LevelsETest : Player() {
         for (stroke in 1..times) if (!hasWon(82)) drag(150f to 20f, 150f to bottom - 15)
     }
 
-    @Test fun level82() = play(82) { pullRoad(60) }
+    @Test fun farAwayBar() = play(82) { pullRoad(60) }
 
-    @Test fun level82_upwards() = play(82) {
+    @Test fun farAwayBar_upwards() = play(82) {
         pullRoad(2)
         rest(800)
         val before = filled()
@@ -139,13 +139,13 @@ class LevelsETest : Player() {
         pullRoad(60)
     }
 
-    @Test fun level82_draggingTheBar() = mistake(82) {
+    @Test fun farAwayBar_draggingTheBar() = mistake(82) {
         repeat(5) { drag(0f to -16f, 0f to bottom - 15) }
         drag(0f to -16f, 300f to -16f)
         repeat(3) { press(on(0f, -16f)) }
     }
 
-    @Test fun level82_leftAlone() = mistake(82, highest = 60) {
+    @Test fun farAwayBar_leftAlone() = mistake(82, highest = 60) {
         pullRoad(2)
         rest(500)
         val before = filled()
@@ -157,7 +157,7 @@ class LevelsETest : Player() {
     private fun shortcuts() = ShortcutManagerCompat.getDynamicShortcuts(context)
 
     /** As the home screen does with what the level gave it. */
-    @Test fun level83() {
+    @Test fun appShortcut() {
         open(83)
         context.startActivities(shortcuts().single().intents.onEach { it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) })
         assertWon(83)
@@ -165,7 +165,14 @@ class LevelsETest : Player() {
         await { shortcuts().isEmpty() }
     }
 
-    @Test fun level83_pressingTheDrawing() = mistake(83) {
+    /** Up to 2.4.0 the class had another name, which the shortcuts already on a phone still ask for. */
+    @Test fun appShortcut_fromAnOldShortcut() {
+        open(83)
+        context.startActivity(Intent("com.bastlast.progressbar.PRESSED").setClassName(context, "com.bastlast.progressbar.levels.Level83").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        assertWon(83)
+    }
+
+    @Test fun appShortcut_pressingTheDrawing() = mistake(83) {
         press(on(0f, 96f), heldFor = 800)
         rest(1_300)
         press(on(0f, 96f))
@@ -174,7 +181,7 @@ class LevelsETest : Player() {
         assertEquals(1, shortcuts().size)
     }
 
-    @Test fun level83_passedOver() {
+    @Test fun appShortcut_passedOver() {
         context.getSharedPreferences("tokens", 0).edit().clear().commit()
         open(83).run {
             onScreen { (this as Level).skip(findViewById(R.id.skip)) }
@@ -186,18 +193,18 @@ class LevelsETest : Player() {
         await { shortcuts().isEmpty() }
     }
 
-    @Test fun level84() = play(84) {
+    @Test fun askForHelp() = play(84) {
         repeat(5) {
             press(at(R.id.help))
             rest(500)
         }
     }
 
-    @Test fun level84_pressingElsewhere() = mistake(84) { repeat(6) { press(on(-200f + it * 80, 100f)) } }
+    @Test fun askForHelp_pressingElsewhere() = mistake(84) { repeat(6) { press(on(-200f + it * 80, 100f)) } }
 
-    @Test fun level84_theCluesAndTheWayOutStay() = mistake(84, highest = 20) {
+    @Test fun askForHelp_theCluesAndTheWayOutStay() = mistake(84, highest = 20) {
         val hint = findViewById<TextView>(R.id.hint)
-        val hints = Level84::class.java.hints(this)
+        val hints = AskForHelp::class.java.hints(this)
         press(at(R.id.help))
         rest(500)
         assertEquals(hints[0], hint.text)
@@ -214,31 +221,31 @@ class LevelsETest : Player() {
         press(at(R.id.no))
     }
 
-    @Test fun level87() = play(87) { drag(100f to 0f, 100f to bottom * 0.78f) }
+    @Test fun overflowingBar() = play(87) { drag(100f to 0f, 100f to bottom * 0.78f) }
 
-    @Test fun level87_upwards() = play(87) { drag(-200f to 0f, -200f to -122f) }
+    @Test fun overflowingBar_upwards() = play(87) { drag(-200f to 0f, -200f to -122f) }
 
-    @Test fun level87_pushingItBack() = mistake(87) {
+    @Test fun overflowingBar_pushingItBack() = mistake(87) {
         drag(reach - 5 to 0f, -reach to 0f)
         repeat(4) { press(on(0f, 0f)) }
         drag(0f to 0f, 0f to 80f)
         rest(1_000)
     }
 
-    @Test fun level88() = play(88) {
+    @Test fun infinityEight() = play(88) {
         press(on(-60f, 118f))
         drag(44f to 88f, 74f to 118f)
         rest(400)
         press(on(-60f, 118f))
     }
 
-    @Test fun level88_takenByItsMiddle() = play(88) {
+    @Test fun infinityEight_takenByItsMiddle() = play(88) {
         drag(44f to 118f, 130f to 118f)
         rest(400)
         press(on(44f, 118f))
     }
 
-    @Test fun level88_eightByEight() = mistake(88) {
+    @Test fun infinityEight_eightByEight() = mistake(88) {
         repeat(20) { press(on(if (it % 2 == 0) -60f else 44f, 118f)) }
         // Hardly turned, it stands up again
         drag(44f to 88f, 60f to 90f)
@@ -247,10 +254,11 @@ class LevelsETest : Player() {
     }
 
     @Test fun eachCanBeMadeAgain() {
-        for (birth in listOf(77, 78, 79, 80, 82, 83, 84, 86, 87, 88)) {
-            open(birth).let { instrumentation.runOnMainSync(it::recreate) }
+        for (id in listOf(77, 78, 79, 80, 82, 83, 84, 86, 87, 88)) {
+            val level = open(id)
+            instrumentation.runOnMainSync(level::recreate)
             rest(700)
-            assertEquals("Level$birth", shown()?.javaClass?.simpleName)
+            assertEquals(level.javaClass, shown()?.javaClass)
         }
     }
 

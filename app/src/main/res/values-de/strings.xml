@@ -23,7 +23,7 @@
     <string name="rules">Fülle den Balken, um ins nächste Level zu kommen. Er füllt sich jedes Mal anders: Finde heraus wie, mit den Fingern oder mit dem Handy.\n\nHängst du fest? Irgendwann erscheint ein „?“.</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 
-    <!-- One per level, in their order -->
+    <!-- One per level, by its id in Levels.kt, from 1 to 36: not by the number it shows -->
     <string-array name="hints">
         <item>Einfach der Knopf.</item>
         <item>Nie zweimal denselben hintereinander.</item>
@@ -51,7 +51,7 @@
         <item>Du brauchst beide Hände.</item>
         <item>Leg es auf den Tisch und dreh es einmal ganz herum.</item>
         <item>Zuschauen, dann wiederholen.</item>
-        <item /> <!-- The 27th has two, in hints.xml -->
+        <item /> <!-- Id 27 has two, in hints.xml -->
         <item>Leg es ganz flach hin.</item>
         <item>Lass es ein wenig schlafen: Schalte den Bildschirm aus.</item>
         <item />
@@ -59,7 +59,7 @@
         <item>Der Balken folgt den Sekunden. Drücke, wenn die Minute umspringt.</item>
         <item>Geh zurück, keine Angst.</item>
         <item>Schon voll? Er lügt. Schieb ihn zurück bis zum Anfang.</item>
-        <item>Nimm es in die Hand, schließ die Augen und wiederhole.</item>
+        <item>Schau, wie der Knopf blinkt, und wiederhole: kurz oder lang.</item>
         <item>In einem fallenden Aufzug wiegt es nichts. Halte es gut fest und senke es ruckartig, mehrmals.</item>
     </string-array>
 </resources>

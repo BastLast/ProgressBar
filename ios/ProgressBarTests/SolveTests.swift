@@ -11,7 +11,7 @@ final class SolveTests: XCTestCase {
     var hold = Motion()
     var level: Level { game.screen as! Level }
 
-    func open(_ birth: Int, size: CGSize = CGSize(width: 667, height: 375)) {
+    func open(_ id: Int, size: CGSize = CGSize(width: 667, height: 375)) {
         UserDefaults().removePersistentDomain(forName: "solve")
         sensors = FakeSensors()
         hold = Motion()
@@ -22,7 +22,7 @@ final class SolveTests: XCTestCase {
         window.isHidden = false
         game.view.frame = window.bounds
         game.view.layoutIfNeeded()
-        game.play(birth)
+        game.play(id)
         // Played by hand from here on
         sensors.stopMotion()
     }
@@ -89,9 +89,9 @@ final class SolveTests: XCTestCase {
 
     // MARK: How each level is won
 
-    private func solve(_ birth: Int) {
+    private func solve(_ id: Int) {
         let l = level, W = l.W, H = l.H
-        switch birth {
+        switch id {
         case 1: for _ in 0..<5 { press("key") }
         case 2: for turn in 0..<8 { press(turn % 2 == 0 ? "left" : "right") }
         case 3: for _ in 0..<5 { press("key"); wait(1) }
@@ -131,7 +131,7 @@ final class SolveTests: XCTestCase {
         case 24: (find("left") as! Key).isHighlighted = true; (find("right") as! Key).isHighlighted = true; wait(3)
         case 25: hold.spin = -3; wait(3)
         case 26:
-            let level = l as! Level26
+            let level = l as! Melody
             for _ in 0..<3 where !isWon {
                 while !level.isListening { wait(0.1) }
                 for square in level.melody { press("square\(square)"); wait(0.1) }
@@ -141,7 +141,7 @@ final class SolveTests: XCTestCase {
         case 29: wait(1); l.slept(); l.woke(after: 6)
         case 31: let field = find("frame") as! UITextField; field.text = String(repeating: "█", count: 20); field.sendActions(for: .editingChanged)
         case 32:
-            let level = l as! Level32
+            let level = l as! MinuteStrike
             level.now = { Date(timeIntervalSince1970: 1_800_000_030) }
             wait(0.2); press("key"); XCTAssertFalse(isWon)
             level.now = { Date(timeIntervalSince1970: 1_800_000_060) }
@@ -149,7 +149,7 @@ final class SolveTests: XCTestCase {
         case 33: for _ in 0..<5 { drag([at(l.whole.minX + 6, H / 2), at(l.whole.minX + 190, H / 2)]) }
         case 34: drag([at(l.barLeft + l.barWidth, l.barY), at(l.barLeft, l.barY)], in: 0.5)
         case 35:
-            let level = l as! Level35, key = find("key") as! Key
+            let level = l as! SecretSignals, key = find("key") as! Key
             for _ in 0..<3 where !isWon {
                 while !level.isListening { wait(0.1) }
                 for long in level.message { key.sendActions(for: .touchDown); wait(long ? 0.5 : 0.1); key.sendActions(for: .touchUpInside); wait(0.1) }
@@ -183,7 +183,7 @@ final class SolveTests: XCTestCase {
                 return self.held(-to.x * 0.4, to.y * 0.4, 0.8)
             }
         case 58:
-            let level = l as! Level58
+            let level = l as! WrongClock
             level.now = { Date(timeIntervalSince1970: 1_800_000_000) }
             let dial = level.middle, parts = Calendar.current.dateComponents([.hour, .minute], from: level.now())
             // The long hand, round and round until the right hour, then the right minute
@@ -225,7 +225,7 @@ final class SolveTests: XCTestCase {
                 wait(1.0 / 60)
                 if l.filled < before { x = ball.center.x }
                 before = l.filled
-                if (l as! Level72).isShut { x = min(x + 6, W); ball.move(at(x, l.barY), clock) }
+                if (l as! ShutEye).isShut { x = min(x + 6, W); ball.move(at(x, l.barY), clock) }
             }
         case 73: for _ in 0..<6 { press("left") }
         case 81:
@@ -238,7 +238,7 @@ final class SolveTests: XCTestCase {
             let y = H - 138
             drag([at(W / 2 + 150, y), at(W / 2 + 200, y - 30), at(W / 2 + 150, y - 60), at(W / 2 + 200, y - 90), at(W / 2 + 150, y - 130),
                   at(W / 2 + 200, 80), at(W / 2 + 140, 60), at(W / 2 + 200, 80), at(W / 2 + 140, 60), at(W / 2 + 200, 80)], in: 5)
-        default: if !solveA(birth) && !solveB(birth) && !solveC(birth) && !solveD(birth) && !solveE(birth) { XCTFail("No one knows how to win \(birth)") }
+        default: if !solveA(id) && !solveB(id) && !solveC(id) && !solveD(id) && !solveE(id) { XCTFail("No one knows how to win \(id)") }
         }
     }
 
@@ -253,18 +253,18 @@ final class SolveTests: XCTestCase {
 
     /// The window may change while a level is played: it stays whole, and what is under the finger stays there.
     func testALevelSurvivesItsWindow() {
-        for birth in [37, 44, 62, 90] {
-            open(birth, size: CGSize(width: 1180, height: 820))
+        for id in [37, 44, 62, 90] {
+            open(id, size: CGSize(width: 1180, height: 820))
             wait(0.5)
             window.frame.size = CGSize(width: 420, height: 820)
             game.view.frame = window.bounds
             game.view.setNeedsLayout()
             game.view.layoutIfNeeded()
             let shown = level.convert(level.bounds, to: game.view)
-            XCTAssertTrue(game.view.bounds.insetBy(dx: -1, dy: -1).contains(shown), "\(birth)")
+            XCTAssertTrue(game.view.bounds.insetBy(dx: -1, dy: -1).contains(shown), "\(id)")
             XCTAssertEqual(shown.width, 420, accuracy: 1)
-            solve(birth)
-            XCTAssertTrue(isWon, "\(birth)")
+            solve(id)
+            XCTAssertTrue(isWon, "\(id)")
         }
     }
 
@@ -304,10 +304,10 @@ final class SolveTests: XCTestCase {
 
     private func play(_ sizes: [CGSize]) {
         for size in sizes {
-            for birth in Levels.order {
-                open(birth, size: size)
-                solve(birth)
-                XCTAssertTrue(isWon, "\(birth) at \(Int(size.width)) x \(Int(size.height)): \(level.filled) %")
+            for id in Levels.order {
+                open(id, size: size)
+                solve(id)
+                XCTAssertTrue(isWon, "\(id) at \(Int(size.width)) x \(Int(size.height)): \(level.filled) %")
                 pressEverything(in: level)
             }
         }
@@ -315,10 +315,10 @@ final class SolveTests: XCTestCase {
 
     /// None is won by a phone simply held in the hands, but the one that asks for just that.
     func testNoLevelIsWonByItself() {
-        for birth in Levels.order where birth != 20 {
-            open(birth)
+        for id in Levels.order where id != 20 {
+            open(id)
             wait(12)
-            XCTAssertFalse(isWon, "\(birth)")
+            XCTAssertFalse(isWon, "\(id)")
         }
     }
 
@@ -353,10 +353,10 @@ final class SolveTests: XCTestCase {
             90: { for _ in 0..<5 { self.swipe(200); self.wait(5) } },
             91: { for _ in 0..<6 { let p = self.at(self.level.W / 2 - 90, self.level.barY + 60); self.drag([p, self.at(p.x - 90, p.y)]) } }
         ]
-        for (birth, mistake) in [wrongs, mistakesA, mistakesB, mistakesC, mistakesD, mistakesE].flatMap({ $0 }) {
-            open(birth)
+        for (id, mistake) in [wrongs, mistakesA, mistakesB, mistakesC, mistakesD, mistakesE].flatMap({ $0 }) {
+            open(id)
             mistake()
-            XCTAssertFalse(isWon, "\(birth)")
+            XCTAssertFalse(isWon, "\(id)")
         }
     }
 
@@ -468,7 +468,7 @@ final class SolveTests: XCTestCase {
     /// Whatever makes the cat purr counts, and none of it wins the level nor keeps from winning it.
     func testTheCatIsStroked() {
         open(97)
-        var cat: Level97 { level as! Level97 }
+        var cat: SleepingCat { level as! SleepingCat }
         let on = at(level.W / 2, level.H - 138)
         // A finger that rests, then nothing for a while
         level.down(on)
@@ -502,7 +502,7 @@ final class SolveTests: XCTestCase {
         level.down(on)
         wait(3.5)
         level.up(on)
-        XCTAssertNotNil((level as! Level97).rolled)
+        XCTAssertNotNil((level as! SleepingCat).rolled)
         solve(97)
         XCTAssertTrue(isWon)
     }
@@ -585,8 +585,8 @@ final class SolveTests: XCTestCase {
 
     // MARK: Sound
 
-    private func heard(_ birth: Int, _ play: () -> Void) -> [String] {
-        open(birth)
+    private func heard(_ id: Int, _ play: () -> Void) -> [String] {
+        open(id)
         var files: [String] = []
         Sounds.shared.onPlay = { files.append($0) }
         play()
@@ -653,7 +653,7 @@ final class SolveTests: XCTestCase {
         press("skip")
         press("leave")
         XCTAssertEqual(game.progress.tokens, 0)
-        XCTAssertEqual(level.birth, 2)
+        XCTAssertEqual(level.id, 2)
     }
 
     /// The button on the icon wins its level again and again, but takes nobody there once it is won.
@@ -665,11 +665,11 @@ final class SolveTests: XCTestCase {
         XCTAssertLessThan(level.filled, 100)
         game.pressedOnIcon()
         pass()
-        XCTAssertEqual((level as? Level83)?.filled, 100)
+        XCTAssertEqual((level as? AppShortcut)?.filled, 100)
         open(1)
         game.progress.win(83)
         game.pressedOnIcon()
-        XCTAssertEqual(level.birth, 1)
+        XCTAssertEqual(level.id, 1)
     }
 
     /// The way back is the level: no other one is shown, and leaving the game leads to the menu.

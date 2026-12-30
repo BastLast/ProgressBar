@@ -55,10 +55,10 @@ final class ProgressTests: XCTestCase {
         XCTAssertTrue(sixty.allSatisfy(progress.isOpen))
         XCTAssertEqual(progress.share, 0.6)
         var played: [Int] = []
-        while let birth = progress.current, played.count < 100 {
-            played.append(birth)
-            progress.win(birth)
-            XCTAssertEqual(progress.afterWinning(birth, isFirst: true), progress.current)
+        while let id = progress.current, played.count < 100 {
+            played.append(id)
+            progress.win(id)
+            XCTAssertEqual(progress.afterWinning(id, isFirst: true), progress.current)
         }
         XCTAssertEqual(played, Levels.order.filter { !sixty.contains($0) })
         XCTAssertEqual(played.count, 40)
@@ -175,15 +175,25 @@ final class ProgressTests: XCTestCase {
 }
 
 final class OrderTests: XCTestCase {
-    func testAHundredLevelsEachWithItsOwnNumber() {
+    func testAHundredLevelsEachWithItsOwnId() {
         XCTAssertEqual(Levels.order.count, 100)
         XCTAssertEqual(Set(Levels.order).count, 100)
         XCTAssertEqual(Array(Levels.order.prefix(12)), [1, 2, 3, 4, 5, 91, 7, 8, 9, 10, 18, 19])
-        for birth in Levels.order { XCTAssertEqual(Levels.birth(Levels.type(birth)!), birth) }
+        // The save goes by these ids. One may be added or moved, but never given to another level
+        XCTAssertEqual(Levels.order, [
+            1, 2, 3, 4, 5, 91, 7, 8, 9, 10, 18, 19, 37, 17, 11, 13, 12, 16, 20, 90,
+            23, 15, 34, 24, 26, 28, 22, 14, 74, 45, 42, 21, 70, 53, 31, 62, 27, 57, 33, 41,
+            6, 25, 56, 63, 47, 102, 44, 32, 81, 50, 29, 59, 46, 52, 39, 54, 43, 68, 38, 58,
+            79, 36, 40, 35, 65, 85, 92, 49, 64, 66, 75, 55, 80, 78, 97, 101, 61, 73, 96, 60,
+            72, 88, 48, 83, 67, 84, 89, 51, 94, 77, 76, 86, 98, 82, 71, 95, 93, 87, 99, 100
+        ])
+        XCTAssertTrue(Levels.type(27) == RubberStamp.self)
+        XCTAssertTrue(Levels.type(102) == PicketFence.self)
+        XCTAssertEqual(Set(Levels.order.map { ObjectIdentifier(Levels.type($0)!) }).count, 100)
     }
 
     func testTheNumbersSomeLevelsNeed() {
-        func place(_ birth: Int) -> String { String(Levels.order.firstIndex(of: birth)! + 1) }
+        func place(_ id: Int) -> String { String(Levels.order.firstIndex(of: id)! + 1) }
         XCTAssertEqual(place(60).last, "0")
         XCTAssertEqual(place(52).count, 2)
         XCTAssertEqual(Set(place(52)).count, 2)
@@ -205,9 +215,9 @@ final class OrderTests: XCTestCase {
         for language in languages {
             let table = try XCTUnwrap(Bundle.main.path(forResource: "Localizable", ofType: "strings", inDirectory: nil, forLocalization: language))
             let texts = try XCTUnwrap(NSDictionary(contentsOfFile: table) as? [String: String])
-            for birth in Levels.order {
-                for rank in 1...Levels.hints(birth) { XCTAssertNotNil(texts["hint_\(birth)_\(rank)"], "\(language) \(birth)") }
-                XCTAssertNil(texts["hint_\(birth)_\(Levels.hints(birth) + 1)"], "\(language) \(birth) has a clue never shown")
+            for id in Levels.order {
+                for rank in 1...Levels.hints(id) { XCTAssertNotNil(texts["hint_\(id)_\(rank)"], "\(language) \(id)") }
+                XCTAssertNil(texts["hint_\(id)_\(Levels.hints(id) + 1)"], "\(language) \(id) has a clue never shown")
             }
             XCTAssertTrue(try XCTUnwrap(texts["tokens"]).contains("%1$d"), language)
         }

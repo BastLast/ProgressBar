@@ -11,23 +11,23 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.bastlast.progressbar.levels.AirplaneMode
 import com.bastlast.progressbar.levels.Falls
 import com.bastlast.progressbar.levels.LEVELS
-import com.bastlast.progressbar.levels.birth
-import com.bastlast.progressbar.levels.Level30
-import com.bastlast.progressbar.levels.Level35
+import com.bastlast.progressbar.levels.SecretSignals
+import com.bastlast.progressbar.levels.id
 import com.bastlast.progressbar.levels.isPlayableOn
+import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.exp
+import kotlin.math.sin
+import kotlin.random.Random
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import kotlin.math.PI
-import kotlin.math.abs
-import kotlin.math.exp
-import kotlin.math.sin
-import kotlin.random.Random
 
 /**
  * Plays the levels as a player would, with real touches. The levels played with sensors or the plug are
@@ -35,13 +35,13 @@ import kotlin.random.Random
  */
 @RunWith(AndroidJUnit4::class)
 class PlayTest : Player() {
-    @Test fun level01() = play(1) { repeat(5) { tap(at(R.id.button)) } }
+    @Test fun oneButton() = play(1) { repeat(5) { tap(at(R.id.button)) } }
 
-    @Test fun level02() = play(2) { repeat(4) { tap(at(R.id.left)); tap(at(R.id.right)) } }
+    @Test fun twoButtons() = play(2) { repeat(4) { tap(at(R.id.left)); tap(at(R.id.right)) } }
 
-    @Test fun level03() = play(3) { repeat(7) { tap(at(R.id.button)); rest(1_100) } }
+    @Test fun slowButton() = play(3) { repeat(7) { tap(at(R.id.button)); rest(1_100) } }
 
-    @Test fun level03_tooFast() {
+    @Test fun slowButton_tooFast() {
         open(3).run {
             // At once: a slow machine would leave the button the time to be lit again
             onScreen { repeat(4) { findViewById<View>(R.id.button).performClick() } }
@@ -49,13 +49,13 @@ class PlayTest : Player() {
         }
     }
 
-    @Test fun level04() = play(4) { repeat(8) { if (!hasWon(4)) { swipeAcross(true); rest(200) } } }
+    @Test fun rollingBall() = play(4) { repeat(8) { if (!hasWon(4)) { swipeAcross(true); rest(200) } } }
 
-    @Test fun level05() = play(5) { at(R.id.button).let { button -> repeat(60) { if (!isFinishing) tap(button) } } }
+    @Test fun fastButton() = play(5) { at(R.id.button).let { button -> repeat(60) { if (!isFinishing) tap(button) } } }
 
-    @Test fun level07() = play(7) { tap(at(R.id.number42)); tap(at(R.id.number29)); tap(at(R.id.number29)) }
+    @Test fun exactSum() = play(7) { tap(at(R.id.number42)); tap(at(R.id.number29)); tap(at(R.id.number29)) }
 
-    @Test fun level08() = play(8) {
+    @Test fun sliderStop() = play(8) {
         val area = onScreen { IntArray(2).also { findViewById<View>(R.id.slider).getLocationOnScreen(it) } }
         val bar = onScreen { findViewById<android.widget.SeekBar>(R.id.slider) }
         val start = area[0] + bar.paddingLeft
@@ -69,10 +69,10 @@ class PlayTest : Player() {
         send(MotionEvent.ACTION_UP, down, x to y)
     }
 
-    @Test fun level09() = play(9) { repeat(25) { if (!isFinishing) tap(at(R.id.button)) } }
+    @Test fun runawayButton() = play(9) { repeat(25) { if (!isFinishing) tap(at(R.id.button)) } }
 
     /** A swipe the phone did not take for one is made again, as anyone would; few are allowed. */
-    @Test fun level10() = play(10) {
+    @Test fun pingPong() = play(10) {
         var toTheRight = true
         var swipes = 0
         while (!hasWon(10) && swipes < 9) {
@@ -84,10 +84,10 @@ class PlayTest : Player() {
         android.util.Log.i("PlayTest", "level 10 took $swipes swipes")
     }
 
-    @Test fun level12() = play(12) { hold(at(R.id.button)) { hasWon(12) } }
+    @Test fun holdButton() = play(12) { hold(at(R.id.button)) { hasWon(12) } }
 
     /** Turns each digit all the way round and keeps the place where the bar was the fullest. */
-    @Test fun level13() = play(13) {
+    @Test fun padlock() = play(13) {
         for (digit in listOf(R.id.digit1, R.id.digit2, R.id.digit3)) {
             val button = at(digit)
             val best = (0..9).map { turned ->
@@ -100,11 +100,11 @@ class PlayTest : Player() {
     }
 
     /** The rhythm, joined at any of its three beats. */
-    @Test fun level15() = rhythm("RLL")
+    @Test fun rhythm() = rhythm("RLL")
 
-    @Test fun level15_fromTheLeft() = rhythm("LLR")
+    @Test fun rhythm_fromTheLeft() = rhythm("LLR")
 
-    @Test fun level15_fromTheMiddle() = rhythm("LRL")
+    @Test fun rhythm_fromTheMiddle() = rhythm("LRL")
 
     private fun rhythm(beats: String) {
         val before = Achievements.steps(context, Achievement.MISTAKES)
@@ -115,7 +115,7 @@ class PlayTest : Player() {
     private fun Activity.beat(key: Char) = tap(at(if (key == 'R') R.id.right else R.id.left))
 
     /** Each ends with its first wrong press: it empties the bar, and is felt and counted as one mistake. */
-    @Test fun level15_outOfRhythm() {
+    @Test fun rhythm_outOfRhythm() {
         open(15).run {
             for (wrong in listOf("RR", "LLL", "RLR", "LRR", "RLLL", "LLRLR")) {
                 val before = Achievements.steps(context, Achievement.MISTAKES)
@@ -139,7 +139,7 @@ class PlayTest : Player() {
     }
 
     /** Lowered by twenty to thirty centimetres then stopped, in the hand, and put back up slowly: a few times win. */
-    @Test fun level36_lowered() {
+    @Test fun weightless_lowered() {
         for ((strength, time) in listOf(0.6 to 0.25, 0.8 to 0.2, 1.0 to 0.2, 1.2 to 0.2, 1.4 to 0.15)) {
             for (every in listOf(5L, 10L, 20L)) {
                 val total = fallen(5 * 1.5, every) {
@@ -151,7 +151,7 @@ class PlayTest : Player() {
         }
     }
 
-    @Test fun level36_walkingAndPuttingDown() {
+    @Test fun weightless_walkingAndPuttingDown() {
         for (every in listOf(5L, 10L, 20L)) {
             val hand = Random(1)
             assertEquals("a walk of five minutes, every $every ms", 0, fallen(300.0, every) {
@@ -165,7 +165,7 @@ class PlayTest : Player() {
         }
     }
 
-    @Test fun level16() {
+    @Test fun brightness() {
         shell("settings put system screen_brightness_mode 0")
         shell("settings put system screen_brightness 60")
         rest(500)
@@ -178,7 +178,7 @@ class PlayTest : Player() {
     }
 
     /** The slider at its end tells 100 on some phones, not 255. */
-    @Test fun level16_onAPhoneThatKeepsSomeForTheSun() {
+    @Test fun brightness_onAPhoneThatKeepsSomeForTheSun() {
         shell("settings put system screen_brightness_mode 0")
         brighten(100)
         open(16)
@@ -190,7 +190,7 @@ class PlayTest : Player() {
         assertWon(16)
     }
 
-    @Test fun level16_atItsHighestFromTheStart() {
+    @Test fun brightness_atItsHighestFromTheStart() {
         shell("settings put system screen_brightness_mode 0")
         brighten(255)
         open(16)
@@ -201,20 +201,20 @@ class PlayTest : Player() {
         assertWon(16)
     }
 
-    @Test fun level17() = play(17) {
+    @Test fun volumeUp() = play(17) {
         repeat(7) { instrumentation.sendKeyDownUpSync(KeyEvent.KEYCODE_VOLUME_UP) }
     }
 
-    @Test fun level19() = play(19) { repeat(7) { tap(at(R.id.number)) } }
+    @Test fun numberButton() = play(19) { repeat(7) { tap(at(R.id.number)) } }
 
-    @Test fun level20() = play(20) {
+    @Test fun handsOff() = play(20) {
         rest(2_000)
         tap(at(R.id.button))
         assertTrue(filled() < 15)
         rest(12_500)
     }
 
-    @Test fun level22() = play(22) {
+    @Test fun stretchBar() = play(22) {
         val y = resources.displayMetrics.heightPixels * 0.75f
         val middle = resources.displayMetrics.widthPixels / 2f
         val second = MotionEvent.ACTION_POINTER_DOWN or (1 shl MotionEvent.ACTION_POINTER_INDEX_SHIFT)
@@ -229,7 +229,7 @@ class PlayTest : Player() {
         send(MotionEvent.ACTION_CANCEL, down, *fingers(750f))
     }
 
-    @Test fun level24() = play(24) {
+    @Test fun bothButtons() = play(24) {
         val left = at(R.id.left)
         val right = at(R.id.right)
         tap(left, heldFor = 800)
@@ -242,7 +242,7 @@ class PlayTest : Player() {
     }
 
     /** A note can be missed on a slow machine: as a player would, it is then played again after a mistake. */
-    @Test fun level26() = play(26) {
+    @Test fun melody() = play(26) {
         val squares = listOf(R.id.square1, R.id.square2, R.id.square3, R.id.square4)
         fun lit() = onScreen { squares.indexOfFirst { findViewById<View>(it).alpha == 1f } }
         fun listen(length: Int): List<Int> {
@@ -264,7 +264,7 @@ class PlayTest : Player() {
         }
     }
 
-    @Test fun level29() = play(29) {
+    @Test fun gameAsleep() = play(29) {
         sleep(5_500)
     }
 
@@ -273,30 +273,30 @@ class PlayTest : Player() {
         assertTrue(waitUntil { android.provider.Settings.Global.getInt(context.contentResolver, android.provider.Settings.Global.AIRPLANE_MODE_ON, 0) == if (on) 1 else 0 })
     }
 
-    /** Opens level 30 on a phone in airplane mode or not, and leaves the phone out of it. */
-    private fun fly(startsOn: Boolean, moves: Level30.() -> Unit) {
+    /** Opens AirplaneMode on a phone in airplane mode or not, and leaves the phone out of it. */
+    private fun fly(startsOn: Boolean, moves: AirplaneMode.() -> Unit) {
         turnAirplaneMode(startsOn)
         try {
-            (open(30) as Level30).moves()
+            (open(30) as AirplaneMode).moves()
         } finally {
             shell("cmd statusbar collapse")
             turnAirplaneMode(false)
         }
     }
 
-    @Test fun level30() = fly(startsOn = false) {
+    @Test fun airplaneMode() = fly(startsOn = false) {
         turnAirplaneMode(true)
         assertWon(30)
     }
 
-    @Test fun level30_inTheAirAlready() = fly(startsOn = true) {
+    @Test fun airplaneMode_inTheAirAlready() = fly(startsOn = true) {
         rest(1_500)
         assertEquals("it goes round", 0, filled())
         turnAirplaneMode(false)
         assertWon(30)
     }
 
-    @Test fun level30_pushed() = fly(startsOn = false) {
+    @Test fun airplaneMode_pushed() = fly(startsOn = false) {
         val plane = { onScreen { planeOnScreen } }
         val (x, y) = plane()
         repeat(3) { swipe(plane(), x + resources.displayMetrics.widthPixels * 0.7f to y) }
@@ -310,7 +310,7 @@ class PlayTest : Player() {
     }
 
     /** The mode it started with is not that of the phone any more once the screen is made again. */
-    @Test fun level30_madeAgain() {
+    @Test fun airplaneMode_madeAgain() {
         for (startsOn in listOf(false, true)) {
             fly(startsOn) {
                 onScreen { recreate() }
@@ -330,7 +330,7 @@ class PlayTest : Player() {
     }
 
     /** It is seen going, even if the mode was put back at once in the quick settings. */
-    @Test fun level30_changedTwice() = fly(startsOn = false) {
+    @Test fun airplaneMode_changedTwice() = fly(startsOn = false) {
         shell("cmd statusbar expand-settings")
         assertTrue(waitUntil { onScreen { !hasWindowFocus() } })
         turnAirplaneMode(true)
@@ -343,8 +343,8 @@ class PlayTest : Player() {
     }
 
     /** Changed twice while the game was left, nothing has changed: once more is enough. */
-    @Test fun level30_changedElsewhere() = fly(startsOn = false) {
-        val back = Intent(context, Level30::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+    @Test fun airplaneMode_changedElsewhere() = fly(startsOn = false) {
+        val back = Intent(context, AirplaneMode::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
         fun leave() {
             shell("input keyevent KEYCODE_HOME")
             assertTrue(waitUntil { shown() == null })
@@ -362,7 +362,7 @@ class PlayTest : Player() {
     }
 
     /** The menu of the phone cannot be reached from here: its two actions are called on what a long press selects. */
-    @Test fun level31() = play(31) {
+    @Test fun copyPaste() = play(31) {
         tap(at(R.id.piece), heldFor = 900)
         rest(500)
         val piece = onScreen { findViewById<TextView>(R.id.piece).run { hasSelection().also { onTextContextMenuItem(android.R.id.copy) } } }
@@ -371,7 +371,7 @@ class PlayTest : Player() {
         repeat(20) { if (!isFinishing) { onScreen { findViewById<TextView>(R.id.frame).onTextContextMenuItem(android.R.id.paste) }; rest(150) } }
     }
 
-    @Test fun level32() = play(32) {
+    @Test fun minuteStrike() = play(32) {
         waitForSecond(20)
         tap(at(R.id.button))
         assertTrue(!hasWon(32))
@@ -385,9 +385,9 @@ class PlayTest : Player() {
         }
     }
 
-    @Test fun level33() = play(33) { repeat(5) { instrumentation.uiAutomation.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK); rest(400) } }
+    @Test fun goBack() = play(33) { repeat(5) { instrumentation.uiAutomation.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK); rest(400) } }
 
-    @Test fun level34() = play(34) {
+    @Test fun lyingBar() = play(34) {
         val (middle, y) = at(R.id.bar)
         val half = onScreen { findViewById<View>(R.id.bar).width } / 2f
         swipe(middle + half to y, middle to y)
@@ -396,10 +396,10 @@ class PlayTest : Player() {
         swipe(middle + half to y, middle - half to y)
     }
 
-    @Test fun level35() {
-        assumeTrue("this phone does not vibrate", Level35::class.java.isPlayableOn(context))
+    @Test fun secretSignals() {
+        assumeTrue("this phone does not vibrate", SecretSignals::class.java.isPlayableOn(context))
         play(35) {
-            this as Level35
+            this as SecretSignals
             listen()
             tap(at(R.id.button), heldFor = if (message[0]) 60 else 500)
             assertEquals("a mistake wins nothing", 0, filled())
@@ -410,7 +410,20 @@ class PlayTest : Player() {
         }
     }
 
-    private fun Level35.listen() {
+    /** Only felt at first: once the clue was read, the button blinks along, as the clue says. */
+    @Test fun secretSignals_afterTheClue() {
+        assumeTrue("this phone does not vibrate", SecretSignals::class.java.isPlayableOn(context))
+        (open(35) as SecretSignals).run {
+            fun isLit() = onScreen { !listening && findViewById<View>(R.id.button).alpha == 1f }
+            assertFalse("nothing is shown", waitUntil(2) { isLit() })
+            onScreen { help(findViewById(R.id.help)) }
+            press(R.id.yes)
+            assertTrue("the button blinks", waitUntil(25) { isLit() })
+            assertFalse(hasWon(35))
+        }
+    }
+
+    private fun SecretSignals.listen() {
         val limit = SystemClock.uptimeMillis() + 8_000
         rest(50)
         while (!listening && SystemClock.uptimeMillis() < limit) {
@@ -418,14 +431,26 @@ class PlayTest : Player() {
         }
     }
 
+    /** The save goes by these ids. One may be added or moved, but never given to another level. */
+    @Test fun theIdsAndTheirOrderAreThoseOfTheSaves() {
+        val ids = listOf(
+            1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 18, 19, 37, 17, 11, 13, 12, 16, 20, 90,
+            23, 15, 34, 24, 26, 28, 22, 14, 74, 45, 42, 21, 70, 53, 31, 62, 27, 57, 33, 41,
+            91, 25, 56, 63, 47, 30, 44, 32, 81, 50, 29, 59, 46, 52, 39, 54, 43, 68, 38, 58,
+            79, 36, 40, 35, 65, 85, 92, 49, 64, 66, 75, 55, 80, 78, 97, 69, 61, 73, 96, 60,
+            72, 88, 48, 83, 67, 84, 89, 51, 94, 77, 76, 86, 98, 82, 71, 95, 93, 87, 99, 100
+        )
+        assertEquals(ids, LEVELS.map { it.id })
+    }
+
     @Test fun everyLevelOpens_andTheGameEnds() {
-        LEVELS.filter { it.isPlayableOn(context) }.forEach { open(it.birth) }
+        LEVELS.filter { it.isPlayableOn(context) }.forEach { open(it.id) }
         reach(null)
         assertEquals(TheEnd::class.java, open(Progress.resume(context)).javaClass)
     }
 
     @Test fun theLevelsThatPlayWithTheirNumberHaveTheRightOne() {
-        fun place(birth: Int) = (LEVELS.indexOfFirst { it.birth == birth } + 1).toString()
+        fun place(id: Int) = (LEVELS.indexOfFirst { it.id == id } + 1).toString()
         assertTrue('0' in place(60))
         assertEquals(2, place(52).toSet().size)
         assertEquals("its last digit is what it lacks to reach 100", "95", place(71))
@@ -437,11 +462,11 @@ class PlayTest : Player() {
     /** The window is kept while the screen is made again: another path than a first opening. */
     @Test fun everyLevelCanBeMadeAgain() {
         LEVELS.filter { it.isPlayableOn(context) }.forEach {
-            val level = open(it.birth)
+            val level = open(it.id)
             onScreen { level.recreate() }
             rest(400)
             // A simulated phone may stand as a level asks, and win it by itself
-            assertTrue("$it is made again", shown()!!.javaClass == it || hasWon(it.birth))
+            assertTrue("$it is made again", shown()!!.javaClass == it || hasWon(it.id))
         }
     }
 
@@ -470,18 +495,18 @@ class PlayTest : Player() {
     @Test fun aLevelSlippedInBetweenGivesWayToTheNextNewOne() {
         reach(null)
         val slipped = listOf(LEVELS[19], LEVELS[28])
-        context.openFileOutput("done", 0).use { out -> out.write((LEVELS - slipped.toSet()).joinToString(",") { it.birth.toString() }.toByteArray()) }
+        context.openFileOutput("done", 0).use { out -> out.write((LEVELS - slipped.toSet()).joinToString(",") { it.id.toString() }.toByteArray()) }
         assertEquals(slipped[0], Progress.current(context))
-        Progress.win(context, slipped[0].birth)
+        Progress.win(context, slipped[0].id)
         assertEquals(slipped[1].name, Progress.after(context, slipped[0], isNew = true).component?.className)
         assertEquals("played again, the next in order", LEVELS[20].name, Progress.after(context, slipped[0], isNew = false).component?.className)
-        Progress.win(context, slipped[1].birth)
+        Progress.win(context, slipped[1].id)
         assertEquals(TheEnd::class.java.name, Progress.after(context, slipped[1], isNew = true).component?.className)
     }
 
     @Test fun playingAnOldLevelAgainKeepsTheLaterOnes() {
         reach(LEVELS[20])
-        Progress.win(context, LEVELS[3].birth)
+        Progress.win(context, LEVELS[3].id)
         assertEquals(LEVELS[20], Progress.current(context))
     }
 

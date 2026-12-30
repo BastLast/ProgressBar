@@ -52,9 +52,9 @@ final class Achievements {
     func earn(_ achievement: Achievement) { add(achievement.rawValue, to: "earned") }
 
     /// A level opened again without having been won since the last time had been left.
-    func open(_ birth: Int) {
-        if all("opened").contains(String(birth)) { add(String(birth), to: "left") }
-        add(String(birth), to: "opened")
+    func open(_ id: Int) {
+        if all("opened").contains(String(id)) { add(String(id), to: "left") }
+        add(String(id), to: "opened")
     }
 
     func readHint() {
@@ -66,10 +66,10 @@ final class Achievements {
     func mistake() { store.set(store.integer(forKey: key("mistakes")) + 1, forKey: key("mistakes")) }
 
     /// To be told before the win is saved, which is how a level won again is known.
-    func win(_ birth: Int, hinted: Bool, searched: TimeInterval, now: Date = Date()) {
-        let level = String(birth), won = progress.won
-        if won.contains(birth) { add(level, to: "replayed") }
-        if progress.isFull(with: birth) { earn(.brim) }
+    func win(_ id: Int, hinted: Bool, searched: TimeInterval, now: Date = Date()) {
+        let level = String(id), won = progress.won
+        if won.contains(id) { add(level, to: "replayed") }
+        if progress.isFull(with: id) { earn(.brim) }
         add(progress.look.rawValue, to: "looks")
 
         let withoutHint = hinted ? [] : all("withoutHint").union([level])
@@ -84,7 +84,7 @@ final class Achievements {
         if last.count >= 10 { earn(.quick) }
 
         if searched >= 600 { earn(.stubborn) }
-        if all("left").contains(level) && !Achievements.wonByLeaving.contains(birth) { earn(.rematch) }
+        if all("left").contains(level) && !Achievements.wonByLeaving.contains(id) { earn(.rematch) }
         keep(all("opened").subtracting([level]), "opened")
         keep(all("left").subtracting([level]), "left")
     }

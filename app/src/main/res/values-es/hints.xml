@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The two clues of the levels born after the 36th, and of the 27th and the 30th made anew: where to look, then what to do -->
+<!-- The two clues of a level: where to look, then what to do. hints_27 is for the level whose id is 27 in Levels.kt, not for
+     the one that shows 27. The ids up to 36 that are missing have a single clue, in strings.xml -->
 <resources>
     <string-array name="hints_27">
         <item>Un sello de goma está escrito al revés. Tu pantalla también.</item>

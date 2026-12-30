@@ -23,7 +23,7 @@
     <string name="rules">Vul de balk om naar het volgende level te gaan. Hij vult zich elke keer anders: ontdek hoe, met je vingers of met de telefoon.\n\nZit je vast? Uiteindelijk verschijnt er een ‘?’.</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 
-    <!-- One per level, in their order -->
+    <!-- One per level, by its id in Levels.kt, from 1 to 36: not by the number it shows -->
     <string-array name="hints">
         <item>Gewoon de knop.</item>
         <item>Nooit twee keer achter elkaar dezelfde.</item>
@@ -51,7 +51,7 @@
         <item>Je hebt twee handen nodig.</item>
         <item>Leg hem op tafel en draai hem helemaal rond.</item>
         <item>Kijk en doe het dan na.</item>
-        <item /> <!-- The 27th has two, in hints.xml -->
+        <item /> <!-- Id 27 has two, in hints.xml -->
         <item>Leg hem perfect plat.</item>
         <item>Laat hem even slapen: zet het scherm uit.</item>
         <item />
@@ -59,7 +59,7 @@
         <item>De balk volgt de seconden. Druk als de minuut ingaat.</item>
         <item>Ga terug, wees niet bang.</item>
         <item>Al vol? Hij liegt. Duw hem terug naar het begin.</item>
-        <item>Neem hem in de hand, sluit je ogen en herhaal.</item>
+        <item>Kijk hoe de knop knippert en doe het na: kort of lang.</item>
         <item>In een vallende lift weegt hij niets. Houd hem stevig vast en beweeg hem een paar keer snel omlaag.</item>
     </string-array>
 </resources>

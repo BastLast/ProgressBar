@@ -27,8 +27,8 @@ class Player: XCTestCase {
         corner = CGPoint(x: (size.width - W * zoom) / 2, y: (size.height - H * zoom) / 2)
     }
 
-    func open(_ birth: Int, _ arguments: String...) {
-        app.launchArguments = ["-clean", "YES", "-AppleLanguages", "(en)", "-birth", String(birth)] + arguments
+    func open(_ id: Int, _ arguments: String...) {
+        app.launchArguments = ["-clean", "YES", "-AppleLanguages", "(en)", "-id", String(id)] + arguments
         start()
         XCTAssertTrue(app.otherElements["bar"].waitForExistence(timeout: 20) || number.exists || app.otherElements["weight"].exists)
     }
@@ -37,10 +37,10 @@ class Player: XCTestCase {
 
     /// Nothing else is won: the first level comes next, or the second one after it.
     /// It takes a few seconds, or a good minute on the machines of GitHub.
-    func assertWon(_ birth: Int) {
-        let next = NSPredicate(format: "label == %@", birth == 1 ? "2" : "1")
+    func assertWon(_ id: Int) {
+        let next = NSPredicate(format: "label == %@", id == 1 ? "2" : "1")
         let won = expectation(for: next, evaluatedWith: number)
-        XCTAssertEqual(XCTWaiter.wait(for: [won], timeout: 90), .completed, "\(birth) is not won")
+        XCTAssertEqual(XCTWaiter.wait(for: [won], timeout: 90), .completed, "\(id) is not won")
     }
 
     /// Presses the Home button until the game has left the screen: the simulator may miss the first press.
@@ -63,17 +63,17 @@ class Player: XCTestCase {
 }
 
 final class FirstTouchTests: Player {
-    func test1() { open(1); for _ in 0..<5 { app.buttons["key"].tap() }; assertWon(1) }
-    func test2() { open(2); for turn in 0..<8 { app.buttons[turn % 2 == 0 ? "left" : "right"].tap() }; assertWon(2) }
-    func test4() { open(4); for _ in 0..<5 { drag(W * 0.3, H * 0.8, W * 0.6, H * 0.8) }; assertWon(4) }
-    func test8() { open(8); drag(W / 2 - 160, below, W / 2 - 160 + 256, below, hold: 0.3); assertWon(8) }
-    func test12() { open(12); app.buttons["key"].press(forDuration: 15); assertWon(12) }
-    func test19() { open(19); for _ in 0..<5 { at(W / 2, barY / 2).tap() }; assertWon(19) }
-    func test21() { open(21); for _ in 0..<5 { drag(W * 0.2, H * 0.7, W * 0.8, H * 0.7) }; assertWon(21) }
-    func test22() { open(22); app.windows.firstMatch.pinch(withScale: 4, velocity: 3); assertWon(22) }
-    func test33() { open(33); for _ in 0..<5 { drag(4, H / 2, W * 0.4, H / 2) }; assertWon(33) }
-    func test34() { open(34); drag(barLeft + barWidth - 2, barY, barLeft - 10, barY, hold: 0.2); assertWon(34) }
-    func test42() {
+    func testOneButton() { open(1); for _ in 0..<5 { app.buttons["key"].tap() }; assertWon(1) }
+    func testTwoButtons() { open(2); for turn in 0..<8 { app.buttons[turn % 2 == 0 ? "left" : "right"].tap() }; assertWon(2) }
+    func testRollingBall() { open(4); for _ in 0..<5 { drag(W * 0.3, H * 0.8, W * 0.6, H * 0.8) }; assertWon(4) }
+    func testSliderStop() { open(8); drag(W / 2 - 160, below, W / 2 - 160 + 256, below, hold: 0.3); assertWon(8) }
+    func testHoldButton() { open(12); app.buttons["key"].press(forDuration: 15); assertWon(12) }
+    func testNumberButton() { open(19); for _ in 0..<5 { at(W / 2, barY / 2).tap() }; assertWon(19) }
+    func testWavingHand() { open(21); for _ in 0..<5 { drag(W * 0.2, H * 0.7, W * 0.8, H * 0.7) }; assertWon(21) }
+    func testStretchBar() { open(22); app.windows.firstMatch.pinch(withScale: 4, velocity: 3); assertWon(22) }
+    func testGoBack() { open(33); for _ in 0..<5 { drag(4, H / 2, W * 0.4, H / 2) }; assertWon(33) }
+    func testLyingBar() { open(34); drag(barLeft + barWidth - 2, barY, barLeft - 10, barY, hold: 0.2); assertWon(34) }
+    func testHiddenBar() {
         open(42)
         drag(W / 2, 4, W / 2, H * 0.7)
         let shot = XCTAttachment(screenshot: app.screenshot())
@@ -84,10 +84,10 @@ final class FirstTouchTests: Player {
 }
 
 final class ObjectTests: Player {
-    func test37() { open(37); drag(W / 2, below, W / 2 + 10, barY); assertWon(37) }
-    func test43() { open(43); drag(barLeft + barWidth * 0.63, barY - 60, barLeft + barWidth * 0.63, barY + 70); assertWon(43) }
-    func test44() { open(44); drag(W / 2 - barWidth / 2 + 70, barY + 30, W - 90, barY - 60); assertWon(44) }
-    func test52() {
+    func testMissingPiece() { open(37); drag(W / 2, below, W / 2 + 10, barY); assertWon(37) }
+    func testSliceBar() { open(43); drag(barLeft + barWidth * 0.63, barY - 60, barLeft + barWidth * 0.63, barY + 70); assertWon(43) }
+    func testSeesaw() { open(44); drag(W / 2 - barWidth / 2 + 70, barY + 30, W - 90, barY - 60); assertWon(44) }
+    func testNumberPadlock() {
         open(52)
         app.buttons["digit0"].tap()
         sleep(2)
@@ -96,16 +96,16 @@ final class ObjectTests: Player {
         for _ in 0..<4 { app.buttons["digit1"].tap() }
         assertWon(52)
     }
-    func test53() { open(53); drag(W / 2, H / 2, W / 2, H / 2 - 110); assertWon(53) }
-    func test62() {
+    func testUmbrella() { open(53); drag(W / 2, H / 2, W / 2, H / 2 - 110); assertWon(53) }
+    func testPondReflection() {
         open(62)
         for (x, y) in [(0.24, 54), (0.14, 100), (0.33, 76)] as [(CGFloat, CGFloat)] { at(W * x, barY - y).tap(); usleep(500_000) }
         assertWon(62)
     }
-    func test63() { open(63); drag(W - 45, H - 35, W * 0.25, H * 0.25); assertWon(63) }
-    func test71() { open(71); sleep(2); drag(W / 2 - 33, barY / 2, W / 2 + 45, barY / 2); sleep(1); drag(W / 2 + 33, barY / 2, W / 2 + 120, barY); assertWon(71) }
-    func test73() { open(73); for _ in 0..<6 { app.buttons["left"].tap() }; assertWon(73) }
-    func test76() {
+    func testSticker() { open(63); drag(W - 45, H - 35, W * 0.25, H * 0.25); assertWon(63) }
+    func testSwappedDigits() { open(71); sleep(2); drag(W / 2 - 33, barY / 2, W / 2 + 45, barY / 2); sleep(1); drag(W / 2 + 33, barY / 2, W / 2 + 120, barY); assertWon(71) }
+    func testWrongOnPurpose() { open(73); for _ in 0..<6 { app.buttons["left"].tap() }; assertWon(73) }
+    func testUnlockedPadlock() {
         open(76)
         let here = number.label
         for turn in 0..<8 { app.buttons["digit\(turn % 4)"].tap() }
@@ -116,23 +116,23 @@ final class ObjectTests: Player {
         for _ in 0..<4 where number.label == here { drag(W / 2, top, W / 2, top - 100, hold: 0.3); sleep(1) }
         assertWon(76)
     }
-    func test81() {
+    func testUsbKey() {
         open(81)
         let y = barY + 46, x = barLeft + 113
         func push() { drag(x, y, W * 0.52, y); sleep(1) }
         push(); at(x, y).tap(); usleep(400_000); push(); at(x, y).tap(); usleep(400_000); push()
         assertWon(81)
     }
-    func test85() {
+    func testTwoZeros() {
         open(85)
         drag(W * 0.24, H - 76, W / 2 + 150, barY + 34)
         drag(W * 0.76, H - 76, W / 2 + 150, barY + 34)
         assertWon(85)
     }
-    func test90() { open(90); drag(W * 0.7, H * 0.9, W * 0.3, H * 0.9); assertWon(90) }
-    func test91() { open(91); drag(W / 2 + 210, barY + 150, W / 2 + 290, H - 20); assertWon(91) }
+    func testAroundTheScreen() { open(90); drag(W * 0.7, H * 0.9, W * 0.3, H * 0.9); assertWon(90) }
+    func testShoeLace() { open(91); drag(W / 2 + 210, barY + 150, W / 2 + 290, H - 20); assertWon(91) }
     /// One too many first, then all by the bar: dragged, then touched.
-    func test96() {
+    func testPouringGlasses() {
         open(96)
         let tank = app.otherElements["tank"], big = app.otherElements["glass5"], small = app.otherElements["glass3"]
         func holds(_ element: XCUIElement, _ value: String) {
@@ -155,20 +155,20 @@ final class ObjectTests: Player {
 
 /// The phone held as the debug source of motion says.
 final class PhoneTests: Player {
-    private func play(_ birth: Int, _ gesture: String) { open(birth, "-gesture", gesture); assertWon(birth) }
+    private func play(_ id: Int, _ gesture: String) { open(id, "-gesture", gesture); assertWon(id) }
 
-    func test11() { play(11, "stand") }
-    func test18() { play(18, "shake") }
-    func test23() { play(23, "north") }
-    func test25() { play(25, "spin") }
-    func test27() { play(27, "face") }
-    func test28() { play(28, "flat") }
-    func test36() { play(36, "drop") }
-    func test38() { play(38, "knock") }
-    func test46() { play(46, "rock") }
-    func test50() { play(50, "upside") }
-    func test54() { play(54, "steer") }
-    func test61() { play(61, "ear") }
+    func testStandUp() { play(11, "stand") }
+    func testShakePhone() { play(18, "shake") }
+    func testCompass() { play(23, "north") }
+    func testSpinPhone() { play(25, "spin") }
+    func testRubberStamp() { play(27, "face") }
+    func testSpiritLevel() { play(28, "flat") }
+    func testWeightless() { play(36, "drop") }
+    func testKnockKnock() { play(38, "knock") }
+    func testLullaby() { play(46, "rock") }
+    func testHourglass() { play(50, "upside") }
+    func testCameraHole() { play(54, "steer") }
+    func testPhoneCall() { play(61, "ear") }
 }
 
 /// Left in the middle of a level, in every way there is, then found again on its side.
@@ -271,12 +271,12 @@ final class UprightTests: Player {
         add(shot)
     }
 
-    func test37() { open(37); snap("37"); drag(W / 2, below, W / 2 + 10, barY); assertWon(37) }
-    func test33() { open(33); snap("33"); for _ in 0..<5 { drag(4, H / 2, W * 0.4, H / 2) }; assertWon(33) }
-    func test90() { open(90); snap("90"); drag(W * 0.7, H * 0.9, W * 0.3, H * 0.9); assertWon(90) }
+    func testMissingPiece() { open(37); snap("37"); drag(W / 2, below, W / 2 + 10, barY); assertWon(37) }
+    func testGoBack() { open(33); snap("33"); for _ in 0..<5 { drag(4, H / 2, W * 0.4, H / 2) }; assertWon(33) }
+    func testAroundTheScreen() { open(90); snap("90"); drag(W * 0.7, H * 0.9, W * 0.3, H * 0.9); assertWon(90) }
 
     /// From the edge of the screen itself, well above the level.
-    func test42() {
+    func testHiddenBar() {
         open(42)
         let window = app.windows.firstMatch
         window.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.004)).press(forDuration: 0.05, thenDragTo: window.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)))
@@ -287,7 +287,7 @@ final class UprightTests: Player {
 }
 
 final class SystemTests: Player {
-    func test29() {
+    func testGameAsleep() {
         open(29)
         sleep(1)
         leave()
@@ -296,7 +296,7 @@ final class SystemTests: Player {
         assertWon(29)
     }
 
-    func test31() {
+    func testCopyPaste() {
         open(31)
         let piece = app.textViews["piece"], frame = app.textFields["frame"]
         piece.doubleTap()
@@ -375,14 +375,14 @@ final class SystemTests: Player {
 /// The last forty: the gestures a simulated hand cannot vouch for.
 final class LaterTests: Player {
     /// At one go: the first key goes out if the last one takes too long to come.
-    func test45() {
+    func testPianoKeys() {
         open(45)
         sleep(1)
         at(W * 0.2, below).press(forDuration: 0.05, thenDragTo: at(W * 0.8, below), withVelocity: .fast, thenHoldForDuration: 0)
         assertWon(45)
     }
 
-    func test78() {
+    func testZipFastener() {
         open(78)
         let y = barY + 42, thread = [barLeft + barWidth * 0.47, barLeft + barWidth * 0.8]
         drag(barLeft + barWidth * 0.03, y, thread[0] + 20, y)
@@ -392,16 +392,16 @@ final class LaterTests: Player {
         drag(thread[1] - 90, y, barLeft + barWidth, y)
         assertWon(78)
     }
-    func test55() { open(55); sleep(3); app.windows.firstMatch.pinch(withScale: 0.1, velocity: -3); assertWon(55) }
-    func test64() { open(64); for _ in 0..<12 { at(W * 0.8, below).doubleTap() }; assertWon(64) }
-    func test79() { open(79); sleep(1); drag(W / 2, barY, W / 2 + 20, barY + 150, hold: 0.2); assertWon(79) }
-    func test84() {
+    func testStepBack() { open(55); sleep(3); app.windows.firstMatch.pinch(withScale: 0.1, velocity: -3); assertWon(55) }
+    func testVideoBar() { open(64); for _ in 0..<12 { at(W * 0.8, below).doubleTap() }; assertWon(64) }
+    func testRubberBand() { open(79); sleep(1); drag(W / 2, barY, W / 2 + 20, barY + 150, hold: 0.2); assertWon(79) }
+    func testAskForHelp() {
         open(84)
         for _ in 0..<5 { app.buttons["help"].firstMatch.tap() }
         assertWon(84)
     }
-    func test87() { open(87); sleep(1); drag(W / 2, barY, W / 2, H - 20); assertWon(87) }
-    func test101() {
+    func testOverflowingBar() { open(87); sleep(1); drag(W / 2, barY, W / 2, H - 20); assertWon(87) }
+    func testMirrorBalls() {
         open(101)
         let top = barY + 34, wide = barWidth / 2 - 14, high = H - 24 - top
         drag(W * 0.3, top + 20, 20, H - 10)
@@ -410,7 +410,7 @@ final class LaterTests: Player {
         at(W / 2 - 14 - wide + 20, H - 44).press(forDuration: 0.05, thenDragTo: at(W / 2 - 14 - wide * 0.6, top + high * 0.42), withVelocity: .slow, thenHoldForDuration: 0.3)
         assertWon(101)
     }
-    func test102() {
+    func testPicketFence() {
         open(102)
         let from = W / 2 - 120
         // The wrong way, then too far, then back to the full bar
@@ -421,7 +421,7 @@ final class LaterTests: Player {
         assertWon(102)
     }
 
-    func test99() {
+    func testNinetyNine() {
         open(99)
         // It has to be stuck before it is left
         let stuck = expectation(for: NSPredicate(format: "label == '99 %'"), evaluatedWith: app.staticTexts["reading"])
@@ -468,14 +468,14 @@ final class LaterTests: Player {
         XCTAssertTrue(first.exists && last.exists, "no level was opened on the way")
     }
 
-    func test83() {
+    func testAppShortcut() {
         open(83)
         pressTheIcon()
         assertWon(83)
     }
 
     /// The phone may have closed the game meanwhile.
-    func test83FromAClosedGame() {
+    func testAppShortcutFromAClosedGame() {
         open(83)
         app.terminate()
         pressTheIcon()

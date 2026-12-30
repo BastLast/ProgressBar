@@ -23,7 +23,7 @@
     <string name="crownicles">Crownicles, un jeu d\'aventure médiéval</string>
     <string name="crownicles_url">https://crownicles.com/</string>
 
-    <!-- One per level, in their order -->
+    <!-- One per level, by its id in Levels.kt, from 1 to 36: not by the number it shows -->
     <string-array name="hints">
         <item>Le bouton, tout simplement.</item>
         <item>Jamais deux fois de suite le même.</item>
@@ -51,7 +51,7 @@
         <item>Il faut deux mains.</item>
         <item>Posez-le sur la table et faites-lui faire un tour.</item>
         <item>Regardez, puis répétez.</item>
-        <item /> <!-- The 27th has two, in hints.xml -->
+        <item /> <!-- Id 27 has two, in hints.xml -->
         <item>Posez-le bien à plat.</item>
         <item>Laissez-le dormir un peu : éteignez l\'écran.</item>
         <item />
@@ -59,7 +59,7 @@
         <item>La barre suit les secondes. Appuyez quand la minute sonne.</item>
         <item>Revenez en arrière, sans crainte.</item>
         <item>Elle est déjà pleine ? Elle ment. Repoussez-la jusqu\'au début.</item>
-        <item>Tenez-le bien en main, fermez les yeux, puis répétez.</item>
+        <item>Regardez le bouton clignoter, puis répétez : court, ou long.</item>
         <item>Dans un ascenseur qui tombe, il ne pèse rien. Tenez-le bien et baissez-le d’un coup, plusieurs fois.</item>
     </string-array>
 </resources>

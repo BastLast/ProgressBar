@@ -4,37 +4,37 @@ import android.content.Context
 import android.content.Intent
 import com.bastlast.progressbar.levels.LEVELS
 import com.bastlast.progressbar.levels.Level
-import com.bastlast.progressbar.levels.birth
+import com.bastlast.progressbar.levels.id
 import com.bastlast.progressbar.levels.isPlayableOn
 import java.io.File
 import java.io.IOException
 
-/** The levels won and those passed over, by the number they were born with: their order may change. */
+/** The levels won and those passed over, by their ids: their order may change. */
 object Progress {
     private const val WON = "done"
     private const val SKIPPED = "skipped"
 
     fun won(context: Context): Set<Int> = read(context, WON).mapNotNull(String::toIntOrNull).toSet()
 
-    fun win(context: Context, birth: Int) = write(context, WON, won(context) + birth)
+    fun win(context: Context, id: Int) = write(context, WON, won(context) + id)
 
     /** How each level passed over was paid for. */
     fun skipped(context: Context): Map<Int, Payment> = read(context, SKIPPED).mapNotNull { entry ->
-        val (birth, payment) = entry.split(':').takeIf { it.size == 2 } ?: return@mapNotNull null
-        (birth.toIntOrNull() ?: return@mapNotNull null) to (Payment.entries.firstOrNull { it.name == payment } ?: Payment.FREE)
+        val (id, payment) = entry.split(':').takeIf { it.size == 2 } ?: return@mapNotNull null
+        (id.toIntOrNull() ?: return@mapNotNull null) to (Payment.entries.firstOrNull { it.name == payment } ?: Payment.FREE)
     }.toMap()
 
-    fun skip(context: Context, birth: Int, payment: Payment) =
-        write(context, SKIPPED, (skipped(context) + (birth to payment)).map { "${it.key}:${it.value}" })
+    fun skip(context: Context, id: Int, payment: Payment) =
+        write(context, SKIPPED, (skipped(context) + (id to payment)).map { "${it.key}:${it.value}" })
 
     /** The first level neither won nor passed over, or null once the game is over. */
     fun current(context: Context): Class<out Level>? {
         val behind = won(context) + skipped(context).keys
-        return LEVELS.firstOrNull { it.birth !in behind && it.isPlayableOn(context) }
+        return LEVELS.firstOrNull { it.id !in behind && it.isPlayableOn(context) }
     }
 
     fun isOpen(context: Context, level: Class<out Level>): Boolean =
-        level.isPlayableOn(context) && (level.birth in won(context) || level.birth in skipped(context) || level == current(context))
+        level.isPlayableOn(context) && (level.id in won(context) || level.id in skipped(context) || level == current(context))
 
     /** Where a player who comes back goes on. */
     fun resume(context: Context): Intent = Intent(context, current(context) ?: TheEnd::class.java)

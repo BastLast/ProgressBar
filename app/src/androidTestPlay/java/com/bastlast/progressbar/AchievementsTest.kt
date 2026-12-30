@@ -14,8 +14,8 @@ import androidx.core.view.children
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.levels.LEVELS
 import com.bastlast.progressbar.levels.Level
-import com.bastlast.progressbar.levels.Level97
-import com.bastlast.progressbar.levels.birth
+import com.bastlast.progressbar.levels.SleepingCat
+import com.bastlast.progressbar.levels.id
 import com.bastlast.progressbar.levels.isPlayableOn
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -92,33 +92,33 @@ class AchievementsTest : Player() {
     private fun assertNotEarned(achievement: Achievement) = assertTrue("$achievement", steps(achievement) < achievement.steps)
 
     /** What a level does once its bar is full. */
-    private fun win(birth: Int, look: Look = Look.COLOUR, hinted: Boolean = false, seconds: Int = 0, now: Long = 0) {
-        Achievements.win(context, birth, look, hinted, seconds, now)
-        Progress.win(context, birth)
+    private fun win(id: Int, look: Look = Look.COLOUR, hinted: Boolean = false, seconds: Int = 0, now: Long = 0) {
+        Achievements.win(context, id, look, hinted, seconds, now)
+        Progress.win(context, id)
     }
 
-    private fun births(count: Int) = LEVELS.take(count).map { it.birth }
+    private fun ids(count: Int) = LEVELS.take(count).map { it.id }
 
     @Test fun nothingIsEarnedAtFirst() = Achievement.entries.forEach { assertEquals("$it", 0, steps(it)) }
 
     @Test fun theLevelsWonAreCountedOnce() {
         val milestones = mapOf(1 to Achievement.FIRST_DROP, 5 to Achievement.HANDFUL, 10 to Achievement.RISING, 25 to Achievement.QUARTER, 50 to Achievement.HALF)
-        births(50).forEachIndexed { index, birth ->
+        ids(50).forEachIndexed { index, id ->
             milestones[index + 1]?.let(::assertNotEarned)
-            repeat(2) { win(birth) }
+            repeat(2) { win(id) }
             milestones[index + 1]?.let(::assertEarned)
         }
         assertEquals(1, steps(Achievement.FIRST_DROP))
     }
 
     @Test fun passingOverALevelIsNotWinning() {
-        LEVELS.forEach { Progress.skip(context, it.birth, Payment.FREE) }
+        LEVELS.forEach { Progress.skip(context, it.id, Payment.FREE) }
         assertEquals(0, steps(Achievement.FIRST_DROP))
         assertEquals(0, steps(Achievement.BRIM))
     }
 
     @Test fun everyBarIsFullOnceWonAllThatThisPhonePlays() {
-        val playable = LEVELS.filter { it.isPlayableOn(context) }.map { it.birth }
+        val playable = LEVELS.filter { it.isPlayableOn(context) }.map { it.id }
         playable.dropLast(1).forEach { win(it) }
         Progress.skip(context, playable.last(), Payment.TOKEN)
         assertNotEarned(Achievement.BRIM)
@@ -138,13 +138,13 @@ class AchievementsTest : Player() {
     }
 
     @Test fun tenLevelsInARowWithoutAHint() {
-        births(9).forEach { win(it) }
-        win(LEVELS[0].birth)
+        ids(9).forEach { win(it) }
+        win(LEVELS[0].id)
         assertNotEarned(Achievement.NO_NET)
         Achievements.readHint(context)
-        births(9).forEach { win(it) }
+        ids(9).forEach { win(it) }
         assertNotEarned(Achievement.NO_NET)
-        win(LEVELS[9].birth)
+        win(LEVELS[9].id)
         assertEarned(Achievement.NO_NET)
         Achievements.readHint(context)
         assertEarned(Achievement.NO_NET)
@@ -153,33 +153,33 @@ class AchievementsTest : Player() {
 
     @Test fun aLevelWonThanksToAHintDoesNotStartARow() {
         Achievements.readHint(context)
-        win(LEVELS[0].birth, hinted = true)
-        births(10).drop(1).forEach { win(it) }
+        win(LEVELS[0].id, hinted = true)
+        ids(10).drop(1).forEach { win(it) }
         assertNotEarned(Achievement.NO_NET)
-        win(LEVELS[0].birth)
+        win(LEVELS[0].id)
         assertEarned(Achievement.NO_NET)
     }
 
     @Test fun twentyFiveLevelsInARowWithoutAHint() {
-        births(24).forEach { win(it) }
+        ids(24).forEach { win(it) }
         assertNotEarned(Achievement.HIGH_WIRE)
-        win(LEVELS[24].birth)
+        win(LEVELS[24].id)
         assertEarned(Achievement.HIGH_WIRE)
     }
 
     @Test fun tenLevelsInTenMinutes() {
         val minute = 60_000L
         // One too many minutes from the first to the last, and one level twice
-        births(10).forEachIndexed { index, birth -> win(birth, now = index * 11 * minute / 9) }
-        repeat(3) { win(LEVELS[9].birth, now = 11 * minute) }
+        ids(10).forEachIndexed { index, id -> win(id, now = index * 11 * minute / 9) }
+        repeat(3) { win(LEVELS[9].id, now = 11 * minute) }
         assertNotEarned(Achievement.QUICK)
-        births(10).forEachIndexed { index, birth -> win(birth, now = 60 * minute + index * minute) }
+        ids(10).forEachIndexed { index, id -> win(id, now = 60 * minute + index * minute) }
         assertEarned(Achievement.QUICK)
     }
 
     @Test fun aClockPutBackDoesNotHelp() {
-        births(9).forEach { win(it, now = 1_000_000_000) }
-        win(LEVELS[9].birth, now = 0)
+        ids(9).forEach { win(it, now = 1_000_000_000) }
+        win(LEVELS[9].id, now = 0)
         assertNotEarned(Achievement.QUICK)
     }
 
@@ -217,12 +217,12 @@ class AchievementsTest : Player() {
     }
 
     @Test fun tenLevelsPlayedAgain() {
-        births(10).forEach { win(it) }
+        ids(10).forEach { win(it) }
         assertEquals(0, steps(Achievement.FOR_FUN))
-        births(9).forEach { win(it) }
-        win(LEVELS[0].birth)
+        ids(9).forEach { win(it) }
+        win(LEVELS[0].id)
         assertEquals(9, steps(Achievement.FOR_FUN))
-        win(LEVELS[9].birth)
+        win(LEVELS[9].id)
         assertEarned(Achievement.FOR_FUN)
     }
 
@@ -293,7 +293,7 @@ class AchievementsTest : Player() {
 
     @Test fun theCatIsStroked() {
         open(97).run {
-            val cat = onScreen { (this as Level97).run { scene.toScreen(x, y - 40) } }
+            val cat = onScreen { (this as SleepingCat).run { scene.toScreen(x, y - 40) } }
             val down = SystemClock.uptimeMillis()
             fun stroke(milliseconds: Int, isEnough: () -> Boolean = { false }) {
                 send(MotionEvent.ACTION_DOWN, down, cat)
@@ -332,7 +332,7 @@ class AchievementsTest : Player() {
     }
 
     @Test fun allThatIsDueIsSentWhenItIsTurnedOnThenOnlyWhatIsNew() {
-        births(7).forEach { win(it) }
+        ids(7).forEach { win(it) }
         Achievements.mistake(context)
         settings().run {
             press(R.id.play_games)

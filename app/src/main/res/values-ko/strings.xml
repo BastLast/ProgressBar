@@ -23,7 +23,7 @@
     <string name="rules">바를 가득 채우면 다음 레벨로 넘어갑니다. 채우는 방법은 매번 달라요. 손가락이나 휴대폰으로 직접 찾아보세요.\n\n막혔나요? 기다리면 “?”가 나타나요.</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 
-    <!-- One per level, in their order -->
+    <!-- One per level, by its id in Levels.kt, from 1 to 36: not by the number it shows -->
     <string-array name="hints">
         <item>그냥 버튼이에요.</item>
         <item>같은 버튼을 연속으로 누르지 마세요.</item>
@@ -51,7 +51,7 @@
         <item>두 손이 필요해요.</item>
         <item>탁자에 놓고 한 바퀴 완전히 돌리세요.</item>
         <item>잘 보고 따라 하세요.</item>
-        <item /> <!-- The 27th has two, in hints.xml -->
+        <item /> <!-- Id 27 has two, in hints.xml -->
         <item>완전히 평평하게 놓으세요.</item>
         <item>잠깐 재워 주세요. 화면을 끄세요.</item>
         <item />
@@ -59,7 +59,7 @@
         <item>바는 초를 따라가요. 정각 0초에 누르세요.</item>
         <item>뒤로 가 보세요. 겁내지 말고요.</item>
         <item>벌써 가득 찼다고요? 거짓말이에요. 처음까지 밀어내세요.</item>
-        <item>손에 쥐고, 눈을 감고, 따라 하세요.</item>
+        <item>버튼이 깜빡이는 걸 보고 따라 하세요. 짧게, 또는 길게.</item>
         <item>떨어지는 엘리베이터 안에서는 무게가 없어요. 꼭 쥔 채로 몇 번 빠르게 내려 보세요.</item>
     </string-array>
 </resources>

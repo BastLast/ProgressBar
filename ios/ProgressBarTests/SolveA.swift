@@ -2,9 +2,9 @@ import XCTest
 @testable import ProgressBar
 
 extension SolveTests {
-    func solveA(_ birth: Int) -> Bool {
+    func solveA(_ id: Int) -> Bool {
         let l = level, W = l.W
-        switch birth {
+        switch id {
         case 39: press("brake"); pullTape(); wait(0.6)
         case 40: for _ in 0..<6 { press("bottom"); wait(0.2) }
         case 45: wait(1); drag([middle("note0"), middle("note6")], in: 0.4); wait(0.1)
@@ -19,7 +19,7 @@ extension SolveTests {
                 wait(0.5)
             }
         case 59:
-            let level = l as! Level59, door = level.door
+            let level = l as! MarbleHerding, door = level.door
             var isDown = false
             for _ in 0..<3600 where !isWon {
                 // Always behind the one that is nearest to the pen
@@ -81,7 +81,7 @@ extension SolveTests {
             57: { for _ in 0..<4 { let p = self.middle("snail"); self.drag([p, self.at(p.x + self.level.barWidth, p.y)], in: 0.5); self.wait(1) } },
             // Running after them, from the side of the pen
             59: {
-                let level = self.level as! Level59
+                let level = self.level as! MarbleHerding
                 level.down(self.at(level.W - 100, level.door.y))
                 for _ in 0..<600 { if let ball = level.strays.last { level.move(self.at(ball.x + 40, ball.y)) }; self.wait(1.0 / 60) }
             },

@@ -12,7 +12,7 @@ extension SolveTests {
     /// A hand that knows nothing: it turns from side to side, trembling, stops where it feels the notch, and comes
     /// back more slowly when it went past it.
     private func crack(isFlat: Bool = false, at speed: Double, trembling: Double = 1, from start: Double = 0, for seconds: Double = 60) {
-        let level = self.level as! Level89
+        let level = self.level as! SafeCracking
         var x = start, before = start, way = 1.0, pace = speed, time = 0.0, stopped = 0.0, bolts = 0
         while time < seconds && !isWon {
             time += 1.0 / 60
@@ -48,14 +48,15 @@ extension SolveTests {
 
     func testGoingPastTheNotchCostsNothing() {
         open(89)
-        let lock = (level as! Level89).lock, notch = lock.notches[0]
+        let lock = (level as! SafeCracking).lock, notch = lock.notches[0]
         wait(1) { _ in self.wheel(0) }
         wait(0.25) { _ in self.wheel(notch) }
-        wait(1) { _ in self.wheel(notch * 2.2) }
-        XCTAssertEqual((level as! Level89).lock.drawn, 0)
+        // Well past it, but not so far that the safe would follow
+        wait(1) { _ in self.wheel(notch > 0 ? min(notch * 2.2, 30) : max(notch * 2.2, -30)) }
+        XCTAssertEqual((level as! SafeCracking).lock.drawn, 0)
         XCTAssertFalse(level.filled > 33)
         wait(1.2) { _ in self.wheel(notch) }
-        XCTAssertEqual((level as! Level89).lock.drawn, 1)
+        XCTAssertEqual((level as! SafeCracking).lock.drawn, 1)
         XCTAssertGreaterThanOrEqual(level.filled, 33)
     }
 
@@ -65,17 +66,17 @@ extension SolveTests {
         wait(1) { _ in self.wheel(0) }
         wait(1) { t in self.wheel(t * 90) }
         wait(4) { _ in self.wheel(90) }
-        XCTAssertEqual((level as! Level89).lock.middle, 90, accuracy: 1)
+        XCTAssertEqual((level as! SafeCracking).lock.middle, 90, accuracy: 1)
         wait(2) { _ in self.held(0, 0, 1) }
         wait(1) { _ in self.wheel(90) }
-        XCTAssertEqual((level as! Level89).lock.middle, 90, accuracy: 1)
+        XCTAssertEqual((level as! SafeCracking).lock.middle, 90, accuracy: 1)
         crack(at: 20, from: 90)
         XCTAssertTrue(isWon)
     }
 
-    func solveC(_ birth: Int) -> Bool {
+    func solveC(_ id: Int) -> Bool {
         let l = level, W = l.W, H = l.H
-        switch birth {
+        switch id {
         case 66:
             for (x, y, z) in [(0, 0.1, 1), (0.95, 0, 0.2), (0, 1, 0.1), (-1, 0.1, 0), (0.1, -0.9, 0.3), (0, 0.2, -0.95)] as [(Double, Double, Double)] {
                 hold = held(x, y, z)
@@ -89,17 +90,17 @@ extension SolveTests {
             press("key")
             wait(0.6)
         case 77:
-            let level = l as! Level77
+            let level = l as! BlindSearch
             for _ in 0..<2 where !isWon {
                 let spot = level.spot
                 l.down(self.at(W / 2, H - 60)); wait(0.3); l.move(spot); wait(1); l.up(spot)
                 wait(0.5)
             }
         case 80:
-            let goal = (l as! Level80).goal
+            let goal = (l as! FloatingPieces).goal
             wait(0.5)
             if W > 800 {
-                let by = goal * Level80.reach / 2
+                let by = goal * FloatingPieces.reach / 2
                 drag([at(W / 2 - CGFloat(by.x), l.below - CGFloat(by.y)), at(W / 2 + CGFloat(by.x), l.below + CGFloat(by.y))], in: 0.6)
                 wait(1.5)
             } else {
@@ -126,7 +127,7 @@ extension SolveTests {
             drag([at(W / 2, l.barY), at(W / 2 + 10, y)], in: 0.5)
         case 89: crack(isFlat: W > 800, at: 20)
         case 92:
-            let level = l as! Level92
+            let level = l as! BehindTheWall
             press("key")
             XCTAssertFalse(isWon)
             wait(1.5)
@@ -148,7 +149,7 @@ extension SolveTests {
             77: { for _ in 0..<3 { for x in stride(from: 60, to: self.level.W - 40, by: 60) { for y in [240, 290, 340] as [CGFloat] { self.tap(self.at(x, y)); self.wait(0.05) } } } },
             80: {
                 self.wait(0.5)
-                let goal = (self.level as! Level80).goal * Level80.reach, from = self.at(self.level.W / 2, self.level.below)
+                let goal = (self.level as! FloatingPieces).goal * FloatingPieces.reach, from = self.at(self.level.W / 2, self.level.below)
                 self.drag([from, self.at(from.x - CGFloat(goal.x), from.y - CGFloat(goal.y))], in: 0.6)
                 self.wait(5)
             },

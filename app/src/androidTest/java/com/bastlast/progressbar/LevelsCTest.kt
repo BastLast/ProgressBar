@@ -7,15 +7,15 @@ import android.view.View
 import android.widget.EditText
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.levels.Level
+import kotlin.math.min
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import kotlin.math.min
 
 /**
- * Plays ten of the levels born from 39 to 57 with real touches, and checks that the likely mistake does not win.
+ * Plays ten of the levels of ids 39 to 57 with real touches, and checks that the likely mistake does not win.
  * Places are given from the middle of the bar, in the units of the drawings.
  */
 @RunWith(AndroidJUnit4::class)
@@ -56,20 +56,20 @@ class LevelsCTest : Player() {
         rest(50)
     }
 
-    private fun mistake(birth: Int, highest: Int = 0, moves: Activity.() -> Unit) = open(birth).run {
+    private fun mistake(id: Int, highest: Int = 0, moves: Activity.() -> Unit) = open(id).run {
         moves()
         assertTrue("filled ${filled()}", filled() <= highest)
-        assertFalse(hasWon(birth))
+        assertFalse(hasWon(id))
     }
 
     private fun Activity.pullTape() = drag(100 - reach to 5f, reach + 10 to 5f)
 
-    @Test fun level39() = play(39) {
+    @Test fun tapeMeasure() = play(39) {
         press(on(50 - reach, -72f))
         pullTape()
     }
 
-    @Test fun level39_brakingAfterwards() = play(39) {
+    @Test fun tapeMeasure_brakingAfterwards() = play(39) {
         val tape = on(100 - reach, 5f)
         val end = on(reach + 10, 5f)
         val button = on(50 - reach, -72f)
@@ -83,23 +83,23 @@ class LevelsCTest : Player() {
         drag(100 - reach + (2 * reach - 100) * filled() / 100f to 5f, reach + 20 to 5f)
     }
 
-    @Test fun level39_withoutTheBrake() = mistake(39) {
+    @Test fun tapeMeasure_withoutTheBrake() = mistake(39) {
         repeat(3) {
             pullTape()
             rest(700)
         }
     }
 
-    @Test fun level40() = play(40) { repeat(6) { press(on(reach - 46, 112f)) } }
+    @Test fun otherQueue() = play(40) { repeat(6) { press(on(reach - 46, 112f)) } }
 
-    @Test fun level40_pushingItsOwn() = mistake(40) {
+    @Test fun otherQueue_pushingItsOwn() = mistake(40) {
         repeat(9) { press(on(reach - 46, 0f)) }
         rest(500)
     }
 
-    @Test fun level45() = play(45) { drag(-280f to 120f, 280f to 120f, during = 250) }
+    @Test fun pianoKeys() = play(45) { drag(-280f to 120f, 280f to 120f, during = 250) }
 
-    @Test fun level45_tapping() = mistake(45, highest = 86) {
+    @Test fun pianoKeys_tapping() = mistake(45, highest = 86) {
         repeat(3) { for (key in -3..3) { press(on(key * 84f, 120f)); rest(70) } }
         rest(900)
         assertEquals(0, filled())
@@ -110,16 +110,16 @@ class LevelsCTest : Player() {
         rest(250)
     }
 
-    @Test fun level47() = play(47) { listOf(0, 2, 3).forEach { touchPiece(it) } }
+    @Test fun linkedPieces() = play(47) { listOf(0, 2, 3).forEach { touchPiece(it) } }
 
     /** The second clue makes a piece beat: read, it does not get in the way. */
-    @Test fun level47_afterTheClues() = play(47) {
+    @Test fun linkedPieces_afterTheClues() = play(47) {
         repeat(2) { onScreen { (this as Level).help(findViewById(R.id.help)); findViewById<View>(R.id.yes).performClick() } }
         rest(500)
         listOf(3, 0, 2).forEach { touchPiece(it) }
     }
 
-    @Test fun level47_touchingTheEmptyOnes() = mistake(47, highest = 99) {
+    @Test fun linkedPieces_touchingTheEmptyOnes() = mistake(47, highest = 99) {
         repeat(4) {
             touchPiece(0)
             touchPiece(4)
@@ -129,20 +129,20 @@ class LevelsCTest : Player() {
     /** From one end of the bar to the other, at that height. */
     private fun Activity.scratch(vararg heights: Float) = heights.forEach { drag(10 - reach to it, reach - 10 to it, during = 500) }
 
-    @Test fun level48() = play(48) { scratch(-135f, -108f, -81f, -54f, -30f) }
+    @Test fun scratchCoat() = play(48) { scratch(-135f, -108f, -81f, -54f, -30f) }
 
-    @Test fun level48_onceAllTheRestIsScratched() = play(48) {
+    @Test fun scratchCoat_onceAllTheRestIsScratched() = play(48) {
         scratch(0f, 30f, 60f, 90f, 120f, 150f, 180f)
         // What fell beside the bar is no loss for it
         scratch(-30f, -54f, -81f, -108f, -135f)
     }
 
-    @Test fun level48_scratchingTheBarAndUnderIt() = mistake(48, highest = 3) {
+    @Test fun scratchCoat_scratchingTheBarAndUnderIt() = mistake(48, highest = 3) {
         scratch(0f, 30f, 60f, 90f, 120f, 150f, 180f)
         rest(1500)
     }
 
-    @Test fun level48_aSingleStroke() = mistake(48, highest = 50) {
+    @Test fun scratchCoat_aSingleStroke() = mistake(48, highest = 50) {
         scratch(-100f)
         waitUntil(5) { filled() > 20 }
         rest(1500)
@@ -160,17 +160,17 @@ class LevelsCTest : Player() {
         rest(300)
     }
 
-    @Test fun level49() = play(49) {
+    @Test fun passwordStrength() = play(49) {
         rest(800)
         write("tigre-1984-bleu")
     }
 
-    @Test fun level49_aLongSentence() = play(49) {
+    @Test fun passwordStrength_aLongSentence() = play(49) {
         rest(800)
         write("the quick brown fox jumps")
     }
 
-    @Test fun level49_weakPasswords() = mistake(49, highest = 49) {
+    @Test fun passwordStrength_weakPasswords() = mistake(49, highest = 49) {
         rest(800)
         for (weak in listOf("123456", "aaaaaaaaaaaaaaaaaaaaaaaa", "password")) {
             write(weak)
@@ -184,11 +184,11 @@ class LevelsCTest : Player() {
         assertEquals("", onScreen { again.findViewById<EditText>(R.id.secret).text.toString() })
     }
 
-    @Test fun level51() = play(51) { drag(12 - reach to 0f, 0f to 40f, reach - 12 to 5f, during = 400) }
+    @Test fun drawBar() = play(51) { drag(12 - reach to 0f, 0f to 40f, reach - 12 to 5f, during = 400) }
 
-    @Test fun level51_fromTheOtherEnd() = play(51) { drag(reach - 12 to 0f, 12 - reach to 0f, during = 400) }
+    @Test fun drawBar_fromTheOtherEnd() = play(51) { drag(reach - 12 to 0f, 12 - reach to 0f, during = 400) }
 
-    @Test fun level51_liftingTheFinger() = mistake(51) {
+    @Test fun drawBar_liftingTheFinger() = mistake(51) {
         press(on(12 - reach, 0f))
         press(on(reach - 12, 0f))
         drag(12 - reach to 0f, reach * 0.8f to 0f, during = 400)
@@ -211,17 +211,17 @@ class LevelsCTest : Player() {
         rest(100)
     }
 
-    @Test fun level55() = play(55) {
+    @Test fun stepBack() = play(55) {
         rest(FALL_MS)
         repeat(3) { if (!hasWon(55)) pinch(240f, 70f) }
     }
 
-    @Test fun level55_tappingTwice() = play(55) {
+    @Test fun stepBack_tappingTwice() = play(55) {
         rest(FALL_MS)
         repeat(6) { press(on(0f, 60f)) }
     }
 
-    @Test fun level55_spreading() = mistake(55) {
+    @Test fun stepBack_spreading() = mistake(55) {
         rest(FALL_MS)
         repeat(3) { pinch(70f, 240f) }
         press(on(0f, 60f))
@@ -239,21 +239,21 @@ class LevelsCTest : Player() {
         send(MotionEvent.ACTION_UP, down, place)
     }
 
-    @Test fun level56() = play(56) { cook(until = 99, then = 500) }
+    @Test fun popcorn() = play(56) { cook(until = 99, then = 500) }
 
-    @Test fun level56_inTwoTimes() = play(56) {
+    @Test fun popcorn_inTwoTimes() = play(56) {
         cook(until = 40, then = 0)
         rest(1_000)
         assertTrue("what has popped stays: ${filled()}", filled() in 40..70)
         cook(until = 99, then = 400)
     }
 
-    @Test fun level56_lettingGoTooSoon() = mistake(56, highest = 80) {
+    @Test fun popcorn_lettingGoTooSoon() = mistake(56, highest = 80) {
         cook(until = 50, then = 0)
         rest(2_500)
     }
 
-    @Test fun level56_burningIt() = mistake(56) {
+    @Test fun popcorn_burningIt() = mistake(56) {
         val place = on(0f, 100f)
         val down = SystemClock.uptimeMillis()
         val limit = down + 60_000
@@ -266,7 +266,7 @@ class LevelsCTest : Player() {
     }
 
     /** On a slow emulator the snail stays behind the finger: it is taken again where it is, as a player does. */
-    @Test fun level57() = play(57) {
+    @Test fun slowSnail() = play(57) {
         val limit = SystemClock.uptimeMillis() + 60_000
         while (!hasWon(57) && SystemClock.uptimeMillis() < limit) {
             val way = filled() / 100f
@@ -274,25 +274,25 @@ class LevelsCTest : Player() {
         }
     }
 
-    @Test fun level57_pullingFast() = mistake(57, highest = 45) {
+    @Test fun slowSnail_pullingFast() = mistake(57, highest = 45) {
         repeat(4) { drag(62 - reach to 60f, reach - 30 to 60f, during = 600) }
         rest(500)
     }
 
     /** Painted again in the middle of the game, a level starts again and can still be won. */
     @Test fun paintedAgain() {
-        for (birth in listOf(39, 40, 45, 47, 48, 51, 55, 56, 57)) {
-            val level = open(birth)
+        for (id in listOf(39, 40, 45, 47, 48, 51, 55, 56, 57)) {
+            val level = open(id)
             level.drag(-200f to 40f, 200f to 40f)
             onScreen { level.recreate() }
             rest(700)
             assertEquals(level.javaClass, shown()?.javaClass)
-            assertFalse(hasWon(birth))
+            assertFalse(hasWon(id))
         }
     }
 
     private companion object {
-        /** Falling into the level 55 takes longer on a slow emulator. */
+        /** Falling into the level of StepBack takes longer on a slow emulator. */
         const val FALL_MS = 3_000L
     }
 }

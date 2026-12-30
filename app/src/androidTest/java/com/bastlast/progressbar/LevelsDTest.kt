@@ -8,20 +8,20 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.bastlast.progressbar.levels.Level59
-import com.bastlast.progressbar.levels.Level68
-import com.bastlast.progressbar.levels.Level70
-import com.bastlast.progressbar.levels.Level75
+import com.bastlast.progressbar.levels.BubbleWrap
+import com.bastlast.progressbar.levels.FakeEnding
+import com.bastlast.progressbar.levels.LongBrick
+import com.bastlast.progressbar.levels.MarbleHerding
+import kotlin.math.hypot
+import kotlin.math.min
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import kotlin.math.hypot
-import kotlin.math.min
 
 /**
- * Plays with real touches the levels born from 59 to 76 that are won by touch, and checks that the likely mistake
+ * Plays with real touches the levels of ids 59 to 76 that are won by touch, and checks that the likely mistake
  * does not win. Places are given from the middle of the bar, in the units of the drawings. 66 and 74 are played by
  * scripts/play-sensors-d.sh.
  */
@@ -60,17 +60,17 @@ class LevelsDTest : Player() {
         rest(50)
     }
 
-    private fun mistake(birth: Int, highest: Int = 0, moves: Activity.() -> Unit) = open(birth).run {
+    private fun mistake(id: Int, highest: Int = 0, moves: Activity.() -> Unit) = open(id).run {
         moves()
         assertTrue("filled ${filled()}", filled() <= highest)
-        assertFalse(hasWon(birth))
+        assertFalse(hasWon(id))
     }
 
     /** From behind each marble, on the line from the gate through it. */
-    @Test fun level59() = play(59) {
-        val marbles = (this as Level59).marbles
+    @Test fun marbleHerding() = play(59) {
+        val marbles = (this as MarbleHerding).marbles
         val limit = SystemClock.uptimeMillis() + 40_000
-        val gate = -reach + Level59.PEN_WIDTH
+        val gate = -reach + MarbleHerding.PEN_WIDTH
         while (!hasWon(59) && !isFinishing && SystemClock.uptimeMillis() < limit) {
             val (x, y) = onScreen { marbles.filter { !it.isHome }.minByOrNull { it.x }?.let { it.x to it.y } } ?: break
             val awayX = x - (gate - 40)
@@ -80,8 +80,8 @@ class LevelsDTest : Player() {
         }
     }
 
-    @Test fun level59_catchingThem() = mistake(59) {
-        val marbles = (this as Level59).marbles
+    @Test fun marbleHerding_catchingThem() = mistake(59) {
+        val marbles = (this as MarbleHerding).marbles
         repeat(6) {
             for (marble in marbles) {
                 // As who reaches for a marble from the side of the pen
@@ -91,11 +91,11 @@ class LevelsDTest : Player() {
         }
     }
 
-    @Test fun level64() = play(64) {
+    @Test fun videoBar() = play(64) {
         repeat(13) { if (!hasWon(64)) press(on(250f, 60f)) }
     }
 
-    @Test fun level64_pullingTheBar() = mistake(64, highest = 12) {
+    @Test fun videoBar_pullingTheBar() = mistake(64, highest = 12) {
         repeat(3) { drag(-300f to 0f, 300f to 0f) }
         // Too slow to be a double tap: it pauses, and plays again
         repeat(2) { press(on(250f, 60f)); rest(600) }
@@ -103,7 +103,7 @@ class LevelsDTest : Player() {
         repeat(4) { press(on(-250f, 60f)) }
     }
 
-    @Test fun level64_pause() {
+    @Test fun videoBar_pause() {
         val level = open(64)
         level.run { press(on(0f, 106f)) }
         rest(200)
@@ -112,7 +112,7 @@ class LevelsDTest : Player() {
         assertEquals(before, level.filled())
     }
 
-    @Test fun level67() = play(67) {
+    @Test fun plaster() = play(67) {
         // A computer out of breath may send a quick gesture slowly
         repeat(4) {
             if (!hasWon(67)) drag(225f to -30f, -200f to -60f, lasting = 100)
@@ -120,35 +120,35 @@ class LevelsDTest : Player() {
         }
     }
 
-    @Test fun level67_pullingSlowly() = mistake(67, highest = 100) {
+    @Test fun plaster_pullingSlowly() = mistake(67, highest = 100) {
         // The bar is full from the start, under the plaster
         repeat(3) { drag(225f to -30f, -150f to -30f, lasting = 1_800); rest(300) }
     }
 
-    @Test fun level68() = play(68) {
+    @Test fun bubbleWrap() = play(68) {
         burstAll()
         assertEquals(95, filled())
-        val hidden = onScreen { (this as Level68).hidden }
+        val hidden = onScreen { (this as BubbleWrap).hidden }
         press(on(hidden.centerX(), hidden.centerY()))
     }
 
     private fun Activity.burstAll() {
         for (index in 0 until 19) {
-            val x = if (index < 10) (index - 4.5f) * Level68.PITCH else (index - 14) * Level68.PITCH
-            press(on(x, if (index < 10) Level68.FIRST_ROW else Level68.SECOND_ROW))
+            val x = if (index < 10) (index - 4.5f) * BubbleWrap.PITCH else (index - 14) * BubbleWrap.PITCH
+            press(on(x, if (index < 10) BubbleWrap.FIRST_ROW else BubbleWrap.SECOND_ROW))
         }
     }
 
-    @Test fun level68_pressingTheFlatOnes() = mistake(68, highest = 95) {
-        val hidden = onScreen { (this as Level68).hidden }
+    @Test fun bubbleWrap_pressingTheFlatOnes() = mistake(68, highest = 95) {
+        val hidden = onScreen { (this as BubbleWrap).hidden }
         press(on(hidden.centerX(), hidden.centerY()))
         repeat(2) { burstAll() }
         press(on(-200f, -80f))
     }
 
-    @Test fun level68_withTwoFingers() {
+    @Test fun bubbleWrap_withTwoFingers() {
         val level = open(68)
-        val places = arrayOf(level.on(-0.5f * Level68.PITCH, Level68.FIRST_ROW), level.on(0.5f * Level68.PITCH, Level68.FIRST_ROW))
+        val places = arrayOf(level.on(-0.5f * BubbleWrap.PITCH, BubbleWrap.FIRST_ROW), level.on(0.5f * BubbleWrap.PITCH, BubbleWrap.FIRST_ROW))
         val down = SystemClock.uptimeMillis()
         send(MotionEvent.ACTION_DOWN, down, places[0])
         send(MotionEvent.ACTION_POINTER_DOWN or (1 shl MotionEvent.ACTION_POINTER_INDEX_SHIFT), down, *places)
@@ -158,44 +158,44 @@ class LevelsDTest : Player() {
         assertEquals(10, level.filled())
     }
 
-    private val gapX = Level70.LEFT + (Level70.GAP + 0.5f) * Level70.SIDE
+    private val gapX = LongBrick.LEFT + (LongBrick.GAP + 0.5f) * LongBrick.SIDE
 
-    @Test fun level70() = play(70) {
-        press(on(0f, Level70.HOVER))
+    @Test fun longBrick() = play(70) {
+        press(on(0f, LongBrick.HOVER))
         rest(400)
-        drag(0f to Level70.HOVER, gapX - 16 to Level70.HOVER)
+        drag(0f to LongBrick.HOVER, gapX - 16 to LongBrick.HOVER)
         rest(1_800)
     }
 
-    @Test fun level70_droppedLying() = mistake(70) {
-        drag(0f to Level70.HOVER, 70f to Level70.HOVER)
+    @Test fun longBrick_droppedLying() = mistake(70) {
+        drag(0f to LongBrick.HOVER, 70f to LongBrick.HOVER)
         rest(1_800)
         // Then upright, beside the gap
-        press(on(64f, Level70.HOVER))
+        press(on(64f, LongBrick.HOVER))
         rest(400)
-        drag(64f to Level70.HOVER, -60f to Level70.HOVER)
+        drag(64f to LongBrick.HOVER, -60f to LongBrick.HOVER)
         rest(1_800)
     }
 
-    @Test fun level73() = play(73) { repeat(7) { if (!hasWon(73)) tap(at(R.id.left)) } }
+    @Test fun wrongOnPurpose() = play(73) { repeat(7) { if (!hasWon(73)) tap(at(R.id.left)) } }
 
-    @Test fun level73_inTurn() = mistake(73, highest = 1) {
+    @Test fun wrongOnPurpose_inTurn() = mistake(73, highest = 1) {
         repeat(3) { tap(at(R.id.left)); tap(at(R.id.right)) }
     }
 
     private fun Activity.shortBar(): Pair<Float, Float> = onScreen {
-        val bar = (this as Level75).short
+        val bar = (this as FakeEnding).short
         val place = IntArray(2).also(bar::getLocationOnScreen)
         place[0] + bar.width / 2f to place[1] + bar.height / 2f
     }
 
-    @Test fun level75() = play(75) {
+    @Test fun fakeEnding() = play(75) {
         rest(4_500)
         press(shortBar())
         rest(900)
     }
 
-    @Test fun level75_playingAgain() = mistake(75) {
+    @Test fun fakeEnding_playingAgain() = mistake(75) {
         rest(1_000)
         val dp = resources.displayMetrics.density
         val (x, y) = shortBar()
@@ -214,7 +214,7 @@ class LevelsDTest : Player() {
         assertEquals("71", onScreen { findViewById<TextView>(R.id.number).text.toString() })
     }
 
-    @Test fun level75_canBeLeft() {
+    @Test fun fakeEnding_canBeLeft() {
         val level = open(75)
         instrumentation.uiAutomation.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)
         val limit = SystemClock.uptimeMillis() + 5_000
@@ -223,9 +223,9 @@ class LevelsDTest : Player() {
         assertFalse(hasWon(75))
     }
 
-    @Test fun level76() = play(76) { drag(0f to 60f, 0f to -20f) }
+    @Test fun unlockedPadlock() = play(76) { drag(0f to 60f, 0f to -20f) }
 
-    @Test fun level76_searchingForTheCode() = mistake(76) {
+    @Test fun unlockedPadlock_searchingForTheCode() = mistake(76) {
         for (digit in 0..3) repeat(digit + 6) { press(on((digit - 1.5f) * 76, 186f)) }
         // Pushed in, as to lock it, then touched without pulling
         drag(0f to 60f, 0f to 130f)
@@ -235,11 +235,11 @@ class LevelsDTest : Player() {
 
     /** The window is kept while the screen is made again: another path than a first opening. */
     @Test fun eachCanBeMadeAgain() {
-        for (birth in listOf(59, 64, 66, 67, 68, 70, 73, 74, 75, 76)) {
-            val level = open(birth)
+        for (id in listOf(59, 64, 66, 67, 68, 70, 73, 74, 75, 76)) {
+            val level = open(id)
             onScreen { level.recreate() }
             rest(600)
-            assertEquals("level $birth is made again", level.javaClass, shown()?.javaClass)
+            assertEquals("level $id is made again", level.javaClass, shown()?.javaClass)
         }
     }
 }

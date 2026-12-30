@@ -47,8 +47,7 @@
 "hint_32_1" = "Der Balken folgt den Sekunden. Drücke, wenn die Minute umspringt.";
 "hint_33_1" = "Geh zurück, keine Angst: Wische vom linken Bildschirmrand.";
 "hint_34_1" = "Schon voll? Er lügt. Schieb ihn zurück bis zum Anfang.";
-"hint_35_1" = "Nimm es in die Hand, schließ die Augen und wiederhole.";
-"hint_35_seen" = "Schau, wie der Knopf blinkt, und wiederhole: kurz oder lang.";
+"hint_35_1" = "Schau, wie der Knopf blinkt, und wiederhole: kurz oder lang.";
 "hint_36_1" = "In einem fallenden Aufzug wiegt es nichts. Halte es gut fest und senke es ruckartig, mehrmals.";
 "hint_37_1" = "Diesem Balken fehlt etwas.";
 "hint_37_2" = "Zieh den Knopf in die Lücke.";

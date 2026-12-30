@@ -1,3 +1,4 @@
+import simd
 import UIKit
 
 extension CGPoint {
@@ -316,4 +317,37 @@ func symbol(_ name: String, _ size: CGFloat, _ color: UIColor) -> UIImageView {
     view.sized(image?.size.width ?? size, image?.size.height ?? size)
     view.contentMode = .center
     return view
+}
+
+/// A ball resting at the left of its slide.
+func slide(_ level: Level) -> UIView {
+    let paint = level.paint, slide = UIView().sized(260, 56), ball = UIView().sized(40, 40)
+    slide.isUserInteractionEnabled = false
+    slide.layer.borderColor = paint.ink.cgColor
+    slide.layer.borderWidth = 2
+    slide.layer.cornerRadius = 28
+    slide.isAccessibilityElement = true
+    slide.accessibilityLabel = text("swipe")
+    ball.backgroundColor = paint.fill
+    ball.layer.cornerRadius = 20
+    slide.addSubview(ball)
+    level.add(slide, level.W / 2, level.below)
+    return ball.at(28, 28)
+}
+
+func length(_ vector: SIMD3<Double>) -> Double { (vector * vector).sum().squareRoot() }
+
+extension UIView {
+    /// Adds one line or one surface to a drawing, made at one size and shown at another.
+    @discardableResult
+    func piece(_ size: CGFloat = 1, fill: UIColor? = nil, stroke: UIColor? = nil, width: CGFloat = 0, _ build: (UIBezierPath) -> Void) -> Shape {
+        let piece = Shape(fill: fill, stroke: stroke, width: width * size)
+        piece.draw { build($0); $0.apply(.init(scaleX: size, y: size)) }
+        addSubview(piece)
+        return piece
+    }
+}
+
+extension UIBezierPath {
+    func addEllipse(_ rect: CGRect) { append(UIBezierPath(ovalIn: rect)) }
 }

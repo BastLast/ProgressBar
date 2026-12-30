@@ -30,10 +30,10 @@ final class AchievementTests: XCTestCase {
         achievements = Achievements(store: store, progress: progress, centre: centre)
     }
 
-    private func win(_ birth: Int, hinted: Bool = false, searched: Double = 3, at time: Double = 0) {
-        achievements.open(birth)
-        achievements.win(birth, hinted: hinted, searched: searched, now: Date(timeIntervalSince1970: 1e9 + time))
-        progress.win(birth)
+    private func win(_ id: Int, hinted: Bool = false, searched: Double = 3, at time: Double = 0) {
+        achievements.open(id)
+        achievements.win(id, hinted: hinted, searched: searched, now: Date(timeIntervalSince1970: 1e9 + time))
+        progress.win(id)
     }
 
     private func has(_ achievement: Achievement) -> Bool { achievements.steps(achievement) == achievement.steps }
@@ -60,7 +60,7 @@ final class AchievementTests: XCTestCase {
     /// Not on the next screen: the cat has just rolled over.
     func testThePurrIsSentAtOnce() {
         achievements.turnOn(from: UIViewController()) { _ in }
-        let level = show(Levels.order.firstIndex(of: 97)! + 1) as! Level97, cat = CGPoint(x: level.W / 2, y: level.H - 138)
+        let level = show(Levels.order.firstIndex(of: 97)! + 1) as! SleepingCat, cat = CGPoint(x: level.W / 2, y: level.H - 138)
         let before = centre.given.count
         level.down(cat)
         for _ in 0..<(60 * 4) { level.advance(1.0 / 60) }
@@ -158,16 +158,16 @@ final class AchievementTests: XCTestCase {
 
     func testARowWithoutAClue() {
         let order = Levels.order
-        for (index, birth) in order.prefix(9).enumerated() { win(birth, at: Double(index) * 100) }
+        for (index, id) in order.prefix(9).enumerated() { win(id, at: Double(index) * 100) }
         XCTAssertFalse(has(.noNet))
         XCTAssertFalse(has(.quick))
         achievements.readHint()
         XCTAssertTrue(has(.nudge))
-        for (index, birth) in order.dropFirst(9).prefix(10).enumerated() { win(birth, at: 5000 + Double(index) * 100) }
+        for (index, id) in order.dropFirst(9).prefix(10).enumerated() { win(id, at: 5000 + Double(index) * 100) }
         XCTAssertTrue(has(.noNet))
         XCTAssertFalse(has(.highWire))
         XCTAssertFalse(has(.quick))
-        for (index, birth) in order.dropFirst(19).prefix(15).enumerated() { win(birth, at: 9000 + Double(index) * 50) }
+        for (index, id) in order.dropFirst(19).prefix(15).enumerated() { win(id, at: 9000 + Double(index) * 50) }
         XCTAssertTrue(has(.highWire))
         XCTAssertTrue(has(.quick))
         XCTAssertTrue(has(.quarter))
@@ -190,7 +190,7 @@ final class AchievementTests: XCTestCase {
 
     func testFullOnlyOfWhatThePhoneCanPlayAndForGood() {
         start(missing: [23])
-        for birth in Levels.order where birth != 23 { XCTAssertFalse(has(.brim)); win(birth) }
+        for id in Levels.order where id != 23 { XCTAssertFalse(has(.brim)); win(id) }
         XCTAssertTrue(has(.brim))
         start()
         XCTAssertTrue(has(.brim))

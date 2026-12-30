@@ -2,6 +2,8 @@
 # Plays the levels 38, 46, 50 and 54, after the most likely mistake of each, on a running emulator whose image
 # allows `adb root`. Usage: scripts/play-sensors-a.sh [emulator-5554 ["38 54"]]
 set -u
+# The numbers of the levels are their ids, not those they show
+. "$(dirname "$0")/level.sh"
 PKG=com.bastlast.progressbar
 ADB="${ANDROID_HOME:-$HOME/Library/Android/sdk}/platform-tools/adb -s ${1:-emulator-5554}"
 failed=0
@@ -26,7 +28,7 @@ play() {
 	local number=$1
 	$ADB shell am force-stop $PKG
 	$ADB shell "run-as $PKG sh -c 'mkdir -p files; rm -f files/done files/skipped files/save'"
-	lean 0 0 9.81; $ADB shell am start -n "$PKG/.levels.Level$number" > /dev/null 2>&1; sleep 2
+	lean 0 0 9.81; $ADB shell am start -n "$PKG/$(activity "$number")" > /dev/null 2>&1; sleep 2
 	turned=$($ADB shell dumpsys window displays | grep -o 'mCurrentRotation=ROTATION_[0-9]*' | head -1)
 	"$2"; sleep 1
 	if won "$number"; then echo "level $number: won by a MISTAKE"; failed=1; return; fi

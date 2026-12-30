@@ -47,8 +47,7 @@
 "hint_32_1" = "Çubuk saniyeleri izler. Dakika başında bas.";
 "hint_33_1" = "Korkmadan geri dön: ekranın sol kenarından kaydır.";
 "hint_34_1" = "Zaten dolu mu? Yalan söylüyor. Onu başa kadar geri it.";
-"hint_35_1" = "Eline al, gözlerini kapat, sonra tekrarla.";
-"hint_35_seen" = "Düğmenin yanıp sönüşünü izle, sonra tekrarla: kısa ya da uzun.";
+"hint_35_1" = "Düğmenin yanıp sönüşünü izle, sonra tekrarla: kısa ya da uzun.";
 "hint_36_1" = "Düşen bir asansörde ağırlığı yoktur. Sıkıca tut ve birkaç kez hızla aşağı indir.";
 "hint_37_1" = "Bu çubukta bir şey eksik.";
 "hint_37_2" = "Düğmeyi boşluğa sürükle.";
