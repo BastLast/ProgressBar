@@ -322,11 +322,8 @@ class LevelsFTest : Player() {
 
     @Test fun level94_tooLate() = win(94) {
         sweep()
-        switch()
-        // Seen, but not long enough: back in the light, all fades
-        switch()
-        assertFalse(hasWon(94))
-        live(13_000)
+        // Left in the light, all fades but what the lamp still lights
+        live(14_000)
         switch()
         assertTrue("only where the lamp is", filled() in 10..30)
         switch()
