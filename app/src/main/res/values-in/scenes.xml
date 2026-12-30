@@ -2,6 +2,8 @@
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
     <string name="scene27">Bagian belakang ponsel dengan kameranya; angkanya tembus pandang dan terbalik</string>
+    <string name="scene30">Pesawat menunggu di ujung landasan, yaitu bar; gelombang menyebar dari ponsel</string>
+    <string name="scene30_air">Pesawat berputar-putar di atas landasan, yaitu bar, tanpa mendarat</string>
     <string name="scene37">Bar tebal dengan sebuah lubang; tombol di bawahnya seukuran lubang itu</string>
     <string name="scene38">Pintu tertutup; seseorang mengetuk tiga kali</string>
     <string name="scene39">Pita pengukur dalam wadahnya, dengan sebuah tombol di atasnya</string>

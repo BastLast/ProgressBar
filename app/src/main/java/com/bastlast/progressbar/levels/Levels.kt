@@ -50,6 +50,7 @@ fun Class<out Level>.hints(context: Context): List<String> {
 
 private val OWN_HINTS = mapOf(
     27 to R.array.hints_27,
+    30 to R.array.hints_30,
     37 to R.array.hints_37, 38 to R.array.hints_38, 39 to R.array.hints_39, 40 to R.array.hints_40,
     41 to R.array.hints_41, 42 to R.array.hints_42, 43 to R.array.hints_43, 44 to R.array.hints_44,
     45 to R.array.hints_45, 46 to R.array.hints_46, 47 to R.array.hints_47, 48 to R.array.hints_48,

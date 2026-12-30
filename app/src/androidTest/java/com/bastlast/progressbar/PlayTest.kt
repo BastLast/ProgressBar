@@ -12,6 +12,7 @@ import android.widget.TextView
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.levels.LEVELS
 import com.bastlast.progressbar.levels.birth
+import com.bastlast.progressbar.levels.Level30
 import com.bastlast.progressbar.levels.Level35
 import com.bastlast.progressbar.levels.isPlayableOn
 import org.junit.Assert.assertEquals
@@ -196,15 +197,97 @@ class PlayTest : Player() {
         sleep(5_500)
     }
 
-    @Test fun level30() {
-        shell("cmd connectivity airplane-mode disable")
-        rest(1_000)
+    private fun turnAirplaneMode(on: Boolean) {
+        shell("cmd connectivity airplane-mode ${if (on) "enable" else "disable"}")
+        assertTrue(waitUntil { android.provider.Settings.Global.getInt(context.contentResolver, android.provider.Settings.Global.AIRPLANE_MODE_ON, 0) == if (on) 1 else 0 })
+    }
+
+    /** Opens level 30 on a phone in airplane mode or not, and leaves the phone out of it. */
+    private fun fly(startsOn: Boolean, moves: Level30.() -> Unit) {
+        turnAirplaneMode(startsOn)
         try {
-            play(30) { shell("cmd connectivity airplane-mode enable") }
-            rest(800)
+            (open(30) as Level30).moves()
         } finally {
-            shell("cmd connectivity airplane-mode disable")
+            shell("cmd statusbar collapse")
+            turnAirplaneMode(false)
         }
+    }
+
+    @Test fun level30() = fly(startsOn = false) {
+        turnAirplaneMode(true)
+        assertWon(30)
+    }
+
+    @Test fun level30_inTheAirAlready() = fly(startsOn = true) {
+        rest(1_500)
+        assertEquals("it goes round", 0, filled())
+        turnAirplaneMode(false)
+        assertWon(30)
+    }
+
+    @Test fun level30_pushed() = fly(startsOn = false) {
+        val plane = { onScreen { planeOnScreen } }
+        val (x, y) = plane()
+        repeat(3) { swipe(plane(), x + resources.displayMetrics.widthPixels * 0.7f to y) }
+        assertTrue("it rolls", plane().first > x + 20)
+        rest(3_000)
+        assertEquals("and comes back", x, plane().first, 6f)
+        assertEquals(0, filled())
+        assertFalse(hasWon(30))
+        turnAirplaneMode(true)
+        assertWon(30)
+    }
+
+    /** The mode it started with is not that of the phone any more once the screen is made again. */
+    @Test fun level30_madeAgain() {
+        for (startsOn in listOf(false, true)) {
+            fly(startsOn) {
+                onScreen { recreate() }
+                rest(1_000)
+                assertFalse(hasWon(30))
+                val again = shown()!!
+                shell("cmd statusbar expand-settings")
+                assertTrue(waitUntil { onScreen { !again.hasWindowFocus() } })
+                turnAirplaneMode(!startsOn)
+                rest(500)
+                onScreen { again.recreate() }
+                rest(1_000)
+                shell("cmd statusbar collapse")
+                assertWon(30)
+            }
+        }
+    }
+
+    /** It is seen going, even if the mode was put back at once in the quick settings. */
+    @Test fun level30_changedTwice() = fly(startsOn = false) {
+        shell("cmd statusbar expand-settings")
+        assertTrue(waitUntil { onScreen { !hasWindowFocus() } })
+        turnAirplaneMode(true)
+        rest(500)
+        turnAirplaneMode(false)
+        rest(3_000)
+        assertFalse("not behind the settings", hasWon(30))
+        shell("cmd statusbar collapse")
+        assertWon(30)
+    }
+
+    /** Changed twice while the game was left, nothing has changed: once more is enough. */
+    @Test fun level30_changedElsewhere() = fly(startsOn = false) {
+        val back = Intent(context, Level30::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+        fun leave() {
+            shell("input keyevent KEYCODE_HOME")
+            assertTrue(waitUntil { shown() == null })
+        }
+        leave()
+        turnAirplaneMode(true)
+        turnAirplaneMode(false)
+        context.startActivity(back)
+        rest(2_500)
+        assertFalse(hasWon(30))
+        leave()
+        turnAirplaneMode(true)
+        context.startActivity(back)
+        assertWon(30)
     }
 
     /** The menu of the phone cannot be reached from here: its two actions are called on what a long press selects. */

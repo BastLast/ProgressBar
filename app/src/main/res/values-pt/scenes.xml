@@ -2,6 +2,8 @@
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
     <string name="scene27">A parte de trás de um celular, com suas câmeras; o número aparece através dela, invertido</string>
+    <string name="scene30">Um avião espera no começo de uma pista, que é a barra; ondas saem do celular</string>
+    <string name="scene30_air">Um avião dá voltas sobre uma pista, que é a barra, sem pousar</string>
     <string name="scene37">Uma barra grossa com um buraco; o botão embaixo tem o tamanho do buraco</string>
     <string name="scene38">Uma porta fechada; alguém bate três vezes</string>
     <string name="scene39">Uma trena em seu estojo, com um botão em cima</string>

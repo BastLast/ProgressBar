@@ -2,6 +2,8 @@
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
     <string name="scene27">카메라가 달린 휴대폰의 뒷면, 숫자가 뒤집혀 비쳐 보임</string>
+    <string name="scene30">활주로가 된 막대 끝에서 비행기가 기다리고, 휴대폰에서 전파가 퍼져 나감</string>
+    <string name="scene30_air">활주로가 된 막대 위를 비행기가 착륙하지 못하고 계속 돌고 있음</string>
     <string name="scene37">구멍이 난 두꺼운 막대. 아래 버튼은 구멍과 크기가 같음</string>
     <string name="scene38">닫힌 문. 누군가 세 번 노크함</string>
     <string name="scene39">케이스에 든 줄자. 위에 버튼이 있음</string>

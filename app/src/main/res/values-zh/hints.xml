@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The two clues of the levels born after the 36th: where to look, then what to do -->
+<!-- The two clues of the levels born after the 36th, and of the 27th and the 30th made anew: where to look, then what to do -->
 <resources>
     <string-array name="hints_27">
         <item>这是手机的背面，屏幕在另一面。</item>
         <item>把手机翻过来，屏幕朝下。不需要桌子。</item>
+    </string-array>
+    <string-array name="hints_30">
+        <item>飞机被手机困住了。</item>
+        <item>打开飞行模式；如果本来就开着，就关掉。之后可以再调回来。</item>
     </string-array>
     <string-array name="hints_37">
         <item>这根进度条少了点什么。</item>

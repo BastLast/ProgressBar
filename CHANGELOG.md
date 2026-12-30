@@ -9,6 +9,7 @@ The basket of level 80 is fairer
 - On a slow Android phone, your throw could go too fast or too slow: it now follows your finger
 - On Android, the bubble of level 26 now moves every way the phone leans, not only sideways
 - Level 37 gives a better idea of what it wants
+- On Android, level 46 has a runway and a plane that waits for you
 - On iPhone, the fence of level 46 now hides a bar that really flows
 - On iPhone, level 84 can be won again when played from the list
 - Level 79 has been reworked: a new puzzle, and water that really flows

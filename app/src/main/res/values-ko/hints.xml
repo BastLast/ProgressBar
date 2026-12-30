@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The two clues of the levels born after the 36th: where to look, then what to do -->
+<!-- The two clues of the levels born after the 36th, and of the 27th and the 30th made anew: where to look, then what to do -->
 <resources>
     <string-array name="hints_27">
         <item>이건 휴대폰의 뒷면이에요. 화면은 반대쪽에 있어요.</item>
         <item>휴대폰을 뒤집어 화면이 아래를 보게 하세요. 탁자는 없어도 돼요.</item>
+    </string-array>
+    <string-array name="hints_30">
+        <item>이 휴대폰 때문에 비행기가 꼼짝 못 해요.</item>
+        <item>비행기 모드를 켜세요. 이미 켜져 있었다면 끄세요. 나중에 되돌려도 돼요.</item>
     </string-array>
     <string-array name="hints_37">
         <item>이 막대에는 뭔가 빠져 있어요.</item>

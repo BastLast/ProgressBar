@@ -2,6 +2,8 @@
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
     <string name="scene27">De achterkant van een telefoon, met zijn camera\'s; het getal schijnt er in spiegelbeeld doorheen</string>
+    <string name="scene30">Een vliegtuig wacht aan het begin van een startbaan, die de balk is; de telefoon zendt golven uit</string>
+    <string name="scene30_air">Een vliegtuig cirkelt boven een landingsbaan, die de balk is, zonder te landen</string>
     <string name="scene37">Een dikke balk met een gat; de knop eronder is even groot als het gat</string>
     <string name="scene38">Een gesloten deur; iemand klopt drie keer</string>
     <string name="scene39">Een rolmaat in zijn behuizing, met een knop erop</string>

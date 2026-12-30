@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The two clues of the levels born after the 36th: where to look, then what to do -->
+<!-- The two clues of the levels born after the 36th, and of the 27th and the 30th made anew: where to look, then what to do -->
 <resources>
     <string-array name="hints_27">
         <item>Bu, bir telefonun arkası. Ekranı öbür tarafta.</item>
         <item>Telefonu ekranı aşağı bakacak şekilde çevir. Masa gerekmez.</item>
+    </string-array>
+    <string-array name="hints_30">
+        <item>Uçak telefon yüzünden takılıp kaldı.</item>
+        <item>Uçak modunu aç, zaten açıksa kapat. Sonra eski haline getirebilirsin.</item>
     </string-array>
     <string-array name="hints_37">
         <item>Bu çubukta bir şey eksik.</item>

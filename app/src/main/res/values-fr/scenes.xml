@@ -2,6 +2,8 @@
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
     <string name="scene27">Le dos d\'un téléphone, avec ses appareils photo ; le nombre se voit à travers, à l\'envers</string>
+    <string name="scene30">Un avion attend au début d\'une piste qui est la barre ; des ondes partent du téléphone</string>
+    <string name="scene30_air">Un avion tourne au-dessus d\'une piste qui est la barre, sans se poser</string>
     <string name="scene37">Une barre épaisse avec un trou ; le bouton dessous a la taille du trou</string>
     <string name="scene38">Une porte fermée ; on y frappe trois coups</string>
     <string name="scene39">Un mètre ruban dans son boîtier, avec un bouton dessus</string>

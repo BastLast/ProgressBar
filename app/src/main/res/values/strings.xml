@@ -56,7 +56,7 @@
         <item>Seen from the other side, this number reads right.</item>
         <item>Lay it perfectly flat.</item>
         <item>Let it sleep for a while: turn the screen off.</item>
-        <item>Ready for take-off? Look in the quick settings.</item>
+        <item /> <!-- The 30th has two, in hints.xml -->
         <item>Copy, paste.</item>
         <item>The bar follows the seconds. Press when the minute strikes.</item>
         <item>Go back, without fear.</item>

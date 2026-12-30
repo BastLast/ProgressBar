@@ -2,6 +2,8 @@
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
     <string name="scene27">Задняя сторона телефона с камерами; число просвечивает в зеркальном виде</string>
+    <string name="scene30">Самолёт ждёт в начале полосы, которая стала взлётной; от телефона расходятся волны</string>
+    <string name="scene30_air">Самолёт кружит над полосой, которая стала посадочной, и не садится</string>
     <string name="scene37">Толстая полоса с дырой; кнопка внизу такого же размера, как дыра</string>
     <string name="scene38">Закрытая дверь; кто-то стучит три раза</string>
     <string name="scene39">Рулетка в корпусе, сверху кнопка</string>
