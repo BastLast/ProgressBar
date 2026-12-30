@@ -460,9 +460,51 @@ final class SolveTests: XCTestCase {
 
         open(97)
         let cat = at(level.W / 2, level.H - 138)
-        for _ in 0..<6 { drag([cat, at(cat.x + 40, cat.y), cat], in: 1) }
+        for _ in 0..<4 { drag([cat, at(cat.x + 40, cat.y), cat], in: 1) }
         XCTAssertTrue(has(.purr))
         XCTAssertFalse(isWon)
+    }
+
+    /// Whatever makes the cat purr counts, and none of it wins the level nor keeps from winning it.
+    func testTheCatIsStroked() {
+        open(97)
+        var cat: SleepingCat { level as! SleepingCat }
+        let on = at(level.W / 2, level.H - 138)
+        // A finger that rests, then nothing for a while
+        level.down(on)
+        wait(1.4)
+        level.up(on)
+        XCTAssertGreaterThan(cat.stroked, 1.3)
+        wait(3)
+        let kept = cat.stroked
+        XCTAssertGreaterThan(kept, 1.3)
+        XCTAssertLessThan(kept, 2, "it does not count once the cat is silent")
+        XCTAssertFalse(has(.purr))
+        // Strokes that go slightly beyond its body
+        drag([at(on.x - 140, on.y), at(on.x + 140, on.y), at(on.x - 140, on.y)], in: 1)
+        XCTAssertGreaterThan(cat.stroked, kept + 0.9)
+        XCTAssertNil(cat.rolled)
+        level.down(on)
+        wait(1)
+        XCTAssertNotNil(cat.rolled)
+        XCTAssertTrue(has(.purr))
+        wait(3)
+        XCTAssertEqual(level.filled, 0)
+        XCTAssertFalse(isWon)
+        level.up(on)
+        solve(97)
+        XCTAssertTrue(isWon)
+    }
+
+    func testTheLightWakesTheCatOnItsBack() {
+        open(97)
+        let on = at(level.W / 2, level.H - 138)
+        level.down(on)
+        wait(3.5)
+        level.up(on)
+        XCTAssertNotNil((level as! SleepingCat).rolled)
+        solve(97)
+        XCTAssertTrue(isWon)
     }
 
     /// A hand is never quite still, and shifts its hold, tilts the phone or puts it down: none of that is a knock.
@@ -572,6 +614,12 @@ final class SolveTests: XCTestCase {
         XCTAssertLessThanOrEqual(heard(12) { solve(12) }.filter { $0 == "step" }.count, 6)
         XCTAssertFalse(heard(53) { solve(53) }.contains("step"))
         XCTAssertTrue(heard(97) { solve(97) }.contains("win"))
+        func purrs(_ seconds: Double) -> [String] {
+            heard(97) { level.down(at(level.W / 2, level.H - 138)); wait(seconds); level.closed() }.filter { $0.contains("purr") }
+        }
+        // Left each time, which silences it
+        XCTAssertEqual(purrs(1.5), ["level_97_purr_sleepy"])
+        XCTAssertEqual(purrs(3.5), ["level_97_purr_sleepy", "level_97_purr_active"])
     }
 
     // MARK: Clues and the way out

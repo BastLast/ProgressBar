@@ -9,7 +9,7 @@ import androidx.annotation.VisibleForTesting
 import androidx.core.content.edit
 import kotlin.math.pow
 
-/** Every sound of the game, made by sound/make.py, and how loud it is; sound/README.md tells when each is heard. */
+/** Every sound of the game, made by sound/make.py but for the purr of a real cat, and how loud it is; sound/README.md tells when each is heard. */
 enum class Sound(@param:RawRes val file: Int, val volume: Float) {
     PRESS(R.raw.press, 0.35f),
     STEP(R.raw.step, 0.5f),
@@ -27,7 +27,8 @@ enum class Sound(@param:RawRes val file: Int, val volume: Float) {
     RING(R.raw.level_61_ring, 0.45f),
     PEEL(R.raw.level_63_peel, 0.45f),
     CLICK(R.raw.level_65_click, 0.5f),
-    PURR(R.raw.level_97_purr, 0.6f)
+    PURR(R.raw.level_97_purr_sleepy, 1.0f),
+    PURR_ACTIVE(R.raw.level_97_purr_active, 0.7f)
 }
 
 /**
@@ -101,6 +102,24 @@ object Sounds {
             streams[sound] = stream
             playedAt[sound] = now
             listener?.invoke(sound, speed)
+        }
+    }
+
+    /** Keeps a sound going round, at a [share] of its volume: to be told again as it changes, and 0 stops it. */
+    fun loop(context: Context, sound: Sound, share: Float) {
+        if (share <= 0 || screens == 0 || !isOn(context)) {
+            stop(sound)
+            return
+        }
+        val volume = sound.volume * share
+        streams[sound]?.let {
+            pool?.setVolume(it, volume, volume)
+            return
+        }
+        val stream = pool?.play(loaded.getValue(sound), volume, volume, 2, -1, 1f) ?: 0
+        if (stream != 0) {
+            streams[sound] = stream
+            listener?.invoke(sound, 1f)
         }
     }
 

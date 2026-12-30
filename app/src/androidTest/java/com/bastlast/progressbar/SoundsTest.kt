@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.media.AudioManager
 import android.os.SystemClock
+import android.view.MotionEvent
 import android.widget.CompoundButton
 import androidx.core.content.edit
 import androidx.core.content.getSystemService
@@ -126,10 +127,22 @@ class SoundsTest : Player() {
     fun theCatPurrsWithoutStuttering() {
         val level = openQuietly(97) as com.bastlast.progressbar.levels.SleepingCat
         val cat = onScreen { level.scene.toScreen(level.x, level.y - 40) }
-        repeat(4) { swipe(cat, cat.first + 20 to cat.second) }
-        rest(900)
-        assertTrue("it purrs", names.count { it == Sound.PURR } in 2..12)
-        assertTrue("and nothing else", names.all { it == Sound.PURR })
+        repeat(2) { swipe(cat, cat.first + 20 to cat.second) }
+        assertEquals("one purr, which goes on", listOf(Sound.PURR), names)
+        rest(1_200)
+        swipe(cat, cat.first + 20 to cat.second)
+        assertEquals("another once it had fallen silent", listOf(Sound.PURR, Sound.PURR), names)
+    }
+
+    @Test
+    fun theCatPurrsLouderBeforeItRollsOver() {
+        val level = openQuietly(97) as com.bastlast.progressbar.levels.SleepingCat
+        val cat = onScreen { level.scene.toScreen(level.x, level.y - 40) }
+        val down = SystemClock.uptimeMillis()
+        send(MotionEvent.ACTION_DOWN, down, cat)
+        waitFor("it rolls over") { rest(100); onScreen { level.rolled } != null }
+        assertEquals("one purr gives way to the other", listOf(Sound.PURR, Sound.PURR_ACTIVE), names)
+        send(MotionEvent.ACTION_UP, down, cat)
     }
 
     @Test

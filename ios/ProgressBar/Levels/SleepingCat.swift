@@ -5,9 +5,16 @@ final class SleepingCat: Level {
     private lazy var cat = Cat(paint)
     private let light = Shape()
     private var at = CGPoint.zero, finger: CGPoint?
-    private var awake = 0.0, wiggled: CGFloat = 0, purr = 0.0, to: CGFloat = 1, leap: CGFloat = 0
-    /// Seconds it was stroked while asleep, and since the finger last moved on it.
-    private var stroked = 0.0, stroking = 1.0
+    private var awake = 0.0, wiggled: CGFloat = 0, to: CGFloat = 1, leap: CGFloat = 0
+    /// Whether the finger began on it, seconds it still purrs, how loud, and when it was last felt in the hand.
+    private var isStroked = false, purring = 0.0, loudness = 0.0, felt = 0.0
+    /// From the purr of a sleepy cat, 0, to that of one about to roll over, 1.
+    private var stirred = 0.0
+    /// Seconds it purred, which is all that counts, and since it rolled over, if it does.
+    private(set) var stroked = 0.0, rolled: Double?
+    private let throb = UIImpactFeedbackGenerator(style: .soft)
+    /// Seconds of purring it takes, and those it purrs without a finger.
+    private static let enough = 3.0, lingers = 0.35
     private var line: CGFloat { H - 84 }
     /// From its middle to its paws.
     private let shift: CGFloat = 34
@@ -30,31 +37,65 @@ final class SleepingCat: Level {
         finger = p
         wiggled = 0
         // Pushed, it does not move: it purrs
-        if isOnCat(p) { tap(.soft) }
+        isStroked = isNearCat(p)
     }
 
-    private func isOnCat(_ p: CGPoint) -> Bool { abs(p.x - at.x) < 116 && p.y > at.y - 68 && p.y < at.y + shift + 14 }
+    private func isOnCat(_ p: CGPoint, around: CGFloat = 0) -> Bool {
+        abs(p.x - at.x) < 116 + around && p.y > at.y - 68 - around && p.y < at.y + shift + 14 + around
+    }
+
+    /// A stroke may go a little beyond its body.
+    private func isNearCat(_ p: CGPoint) -> Bool { isOnCat(p, around: 30) }
 
     override func move(_ p: CGPoint) {
         guard let before = finger else { return }
         finger = p
+        if isStroked && isNearCat(p) { wiggled = 0; return }
         wiggled += p.distance(to: before)
-        if wiggled > 90 && !isOnCat(p) { awake = 1.4 }
-        if isOnCat(p) && awake <= 0 { stroking = 0 }
-        if isOnCat(p) && awake <= 0 && time - purr > 0.12 { purr = time; tap(.soft) }
+        if wiggled > 90 && !isOnCat(p) { awake = 1.4; isStroked = false }
     }
 
-    override func up(_ p: CGPoint) { finger = nil; wiggled = 0 }
+    override func up(_ p: CGPoint) { finger = nil; wiggled = 0; isStroked = false }
+
+    override func closed() { super.closed(); for noise in [.purr, .purrActive] as [Sounds.Noise] { Sounds.shared.loop(noise, share: 0) } }
+
+    /// A finger on it is enough, even still; it goes on for an instant without. As long as it purrs, it counts.
+    private func purr(_ dt: Double) {
+        if awake > 0 || cat.up > 0 { purring = 0 }
+        else if isStroked, let finger, isNearCat(finger) { purring = SleepingCat.lingers }
+        else { purring = max(0, purring - dt) }
+        if let since = rolled { rolled = since + dt < Cat.onItsBack && awake <= 0 ? since + dt : nil }
+        if purring > 0 && rolled == nil {
+            stroked += dt
+            if stroked >= SleepingCat.enough { rollOver() }
+        }
+        let share = min(1, stroked / SleepingCat.enough), strength = rolled == nil ? share : 1
+        cat.pleased += (CGFloat(purring > 0 ? share : 0) - cat.pleased) * CGFloat(1 - exp(-dt * (purring > 0 ? 8 : 2)))
+        if purring > 0 { loudness += (0.7 + 0.3 * strength - loudness) * (1 - exp(-dt * 7)) } else { loudness = max(0, loudness - dt / 0.4) }
+        let along = ((share - 0.6) / 0.3).clamped(0, 1), stirs = rolled == nil ? along * along * (3 - 2 * along) : 1
+        stirred += (stirs - stirred) * (1 - exp(-dt * 8))
+        // As strong in the middle as at either end
+        for (noise, part) in [(.purr, cos(stirred * .pi / 2)), (.purrActive, sin(stirred * .pi / 2))] as [(Sounds.Noise, Double)] {
+            Sounds.shared.loop(noise, share: part > 0.02 ? Float(loudness * part) : 0)
+        }
+        // In the hand too, it beats faster and stronger
+        if purring > 0 && time - felt > 0.13 - 0.06 * strength { felt = time; throb.impactOccurred(intensity: CGFloat(0.4 + 0.6 * strength)) }
+    }
+
+    /// It could be stroked again, and would do it again.
+    private func rollOver() {
+        rolled = 0
+        stroked = 0
+        tap(.heavy)
+        game.achievements.earn(.purr)
+        // There and then: the next screen may be far
+        game.achievements.send()
+    }
 
     override func tick(_ dt: Double) {
         awake -= dt
-        stroking += dt
-        if stroking < 0.3 && finger != nil && awake <= 0 && stroked < 5 {
-            stroked += dt
-            Sounds.shared.play(.purr)
-            if stroked >= 5 { game.achievements.earn(.purr) }
-        }
-        light.isHidden = finger == nil
+        purr(dt)
+        light.isHidden = finger == nil || isStroked
         cat.up = (cat.up + CGFloat(awake > 0 ? dt : -dt) / 0.45).clamped(0, 1)
         var speed: CGFloat = 0
         if let finger {
@@ -86,7 +127,8 @@ final class SleepingCat: Level {
     private func lay() {
         cat.time = CGFloat(time)
         cat.isAwake = awake > 0
-        cat.isPurring = awake <= 0 && stroking < 0.6 && time > 0.6
+        cat.isPurring = purring > 0
+        cat.rolled = rolled.map { CGFloat($0) }
         cat.leap = sin(leap.truncatingRemainder(dividingBy: 1) * .pi) * 34
         cat.hasShadow = !isOnBar
         cat.target = finger.map { CGPoint(x: $0.x - at.x, y: $0.y - at.y - shift) }

@@ -31,10 +31,29 @@ final class SoundTests: XCTestCase {
         }
     }
 
+    /// As in their files: the two purrs are neither turned into another format, nor cut.
+    func testWhatLoopsIsKeptWhole() throws {
+        for (noise, frames) in [(.purr, 124_662), (.purrActive, 183_293)] as [(Sounds.Noise, AVAudioFrameCount)] {
+            let buffer = try XCTUnwrap(Sounds.shared.read(noise.rawValue))
+            XCTAssertEqual(buffer.frameLength, frames)
+            XCTAssertEqual(buffer.format.sampleRate, 22_050)
+        }
+    }
+
+    /// Left without news, as by a level that is frozen, what goes round does not go on for ever.
+    func testALoopEndsByItself() {
+        Sounds.shared.loop(.purr, share: 0.5)
+        XCTAssertNotNil(Sounds.shared.looping[.purr])
+        let limit = Date().addingTimeInterval(5)
+        while !Sounds.shared.looping.isEmpty, Date() < limit { RunLoop.main.run(until: Date().addingTimeInterval(0.05)) }
+        XCTAssertTrue(Sounds.shared.looping.isEmpty)
+    }
+
     /// The real thing, on the real speaker: it starts, mixes with the music of others, and can be hushed.
     func testItReallyPlays() {
         Sounds.shared.play(.win)
-        Sounds.shared.play(.purr)
+        Sounds.shared.loop(.purr, share: 1)
+        XCTAssertNotNil(Sounds.shared.looping[.purr])
         XCTAssertTrue(Sounds.shared.isRunning)
         XCTAssertEqual(AVAudioSession.sharedInstance().category, .playback, "heard with the silent switch on")
         XCTAssertTrue(AVAudioSession.sharedInstance().categoryOptions.contains(.mixWithOthers))
@@ -42,6 +61,7 @@ final class SoundTests: XCTestCase {
         let limit = Date().addingTimeInterval(10)
         while Sounds.shared.isRunning, Date() < limit { RunLoop.main.run(until: Date().addingTimeInterval(0.05)) }
         XCTAssertFalse(Sounds.shared.isRunning)
+        XCTAssertTrue(Sounds.shared.looping.isEmpty)
         Sounds.shared.play(.fail)
         XCTAssertTrue(Sounds.shared.isRunning)
     }

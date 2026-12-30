@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Makes every sound of the game out of sines and noise, checks them, and copies them for Android.
+"""Makes the sounds of the game out of sines and noise, checks them, and copies them for Android.
 
     python3 sound/make.py          makes the sounds, writes their table in README.md, copies them to res/raw
     python3 sound/make.py --check  only measures the files that are there
 
-Needs numpy. Nothing is recorded nor downloaded: the sounds belong to the game.
+Needs numpy. Nothing it makes is recorded nor downloaded. Only the cat is real: see RECORDED, and README.md for
+where it comes from. Its files are kept as they are.
 """
 import re
 import shutil
@@ -22,7 +23,7 @@ RAW = HERE.parent / "app/src/main/res/raw"
 LOUDNESS_DB = -20.0
 TOLERANCE_DB = 1.5
 PEAK_DB = -3.0
-MOST_BYTES = 300_000
+MOST_BYTES = 950_000
 
 C5, E5, G5, A5, C6, D6, E6, G6, C7 = 523.25, 659.26, 783.99, 880.0, 1046.5, 1174.66, 1318.51, 1567.98, 2093.0
 
@@ -143,14 +144,6 @@ def level_65_click():
     return mix(0.045, (0, 1, bell(1500, 0.02, 0.004, 0.001)), (0.02, 0.6, bell(1100, 0.025, 0.005, 0.001)))
 
 
-def level_97_purr():
-    # Seven breaths, 26 a second: silent at both ends, so that it can also be looped
-    t = moments(7 / 26)
-    breaths = np.sin(np.pi * 26 * t) ** 2
-    hum = sum(level * np.sin(2 * np.pi * pitch * t + pitch) for pitch, level in ((208, 0.4), (312, 0.3), (416, 0.3), (520, 0.2)))
-    return (0.5 * hiss(7 / 26, 150, 650, 97) + hum) * breaths
-
-
 # In the order of the table: the sound, the volume it is played at, when it is heard
 SOUNDS = [
     (press, 0.35, "Le doigt se pose sur un bouton d'un niveau"),
@@ -169,7 +162,12 @@ SOUNDS = [
     (level_61_ring, 0.45, "61 : le téléphone sonne ; coupé dès que le capteur est couvert"),
     (level_63_peel, 0.45, "63 : l'autocollant se décolle"),
     (level_65_click, 0.5, "65 : la souris clique"),
-    (level_97_purr, 0.6, "97 : le chat ronronne sous la caresse"),
+]
+
+# A real cat, in loops: the file, its volume, when it is heard. The second one is by nature 6 dB louder to the ear
+RECORDED = [
+    ("level_97_purr_sleepy", 1.0, "97 : le chat endormi ronronne sous la caresse, en boucle"),
+    ("level_97_purr_active", 0.7, "97 : il ronronne de plus belle avant de rouler sur le dos, en boucle"),
 ]
 
 
@@ -221,9 +219,26 @@ def measure(name):
     return len(sound) / RATE, peak, loud, ends, wrong
 
 
+def measure_loop(name):
+    """What a recording is worth, and whether its end leads to its beginning."""
+    with wave.open(str(HERE / f"{name}.wav")) as file:
+        shape = file.getnchannels(), file.getsampwidth(), file.getframerate()
+        sound = np.frombuffer(file.readframes(file.getnframes()), "<i2") / 32768
+    peak = decibels(np.abs(sound).max())
+    # The step from the last point to the first, against those of the sound itself
+    join = abs(sound[0] - sound[-1]) / np.quantile(np.abs(np.diff(sound)), 0.99)
+    wrong = [text for text, bad in (
+        ("not mono 16 bits 22.05 kHz", shape != (1, 2, RATE // 2)),
+        (f"peak {peak:.1f} dB", peak > -1),
+        (f"clicks where it loops ({join:.3f})", join > 1),
+    ) if bad]
+    return len(sound) / shape[2], peak, join, wrong
+
+
 def main():
+    kept = {name for name, _, _ in RECORDED}
     if "--check" not in sys.argv:
-        for old in [*HERE.glob("*.wav"), *RAW.glob("*.wav")]:
+        for old in [*(path for path in HERE.glob("*.wav") if path.stem not in kept), *RAW.glob("*.wav")]:
             old.unlink()
         for make, _, _ in SOUNDS:
             write(make.__name__, finish(make()))
@@ -235,12 +250,17 @@ def main():
         failed |= bool(wrong)
         print(f"{name:16} {seconds * 1000:4.0f} ms  peak {peak:6.1f} dB  loudness {loud:6.1f} dB  ends {ends:.4f}  {'; '.join(wrong) or 'ok'}")
         rows.append(f"| `{name}` | {use} | {volume:g} | {seconds * 1000:.0f} ms | {peak:.1f} dB |")
+    for name, volume, use in RECORDED:
+        seconds, peak, join, wrong = measure_loop(name)
+        failed |= bool(wrong)
+        print(f"{name:20} {seconds * 1000:4.0f} ms  peak {peak:6.1f} dB  join {join:.4f}  {'; '.join(wrong) or 'ok'}")
+        rows.append(f"| `{name}` | {use} | {volume:g} | {seconds * 1000:.0f} ms | {peak:.1f} dB |")
     size = sum(path.stat().st_size for path in HERE.glob("*.wav"))
     print(f"{len(rows)} sounds, {size} bytes")
     # Android repeats the volumes: they have to be the same
     code = (HERE.parent / "app/src/main/java/com/bastlast/progressbar/Sounds.kt").read_text()
     played = {name: float(volume) for name, volume in re.findall(r"R\.raw\.(\w+), ([\d.]+)f", code)}
-    if played != {make.__name__: volume for make, volume, _ in SOUNDS}:
+    if played != {make.__name__: volume for make, volume, _ in SOUNDS} | {name: volume for name, volume, _ in RECORDED}:
         sys.exit("Sounds.kt does not play these sounds at these volumes")
     if failed or size > MOST_BYTES:
         sys.exit("Some sounds are not right")

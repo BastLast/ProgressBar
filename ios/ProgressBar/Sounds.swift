@@ -22,7 +22,9 @@ final class Sounds {
     /// The own noises of some levels.
     enum Noise: String, CaseIterable {
         case knock = "level_38_knock", slice = "level_43_slice", drop = "level_53_drop", net = "level_60_net"
-        case ring = "level_61_ring", peel = "level_63_peel", click = "level_65_click", purr = "level_97_purr"
+        case ring = "level_61_ring", peel = "level_63_peel", click = "level_65_click"
+        /// A real cat, asleep then about to roll over; they go round, one giving way to the other.
+        case purr = "level_97_purr_sleepy", purrActive = "level_97_purr_active"
 
         var volume: Float {
             switch self {
@@ -31,7 +33,8 @@ final class Sounds {
             case .drop: return 0.4
             case .net: return 0.55
             case .ring, .peel: return 0.45
-            case .purr: return 0.6
+            case .purr: return 1
+            case .purrActive: return 0.7
             }
         }
     }
@@ -53,6 +56,12 @@ final class Sounds {
     /// Enough for what follows closely; the oldest gives way.
     private var voices: [(player: AVAudioPlayerNode, pitch: AVAudioUnitVarispeed)] = []
     private var turn = 0
+    /// Apart from the voices, for no other noise to take its place.
+    private let looped: [Noise: AVAudioPlayerNode] = [.purr: AVAudioPlayerNode(), .purrActive: AVAudioPlayerNode()]
+    /// Those that go round, and when each was last told of.
+    private(set) var looping: [Noise: CFTimeInterval] = [:]
+    /// That of their files, untouched: turning them into another would leave a gap where they loop.
+    private let loopFormat = AVAudioFormat(standardFormatWithSampleRate: 22_050, channels: 1)!
     private var buffers: [String: AVAudioPCMBuffer?] = [:]
     private var lastPlayed: [String: CFTimeInterval] = [:]
 
@@ -83,7 +92,37 @@ final class Sounds {
         play(file: name.rawValue, volume, degree, every: name == .step ? 0.09 : 0.04)
     }
 
-    func play(_ noise: Noise, share: Float = 1, degree: Int = 0) { play(file: noise.rawValue, noise.volume * share, degree, every: noise == .purr || noise == .ring ? 0.28 : 0.09) }
+    func play(_ noise: Noise, share: Float = 1, degree: Int = 0) { play(file: noise.rawValue, noise.volume * share, degree, every: noise == .ring ? 0.28 : 0.09) }
+
+    /// Keeps a noise going round, at a share of its volume: to be told again at each frame, and 0 stops it. Told
+    /// nothing more, as when the level is left or frozen, it falls silent by itself.
+    func loop(_ noise: Noise, share: Float) {
+        guard isOn, share > 0, let player = looped[noise] else { endLoop(noise); return }
+        let isNew = looping[noise] == nil
+        looping[noise] = CACurrentMediaTime()
+        if !isNew { player.volume = noise.volume * share; return }
+        #if DEBUG
+        onPlay?(noise.rawValue)
+        #endif
+        if UIApplication.shared.applicationState == .active, let buffer = buffer(noise.rawValue, read), buffer.format == loopFormat, start() {
+            player.volume = noise.volume * share
+            player.scheduleBuffer(buffer, at: nil, options: .loops)
+            player.play()
+        }
+        watchLoop(noise)
+    }
+
+    private func watchLoop(_ noise: Noise) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { [weak self] in
+            guard let self, let toldAt = self.looping[noise] else { return }
+            if CACurrentMediaTime() - toldAt > 0.15 { self.endLoop(noise) } else { self.watchLoop(noise) }
+        }
+    }
+
+    private func endLoop(_ noise: Noise) {
+        guard looping.removeValue(forKey: noise) != nil, let player = looped[noise], player.engine != nil else { return }
+        player.stop()
+    }
 
     /// A finger on a button.
     @objc func touched() { play(level == nil ? .menu : .press) }
@@ -119,6 +158,7 @@ final class Sounds {
                 engine.attach(voice.pitch)
                 voices.append(voice)
             }
+            looped.values.forEach(engine.attach)
             connect()
         }
         if engine.isRunning { return true }
@@ -132,6 +172,7 @@ final class Sounds {
             engine.connect(voice.player, to: voice.pitch, format: format)
             engine.connect(voice.pitch, to: engine.mainMixerNode, format: format)
         }
+        for player in looped.values { engine.connect(player, to: engine.mainMixerNode, format: loopFormat) }
         #if DEBUG && targetEnvironment(simulator)
         // Played in full, but not on the speakers of who runs the tests
         if !UserDefaults.standard.bool(forKey: "heard") { engine.mainMixerNode.outputVolume = 0 }
@@ -144,25 +185,31 @@ final class Sounds {
     @objc private func hush() {
         DispatchQueue.main.async {
             self.voices.forEach { $0.player.stop() }
+            Array(self.looping.keys).forEach(self.endLoop)
             self.engine.pause()
         }
     }
 
     /// Read once, and brought to the one format of the voices; a file that is not there makes no noise.
-    private func buffer(_ file: String) -> AVAudioPCMBuffer? {
+    private func buffer(_ file: String, _ get: ((String) -> AVAudioPCMBuffer?)? = nil) -> AVAudioPCMBuffer? {
         if let known = buffers[file] { return known }
-        let read = load(file)
+        let read = (get ?? load)(file)
         buffers[file] = .some(read)
         return read
     }
 
-    func load(_ file: String) -> AVAudioPCMBuffer? {
+    func read(_ file: String) -> AVAudioPCMBuffer? {
         guard let url = Bundle.main.url(forResource: file, withExtension: "wav"), let source = try? AVAudioFile(forReading: url),
               let raw = AVAudioPCMBuffer(pcmFormat: source.processingFormat, frameCapacity: AVAudioFrameCount(source.length)),
               (try? source.read(into: raw)) != nil else { return nil }
-        if source.processingFormat == format { return raw }
-        let room = AVAudioFrameCount(Double(source.length) * format.sampleRate / source.processingFormat.sampleRate) + 1024
-        guard let converter = AVAudioConverter(from: source.processingFormat, to: format),
+        return raw
+    }
+
+    func load(_ file: String) -> AVAudioPCMBuffer? {
+        guard let raw = read(file) else { return nil }
+        if raw.format == format { return raw }
+        let room = AVAudioFrameCount(Double(raw.frameLength) * format.sampleRate / raw.format.sampleRate) + 1024
+        guard let converter = AVAudioConverter(from: raw.format, to: format),
               let turned = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: room) else { return nil }
         var isGiven = false
         converter.convert(to: turned, error: nil) { _, status in
