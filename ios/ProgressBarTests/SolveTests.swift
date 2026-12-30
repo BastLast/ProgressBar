@@ -360,6 +360,69 @@ final class SolveTests: XCTestCase {
         }
     }
 
+    /// The rhythm, joined at any of its three beats; the first wrong press is seen and counted, once.
+    func testTheRhythmIsJoinedAnywhere() {
+        func beat(_ key: Character) { press(key == "R" ? "right" : "left") }
+        var mistakes: Int { game.achievements.steps(.mistakes) }
+        for beats in ["RLL", "LLR", "LRL"] {
+            open(15)
+            let before = mistakes
+            for turn in 0..<12 { beat(Array(beats)[turn % 3]) }
+            XCTAssertTrue(isWon, beats)
+            XCTAssertEqual(mistakes, before, beats)
+        }
+        for wrong in ["RR", "LLL", "RLR", "LRR", "RLLL", "LLRLR"] {
+            open(15)
+            wait(0.5)
+            let before = mistakes
+            for key in wrong.dropLast() { beat(key) }
+            XCTAssertEqual(level.filled, Double(wrong.count - 1) * 9, wrong)
+            XCTAssertNil(level.bar.layer.animation(forKey: "shake"), wrong)
+            beat(wrong.last!)
+            XCTAssertEqual(level.filled, 0, wrong)
+            XCTAssertNotNil(level.bar.layer.animation(forKey: "shake"), wrong)
+            XCTAssertEqual(mistakes, before + 1, wrong)
+        }
+    }
+
+    /// Lowered by twenty to thirty centimetres then stopped, in the hand, and put back up slowly: a few times win.
+    /// Neither a walk nor putting the phone down does.
+    func testWeighingNothing() {
+        func felt(_ force: Double) -> Motion { Motion(force: [0, 0, abs(force)]) }
+        for (strength, time) in [(0.6, 0.25), (0.8, 0.2), (1, 0.2), (1.2, 0.2), (1.4, 0.15)] {
+            open(36)
+            wait(1)
+            wait(7.5) { t in
+                let now = t.truncatingRemainder(dividingBy: 1.5)
+                return felt(1 - (now < 2 * time ? strength * sin(.pi * now / time) : 0))
+            }
+            XCTAssertTrue(isWon, "\(strength) g for \(time) s: \(level.filled) %")
+        }
+        open(36)
+        wait(60) { t in felt(1 + 0.3 * sin(2 * .pi * 1.9 * t) + 0.1 * sin(2 * .pi * 3.8 * t + 1) + .random(in: -0.05...0.05)) }
+        XCTAssertEqual(level.filled, 0, "walking")
+        wait(30) { t in
+            let now = t.truncatingRemainder(dividingBy: 1.5), knock = now - 0.45
+            return felt(1 + (knock < 0 ? -0.3 * sin(.pi * now / 0.25) : 1.5 * exp(-knock / 0.03) * sin(2 * .pi * 35 * knock)))
+        }
+        XCTAssertEqual(level.filled, 0, "put down")
+    }
+
+    /// On an iPhone the ball waits under the bar, and is told to: not on it, as in the Android game.
+    func testTheBallIsToldWhereItIs() throws {
+        open(60)
+        XCTAssertGreaterThan(middle("ball").y, level.barY)
+        let told = level.subviews.first { $0.isAccessibilityElement && $0.accessibilityTraits.contains(.image) }
+        XCTAssertEqual(told?.accessibilityLabel, text("scene60"))
+        let under = ["en": "under the bar", "fr": "sous la barre", "de": "unter dem Balken", "es": "bajo la barra", "id": "di bawah bar",
+                     "it": "sotto la barra", "ja": "バーの下", "ko": "막대 아래", "nl": "onder de balk", "pl": "pod paskiem",
+                     "pt": "embaixo da barra", "ru": "под полосой", "tr": "Çubuğun altında", "zh-Hans": "进度条下面"]
+        for (language, words) in under {
+            let bundle = try XCTUnwrap(Bundle.main.path(forResource: language, ofType: "lproj").flatMap(Bundle.init(path:)), language)
+            XCTAssertTrue(bundle.localizedString(forKey: "scene60", value: nil, table: nil).contains(words), language)
+        }
+    }
+
     /// A wrong code says nothing; the number only nods at the sixth stop.
     func testTheNumberNodsAfterSixWrongCodes() {
         open(52)

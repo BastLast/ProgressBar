@@ -34,7 +34,8 @@ flat() {
 	for lean in 3:0:9.3 0:3:9.3; do sensor acceleration $lean; sleep 4; won 28 && { echo "level 28 is won while leaning"; failed=1; }; done
 	sensor acceleration 0:0:9.81; sleep 4
 }
-throws() { for _ in 1 2 3; do sensor acceleration 0:0:0; sleep 0.25; sensor acceleration 0:0:9.81; sleep 0.5; done; }
+# Lowered all at once, in the hand: it still weighs a little
+lowers() { for _ in 1 2 3 4; do sensor acceleration 0:0:4; sleep 0.25; sensor acceleration 0:0:9.81; sleep 0.5; done; }
 
 play 6 dark
 play 11 tilt
@@ -45,6 +46,6 @@ play 23 compass
 play 25 spin
 play 27 face_down
 play 28 flat
-play 36 throws
+play 36 lowers
 rest
 exit $failed

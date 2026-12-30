@@ -53,18 +53,20 @@ final class Level14: Level {
     override func closed() { super.closed(); game.sensors.watchBattery(false) }
 }
 
-/// Follow the rhythm: once on the right, twice on the left.
+/// Follow the rhythm: once on the right, twice on the left, over and over. It may be joined at any beat.
 final class Level15: Level {
-    private var beat = 0
+    /// The last three presses since the last mistake.
+    private var played = ""
 
     override func build() {
         row([("— —", "left"), ("—", "right")].map { sign, name in
             key(sign, name) { [unowned self] in
-                if (name == "right") == (self.beat % 3 == 0) {
-                    self.beat += 1
+                self.played = String((self.played + (name == "right" ? "R" : "L")).suffix(3))
+                // Long enough to hold the three beats from wherever they start
+                if "RLLRL".contains(self.played) {
                     self.filled += 9
                 } else {
-                    self.beat = 0
+                    self.played = ""
                     self.fail()
                 }
             }

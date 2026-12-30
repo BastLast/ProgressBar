@@ -3,6 +3,7 @@ package com.bastlast.progressbar
 import android.accessibilityservice.AccessibilityService
 import android.app.Activity
 import android.content.Intent
+import android.hardware.SensorManager
 import android.os.SystemClock
 import android.view.KeyEvent
 import android.view.MotionEvent
@@ -10,6 +11,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.bastlast.progressbar.levels.Falls
 import com.bastlast.progressbar.levels.LEVELS
 import com.bastlast.progressbar.levels.birth
 import com.bastlast.progressbar.levels.Level30
@@ -21,6 +23,11 @@ import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.exp
+import kotlin.math.sin
+import kotlin.random.Random
 
 /**
  * Plays the levels as a player would, with real touches. The levels played with sensors or the plug are
@@ -92,7 +99,71 @@ class PlayTest : Player() {
         }
     }
 
-    @Test fun level15() = play(15) { repeat(5) { if (!isFinishing) { tap(at(R.id.right)); repeat(2) { if (!isFinishing) tap(at(R.id.left)) } } } }
+    /** The rhythm, joined at any of its three beats. */
+    @Test fun level15() = rhythm("RLL")
+
+    @Test fun level15_fromTheLeft() = rhythm("LLR")
+
+    @Test fun level15_fromTheMiddle() = rhythm("LRL")
+
+    private fun rhythm(beats: String) {
+        val before = Achievements.steps(context, Achievement.MISTAKES)
+        play(15) { repeat(12) { if (!isFinishing) beat(beats[it % 3]) } }
+        assertEquals("no mistake", before, Achievements.steps(context, Achievement.MISTAKES))
+    }
+
+    private fun Activity.beat(key: Char) = tap(at(if (key == 'R') R.id.right else R.id.left))
+
+    /** Each ends with its first wrong press: it empties the bar, and is felt and counted as one mistake. */
+    @Test fun level15_outOfRhythm() {
+        open(15).run {
+            for (wrong in listOf("RR", "LLL", "RLR", "LRR", "RLLL", "LLRLR")) {
+                val before = Achievements.steps(context, Achievement.MISTAKES)
+                wrong.dropLast(1).forEach { beat(it) }
+                assertEquals(wrong, (wrong.length - 1) * 9, filled())
+                beat(wrong.last())
+                assertEquals(wrong, 0, filled())
+                assertEquals(wrong, before + 1, Achievements.steps(context, Achievement.MISTAKES))
+            }
+            assertFalse(hasWon(15))
+        }
+    }
+
+    /** What a phone feels during so many seconds, told as often as this: how long it seems to have fallen. */
+    private fun fallen(seconds: Double, every: Long = 20, force: (Double) -> Double): Long {
+        val falls = Falls()
+        for (now in 0 until (seconds * 1_000).toLong() step every) {
+            falls.feel((force(now / 1_000.0) * SensorManager.GRAVITY_EARTH).toFloat(), every)
+        }
+        return falls.total
+    }
+
+    /** Lowered by twenty to thirty centimetres then stopped, in the hand, and put back up slowly: a few times win. */
+    @Test fun level36_lowered() {
+        for ((strength, time) in listOf(0.6 to 0.25, 0.8 to 0.2, 1.0 to 0.2, 1.2 to 0.2, 1.4 to 0.15)) {
+            for (every in listOf(5L, 10L, 20L)) {
+                val total = fallen(5 * 1.5, every) {
+                    val now = it % 1.5
+                    abs(1 - if (now < 2 * time) strength * sin(PI * now / time) else 0.0)
+                }
+                assertTrue("$strength g for $time s, every $every ms: $total", total >= 300)
+            }
+        }
+    }
+
+    @Test fun level36_walkingAndPuttingDown() {
+        for (every in listOf(5L, 10L, 20L)) {
+            val hand = Random(1)
+            assertEquals("a walk of five minutes, every $every ms", 0, fallen(300.0, every) {
+                1 + 0.3 * sin(2 * PI * 1.9 * it) + 0.1 * sin(2 * PI * 3.8 * it + 1) + (hand.nextDouble() - 0.5) * 0.1
+            })
+            assertEquals("put down twenty times, every $every ms", 0, fallen(30.0, every) {
+                val now = it % 1.5
+                val knock = now - 0.45
+                abs(1 + if (knock < 0) -0.3 * sin(PI * now / 0.25) else 1.5 * exp(-knock / 0.03) * sin(2 * PI * 35 * knock))
+            })
+        }
+    }
 
     @Test fun level16() {
         shell("settings put system screen_brightness_mode 0")
