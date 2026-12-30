@@ -7,7 +7,7 @@ final class SolveTests: XCTestCase {
     var window: GameWindow!
     var game: Game!
     var sensors: FakeSensors!
-    private var clock = 1000.0
+    private(set) var clock = 1000.0
     var hold = Motion()
     var level: Level { game.screen as! Level }
 
@@ -89,156 +89,31 @@ final class SolveTests: XCTestCase {
 
     // MARK: How each level is won
 
+    /// The ways are in the files SolveBy… and SolveWithThePhone; GrandFinale, which asks for a bit of each, is below.
     private func solve(_ id: Int) {
-        let l = level, W = l.W, H = l.H
-        switch id {
-        case 1: for _ in 0..<5 { press("key") }
-        case 2: for turn in 0..<8 { press(turn % 2 == 0 ? "left" : "right") }
-        case 3: for _ in 0..<5 { press("key"); wait(1) }
-        case 4: for _ in 0..<5 { swipe(200); wait(0.4) }
-        case 5: for _ in 0..<16 { press("key"); wait(0.1) }
-        case 6:
-            wait(1)
-            window.overrideUserInterfaceStyle = window.traitCollection.userInterfaceStyle == .dark ? .light : .dark
-            window.layoutIfNeeded()
-            wait(1)
-        case 7: press("key58"); press("key42")
-        case 8:
-            let thumb = middle("thumb")
-            drag([thumb, at(thumb.x + 320 * 0.8, thumb.y)])
-        case 9: for _ in 0..<12 { press("key"); wait(0.2) }
-        case 10: for turn in 0..<6 { swipe(turn % 2 == 0 ? 200 : -200); wait(0.2) }
-        case 11: wait(1); hold = held(-0.97, 0.1, 0.1); wait(1)
-        case 12: (find("key") as! Key).isHighlighted = true; wait(4)
-        case 13:
-            for index in 0..<3 {
-                var best = (-1.0, 0)
-                for turn in 0..<10 { if l.filled > best.0 { best = (l.filled, turn) }; press("digit\(index)") }
-                for _ in 0..<best.1 { press("digit\(index)") }
+        if id == 100 { return solveTheFinale() }
+        let ways = [solveByPressing, solveByTiming, solveByDragging, solveByStrokes, solveWithThePhone]
+        if !ways.contains(where: { $0(id) }) { XCTFail("No one knows how to win \(id)") }
+    }
+
+    private func solveTheFinale() {
+        let l = level, W = l.W
+        let last = l as! GrandFinale
+        for expected in GrandFinale.Move.allCases where !isWon {
+            XCTAssertEqual(last.move, expected)
+            wait(0.3)
+            switch expected {
+            case .press: press("key")
+            case .swipe: swipe(200)
+            case .hold: (find("key") as! Key).isHighlighted = true; wait(1.5)
+            case .number: press("number")
+            case .stretch: last.stretched(1.2); last.stretched(1.8)
+            case .volume: sensors.onVolume?(-1, false)
+            case .stand: let before = hold; hold = held(-0.97, 0.1, 0.1); wait(0.3); hold = before
+            case .nothing: wait(3)
+            case .leak: let p = middle("hole"); l.down(p); wait(1.2); l.up(p)
+            case .pour: drag([at(W / 2, l.barY), at(W / 2, l.barY + 90)]); XCTAssertFalse(isWon); drag([at(W / 2, l.barY), at(W / 2, l.barY + 185)])
             }
-        case 14: sensors.plugged = true; wait(0.5); XCTAssertEqual(l.filled, 50); sensors.plugged = false; wait(0.5)
-        case 15: for beat in 0..<12 { press(beat % 3 == 0 ? "right" : "left") }
-        case 16: wait(0.5); sensors.light = 0.9; wait(0.5)
-        case 17: for _ in 0..<3 { sensors.onVolume?(1, false) }; XCTAssertEqual(l.filled, 45); sensors.onVolume?(1, true)
-        case 18: wait(4) { t in Motion(up: [0, 0.5, 0.87], force: SIMD3(0, 0.5, 0.87) * (Int(t * 6) % 2 == 0 ? 2.4 : 0.8)) }
-        case 19: for _ in 0..<5 { press("number") }
-        case 20: wait(4); tap(at(W / 2, H - 20)); XCTAssertEqual(l.filled, 0); wait(9)
-        case 21:
-            sensors.near = true; wait(0.4); XCTAssertEqual(l.filled, 20); sensors.near = false; wait(0.4)
-            for _ in 0..<4 { swipe(400); wait(0.3) }
-        case 22: l.filled = 100 // Two fingers: played by the interface tests
-        case 23: wait(4) { t in Motion(heading: max(0, 150 - t * 80)) }
-        case 24: (find("left") as! Key).isHighlighted = true; (find("right") as! Key).isHighlighted = true; wait(3)
-        case 25: hold.spin = -3; wait(3)
-        case 26:
-            let level = l as! Melody
-            for _ in 0..<3 where !isWon {
-                while !level.isListening { wait(0.1) }
-                for square in level.melody { press("square\(square)"); wait(0.1) }
-            }
-        case 27: hold = held(0, 0, -1); wait(2.5)
-        case 28: hold = held(0.01, 0.02, 1); wait(3.5)
-        case 29: wait(1); l.slept(); l.woke(after: 6)
-        case 31: let field = find("frame") as! UITextField; field.text = String(repeating: "█", count: 20); field.sendActions(for: .editingChanged)
-        case 32:
-            let level = l as! MinuteStrike
-            level.now = { Date(timeIntervalSince1970: 1_800_000_030) }
-            wait(0.2); press("key"); XCTAssertFalse(isWon)
-            level.now = { Date(timeIntervalSince1970: 1_800_000_060) }
-            wait(0.2); press("key")
-        case 33: for _ in 0..<5 { drag([at(l.whole.minX + 6, H / 2), at(l.whole.minX + 190, H / 2)]) }
-        case 34: drag([at(l.barLeft + l.barWidth, l.barY), at(l.barLeft, l.barY)], in: 0.5)
-        case 35:
-            let level = l as! SecretSignals, key = find("key") as! Key
-            for _ in 0..<3 where !isWon {
-                while !level.isListening { wait(0.1) }
-                for long in level.message { key.sendActions(for: .touchDown); wait(long ? 0.5 : 0.1); key.sendActions(for: .touchUpInside); wait(0.1) }
-            }
-        case 36: wait(4) { t in t.truncatingRemainder(dividingBy: 0.6) < 0.12 ? Motion(force: [0, 0.1, 0.1]) : Motion() }
-        case 37: drag([middle("piece"), at(W / 2 + 12, l.barY - 8)]); wait(0.6)
-        case 38:
-            wait(8) { t in
-                var now = Motion()
-                let beat = t.truncatingRemainder(dividingBy: 3.9)
-                for knock in [2.6, 2.95, 3.3] where beat > knock && beat < knock + 0.03 { now.force += [0, 0, 1.2] }
-                return now
-            }
-        case 41:
-            for hole in [0.35, 0.62, 0.86] as [CGFloat] {
-                wait(2)
-                let p = at(l.barLeft + l.barWidth * hole, l.barY)
-                l.down(p); wait(1.2); l.up(p)
-            }
-            wait(2)
-        case 42: drag([at(W / 2, l.whole.minY + 8), at(W / 2, l.whole.minY + 260)]); wait(0.5)
-        case 43: let x = l.barLeft + l.barWidth * 0.63; drag([at(x, l.barY - 60), at(x, l.barY + 60)]); wait(1.2)
-        case 44: drag([middle("weight"), at(W - 90, 100)], in: 0.8); wait(4)
-        case 46: wait(12) { t in self.held(sin(t * .pi) * 0.35, 0.5, 0.8) }
-        case 50: wait(1); XCTAssertEqual(l.filled, 50); hold = held(0, -0.9, 0.3); wait(5)
-        case 52: for (index, digit) in String(l.place).enumerated() { for _ in 0..<digit.wholeNumberValue! { press("digit\(index)") } }; wait(0.5)
-        case 53: let p = middle("umbrella"); drag([p, at(p.x, p.y - 90)]); wait(6)
-        case 54:
-            wait(30) { _ in
-                let to = FakeSensors.wanted ?? .zero
-                return self.held(-to.x * 0.4, to.y * 0.4, 0.8)
-            }
-        case 58:
-            let level = l as! WrongClock
-            level.now = { Date(timeIntervalSince1970: 1_800_000_000) }
-            let dial = level.middle, parts = Calendar.current.dateComponents([.hour, .minute], from: level.now())
-            // The long hand, round and round until the right hour, then the right minute
-            let wanted = "\(parts.hour! % 12 == 0 ? 12 : parts.hour! % 12):" + String(format: "%02d", parts.minute!)
-            func minutes(_ text: String) -> Int { let p = text.split(separator: ":").map { Int($0)! }; return p[0] % 12 * 60 + p[1] }
-            let shown = minutes((find("reading") as! Text).text!), turns = Double((minutes(wanted) - shown + 720) % 720) / 60
-            let from = Double(shown % 60) / 60 * 2 * .pi
-            let path = (0...Int(turns * 12) + 1).map { step -> CGPoint in
-                let angle = from + min(Double(step) / 12, turns) * 2 * .pi
-                return at(dial.x + CGFloat(sin(angle)) * 110, dial.y - CGFloat(cos(angle)) * 110)
-            }
-            drag(path, in: 3); wait(2)
-        case 60: for _ in 0..<3 {
-            let ball = middle("ball"), hoop = at(l.number.frame.maxX - 34, l.number.center.y)
-            drag([ball, at(ball.x + (hoop.x - ball.x) * 0.3, ball.y + (hoop.y - ball.y) * 0.3)], in: 0.09); wait(2.5)
-        }
-        case 61: wait(1); hold = held(-0.9, 0.1, 0.35); wait(3)
-        case 62: for (x, y) in [(0.24, 54), (0.14, 100), (0.33, 76)] as [(CGFloat, CGFloat)] { tap(at(W * x, l.barY - y)); wait(0.4) }
-        case 63: let corner = middle("corner"); drag([at(corner.x + 20, corner.y + 20), at(W * 0.3, H * 0.3)], in: 0.5); wait(1)
-        case 65:
-            // The finger goes less far than the arrow
-            var tip = at(W * 0.2, l.below - 50)
-            for button in [at(W * 0.76, l.below), at(W * 0.27, l.below + 20), at(W * 0.55, l.below - 20)] {
-                let far = at((button.x - tip.x) / 1.3, (button.y - tip.y) / 1.3), start = at(far.x > 0 ? 100 : W - 100, 100)
-                drag([start, at(start.x + far.x, start.y + far.y)]); tap(at(W / 2, 60)); wait(0.2)
-                tip = button
-            }
-        case 71:
-            wait(0.5)
-            XCTAssertEqual(l.filled, 59)
-            drag([middle("digit0"), at(middle("digit1").x + 10, middle("digit1").y)]); wait(0.5)
-            XCTAssertEqual(l.filled, 95)
-            drag([middle("digit0"), at(W * 0.7, l.barY)]); wait(0.5)
-        case 72:
-            let ball = find("ball") as! Grip
-            ball.start(ball.center, clock)
-            var x = ball.center.x, before = 0.0
-            for _ in 0..<2000 where !isWon {
-                wait(1.0 / 60)
-                if l.filled < before { x = ball.center.x }
-                before = l.filled
-                if (l as! ShutEye).isShut { x = min(x + 6, W); ball.move(at(x, l.barY), clock) }
-            }
-        case 73: for _ in 0..<6 { press("left") }
-        case 81:
-            func push() { drag([middle("plug"), at(W * 0.52, l.barY + 46)]); wait(0.6) }
-            push(); press("plug"); push(); XCTAssertFalse(isWon); press("plug"); push()
-        case 85: for index in 0..<2 { drag([middle("zero\(index)"), at(W / 2 + 140, l.barY + 34)]); wait(0.3) }
-        case 90: swipe(-200); wait(4)
-        case 91: let end = at(W / 2 + 210, l.barY + 150); drag([end, at(end.x + 60, end.y + 50)]); wait(1)
-        case 97:
-            let y = H - 138
-            drag([at(W / 2 + 150, y), at(W / 2 + 200, y - 30), at(W / 2 + 150, y - 60), at(W / 2 + 200, y - 90), at(W / 2 + 150, y - 130),
-                  at(W / 2 + 200, 80), at(W / 2 + 140, 60), at(W / 2 + 200, 80), at(W / 2 + 140, 60), at(W / 2 + 200, 80)], in: 5)
-        default: if !solveA(id) && !solveB(id) && !solveC(id) && !solveD(id) && !solveE(id) { XCTFail("No one knows how to win \(id)") }
         }
     }
 
@@ -325,35 +200,7 @@ final class SolveTests: XCTestCase {
     // MARK: Mistakes
 
     func testMistakesDoNotWin() {
-        let wrongs: [Int: () -> Void] = [
-            2: { for _ in 0..<9 { self.press("left") } },
-            4: { for _ in 0..<9 { self.swipe(-200); self.wait(0.4) } },
-            38: { for _ in 0..<4 { self.wait(2) { _ in Motion() }; for _ in 0..<3 { self.tap(self.at(200, 300)) } } },
-            46: { self.wait(12) { t in self.held(sin(t * 20) * 0.5, 0.5, 0.7) } },
-            52: { for _ in 0..<7 { self.press("digit0"); self.wait(2) } },
-            53: { let p = self.middle("umbrella"); self.drag([p, self.at(p.x + 150, p.y)]); self.wait(10) },
-            60: { let ball = self.middle("ball"); for _ in 0..<2 { self.drag([ball, self.at(ball.x - 40, ball.y - 70)], in: 0.09); self.wait(3) } },
-            61: { self.wait(1); self.sensors.near = true; self.wait(6) },
-            62: { for _ in 0..<9 { self.tap(self.at(self.level.W * 0.24, self.level.barY + 54)) } },
-            65: { for _ in 0..<9 { self.tap(self.at(self.level.W * 0.76, self.level.below)); self.wait(0.3) } },
-            71: {
-                // Too soon, then the wrong one, then there and back
-                for digit in ["digit0", "digit1"] { self.drag([self.middle(digit), self.at(300, self.level.barY)]); self.wait(0.5) }
-                XCTAssertEqual(self.level.filled, 59)
-                for _ in 0..<2 {
-                    self.press("digit0"); self.press("digit1"); self.wait(0.5)
-                    XCTAssertEqual(self.level.filled, 95)
-                    self.drag([self.middle("digit1"), self.at(300, self.level.barY)]); self.wait(0.5)
-                    XCTAssertEqual(self.level.filled, 95)
-                    self.press("digit1"); self.press("digit0"); self.wait(0.5)
-                    XCTAssertEqual(self.level.filled, 59)
-                }
-            },
-            73: { for turn in 0..<12 { self.press(turn % 2 == 0 ? "left" : "right") } },
-            90: { for _ in 0..<5 { self.swipe(200); self.wait(5) } },
-            91: { for _ in 0..<6 { let p = self.at(self.level.W / 2 - 90, self.level.barY + 60); self.drag([p, self.at(p.x - 90, p.y)]) } }
-        ]
-        for (id, mistake) in [wrongs, mistakesA, mistakesB, mistakesC, mistakesD, mistakesE].flatMap({ $0 }) {
+        for (id, mistake) in [pressingMistakes, timingMistakes, draggingMistakes, strokeMistakes, phoneMistakes].flatMap({ $0 }) {
             open(id)
             mistake()
             XCTAssertFalse(isWon, "\(id)")
