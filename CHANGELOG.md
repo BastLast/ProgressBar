@@ -2,6 +2,16 @@
 
 What each version brought to the players, with the date it reached Google Play. Since 2.4.0, the iPhone and iPad game has the same versions; its first one is under [iPhone](#iphone).
 
+## 2.4.1 (2026-12-31)
+
+Level 37 made anew, and a real purr
+
+- Level 37: a rubber stamp that leans as the phone does, for a puzzle that makes sense at last
+- On iPhone, level 37 has its second hint, which was never shown
+- Level 64 can be won on a phone that does not vibrate: after the hint, the button blinks along, and the hint says so
+- The signal of level 64 leaves more time to answer before it comes again
+- The cat of level 75 purrs for real, and likes to be stroked
+
 ## 2.4.0 (2026-12-30)
 
 Seven levels made anew

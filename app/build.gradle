@@ -9,8 +9,8 @@ android {
         applicationId = 'com.bastlast.progressbar'
         minSdk = 24
         targetSdk = 36
-        versionCode = 19
-        versionName = '2.4.0'
+        versionCode = 20
+        versionName = '2.4.1'
         testInstrumentationRunner = 'androidx.test.runner.AndroidJUnitRunner'
     }
     // The upload key stays out of the repository: its place and passwords are in ~/.gradle/gradle.properties
