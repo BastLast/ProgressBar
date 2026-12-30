@@ -410,6 +410,19 @@ class PlayTest : Player() {
         }
     }
 
+    /** Only felt at first: once the clue was read, the button blinks along, as the clue says. */
+    @Test fun secretSignals_afterTheClue() {
+        assumeTrue("this phone does not vibrate", SecretSignals::class.java.isPlayableOn(context))
+        (open(35) as SecretSignals).run {
+            fun isLit() = onScreen { !listening && findViewById<View>(R.id.button).alpha == 1f }
+            assertFalse("nothing is shown", waitUntil(2) { isLit() })
+            onScreen { help(findViewById(R.id.help)) }
+            press(R.id.yes)
+            assertTrue("the button blinks", waitUntil(25) { isLit() })
+            assertFalse(hasWon(35))
+        }
+    }
+
     private fun SecretSignals.listen() {
         val limit = SystemClock.uptimeMillis() + 8_000
         rest(50)

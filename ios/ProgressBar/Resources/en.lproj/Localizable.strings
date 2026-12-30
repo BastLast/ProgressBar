@@ -47,8 +47,7 @@
 "hint_32_1" = "The bar follows the seconds. Press when the minute strikes.";
 "hint_33_1" = "Go back, without fear: swipe from the left edge of the screen.";
 "hint_34_1" = "Already full? It is lying. Push it back to the start.";
-"hint_35_1" = "Hold it in your hand, close your eyes, then repeat.";
-"hint_35_seen" = "Watch the button blink, then repeat: short, or long.";
+"hint_35_1" = "Watch the button blink, then repeat: short, or long.";
 "hint_36_1" = "It weighs nothing in a falling lift. Hold it tight and lower it all at once, a few times.";
 "hint_37_1" = "Something is missing from this bar.";
 "hint_37_2" = "Drag the button into the hole.";

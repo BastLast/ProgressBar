@@ -47,8 +47,7 @@
 "hint_32_1" = "La barre suit les secondes. Appuyez quand la minute sonne.";
 "hint_33_1" = "Revenez en arrière, sans crainte : glissez depuis le bord gauche de l’écran.";
 "hint_34_1" = "Elle est déjà pleine ? Elle ment. Repoussez-la jusqu'au début.";
-"hint_35_1" = "Tenez-le bien en main, fermez les yeux, puis répétez.";
-"hint_35_seen" = "Regardez le bouton clignoter, puis répétez : court, ou long.";
+"hint_35_1" = "Regardez le bouton clignoter, puis répétez : court, ou long.";
 "hint_36_1" = "Dans un ascenseur qui tombe, il ne pèse rien. Tenez-le bien et baissez-le d’un coup, plusieurs fois.";
 "hint_37_1" = "Il manque quelque chose à cette barre.";
 "hint_37_2" = "Faites glisser le bouton dans le trou.";

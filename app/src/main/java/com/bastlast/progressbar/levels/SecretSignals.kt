@@ -17,7 +17,8 @@ import com.bastlast.progressbar.Sound
 
 /**
  * Send back the short and long vibrations of the phone: three of them, then four, then five. Only the hand
- * can tell them apart. They come again after a mistake, or when nothing is answered.
+ * can tell them apart, until a clue is asked for: the button then blinks along. They come again after a mistake, or
+ * when nothing is answered.
  */
 class SecretSignals : Level(R.layout.one_button) {
     private val vibrator by lazy { getSystemService<Vibrator>() }
@@ -83,10 +84,20 @@ class SecretSignals : Level(R.layout.one_button) {
         val timings = message.flatMap { long -> listOf(GAP_MS, if (long) LONG_MS else SHORT_MS) }.toLongArray()
         timings[0] = PAUSE_MS
         vibrate(timings)
+        if (clues > 0) blink(timings)
         after(timings.sum() + GAP_MS) {
             listening = true
             lastMove = SystemClock.uptimeMillis()
             button.alpha = 1f
+        }
+    }
+
+    /** Lit for as long as the phone vibrates: the [timings] are those of a silence, then a pulse, over and over. */
+    private fun blink(timings: LongArray) {
+        var at = 0L
+        timings.forEachIndexed { index, lasts ->
+            at += lasts
+            after(at) { button.alpha = if (index % 2 == 0) 1f else DIM }
         }
     }
 

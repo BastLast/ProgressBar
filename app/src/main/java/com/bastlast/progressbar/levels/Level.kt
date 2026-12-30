@@ -60,7 +60,8 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     private val patience by lazy { Patience(this, javaClass.id) }
     private var moved: SensorEventListener? = null
     private val question: View by lazy { findViewById(R.id.question) }
-    private var clues = 0
+    protected var clues = 0
+        private set
 
     /** How many clues belong to the way of the level: reading them does not count as being helped. */
     protected open val freeClues = 0

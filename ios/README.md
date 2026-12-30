@@ -74,7 +74,7 @@ Même ordre et mêmes identifiants que `Levels.kt`, sauf deux niveaux remplacés
 | 39 | 33 Demi-tour | pas de bouton retour : le geste de retour, **depuis le bord gauche** ; aucune flèche pour sortir, et le menu si l'on quitte le jeu puis revient |
 | 56 | 54 La bille et le trou | Dynamic Island ou encoche ; ailleurs, un objectif dessiné |
 | 62 | 36 Apesanteur | se gagne **sans lâcher** le téléphone, en le baissant d'un coup : l'App Store refuse les jeux qui le font lancer |
-| 64 | 35 Morse | sans vibreur (iPad), le bouton clignote ; ailleurs aussi, une fois l'indice demandé |
+| 64 | 35 Morse | sans vibreur (iPad), le bouton clignote ; ailleurs aussi, comme sur Android, une fois l'indice demandé |
 | 77 | 61 Allô ? | proximité, **ou** le téléphone tenu redressé et tourné, comme à l'oreille |
 | 84 | 83 Sur l'icône | une action rapide de l'icône, posée à l'ouverture du niveau et retirée à la victoire ; sauté sur un Mac |
 | 99 | 99 99 % | revenir au menu **ou** quitter le jeu ; un appel ou un coup d'œil aux notifications ne compte pas |

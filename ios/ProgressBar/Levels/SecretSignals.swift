@@ -18,9 +18,6 @@ final class SecretSignals: Level {
     private var pressedAt: Double?
     private var lastMove = 0.0
 
-    /// Asking for it makes the button blink, so it is about the blinking: unexplained, that looks like a fault.
-    override func hint(_ rank: Int) -> String { "hint_35_seen" }
-
     override func build() {
         add(button, W / 2, below)
         button.addTarget(self, action: #selector(pressed), for: .touchDown)
