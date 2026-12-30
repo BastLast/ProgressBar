@@ -1,13 +1,13 @@
 # Les sons
 
-Tous fabriqués par `make.py`, à partir de sinusoïdes et de bruit : rien d'enregistré ni de téléchargé, aucun droit à demander. WAV mono, 16 bits, 44,1 kHz, moins de 550 Ko en tout, dont la moitié pour le ronron, seul à tourner en boucle.
+Fabriqués par `make.py`, à partir de sinusoïdes et de bruit, sauf le ronron, qui est celui d'un vrai chat (voir [plus bas](#le-ronron)). WAV mono, 16 bits, 44,1 kHz (22,05 pour le ronron), moins de 950 Ko en tout.
 
 ```bash
 python3 sound/make.py          # refait les sons, ce tableau et la copie d'Android (res/raw)
 python3 sound/make.py --check  # mesure seulement les fichiers présents
 ```
 
-Il faut `numpy`. Le script refuse un son trop fort, trop faible, décalé ou qui claque à un bout (à la jointure, pour une boucle). Les fichiers ont tous la même force à l'oreille (pondération A) : c'est le volume ci-dessous, de 0 à 1, qui les place les uns par rapport aux autres.
+Il faut `numpy`. Le script refuse un son trop fort, trop faible, décalé ou qui claque à un bout. Les fichiers fabriqués ont tous la même force à l'oreille (pondération A) : c'est le volume ci-dessous, de 0 à 1, qui les place les uns par rapport aux autres.
 
 <!-- table -->
 | Son | Quand | Volume | Durée | Crête |
@@ -28,7 +28,8 @@ Il faut `numpy`. Le script refuse un son trop fort, trop faible, décalé ou qui
 | `level_61_ring` | 61 : le téléphone sonne ; coupé dès que le capteur est couvert | 0.45 | 280 ms | -11.5 dB |
 | `level_63_peel` | 63 : l'autocollant se décolle | 0.45 | 170 ms | -7.3 dB |
 | `level_65_click` | 65 : la souris clique | 0.5 | 45 ms | -6.5 dB |
-| `level_97_purr` | 97 : le chat ronronne sous la caresse, en boucle, de plus en plus fort | 0.6 | 2600 ms | -4.6 dB |
+| `level_97_purr_sleepy` | 97 : le chat endormi ronronne sous la caresse, en boucle | 1 | 5654 ms | -2.5 dB |
+| `level_97_purr_active` | 97 : il ronronne de plus belle avant de rouler sur le dos, en boucle | 0.7 | 8313 ms | -2.1 dB |
 <!-- /table -->
 
 ## La montée
@@ -53,4 +54,8 @@ Il faut `numpy`. Le script refuse un son trop fort, trop faible, décalé ou qui
 - 35 (vibrations) : pas de `press`, et aucun son pendant le message, qui ne doit se sentir que dans la main.
 - 38 (toquer) : pas de `step` ; le jeu n'écoute pas les coups pendant qu'un son sort du haut-parleur.
 - 61 (répondre) : pas de `step` ; deux coups de sonnette, à 540 ms d'écart, toutes les 2,6 s ; la sonnerie se tait dès que le capteur est couvert, et `win` est joué au quart de son volume, le téléphone étant encore près de l'oreille.
-- 97 (le chat) : `level_97_purr` tourne en boucle tant qu'il ronronne, 25 battements par seconde, un souffle qui sort puis un plus léger qui rentre. Il monte et retombe en douceur, et va de 45 à 100 % du volume à mesure des caresses. Il se tait quand le doigt s'en va, et quand le niveau n'est plus à l'écran.
+- 97 (le chat) : `level_97_purr_sleepy` tourne en boucle dès la première caresse, puis `level_97_purr_active` prend sa place en fondu, juste avant que le chat roule sur le dos. Le volume va de 70 à 100 % à mesure des caresses. Il se tait en douceur quand le doigt s'en va, et tout de suite quand le niveau n'est plus à l'écran.
+
+## Le ronron
+
+Les deux fichiers `level_97_purr_*` sont les seuls qui ne sont pas du jeu : `cat_purrsleepy_loop.wav` et `cat_purractive_loop.wav`, de [Cat purr & meow](https://opengameart.org/content/cat-purr-meow) sur OpenGameArt, dans le domaine public ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)). Seul changement : 22,05 kHz au lieu de 44,1, pour en réduire le poids de moitié ; il n'y a rien à entendre au-dessus. `make.py` les vérifie et les copie, sans y toucher.

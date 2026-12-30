@@ -8,6 +8,8 @@ final class SleepingCat: Level {
     private var awake = 0.0, wiggled: CGFloat = 0, to: CGFloat = 1, leap: CGFloat = 0
     /// Whether the finger began on it, seconds it still purrs, how loud, and when it was last felt in the hand.
     private var isStroked = false, purring = 0.0, loudness = 0.0, felt = 0.0
+    /// From the purr of a sleepy cat, 0, to that of one about to roll over, 1.
+    private var stirred = 0.0
     /// Seconds it purred, which is all that counts, and since it rolled over, if it does.
     private(set) var stroked = 0.0, rolled: Double?
     private let throb = UIImpactFeedbackGenerator(style: .soft)
@@ -55,7 +57,7 @@ final class SleepingCat: Level {
 
     override func up(_ p: CGPoint) { finger = nil; wiggled = 0; isStroked = false }
 
-    override func closed() { super.closed(); Sounds.shared.loop(.purr, share: 0) }
+    override func closed() { super.closed(); for noise in [.purr, .purrActive] as [Sounds.Noise] { Sounds.shared.loop(noise, share: 0) } }
 
     /// A finger on it is enough, even still; it goes on for an instant without. As long as it purrs, it counts.
     private func purr(_ dt: Double) {
@@ -69,8 +71,13 @@ final class SleepingCat: Level {
         }
         let share = min(1, stroked / SleepingCat.enough), strength = rolled == nil ? share : 1
         cat.pleased += (CGFloat(purring > 0 ? share : 0) - cat.pleased) * CGFloat(1 - exp(-dt * (purring > 0 ? 8 : 2)))
-        if purring > 0 { loudness += (0.45 + 0.55 * strength - loudness) * (1 - exp(-dt * 7)) } else { loudness = max(0, loudness - dt / 0.4) }
-        Sounds.shared.loop(.purr, share: Float(loudness))
+        if purring > 0 { loudness += (0.7 + 0.3 * strength - loudness) * (1 - exp(-dt * 7)) } else { loudness = max(0, loudness - dt / 0.4) }
+        let along = ((share - 0.6) / 0.3).clamped(0, 1), stirs = rolled == nil ? along * along * (3 - 2 * along) : 1
+        stirred += (stirs - stirred) * (1 - exp(-dt * 8))
+        // As strong in the middle as at either end
+        for (noise, part) in [(.purr, cos(stirred * .pi / 2)), (.purrActive, sin(stirred * .pi / 2))] as [(Sounds.Noise, Double)] {
+            Sounds.shared.loop(noise, share: part > 0.02 ? Float(loudness * part) : 0)
+        }
         // In the hand too, it beats faster and stronger
         if purring > 0 && time - felt > 0.13 - 0.06 * strength { felt = time; throb.impactOccurred(intensity: CGFloat(0.4 + 0.6 * strength)) }
     }

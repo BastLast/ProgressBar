@@ -107,7 +107,7 @@ A good level is understood by trying, takes less than ten seconds once understoo
 Copyright © 2019-2026 BastLast. ProgressBar is free software: you can redistribute it and/or modify it under the terms of the [GNU General Public License](LICENSE), version 3 or, at your option, any later version. This holds for everything here unless stated otherwise.
 
 - The font is [Inter](https://github.com/rsms/inter), copyright The Inter Project Authors, under the [SIL Open Font License 1.1](app/src/main/inter-OFL.txt).
-- The sounds are made by [`sound/make.py`](sound/make.py), and nothing in them is recorded or downloaded.
+- The sounds are made by [`sound/make.py`](sound/make.py), and nothing in them is recorded or downloaded, but for the purr of the cat (`level_97_purr_*.wav`): it comes from [Cat purr & meow](https://opengameart.org/content/cat-purr-meow), in the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 ## Thanks
 

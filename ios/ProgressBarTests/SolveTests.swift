@@ -614,6 +614,12 @@ final class SolveTests: XCTestCase {
         XCTAssertLessThanOrEqual(heard(12) { solve(12) }.filter { $0 == "step" }.count, 6)
         XCTAssertFalse(heard(53) { solve(53) }.contains("step"))
         XCTAssertTrue(heard(97) { solve(97) }.contains("win"))
+        func purrs(_ seconds: Double) -> [String] {
+            heard(97) { level.down(at(level.W / 2, level.H - 138)); wait(seconds); level.closed() }.filter { $0.contains("purr") }
+        }
+        // Left each time, which silences it
+        XCTAssertEqual(purrs(1.5), ["level_97_purr_sleepy"])
+        XCTAssertEqual(purrs(3.5), ["level_97_purr_sleepy", "level_97_purr_active"])
     }
 
     // MARK: Clues and the way out

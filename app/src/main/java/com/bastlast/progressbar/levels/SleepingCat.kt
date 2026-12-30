@@ -63,6 +63,9 @@ class SleepingCat : Level() {
     /** Seconds it still purrs. */
     private var purring = 0f
     private var loudness = 0f
+
+    /** From the purr of a sleepy cat, 0, to that of one about to roll over, 1. */
+    private var stirred = 0f
     private var lastPurr = 0f
 
     /** Seconds it purred, which is all that counts, and how pleased it looks, from 0 to 1. */
@@ -168,6 +171,7 @@ class SleepingCat : Level() {
         pleased = pleased.towards(if (purring > 0) share else 0f, if (purring > 0) 8f else 2f, seconds)
         val strength = if (rolled == null) share else 1f
         loudness = if (purring > 0) loudness.towards(SOFTLY + (1 - SOFTLY) * strength, 7f, seconds) else (loudness - seconds / FADES).coerceAtLeast(0f)
+        stirred = stirred.towards(if (rolled == null) ease(share, 0.6f, 0.9f) else 1f, 8f, seconds)
         hum(loudness)
         // Under the finger too, it beats faster and faster
         if (purring > 0 && scene.time - lastPurr > 0.13f - 0.06f * strength) {
@@ -186,7 +190,13 @@ class SleepingCat : Level() {
     }
 
     /** The drawing may still move for an instant once the screen is left, but nothing is heard. */
-    private fun hum(share: Float) = Sounds.loop(this, Sound.PURR, if (isShown) share else 0f)
+    private fun hum(share: Float) {
+        val heard = if (isShown) share else 0f
+        // As strong in the middle as at either end
+        for ((sound, part) in listOf(Sound.PURR to cos(stirred * PI.toFloat() / 2), Sound.PURR_ACTIVE to sin(stirred * PI.toFloat() / 2))) {
+            Sounds.loop(this, sound, if (part > INAUDIBLE) heard * part else 0f)
+        }
+    }
 
     private var isShown = false
 
@@ -493,7 +503,8 @@ class SleepingCat : Level() {
         private const val FADES = 0.4f
 
         /** How loud the first purr is. */
-        private const val SOFTLY = 0.45f
+        private const val SOFTLY = 0.7f
+        private const val INAUDIBLE = 0.02f
 
         /** Seconds it takes to roll over, enjoy it, and lie down again. */
         private const val ON_ITS_BACK = 3.6f
