@@ -8,5 +8,4 @@
     <string name="run_restart">Neu starten</string>
     <string name="run_skip">Dieses Level überspringen?\nDas kostet dich %1$s extra.</string>
     <string name="run_passed">Übersprungene Level: %1$d</string>
-    <string name="run_ranking">Weltrangliste ›</string>
 </resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rate">Noter le jeu</string>
+    <string name="ask_stars">Encore une barre à remplir :\n★★★★★\nVous m\'offrez 5 étoiles ?</string>
+    <string name="run_ranking">Classement mondial ›</string>
+</resources>

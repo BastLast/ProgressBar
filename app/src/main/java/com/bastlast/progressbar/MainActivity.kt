@@ -48,8 +48,8 @@ class MainActivity : Screen(R.layout.activity_main) {
     /** Players who were further than the first levels when this came are told here. */
     override fun onPostResume() {
         super.onPostResume()
-        if (Achievements.mustOffer(this)) {
-            offerAchievements(veil())
+        if (TheShop.hasAnOffer(this)) {
+            TheShop.offer(this, veil())
         }
     }
 

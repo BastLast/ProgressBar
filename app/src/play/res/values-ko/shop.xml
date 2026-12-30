@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rate">게임 평가하기</string>
+    <string name="ask_stars">채울 바가 하나 더 남았어요:\n★★★★★\n별 5개를 주시겠어요?</string>
+    <string name="run_ranking">세계 순위 ›</string>
+</resources>

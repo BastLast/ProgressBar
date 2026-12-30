@@ -31,7 +31,8 @@ abstract class Player {
     protected fun reach(level: Class<out Level>?) {
         listOf("save", "skipped").forEach(context::deleteFile)
         val won = LEVELS.takeWhile { it != level }.joinToString(",") { it.birth.toString() }
-        Achievements.offered(context)
+        // Nothing covers the game: the offer to keep the achievements is behind
+        context.getSharedPreferences("achievements", 0).edit().putBoolean("offered", true).commit()
         context.openFileOutput("done", 0).use { it.write(won.toByteArray()) }
     }
 

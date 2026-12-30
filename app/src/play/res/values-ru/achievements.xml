@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Google Play Games, in the menu, at the end and in the settings -->
+<resources>
+    <string name="achievements">Достижения ›</string>
+    <string name="achievements_count">Достижения %1$d/%2$d ›</string>
+    <string name="play_games_silent">Не удалось подключиться к Google Play Играм</string>
+    <string name="offer_achievements">Первое достижение!\nХранить их в Google Play Играх?\nИначе с телефона ничего не уйдёт.</string>
+</resources>

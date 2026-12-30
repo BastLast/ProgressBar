@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turns the texts of the Android game into those of the iPhone one: python3 ios/scripts/strings.py
 
-Reads the texts of app/src/main/res/values*/ (FILES below) and ios/scripts/texts.json, and writes one
+Reads the texts of app/src/main/res/values*/ and app/src/play/res/values*/ (FILES below) and ios/scripts/texts.json, and writes one
 Localizable.strings per language. To be run again whenever either changes. A text of texts.json wins over
 that of Android in the languages it is given in; the others keep that of Android, or English if there is none.
 """
@@ -13,7 +13,9 @@ from pathlib import Path
 
 IOS = Path(__file__).resolve().parent.parent
 ANDROID = IOS.parent / 'app/src/main/res'
-FILES = ('strings.xml', 'hints.xml', 'tokens.xml', 'scenes.xml', 'run.xml')
+# The stars and the world ranking, which the Android game only has on Google Play
+PLAY = IOS.parent / 'app/src/play/res'
+FILES = ('strings.xml', 'hints.xml', 'tokens.xml', 'scenes.xml', 'run.xml', 'shop.xml')
 # What only the Android game says: nobody played before on an iPhone, neither the flashlight nor the airplane mode
 # can be read there, and Apple only lets its own words ask for stars
 LEFT_OUT = {'ask_stars', 'start_over', 'start_over_title', 'start_over_go', 'more_help', 'scene30', 'scene30_air', 'scene69', 'hint_30_1', 'hint_30_2', 'hint_69_1', 'hint_69_2'}
@@ -35,10 +37,10 @@ def clean(text):
 def read(folder):
     """Every text of a language, the clues being named hint_<birth>_<rank>."""
     texts = {}
-    for file in FILES:
-        if not (folder / file).exists():
+    for file in (place / file for place in (folder, PLAY / folder.name) for file in FILES):
+        if not file.exists():
             continue
-        for entry in ET.parse(folder / file).getroot():
+        for entry in ET.parse(file).getroot():
             name = entry.get('name')
             if entry.tag == 'string':
                 texts[name] = clean(''.join(entry.itertext()))

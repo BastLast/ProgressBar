@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rate">ゲームを評価する</string>
+    <string name="ask_stars">あと1本、満たしたいバーがあります：\n★★★★★\n星5つをいただけますか？</string>
+    <string name="run_ranking">世界ランキング ›</string>
+</resources>

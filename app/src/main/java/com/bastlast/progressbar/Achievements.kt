@@ -1,46 +1,37 @@
 package com.bastlast.progressbar
 
-import android.app.Activity
 import android.content.Context
-import android.content.Intent
-import androidx.annotation.StringRes
-import androidx.annotation.VisibleForTesting
 import androidx.core.content.edit
 import com.bastlast.progressbar.levels.LEVELS
 import com.bastlast.progressbar.levels.birth
 import com.bastlast.progressbar.levels.isPlayableOn
 
 /** What the game rewards. More than one step makes a progressive achievement; both are as in store/succes. */
-enum class Achievement(@param:StringRes val id: Int, val steps: Int = 1) {
-    FIRST_DROP(R.string.achievement_first_drop),
-    HANDFUL(R.string.achievement_a_handful, 5),
-    RISING(R.string.achievement_on_the_rise, 10),
-    NUDGE(R.string.achievement_a_little_nudge),
-    OUTFITS(R.string.achievement_change_of_outfit, 3),
-    QUARTER(R.string.achievement_a_quarter_full, 25),
-    HALF(R.string.achievement_half_full, 50),
-    BRIM(R.string.achievement_full_to_the_brim),
-    NO_NET(R.string.achievement_no_safety_net),
-    HIGH_WIRE(R.string.achievement_high_wire),
-    QUICK(R.string.achievement_against_the_clock),
-    STUBBORN(R.string.achievement_stubborn),
-    REMATCH(R.string.achievement_rematch),
-    MISTAKES(R.string.achievement_practice_makes_perfect, 100),
-    FOR_FUN(R.string.achievement_just_for_fun, 10),
-    COOL_HEAD(R.string.achievement_cool_head),
-    STEADY_HAND(R.string.achievement_steady_hand),
-    PURR(R.string.achievement_purr),
-    GOOD_COMPANY(R.string.achievement_in_good_company)
+enum class Achievement(val steps: Int = 1) {
+    FIRST_DROP,
+    HANDFUL(5),
+    RISING(10),
+    NUDGE,
+    OUTFITS(3),
+    QUARTER(25),
+    HALF(50),
+    BRIM,
+    NO_NET,
+    HIGH_WIRE,
+    QUICK,
+    STUBBORN,
+    REMATCH,
+    MISTAKES(100),
+    FOR_FUN(10),
+    COOL_HEAD,
+    STEADY_HAND,
+    PURR,
+    GOOD_COMPANY
 }
 
-/**
- * Counts on the phone what the player achieves, whether or not Google Play Games is on. It is off until chosen,
- * in the settings or by opening the list, and nothing of Google starts before; once on, all that is due is sent, however old.
- */
+/** Counts on the phone what the player achieves. What becomes of it is up to the [Shop]. */
 object Achievements {
     private const val FILE = "achievements"
-    private const val ON = "on"
-    private const val OFFERED = "offered"
     private const val EARNED = "earned"
     private const val LOOKS = "looks"
     private const val MISTAKES = "mistakes"
@@ -58,13 +49,6 @@ object Achievements {
 
     /** Won by leaving them: coming back to them is no rematch. */
     private val WON_BY_LEAVING = setOf(29, 83)
-
-    @VisibleForTesting
-    internal var games: Games = GooglePlayGames
-
-    /** What Google has already been told since the game was started. */
-    private val sent = mutableMapOf<Achievement, Int>()
-    private var sentTime: Long? = null
 
     private fun kept(context: Context) = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
@@ -138,73 +122,4 @@ object Achievements {
     }.coerceAtMost(achievement.steps)
 
     fun countEarned(context: Context): Int = Achievement.entries.count { steps(context, it) == it.steps }
-
-    fun canBeOn(context: Context): Boolean = games.isHere(context)
-
-    /** Whether to tell, once, a player who has just earned something that it can be kept. Not one who already chose. */
-    fun mustOffer(context: Context): Boolean =
-        canBeOn(context) && !kept(context).contains(ON) && !kept(context).getBoolean(OFFERED, false) && countEarned(context) > 0
-
-    fun offered(context: Context) = kept(context).edit { putBoolean(OFFERED, true) }
-
-    fun isOn(context: Context): Boolean = kept(context).getBoolean(ON, false)
-
-    /** Asks Google, then the player if need be; without a yes from both, it stays off. */
-    fun turnOn(activity: Activity, answer: (Boolean) -> Unit) = games.connect(activity, asking = true) { connected ->
-        if (connected) {
-            kept(activity).edit { putBoolean(ON, true) }
-            sent.clear()
-            sentTime = null
-            send(activity)
-        }
-        answer(connected)
-    }
-
-    fun turnOff(context: Context) = kept(context).edit { putBoolean(ON, false) }
-
-    /** Sends what is due and was not yet. What does not get through is tried again on the next screen. */
-    fun send(activity: Activity) {
-        if (!isOn(activity)) {
-            return
-        }
-        games.connect(activity, asking = false) { connected ->
-            if (connected && isOn(activity)) {
-                Achievement.entries.associateWith { steps(activity, it) }.filter { (achievement, steps) -> steps > (sent[achievement] ?: 0) }.forEach { (achievement, steps) ->
-                    games.give(activity, achievement, steps) { given -> if (given) sent[achievement] = steps }
-                }
-                Run.rankedTime(activity)?.takeIf { it != sentTime }?.let { time ->
-                    games.rank(activity, time) { given -> if (given) sentTime = time }
-                }
-            }
-        }
-    }
-
-    /** The list of Google, for which it is turned on if it was not; null when it cannot be had. */
-    fun list(activity: Activity, answer: (Intent?) -> Unit) = open(activity, answer, games::list)
-
-    /** The best times of the run, likewise. */
-    fun ranking(activity: Activity, answer: (Intent?) -> Unit) = open(activity, answer, games::ranking)
-
-    private fun open(activity: Activity, answer: (Intent?) -> Unit, screen: (Activity, (Intent?) -> Unit) -> Unit) {
-        val open = { connected: Boolean -> if (connected) screen(activity, answer) else answer(null) }
-        if (isOn(activity)) games.connect(activity, asking = true, open) else turnOn(activity, open)
-    }
-}
-
-/** Where achievements are sent to. */
-interface Games {
-    /** Whether this phone has it at all. */
-    fun isHere(context: Context): Boolean
-
-    /** Only [asking] may show something to the player. */
-    fun connect(activity: Activity, asking: Boolean, answer: (Boolean) -> Unit)
-
-    fun give(activity: Activity, achievement: Achievement, steps: Int, answer: (Boolean) -> Unit)
-
-    fun list(activity: Activity, answer: (Intent?) -> Unit)
-
-    /** The best time of the run, in milliseconds. */
-    fun rank(activity: Activity, time: Long, answer: (Boolean) -> Unit)
-
-    fun ranking(activity: Activity, answer: (Intent?) -> Unit)
 }

@@ -1,14 +1,11 @@
 package com.bastlast.progressbar
 
 import android.animation.ObjectAnimator
-import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.GridLayout
 import android.widget.ProgressBar
-import androidx.core.content.edit
-import androidx.core.net.toUri
 import com.bastlast.progressbar.levels.LEVELS
 
 /** Shown once every level is done. */
@@ -27,25 +24,7 @@ class TheEnd : Screen(R.layout.activity_the_end) {
                 start()
             }
         }
-        bars.postDelayed(::askForStars, LEVELS.size * CASCADE_MS + FILLING_MS + BREATH_MS)
-    }
-
-    /** Once only: the button to rate the game stays for later. */
-    private fun askForStars() {
-        val kept = getSharedPreferences("end", MODE_PRIVATE)
-        if (isDestroyed || isFinishing || kept.getBoolean(ASKED, false)) {
-            return
-        }
-        kept.edit { putBoolean(ASKED, true) }
-        veil().let { ask(it, R.string.ask_stars) { rate(it) } }
-    }
-
-    fun rate(view: View) {
-        try {
-            startActivity(Intent(Intent.ACTION_VIEW, "market://details?id=$packageName".toUri()))
-        } catch (_: ActivityNotFoundException) {
-            startActivity(Intent(Intent.ACTION_VIEW, "https://play.google.com/store/apps/details?id=$packageName".toUri()))
-        }
+        bars.postDelayed({ if (!isDestroyed && !isFinishing) TheShop.finish(this) }, LEVELS.size * CASCADE_MS + FILLING_MS + BREATH_MS)
     }
 
     fun speedrun(view: View) {
@@ -62,6 +41,5 @@ class TheEnd : Screen(R.layout.activity_the_end) {
         const val CASCADE_MS = 36L
         const val FILLING_MS = 350L
         const val BREATH_MS = 600L
-        const val ASKED = "asked_for_stars"
     }
 }

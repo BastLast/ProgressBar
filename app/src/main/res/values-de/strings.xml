@@ -8,8 +8,6 @@
     <string name="help">Ein Tipp</string>
     <string name="skip">Level überspringen ›</string>
     <string name="play_again">Level wiederholen</string>
-    <string name="rate">Spiel bewerten</string>
-    <string name="ask_stars">Ein letzter Balken fehlt noch:\n★★★★★\nSchenkst du mir 5 Sterne?</string>
     <string name="look">Stil</string>
     <string name="look_colour">Eine Farbe pro Level</string>
     <string name="look_mono">Schwarz-weiß</string>

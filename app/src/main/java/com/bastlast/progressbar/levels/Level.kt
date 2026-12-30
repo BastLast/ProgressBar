@@ -37,6 +37,7 @@ import com.bastlast.progressbar.Run
 import com.bastlast.progressbar.Scale
 import com.bastlast.progressbar.Screen
 import com.bastlast.progressbar.Sound
+import com.bastlast.progressbar.TheShop
 import com.bastlast.progressbar.Tokens
 import com.bastlast.progressbar.paint
 import kotlin.math.abs
@@ -227,8 +228,8 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         after(SECOND_MS, ::waitWithThem)
         listenToMoves()
         // Only in the first levels, where nothing depends on the bars of Android nor on staying in the game
-        if (!inRun && index in OFFER_PLACES && Achievements.mustOffer(this)) {
-            after(OFFER_AFTER_MS) { if (!won && !asking) offerAchievements(question) }
+        if (!inRun && index in OFFER_PLACES && TheShop.hasAnOffer(this)) {
+            after(OFFER_AFTER_MS) { if (!won && !asking) TheShop.offer(this, question) }
         }
     }
 

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What only the game of Google Play says; the texts of its achievements are in achievements.xml -->
+<resources>
+    <string name="rate">Rate the game</string>
+    <string name="ask_stars">One more bar to fill:\n★★★★★\nWill you give me 5 stars?</string>
+    <string name="run_ranking">World ranking ›</string>
+</resources>

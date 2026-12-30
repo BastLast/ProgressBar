@@ -8,8 +8,6 @@
     <string name="help">Wskazówka</string>
     <string name="skip">Pomiń ten poziom ›</string>
     <string name="play_again">Zagraj poziom ponownie</string>
-    <string name="rate">Oceń grę</string>
-    <string name="ask_stars">Został jeszcze jeden pasek:\n★★★★★\nDasz mi 5 gwiazdek?</string>
     <string name="look">Styl</string>
     <string name="look_colour">Kolor na każdy poziom</string>
     <string name="look_mono">Czarno-biały</string>

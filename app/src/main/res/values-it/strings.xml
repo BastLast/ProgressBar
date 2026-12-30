@@ -8,8 +8,6 @@
     <string name="help">Un indizio</string>
     <string name="skip">Salta questo livello ›</string>
     <string name="play_again">Rigioca un livello</string>
-    <string name="rate">Valuta il gioco</string>
-    <string name="ask_stars">Resta una barra da riempire:\n★★★★★\nMi regali 5 stelle?</string>
     <string name="look">Stile</string>
     <string name="look_colour">Un colore per livello</string>
     <string name="look_mono">Bianco e nero</string>

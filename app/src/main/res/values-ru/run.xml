@@ -8,5 +8,4 @@
     <string name="run_restart">Начать заново</string>
     <string name="run_skip">Пропустить этот уровень?\nК вашему времени добавится %1$s.</string>
     <string name="run_passed">Пропущено уровней: %1$d</string>
-    <string name="run_ranking">Мировой рейтинг ›</string>
 </resources>

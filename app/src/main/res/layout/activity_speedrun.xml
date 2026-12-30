@@ -54,15 +54,5 @@
             android:text="@string/back" />
     </LinearLayout>
 
-    <TextView
-        android:id="@+id/ranking"
-        android:layout_width="wrap_content"
-        android:layout_height="48dp"
-        android:layout_marginTop="8dp"
-        android:gravity="center"
-        android:onClick="openRanking"
-        android:paddingHorizontal="16dp"
-        android:text="@string/run_ranking"
-        android:textColor="?attr/ink"
-        android:textSize="16sp" />
+    <include layout="@layout/ranking" />
 </LinearLayout>

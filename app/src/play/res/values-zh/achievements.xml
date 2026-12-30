@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Google Play Games, in the menu, at the end and in the settings -->
+<resources>
+    <string name="achievements">成就 ›</string>
+    <string name="achievements_count">成就 %1$d/%2$d ›</string>
+    <string name="play_games_silent">无法连接到 Google Play 游戏</string>
+    <string name="offer_achievements">第一个成就！\n要保存到 Google Play 游戏吗？\n否则不会有任何内容离开你的手机。</string>
+</resources>
