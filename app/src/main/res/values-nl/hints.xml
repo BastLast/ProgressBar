@@ -2,7 +2,7 @@
 <!-- The two clues of the levels born after the 36th, and of the 27th and the 30th made anew: where to look, then what to do -->
 <resources>
     <string-array name="hints_27">
-        <item>Dit is de achterkant van een telefoon. Het scherm zit aan de andere kant.</item>
+        <item>De kleine telefoon ligt op zijn scherm.</item>
         <item>Draai de telefoon om, met het scherm naar beneden. Een tafel is niet nodig.</item>
     </string-array>
     <string-array name="hints_30">

@@ -38,7 +38,7 @@
 "hint_24_1" = "Hacen falta las dos manos.";
 "hint_25_1" = "Déjalo en la mesa y dale una vuelta entera.";
 "hint_26_1" = "Mira y luego repite.";
-"hint_27_1" = "Es la parte trasera de un teléfono. La pantalla está al otro lado.";
+"hint_27_1" = "El teléfono pequeño está apoyado sobre su pantalla.";
 "hint_27_2" = "Dale la vuelta al teléfono, con la pantalla hacia abajo. No hace falta una mesa.";
 "hint_28_1" = "Déjalo completamente plano.";
 "hint_29_1" = "Déjalo dormir un poco: apaga la pantalla.";
@@ -211,7 +211,7 @@
 "scene100" = "Una barra en diez trozos y, debajo, un pequeño dibujo de un nivel anterior";
 "scene101" = "Una bola y un agujero a cada lado de un espejo";
 "scene102" = "Una barra detrás de una valla, visible solo entre las tablas";
-"scene27" = "La parte trasera de un teléfono, con sus cámaras; el número se ve a través, al revés";
+"scene27" = "Un teléfono pequeño visto por detrás; sale luz por debajo";
 "scene37" = "Una barra gruesa con un hueco; el botón de abajo es del tamaño del hueco";
 "scene38" = "Una puerta cerrada; alguien llama tres veces";
 "scene39" = "Una cinta métrica en su carcasa, con un botón encima";

@@ -2,7 +2,7 @@
 <!-- The two clues of the levels born after the 36th, and of the 27th and the 30th made anew: where to look, then what to do -->
 <resources>
     <string-array name="hints_27">
-        <item>これはスマホの裏側です。画面は反対側にあります。</item>
+        <item>小さなスマホは、画面を下にして置かれています。</item>
         <item>スマホを裏返して、画面を下に向けてください。机はいりません。</item>
     </string-array>
     <string-array name="hints_30">

@@ -38,7 +38,7 @@
 "hint_24_1" = "Butuh dua tangan.";
 "hint_25_1" = "Letakkan di meja dan putar satu putaran penuh.";
 "hint_26_1" = "Perhatikan, lalu ulangi.";
-"hint_27_1" = "Ini bagian belakang ponsel. Layarnya ada di sisi lain.";
+"hint_27_1" = "Ponsel kecil itu terletak di atas layarnya.";
 "hint_27_2" = "Balikkan ponsel, layar menghadap ke bawah. Tidak perlu meja.";
 "hint_28_1" = "Letakkan benar-benar datar.";
 "hint_29_1" = "Biarkan dia tidur sebentar: matikan layar.";
@@ -211,7 +211,7 @@
 "scene100" = "Bar dalam sepuluh potongan, dan di bawahnya gambar kecil dari level sebelumnya";
 "scene101" = "Satu bola dan satu lubang di tiap sisi cermin";
 "scene102" = "Batang di balik pagar, hanya terlihat di sela-sela papan";
-"scene27" = "Bagian belakang ponsel dengan kameranya; angkanya tembus pandang dan terbalik";
+"scene27" = "Ponsel kecil dilihat dari belakang; cahaya keluar dari bawahnya";
 "scene37" = "Bar tebal dengan sebuah lubang; tombol di bawahnya seukuran lubang itu";
 "scene38" = "Pintu tertutup; seseorang mengetuk tiga kali";
 "scene39" = "Pita pengukur dalam wadahnya, dengan sebuah tombol di atasnya";

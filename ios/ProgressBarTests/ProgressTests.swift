@@ -207,6 +207,7 @@ final class OrderTests: XCTestCase {
             let texts = try XCTUnwrap(NSDictionary(contentsOfFile: table) as? [String: String])
             for birth in Levels.order {
                 for rank in 1...Levels.hints(birth) { XCTAssertNotNil(texts["hint_\(birth)_\(rank)"], "\(language) \(birth)") }
+                XCTAssertNil(texts["hint_\(birth)_\(Levels.hints(birth) + 1)"], "\(language) \(birth) has a clue never shown")
             }
             XCTAssertTrue(try XCTUnwrap(texts["tokens"]).contains("%1$d"), language)
         }

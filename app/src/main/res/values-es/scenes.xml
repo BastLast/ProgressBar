@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
-    <string name="scene27">La parte trasera de un teléfono, con sus cámaras; el número se ve a través, al revés</string>
+    <string name="scene27">Un teléfono pequeño visto por detrás; sale luz por debajo</string>
     <string name="scene30">Un avión espera al principio de una pista que es la barra; del teléfono salen ondas</string>
     <string name="scene30_air">Un avión da vueltas sobre una pista que es la barra, sin aterrizar</string>
     <string name="scene37">Una barra gruesa con un hueco; el botón de abajo es del tamaño del hueco</string>

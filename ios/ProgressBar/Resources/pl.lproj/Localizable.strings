@@ -38,7 +38,7 @@
 "hint_24_1" = "Potrzebne są obie ręce.";
 "hint_25_1" = "Połóż go na stole i obróć o pełny obrót.";
 "hint_26_1" = "Patrz, a potem powtórz.";
-"hint_27_1" = "To tył telefonu. Ekran jest po drugiej stronie.";
+"hint_27_1" = "Mały telefon leży na swoim ekranie.";
 "hint_27_2" = "Odwróć telefon ekranem w dół. Stół nie jest potrzebny.";
 "hint_28_1" = "Połóż go idealnie płasko.";
 "hint_29_1" = "Daj mu chwilę pospać: wyłącz ekran.";
@@ -211,7 +211,7 @@
 "scene100" = "Pasek w dziesięciu kawałkach, a pod nim mały rysunek z wcześniejszego poziomu";
 "scene101" = "Kulka i otwór po każdej stronie lustra";
 "scene102" = "Pasek za płotem, widoczny tylko między deskami";
-"scene27" = "Tył telefonu z aparatami; liczba prześwituje w lustrzanym odbiciu";
+"scene27" = "Mały telefon widziany od tyłu; spod niego wydobywa się światło";
 "scene37" = "Gruby pasek z dziurą; przycisk pod nim ma rozmiar tej dziury";
 "scene38" = "Zamknięte drzwi; ktoś puka trzy razy";
 "scene39" = "Miarka zwijana w obudowie, z przyciskiem na górze";

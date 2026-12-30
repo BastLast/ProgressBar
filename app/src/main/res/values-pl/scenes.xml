@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
-    <string name="scene27">Tył telefonu z aparatami; liczba prześwituje w lustrzanym odbiciu</string>
+    <string name="scene27">Mały telefon widziany od tyłu; spod niego wydobywa się światło</string>
     <string name="scene30">Samolot czeka na początku pasa startowego, którym jest pasek; z telefonu rozchodzą się fale</string>
     <string name="scene30_air">Samolot krąży nad pasem lotniska, którym jest pasek, i nie ląduje</string>
     <string name="scene37">Gruby pasek z dziurą; przycisk pod nim ma rozmiar tej dziury</string>

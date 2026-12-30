@@ -38,7 +38,7 @@
 "hint_24_1" = "Je hebt twee handen nodig.";
 "hint_25_1" = "Leg hem op tafel en draai hem helemaal rond.";
 "hint_26_1" = "Kijk en doe het dan na.";
-"hint_27_1" = "Dit is de achterkant van een telefoon. Het scherm zit aan de andere kant.";
+"hint_27_1" = "De kleine telefoon ligt op zijn scherm.";
 "hint_27_2" = "Draai de telefoon om, met het scherm naar beneden. Een tafel is niet nodig.";
 "hint_28_1" = "Leg hem perfect plat.";
 "hint_29_1" = "Laat hem even slapen: zet het scherm uit.";
@@ -211,7 +211,7 @@
 "scene100" = "Een balk in tien stukken, en daaronder een kleine tekening uit een eerder level";
 "scene101" = "Een bal en een gat aan elke kant van een spiegel";
 "scene102" = "Een balk achter een hek, alleen te zien tussen de planken";
-"scene27" = "De achterkant van een telefoon, met zijn camera's; het getal schijnt er in spiegelbeeld doorheen";
+"scene27" = "Een kleine telefoon van achteren gezien; er komt licht onder vandaan";
 "scene37" = "Een dikke balk met een gat; de knop eronder is even groot als het gat";
 "scene38" = "Een gesloten deur; iemand klopt drie keer";
 "scene39" = "Een rolmaat in zijn behuizing, met een knop erop";

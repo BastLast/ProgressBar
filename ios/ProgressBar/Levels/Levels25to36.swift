@@ -64,42 +64,50 @@ final class Level26: Level {
     override func woke(after nap: TimeInterval) { play() }
 }
 
-/// Lay the phone on its face: what is seen here is the back of one, and its number through it, back to front.
+/// Lay the phone on its face, whichever way round. A small one lies on its own, seen from behind: the light of its
+/// bar comes out from under it, and nothing tells the move.
 final class Level27: Level {
     private var isFaceDown = false
+    private var shown = 0.0
+    private let light = UIView().sized(200, 100)
     override var usesMotion: Bool { true }
 
     override func build() {
-        let back = UIView(frame: CGRect(x: 14, y: 14, width: W - 28, height: H - 28))
-        back.backgroundColor = paint.ink.over(paint.ground, 0.08)
-        back.layer.cornerRadius = 40
-        back.isUserInteractionEnabled = false
-        insertSubview(back, at: 0)
-        // Its cameras, away from the hole of the real one
-        let block = UIView().sized(118, 118)
-        block.backgroundColor = paint.ink.over(paint.ground, 0.16)
-        block.layer.cornerRadius = 33
-        block.isUserInteractionEnabled = false
-        for (x, y) in [(36, 36), (36, 82), (82, 59)] as [(CGFloat, CGFloat)] {
-            let lens = UIView().sized(42, 42), glass = UIView().sized(16, 16)
-            lens.backgroundColor = paint.ground
-            lens.layer.cornerRadius = 21
-            lens.layer.borderWidth = 3.5
-            lens.layer.borderColor = paint.ink.over(paint.ground, 0.32).cgColor
-            glass.backgroundColor = paint.ink.over(paint.ground, 0.22)
-            glass.layer.cornerRadius = 8
-            lens.addSubview(glass.at(21, 21))
-            block.addSubview(lens.at(x, y))
+        light.isUserInteractionEnabled = false
+        light.alpha = 0
+        for ring in (1...6).reversed() {
+            let wider = CGFloat(ring) * 4
+            light.addSubview(plate(wider, paint.fill.withAlphaComponent(0.16)).at(100, 50))
         }
-        let flash = UIView().sized(12, 12)
-        flash.backgroundColor = paint.ink.over(paint.ground, 0.4)
-        flash.layer.cornerRadius = 6
-        block.addSubview(flash.at(91, 24))
-        add(block, barLeft + 59, 14 + 24 + 59)
-        number.transform = .init(scaleX: -1, y: 1)
+        add(light, W / 2, below)
+        let phone = plate(0, paint.ink.over(paint.ground, 0.3))
+        for (x, y) in [(24, 26), (24, 56), (50, 41)] as [(CGFloat, CGFloat)] {
+            let lens = UIView().sized(22, 22), glass = UIView().sized(8, 8)
+            lens.backgroundColor = paint.ground
+            lens.layer.cornerRadius = 11
+            glass.backgroundColor = paint.ink.over(paint.ground, 0.45)
+            glass.layer.cornerRadius = 4
+            lens.addSubview(glass.at(11, 11))
+            phone.addSubview(lens.at(x, y))
+        }
+        add(phone, W / 2, below)
     }
 
-    override func tick(_ dt: Double) { filled += dt * (isFaceDown ? 60 : -60) }
+    /// The outline of the small phone, or that of the light around it.
+    private func plate(_ wider: CGFloat, _ colour: UIColor) -> UIView {
+        let plate = UIView().sized(200 + 2 * wider, 100 + 2 * wider)
+        plate.backgroundColor = colour
+        plate.layer.cornerRadius = 20 + wider
+        plate.isUserInteractionEnabled = false
+        return plate
+    }
+
+    override func tick(_ dt: Double) {
+        filled += dt * (isFaceDown ? 60 : -60)
+        shown += dt
+        light.alpha = CGFloat(1 - cos(2 * .pi * shown / 3.2)) / 2
+    }
+
     override func moved(_ motion: Motion, _ dt: Double) { isFaceDown = motion.up.z < -0.87 }
 }
 

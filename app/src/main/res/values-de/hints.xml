@@ -2,7 +2,7 @@
 <!-- The two clues of the levels born after the 36th, and of the 27th and the 30th made anew: where to look, then what to do -->
 <resources>
     <string-array name="hints_27">
-        <item>Das ist die Rückseite eines Handys. Der Bildschirm ist auf der anderen Seite.</item>
+        <item>Das kleine Handy liegt auf seinem Bildschirm.</item>
         <item>Dreh das Handy um, Bildschirm nach unten. Ein Tisch ist nicht nötig.</item>
     </string-array>
     <string-array name="hints_30">
