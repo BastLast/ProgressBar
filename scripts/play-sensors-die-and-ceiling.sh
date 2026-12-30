@@ -1,7 +1,7 @@
 #!/bin/bash
 # Plays level 66 (the die) and level 74 (the ceiling), on a running emulator whose image allows `adb root`, and
 # checks that the likely mistakes do not win. The debug build has to be installed.
-# Usage: scripts/play-sensors-d.sh [emulator-5554]
+# Usage: scripts/play-sensors-die-and-ceiling.sh [emulator-5554]
 set -u
 # The numbers of the levels are their ids, not those they show
 . "$(dirname "$0")/level.sh"

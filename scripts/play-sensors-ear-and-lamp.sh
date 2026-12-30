@@ -1,7 +1,7 @@
 #!/bin/bash
 # Plays level 61 (the ear) and level 69 (the lamp), on a running emulator whose image allows `adb root`, and
 # checks that what is not an ear does not win.
-# Usage: scripts/play-sensors-b.sh [emulator-5554]
+# Usage: scripts/play-sensors-ear-and-lamp.sh [emulator-5554]
 set -u
 # The numbers of the levels are their ids, not those they show
 . "$(dirname "$0")/level.sh"

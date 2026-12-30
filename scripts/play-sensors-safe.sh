@@ -1,6 +1,6 @@
 #!/bin/bash
 # Plays level 89, the safe, after its most likely mistakes, on a running emulator whose image allows `adb root`.
-# Usage: scripts/play-sensors-f.sh [emulator-5554]
+# Usage: scripts/play-sensors-safe.sh [emulator-5554]
 set -u
 # The numbers of the levels are their ids, not those they show
 . "$(dirname "$0")/level.sh"

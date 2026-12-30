@@ -1,6 +1,6 @@
 #!/bin/bash
 # Plays the levels 38, 46, 50 and 54, after the most likely mistake of each, on a running emulator whose image
-# allows `adb root`. Usage: scripts/play-sensors-a.sh [emulator-5554 ["38 54"]]
+# allows `adb root`. Usage: scripts/play-sensors-knock-rock-tilt.sh [emulator-5554 ["38 54"]]
 set -u
 # The numbers of the levels are their ids, not those they show
 . "$(dirname "$0")/level.sh"
