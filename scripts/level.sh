@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Read by the scripts that play the levels: `activity 27` is the screen of the level whose id is 27, as told by the
 # list of the game. An id is not the number the player sees.
 activity() {
