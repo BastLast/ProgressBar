@@ -72,6 +72,9 @@ abstract class Player {
         shell("wm dismiss-keyguard")
     }
 
+    /** What a press does, without a touch. */
+    protected fun Activity.click(id: Int) = onScreen { findViewById<View>(id).performClick() }
+
     protected fun shell(command: String) {
         instrumentation.uiAutomation.executeShellCommand(command).close()
     }
