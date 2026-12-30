@@ -25,11 +25,12 @@ class NothingOfGoogleTest : Player() {
 
     private fun open(screen: Class<out Activity>) = open(Intent(context, screen))
 
-    private fun Activity.shown() = onScreen { (window.decorView as ViewGroup).descendants.filter { it.isShown }.toList() }
+    /** To be asked for on the thread of the screen. */
+    private fun Activity.views() = (window.decorView as ViewGroup).descendants.filter { it.isShown }.toList()
 
     /** What can be read on the buttons, each of which has to do something. */
     private fun Activity.keys(): List<String> = onScreen {
-        shown().filter { it.isClickable && it is TextView }.onEach { assertTrue("$it does nothing", it.hasOnClickListeners() || it.id == R.id.code) }.map { (it as TextView).text.toString() }
+        views().filter { it.isClickable && it is TextView }.onEach { assertTrue("$it does nothing", it.hasOnClickListeners() || it.id == R.id.code) }.map { (it as TextView).text.toString() }
     }
 
     private fun texts(vararg ids: Int) = ids.map(context::getString)
@@ -49,8 +50,8 @@ class NothingOfGoogleTest : Player() {
 
     @Test fun theSettingsKeepTheLooksTheSoundAndTheTokens() = open(Settings::class.java).run {
         assertEquals(texts(R.string.sound) + "" + context.getString(R.string.back), keys())
-        assertTrue(shown().any { it.id == R.id.tokens })
-        assertTrue(shown().any { it is TextView && it.text.toString() == context.getString(R.string.look) })
+        assertTrue(onScreen { views().any { it.id == R.id.tokens } })
+        assertTrue(onScreen { views().any { it is TextView && it.text.toString() == context.getString(R.string.look) } })
     }
 
     @Test fun theRunKeepsItsBestTimeAlone() {
@@ -65,7 +66,7 @@ class NothingOfGoogleTest : Player() {
     @Test fun noScreenNamesGoogle() {
         for (screen in listOf(MainActivity::class.java, About::class.java, AchievementList::class.java, Settings::class.java, Speedrun::class.java, TheEnd::class.java)) {
             open(screen).run {
-                assertFalse(screen.simpleName, onScreen { shown().any { it is TextView && "google" in it.text.toString().lowercase() } })
+                assertFalse(screen.simpleName, onScreen { views().any { it is TextView && "google" in it.text.toString().lowercase() } })
             }
         }
     }

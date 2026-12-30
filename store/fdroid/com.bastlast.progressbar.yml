@@ -1,0 +1,31 @@
+# The recipe of the game for https://gitlab.com/fdroid/fdroiddata, as metadata/com.bastlast.progressbar.yml.
+# To fill in before: the version, its code and the full commit of the first tag that has the variant `fdroid`.
+# These lines stay here.
+Categories:
+  - Puzzle Game
+License: GPL-3.0-or-later
+AuthorName: BastLast
+WebSite: https://progressbar.bastlast.com
+SourceCode: https://github.com/BastLast/ProgressBar
+IssueTracker: https://github.com/BastLast/ProgressBar/issues
+Changelog: https://github.com/BastLast/ProgressBar/blob/HEAD/CHANGELOG.md
+
+AutoName: ProgressBar
+
+RepoType: git
+Repo: https://github.com/BastLast/ProgressBar.git
+
+Builds:
+  - versionName: 2.4.0
+    versionCode: 19
+    commit: TODO
+    subdir: app
+    gradle:
+      - fdroid
+    scandelete:
+      - store/succes/succes.zip
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^v[\d.]+$
+CurrentVersion: 2.4.0
+CurrentVersionCode: 19

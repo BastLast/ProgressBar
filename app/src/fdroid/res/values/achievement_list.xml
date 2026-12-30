@@ -5,5 +5,4 @@
     <string name="achievement_new">New achievement</string>
     <string name="achievement_secret">Secret achievement</string>
     <string name="achievement_earned">Earned</string>
-    <string name="check" translatable="false">✓\uFE0E</string>
 </resources>

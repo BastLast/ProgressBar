@@ -70,15 +70,11 @@
         </LinearLayout>
     </LinearLayout>
 
-    <TextView
+    <ImageView
         android:id="@+id/trophy_check"
-        style="@style/Heavy"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
         android:layout_marginStart="10dp"
-        android:background="@android:color/transparent"
         android:importantForAccessibility="no"
-        android:text="@string/check"
-        android:textColor="?attr/fill"
-        android:textSize="22sp" />
+        android:src="@drawable/check" />
 </LinearLayout>

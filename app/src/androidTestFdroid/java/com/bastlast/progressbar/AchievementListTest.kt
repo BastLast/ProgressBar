@@ -122,7 +122,7 @@ class AchievementListTest : Player() {
         assertTrue(said[Achievement.HALF.ordinal].endsWith("7/50"))
         assertTrue(said[Achievement.MISTAKES.ordinal].endsWith("1/100"))
         assertEquals("no progress for what is done at once", "${name(Achievement.NO_NET)}\n${Trophies.text(context, Achievement.NO_NET)}", said[Achievement.NO_NET.ordinal])
-        assertEquals(context.getString(R.string.achievements_title, 2, 19), onScreen { shown()!!.findViewById<TextView>(R.id.achievements_title).text.toString() })
+        assertEquals(context.getString(R.string.achievements_title, 2, 19), shown()!!.let { list -> onScreen { list.findViewById<TextView>(R.id.achievements_title).text.toString() } })
     }
 
     @Test fun theSecretOnesShowOnlyOnceEarned() {
