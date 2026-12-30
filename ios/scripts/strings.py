@@ -35,7 +35,7 @@ def clean(text):
 
 
 def read(folder):
-    """Every text of a language, the clues being named hint_<birth>_<rank>."""
+    """Every text of a language, the clues being named hint_<id>_<rank>."""
     texts = {}
     for file in (place / file for place in (folder, PLAY / folder.name) for file in FILES):
         if not file.exists():
@@ -46,9 +46,9 @@ def read(folder):
                 texts[name] = clean(''.join(entry.itertext()))
             elif entry.tag == 'string-array':
                 items = [clean(''.join(item.itertext())) for item in entry]
-                birth = re.fullmatch(r'hints_(\d+)', name)
-                if birth:
-                    texts.update({f'hint_{birth[1]}_{rank}': item for rank, item in enumerate(items, 1)})
+                id = re.fullmatch(r'hints_(\d+)', name)
+                if id:
+                    texts.update({f'hint_{id[1]}_{rank}': item for rank, item in enumerate(items, 1)})
                 elif name == 'hints':
                     texts.update({f'hint_{number}_1': item for number, item in enumerate(items, 1)})
     return {name: text for name, text in texts.items() if name not in LEFT_OUT}

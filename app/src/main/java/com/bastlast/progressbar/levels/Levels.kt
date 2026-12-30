@@ -129,11 +129,11 @@ val LEVELS: List<Class<out Level>> = LEVELS_AND_IDS.map { it.second }
 private val IDS: Map<Class<out Level>, Int> = LEVELS_AND_IDS.associate { (id, level) -> level to id }
 
 /** What the save and the texts know a level by: not the number the player sees. */
-val Class<out Level>.birth: Int get() = IDS.getValue(this)
+val Class<out Level>.id: Int get() = IDS.getValue(this)
 
 /** The clues of a level, from the vaguest to the plainest; most of the first levels have only one. */
 fun Class<out Level>.hints(context: Context): List<String> {
-    val own = OWN_HINTS[birth] ?: return listOf(context.resources.getStringArray(R.array.hints)[birth - 1])
+    val own = OWN_HINTS[id] ?: return listOf(context.resources.getStringArray(R.array.hints)[id - 1])
     return context.resources.getStringArray(own).toList()
 }
 

@@ -28,7 +28,7 @@ final class RunTests: XCTestCase {
 
     private func press(_ name: String) { (find(name) as! Key).onPress?() }
     private func reads(_ name: String) -> String { (find(name) as! Text).text ?? "" }
-    private var birth: Int? { (game.screen as? Level)?.birth }
+    private var id: Int? { (game.screen as? Level)?.id }
     private func pass(_ seconds: Double) { for _ in 0..<Int(seconds * 60) { game.screen.advance(1.0 / 60) } }
 
     private func passOver() {
@@ -39,9 +39,9 @@ final class RunTests: XCTestCase {
     }
 
     /// As if the levels before this one were behind.
-    private func startRun(at birth: Int) {
+    private func startRun(at id: Int) {
         _ = game.run.start()
-        store.set(birth, forKey: "run.next")
+        store.set(id, forKey: "run.next")
         game.playRun()
     }
 
@@ -56,13 +56,13 @@ final class RunTests: XCTestCase {
     func testAWinLeadsToTheNextLevelWithoutPenalty() {
         game.show(Speedrun(game))
         press("start")
-        XCTAssertEqual(birth, 1)
+        XCTAssertEqual(id, 1)
         XCTAssertNotNil(find("clock"))
         pass(2)
         XCTAssertEqual(game.run.elapsed, 2, accuracy: 0.05)
         (game.screen as! Level).filled = 100
         pass(1)
-        XCTAssertEqual(birth, 2)
+        XCTAssertEqual(id, 2)
         XCTAssertNotNil(find("clock"))
         // The colour that covers the screen is not counted
         XCTAssertEqual(game.run.elapsed, 2.4, accuracy: 0.5)
@@ -72,7 +72,7 @@ final class RunTests: XCTestCase {
     func testPassingOverCostsTwoMinutes() {
         startRun(at: 1)
         passOver()
-        XCTAssertEqual(birth, 2)
+        XCTAssertEqual(id, 2)
         XCTAssertEqual(game.run.passed, 1)
         XCTAssertEqual(game.run.elapsed, 16 + Run.penalty, accuracy: 0.1)
     }
@@ -88,7 +88,7 @@ final class RunTests: XCTestCase {
         XCTAssertNil(find("clock"))
         game.show(Speedrun(game))
         press("go_on")
-        XCTAssertEqual(birth, 7)
+        XCTAssertEqual(id, 7)
         XCTAssertNotNil(find("clock"))
     }
 
@@ -118,7 +118,7 @@ final class RunTests: XCTestCase {
         XCTAssertTrue(level.isWon)
         for square in 0..<4 { (find("square\(square)") as! Key).sendActions(for: .touchUpInside) }
         pass(1)
-        XCTAssertNotEqual(birth, 26)
+        XCTAssertNotEqual(id, 26)
     }
 
     func testATimeIsWrittenAsOnAStopwatch() {

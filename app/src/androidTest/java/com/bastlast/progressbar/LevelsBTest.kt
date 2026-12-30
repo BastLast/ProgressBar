@@ -19,7 +19,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * Plays the drawn levels born from 60 to 97 with real touches, and checks that the likely mistake does not win.
+ * Plays the drawn levels of ids 60 to 97 with real touches, and checks that the likely mistake does not win.
  * Places are given from the middle of the bar, in the units of the drawings. 61 and 69 are played by
  * scripts/play-sensors-b.sh.
  */
@@ -60,10 +60,10 @@ class LevelsBTest : Player() {
         rest(50)
     }
 
-    private fun mistake(birth: Int, highest: Int = 0, moves: Activity.() -> Unit) = open(birth).run {
+    private fun mistake(id: Int, highest: Int = 0, moves: Activity.() -> Unit) = open(id).run {
         moves()
         assertTrue("filled ${filled()}", filled() <= highest)
-        assertFalse(hasWon(birth))
+        assertFalse(hasWon(id))
     }
 
     /** A flick at this speed, in units per second, however slow the phone is. */

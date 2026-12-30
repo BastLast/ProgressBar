@@ -2,7 +2,7 @@ import UIKit
 
 /// A level: one progress bar, and its own way of filling it. `build` draws what is its own, `tick` makes it live.
 class Level: Screen {
-    let birth: Int
+    let id: Int
     let place: Int
     let bar: Bar
     let number: Text
@@ -19,12 +19,12 @@ class Level: Screen {
     private let inRun: Bool
     private let clock: Text
 
-    required init(_ game: Game, birth: Int, from colour: UIColor? = nil) {
-        self.birth = birth
-        place = (Levels.order.firstIndex(of: birth) ?? 0) + 1
+    required init(_ game: Game, id: Int, from colour: UIColor? = nil) {
+        self.id = id
+        place = (Levels.order.firstIndex(of: id) ?? 0) + 1
         colourWon = colour
         let paint = game.progress.look.paint(place), size = Screen.canvas(for: game.size)
-        inRun = game.run.isPlaying(birth)
+        inRun = game.run.isPlaying(id)
         clock = Text("", .monospacedDigitSystemFont(ofSize: 13, weight: .heavy), paint.ink)
         bar = Bar(paint)
         number = Text(String(place), Fonts.heavy(100), paint.ink, kern: -4)
@@ -63,7 +63,7 @@ class Level: Screen {
     /// How loud a noise may be, from 0 to 1: none that would tell the solution, nor spoil what the phone is feeling.
     func loudness(of sound: Sounds.Name) -> Float { 1 }
     /// Which text tells the clue of this rank, from 1.
-    func hint(_ rank: Int) -> String { "hint_\(birth)_\(rank)" }
+    func hint(_ rank: Int) -> String { "hint_\(id)_\(rank)" }
     /// How long someone searches before being offered a clue.
     var patience: Double { 90 }
     /// Whether it takes something the player may not have at hand: it can then be passed over soon, and for free.
@@ -153,7 +153,7 @@ class Level: Screen {
         if isWon {
             wonFor += dt
             if step == 0 && wonFor >= 0.26 { step = 1; overflowScreen() }
-            if step == 1 && wonFor >= ending { step = 2; goOn(or: game.progress.afterWinning(birth, isFirst: isFirstWin), from: paint.fill) }
+            if step == 1 && wonFor >= ending { step = 2; goOn(or: game.progress.afterWinning(id, isFirst: isFirstWin), from: paint.fill) }
             return
         }
         if inRun {
@@ -174,18 +174,18 @@ class Level: Screen {
     }
 
     /// The run goes on with its next level, whatever would follow otherwise.
-    private func goOn(or birth: Int?, from colour: UIColor? = nil) {
-        if inRun { game.playRun(from: colour) } else { game.play(birth, from: colour) }
+    private func goOn(or id: Int?, from colour: UIColor? = nil) {
+        if inRun { game.playRun(from: colour) } else { game.play(id, from: colour) }
     }
 
     // MARK: Coming and going
 
     override func opened() {
         Sounds.shared.level = { [weak self] in self?.loudness(of: $0) ?? 1 }
-        game.achievements.open(birth)
+        game.achievements.open(id)
         // What the drawing shows, for who hears the screen rather than see it
-        let scene = text("scene\(birth)")
-        if scene != "scene\(birth)" {
+        let scene = text("scene\(id)")
+        if scene != "scene\(id)" {
             let drawing = UIView(frame: CGRect(x: barLeft, y: barY + 20, width: barWidth, height: H - barY - 30))
             drawing.isUserInteractionEnabled = false
             drawing.isAccessibilityElement = true
@@ -196,7 +196,7 @@ class Level: Screen {
         build()
         bar.layoutIfNeeded()
         // The way back to the menu, but where finding the way back is the level
-        if birth != 33 { add(BackSign(self), 28, 32).layer.zPosition = 70 }
+        if id != 33 { add(BackSign(self), 28, 32).layer.zPosition = 70 }
         if inRun {
             // Small, on the ground of the screen: whatever the level draws, it can be read
             clock.set(Run.write(game.run.elapsed))
@@ -245,17 +245,17 @@ class Level: Screen {
     /// The full bar is the reward of the game: it is given time to be seen, then overflows.
     private func win() {
         isWon = true
-        if inRun { game.run.leave(birth, isPassedOver: false) }
+        if inRun { game.run.leave(id, isPassedOver: false) }
         dismissQuestion()
         helpSign?.removeFromSuperview()
         clues?.removeFromSuperview()
         flushSearch()
         Sounds.shared.play(.win)
         // Then the token comes back
-        if game.progress.skipped[birth] == .token { DispatchQueue.main.asyncAfter(deadline: .now() + 0.55) { Sounds.shared.play(.token) } }
-        game.achievements.win(birth, hinted: isHinted, searched: game.progress.searched(birth))
-        isFirstWin = !game.progress.won.contains(birth)
-        game.progress.win(birth)
+        if game.progress.skipped[id] == .token { DispatchQueue.main.asyncAfter(deadline: .now() + 0.55) { Sounds.shared.play(.token) } }
+        game.achievements.win(id, hinted: isHinted, searched: game.progress.searched(id))
+        isFirstWin = !game.progress.won.contains(id)
+        game.progress.win(id)
         tap(.heavy)
         bar.set(100)
         number.beat(1.15, 0.26)
@@ -383,7 +383,7 @@ class Level: Screen {
         clue.textAlignment = .right
         clue.fit(width)
         clue.named("clue")
-        let more = Levels.hints(birth) > rank
+        let more = Levels.hints(id) > rank
         box.sized(width, clue.bounds.height + 48)
         box.addSubview(clue)
         clue.at(width - clue.bounds.width / 2, clue.bounds.height / 2)
@@ -415,20 +415,20 @@ class Level: Screen {
             ask(String(format: text("run_skip"), String(Run.write(Run.penalty).dropLast(2))), skipKeys())
             return
         }
-        guard needsAnObject || progress.canSkip(birth) else {
+        guard needsAnObject || progress.canSkip(id) else {
             sign.shakeSideways()
             tap(.medium)
             ask(text("no_token"), [key(text("keep_searching"), "stay") { [unowned self] in self.dismissQuestion() }])
             return
         }
-        let isBehind = progress.skipped[birth] != nil || progress.won.contains(birth)
+        let isBehind = progress.skipped[id] != nil || progress.won.contains(id)
         ask(isBehind ? text("skip") : offer, skipKeys())
     }
 
     /// What passing over the level costs.
     private var offer: String {
         let progress = game.progress
-        return progress.skipCosts(birth) && !needsAnObject ? String(format: text("skip_for_a_token"), progress.tokens) : text("skip_for_free")
+        return progress.skipCosts(id) && !needsAnObject ? String(format: text("skip_for_a_token"), progress.tokens) : text("skip_for_free")
     }
 
     private func skipKeys() -> [Key] {
@@ -438,11 +438,11 @@ class Level: Screen {
 
     private func skip() {
         let progress = game.progress
-        guard progress.skip(birth, isFree: needsAnObject) else { return }
-        if inRun { game.run.leave(birth, isPassedOver: true) }
+        guard progress.skip(id, isFree: needsAnObject) else { return }
+        if inRun { game.run.leave(id, isPassedOver: true) }
         dismissQuestion()
         Sounds.shared.play(.skip)
-        goOn(or: progress.after(birth))
+        goOn(or: progress.after(id))
     }
 
     /// Since a touch or a movement, since a touch, and what is not saved yet.
@@ -457,15 +457,15 @@ class Level: Screen {
         if still < 60 { unsaved += dt }
         if unsaved >= 5 { flushSearch() }
         // At a quiet moment, on a screen that can be seen
-        guard calm > 2, unsaved == 0, !faceDown, !game.sensors.isNear, game.progress.shouldAsk(birth) else { return false }
+        guard calm > 2, unsaved == 0, !faceDown, !game.sensors.isNear, game.progress.shouldAsk(id) else { return false }
         endEditing(true)
-        game.progress.asked(birth)
+        game.progress.asked(id)
         ask(text("stuck") + "\n" + offer, skipKeys())
         return true
     }
 
     private func flushSearch() {
-        if unsaved > 0 { game.progress.search(birth, for: unsaved) }
+        if unsaved > 0 { game.progress.search(id, for: unsaved) }
         unsaved = 0
     }
 }
@@ -527,7 +527,7 @@ private final class SkipSign: UIControl {
         addSubview(words)
         coin.at(11, 24)
         words.at(30 + words.bounds.width / 2, 24)
-        alpha = level.needsAnObject || progress.canSkip(level.birth) ? 1 : 0.4
+        alpha = level.needsAnObject || progress.canSkip(level.id) ? 1 : 0.4
         isAccessibilityElement = true
         accessibilityTraits = .button
         accessibilityLabel = text("skip")

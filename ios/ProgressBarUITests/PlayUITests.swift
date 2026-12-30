@@ -27,8 +27,8 @@ class Player: XCTestCase {
         corner = CGPoint(x: (size.width - W * zoom) / 2, y: (size.height - H * zoom) / 2)
     }
 
-    func open(_ birth: Int, _ arguments: String...) {
-        app.launchArguments = ["-clean", "YES", "-AppleLanguages", "(en)", "-birth", String(birth)] + arguments
+    func open(_ id: Int, _ arguments: String...) {
+        app.launchArguments = ["-clean", "YES", "-AppleLanguages", "(en)", "-id", String(id)] + arguments
         start()
         XCTAssertTrue(app.otherElements["bar"].waitForExistence(timeout: 20) || number.exists || app.otherElements["weight"].exists)
     }
@@ -37,10 +37,10 @@ class Player: XCTestCase {
 
     /// Nothing else is won: the first level comes next, or the second one after it.
     /// It takes a few seconds, or a good minute on the machines of GitHub.
-    func assertWon(_ birth: Int) {
-        let next = NSPredicate(format: "label == %@", birth == 1 ? "2" : "1")
+    func assertWon(_ id: Int) {
+        let next = NSPredicate(format: "label == %@", id == 1 ? "2" : "1")
         let won = expectation(for: next, evaluatedWith: number)
-        XCTAssertEqual(XCTWaiter.wait(for: [won], timeout: 90), .completed, "\(birth) is not won")
+        XCTAssertEqual(XCTWaiter.wait(for: [won], timeout: 90), .completed, "\(id) is not won")
     }
 
     /// Presses the Home button until the game has left the screen: the simulator may miss the first press.
@@ -155,7 +155,7 @@ final class ObjectTests: Player {
 
 /// The phone held as the debug source of motion says.
 final class PhoneTests: Player {
-    private func play(_ birth: Int, _ gesture: String) { open(birth, "-gesture", gesture); assertWon(birth) }
+    private func play(_ id: Int, _ gesture: String) { open(id, "-gesture", gesture); assertWon(id) }
 
     func testStandUp() { play(11, "stand") }
     func testShakePhone() { play(18, "shake") }

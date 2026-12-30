@@ -23,7 +23,7 @@
     <string name="crownicles">Crownicles, a medieval adventure game</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 
-    <!-- One per level, in their order -->
+    <!-- One per level, by its id in Levels.kt, from 1 to 36: not by the number it shows -->
     <string-array name="hints">
         <item>Just the button.</item>
         <item>Never the same one twice in a row.</item>
@@ -51,10 +51,10 @@
         <item>You need both hands.</item>
         <item>Lay it on the table and spin it all the way round.</item>
         <item>Watch, then repeat.</item>
-        <item /> <!-- The 27th has two, in hints.xml -->
+        <item /> <!-- Id 27 has two, in hints.xml -->
         <item>Lay it perfectly flat.</item>
         <item>Let it sleep for a while: turn the screen off.</item>
-        <item /> <!-- The 30th has two, in hints.xml -->
+        <item /> <!-- Id 30 has two, in hints.xml -->
         <item>Copy, paste.</item>
         <item>The bar follows the seconds. Press when the minute strikes.</item>
         <item>Go back, without fear.</item>

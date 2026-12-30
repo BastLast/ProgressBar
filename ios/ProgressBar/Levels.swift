@@ -118,20 +118,20 @@ enum Levels {
     /// The ids, in the order the levels are played.
     static let order: [Int] = all.map(\.id)
 
-    static func type(_ birth: Int) -> Level.Type? { all.first { $0.id == birth }?.type }
+    static func type(_ id: Int) -> Level.Type? { all.first { $0.id == id }?.type }
 
-    /// The first levels have one clue, those born after them two; so have the dark mode, which hides in the phone,
+    /// The first levels have one clue, those of an id over 36 two; so have the dark mode, which hides in the phone,
     /// and the phone to lay on its face.
-    static func hints(_ birth: Int) -> Int { birth <= 36 && ![6, 27].contains(birth) ? 1 : 2 }
+    static func hints(_ id: Int) -> Int { id <= 36 && ![6, 27].contains(id) ? 1 : 2 }
 
     /// Played with the way the phone is held: every iPhone and iPad can, but not a Mac running the game.
     private static let needMotion: Set<Int> = [11, 18, 23, 25, 27, 28, 36, 38, 46, 50, 54, 61, 66, 74, 86, 89]
 
     /// Whether this device has what the level is played with; if not, it is passed over for free.
-    static func isPlayable(_ birth: Int, on sensors: Sensors) -> Bool {
+    static func isPlayable(_ id: Int, on sensors: Sensors) -> Bool {
         // Its icon has no menu there
-        if birth == 83 && ProcessInfo.processInfo.isiOSAppOnMac { return false }
-        if birth == 23 && !sensors.hasCompass { return false }
-        return !needMotion.contains(birth) || sensors.hasMotion
+        if id == 83 && ProcessInfo.processInfo.isiOSAppOnMac { return false }
+        if id == 23 && !sensors.hasCompass { return false }
+        return !needMotion.contains(id) || sensors.hasMotion
     }
 }

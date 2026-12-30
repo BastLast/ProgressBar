@@ -1,7 +1,7 @@
 import simd
 import UIKit
 
-/// What is inside the door of level 89, in degrees the phone is turned, clockwise. A notch hides on one side, the next
+/// What is inside the door of SafeCracking, in degrees the phone is turned, clockwise. A notch hides on one side, the next
 /// one on the other: nothing tells where, but the teeth felt on the way are closer and harder around it, and roll once
 /// on it. Staying there for an instant draws a bolt. Going past it costs nothing, and going round and round wins nothing.
 /// The same rule as `SafeLock` on Android.

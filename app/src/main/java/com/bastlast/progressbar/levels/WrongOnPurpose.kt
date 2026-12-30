@@ -5,7 +5,7 @@ import android.view.View
 import android.widget.Button
 import com.bastlast.progressbar.R
 
-/** The two buttons of level 2, the other way round: pressing them in turn empties the bar, a mistake fills it. */
+/** The two buttons of TwoButtons, the other way round: pressing them in turn empties the bar, a mistake fills it. */
 class WrongOnPurpose : Level(R.layout.two_buttons) {
     private var last: View? = null
 

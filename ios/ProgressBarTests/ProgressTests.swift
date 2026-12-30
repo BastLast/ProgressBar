@@ -55,10 +55,10 @@ final class ProgressTests: XCTestCase {
         XCTAssertTrue(sixty.allSatisfy(progress.isOpen))
         XCTAssertEqual(progress.share, 0.6)
         var played: [Int] = []
-        while let birth = progress.current, played.count < 100 {
-            played.append(birth)
-            progress.win(birth)
-            XCTAssertEqual(progress.afterWinning(birth, isFirst: true), progress.current)
+        while let id = progress.current, played.count < 100 {
+            played.append(id)
+            progress.win(id)
+            XCTAssertEqual(progress.afterWinning(id, isFirst: true), progress.current)
         }
         XCTAssertEqual(played, Levels.order.filter { !sixty.contains($0) })
         XCTAssertEqual(played.count, 40)
@@ -193,7 +193,7 @@ final class OrderTests: XCTestCase {
     }
 
     func testTheNumbersSomeLevelsNeed() {
-        func place(_ birth: Int) -> String { String(Levels.order.firstIndex(of: birth)! + 1) }
+        func place(_ id: Int) -> String { String(Levels.order.firstIndex(of: id)! + 1) }
         XCTAssertEqual(place(60).last, "0")
         XCTAssertEqual(place(52).count, 2)
         XCTAssertEqual(Set(place(52)).count, 2)
@@ -215,9 +215,9 @@ final class OrderTests: XCTestCase {
         for language in languages {
             let table = try XCTUnwrap(Bundle.main.path(forResource: "Localizable", ofType: "strings", inDirectory: nil, forLocalization: language))
             let texts = try XCTUnwrap(NSDictionary(contentsOfFile: table) as? [String: String])
-            for birth in Levels.order {
-                for rank in 1...Levels.hints(birth) { XCTAssertNotNil(texts["hint_\(birth)_\(rank)"], "\(language) \(birth)") }
-                XCTAssertNil(texts["hint_\(birth)_\(Levels.hints(birth) + 1)"], "\(language) \(birth) has a clue never shown")
+            for id in Levels.order {
+                for rank in 1...Levels.hints(id) { XCTAssertNotNil(texts["hint_\(id)_\(rank)"], "\(language) \(id)") }
+                XCTAssertNil(texts["hint_\(id)_\(Levels.hints(id) + 1)"], "\(language) \(id) has a clue never shown")
             }
             XCTAssertTrue(try XCTUnwrap(texts["tokens"]).contains("%1$d"), language)
         }

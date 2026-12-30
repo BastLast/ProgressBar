@@ -3,7 +3,7 @@ import Foundation
 /// What passing over a level cost: a token, lent until the level is won, or nothing.
 enum Payment: String { case token = "TOKEN", free = "FREE", givenBack = "GIVEN_BACK" }
 
-/// The levels won and those passed over, by the number they were born with: their order may change.
+/// The levels won and those passed over, by their ids: their order may change.
 final class Progress {
     enum CodeAnswer { case right, wrong, used }
 
@@ -30,14 +30,14 @@ final class Progress {
     var skipped: [Int: Payment] {
         read("skipped").reduce(into: [:]) { found, entry in
             let parts = entry.split(separator: ":")
-            if parts.count == 2, let birth = Int(parts[0]) { found[birth] = Payment(rawValue: String(parts[1])) ?? .free }
+            if parts.count == 2, let id = Int(parts[0]) { found[id] = Payment(rawValue: String(parts[1])) ?? .free }
         }
     }
 
     /// Winning a level passed over gives its token back, once.
-    func win(_ birth: Int) {
-        write("done", won.union([birth]).sorted().map(String.init))
-        if skipped[birth] == .token { save(birth, .givenBack) }
+    func win(_ id: Int) {
+        write("done", won.union([id]).sorted().map(String.init))
+        if skipped[id] == .token { save(id, .givenBack) }
     }
 
     /// The first level neither won nor passed over, or nil once the game is over.
@@ -46,19 +46,19 @@ final class Progress {
         return order.first { !behind.contains($0) && playable($0) }
     }
 
-    func isOpen(_ birth: Int) -> Bool {
-        playable(birth) && (won.contains(birth) || skipped[birth] != nil || birth == current)
+    func isOpen(_ id: Int) -> Bool {
+        playable(id) && (won.contains(id) || skipped[id] != nil || id == current)
     }
 
     /// The level that follows, nil being the end. One this phone cannot play gives way to the next.
-    func after(_ birth: Int) -> Int? {
-        guard let place = order.firstIndex(of: birth), let next = order[(place + 1)...].first(where: playable) else { return nil }
+    func after(_ id: Int) -> Int? {
+        guard let place = order.firstIndex(of: id), let next = order[(place + 1)...].first(where: playable) else { return nil }
         return isOpen(next) ? next : current
     }
 
     /// What follows a win: the first time, where the player had got to, even when a level was won out of its turn;
     /// playing old ones again, the next one.
-    func afterWinning(_ birth: Int, isFirst: Bool) -> Int? { isFirst ? current : after(birth) }
+    func afterWinning(_ id: Int, isFirst: Bool) -> Int? { isFirst ? current : after(id) }
 
     /// Every level this phone can play, in order.
     var possible: [Int] { order.filter(playable) }
@@ -70,8 +70,8 @@ final class Progress {
     }
 
     /// Whether every level this phone can play is won, counting this one as such.
-    func isFull(with birth: Int? = nil) -> Bool {
-        let won = won.union(birth.map { [$0] } ?? [])
+    func isFull(with id: Int? = nil) -> Bool {
+        let won = won.union(id.map { [$0] } ?? [])
         return order.allSatisfy { won.contains($0) || !playable($0) }
     }
 
@@ -90,31 +90,31 @@ final class Progress {
     }
 
     /// Whether a level can be passed over: with a token, or for free once stuck on it.
-    func canSkip(_ birth: Int) -> Bool { skipped[birth] != nil || won.contains(birth) || tokens > 0 || isStuck(birth) }
+    func canSkip(_ id: Int) -> Bool { skipped[id] != nil || won.contains(id) || tokens > 0 || isStuck(id) }
 
     /// Whether passing over this level takes a token; one already behind never costs a second one.
-    func skipCosts(_ birth: Int) -> Bool { skipped[birth] == nil && !won.contains(birth) && tokens > 0 }
+    func skipCosts(_ id: Int) -> Bool { skipped[id] == nil && !won.contains(id) && tokens > 0 }
 
     @discardableResult
-    func skip(_ birth: Int, isFree: Bool = false) -> Bool {
-        guard isFree || canSkip(birth) else { return false }
-        if skipped[birth] == nil && !won.contains(birth) { save(birth, tokens > 0 && !isFree ? .token : .free) }
+    func skip(_ id: Int, isFree: Bool = false) -> Bool {
+        guard isFree || canSkip(id) else { return false }
+        if skipped[id] == nil && !won.contains(id) { save(id, tokens > 0 && !isFree ? .token : .free) }
         return true
     }
 
     // MARK: Time
 
     /// How long a level has been searched, over all the visits.
-    func searched(_ birth: Int) -> TimeInterval { store.double(forKey: "time.\(birth)") }
+    func searched(_ id: Int) -> TimeInterval { store.double(forKey: "time.\(id)") }
 
-    func search(_ birth: Int, for time: TimeInterval) { store.set(searched(birth) + time, forKey: "time.\(birth)") }
+    func search(_ id: Int, for time: TimeInterval) { store.set(searched(id) + time, forKey: "time.\(id)") }
 
-    func isStuck(_ birth: Int) -> Bool { searched(birth) >= Progress.stuckAfter }
+    func isStuck(_ id: Int) -> Bool { searched(id) >= Progress.stuckAfter }
 
     /// Asked only once per level; the way out stays open afterwards.
-    func shouldAsk(_ birth: Int) -> Bool { isStuck(birth) && !store.bool(forKey: "asked.\(birth)") && !won.contains(birth) }
+    func shouldAsk(_ id: Int) -> Bool { isStuck(id) && !store.bool(forKey: "asked.\(id)") && !won.contains(id) }
 
-    func asked(_ birth: Int) { store.set(true, forKey: "asked.\(birth)") }
+    func asked(_ id: Int) { store.set(true, forKey: "asked.\(id)") }
 
     // MARK: Settings
 
@@ -135,8 +135,8 @@ final class Progress {
         set { store.set(newValue, forKey: "jammed") }
     }
 
-    private func save(_ birth: Int, _ payment: Payment) {
-        write("skipped", skipped.merging([birth: payment]) { $1 }.sorted { $0.key < $1.key }.map { "\($0.key):\($0.value.rawValue)" })
+    private func save(_ id: Int, _ payment: Payment) {
+        write("skipped", skipped.merging([id: payment]) { $1 }.sorted { $0.key < $1.key }.map { "\($0.key):\($0.value.rawValue)" })
     }
 
     private func read(_ key: String) -> [String] { (store.string(forKey: key) ?? "").split(separator: ",").map(String.init) }

@@ -13,9 +13,9 @@ extension SolveTests {
 
     private func popAll() { for index in 0..<19 { press("bubble\(index)"); wait(0.05) } }
 
-    func solveB(_ birth: Int) -> Bool {
+    func solveB(_ id: Int) -> Bool {
         let l = level, W = l.W, H = l.H
-        switch birth {
+        switch id {
         case 49: wait(0.5); write("12 petits chats !"); wait(0.6)
         case 55:
             wait(1.6)

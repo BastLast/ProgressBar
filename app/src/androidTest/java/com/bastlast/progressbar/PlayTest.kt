@@ -15,7 +15,7 @@ import com.bastlast.progressbar.levels.AirplaneMode
 import com.bastlast.progressbar.levels.Falls
 import com.bastlast.progressbar.levels.LEVELS
 import com.bastlast.progressbar.levels.SecretSignals
-import com.bastlast.progressbar.levels.birth
+import com.bastlast.progressbar.levels.id
 import com.bastlast.progressbar.levels.isPlayableOn
 import kotlin.math.PI
 import kotlin.math.abs
@@ -273,7 +273,7 @@ class PlayTest : Player() {
         assertTrue(waitUntil { android.provider.Settings.Global.getInt(context.contentResolver, android.provider.Settings.Global.AIRPLANE_MODE_ON, 0) == if (on) 1 else 0 })
     }
 
-    /** Opens level 30 on a phone in airplane mode or not, and leaves the phone out of it. */
+    /** Opens AirplaneMode on a phone in airplane mode or not, and leaves the phone out of it. */
     private fun fly(startsOn: Boolean, moves: AirplaneMode.() -> Unit) {
         turnAirplaneMode(startsOn)
         try {
@@ -427,17 +427,17 @@ class PlayTest : Player() {
             79, 36, 40, 35, 65, 85, 92, 49, 64, 66, 75, 55, 80, 78, 97, 69, 61, 73, 96, 60,
             72, 88, 48, 83, 67, 84, 89, 51, 94, 77, 76, 86, 98, 82, 71, 95, 93, 87, 99, 100
         )
-        assertEquals(ids, LEVELS.map { it.birth })
+        assertEquals(ids, LEVELS.map { it.id })
     }
 
     @Test fun everyLevelOpens_andTheGameEnds() {
-        LEVELS.filter { it.isPlayableOn(context) }.forEach { open(it.birth) }
+        LEVELS.filter { it.isPlayableOn(context) }.forEach { open(it.id) }
         reach(null)
         assertEquals(TheEnd::class.java, open(Progress.resume(context)).javaClass)
     }
 
     @Test fun theLevelsThatPlayWithTheirNumberHaveTheRightOne() {
-        fun place(birth: Int) = (LEVELS.indexOfFirst { it.birth == birth } + 1).toString()
+        fun place(id: Int) = (LEVELS.indexOfFirst { it.id == id } + 1).toString()
         assertTrue('0' in place(60))
         assertEquals(2, place(52).toSet().size)
         assertEquals("its last digit is what it lacks to reach 100", "95", place(71))
@@ -449,11 +449,11 @@ class PlayTest : Player() {
     /** The window is kept while the screen is made again: another path than a first opening. */
     @Test fun everyLevelCanBeMadeAgain() {
         LEVELS.filter { it.isPlayableOn(context) }.forEach {
-            val level = open(it.birth)
+            val level = open(it.id)
             onScreen { level.recreate() }
             rest(400)
             // A simulated phone may stand as a level asks, and win it by itself
-            assertTrue("$it is made again", shown()!!.javaClass == it || hasWon(it.birth))
+            assertTrue("$it is made again", shown()!!.javaClass == it || hasWon(it.id))
         }
     }
 
@@ -482,18 +482,18 @@ class PlayTest : Player() {
     @Test fun aLevelSlippedInBetweenGivesWayToTheNextNewOne() {
         reach(null)
         val slipped = listOf(LEVELS[19], LEVELS[28])
-        context.openFileOutput("done", 0).use { out -> out.write((LEVELS - slipped.toSet()).joinToString(",") { it.birth.toString() }.toByteArray()) }
+        context.openFileOutput("done", 0).use { out -> out.write((LEVELS - slipped.toSet()).joinToString(",") { it.id.toString() }.toByteArray()) }
         assertEquals(slipped[0], Progress.current(context))
-        Progress.win(context, slipped[0].birth)
+        Progress.win(context, slipped[0].id)
         assertEquals(slipped[1].name, Progress.after(context, slipped[0], isNew = true).component?.className)
         assertEquals("played again, the next in order", LEVELS[20].name, Progress.after(context, slipped[0], isNew = false).component?.className)
-        Progress.win(context, slipped[1].birth)
+        Progress.win(context, slipped[1].id)
         assertEquals(TheEnd::class.java.name, Progress.after(context, slipped[1], isNew = true).component?.className)
     }
 
     @Test fun playingAnOldLevelAgainKeepsTheLaterOnes() {
         reach(LEVELS[20])
-        Progress.win(context, LEVELS[3].birth)
+        Progress.win(context, LEVELS[3].id)
         assertEquals(LEVELS[20], Progress.current(context))
     }
 

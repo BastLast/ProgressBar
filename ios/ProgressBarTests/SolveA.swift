@@ -2,9 +2,9 @@ import XCTest
 @testable import ProgressBar
 
 extension SolveTests {
-    func solveA(_ birth: Int) -> Bool {
+    func solveA(_ id: Int) -> Bool {
         let l = level, W = l.W
-        switch birth {
+        switch id {
         case 39: press("brake"); pullTape(); wait(0.6)
         case 40: for _ in 0..<6 { press("bottom"); wait(0.2) }
         case 45: wait(1); drag([middle("note0"), middle("note6")], in: 0.4); wait(0.1)

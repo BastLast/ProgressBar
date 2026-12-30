@@ -3,7 +3,7 @@ package com.bastlast.progressbar
 import android.content.Context
 import androidx.core.content.edit
 import com.bastlast.progressbar.levels.LEVELS
-import com.bastlast.progressbar.levels.birth
+import com.bastlast.progressbar.levels.id
 import com.bastlast.progressbar.levels.isPlayableOn
 
 /** What the game rewards. More than one step makes a progressive achievement; both are as in store/succes. */
@@ -59,8 +59,8 @@ object Achievements {
     fun earn(context: Context, achievement: Achievement) = context.keep(EARNED, context.all(EARNED) + achievement.name)
 
     /** A level opened again without having been won since the last time had been left. */
-    fun open(context: Context, birth: Int) {
-        val level = birth.toString()
+    fun open(context: Context, id: Int) {
+        val level = id.toString()
         if (level in context.all(OPENED)) {
             context.keep(LEFT, context.all(LEFT) + level)
         }
@@ -76,13 +76,13 @@ object Achievements {
     fun mistake(context: Context) = kept(context).edit { putInt(MISTAKES, kept(context).getInt(MISTAKES, 0) + 1) }
 
     /** To be told before the win is saved, which is how a level won again is known. */
-    fun win(context: Context, birth: Int, look: Look, hinted: Boolean, seconds: Int, now: Long = System.currentTimeMillis()) {
-        val level = birth.toString()
+    fun win(context: Context, id: Int, look: Look, hinted: Boolean, seconds: Int, now: Long = System.currentTimeMillis()) {
+        val level = id.toString()
         val won = Progress.won(context)
-        if (birth in won) {
+        if (id in won) {
             context.keep(REPLAYED, context.all(REPLAYED) + level)
         }
-        if (isFull(context, won + birth)) {
+        if (isFull(context, won + id)) {
             earn(context, Achievement.BRIM)
         }
         context.keep(LOOKS, context.all(LOOKS) + look.name)
@@ -92,22 +92,22 @@ object Achievements {
         if (withoutHint.size >= NO_NET_LEVELS) earn(context, Achievement.NO_NET)
         if (withoutHint.size >= HIGH_WIRE_LEVELS) earn(context, Achievement.HIGH_WIRE)
 
-        val lastWins = lastWins(context).filterValues { now - it in 0..QUICK_MS } + (birth to now)
+        val lastWins = lastWins(context).filterValues { now - it in 0..QUICK_MS } + (id to now)
         context.keep(LAST_WINS, lastWins.map { "${it.key}:${it.value}" }.toSet())
         if (lastWins.size >= QUICK_LEVELS) earn(context, Achievement.QUICK)
 
         if (seconds >= STUBBORN_SECONDS) earn(context, Achievement.STUBBORN)
-        if (level in context.all(LEFT) && birth !in WON_BY_LEAVING) earn(context, Achievement.REMATCH)
+        if (level in context.all(LEFT) && id !in WON_BY_LEAVING) earn(context, Achievement.REMATCH)
         context.keep(OPENED, context.all(OPENED) - level)
         context.keep(LEFT, context.all(LEFT) - level)
     }
 
     /** When each of the last levels won was. */
     private fun lastWins(context: Context): Map<Int, Long> = context.all(LAST_WINS).associate { entry ->
-        entry.split(':').let { (birth, time) -> birth.toInt() to time.toLong() }
+        entry.split(':').let { (id, time) -> id.toInt() to time.toLong() }
     }
 
-    private fun isFull(context: Context, won: Set<Int>) = LEVELS.all { it.birth in won || !it.isPlayableOn(context) }
+    private fun isFull(context: Context, won: Set<Int>) = LEVELS.all { it.id in won || !it.isPlayableOn(context) }
 
     /** How many steps of an achievement are done. */
     fun steps(context: Context, achievement: Achievement): Int = when (achievement) {

@@ -3,6 +3,7 @@
 # checks that the likely mistakes do not win. The debug build has to be installed.
 # Usage: scripts/play-sensors-d.sh [emulator-5554]
 set -u
+# The numbers of the levels are their ids, not those they show
 . "$(dirname "$0")/level.sh"
 PKG=com.bastlast.progressbar
 ADB="${ANDROID_HOME:-$HOME/Library/Android/sdk}/platform-tools/adb -s ${1:-emulator-5554}"

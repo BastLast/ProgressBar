@@ -22,7 +22,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * Plays levels born from 77 to 88 with real touches, and checks that the likely mistake does not win. Places are given
+ * Plays levels of ids 77 to 88 with real touches, and checks that the likely mistake does not win. Places are given
  * from the middle of the bar, in the units of the drawings. 80, 83 and 86 are played by scripts/play-sensors-e.sh.
  */
 @RunWith(AndroidJUnit4::class)
@@ -63,10 +63,10 @@ class LevelsETest : Player() {
         assertTrue(isDone())
     }
 
-    private fun mistake(birth: Int, highest: Int = 0, moves: Activity.() -> Unit) = open(birth).run {
+    private fun mistake(id: Int, highest: Int = 0, moves: Activity.() -> Unit) = open(id).run {
         moves()
         assertTrue("filled ${filled()}", filled() <= highest)
-        assertFalse(hasWon(birth))
+        assertFalse(hasWon(id))
     }
 
     private fun Activity.spot() = onScreen { (this as BlindSearch).spot.let { it.x to it.y } }
@@ -254,8 +254,8 @@ class LevelsETest : Player() {
     }
 
     @Test fun eachCanBeMadeAgain() {
-        for (birth in listOf(77, 78, 79, 80, 82, 83, 84, 86, 87, 88)) {
-            val level = open(birth)
+        for (id in listOf(77, 78, 79, 80, 82, 83, 84, 86, 87, 88)) {
+            val level = open(id)
             instrumentation.runOnMainSync(level::recreate)
             rest(700)
             assertEquals(level.javaClass, shown()?.javaClass)

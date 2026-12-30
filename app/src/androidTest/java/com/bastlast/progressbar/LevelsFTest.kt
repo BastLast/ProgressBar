@@ -35,7 +35,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * Plays the levels born from 89 to 100 with real touches, and checks that the likely mistake does not win. Places
+ * Plays the levels of ids 89 to 100 with real touches, and checks that the likely mistake does not win. Places
  * are given from the middle of the bar, in the units of the drawings. scripts/play-sensors-f.sh plays 89 with the sensors.
  */
 @RunWith(AndroidJUnit4::class)
@@ -60,15 +60,15 @@ class LevelsFTest : Player() {
         while (onScreen { scene.time } < end && !isDestroyed && SystemClock.uptimeMillis() < limit) rest(10)
     }
 
-    private fun start(birth: Int) = open(birth).also { it.live(300) }
+    private fun start(id: Int) = open(id).also { it.live(300) }
 
     /** Won in the time of the drawing, however slow. */
-    private fun win(birth: Int, moves: Activity.() -> Unit) {
-        start(birth).run {
+    private fun win(id: Int, moves: Activity.() -> Unit) {
+        start(id).run {
             moves()
-            if (!hasWon(birth)) live(1_500)
+            if (!hasWon(id)) live(1_500)
         }
-        assertWon(birth)
+        assertWon(id)
     }
 
     /** Without waiting for the screen to be still, as [tap] does: these levels never are. */
@@ -95,11 +95,11 @@ class LevelsFTest : Player() {
         rest(80)
     }
 
-    private fun mistake(birth: Int, highest: Int = 0, moves: Activity.() -> Unit) = start(birth).run {
+    private fun mistake(id: Int, highest: Int = 0, moves: Activity.() -> Unit) = start(id).run {
         moves()
         live(300)
         assertTrue("filled ${filled()}", filled() <= highest)
-        assertFalse(hasWon(birth))
+        assertFalse(hasWon(id))
         assertFalse(isFinishing)
     }
 
@@ -571,7 +571,7 @@ class LevelsFTest : Player() {
     @Test fun grandFinale_onlyPressing() = mistake(100, highest = 10) { repeat(12) { press(on(0f, 118f)) } }
 
     private companion object {
-        /** The shade of the lamp of level 94. */
+        /** The shade of the lamp of GlowInTheDark. */
         const val LAMP_Y = 20f
     }
 }

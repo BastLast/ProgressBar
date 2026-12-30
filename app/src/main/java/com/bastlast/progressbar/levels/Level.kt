@@ -56,8 +56,8 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     private var isNew = false
 
     /** Whether it is played against the clock, as part of a run. */
-    private val inRun by lazy { Run.isPlaying(this, javaClass.birth) }
-    private val patience by lazy { Patience(this, javaClass.birth) }
+    private val inRun by lazy { Run.isPlaying(this, javaClass.id) }
+    private val patience by lazy { Patience(this, javaClass.id) }
     private var moved: SensorEventListener? = null
     private val question: View by lazy { findViewById(R.id.question) }
     private var clues = 0
@@ -116,7 +116,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
             findViewById<TextView>(R.id.sign).setText(sign)
         }
         if (savedInstanceState == null) {
-            Achievements.open(this, javaClass.birth)
+            Achievements.open(this, javaClass.id)
             findViewById<View>(R.id.level).doOnLayout { enter() }
         }
     }
@@ -345,7 +345,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     }
 
     /** Won or passed over already: there is nothing left to pay. */
-    private fun isBehind() = javaClass.birth in Progress.won(this) || javaClass.birth in Progress.skipped(this)
+    private fun isBehind() = javaClass.id in Progress.won(this) || javaClass.id in Progress.skipped(this)
 
     fun skip(view: View) = when {
         won || asking -> Unit
@@ -363,22 +363,22 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
             Tokens.spend(this)
         }
         isNew = true
-        Progress.skip(this, javaClass.birth, payment)
+        Progress.skip(this, javaClass.id, payment)
         leave(Sound.SKIP)
     }
 
     private fun passOverInRun() {
-        Run.leave(this, javaClass.birth, isPassedOver = true)
+        Run.leave(this, javaClass.id, isPassedOver = true)
         leave(Sound.SKIP)
     }
 
     /** What the level needs is missing after all: it gives way to the next one, at no cost. */
     protected fun giveWay() {
         if (inRun) {
-            Run.leave(this, javaClass.birth, isPassedOver = false)
+            Run.leave(this, javaClass.id, isPassedOver = false)
         } else if (!isBehind()) {
             isNew = true
-            Progress.skip(this, javaClass.birth, Payment.FREE)
+            Progress.skip(this, javaClass.id, Payment.FREE)
         }
         openNext()
     }
@@ -408,12 +408,12 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     /** The full bar is the reward of the game: it is given time to be seen, then overflows. */
     private fun win() {
         if (inRun) {
-            Run.leave(this, javaClass.birth, isPassedOver = false)
+            Run.leave(this, javaClass.id, isPassedOver = false)
         }
-        Achievements.win(this, javaClass.birth, look, clues > freeClues, patience.seconds)
-        isNew = javaClass.birth !in Progress.won(this)
-        Progress.win(this, javaClass.birth)
-        if (Tokens.giveBack(this, javaClass.birth)) {
+        Achievements.win(this, javaClass.id, look, clues > freeClues, patience.seconds)
+        isNew = javaClass.id !in Progress.won(this)
+        Progress.win(this, javaClass.id)
+        if (Tokens.giveBack(this, javaClass.id)) {
             after(TOKEN_AFTER_MS) { play(Sound.TOKEN) }
         }
         leave(Sound.WIN)

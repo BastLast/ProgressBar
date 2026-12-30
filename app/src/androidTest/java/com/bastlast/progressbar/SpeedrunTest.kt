@@ -10,7 +10,7 @@ import com.bastlast.progressbar.levels.LEVELS
 import com.bastlast.progressbar.levels.Level
 import com.bastlast.progressbar.levels.OneButton
 import com.bastlast.progressbar.levels.TwoButtons
-import com.bastlast.progressbar.levels.birth
+import com.bastlast.progressbar.levels.id
 import com.bastlast.progressbar.levels.isPlayableOn
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -46,7 +46,7 @@ class SpeedrunTest : Player() {
     private fun startRun(level: Class<out Level>): Activity {
         val screen = open(Intent(context, Speedrun::class.java))
         onScreen { Run.start(context) }
-        kept.edit().putInt("next", level.birth).commit()
+        kept.edit().putInt("next", level.id).commit()
         screen.press(R.id.go_on)
         return waitFor(level)
     }
@@ -121,7 +121,7 @@ class SpeedrunTest : Player() {
         assertFalse(end.shows(R.id.go_on))
         // A slower one does not replace it
         onScreen { Run.start(context) }
-        kept.edit().putInt("next", last.birth).putLong("elapsed", 3_600_000).commit()
+        kept.edit().putInt("next", last.id).putLong("elapsed", 3_600_000).commit()
         end.press(R.id.go_on)
         waitFor(last).passOver()
         rest(1_500)

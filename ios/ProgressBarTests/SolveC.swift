@@ -73,9 +73,9 @@ extension SolveTests {
         XCTAssertTrue(isWon)
     }
 
-    func solveC(_ birth: Int) -> Bool {
+    func solveC(_ id: Int) -> Bool {
         let l = level, W = l.W, H = l.H
-        switch birth {
+        switch id {
         case 66:
             for (x, y, z) in [(0, 0.1, 1), (0.95, 0, 0.2), (0, 1, 0.1), (-1, 0.1, 0), (0.1, -0.9, 0.3), (0, 0.2, -0.95)] as [(Double, Double, Double)] {
                 hold = held(x, y, z)

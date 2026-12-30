@@ -21,7 +21,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * Plays with real touches the levels born from 59 to 76 that are won by touch, and checks that the likely mistake
+ * Plays with real touches the levels of ids 59 to 76 that are won by touch, and checks that the likely mistake
  * does not win. Places are given from the middle of the bar, in the units of the drawings. 66 and 74 are played by
  * scripts/play-sensors-d.sh.
  */
@@ -60,10 +60,10 @@ class LevelsDTest : Player() {
         rest(50)
     }
 
-    private fun mistake(birth: Int, highest: Int = 0, moves: Activity.() -> Unit) = open(birth).run {
+    private fun mistake(id: Int, highest: Int = 0, moves: Activity.() -> Unit) = open(id).run {
         moves()
         assertTrue("filled ${filled()}", filled() <= highest)
-        assertFalse(hasWon(birth))
+        assertFalse(hasWon(id))
     }
 
     /** From behind each marble, on the line from the gate through it. */
@@ -235,11 +235,11 @@ class LevelsDTest : Player() {
 
     /** The window is kept while the screen is made again: another path than a first opening. */
     @Test fun eachCanBeMadeAgain() {
-        for (birth in listOf(59, 64, 66, 67, 68, 70, 73, 74, 75, 76)) {
-            val level = open(birth)
+        for (id in listOf(59, 64, 66, 67, 68, 70, 73, 74, 75, 76)) {
+            val level = open(id)
             onScreen { level.recreate() }
             rest(600)
-            assertEquals("level $birth is made again", level.javaClass, shown()?.javaClass)
+            assertEquals("level $id is made again", level.javaClass, shown()?.javaClass)
         }
     }
 }

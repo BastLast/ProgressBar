@@ -2,6 +2,7 @@
 # Plays the levels that need the sensors or the plug, on a running emulator whose image allows `adb root`.
 # Usage: scripts/play-sensors.sh [emulator-5554]
 set -u
+# The numbers of the levels are their ids, not those they show
 . "$(dirname "$0")/level.sh"
 PKG=com.bastlast.progressbar
 ADB="${ANDROID_HOME:-$HOME/Library/Android/sdk}/platform-tools/adb -s ${1:-emulator-5554}"

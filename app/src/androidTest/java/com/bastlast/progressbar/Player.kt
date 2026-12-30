@@ -13,7 +13,7 @@ import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
 import androidx.test.runner.lifecycle.Stage
 import com.bastlast.progressbar.levels.LEVELS
 import com.bastlast.progressbar.levels.Level
-import com.bastlast.progressbar.levels.birth
+import com.bastlast.progressbar.levels.id
 import org.junit.Assert.assertTrue
 
 /** What a player does, with real touches. */
@@ -21,16 +21,16 @@ abstract class Player {
     protected val instrumentation = InstrumentationRegistry.getInstrumentation()
     protected val context = instrumentation.targetContext
 
-    /** Opens a level by the number it was born with, as a player who has won all those before it. */
-    protected fun open(birth: Int): Activity {
-        val level = LEVELS.first { it.birth == birth }
+    /** Opens a level by its id, which is not the number it shows, as a player who has won all those before it. */
+    protected fun open(id: Int): Activity {
+        val level = LEVELS.first { it.id == id }
         reach(level)
         return open(Intent(context, level))
     }
 
     protected fun reach(level: Class<out Level>?) {
         listOf("save", "skipped").forEach(context::deleteFile)
-        val won = LEVELS.takeWhile { it != level }.joinToString(",") { it.birth.toString() }
+        val won = LEVELS.takeWhile { it != level }.joinToString(",") { it.id.toString() }
         // Nothing covers the game: the offer to keep the achievements is behind
         context.getSharedPreferences("achievements", 0).edit().putBoolean("offered", true).commit()
         context.openFileOutput("done", 0).use { it.write(won.toByteArray()) }
@@ -140,10 +140,10 @@ abstract class Player {
         if (toTheRight) swipe(left, right) else swipe(right, left)
     }
 
-    protected fun hasWon(birth: Int) = birth in Progress.won(context)
+    protected fun hasWon(id: Int) = id in Progress.won(context)
 
-    protected fun assertWon(birth: Int) {
-        assertTrue("level $birth is won", waitUntil { hasWon(birth) })
+    protected fun assertWon(id: Int) {
+        assertTrue("level $id is won", waitUntil { hasWon(id) })
     }
 
     protected fun play(level: Int, moves: Activity.() -> Unit) {

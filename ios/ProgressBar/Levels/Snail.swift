@@ -1,6 +1,6 @@
 import UIKit
 
-/// The snail of the 57, drawn as on Android: its body in the ink, its shell in the colour of the bar.
+/// The snail of SlowSnail, drawn as on Android: its body in the ink, its shell in the colour of the bar.
 /// The finger takes it by the whole view; its foot lies on the bar, which crosses the view at `line`.
 final class Snail: Grip {
     static let line: CGFloat = 105

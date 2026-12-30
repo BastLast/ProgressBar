@@ -23,7 +23,7 @@
     <string name="rules">Isi bilahnya untuk lanjut ke level berikutnya. Cara mengisinya selalu berbeda: temukan caranya, dengan jari atau dengan ponsel.\n\nBuntu? Nanti “?” akan muncul.</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 
-    <!-- One per level, in their order -->
+    <!-- One per level, by its id in Levels.kt, from 1 to 36: not by the number it shows -->
     <string-array name="hints">
         <item>Tombolnya, itu saja.</item>
         <item>Jangan tombol yang sama dua kali berturut-turut.</item>
@@ -51,7 +51,7 @@
         <item>Butuh dua tangan.</item>
         <item>Letakkan di meja dan putar satu putaran penuh.</item>
         <item>Perhatikan, lalu ulangi.</item>
-        <item /> <!-- The 27th has two, in hints.xml -->
+        <item /> <!-- Id 27 has two, in hints.xml -->
         <item>Letakkan benar-benar datar.</item>
         <item>Biarkan dia tidur sebentar: matikan layar.</item>
         <item />

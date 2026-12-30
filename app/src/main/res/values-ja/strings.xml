@@ -23,7 +23,7 @@
     <string name="rules">バーを満タンにすると次のレベルに進みます。ため方は毎回ちがいます。指やスマホを使って見つけてください。\n\n行き詰まったら、そのうち「？」が現れます。</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 
-    <!-- One per level, in their order -->
+    <!-- One per level, by its id in Levels.kt, from 1 to 36: not by the number it shows -->
     <string-array name="hints">
         <item>ボタンを押すだけ。</item>
         <item>同じボタンを続けて押さないで。</item>
@@ -51,7 +51,7 @@
         <item>両手が必要です。</item>
         <item>机に置いて、ぐるりと1回転。</item>
         <item>よく見て、まねして。</item>
-        <item /> <!-- The 27th has two, in hints.xml -->
+        <item /> <!-- Id 27 has two, in hints.xml -->
         <item>完全に水平に置いて。</item>
         <item>少し眠らせて。画面を消してみよう。</item>
         <item />

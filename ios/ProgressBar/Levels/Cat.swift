@@ -1,6 +1,6 @@
 import UIKit
 
-/// The cat of the 97, drawn as on Android: in the ink of the look, each of its parts edged with the ground.
+/// The cat of SleepingCat, drawn as on Android: in the ink of the look, each of its parts edged with the ground.
 /// Its origin is where its paws are, a third of the way up from the bottom of the view.
 final class Cat: UIView {
     private let paint: Paint

@@ -9,7 +9,7 @@ import android.widget.ProgressBar
 import androidx.core.view.children
 import androidx.core.view.isVisible
 import com.bastlast.progressbar.levels.LEVELS
-import com.bastlast.progressbar.levels.birth
+import com.bastlast.progressbar.levels.id
 import com.bastlast.progressbar.levels.isPlayableOn
 
 class MainActivity : Screen(R.layout.activity_main) {
@@ -35,7 +35,7 @@ class MainActivity : Screen(R.layout.activity_main) {
         dimTheChoice()
         val bar = findViewById<ProgressBar>(R.id.game)
         val playable = LEVELS.filter { it.isPlayableOn(this) }
-        val won = Progress.won(this).let { won -> playable.count { it.birth in won } }
+        val won = Progress.won(this).let { won -> playable.count { it.id in won } }
         ObjectAnimator.ofInt(bar, "progress", 0, bar.max * won / playable.size).setDuration(FILLING_MS).start()
     }
 

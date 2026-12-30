@@ -7,15 +7,15 @@ import android.view.View
 import android.widget.EditText
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.levels.Level
+import kotlin.math.min
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import kotlin.math.min
 
 /**
- * Plays ten of the levels born from 39 to 57 with real touches, and checks that the likely mistake does not win.
+ * Plays ten of the levels of ids 39 to 57 with real touches, and checks that the likely mistake does not win.
  * Places are given from the middle of the bar, in the units of the drawings.
  */
 @RunWith(AndroidJUnit4::class)
@@ -56,10 +56,10 @@ class LevelsCTest : Player() {
         rest(50)
     }
 
-    private fun mistake(birth: Int, highest: Int = 0, moves: Activity.() -> Unit) = open(birth).run {
+    private fun mistake(id: Int, highest: Int = 0, moves: Activity.() -> Unit) = open(id).run {
         moves()
         assertTrue("filled ${filled()}", filled() <= highest)
-        assertFalse(hasWon(birth))
+        assertFalse(hasWon(id))
     }
 
     private fun Activity.pullTape() = drag(100 - reach to 5f, reach + 10 to 5f)
@@ -281,18 +281,18 @@ class LevelsCTest : Player() {
 
     /** Painted again in the middle of the game, a level starts again and can still be won. */
     @Test fun paintedAgain() {
-        for (birth in listOf(39, 40, 45, 47, 48, 51, 55, 56, 57)) {
-            val level = open(birth)
+        for (id in listOf(39, 40, 45, 47, 48, 51, 55, 56, 57)) {
+            val level = open(id)
             level.drag(-200f to 40f, 200f to 40f)
             onScreen { level.recreate() }
             rest(700)
             assertEquals(level.javaClass, shown()?.javaClass)
-            assertFalse(hasWon(birth))
+            assertFalse(hasWon(id))
         }
     }
 
     private companion object {
-        /** Falling into the level 55 takes longer on a slow emulator. */
+        /** Falling into the level of StepBack takes longer on a slow emulator. */
         const val FALL_MS = 3_000L
     }
 }

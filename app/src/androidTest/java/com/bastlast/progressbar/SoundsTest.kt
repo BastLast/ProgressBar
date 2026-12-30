@@ -48,7 +48,7 @@ class SoundsTest : Player() {
         assertTrue(what, isTrue())
     }
 
-    private fun openQuietly(birth: Int) = open(birth).also { heard.clear() }
+    private fun openQuietly(id: Int) = open(id).also { heard.clear() }
 
     @Test
     fun everyFileLoads() {

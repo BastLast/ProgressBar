@@ -3,7 +3,7 @@ import UIKit
 
 /// What the tests and the screenshots ask of the game, by launch arguments. None of it is in the App Store.
 ///
-///     -birth 62           opens the level born with this number
+///     -id 62           opens the level of this id, which is not the number it shows
 ///     -look full          paints the game with this look
 ///     -clean YES          forgets every save
 ///     -unlocked YES       every level won
@@ -38,8 +38,8 @@ enum Debug {
             game.show(self.screen(screen, game))
             return true
         }
-        guard options.integer(forKey: "birth") > 0 else { return false }
-        game.play(options.integer(forKey: "birth"))
+        guard options.integer(forKey: "id") > 0 else { return false }
+        game.play(options.integer(forKey: "id"))
         for _ in 0..<options.integer(forKey: "clues") { askForClue(game) }
         return true
     }
@@ -72,11 +72,11 @@ enum Debug {
             for name in ["menu", "levels", "about", "settings", "end", "speedrun"] where only.isEmpty {
                 scenes.append(("\(look.rawValue)-\(name)", { game.progress.look = look; game.show(screen(name, game)) }))
             }
-            for (index, birth) in Levels.order.enumerated() where only.isEmpty || only.contains(birth) {
-                scenes.append((String(format: "%@-%02d-%d", look.rawValue, index + 1, birth), {
+            for (index, id) in Levels.order.enumerated() where only.isEmpty || only.contains(id) {
+                scenes.append((String(format: "%@-%02d-%d", look.rawValue, index + 1, id), {
                     game.progress.look = look
-                    game.play(birth)
-                    for _ in 0..<min(clues, Levels.hints(birth)) { askForClue(game) }
+                    game.play(id)
+                    for _ in 0..<min(clues, Levels.hints(id)) { askForClue(game) }
                 }))
             }
         }

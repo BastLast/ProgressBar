@@ -7,7 +7,7 @@ import android.widget.ScrollView
 import android.widget.TextView
 import androidx.core.view.doOnLayout
 import com.bastlast.progressbar.levels.LEVELS
-import com.bastlast.progressbar.levels.birth
+import com.bastlast.progressbar.levels.id
 
 /** Every level, to play one again; those passed over are paler, those not reached yet dim. */
 class LevelChoice : Screen(R.layout.activity_level_choice) {
@@ -36,7 +36,7 @@ class LevelChoice : Screen(R.layout.activity_level_choice) {
                 isEnabled = Progress.isOpen(this@LevelChoice, screen)
                 alpha = when {
                     !isEnabled -> 0.25f
-                    screen.birth in skipped -> 0.6f
+                    screen.id in skipped -> 0.6f
                     else -> 1f
                 }
                 setOnClickListener { startActivity(Intent(this@LevelChoice, screen)) }

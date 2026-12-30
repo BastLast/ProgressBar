@@ -310,16 +310,16 @@ final class Game: UIViewController {
         show(Menu(self))
     }
 
-    /// A level by the number it was born with, or the end when there is none left.
-    func play(_ birth: Int?, from colour: UIColor? = nil) {
-        guard let birth, let type = Levels.type(birth) else { show(TheEnd(self)); return }
-        show(type.init(self, birth: birth, from: colour))
+    /// A level by its id, or the end when there is none left.
+    func play(_ id: Int?, from colour: UIColor? = nil) {
+        guard let id, let type = Levels.type(id) else { show(TheEnd(self)); return }
+        show(type.init(self, id: id, from: colour))
     }
 
     /// The next level of the run, or the time made once there is none left.
     func playRun(from colour: UIColor? = nil) {
-        guard let birth = run.goOn() else { show(Speedrun(self, isOver: true)); return }
-        play(birth, from: colour)
+        guard let id = run.goOn() else { show(Speedrun(self, isOver: true)); return }
+        play(id, from: colour)
     }
 
     override func viewDidLayoutSubviews() {

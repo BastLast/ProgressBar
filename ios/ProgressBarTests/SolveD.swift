@@ -28,9 +28,9 @@ extension SolveTests {
         drag([at(level.W * from, tubeY), at(level.W * to, tubeY)], in: 0.8, up: up)
     }
 
-    func solveD(_ birth: Int) -> Bool {
+    func solveD(_ id: Int) -> Bool {
         let l = level, W = l.W, H = l.H
-        switch birth {
+        switch id {
         case 78: zip([0.6, 0.35, 0.95, 0.68, 1.05])
         case 82:
             pullRoad(2)
@@ -100,7 +100,7 @@ extension SolveTests {
         XCTAssertGreaterThan(seen, 0.9)
     }
 
-    /// What the bar and the glasses of level 96 say they hold.
+    /// What the bar and the glasses of PouringGlasses say they hold.
     private var holdings: [String?] { ["tank", "glass5", "glass3"].map { find($0).accessibilityValue } }
 
     func testAfterAnOverflowTheGlassesCanStillBeWon() {

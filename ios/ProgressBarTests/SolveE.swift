@@ -2,9 +2,9 @@ import XCTest
 @testable import ProgressBar
 
 extension SolveTests {
-    func solveE(_ birth: Int) -> Bool {
+    func solveE(_ id: Int) -> Bool {
         let l = level, W = l.W, H = l.H
-        switch birth {
+        switch id {
         case 83: wait(1); game.pressedOnIcon(); XCTAssertTrue(level === l); wait(1)
         case 99:
             wait(6)

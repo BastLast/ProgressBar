@@ -23,7 +23,7 @@
     <string name="rules">Riempi la barra per passare al livello successivo. Si riempie ogni volta in modo diverso: scopri come, con le dita o con il telefono.\n\nBloccato? Prima o poi appare un «?».</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 
-    <!-- One per level, in their order -->
+    <!-- One per level, by its id in Levels.kt, from 1 to 36: not by the number it shows -->
     <string-array name="hints">
         <item>Il pulsante, semplicemente.</item>
         <item>Mai lo stesso due volte di fila.</item>
@@ -51,7 +51,7 @@
         <item>Servono due mani.</item>
         <item>Appoggialo sul tavolo e fagli fare un giro completo.</item>
         <item>Guarda, poi ripeti.</item>
-        <item /> <!-- The 27th has two, in hints.xml -->
+        <item /> <!-- Id 27 has two, in hints.xml -->
         <item>Mettilo perfettamente in piano.</item>
         <item>Lascialo dormire un po’: spegni lo schermo.</item>
         <item />

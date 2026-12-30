@@ -27,7 +27,7 @@ xcodebuild test -project ios/ProgressBar.xcodeproj -scheme ProgressBar -destinat
 - `Level` : la barre, les indices, « Passer », la question avant chaque indice (au bout de 90 secondes), « Hé, ça coince ? ». Un niveau remplit `build()` et `tick()`.
 - `Paint` : ne jamais écrire une couleur en dur, prendre celles du style.
 - `Sensors` : tout ce que le jeu sent de l'appareil.
-- `Progress` : la sauvegarde, par numéro de naissance. Le compte des jetons se déduit : 1, plus 1 avec le code, moins ceux qui sont prêtés.
+- `Progress` : la sauvegarde, par identifiant de niveau (`id`), qui n’est pas le numéro affiché. Le compte des jetons se déduit : 1, plus 1 avec le code, moins ceux qui sont prêtés.
 
 ## Fenêtres et orientation
 
@@ -60,9 +60,9 @@ Les fichiers de `Resources/Sounds` sont une copie de ceux de `sound/`, dont le R
 
 ## Les niveaux, comparés à Android
 
-Même ordre et mêmes numéros de naissance que `LEVELS`, sauf deux niveaux remplacés et deux qui échangent leurs places. Qui avait fini les 60 premiers n’a rien perdu : « Jouer » mène au premier niveau pas encore gagné, donc aux nouveaux, dans l’ordre.
+Même ordre et mêmes identifiants que `Levels.kt`, sauf deux niveaux remplacés et deux qui échangent leurs places. Qui avait fini les 60 premiers n’a rien perdu : « Jouer » mène au premier niveau pas encore gagné, donc aux nouveaux, dans l’ordre.
 
-| Place | Naissance | Sur iPhone |
+| Place affichée | Identifiant | Sur iPhone |
 |---|---|---|
 | 46 | 30 Décollage | **remplacé par le 102, La palissade** : rien ne permet de lire le mode avion |
 | 76 | 69 La lampe | **remplacé par le 101, Les billes en miroir** : lire la lampe passe par l'appareil photo, donc par une autorisation |

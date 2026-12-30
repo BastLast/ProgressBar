@@ -17,10 +17,10 @@ final class Run {
 
     var isUnlocked: Bool { progress.current == nil }
 
-    /// The level a run left halfway goes on with, by the number it was born with; nil when none is under way.
+    /// The level a run left halfway goes on with, by its id; nil when none is under way.
     var next: Int? {
-        let birth = store.integer(forKey: "run.next")
-        return progress.possible.contains(birth) ? birth : nil
+        let id = store.integer(forKey: "run.next")
+        return progress.possible.contains(id) ? id : nil
     }
 
     /// Whether the levels shown are those of the run, and not one chosen from the list meanwhile.
@@ -53,14 +53,14 @@ final class Run {
     /// Back in the menu: the levels opened from there are not part of the run.
     func putAside() { isOn = false }
 
-    func isPlaying(_ birth: Int) -> Bool { isOn && next == birth }
+    func isPlaying(_ id: Int) -> Bool { isOn && next == id }
 
     func tick(_ dt: TimeInterval) { elapsed += dt }
     func save() { store.set(elapsed, forKey: "run.elapsed") }
 
     /// The level is behind: `next` is the one that follows, or nil at the end of the run, whose record is then kept.
-    func leave(_ birth: Int, isPassedOver: Bool) {
-        let levels = progress.possible, place = levels.firstIndex(of: birth) ?? levels.count
+    func leave(_ id: Int, isPassedOver: Bool) {
+        let levels = progress.possible, place = levels.firstIndex(of: id) ?? levels.count
         store.set(place + 1 < levels.count ? levels[place + 1] : 0, forKey: "run.next")
         if isPassedOver {
             passed += 1

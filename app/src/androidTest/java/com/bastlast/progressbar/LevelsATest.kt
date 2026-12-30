@@ -7,20 +7,20 @@ import android.view.View
 import android.widget.TextView
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.levels.LEVELS
-import com.bastlast.progressbar.levels.birth
+import com.bastlast.progressbar.levels.id
+import java.util.Calendar
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.util.Calendar
-import kotlin.math.PI
-import kotlin.math.cos
-import kotlin.math.sin
 
 /**
- * Plays the levels 37 to 58 won by touch, after the most likely mistake of each. Those played with sensors
+ * Plays the levels of ids 37 to 58 won by touch, after the most likely mistake of each. Those played with sensors
  * (38, 46, 50, 54) are played by scripts/play-sensors-a.sh.
  */
 @RunWith(AndroidJUnit4::class)
@@ -38,9 +38,9 @@ class LevelsATest : Player() {
 
     private val Activity.dp get() = resources.displayMetrics.density
 
-    private fun Activity.assertNotWonYet(birth: Int) {
+    private fun Activity.assertNotWonYet(id: Int) {
         rest(700)
-        assertTrue("this mistake must not win level $birth", !hasWon(birth) && !isFinishing)
+        assertTrue("this mistake must not win level $id", !hasWon(id) && !isFinishing)
     }
 
     @Test fun missingPiece() = play(37) {
@@ -139,7 +139,7 @@ class LevelsATest : Player() {
     }
 
     @Test fun numberPadlock() {
-        val code = (LEVELS.indexOfFirst { it.birth == 52 } + 1).toString()
+        val code = (LEVELS.indexOfFirst { it.id == 52 } + 1).toString()
         play(52) {
             tap(at(R.id.digit1))
             assertNotWonYet(52)
@@ -171,7 +171,7 @@ class LevelsATest : Player() {
 
     /** The shackle was held once: it still opens. */
     @Test fun numberPadlock_afterAWrongCode() {
-        val code = (LEVELS.indexOfFirst { it.birth == 52 } + 1).toString()
+        val code = (LEVELS.indexOfFirst { it.id == 52 } + 1).toString()
         play(52) {
             tap(at(R.id.digit1))
             rest(2_200)

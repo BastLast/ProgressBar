@@ -8,7 +8,7 @@ import android.view.ViewGroup
 import android.widget.TextView
 import com.bastlast.progressbar.levels.LEVELS
 import com.bastlast.progressbar.levels.Level
-import com.bastlast.progressbar.levels.birth
+import com.bastlast.progressbar.levels.id
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -27,7 +27,7 @@ class AchievementListTest : Player() {
 
     @After fun leaveTheLookAlone() = Look.choose(context, Look.entries.first())
 
-    private fun win(count: Int) = LEVELS.take(count).forEach { Progress.win(context, it.birth) }
+    private fun win(count: Int) = LEVELS.take(count).forEach { Progress.win(context, it.id) }
 
     private fun tellAll() = Achievement.entries.filter { Trophies.isEarned(context, it) }.forEach { Trophies.tell(context, it) }
 
@@ -86,7 +86,7 @@ class AchievementListTest : Player() {
     @Test fun theBannerNeverHidesTheBarOfALevel() {
         val seen = mutableListOf<String>()
         for (level in LEVELS.filterIndexed { index, _ -> index % 4 == 0 }) {
-            val screen = open(level.birth)
+            val screen = open(level.id)
             context.getSharedPreferences("achievements", 0).edit().clear().commit()
             Achievements.earn(context, Achievement.HIGH_WIRE)
             Achievement.entries.filter { it != Achievement.HIGH_WIRE }.forEach { Trophies.tell(context, it) }
