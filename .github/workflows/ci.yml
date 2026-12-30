@@ -41,6 +41,7 @@ jobs:
         run: |
           python3 -m compileall -q scripts ios/scripts store
           shellcheck --severity=error scripts/*.sh ios/scripts/*.sh
+          node --test ios/scripts/*.test.mjs
 
   android:
     name: Android build

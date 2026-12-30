@@ -85,7 +85,9 @@ Every push runs all of it on GitHub ([CI](.github/workflows/ci.yml)): the 234 te
 | New | Goes to | Tag |
 |---|---|---|
 | Android version | Google Play, for everyone | `v2.4.0` |
-| iPhone version or build | TestFlight; the App Store is then up to App Store Connect | `ios-v2.4.0-12` |
+| iPhone version or build | TestFlight, then the App Store after a second approval | `ios-v2.4.0-12` |
+
+On iPhone, try the build on TestFlight before the second approval: it sends the build to Apple for review, with the texts of `store/appstore`. Leave it out for a build that is only for the testers. Once Apple says yes, release the version by hand in App Store Connect. If Apple refuses it, or is still busy with another version, settle that there and run the job “App Store” again. New pictures, a new name or subtitle are changed there too.
 
 No tag is made by hand. A push without a new version sends nothing. Started by hand, the workflow builds, signs and asks both stores whether they would let it in, without sending.
 

@@ -115,6 +115,8 @@ jobs:
     timeout-minutes: 45
     concurrency: release-iphone
     environment: app-store
+    outputs:
+      sent: ${{ steps.publish.outputs.sent }}
     permissions:
       contents: write
     env:
@@ -151,10 +153,12 @@ jobs:
           xcrun altool "$how" -f "$RUNNER_TEMP/release/ProgressBar.ipa" -t ios --apiKey "$KEY_ID" --apiIssuer "$ISSUER" 2>&1 | tee "$RUNNER_TEMP/apple.txt" ||
             { [ "$SENT" = false ] && grep -qiE "already been (used|uploaded)|bundle version must be higher" "$RUNNER_TEMP/apple.txt"; }
       - name: Publish on GitHub
+        id: publish
         if: env.SENT == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          echo "sent=true" >> "$GITHUB_OUTPUT"
           { python3 scripts/release.py notes "$TAG"; echo; echo "On TestFlight. The App Store follows once Apple has reviewed it."; } > "$RUNNER_TEMP/notes.md"
           gh release create "$TAG" --target "$SHA" --prerelease --title "ProgressBar for iPhone ${TAG#ios-v}" --notes-file "$RUNNER_TEMP/notes.md"
       # Last, since Apple takes its time: the build is sent and tagged whatever happens here
@@ -168,4 +172,28 @@ jobs:
             python3 scripts/release.py notes "$TAG" | node ios/scripts/testflight.mjs tell "${TAG##*-}"
           else
             node ios/scripts/testflight.mjs hello
+            node ios/scripts/appstore.mjs look "$(python3 scripts/release.py iphone)"
           fi
+
+  # Not every build of TestFlight is for the players: this one waits for a go-ahead of its own, once tried.
+  # When it fails, because Apple is busy with another version for instance, it can be run again alone.
+  app-store:
+    name: App Store
+    needs: [plan, iphone]
+    # Whatever the testers were told: the build is with Apple
+    if: ${{ !cancelled() && needs.iphone.outputs.sent == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: app-store
+    env:
+      TAG: ${{ needs.plan.outputs.iphone }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.SHA }}
+      - name: Ask Apple to review it
+        env:
+          KEY: ${{ secrets.APP_STORE_KEY }}
+          KEY_ID: ${{ secrets.APP_STORE_KEY_ID }}
+          ISSUER: ${{ secrets.APP_STORE_ISSUER }}
+        run: node ios/scripts/appstore.mjs submit "$TAG" | tee -a "$GITHUB_STEP_SUMMARY"

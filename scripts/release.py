@@ -3,6 +3,7 @@
 
   scripts/release.py check              the versions in the code are ready to be sent
   scripts/release.py plan               the tags of what is to be sent, one line per store: those that do not exist yet
+  scripts/release.py iphone             the tag of the iPhone version in the code, sent or not
   scripts/release.py notes v2.4.0       what CHANGELOG.md says of it (ios-v2.4.0-12 for the iPhone)
 """
 import pathlib, re, subprocess, sys
@@ -48,10 +49,11 @@ def tags():
 
 
 def stale(tag):
-    """The languages whose news for Google Play are still, word for word, those of this tag."""
+    """The news, for either store, that are still, word for word, those of this tag."""
     def then(file):
         return subprocess.run(["git", "show", f"{tag}:{file.relative_to(ROOT)}"], cwd=ROOT, capture_output=True, text=True).stdout
-    return [file.parent.name for file in sorted(PLAY.glob("*/nouveautes.txt")) if file.read_text().strip() == then(file).strip()]
+    news = sorted(PLAY.glob("*/nouveautes.txt")) + sorted(PLAY.glob("appstore/*/whatsnew.txt"))
+    return [str(file.relative_to(PLAY)) for file in news if file.read_text().strip() == then(file).strip()]
 
 
 def number(name):
@@ -73,7 +75,7 @@ def check():
     if last and number(name) > last:
         before = "v" + ".".join(map(str, last))
         if old := stale(before):
-            fail(f"store/*/nouveautes.txt still tells the news of {before}: {', '.join(old)}")
+            fail(f"these files of store/ still tell the news of {before}: {', '.join(old)}")
     print(f"{name}: Android build {code}, iPhone build {build}")
 
 
@@ -92,6 +94,8 @@ if __name__ == "__main__":
         check()
     elif order == "plan" and not tag:
         plan()
+    elif order == "iphone" and not tag:
+        print("ios-v{}-{}".format(*iphone()))
     elif order == "notes" and len(tag) == 1:
         print(notes(title(tag[0])))
     else:
