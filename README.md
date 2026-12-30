@@ -77,7 +77,7 @@ Every push runs all of it on GitHub ([CI](.github/workflows/ci.yml)): the 231 te
 ## Release
 
 1. The version: `versionCode` and `versionName` in `app/build.gradle`, or `CURRENT_PROJECT_VERSION` in the Xcode project.
-2. What is new: `CHANGELOG.md`, and `store/*/nouveautes.txt` for Google Play. `python3 scripts/release.py check` tells what is missing.
+2. What is new: `CHANGELOG.md`, which TestFlight and GitHub show, and `store/*/nouveautes.txt` for Google Play. `python3 scripts/release.py check` tells what is missing.
 3. Merge into `master`. Once the CI is green, the version that has no tag yet waits for an approval on GitHub, then goes to its store, and gets its tag and [its release](https://github.com/BastLast/ProgressBar/releases) ([how](.github/workflows/release.yml)).
 
 | New | Goes to | Tag |

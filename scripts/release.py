@@ -46,6 +46,13 @@ def tags():
     return set(subprocess.run(["git", "tag", "--list"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split())
 
 
+def stale(tag):
+    """The languages whose news for Google Play are still, word for word, those of this tag."""
+    def then(file):
+        return subprocess.run(["git", "show", f"{tag}:{file.relative_to(ROOT)}"], cwd=ROOT, capture_output=True, text=True).stdout
+    return [file.parent.name for file in sorted(PLAY.glob("*/nouveautes.txt")) if file.read_text().strip() == then(file).strip()]
+
+
 def number(name):
     return tuple(map(int, name.split(".")))
 
@@ -60,6 +67,10 @@ def check():
     last = max((number(tag[1:]) for tag in tags() if re.fullmatch(r"v[\d.]+", tag)), default=())
     if number(name) < last:
         fail(f"{name} is older than the last tag")
+    if last and number(name) > last:
+        before = "v" + ".".join(map(str, last))
+        if old := stale(before):
+            fail(f"store/*/nouveautes.txt still tells the news of {before}: {', '.join(old)}")
     print(f"Android {name} ({code}), iPhone {phone} ({build})")
 
 
@@ -72,8 +83,13 @@ def plan():
 
 
 if __name__ == "__main__":
-    match sys.argv[1:]:
-        case ["check"]: check()
-        case ["plan"]: plan()
-        case ["notes", tag]: print(notes(title(tag)))
-        case _: sys.exit(__doc__)
+    # No `match` here: the Python of a Mac may be too old for it
+    order, *tag = sys.argv[1:] or [""]
+    if order == "check" and not tag:
+        check()
+    elif order == "plan" and not tag:
+        plan()
+    elif order == "notes" and len(tag) == 1:
+        print(notes(title(tag[0])))
+    else:
+        sys.exit(__doc__)

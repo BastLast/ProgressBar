@@ -157,3 +157,15 @@ jobs:
         run: |
           { python3 scripts/release.py notes "$TAG"; echo; echo "On TestFlight. The App Store follows once Apple has reviewed it."; } > "$RUNNER_TEMP/notes.md"
           gh release create "$TAG" --target "$SHA" --prerelease --title "ProgressBar for iPhone ${TAG#ios-v}" --notes-file "$RUNNER_TEMP/notes.md"
+      # Last, since Apple takes its time: the build is sent and tagged whatever happens here
+      - name: ${{ github.event_name == 'workflow_run' && 'Tell the testers what is new' || 'App Store Connect lets it in' }}
+        env:
+          KEY: ${{ secrets.APP_STORE_KEY }}
+          KEY_ID: ${{ secrets.APP_STORE_KEY_ID }}
+          ISSUER: ${{ secrets.APP_STORE_ISSUER }}
+        run: |
+          if [ "$SENT" = true ]; then
+            python3 scripts/release.py notes "$TAG" | node ios/scripts/testflight.mjs tell "${TAG##*-}"
+          else
+            node ios/scripts/testflight.mjs hello
+          fi
