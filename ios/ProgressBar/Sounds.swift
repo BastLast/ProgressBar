@@ -53,6 +53,10 @@ final class Sounds {
     /// Enough for what follows closely; the oldest gives way.
     private var voices: [(player: AVAudioPlayerNode, pitch: AVAudioUnitVarispeed)] = []
     private var turn = 0
+    /// Apart from the voices, for no other noise to take its place.
+    private let looped = AVAudioPlayerNode()
+    private(set) var isLooping = false
+    private var loopToldAt: CFTimeInterval = 0
     private var buffers: [String: AVAudioPCMBuffer?] = [:]
     private var lastPlayed: [String: CFTimeInterval] = [:]
 
@@ -83,7 +87,38 @@ final class Sounds {
         play(file: name.rawValue, volume, degree, every: name == .step ? 0.09 : 0.04)
     }
 
-    func play(_ noise: Noise, share: Float = 1, degree: Int = 0) { play(file: noise.rawValue, noise.volume * share, degree, every: noise == .purr || noise == .ring ? 0.28 : 0.09) }
+    func play(_ noise: Noise, share: Float = 1, degree: Int = 0) { play(file: noise.rawValue, noise.volume * share, degree, every: noise == .ring ? 0.28 : 0.09) }
+
+    /// Keeps a noise going round, at a share of its volume: to be told again at each frame, and 0 stops it. Told
+    /// nothing more, as when the level is left or frozen, it falls silent by itself.
+    func loop(_ noise: Noise, share: Float) {
+        guard isOn, share > 0 else { endLoop(); return }
+        loopToldAt = CACurrentMediaTime()
+        if isLooping { looped.volume = noise.volume * share; return }
+        #if DEBUG
+        onPlay?(noise.rawValue)
+        #endif
+        isLooping = true
+        if UIApplication.shared.applicationState == .active, let buffer = buffer(noise.rawValue), start() {
+            looped.volume = noise.volume * share
+            looped.scheduleBuffer(buffer, at: nil, options: .loops)
+            looped.play()
+        }
+        watchLoop()
+    }
+
+    private func watchLoop() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { [weak self] in
+            guard let self, self.isLooping else { return }
+            if CACurrentMediaTime() - self.loopToldAt > 0.15 { self.endLoop() } else { self.watchLoop() }
+        }
+    }
+
+    private func endLoop() {
+        guard isLooping else { return }
+        isLooping = false
+        if looped.engine != nil { looped.stop() }
+    }
 
     /// A finger on a button.
     @objc func touched() { play(level == nil ? .menu : .press) }
@@ -119,6 +154,7 @@ final class Sounds {
                 engine.attach(voice.pitch)
                 voices.append(voice)
             }
+            engine.attach(looped)
             connect()
         }
         if engine.isRunning { return true }
@@ -132,6 +168,7 @@ final class Sounds {
             engine.connect(voice.player, to: voice.pitch, format: format)
             engine.connect(voice.pitch, to: engine.mainMixerNode, format: format)
         }
+        engine.connect(looped, to: engine.mainMixerNode, format: format)
         #if DEBUG && targetEnvironment(simulator)
         // Played in full, but not on the speakers of who runs the tests
         if !UserDefaults.standard.bool(forKey: "heard") { engine.mainMixerNode.outputVolume = 0 }
@@ -144,6 +181,7 @@ final class Sounds {
     @objc private func hush() {
         DispatchQueue.main.async {
             self.voices.forEach { $0.player.stop() }
+            self.endLoop()
             self.engine.pause()
         }
     }

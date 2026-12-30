@@ -31,10 +31,20 @@ final class SoundTests: XCTestCase {
         }
     }
 
+    /// Left without news, as by a level that is frozen, what goes round does not go on for ever.
+    func testALoopEndsByItself() {
+        Sounds.shared.loop(.purr, share: 0.5)
+        XCTAssertTrue(Sounds.shared.isLooping)
+        let limit = Date().addingTimeInterval(5)
+        while Sounds.shared.isLooping, Date() < limit { RunLoop.main.run(until: Date().addingTimeInterval(0.05)) }
+        XCTAssertFalse(Sounds.shared.isLooping)
+    }
+
     /// The real thing, on the real speaker: it starts, mixes with the music of others, and can be hushed.
     func testItReallyPlays() {
         Sounds.shared.play(.win)
-        Sounds.shared.play(.purr)
+        Sounds.shared.loop(.purr, share: 1)
+        XCTAssertTrue(Sounds.shared.isLooping)
         XCTAssertTrue(Sounds.shared.isRunning)
         XCTAssertEqual(AVAudioSession.sharedInstance().category, .playback, "heard with the silent switch on")
         XCTAssertTrue(AVAudioSession.sharedInstance().categoryOptions.contains(.mixWithOthers))
@@ -42,6 +52,7 @@ final class SoundTests: XCTestCase {
         let limit = Date().addingTimeInterval(10)
         while Sounds.shared.isRunning, Date() < limit { RunLoop.main.run(until: Date().addingTimeInterval(0.05)) }
         XCTAssertFalse(Sounds.shared.isRunning)
+        XCTAssertFalse(Sounds.shared.isLooping)
         Sounds.shared.play(.fail)
         XCTAssertTrue(Sounds.shared.isRunning)
     }

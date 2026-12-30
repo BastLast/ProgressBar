@@ -1,13 +1,13 @@
 # Les sons
 
-Tous fabriqués par `make.py`, à partir de sinusoïdes et de bruit : rien d'enregistré ni de téléchargé, aucun droit à demander. WAV mono, 16 bits, 44,1 kHz, moins de 300 Ko en tout.
+Tous fabriqués par `make.py`, à partir de sinusoïdes et de bruit : rien d'enregistré ni de téléchargé, aucun droit à demander. WAV mono, 16 bits, 44,1 kHz, moins de 550 Ko en tout, dont la moitié pour le ronron, seul à tourner en boucle.
 
 ```bash
 python3 sound/make.py          # refait les sons, ce tableau et la copie d'Android (res/raw)
 python3 sound/make.py --check  # mesure seulement les fichiers présents
 ```
 
-Il faut `numpy`. Le script refuse un son trop fort, trop faible, décalé ou qui claque à un bout. Les fichiers ont tous la même force à l'oreille (pondération A) : c'est le volume ci-dessous, de 0 à 1, qui les place les uns par rapport aux autres.
+Il faut `numpy`. Le script refuse un son trop fort, trop faible, décalé ou qui claque à un bout (à la jointure, pour une boucle). Les fichiers ont tous la même force à l'oreille (pondération A) : c'est le volume ci-dessous, de 0 à 1, qui les place les uns par rapport aux autres.
 
 <!-- table -->
 | Son | Quand | Volume | Durée | Crête |
@@ -21,14 +21,14 @@ Il faut `numpy`. Le script refuse un son trop fort, trop faible, décalé ou qui
 | `achievement` | Un succès, ou la fin du jeu | 0.7 | 480 ms | -11.5 dB |
 | `hint` | Un indice s'affiche | 0.45 | 200 ms | -13.1 dB |
 | `menu` | Le doigt se pose sur un bouton, hors des niveaux | 0.35 | 60 ms | -8.6 dB |
-| `level_38_knock` | 38 : le jeu toque à la porte, trois fois ; 76 : l'anse retombe, plus bas et plus aigu | 0.7 | 120 ms | -4.1 dB |
+| `level_38_knock` | 38 : le jeu toque à la porte, trois fois | 0.7 | 120 ms | -4.1 dB |
 | `level_43_slice` | 43 : la barre est tranchée | 0.5 | 110 ms | -10.7 dB |
 | `level_53_drop` | 53 : l'eau monte, à la place de `step`, à la même hauteur que lui | 0.4 | 100 ms | -11.1 dB |
 | `level_60_net` | 60 : la balle passe dans le panier, à la place de `step` | 0.55 | 170 ms | -10.7 dB |
 | `level_61_ring` | 61 : le téléphone sonne ; coupé dès que le capteur est couvert | 0.45 | 280 ms | -11.5 dB |
 | `level_63_peel` | 63 : l'autocollant se décolle | 0.45 | 170 ms | -7.3 dB |
 | `level_65_click` | 65 : la souris clique | 0.5 | 45 ms | -6.5 dB |
-| `level_97_purr` | 97 : le chat ronronne sous la caresse | 0.6 | 269 ms | -4.3 dB |
+| `level_97_purr` | 97 : le chat ronronne sous la caresse, en boucle, de plus en plus fort | 0.6 | 2600 ms | -4.6 dB |
 <!-- /table -->
 
 ## La montée
@@ -53,3 +53,4 @@ Il faut `numpy`. Le script refuse un son trop fort, trop faible, décalé ou qui
 - 35 (vibrations) : pas de `press`, et aucun son pendant le message, qui ne doit se sentir que dans la main.
 - 38 (toquer) : pas de `step` ; le jeu n'écoute pas les coups pendant qu'un son sort du haut-parleur.
 - 61 (répondre) : pas de `step` ; deux coups de sonnette, à 540 ms d'écart, toutes les 2,6 s ; la sonnerie se tait dès que le capteur est couvert, et `win` est joué au quart de son volume, le téléphone étant encore près de l'oreille.
+- 97 (le chat) : `level_97_purr` tourne en boucle tant qu'il ronronne, 25 battements par seconde, un souffle qui sort puis un plus léger qui rentre. Il monte et retombe en douceur, et va de 45 à 100 % du volume à mesure des caresses. Il se tait quand le doigt s'en va, et quand le niveau n'est plus à l'écran.

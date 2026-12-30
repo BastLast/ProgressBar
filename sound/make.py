@@ -22,7 +22,7 @@ RAW = HERE.parent / "app/src/main/res/raw"
 LOUDNESS_DB = -20.0
 TOLERANCE_DB = 1.5
 PEAK_DB = -3.0
-MOST_BYTES = 300_000
+MOST_BYTES = 550_000
 
 C5, E5, G5, A5, C6, D6, E6, G6, C7 = 523.25, 659.26, 783.99, 880.0, 1046.5, 1174.66, 1318.51, 1567.98, 2093.0
 
@@ -143,13 +143,42 @@ def level_65_click():
     return mix(0.045, (0, 1, bell(1500, 0.02, 0.004, 0.001)), (0.02, 0.6, bell(1100, 0.025, 0.005, 0.001)))
 
 
-def level_97_purr():
-    # Seven breaths, 26 a second: silent at both ends, so that it can also be looped
-    t = moments(7 / 26)
-    breaths = np.sin(np.pi * 26 * t) ** 2
-    hum = sum(level * np.sin(2 * np.pi * pitch * t + pitch) for pitch, level in ((208, 0.4), (312, 0.3), (416, 0.3), (520, 0.2)))
-    return (0.5 * hiss(7 / 26, 150, 650, 97) + hum) * breaths
+def purr(depth=1.0, air=0.12, soft=900):
+    """A cat breathing out, then in: a loop. Each beat of its throat is a dull thud, never twice the same.
 
+    [depth] lowers the thuds, [air] is the breath around them, and nothing sharp is left above [soft].
+    """
+    out, back, chance = 1.5, 1.1, np.random.default_rng(97)
+    count = int((out + back) * RATE)
+    whole = np.zeros(count)
+    # 25 beats a second going out, a little faster, higher and weaker coming back
+    breaths = ((0, out, 37, 1.0, 1.0), (out, back, 30, 1.1, 0.62))
+    for start, length, beats, higher, strength in breaths:
+        for beat in range(beats):
+            share = (beat + 0.5) / beats
+            level = strength * (0.3 + 0.7 * np.sin(np.pi * share) ** 0.7) * chance.uniform(0.85, 1.1)
+            at = start + (share + chance.normal(0, 0.03) / beats) * length
+            t = moments(0.075)
+            thud = sum(part * np.sin(2 * np.pi * pitch * higher / depth * chance.uniform(0.97, 1.03) * t) * np.exp(-t / fall)
+                       for pitch, part, fall in ((120, 0.3, 0.018), (225, 0.9, 0.015), (350, 1.0, 0.012), (540, 0.65, 0.009)))
+            thud = thud * rise(t, 0.007) * (1 - rise(t - 0.045, 0.03))
+            # What goes past the end belongs to the beginning
+            np.add.at(whole, (int(at * RATE) + np.arange(len(t))) % count, level * thud)
+    t = moments(out + back)[:count]
+    breath = np.where(t < out, np.sin(np.pi * t / out), 0.8 * np.sin(np.pi * (t - out) / back)) ** 2
+    # The strongest beats are held back rather than cut: a small loudspeaker would rattle
+    whole = np.tanh(1.6 * whole / np.abs(whole).max()) + air * hiss(count / RATE, 250, 900, 97) * (0.3 + 0.7 * breath)
+    # Rounded as a whole, turning round the loop: nothing is cut at its ends
+    pitch = np.fft.rfftfreq(count, 1 / RATE)
+    return np.fft.irfft(np.fft.rfft(whole) / (1 + (pitch / soft) ** 4), count)
+
+
+def level_97_purr():
+    return purr()
+
+
+# Played round and round: their end leads to their beginning instead of falling silent
+LOOPS = {"level_97_purr"}
 
 # In the order of the table: the sound, the volume it is played at, when it is heard
 SOUNDS = [
@@ -169,7 +198,7 @@ SOUNDS = [
     (level_61_ring, 0.45, "61 : le téléphone sonne ; coupé dès que le capteur est couvert"),
     (level_63_peel, 0.45, "63 : l'autocollant se décolle"),
     (level_65_click, 0.5, "65 : la souris clique"),
-    (level_97_purr, 0.6, "97 : le chat ronronne sous la caresse"),
+    (level_97_purr, 0.6, "97 : le chat ronronne sous la caresse, en boucle, de plus en plus fort"),
 ]
 
 
@@ -188,12 +217,15 @@ def decibels(value):
     return 20 * np.log10(max(value, 1e-9))
 
 
-def finish(sound):
+def finish(sound, is_loop=False):
     """The same loudness for all, no click at the end, and nothing the loudspeaker cannot move with."""
-    sound = sound - sound.mean() * np.hanning(len(sound)) * 2
-    fade = min(len(sound) // 4, int(0.03 * RATE))
-    sound[-fade:] *= 0.5 + 0.5 * np.cos(np.linspace(0, np.pi, fade))
-    sound[0] = 0
+    if is_loop:
+        sound = sound - sound.mean()
+    else:
+        sound = sound - sound.mean() * np.hanning(len(sound)) * 2
+        fade = min(len(sound) // 4, int(0.03 * RATE))
+        sound[-fade:] *= 0.5 + 0.5 * np.cos(np.linspace(0, np.pi, fade))
+        sound[0] = 0
     sound *= 10 ** ((LOUDNESS_DB - loudness(sound)) / 20)
     return sound
 
@@ -210,7 +242,12 @@ def measure(name):
         shape = file.getnchannels(), file.getsampwidth(), file.getframerate()
         sound = np.frombuffer(file.readframes(file.getnframes()), "<i2") / 32768
     peak, loud = decibels(np.abs(sound).max()), loudness(sound)
-    ends = max(np.abs(sound[:4]).max(), np.abs(sound[-44:]).max()) / np.abs(sound).max()
+    if name in LOOPS:
+        # How much sharper the bend is where the loop closes than the sharpest one inside
+        bends = np.abs(np.diff(sound, 2))
+        ends = max(0.0, np.abs(np.diff(np.concatenate([sound[-3:], sound[:3]]), 2)).max() / bends.max() - 1)
+    else:
+        ends = max(np.abs(sound[:4]).max(), np.abs(sound[-44:]).max()) / np.abs(sound).max()
     wrong = [text for text, bad in (
         ("not mono 16 bits 44.1 kHz", shape != (1, 2, RATE)),
         (f"peak {peak:.1f} dB", peak > PEAK_DB),
@@ -226,7 +263,7 @@ def main():
         for old in [*HERE.glob("*.wav"), *RAW.glob("*.wav")]:
             old.unlink()
         for make, _, _ in SOUNDS:
-            write(make.__name__, finish(make()))
+            write(make.__name__, finish(make(), make.__name__ in LOOPS))
 
     rows, failed = [], False
     for make, volume, use in SOUNDS:

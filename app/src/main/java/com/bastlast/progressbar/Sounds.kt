@@ -104,6 +104,24 @@ object Sounds {
         }
     }
 
+    /** Keeps a sound going round, at a [share] of its volume: to be told again as it changes, and 0 stops it. */
+    fun loop(context: Context, sound: Sound, share: Float) {
+        if (share <= 0 || screens == 0 || !isOn(context)) {
+            stop(sound)
+            return
+        }
+        val volume = sound.volume * share
+        streams[sound]?.let {
+            pool?.setVolume(it, volume, volume)
+            return
+        }
+        val stream = pool?.play(loaded.getValue(sound), volume, volume, 2, -1, 1f) ?: 0
+        if (stream != 0) {
+            streams[sound] = stream
+            listener?.invoke(sound, 1f)
+        }
+    }
+
     fun stop(sound: Sound) {
         streams.remove(sound)?.let { pool?.stop(it) }
     }
