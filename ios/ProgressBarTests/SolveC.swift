@@ -51,7 +51,8 @@ extension SolveTests {
         let lock = (level as! SafeCracking).lock, notch = lock.notches[0]
         wait(1) { _ in self.wheel(0) }
         wait(0.25) { _ in self.wheel(notch) }
-        wait(1) { _ in self.wheel(notch * 2.2) }
+        // Well past it, but not so far that the safe would follow
+        wait(1) { _ in self.wheel(notch > 0 ? min(notch * 2.2, 30) : max(notch * 2.2, -30)) }
         XCTAssertEqual((level as! SafeCracking).lock.drawn, 0)
         XCTAssertFalse(level.filled > 33)
         wait(1.2) { _ in self.wheel(notch) }
