@@ -3,7 +3,6 @@ package com.bastlast.progressbar.levels
 import android.graphics.Canvas
 import android.graphics.Path
 import android.graphics.PointF
-import android.graphics.RectF
 import android.os.Bundle
 import android.view.MotionEvent
 import androidx.core.graphics.withRotation
@@ -15,26 +14,30 @@ import kotlin.math.exp
 import kotlin.math.hypot
 import kotlin.math.min
 import kotlin.math.sin
+import kotlin.math.sqrt
 
-/** The zero of the number is a basket: flick the ball through it, three times. Each miss makes the next throw easier. */
+/**
+ * The zero of the number is a basket: throw the ball into it, three times. The hand gives the direction, and its strength
+ * only has to be enough, as on iPhone: nobody aims beside what they look at. Each miss makes the next throw easier.
+ */
 class ZeroBasket : Level() {
-    private enum class Ball { ROLLING, HELD, FLYING, IN_THE_NET }
+    private enum class Ball { WAITING, HELD, FLYING, IN_THE_NET }
 
     private class Sample(val at: Long, val x: Float, val y: Float)
 
     private val scene: Scene by lazy { Scene(this, R.string.scene60, step = ::step, draw = { paint() }, touch = ::touch) }
     private val zero by lazy { scene.digit(number.text.lastIndexOf('0').coerceAtLeast(0)) }
-    private val digits by lazy { RectF(zero).apply { union(scene.digit(0)) } }
-    private val home get() = -scene.reach * 0.64f
 
-    private var ball = Ball.ROLLING
+    /** Under the bar and a little to the left, for the throw to go up rather than along. */
+    private val home get() = PointF(-scene.edges.width() * 0.2f, scene.edges.bottom * 0.5f + 40)
+
+    private var ball = Ball.WAITING
     private var x = Float.NaN
-    private var y = FLOOR - RADIUS
+    private var y = 0f
     private var speedX = 0f
     private var speedY = 0f
     private var turned = 0f
     private var thrown = false
-    private var bounced = false
     private var pull = PULL
     private var sway = 0f
     private val trail = ArrayDeque<Sample>()
@@ -49,7 +52,7 @@ class ZeroBasket : Level() {
     private fun touch(action: Int, finger: PointF) {
         when (action) {
             MotionEvent.ACTION_DOWN -> when {
-                ball == Ball.ROLLING && hypot(finger.x - x, finger.y - y) < GRIP -> {
+                ball == Ball.WAITING && hypot(finger.x - x, finger.y - y) < GRIP -> {
                     ball = Ball.HELD
                     trail.clear()
                     follow(finger)
@@ -58,13 +61,13 @@ class ZeroBasket : Level() {
             }
             MotionEvent.ACTION_MOVE -> if (ball == Ball.HELD) follow(finger)
             MotionEvent.ACTION_UP -> if (ball == Ball.HELD) letGo(finger)
-            MotionEvent.ACTION_CANCEL -> if (ball == Ball.HELD) fly(0f, 0f)
+            MotionEvent.ACTION_CANCEL -> if (ball == Ball.HELD) ball = Ball.WAITING
         }
     }
 
     private fun follow(finger: PointF) {
-        x = finger.x.coerceIn(home - LEASH, home + LEASH)
-        y = finger.y.coerceIn(FLOOR - RADIUS - LEASH, FLOOR - RADIUS)
+        x = finger.x.coerceIn(home.x - LEASH, home.x + LEASH)
+        y = finger.y.coerceIn(home.y - LEASH, scene.edges.bottom - RADIUS - 5)
         remember(finger)
     }
 
@@ -80,69 +83,70 @@ class ZeroBasket : Level() {
         remember(finger)
         val start = trail.first()
         val seconds = (trail.last().at - start.at).coerceAtLeast(12) / 1000f
-        fly(
-            ((finger.x - start.x) / seconds * STRENGTH).coerceIn(-FASTEST_X, FASTEST_X),
-            ((finger.y - start.y) / seconds * STRENGTH).coerceIn(-FASTEST_Y, FASTEST_Y)
-        )
+        val upwards = (start.y - finger.y) / seconds
+        if (upwards < A_THROW) ball = Ball.WAITING else fly((finger.x - start.x) / seconds, upwards)
     }
 
-    private fun fly(sideways: Float, downwards: Float) {
+    /** Thrown straight at the hoop, the ball goes through it, although it curves on its way. */
+    private fun fly(sideways: Float, upwards: Float) {
+        val rise = y - zero.centerY()
+        val across = zero.centerX() - x
+        val needed = sqrt(2 * GRAVITY * (rise + ABOVE))
+        val up = (upwards * STRENGTH).coerceIn(needed, needed * 1.2f)
+        val flight = (up + sqrt(up * up - 2 * GRAVITY * rise)) / GRAVITY
+        val aim = (sideways / upwards) / (across / rise)
+        speedX = across / flight * aim.coerceIn(-3f, 3f)
+        speedY = -up
         ball = Ball.FLYING
-        speedX = sideways
-        speedY = downwards
-        bounced = false
-        thrown = hypot(sideways, downwards) > A_THROW
+        thrown = true
     }
 
     private fun step(seconds: Float) {
         sway *= exp(-seconds * 2.5f)
         if (x.isNaN()) {
-            x = home
+            x = home.x
+            y = home.y
         }
         val before = x
         when (ball) {
             Ball.HELD -> Unit
-            Ball.ROLLING -> x = if (abs(home - x) < ROLL * seconds) home else x + (if (home > x) ROLL else -ROLL) * seconds
+            Ball.WAITING -> {
+                x = x.towards(home.x, 18f, seconds)
+                y = y.towards(home.y, 18f, seconds)
+            }
             Ball.FLYING -> repeat(SLICES) { if (ball == Ball.FLYING) fall(seconds / SLICES) }
             Ball.IN_THE_NET -> {
                 speedY += GRAVITY * seconds
                 y += speedY * seconds
-                if (y > FLOOR - RADIUS) {
-                    y = FLOOR - RADIUS
-                    ball = Ball.ROLLING
-                }
+                if (y > zero.bottom + LONGEST_NET) comeBack()
             }
         }
         turned += (x - before) / RADIUS * DEGREES
     }
 
     private fun fall(seconds: Float) {
-        val feet = y + RADIUS
         speedY += GRAVITY * seconds
         x += speedX * seconds
         y += speedY * seconds
-        if (thrown && hypot(x - zero.centerX(), y - zero.centerY()) < pull) {
+        if (hypot(x - zero.centerX(), y - zero.centerY()) < pull) {
             score()
             return
         }
-        if (speedY > 0 && feet <= digits.top && y + RADIUS > digits.top && x > digits.left - RADIUS && x < digits.right + RADIUS) {
-            speedY *= -BOUNCE
-            speedX = -abs(speedX) * BOUNCE - 60
-        }
-        if (abs(x) > scene.reach - RADIUS) {
-            x = x.coerceIn(RADIUS - scene.reach, scene.reach - RADIUS)
+        val wall = scene.edges.right - RADIUS
+        if (abs(x) > wall) {
+            x = x.coerceIn(-wall, wall)
             speedX *= -BOUNCE
         }
-        if (y > FLOOR - RADIUS) {
-            y = FLOOR - RADIUS
-            speedY *= -BOUNCE
-            // It bounces once, then comes back without making anyone wait
-            if (abs(speedY) < STILL || bounced) {
-                ball = Ball.ROLLING
-                if (thrown) pull += HELP
-            }
-            bounced = true
+        if (y > scene.edges.bottom + 2 * RADIUS) {
+            pull += HELP
+            x = home.x
+            comeBack()
         }
+    }
+
+    private fun comeBack() {
+        ball = Ball.WAITING
+        thrown = false
     }
 
     private fun score() {
@@ -180,7 +184,7 @@ class ZeroBasket : Level() {
     /** Between the zero and the bar, it swings when it is touched. */
     private fun Canvas.net() {
         val top = zero.bottom + 3
-        val bottom = min(FLOOR - 5, top + LONGEST_NET)
+        val bottom = min(-13f, top + LONGEST_NET)
         val middle = zero.centerX()
         val half = zero.width() * 0.36f
         val swing = sin(scene.time * 16) * sway * 9
@@ -198,26 +202,23 @@ class ZeroBasket : Level() {
     }
 
     private companion object {
-        /** The top of the bar, the ball rolls on it. */
-        const val FLOOR = -8f
         const val RADIUS = 19f
         const val LONGEST_NET = 44f
         const val GRIP = 56f
         const val LEASH = 80f
         const val FLICK_MS = 90
-        const val STRENGTH = 0.75f
-        const val FASTEST_X = 800f
-        const val FASTEST_Y = 720f
-        const val A_THROW = 180f
+        const val STRENGTH = 0.8f
+        const val A_THROW = 200f
         const val GRAVITY = 900f
-        const val BOUNCE = 0.5f
-        const val STILL = 70f
+
+        /** How high over the hoop the weakest throw still goes. */
+        const val ABOVE = 46f
+        const val BOUNCE = 0.7f
         const val SLICES = 4
-        const val ROLL = 640f
         const val DEGREES = 57.3f
 
         /** How near the middle of the zero the ball is caught, and what a miss adds to it. */
-        const val PULL = 40f
-        const val HELP = 14f
+        const val PULL = 32f
+        const val HELP = 10f
     }
 }

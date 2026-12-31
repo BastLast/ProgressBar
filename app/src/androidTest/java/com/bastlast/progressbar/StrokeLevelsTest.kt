@@ -9,6 +9,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.levels.GreasyPattern
 import com.bastlast.progressbar.levels.id
 import kotlin.math.cos
+import kotlin.math.hypot
 import kotlin.math.sin
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -89,30 +90,37 @@ class StrokeLevelsTest : LevelPlayer() {
         rest(800)
     }
 
-    /** A flick at this speed, in units per second, however slow the phone is. */
-    private fun Activity.flick(right: Float, up: Float) {
-        val home = -reach * 0.64f
+    /** Throws the ball towards the zero, that much beside it, and as fast as told, in units a second. */
+    private fun Activity.throwBall(fast: Float, beside: Float = 0f) {
+        val home = -(bar.rootView.width / unit) * 0.2f to bottom * 0.5f + 40
+        val zero = 30f to -85f
+        val across = zero.first - home.first
+        val rise = home.second - zero.second
+        val far = hypot(across, rise)
         val down = SystemClock.uptimeMillis()
-        fun place(milliseconds: Long) = on(home + right * milliseconds / 1000, -27f - up * milliseconds / 1000)
+        fun place(milliseconds: Long) = (fast * milliseconds / 1000 / far).let { on(home.first + (across * (1 + beside)) * it, home.second - rise * it) }
         send(MotionEvent.ACTION_DOWN, down, down, place(0))
         for (time in 10L..100L step 10) {
             rest((down + time - SystemClock.uptimeMillis()).coerceAtLeast(0))
             send(MotionEvent.ACTION_MOVE, down, down + time, place(time))
         }
         send(MotionEvent.ACTION_UP, down, down + 101, place(101))
-        rest(2_000)
+        rest(1_800)
     }
 
+    /** Soft, hard or a little askew: aimed at the zero, it goes in. */
     @Test fun zeroBasket() = play(60) {
-        // As a player does, a little stronger or weaker until it goes in; a miss widens the basket
-        val strengths = listOf(1f, 1f, 1f, 0.95f, 1.05f, 0.9f, 1.1f)
-        val limit = SystemClock.uptimeMillis() + 90_000
-        var throws = 0
-        while (!hasWon(60) && SystemClock.uptimeMillis() < limit) {
-            val strength = strengths[throws++ % strengths.size]
-            flick(500f * strength, 380f * strength)
-        }
+        for ((fast, beside) in listOf(500f to 0f, 1_800f to 0.08f, 900f to -0.08f)) throwBall(fast, beside)
     }
+
+    @Test fun zeroBasket_missedThenHelped() = play(60) {
+        repeat(3) { throwBall(900f, -0.6f) }
+        assertEquals("thrown beside it, it does not go in", 0, filled())
+        repeat(3) { throwBall(900f, 0.15f) }
+    }
+
+    /** Let go softly, it only comes back to its place. */
+    @Test fun zeroBasket_droppingIt() = mistake(60) { repeat(3) { throwBall(120f) } }
 
     @Test fun zeroBasket_tappingTheZero() = mistake(60) { repeat(4) { press(at(R.id.number)); press(on(30f, -85f)) } }
 
