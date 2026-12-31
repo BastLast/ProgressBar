@@ -1,2 +1,3 @@
 Perbaikan kecil
+• Level 59 kini jauh lebih peka terhadap ketukanmu
 • Level 3 dan tanda yang bergerak kini berfungsi walau animasi Android dimatikan

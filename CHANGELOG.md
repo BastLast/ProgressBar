@@ -4,8 +4,9 @@ What each version brought to the players, with the date it reached Google Play. 
 
 ## 2.4.2 (2026-12-31)
 
-Small fixes on Android
+Knocks that are heard, and small fixes on Android
 
+- Level 59: soft, uneven or clumsy knocks open the door, and one that is missed no longer costs the others
 - Level 3 shows when its button can be pressed again, even with the animations of Android turned off
 - The signs that hint at a gesture move with the animations turned off too
 

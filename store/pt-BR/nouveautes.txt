@@ -1,2 +1,3 @@
 Pequenas correções
+• O nível 59 ouve muito melhor as suas batidas
 • O nível 3 e os sinais animados funcionam mesmo com as animações do Android desativadas

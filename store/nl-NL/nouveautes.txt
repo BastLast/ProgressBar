@@ -1,2 +1,3 @@
 Kleine verbeteringen
+• Level 59 hoort je geklop veel beter
 • Level 3 en de bewegende tekens werken nu ook als de animaties van Android uit staan

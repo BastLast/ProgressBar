@@ -1,2 +1,3 @@
 Küçük düzeltmeler
+• 59. bölüm vuruşlarını çok daha iyi duyuyor
 • 3. bölüm ve hareketli işaretler, Android animasyonları kapalıyken de çalışıyor

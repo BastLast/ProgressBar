@@ -1,2 +1,3 @@
 Small fixes
+• Level 59 hears your knocks much better
 • Level 3 and the moving signs now work with Android's animations turned off
