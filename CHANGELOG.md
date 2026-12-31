@@ -2,6 +2,14 @@
 
 What each version brought to the players, with the date it reached Google Play. Since 2.4.0, the iPhone and iPad game has the same versions; its first one is under [iPhone](#iphone).
 
+## 2.4.3 (2026-12-31)
+
+A ball that goes in, and an iPhone that folds
+
+- On Android, level 80 is played as on iPhone: aim at the zero, and the ball goes in
+- On the iPhone Duo, every level can be played folded, half open and open, and goes on when the phone is folded in the middle of it
+- There, level 56 finds the camera, and the levels played by turning the phone no longer turn with it
+
 ## 2.4.2 (2026-12-31)
 
 Knocks that are heard, and small fixes on Android

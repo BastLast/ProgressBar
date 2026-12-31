@@ -1,3 +1,2 @@
-Petites corrections
-• Le niveau 59 entend bien mieux vos coups
-• Le niveau 3 et les signes animés marchent même si les animations d’Android sont désactivées
+Le niveau 80 est enfin amusant
+• Visez le zéro et le ballon rentre : plus besoin de doser votre force

@@ -1,3 +1,2 @@
-Small fixes
-• Level 59 hears your knocks much better
-• Level 3 and the moving signs now work with Android's animations turned off
+Level 80 is fun at last
+• Aim at the zero and the ball goes in: no need to measure your strength any more

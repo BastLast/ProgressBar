@@ -1,3 +1,2 @@
-Drobne poprawki
-• Poziom 59 znacznie lepiej słyszy twoje pukanie
-• Poziom 3 i ruchome znaki działają także przy wyłączonych animacjach Androida
+Poziom 80 wreszcie bawi
+• Wyceluj w zero, a piłka wpadnie: nie trzeba już odmierzać siły

@@ -1,3 +1,2 @@
-Pequeñas correcciones
-• El nivel 59 oye mucho mejor tus golpes
-• El nivel 3 y los signos animados funcionan aunque las animaciones de Android estén desactivadas
+El nivel 80 por fin es divertido
+• Apunta al cero y la pelota entra: ya no hace falta medir la fuerza
