@@ -1,7 +1,6 @@
 package com.bastlast.progressbar.levels
 
 import android.animation.ObjectAnimator
-import android.animation.ValueAnimator
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
@@ -9,6 +8,7 @@ import android.hardware.SensorManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.util.Property
 import android.view.HapticFeedbackConstants
 import android.view.View
@@ -16,7 +16,6 @@ import android.view.ViewGroup
 import android.view.animation.AccelerateInterpolator
 import android.view.animation.CycleInterpolator
 import android.view.animation.DecelerateInterpolator
-import android.view.animation.LinearInterpolator
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.annotation.LayoutRes
@@ -49,7 +48,6 @@ import kotlin.math.abs
 abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:StringRes private val sign: Int = 0) : Screen(R.layout.activity_level) {
     private val handler = Handler(Looper.getMainLooper())
     private val repeated = mutableListOf<Runnable>()
-    private val idles = mutableListOf<ObjectAnimator>()
     private var won = false
 
     /** Whether this level has just been won, or passed over, for the first time. */
@@ -181,14 +179,18 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
 
     /**
      * A slow movement repeated while the level is on screen, to hint at the gesture. The [values] start and end
-     * at rest, so that it never jumps.
+     * at rest, so that it never jumps. Not an animation of Android: it would stand still for who turned those off,
+     * and the hint with it.
      */
     protected fun idle(view: View, property: Property<View, Float>, milliseconds: Long, vararg values: Float) {
-        idles += ObjectAnimator.ofFloat(view, property, *values).apply {
-            duration = milliseconds
-            startDelay = ENTRANCE_MS
-            interpolator = LinearInterpolator()
-            repeatCount = ValueAnimator.INFINITE
+        val start by lazy { SystemClock.uptimeMillis() + ENTRANCE_MS }
+        every(FRAME_MS) {
+            val time = SystemClock.uptimeMillis() - start
+            if (time >= 0) {
+                val place = time % milliseconds * (values.size - 1f) / milliseconds
+                val step = place.toInt().coerceAtMost(values.size - 2)
+                property.set(view, values[step] + (values[step + 1] - values[step]) * (place - step))
+            }
         }
     }
 
@@ -218,7 +220,6 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
             return
         }
         repeated.forEach(handler::post)
-        idles.forEach(ObjectAnimator::start)
         if (inRun) {
             Run.startClock()
             showClock()
@@ -290,7 +291,6 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     override fun onPause() {
         super.onPause()
         handler.removeCallbacksAndMessages(null)
-        idles.forEach(ObjectAnimator::cancel)
         patience.save()
         if (inRun && !won) {
             Run.stopClock(this)
@@ -448,6 +448,9 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
 
     companion object {
         const val FULL = 100
+
+        /** Between two pictures of what moves by the clock of the level. */
+        const val FRAME_MS = 16L
         private const val FROM_A_WIN = "fromAWin"
         private const val COLOUR_WON = "colourWon"
         private const val FILLING_MS = 260L

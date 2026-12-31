@@ -43,6 +43,23 @@ class PressLevelsTest : LevelPlayer() {
         }
     }
 
+    /** As who asked Android for no animation sees it: the button still tells when it can be pressed. */
+    @Test fun slowButton_withoutAnimations() {
+        shell("settings put global animator_duration_scale 0")
+        try {
+            open(3).run {
+                rest(500)
+                onScreen { findViewById<View>(R.id.button).performClick() }
+                rest(200)
+                assertTrue("it is out", onScreen { findViewById<View>(R.id.button).alpha } < 0.7f)
+                rest(1_000)
+                assertTrue("it is lit again", onScreen { findViewById<View>(R.id.button).alpha } == 1f)
+            }
+        } finally {
+            shell("settings put global animator_duration_scale 1")
+        }
+    }
+
     @Test fun fastButton() = play(5) { at(R.id.button).let { button -> repeat(60) { if (!isFinishing) tap(button) } } }
 
     @Test fun exactSum() = play(7) { tap(at(R.id.number42)); tap(at(R.id.number29)); tap(at(R.id.number29)) }
