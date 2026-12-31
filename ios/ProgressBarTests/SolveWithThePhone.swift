@@ -78,7 +78,7 @@ extension SolveTests {
         case 38:
             wait(8) { t in
                 var now = Motion()
-                let beat = t.truncatingRemainder(dividingBy: 3.9)
+                let beat = t.truncatingRemainder(dividingBy: 6)
                 for knock in [2.6, 2.95, 3.3] where beat > knock && beat < knock + 0.03 { now.force += [0, 0, 1.2] }
                 return now
             }

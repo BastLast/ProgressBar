@@ -159,7 +159,7 @@ final class FakeSensors: Sensors {
             case "drop": if t.truncatingRemainder(dividingBy: 0.8) < 0.12 { now.force = [0, 0.1, 0.1] }
             case "ear": held(-0.9, 0.1, 0.4)
             case "knock":
-                let beat = t.truncatingRemainder(dividingBy: 3.9)
+                let beat = t.truncatingRemainder(dividingBy: 6)
                 for knock in [1.7, 2.1, 2.5] where beat > knock && beat < knock + 0.03 { now.force += [0, 0, 1.2] }
             case "steer":
                 let to = wanted ?? .zero

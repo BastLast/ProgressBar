@@ -5,7 +5,7 @@ final class KnockKnock: Level {
     /// What the speaker plays, the phone would feel as a knock.
     override func loudness(of sound: Sounds.Name) -> Float { isWon ? 1 : 0 }
 
-    private static let period = 3.9
+    private static let period = 6.0
     private var knocks: [Double] = []
     private var quiet = 0.0
     private var blow: Blow?
@@ -116,16 +116,16 @@ final class KnockKnock: Level {
     }
 
     /// A knock comes out of the blue on a phone held still, is over at once, and pushes the phone away from the finger,
-    /// through its screen. A hand that moves does none of the three, and starts the count again.
+    /// through its screen. A hand that moves does none of the three, and does not count; nor does it cost the knocks before.
     override func moved(_ motion: Motion, _ dt: Double) {
-        let jolt = motion.force - smooth, strength = (jolt * jolt).sum().squareRoot(), isLoud = strength > 0.32
+        let jolt = motion.force - smooth, strength = (jolt * jolt).sum().squareRoot(), isLoud = strength > 0.18
         // What is still follows the hand, but hardly the jolts
         smooth += jolt * min(1, dt * (isLoud ? 1.5 : 12))
         let calm = time - stirred
         if strength > 0.13 { stirred = time }
         guard time > quiet, time - lastTouch > 0.35 else { blow = nil; return }
         if isLoud {
-            if blow == nil { blow = Blow(start: time, end: time, wasCalm: calm > 0.12) }
+            if blow == nil { blow = Blow(start: time, end: time, wasCalm: calm > 0.06) }
             blow?.end = time
             if strength > blow!.strength { blow?.strength = strength; blow?.push = abs(jolt.z) }
         } else if let one = blow, time - stirred > 0.05 {
@@ -134,13 +134,12 @@ final class KnockKnock: Level {
         } else if let one = blow, time - one.start > 0.3 {
             // Still trembling: it was the hand
             blow = nil
-            startOver()
         }
-        if let last = knocks.last, time - last > 1.1 { startOver() }
+        if let last = knocks.last, time - last > 1.5 { startOver() }
     }
 
     private func heard(_ blow: Blow) {
-        guard blow.wasCalm, blow.end - blow.start < 0.08, blow.push > blow.strength * 0.7 else { startOver(); return }
+        guard blow.wasCalm, blow.end - blow.start < 0.1, blow.push > blow.strength * 0.5 else { return }
         knocks.append(blow.start)
         rattle()
         nextKnock = max(nextKnock, time + 1.4)

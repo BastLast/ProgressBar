@@ -28,7 +28,7 @@ import kotlin.math.sqrt
 /**
  * Someone knocks from inside the phone: knock back three times, on its back or on the table it lies on.
  * A knock comes out of the blue on a phone held still, is over at once, and pushes it through its screen, away from
- * the finger. A hand that moves does none of the three, and starts the count again.
+ * the finger. A hand that moves does none of the three, and does not count; nor does it cost the knocks before it.
  */
 class KnockKnock : Level(), SensorEventListener {
     private val sensors by lazy { getSystemService<SensorManager>() }
@@ -94,8 +94,11 @@ class KnockKnock : Level(), SensorEventListener {
 
     /** Tapping the screen moves the handle only, and the edges tell to knock from behind. */
     override fun dispatchTouchEvent(event: MotionEvent): Boolean {
-        deafUntil = maxOf(deafUntil, SystemClock.uptimeMillis() + AFTER_TOUCH_MS)
-        joltStart = 0
+        // A thumb that rests on the glass, to hold the phone, never stops telling that it moves
+        if (event.actionMasked != MotionEvent.ACTION_MOVE) {
+            deafUntil = maxOf(deafUntil, SystemClock.uptimeMillis() + AFTER_TOUCH_MS)
+            joltStart = 0
+        }
         if (event.actionMasked == MotionEvent.ACTION_DOWN) {
             handle = 1f
             edges = 1f
@@ -138,11 +141,10 @@ class KnockKnock : Level(), SensorEventListener {
                 push = through
             }
         } else if (joltStart != 0L && now - lastStir > CALM_MS) {
-            if (wasCalm && lastJolt - joltStart <= LONGEST_KNOCK_MS && push > strongest * STRAIGHT) knocked(joltStart) else forget()
+            if (wasCalm && lastJolt - joltStart <= LONGEST_KNOCK_MS && push > strongest * STRAIGHT) knocked(joltStart)
             joltStart = 0
         } else if (joltStart != 0L && now - joltStart > TREMBLING_MS) {
             // Still trembling: it was the hand
-            forget()
             joltStart = 0
         }
     }
@@ -256,23 +258,23 @@ class KnockKnock : Level(), SensorEventListener {
         const val SAMPLING_US = 5_000
 
         /** How far from still a jolt is, in m/s². */
-        const val KNOCK = 3.0
+        const val KNOCK = 1.8
         const val STIR = 1.3
-        const val LONGEST_KNOCK_MS = 70L
+        const val LONGEST_KNOCK_MS = 100L
         const val CALM_MS = 50L
-        const val CALM_BEFORE_MS = 120L
+        const val CALM_BEFORE_MS = 60L
         const val TREMBLING_MS = 300L
 
         /** How much of it has to go through the screen. */
-        const val STRAIGHT = 0.7
+        const val STRAIGHT = 0.5
 
-        const val BETWEEN_KNOCKS_MS = 1_000L
+        const val BETWEEN_KNOCKS_MS = 1_500L
 
         const val KNOCK_MS = 35L
         const val RHYTHM_MS = 280L
         const val ECHO_MS = 400L
         const val FIRST_TURN_MS = 900L
-        const val EVERY_MS = 4_000L
+        const val EVERY_MS = 6_000L
         const val PATIENCE_MS = 2_500L
         const val AFTER_TOUCH_MS = 300L
     }

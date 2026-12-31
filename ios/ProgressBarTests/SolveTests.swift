@@ -30,13 +30,13 @@ final class SolveTests: XCTestCase {
     var isWon: Bool { game.progress.won.count == 1 }
 
     /// Lets the time pass, the phone held as `hold` says or as told at each instant.
-    func wait(_ seconds: Double, _ how: ((Double) -> Motion)? = nil) {
+    func wait(_ seconds: Double, at rate: Double = 60, _ how: ((Double) -> Motion)? = nil) {
         var time = 0.0
         while time < seconds - 0.001 && !isWon {
-            time += 1.0 / 60
-            clock += 1.0 / 60
+            time += 1 / rate
+            clock += 1 / rate
             sensors.onMotion?(how?(time) ?? hold, clock)
-            level.advance(1.0 / 60)
+            level.advance(1 / rate)
         }
     }
 
@@ -355,6 +355,28 @@ final class SolveTests: XCTestCase {
     }
 
     /// A hand is never quite still, and shifts its hold, tilts the phone or puts it down: none of that is a knock.
+    /// As a hand does it: unequal, askew, ringing for a while, on a phone that is never quite still.
+    func testTheDoorHearsClumsyKnocks() {
+        for (name, blows) in ["soft": [0.32, 0.28, 0.35], "askew": [0.6, 0.45, 0.8], "one too weak": [0.6, 0.12, 0.7, 0.5]] {
+            for askew in name == "askew" ? [0.7, -0.7] : [0.2] {
+                open(38)
+                wait(3)
+                // As often as the phone tells it: a knock is over in a few of these
+                wait(3.5, at: 100) { t in
+                    var now = Motion()
+                    now.force = now.up + [sin(t * 9) * 0.03, cos(t * 7) * 0.03, sin(t * 11) * 0.04]
+                    for (index, blow) in blows.enumerated() {
+                        let since = t - 0.3 - Double(index) * 0.45
+                        guard since >= 0, since < 0.2 else { continue }
+                        now.force += SIMD3(askew, 0, 1) * (blow * exp(-since / 0.025) * cos(since * 130))
+                    }
+                    return now
+                }
+                XCTAssertTrue(isWon, "\(name) \(askew)")
+            }
+        }
+    }
+
     func testOnlyKnocksOpenTheDoor() {
         func shaken(_ name: String, _ force: @escaping (Double) -> SIMD3<Double>) {
             open(38)
@@ -397,9 +419,9 @@ final class SolveTests: XCTestCase {
             return now
         }
         open(38)
-        // The door knocks at 0.8, 1.06 and 1.32 seconds, then again 3.9 later; the phone feels each a little after
+        // The door knocks at 0.8, 1.06 and 1.32 seconds, then again 6 later; the phone feels each a little after
         wait(9) { t in
-            let since = (t - 0.8).truncatingRemainder(dividingBy: 3.9)
+            let since = (t - 0.8).truncatingRemainder(dividingBy: 6)
             return t > 0.8 && (0..<3).contains { since > Double($0) * 0.26 + 0.17 && since < Double($0) * 0.26 + 0.22 } ? jolted(Motion()) : Motion()
         }
         XCTAssertFalse(isWon)
