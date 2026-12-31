@@ -16,9 +16,9 @@ RepoType: git
 Repo: https://github.com/BastLast/ProgressBar.git
 
 Builds:
-  - versionName: 2.4.1
-    versionCode: 20
-    commit: 9014d889b7b240bf96d99394268b55f66401b2e7
+  - versionName: 2.4.2
+    versionCode: 21
+    commit: 011e4bc30c054dfb43755e53fed8232ea7de49fa
     subdir: app
     gradle:
       - fdroid
@@ -27,5 +27,5 @@ Builds:
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags ^v[\d.]+$
-CurrentVersion: 2.4.1
-CurrentVersionCode: 20
+CurrentVersion: 2.4.2
+CurrentVersionCode: 21
