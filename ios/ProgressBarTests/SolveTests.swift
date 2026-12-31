@@ -126,6 +126,31 @@ final class SolveTests: XCTestCase {
         play([CGSize(width: 820, height: 1180), CGSize(width: 590, height: 820), CGSize(width: 375, height: 820), CGSize(width: 1180, height: 340), CGSize(width: 320, height: 320)])
     }
 
+    /// The two screens of an iPhone that folds: the small one outside, the large one inside.
+    private static let duo = (closed: CGSize(width: 678, height: 466), open: CGSize(width: 951, height: 669))
+
+    func testEveryLevelIsWonOnAPhoneThatFolds() { play([SolveTests.duo.closed, SolveTests.duo.open]) }
+
+    /// Folded or unfolded in the middle of any level, it stays whole on the other screen, and can still be won.
+    func testEveryLevelSurvivesTheFold() {
+        for (from, to) in [(SolveTests.duo.closed, SolveTests.duo.open), (SolveTests.duo.open, SolveTests.duo.closed)] {
+            for id in Levels.order {
+                open(id, size: from)
+                wait(0.5)
+                guard !isWon else { continue }
+                window.frame.size = to
+                game.view.frame = window.bounds
+                game.view.setNeedsLayout()
+                game.view.layoutIfNeeded()
+                let shown = level.convert(level.bounds, to: game.view)
+                XCTAssertTrue(game.view.bounds.insetBy(dx: -1, dy: -1).contains(shown), "\(id) is cut")
+                XCTAssertGreaterThan(shown.width * shown.height, to.width * to.height * 0.95, "\(id) leaves the screen empty")
+                solve(id)
+                XCTAssertTrue(isWon, "\(id) from \(from)")
+            }
+        }
+    }
+
     /// The window may change while a level is played: it stays whole, and what is under the finger stays there.
     func testALevelSurvivesItsWindow() {
         for id in [37, 44, 62, 90] {
