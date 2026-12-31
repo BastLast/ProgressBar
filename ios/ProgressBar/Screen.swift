@@ -324,6 +324,13 @@ final class Game: UIViewController {
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
+        if turnsAnyWay != turnedAnyWay {
+            turnedAnyWay = turnsAnyWay
+            // The other screen of the phone: the way it is held from now on is the one the level starts from
+            settled = 0
+            sensors.startAgain()
+            updateSides()
+        }
         fit()
     }
 
@@ -358,6 +365,14 @@ final class Game: UIViewController {
     /// Whether the screen must not turn with the phone: only where turning it is the level.
     private var keepsItsSide: Bool { (screen as? Level)?.usesMotion == true && settled > Game.settling }
 
+    /// An iPad, or an iPhone unfolded: its large screen turns any way too, whatever the sides asked for.
+    private var turnsAnyWay: Bool {
+        traitCollection.userInterfaceIdiom == .pad || traitCollection.horizontalSizeClass == .regular && traitCollection.verticalSizeClass == .regular
+    }
+
+    /// As it was at the last layout: folding the phone changes it.
+    private var turnedAnyWay = false
+
     private func updateSides() {
         if #available(iOS 16, *) { setNeedsUpdateOfSupportedInterfaceOrientations() }
         if #available(iOS 26, *) { setNeedsUpdateOfPrefersInterfaceOrientationLocked() }
@@ -366,18 +381,18 @@ final class Game: UIViewController {
     /// A level played by turning the phone should not turn with it; where the system lets it, `Motion.held` copes.
     override var supportedInterfaceOrientations: UIInterfaceOrientationMask {
         // There an iPad no longer keeps to one side: the canvas makes do with any
-        if #available(iOS 26, *), traitCollection.userInterfaceIdiom == .pad { return .all }
+        if #available(iOS 26, *), turnsAnyWay { return .all }
         guard keepsItsSide, let now = view.window?.windowScene?.interfaceOrientation else { return .landscape }
         return now == .landscapeLeft ? .landscapeLeft : now == .landscapeRight ? .landscapeRight : .landscape
     }
 
     @available(iOS 26, *)
     override var prefersInterfaceOrientationLocked: Bool {
-        // Never on an iPhone, which would then take itself for upright: allowing a single side is enough there
+        // Never on the small screen of an iPhone, which would then take itself for upright: allowing a single side is enough there
         #if DEBUG
         if UserDefaults.standard.bool(forKey: "upright") { return screen is Level }
         #endif
-        return traitCollection.userInterfaceIdiom == .pad && keepsItsSide
+        return turnsAnyWay && keepsItsSide
     }
 
     @objc private func slept() {

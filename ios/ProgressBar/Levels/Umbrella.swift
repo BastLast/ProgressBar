@@ -15,7 +15,7 @@ final class Umbrella: Level {
     override func build() {
         bar.center.y = barAt
         number.font = Fonts.heavy(80)
-        number.fit().at(barLeft + number.bounds.width / 2, 60)
+        number.fit().at(cornerLeft + number.bounds.width / 2, 60)
         x = W / 2
         for _ in 0..<Int(W / 14) {
             let view = UIView().sized(3, 14)

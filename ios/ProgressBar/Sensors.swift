@@ -48,6 +48,11 @@ class Sensors {
         }
     }
 
+    /// The phone was folded or unfolded: its sides are told from the screen in use once that has settled.
+    func startAgain() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [weak self] in if let self { self.start = self.orientation } }
+    }
+
     private var orientation: UIInterfaceOrientation {
         guard let scene = Sensors.scene else { return .landscapeRight }
         if #available(iOS 16, *) { return scene.effectiveGeometry.interfaceOrientation }

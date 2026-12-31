@@ -26,7 +26,7 @@ final class WrongClock: Level {
     override func build() {
         bar.center.y = H - 30
         number.font = Fonts.heavy(76)
-        number.fit().at(barLeft + number.bounds.width / 2, 58)
+        number.fit().at(cornerLeft + number.bounds.width / 2, 58)
         radius = min(150, (H - 118) / 2)
         // Leaves the clues their corner
         middle = CGPoint(x: min(W / 2, barLeft + barWidth - 242 - radius), y: (H - 118) / 2 + 16)

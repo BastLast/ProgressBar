@@ -126,14 +126,15 @@ final class SolveTests: XCTestCase {
         play([CGSize(width: 820, height: 1180), CGSize(width: 590, height: 820), CGSize(width: 375, height: 820), CGSize(width: 1180, height: 340), CGSize(width: 320, height: 320)])
     }
 
-    /// The two screens of an iPhone that folds: the small one outside, the large one inside.
-    private static let duo = (closed: CGSize(width: 678, height: 466), open: CGSize(width: 951, height: 669))
+    /// The two screens of an iPhone that folds: the small one outside, the large one inside. Unfolded while it lies on
+    /// its side, the large one stands upright.
+    private static let duo = (closed: CGSize(width: 678, height: 466), open: CGSize(width: 951, height: 669), upright: CGSize(width: 669, height: 951))
 
-    func testEveryLevelIsWonOnAPhoneThatFolds() { play([SolveTests.duo.closed, SolveTests.duo.open]) }
+    func testEveryLevelIsWonOnAPhoneThatFolds() { play([SolveTests.duo.closed, SolveTests.duo.open, SolveTests.duo.upright]) }
 
     /// Folded or unfolded in the middle of any level, it stays whole on the other screen, and can still be won.
     func testEveryLevelSurvivesTheFold() {
-        for (from, to) in [(SolveTests.duo.closed, SolveTests.duo.open), (SolveTests.duo.open, SolveTests.duo.closed)] {
+        for (from, to) in [(SolveTests.duo.closed, SolveTests.duo.open), (SolveTests.duo.open, SolveTests.duo.closed), (SolveTests.duo.closed, SolveTests.duo.upright)] {
             for id in Levels.order {
                 open(id, size: from)
                 wait(0.5)
@@ -144,11 +145,46 @@ final class SolveTests: XCTestCase {
                 game.view.layoutIfNeeded()
                 let shown = level.convert(level.bounds, to: game.view)
                 XCTAssertTrue(game.view.bounds.insetBy(dx: -1, dy: -1).contains(shown), "\(id) is cut")
-                XCTAssertGreaterThan(shown.width * shown.height, to.width * to.height * 0.95, "\(id) leaves the screen empty")
+                XCTAssertGreaterThan(shown.width, to.width * 0.97, "\(id) leaves the screen empty")
                 solve(id)
                 XCTAssertTrue(isWon, "\(id) from \(from)")
             }
         }
+    }
+
+    /// The camera of the small screen is in a corner, on either side: nothing to press may be hidden by it.
+    func testNothingToPressIsUnderTheCamera() {
+        let size = SolveTests.duo.closed
+        for id in Levels.order {
+            open(id, size: size)
+            wait(0.5)
+            for onTheLeft in [true, false] {
+                let insets = UIEdgeInsets(top: 0, left: onTheLeft ? 84 : 0, bottom: 34, right: onTheLeft ? 0 : 84)
+                let camera = CameraHole.cutout(in: size, insets: insets, onTheLeft: onTheLeft)!
+                func look(_ view: UIView) {
+                    if view is UIControl, !view.isHidden, view.bounds.width < 300 {
+                        let middle = view.convert(CGPoint(x: view.bounds.midX, y: view.bounds.midY), to: game.view)
+                        XCTAssertGreaterThan(middle.distance(to: camera.middle), camera.size.width / 2, "\(id): \(type(of: view)) \(view.accessibilityIdentifier ?? "")")
+                    }
+                    view.subviews.forEach(look)
+                }
+                look(level)
+            }
+        }
+    }
+
+    /// As measured on each kind of iPhone, lying on either side.
+    func testTheCameraIsWhereThePhoneHasIt() {
+        func found(_ window: CGSize, _ inset: CGFloat, _ onTheLeft: Bool) -> CameraHole.Cutout? {
+            CameraHole.cutout(in: window, insets: UIEdgeInsets(top: 0, left: onTheLeft ? inset : 0, bottom: 34, right: onTheLeft ? 0 : inset), onTheLeft: onTheLeft)
+        }
+        let folded = SolveTests.duo.closed
+        XCTAssertEqual(found(folded, 84, true)?.middle, CGPoint(x: 48, y: 48))
+        XCTAssertEqual(found(folded, 84, false)?.middle, CGPoint(x: 630, y: 418))
+        XCTAssertNil(found(SolveTests.duo.open, 0, true), "none on the screen inside")
+        XCTAssertEqual(found(CGSize(width: 874, height: 402), 62, true)?.middle, CGPoint(x: 33, y: 201))
+        XCTAssertEqual(found(CGSize(width: 844, height: 390), 47, false)?.middle, CGPoint(x: 828, y: 195))
+        XCTAssertNil(found(CGSize(width: 667, height: 375), 0, true))
     }
 
     /// The window may change while a level is played: it stays whole, and what is under the finger stays there.

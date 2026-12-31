@@ -42,6 +42,14 @@ class Level: Screen {
 
     required init?(coder: NSCoder) { nil }
 
+    /// Where a number in the top left corner starts: past the camera, for the phone that has it there.
+    var cornerLeft: CGFloat {
+        let insets = game.view.window?.safeAreaInsets ?? .zero
+        guard let camera = CameraHole.cutout(in: game.size, insets: insets, onTheLeft: insets.left > insets.right) else { return barLeft }
+        let isInTheCorner = camera.middle.x < game.size.width / 2 && camera.middle.y < game.size.height / 4
+        return isInTheCorner ? max(barLeft, (camera.middle.x + camera.size.width / 2) / max(0.1, game.size.width / W) + 12) : barLeft
+    }
+
     // MARK: What a level is made of
 
     func build() {}
