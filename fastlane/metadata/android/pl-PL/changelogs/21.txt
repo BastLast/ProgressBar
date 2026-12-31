@@ -1,0 +1,2 @@
+Drobne poprawki
+• Poziom 3 i ruchome znaki działają także przy wyłączonych animacjach Androida

@@ -1,0 +1,2 @@
+Kleine verbeteringen
+• Level 3 en de bewegende tekens werken nu ook als de animaties van Android uit staan

@@ -1,0 +1,2 @@
+Small fixes
+• Level 3 and the moving signs now work with Android's animations turned off

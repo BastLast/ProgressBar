@@ -1,0 +1,2 @@
+Petites corrections
+• Le niveau 3 et les signes animés marchent même si les animations d’Android sont désactivées

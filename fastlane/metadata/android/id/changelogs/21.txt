@@ -1,0 +1,2 @@
+Perbaikan kecil
+• Level 3 dan tanda yang bergerak kini berfungsi walau animasi Android dimatikan

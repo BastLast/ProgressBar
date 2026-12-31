@@ -1,0 +1,2 @@
+Kleine Korrekturen
+• Level 3 und die bewegten Zeichen funktionieren jetzt auch, wenn die Android-Animationen ausgeschaltet sind

@@ -11,6 +11,7 @@ Trzeba będzie naciskać, jasne. Ale też potrząsać, przechylać, odwracać, w
 • Wskazówki, gdy utkniesz, i żetony na pominięcie poziomu
 • Wszystkie ulubione poziomy do ponownej gry
 • Trzy style graficzne do wyboru
+• Bez reklam. W menu jest tylko link do Crownicles, innej gry autora
 • Bez konta, bez połączenia i bez uprawnień do przyznania. Nic nie jest wysyłane, dopóki nie włączysz osiągnięć Gier Google Play: są opcjonalne i na początku wyłączone
 
 Jeśli w telefonie brakuje czujnika, poziom, który go wymaga, jest pomijany.

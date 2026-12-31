@@ -1,4 +1,2 @@
-Level 37 neu gemacht, und ein echtes Schnurren
-• Level 37: ein Stempel, und das Rätsel ergibt endlich Sinn
-• Level 64 ist auch ohne Vibration zu schaffen: Frag nach dem Tipp
-• Die Katze in Level 75 schnurrt jetzt richtig und mag es, gestreichelt zu werden
+Kleine Korrekturen
+• Level 3 und die bewegten Zeichen funktionieren jetzt auch, wenn die Android-Animationen ausgeschaltet sind

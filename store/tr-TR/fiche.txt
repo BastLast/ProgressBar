@@ -11,6 +11,7 @@ Elbette basman gerekecek. Ama sallaman, eğmen, ters çevirmen, kapatman, şarja
 • Takıldığında ipuçları ve bölüm atlamak için jetonlar
 • Sevdiğin tüm bölümleri yeniden oyna
 • Seçebileceğin üç görsel stil
+• Reklam yok. Menüde yalnızca yapımcının diğer oyunu Crownicles'a bir bağlantı var
 • Hesap yok, bağlantı yok, verilecek izin yok. İsteğe bağlı olan ve başta kapalı duran Google Play Games başarılarını açmadıkça hiçbir şey gönderilmez
 
 Telefonunda bir sensör yoksa, ona ihtiyaç duyan bölüm atlanır.

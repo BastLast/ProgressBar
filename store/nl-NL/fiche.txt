@@ -11,6 +11,7 @@ Je moet drukken, natuurlijk. Maar ook schudden, kantelen, omdraaien, uitzetten, 
 • Hints als je vastzit, en munten om een level over te slaan
 • Al je favoriete levels opnieuw spelen
 • Drie grafische stijlen om uit te kiezen
+• Geen reclame. Het menu heeft alleen een link naar Crownicles, het andere spel van de maker
 • Geen account, geen verbinding en geen toestemmingen. Er wordt niets verstuurd zolang je de prestaties van Google Play Games niet aanzet: ze zijn optioneel en staan in het begin uit
 
 Mist je telefoon een sensor, dan wordt het bijbehorende level overgeslagen.

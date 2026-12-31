@@ -11,6 +11,7 @@ Tentu kamu harus menekan. Tapi juga mengguncang, memiringkan, membalik, mematika
 • Petunjuk saat kamu buntu, dan token untuk melewati level
 • Semua level favoritmu bisa dimainkan lagi
 • Tiga gaya visual untuk dipilih
+• Tanpa iklan. Menu hanya memuat tautan ke Crownicles, game lain dari pembuatnya
 • Tanpa akun, tanpa koneksi, dan tanpa izin yang harus diberikan. Tidak ada yang dikirim selama kamu tidak mengaktifkan pencapaian Google Play Game, yang opsional dan awalnya mati
 
 Jika ponselmu tidak punya suatu sensor, level yang membutuhkannya dilewati.

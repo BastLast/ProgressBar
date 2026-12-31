@@ -1,0 +1,2 @@
+Pequenas correções
+• O nível 3 e os sinais animados funcionam mesmo com as animações do Android desativadas

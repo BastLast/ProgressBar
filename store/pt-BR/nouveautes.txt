@@ -1,4 +1,2 @@
-Nível 37 refeito, e um ronronar de verdade
-• Nível 37: um carimbo, para um enigma que enfim faz sentido
-• O nível 64 pode ser vencido mesmo se o celular não vibrar: peça a dica
-• O gato do 75 ronrona de verdade e gosta de carinho
+Pequenas correções
+• O nível 3 e os sinais animados funcionam mesmo com as animações do Android desativadas

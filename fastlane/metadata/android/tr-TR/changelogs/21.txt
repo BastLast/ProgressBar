@@ -1,0 +1,2 @@
+Küçük düzeltmeler
+• 3. bölüm ve hareketli işaretler, Android animasyonları kapalıyken de çalışıyor

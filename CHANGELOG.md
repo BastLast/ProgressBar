@@ -2,6 +2,13 @@
 
 What each version brought to the players, with the date it reached Google Play. Since 2.4.0, the iPhone and iPad game has the same versions; its first one is under [iPhone](#iphone).
 
+## 2.4.2 (2026-12-31)
+
+Small fixes on Android
+
+- Level 3 shows when its button can be pressed again, even with the animations of Android turned off
+- The signs that hint at a gesture move with the animations turned off too
+
 ## 2.4.1 (2026-12-31)
 
 Level 37 made anew, and a real purr
