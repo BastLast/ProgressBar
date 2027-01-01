@@ -77,6 +77,15 @@ abstract class LevelPlayer : Player() {
         rest(50)
     }
 
+    /** Held for exactly so long, as the events say it even where they come late. */
+    protected fun pulse(place: Pair<Float, Float>, lasts: Long) {
+        val down = SystemClock.uptimeMillis()
+        send(MotionEvent.ACTION_DOWN, down, down, place)
+        rest((down + lasts - SystemClock.uptimeMillis()).coerceAtLeast(0))
+        send(MotionEvent.ACTION_UP, down, down + lasts, place)
+        rest(50)
+    }
+
     /** Goes through every place without lifting the finger, which stays still for an instant before it is. */
     protected fun Activity.drag(vararg places: Pair<Float, Float>, steps: Int = 12, pace: Long = 10, settle: Long = 80) {
         val points = places.map { on(it.first, it.second) }

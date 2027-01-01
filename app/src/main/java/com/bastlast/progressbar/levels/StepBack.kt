@@ -106,6 +106,6 @@ class StepBack : Level() {
 
         /** In the hard version: the same, and how much nearer it comes each second. */
         const val REST_HARD_SECONDS = 0.3f
-        const val DRAWN_IN = 1.5f
+        const val DRAWN_IN = 1.4f
     }
 }

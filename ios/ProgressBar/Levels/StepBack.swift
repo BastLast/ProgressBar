@@ -10,7 +10,7 @@ final class StepBack: Level {
     private var isPinching = false, lastTap = -1.0, lastTouch = -1.0
     private var start: CGPoint?, slide = CGPoint.zero
     /// How much nearer it comes each second, in the hard version.
-    private static let drawnIn = 1.5
+    private static let drawnIn = 1.4
     private static let fall = (from: 0.9, to: 1.4)
 
     /// So close that only the feet of the digits and the edge of the bar are seen.

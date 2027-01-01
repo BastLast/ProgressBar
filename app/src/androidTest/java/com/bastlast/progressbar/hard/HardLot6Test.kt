@@ -58,7 +58,7 @@ class HardLot6Test : HardPlayer() {
             while (!isOver) {
                 waitFor { telegraph.listening }
                 for (long in onScreen { telegraph.message }) if (!isOver) {
-                    press(at(R.id.button), heldFor = if (long) 400 else 60)
+                    pulse(at(R.id.button), lasts = if (long) 400 else 60)
                     rest(60)
                 }
             }

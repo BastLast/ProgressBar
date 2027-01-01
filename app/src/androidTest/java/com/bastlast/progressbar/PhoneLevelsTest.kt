@@ -282,11 +282,11 @@ class PhoneLevelsTest : LevelPlayer() {
         play(35) {
             this as SecretSignals
             listen()
-            tap(at(R.id.button), heldFor = if (message[0]) 60 else 500)
+            pulse(at(R.id.button), lasts = if (message[0]) 60 else 500)
             assertEquals("a mistake wins nothing", 0, filled())
             repeat(3) {
                 listen()
-                message.forEach { long -> press(at(R.id.button), heldFor = if (long) 500 else 60); rest(100) }
+                message.forEach { long -> pulse(at(R.id.button), lasts = if (long) 500 else 60); rest(100) }
             }
         }
     }
