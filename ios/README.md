@@ -70,7 +70,7 @@ Même ordre et mêmes identifiants que `Levels.kt`, sauf deux niveaux remplacés
 | 41 | 6 Le noir | le capteur de lumière est interdit aux jeux : il faut passer le téléphone en **mode sombre** (ou en sortir) |
 | 14 | 17 Volume | arriver au volume maximum gagne : au-delà, iOS ne signale plus les appuis |
 | 31 | 42 La barre cachée | la barre d'état n'existe pas en paysage : c'est **celle du jeu** qui descend du bord supérieur |
-| 32 | 21 La main au-dessus | capteur de proximité, **ou** la main qui balaie l'écran |
+| 32 | 21 La main au-dessus | **la main qui balaie l'écran**, aller et retour : iOS laisse le capteur de proximité endormi quand le jeu est couché (essayé sur un iPhone) |
 | 39 | 33 Demi-tour | pas de bouton retour : le geste de retour, **depuis le bord gauche** ; aucune flèche pour sortir, et le menu si l'on quitte le jeu puis revient |
 | 56 | 54 La bille et le trou | Dynamic Island ou encoche ; ailleurs, un objectif dessiné |
 | 62 | 36 Apesanteur | se gagne **sans lâcher** le téléphone, en le baissant d'un coup : l'App Store refuse les jeux qui le font lancer |

@@ -6975,5 +6975,37 @@
     "es": "Vuelve atrás, sin miedo: todo empieza en el borde izquierdo.",
     "it": "Torna indietro, senza paura: tutto parte dal bordo sinistro.",
     "pt": "Volte, sem medo: tudo começa na borda esquerda."
+  },
+  "hint_21_1": {
+    "en": "Someone is waving at you. Be polite.",
+    "fr": "On vous fait coucou. Soyez poli.",
+    "de": "Da winkt dir jemand. Sei höflich.",
+    "es": "Alguien te saluda. Sé educado.",
+    "it": "Qualcuno ti saluta. Sii gentile.",
+    "nl": "Er zwaait iemand naar je. Wees beleefd.",
+    "pl": "Ktoś do ciebie macha. Odpowiedz grzecznie.",
+    "pt": "Alguém está acenando para você. Seja gentil.",
+    "id": "Ada yang melambai padamu. Balaslah dengan sopan.",
+    "ja": "だれかが手を振っています。お返事をどうぞ。",
+    "ko": "누군가 손을 흔들고 있어요. 인사해 주세요.",
+    "ru": "Вам кто-то машет. Будьте вежливы.",
+    "tr": "Biri sana el sallıyor. Kibar ol.",
+    "zh-Hans": "有人在向你挥手。礼貌一点。"
+  },
+  "hint_21_2": {
+    "en": "Wave back, your hand on the screen, from side to side.",
+    "fr": "Répondez : la main sur l'écran, de gauche à droite et retour.",
+    "de": "Wink zurück: mit der Hand auf dem Bildschirm, hin und her.",
+    "es": "Devuélvele el saludo: la mano en la pantalla, de lado a lado.",
+    "it": "Ricambia: la mano sullo schermo, da un lato all'altro.",
+    "nl": "Zwaai terug: met je hand op het scherm, heen en weer.",
+    "pl": "Odmachaj: dłonią po ekranie, w lewo i w prawo.",
+    "pt": "Acene de volta: a mão na tela, de um lado para o outro.",
+    "id": "Balas lambaiannya: tangan di layar, ke kiri dan ke kanan.",
+    "ja": "手を画面にあてて、左右に振り返しましょう。",
+    "ko": "손을 화면에 대고 좌우로 흔들어 주세요.",
+    "ru": "Помашите в ответ: ладонью по экрану, туда и обратно.",
+    "tr": "Sen de salla: elin ekranda, bir sağa bir sola.",
+    "zh-Hans": "把手放在屏幕上，左右挥动回应。"
   }
 }

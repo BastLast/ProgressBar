@@ -1,12 +1,14 @@
 import UIKit
 
-/// A train about to leave, on a rail that is the bar: someone waves from its window, and waits for an answer. Pass a
-/// hand over the screen, several times: each one brings somebody else to a window, and then the train goes. The
-/// proximity sensor counts them on an iPhone that has it awake; everywhere else, and on iPads that have none, the
-/// hand wipes the screen and is felt by it.
+/// A train about to leave, on a rail that is the bar: someone waves from its window, and waits for an answer. Wave back
+/// with a hand on the screen, from side to side: each pass brings somebody else to a window, and then the train goes.
+/// The proximity sensor, which counts the hand on Android, is kept asleep by iOS while a game lies on its side; it
+/// still counts should it wake.
 final class WavingHand: Level {
     private var covered = false
     private var from: CGPoint?
+    /// Which way the hand last went, 1 to the right: there and back are two passes.
+    private var way: CGFloat = 0
     private var last = -1.0
 
     /// Where the rail is, under the middle of the bar.
@@ -78,7 +80,7 @@ final class WavingHand: Level {
     override func advance(_ dt: Double) { super.advance(dt); if isWon { live(dt) } }
 
     private func pass() {
-        guard time - last > 0.25 else { return }
+        guard time - last > 0.15 else { return }
         last = time
         filled += 20
         joy = 1.1
@@ -86,12 +88,19 @@ final class WavingHand: Level {
         tap()
     }
 
-    override func down(_ p: CGPoint) { from = p; no = 0.6 }
+    override func down(_ p: CGPoint) { from = p; way = 0; no = 0.6 }
 
     override func move(_ p: CGPoint) {
-        guard let from, abs(p.x - from.x) > W * 0.3 else { return }
-        self.from = nil
-        pass()
+        guard let from else { return }
+        let side: CGFloat = p.x > from.x ? 1 : -1
+        if side == way {
+            // Further the same way: it is from there that it will come back
+            self.from = p
+        } else if abs(p.x - from.x) > W * 0.18 {
+            way = side
+            self.from = p
+            pass()
+        }
     }
 
     private func live(_ dt: Double) {

@@ -60,7 +60,9 @@ extension SolveTests {
         case 18: wait(4) { t in Motion(up: [0, 0.5, 0.87], force: SIMD3(0, 0.5, 0.87) * (Int(t * 6) % 2 == 0 ? 2.4 : 0.8)) }
         case 21:
             sensors.near = true; wait(0.4); XCTAssertEqual(l.filled, 20); sensors.near = false; wait(0.4)
-            for _ in 0..<4 { swipe(400); wait(0.3) }
+            // There and back, without lifting the hand, then once more
+            drag([at(W * 0.3, 300), at(W * 0.7, 300), at(W * 0.3, 300), at(W * 0.7, 300)], in: 1.2); XCTAssertEqual(l.filled, 80)
+            wait(0.3); swipe(400)
         case 23: wait(4) { t in Motion(heading: max(0, 150 - t * 80)) }
         case 25: hold.spin = -3; wait(3)
         case 27: hold = held(0, 0, -1); wait(2.5)
