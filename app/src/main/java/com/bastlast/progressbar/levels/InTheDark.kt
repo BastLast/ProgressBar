@@ -8,6 +8,7 @@ import android.hardware.SensorEvent
 import android.os.Bundle
 import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
+import androidx.annotation.VisibleForTesting
 import androidx.core.graphics.withClip
 import androidx.core.graphics.withRotation
 import androidx.core.graphics.withTranslation
@@ -36,7 +37,10 @@ class InTheDark : SensorLevel(Sensor.TYPE_LIGHT) {
     /** In the HARDCORE mode: how dark the phone is, in percent, for how long, and whether the owl has gone out. */
     private var night = 0
     private var nightFor = 0f
-    private var isOut = false
+
+    @VisibleForTesting
+    internal var isOut = false
+        private set
 
     private class Leaf(var x: Float, var y: Float, var age: Float = 0f)
 

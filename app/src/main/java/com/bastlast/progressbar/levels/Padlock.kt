@@ -4,6 +4,7 @@ import android.graphics.Canvas
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
+import androidx.annotation.VisibleForTesting
 import androidx.core.view.doOnLayout
 import androidx.core.view.isVisible
 import com.bastlast.progressbar.R
@@ -33,6 +34,10 @@ class Padlock : Level(R.layout.padlock) {
     private var beat = 0f
     private var open = 0f
     private var waits = 0f
+
+    /** Whether the bar has not told yet. */
+    @VisibleForTesting
+    internal val isThinking get() = waits > 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

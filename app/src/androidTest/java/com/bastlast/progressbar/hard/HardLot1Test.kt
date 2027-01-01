@@ -9,7 +9,9 @@ import android.widget.SeekBar
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.levels.HoldButton
+import com.bastlast.progressbar.levels.InTheDark
 import com.bastlast.progressbar.levels.OneButton
+import com.bastlast.progressbar.levels.Padlock
 import com.bastlast.progressbar.levels.PingPong
 import com.bastlast.progressbar.levels.RollingBall
 import com.bastlast.progressbar.levels.SliderStop
@@ -86,6 +88,7 @@ class HardLot1Test : HardPlayer() {
         },
         // A digit at a time, as long as it gets warmer
         13 to {
+            val lock = this as Padlock
             rest(1_500)
             for (id in listOf(R.id.digit1, R.id.digit2, R.id.digit3, R.id.digit4)) {
                 var best = filled() to 0
@@ -93,12 +96,12 @@ class HardLot1Test : HardPlayer() {
                 while (turn < 9 && !isOver) {
                     tapHard(at(id))
                     turn++
-                    rest(1_050)
+                    waitFor { !lock.isThinking }
                     val now = if (isOver) break else filled()
                     if (now > best.first) best = now to turn else if (turn > best.second + 1 && best.second > 0) break
                 }
                 repeat((best.second - turn + 10) % 10) { tapHard(at(id)); rest(60) }
-                rest(1_050)
+                waitFor { !lock.isThinking }
             }
         },
         // One end, then the other
@@ -113,10 +116,15 @@ class HardLot1Test : HardPlayer() {
         },
         // Night, until the owl is out, then day
         6 to {
-            for ((light, lasts) in listOf(300f to 1_700, 0f to 2_500, 300f to 1_500)) {
-                val end = SystemClock.uptimeMillis() + lasts
-                while (!isOver && SystemClock.uptimeMillis() < end) { feel(0f, light, 0f, Sensor.TYPE_LIGHT); rest(40) }
+            val owl = this as InTheDark
+            fun lit(light: Float, seconds: Int, isEnough: () -> Boolean) {
+                val end = SystemClock.uptimeMillis() + seconds * 1_000
+                while (!isOver && !onScreen(isEnough) && SystemClock.uptimeMillis() < end) { feel(0f, light, 0f, Sensor.TYPE_LIGHT); rest(40) }
             }
+            lit(300f, 2) { false }
+            lit(0f, 15) { owl.isOut }
+            react()
+            lit(300f, 5) { false }
         },
         // As it gets there, which is seen coming
         10 to {

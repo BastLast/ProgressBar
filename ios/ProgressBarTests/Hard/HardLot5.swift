@@ -4,7 +4,8 @@ import XCTest
 /// Lot 5 of the great redraw: 58 40 65 85 92 49 64, and 25 30 102 32 29 31. See HardHarness, and Hard0 for examples.
 extension SolveTests {
     /// The way of the game still wins these, and why.
-    static let oldStillWins5 = [31: "nothing harder there: the menu of the phone cannot be made harder, only longer"]
+    static let oldStillWins5 = [32: "started again, it goes by the clock of this Mac, which may be right by chance; see testTheBellIsCounted",
+                                31: "nothing harder there: the menu of the phone cannot be made harder, only longer"]
 
     var hard5: [Int: () -> Void] {
         [
@@ -128,6 +129,18 @@ extension SolveTests {
 
     /// How far a hand of flesh is from what it means to do, from -1 to 1; 0 for the sure one.
     private var trembles: Double { Double(near(.zero).x) / 6 }
+
+    /// As in the game, when the minute is half over, and when it is seen on the clock: too early both times.
+    func testTheBellIsCounted() {
+        for second in [10, 15] as [Double] {
+            openHard(32)
+            (level as! MinuteStrike).now = { Date(timeIntervalSince1970: 1_800_000_000 + second) }
+            wait(1.6)
+            press("key")
+            XCTAssertEqual(falls, 1)
+            XCTAssertFalse(isWon)
+        }
+    }
 
     func testHardLot5() { check(hard5, old: SolveTests.oldStillWins5) }
 }

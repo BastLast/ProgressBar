@@ -6,7 +6,6 @@ extension SolveTests {
     /// The way of the game still wins these, and why.
     static let oldStillWinsLot4: [Int: String] = [
         68: "the hand of the tests taps nineteen bubbles in a second: that of a player has to slide",
-        6: "nothing harder there, on purpose: twice into the settings of the phone would be a chore",
         54: "a ball more, which bounces more: the hand of the tests always knows the slope it takes"
     ]
 
@@ -101,8 +100,7 @@ extension SolveTests {
                     self.drag([self.at(level.whole.minX + 6, level.H / 2), self.at(level.whole.minX + 190, level.H / 2)])
                 }
                 self.wait(0.5)
-            },
-            6: { _ = self.solveWithThePhone(6) }
+            }
         ]
     }
 
