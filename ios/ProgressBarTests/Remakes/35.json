@@ -43,13 +43,16 @@
    {"when": {"kind": "release", "thing": 3}, "then": [{"kind": "fail"}, {"kind": "set", "thing": 13, "amount": 1}, {"kind": "set", "thing": 10, "amount": 1}, {"kind": "set", "thing": 12, "amount": -60}, {"kind": "set", "thing": 16}, {"kind": "paint", "thing": 3, "tint": "line"}, {"kind": "add", "thing": 30, "amount": 1}], "ifs": [{"when": {"kind": "atMost", "thing": 13}}, {"when": {"kind": "atLeast", "thing": 15, "amount": 28}, "isNot": true}, {"when": {"kind": "atLeast", "thing": 14, "amount": 2}}]},
    {"when": {"kind": "atMost", "thing": 13}, "then": [{"kind": "add", "thing": 16, "amount": 10}], "goesOn": true},
    {"when": {"kind": "atLeast", "thing": 16, "amount": 70}, "then": [{"kind": "set", "thing": 13, "amount": 1}, {"kind": "set", "thing": 10, "amount": 1}, {"kind": "set", "thing": 12, "amount": -60}, {"kind": "set", "thing": 16}, {"kind": "paint", "thing": 3, "tint": "line"}], "ifs": [{"when": {"kind": "atMost", "thing": 13}}]},
-   {"when": {"kind": "same", "thing": 10, "other": 11}, "then": [{"kind": "add", "thing": 1, "amount": 50}, {"kind": "add", "thing": 11, "amount": 2}, {"kind": "set", "thing": 13, "amount": 1}, {"kind": "set", "thing": 10, "amount": 1}, {"kind": "set", "thing": 12, "amount": -60}, {"kind": "set", "thing": 16}, {"kind": "paint", "thing": 3, "tint": "line"}], "ifs": [{"when": {"kind": "atMost", "thing": 13}}]},
-   {"when": {"kind": "atLeast", "thing": 1, "amount": 50}, "then": [{"kind": "random", "thing": 21, "amount": 2}, {"kind": "random", "thing": 22, "amount": 2}, {"kind": "random", "thing": 23, "amount": 2}, {"kind": "random", "thing": 24, "amount": 2}, {"kind": "random", "thing": 25, "amount": 2}]},
+   {"when": {"kind": "same", "thing": 10, "other": 11}, "then": [{"kind": "add", "thing": 1, "amount": 34}, {"kind": "add", "thing": 11, "amount": 1}, {"kind": "set", "thing": 13, "amount": 1}, {"kind": "set", "thing": 10, "amount": 1}, {"kind": "set", "thing": 12, "amount": -60}, {"kind": "set", "thing": 16}, {"kind": "paint", "thing": 3, "tint": "line"}], "ifs": [{"when": {"kind": "atMost", "thing": 13}}]},
+   {"when": {"kind": "atLeast", "thing": 1, "amount": 34}, "then": [{"kind": "random", "thing": 21, "amount": 2}, {"kind": "random", "thing": 22, "amount": 2}, {"kind": "random", "thing": 23, "amount": 2}, {"kind": "random", "thing": 24, "amount": 2}, {"kind": "random", "thing": 25, "amount": 2}]},
+   {"when": {"kind": "atLeast", "thing": 1, "amount": 68}, "then": [{"kind": "random", "thing": 21, "amount": 2}, {"kind": "random", "thing": 22, "amount": 2}, {"kind": "random", "thing": 23, "amount": 2}, {"kind": "random", "thing": 24, "amount": 2}, {"kind": "random", "thing": 25, "amount": 2}]},
    {"when": {"kind": "atLeast", "thing": 1, "amount": 100}, "then": [{"kind": "win"}]},
    {"when": {"kind": "after", "amount": 300}, "ifs": [{"when": {"kind": "atMost", "thing": 1}}], "then": [{"kind": "set", "thing": 30, "amount": 2}]}]},
  "play": [
   {"wait": 3.3},
   {"times": 3, "then": [{"hold": 3}, {"wait": 0.1}, {"times": 1, "until": [14, 2], "then": [{"release": 3}]}, {"wait": 0.4}, {"release": 3}, {"wait": 0.1}]},
+  {"wait": 3.9},
+  {"times": 4, "then": [{"hold": 3}, {"wait": 0.1}, {"times": 1, "until": [14, 2], "then": [{"release": 3}]}, {"wait": 0.4}, {"release": 3}, {"wait": 0.1}]},
   {"wait": 4.8},
   {"times": 5, "then": [{"hold": 3}, {"wait": 0.1}, {"times": 1, "until": [14, 2], "then": [{"release": 3}]}, {"wait": 0.4}, {"release": 3}, {"wait": 0.1}]}],
  "wrong": [

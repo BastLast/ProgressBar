@@ -77,7 +77,7 @@ extension SolveTests {
         case 33: for _ in 0..<3 { drag([at(l.whole.minX + 6, H / 2), at(l.whole.minX + 190, H / 2)]) }
         case 35:
             let level = l as! SecretSignals, key = find("key") as! Key
-            for _ in 0..<2 where !isWon {
+            for _ in 0..<3 where !isWon {
                 while !level.isListening { wait(0.1) }
                 for long in level.message { key.sendActions(for: .touchDown); wait(long ? 0.5 : 0.1); key.sendActions(for: .touchUpInside); wait(0.1) }
             }
