@@ -48,6 +48,9 @@ internal abstract class Chalk(protected val scene: Scene) {
     protected val calm by lazy { com.bastlast.progressbar.isCalm }
     protected val bits = mutableListOf<Bit>()
 
+    /** How fast what flies falls faster. */
+    protected var weight = 0f
+
     protected abstract fun picture()
     protected abstract fun live(seconds: Float)
 
@@ -60,6 +63,7 @@ internal abstract class Chalk(protected val scene: Scene) {
         time += seconds
         for (bit in bits) {
             bit.age += seconds
+            bit.speedY += weight * seconds
             bit.x += bit.speedX * seconds
             bit.y += bit.speedY * seconds
         }

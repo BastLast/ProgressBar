@@ -25,6 +25,8 @@ class Chalk {
     private(set) var time: CGFloat = 0
     let calm = UIAccessibility.isReduceMotionEnabled
     var bits: [Bit] = []
+    /// How fast what flies falls faster.
+    var weight: CGFloat = 0
     private(set) var view: Picture!
 
     /// Over the bar and the number unless told otherwise, in this area only.
@@ -45,6 +47,7 @@ class Chalk {
         time += seconds
         for index in bits.indices {
             bits[index].age += seconds
+            bits[index].speedY += weight * seconds
             bits[index].x += bits[index].speedX * seconds
             bits[index].y += bits[index].speedY * seconds
         }
