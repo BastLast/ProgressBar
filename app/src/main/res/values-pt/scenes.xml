@@ -13,6 +13,7 @@
     <string name="scene21">Um trem parado sobre um trilho que é a barra; em uma janela alguém acena e depois espera</string>
     <string name="scene22">Um acordeão fechado no meio de um trilho do tamanho de uma barra; o fole respira um pouco</string>
     <string name="scene24">A barra é o andaime de um limpador de janelas, preso por uma corda em cada ponta; cada corda desce até o seu botão</string>
+    <string name="scene26">Quatro cantores lado a lado sob uma cortina presa à barra, da voz mais grave à mais aguda</string>
     <string name="scene27">Um duelo de cartas, uma para cada um. A raposa do outro lado mantém as duas patas sobre a dela, virada para baixo; a sua, o 37, está virada para cima, e ela se debruça para olhar. A carta vira junto com o celular</string>
     <string name="scene29">Alguém na cama de touca, com a barra como edredom, mantém um olho aberto; ao lado há um abajur aceso</string>
     <string name="scene28">Um nível de bolha visto de cima; no meio do vidro redondo, um anel, e uma bolha que passeia em volta</string>
@@ -31,7 +32,7 @@
     <string name="scene42">Três sorvetes derretem ao sol; um tracejado no lugar da barra, e a franja de um toldo bem no alto da tela</string>
     <string name="scene43">Uma barra grossa que para de encher, com a ponta vazia; embaixo, um caranguejo corta o ar com sua pinça</string>
     <string name="scene44">Uma gangorra em um parquinho: é a barra. O número está na ponta esquerda e a faz descer; na outra ponta, uma criança ficou no ar</string>
-    <string name="scene45">Sete teclas de piano; uma onda passa por elas da esquerda para a direita</string>
+    <string name="scene45">Um velho piano de sete teclas, com uma vela para cada uma em cima, na barra; uma onda percorre as teclas da esquerda para a direita</string>
     <string name="scene46">Uma preguiça que não consegue dormir em uma rede, que é a barra; acima, uma lanterna balança devagar</string>
     <string name="scene47">Cinco flores em uma jardineira de cinco partes, com as raízes ligadas por baixo. As três do meio estão abertas e suas partes cheias; as duas das pontas dormem e as delas estão vazias</string>
     <string name="scene48">Uma camada para raspar cobre tudo; um canto raspado deixa ver a ponta de uma barra vazia, aberta em cima</string>
@@ -56,7 +57,7 @@
     <string name="scene67">Uma cama de hospital onde está deitada a barra, cheia, com um termômetro na boca e um grande curativo com uma ponta soltando</string>
     <string name="scene68">Algo muito comprido embrulhado em uma folha com dezenove bolhas para estourar, e um número cujas voltas brilham como elas</string>
     <string name="scene69">Uma caverna escura cheia de olhos: morcegos pendem da barra, e se vê o contorno de uma lanterna</string>
-    <string name="scene70">Quatro fileiras de tijolos com uma coluna vazia, e uma peça comprida deitada acima delas</string>
+    <string name="scene70">Uma casa de quatro andares às escuras com uma coluna vazia; em cima, um longo elevador deitado pende de um guindaste, que é a barra</string>
     <string name="scene71">Um número de dois algarismos e uma barra cheia na mesma medida</string>
     <string name="scene72">Um ladrão atrás de uma planta no começo da barra, uma joia no fim; entre eles, um monstro cujo único olho abre e fecha</string>
     <string name="scene74">Um quarto que se move com o celular; um ursinho em uma prateleira olha para um barbante cuja ponta não se vê</string>

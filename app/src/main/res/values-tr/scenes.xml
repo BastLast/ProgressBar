@@ -13,6 +13,7 @@
     <string name="scene21">Çubuğun ray olduğu yerde duran bir tren; pencerelerden birinde biri el sallıyor, sonra bekliyor</string>
     <string name="scene22">Çubuk uzunluğunda bir rayın ortasında kapalı bir akordeon; körüğü hafifçe nefes alıyor</string>
     <string name="scene24">Çubuk bir cam silicinin iskelesi, iki ucundan birer halatla asılı; her halat kendi düğmesine iniyor</string>
+    <string name="scene26">Çubuğa asılı perdenin altında, en kalın sesten en inceye, yan yana dört şarkıcı</string>
     <string name="scene27">Birer kartla düello. Karşıdaki tilki iki patisini kapalı duran kartının üstünde tutuyor; seninki, 37, açık duruyor ve tilki bakmak için eğiliyor. Kart telefonla birlikte dönüyor</string>
     <string name="scene29">Gece başlığıyla yatakta, yorganı çubuk olan biri tek gözünü açık tutuyor; yanında bir lamba yanıyor</string>
     <string name="scene28">Yukarıdan görülen bir su terazisi; yuvarlak camının ortasında bir halka ve çevresinde gezinen bir kabarcık</string>
@@ -31,7 +32,7 @@
     <string name="scene42">Üç dondurma güneşte eriyor; çubuğun yerinde kesik çizgiler, ekranın en üstünde bir tentenin saçağı var</string>
     <string name="scene43">Dolmayı bırakan, ucu boş kalan kalın bir çubuk; altında bir yengeç kıskacıyla havayı kesiyor</string>
     <string name="scene44">Oyun parkında bir tahterevalli: çubuk işte bu. Sayı sol ucunda duruyor ve onu aşağı çekiyor; öbür uçta bir çocuk havada kalmış</string>
-    <string name="scene45">Yedi piyano tuşu; üzerlerinden soldan sağa bir dalga geçiyor</string>
+    <string name="scene45">Yedi tuşlu eski bir piyano ve üstünde, çubukta, her tuş için bir mum; tuşlardan soldan sağa bir dalga geçiyor</string>
     <string name="scene46">Çubuğun hamak olduğu yerde uyuyamayan bir tembel hayvan; üstünde bir fener yavaşça sallanıyor</string>
     <string name="scene47">Beş parçalı bir saksıda beş çiçek, kökleri aşağıda birbirine bağlı. Ortadaki üçü açık ve parçaları dolu, uçtaki ikisi uyuyor ve onlarınki boş</string>
     <string name="scene48">Kazınacak bir katman her şeyi kaplıyor; kazınmış bir köşeden, üstü açık boş bir çubuğun ucu görünüyor</string>
@@ -56,7 +57,7 @@
     <string name="scene67">Bir hastane yatağı; ağzında termometreyle dolu çubuk yatıyor, üstünde bir ucu kalkmış büyük bir yara bandı var</string>
     <string name="scene68">Patlatılacak on dokuz baloncuklu naylona sarılı çok uzun bir şey ve halkaları onlar gibi parlayan bir sayı</string>
     <string name="scene69">Gözlerle dolu karanlık bir mağara: yarasalar çubuğa asılı, bir el fenerinin dış çizgisi görünüyor</string>
-    <string name="scene70">Bir sütunu boş dört sıra tuğla ve üstlerinde yatan uzun bir parça</string>
+    <string name="scene70">Dört karanlık katlı, bir sütunu boş bir ev; üstünde, çubuk olan vinçten uzun bir asansör yatık olarak sarkıyor</string>
     <string name="scene71">İki basamaklı bir sayı ve o kadar dolu bir çubuk</string>
     <string name="scene72">Çubuğun başında bir bitkinin arkasında bir hırsız, sonunda bir mücevher; aralarında tek gözünü açıp kapayan bir canavar</string>
     <string name="scene74">Telefonla birlikte hareket eden bir oda; raftaki oyuncak ayı, ucu görünmeyen bir ipe bakıyor</string>

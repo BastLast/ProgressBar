@@ -13,6 +13,7 @@
     <string name="scene21">Un train à l\'arrêt sur un rail qui est la barre ; à une fenêtre, quelqu\'un fait signe de la main, puis attend</string>
     <string name="scene22">Un accordéon fermé, au milieu d\'un rail long comme une barre ; son soufflet respire un peu</string>
     <string name="scene24">La barre est la nacelle d’un laveur de vitres, pendue par une corde à chaque bout ; chaque corde descend jusqu’à son bouton</string>
+    <string name="scene26">Quatre chanteurs côte à côte sous un rideau pendu à la barre, de la voix la plus grave à la plus aiguë</string>
     <string name="scene27">Un duel de cartes, une chacun. Le renard d\'en face garde les deux pattes sur la sienne, face cachée ; la vôtre, le 37, est face visible, et il se penche pour la regarder. Elle se retourne avec le téléphone</string>
     <string name="scene29">Quelqu\'un au lit, en bonnet de nuit, avec la barre pour couette, garde un œil ouvert ; une lampe est allumée à côté</string>
     <string name="scene28">Un niveau à bulle vu de dessus ; au milieu de son verre rond, un cercle, et une bulle qui se promène autour</string>
@@ -31,7 +32,7 @@
     <string name="scene42">Trois glaces fondent au soleil ; des pointillés à la place de la barre, et la frange d’un store tout en haut de l’écran</string>
     <string name="scene43">Une barre épaisse qui cesse de se remplir, son bout vide ; dessous, un crabe coupe l\'air avec sa pince</string>
     <string name="scene44">Une balançoire à bascule dans un jardin d\'enfants : c\'est la barre. Le nombre est au bout gauche et le fait pencher ; à l\'autre bout, un enfant est resté en l\'air</string>
-    <string name="scene45">Sept touches de piano ; une vague les parcourt de gauche à droite</string>
+    <string name="scene45">Un vieux piano à sept touches, avec une bougie pour chacune posée dessus, sur la barre ; une vague parcourt les touches de gauche à droite</string>
     <string name="scene46">Un paresseux qui n\'arrive pas à dormir dans un hamac, qui est la barre ; une lanterne se balance lentement au-dessus</string>
     <string name="scene47">Cinq fleurs dans une jardinière en cinq morceaux, leurs racines reliées par-dessous. Les trois du milieu sont ouvertes et leurs morceaux pleins, les deux des bouts dorment et les leurs sont vides</string>
     <string name="scene48">Une couche à gratter recouvre tout ; un coin gratté laisse voir le bout d\'une barre vide, ouverte sur le dessus</string>
@@ -56,7 +57,7 @@
     <string name="scene67">Un lit d\'hôpital où est couchée la barre, pleine, un thermomètre dans la bouche et un grand pansement dessus, dont un bout se décolle</string>
     <string name="scene68">Quelque chose de très long emballé dans dix-neuf bulles à éclater, et un nombre dont les boucles brillent comme elles</string>
     <string name="scene69">Une grotte noire pleine d\'yeux : des chauves-souris pendent à la barre, et l\'on devine une lampe de poche</string>
-    <string name="scene70">Quatre lignes de briques avec une colonne vide, et une longue pièce couchée au-dessus</string>
+    <string name="scene70">Une maison de quatre étages éteints avec une colonne vide ; au-dessus, un long ascenseur couché pend à une grue, qui est la barre</string>
     <string name="scene71">Un nombre à deux chiffres, et une barre remplie d\'autant</string>
     <string name="scene72">Un voleur derrière une plante au début de la barre, un diamant au bout ; entre les deux, un monstre dont l\'œil unique s\'ouvre et se ferme</string>
     <string name="scene74">Une pièce qui bouge avec le téléphone ; un ours en peluche, sur une étagère, regarde une ficelle dont on ne voit pas le bout</string>

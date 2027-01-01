@@ -14,6 +14,7 @@
     <string name="scene21">A train at a stop, on a rail that is the bar; at one of its windows someone waves, then waits</string>
     <string name="scene22">An accordion, closed, in the middle of a rail as long as a bar; its bellows breathe a little</string>
     <string name="scene24">The bar is the cradle of a window cleaner, hung from a rope at each end; each rope goes down to its own button</string>
+    <string name="scene26">Four singers stand side by side under a curtain that hangs from the bar, from the lowest voice to the highest</string>
     <string name="scene27">A duel of cards, one each. The fox across the table keeps both paws on his, face down; yours, 37, is face up, and he leans over to look at it. It turns over as the phone does</string>
     <string name="scene29">Someone in bed in a nightcap, the bar for a quilt, keeps one eye open; a lamp is lit beside them</string>
     <string name="scene28">A spirit level seen from above; in the middle of its round glass, a ring, and a bubble that wanders around it</string>
@@ -32,7 +33,7 @@
     <string name="scene42">Three ice creams melt in the sun; dashes where the bar should be, and the fringe of an awning at the very top of the screen</string>
     <string name="scene43">A thick bar that stops filling, its end hanging empty; under it, a crab snips at the air with its claw</string>
     <string name="scene44">A seesaw in a playground: it is the bar. The number stands on its left end and weighs it down; at the other end, a child is left up in the air</string>
-    <string name="scene45">Seven piano keys; a wave goes through them from left to right</string>
+    <string name="scene45">An old piano with seven keys, and a candle for each on top of it, which is the bar; a wave goes through the keys from left to right</string>
     <string name="scene46">A sloth that cannot sleep in a hammock, which is the bar; a lantern swings slowly above</string>
     <string name="scene47">Five flowers in a window box of five pieces, their roots linked below. The three in the middle are open and their pieces full, the two at the ends are asleep and theirs empty</string>
     <string name="scene48">A layer to scratch covers everything; a scratched corner shows the end of an empty bar, open at the top</string>
@@ -57,7 +58,7 @@
     <string name="scene67">A hospital bed where the full bar lies, a thermometer in its mouth and a large plaster on, one end of which is coming loose</string>
     <string name="scene68">Something very long wrapped in a sheet of nineteen bubbles to burst, and a number whose loops shine like them</string>
     <string name="scene69">A dark cave full of eyes: bats hang from the bar, and the outline of a flashlight is seen</string>
-    <string name="scene70">Four rows of bricks with one empty column, and a long piece lying above them</string>
+    <string name="scene70">A house of four dark floors with one empty column; above it, a long lift hangs lying from a crane, which is the bar</string>
     <string name="scene71">A number of two digits, and a bar as full as it says</string>
     <string name="scene72">A thief behind a plant at the start of the bar, a gem at its end; between them, a monster whose only eye opens and shuts</string>
     <string name="scene74">A room that moves with the phone; a teddy bear on a shelf looks at a string, whose end is out of sight</string>

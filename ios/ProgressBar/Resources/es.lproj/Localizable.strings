@@ -270,6 +270,7 @@
 "scene23" = "Una brújula sobre un mapa cuya escala es la barra; una letra grande en su esfera y una marca en lo alto de la caja";
 "scene24" = "La barra es el andamio de un limpiacristales, colgado de una cuerda en cada extremo; cada cuerda baja hasta su botón";
 "scene25" = "Un disco que gira, con una flecha en la etiqueta; el brazo del tocadiscos es la barra";
+"scene26" = "Cuatro cantantes, uno al lado del otro, bajo un telón que cuelga de la barra, de la voz más grave a la más aguda";
 "scene27" = "Un duelo de cartas, una para cada uno. El zorro de enfrente tiene las dos patas sobre la suya, boca abajo; la tuya, el 37, está boca arriba y él se asoma a mirarla. Se da la vuelta con el teléfono";
 "scene28" = "Un nivel de burbuja visto desde arriba; en medio de su cristal redondo, un anillo, y una burbuja que da vueltas alrededor";
 "scene29" = "Alguien en la cama con gorro de dormir y la barra por edredón mantiene un ojo abierto; al lado hay una lámpara encendida";
@@ -287,7 +288,7 @@
 "scene42" = "Tres helados se derriten al sol; una línea de puntos donde debería estar la barra, y el fleco de un toldo en lo alto de la pantalla";
 "scene43" = "Una barra gruesa que deja de llenarse, con la punta vacía; debajo, un cangrejo corta el aire con su pinza";
 "scene44" = "Un balancín en un parque infantil: es la barra. El número está en el extremo izquierdo y lo hunde; en el otro, un niño se ha quedado en el aire";
-"scene45" = "Siete teclas de piano; una ola las recorre de izquierda a derecha";
+"scene45" = "Un viejo piano de siete teclas, con una vela para cada una encima, sobre la barra; una ola recorre las teclas de izquierda a derecha";
 "scene46" = "Un perezoso que no logra dormir en una hamaca, que es la barra; encima se mece despacio un farol";
 "scene47" = "Cinco flores en una jardinera de cinco piezas, con las raíces unidas por debajo. Las tres del medio están abiertas y sus piezas llenas; las dos de los extremos duermen y las suyas están vacías";
 "scene48" = "Una capa para rascar lo cubre todo; una esquina rascada deja ver el extremo de una barra vacía, abierta por arriba";
@@ -314,7 +315,7 @@
 "scene67" = "Una cama de hospital donde está acostada la barra, llena, con un termómetro en la boca y una gran tirita de la que se despega una punta";
 "scene68" = "Algo muy largo envuelto en una lámina de diecinueve burbujas por reventar, y un número cuyos bucles brillan como ellas";
 "scene7" = "Un ascensor colgado de la barra, con un 100 sobre las puertas; en el rellano, un hipopótamo, una jirafa y un pingüino, cada uno con su peso escrito";
-"scene70" = "Cuatro filas de ladrillos con una columna vacía, y una pieza larga tumbada encima";
+"scene70" = "Una casa de cuatro pisos a oscuras con una columna vacía; encima, un largo ascensor tumbado cuelga de una grúa, que es la barra";
 "scene71" = "Un número de dos cifras y una barra igual de llena";
 "scene72" = "Un ladrón tras una planta al principio de la barra, una gema al final; entre ambos, un monstruo cuyo único ojo se abre y se cierra";
 "scene74" = "Una habitación que se mueve con el teléfono; un osito en un estante mira un cordel cuyo extremo no se ve";
