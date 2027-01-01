@@ -1,11 +1,10 @@
 package com.bastlast.progressbar.levels
 
-import android.graphics.Canvas
-import android.graphics.DashPathEffect
-import android.graphics.Path
+import android.graphics.PointF
 import android.os.Bundle
 import android.view.MotionEvent
 import android.view.WindowManager
+import androidx.annotation.VisibleForTesting
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -14,19 +13,28 @@ import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
 import com.bastlast.progressbar.R
 import kotlin.math.abs
-import kotlin.math.sin
 
-/** There is no bar left, but for the one of Android, hidden since the first level: pull it down from the top. */
+/**
+ * There is no bar left, but for the one of Android, hidden since the first level: pull it down from the top. It brings
+ * that of the game, the front of the awning of an ice cream stall: see [IceAwning].
+ *
+ * In the hard version the awning rolls up again, twice, and must never be down when the wind blows.
+ */
 class HiddenBar : Level() {
-    private val sketch by lazy { Sketch(this, R.string.scene42, ::step) { drawLevel(it) } }
-    private var seconds = 0f
-    private var wave = 0f
-    private var arrow = 0f
-    private var pulled = false
+    private val scene: Scene by lazy { Scene(this, R.string.scene42, behind = true, step = ::step, draw = { awning.draw(this) }, touch = ::touch) }
+    private val awning by lazy { IceAwning(scene) }
+    override val fuse = 30
 
     /** Bars that were never seen hidden have not been pulled down by the player. */
     private var hidden = false
     private var found = false
+    private var pulls = 0
+    private var down = 0f
+    private var weather = 0f
+
+    /** Seconds before the wind blows again; less than 0, it does. */
+    @VisibleForTesting
+    internal val calmFor get() = CALM + WARNING - weather % WIND_EVERY
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -41,8 +49,7 @@ class HiddenBar : Level() {
             }
             insets
         }
-        sketch.show()
-        every(Sketch.FRAME_MS) { sketch.tick() }
+        scene.isVisible = true
     }
 
     /** The other levels show the bars of the system for a while without knowing it: this one has to be told. */
@@ -64,75 +71,63 @@ class HiddenBar : Level() {
         if (found) {
             return
         }
+        if (isHard && calmFor < 0) return fall()
         found = true
+        pulls++
         bar.progress = FULL
         bar.translationY = -(bar.top + bar.height).toFloat()
         bar.isVisible = true
-        bar.animate().translationY(0f).setDuration(COMING_MS).withEndAction { filled = FULL }
+        bar.animate().translationY(0f).setDuration(COMING_MS).withEndAction { filled = if (isHard) pulls * FULL / PULLS else FULL }
     }
 
-    /** Pulling on the dashes only makes them wave, and sends the arrow back to its edge. */
-    override fun onTouchEvent(event: MotionEvent): Boolean {
-        when (event.actionMasked) {
-            MotionEvent.ACTION_DOWN -> pulled = abs(event.y - bar.y - bar.height / 2f) < REACH_DP * sketch.dp
-            MotionEvent.ACTION_UP -> pulled = false
-        }
-        if (pulled && wave < 0.5f) {
-            wave = 1f
-            arrow = 0f
-        }
-        return true
+    /** Pulling on the place of the bar only makes its dashes wave. */
+    private fun touch(action: Int, finger: PointF) {
+        if (action == MotionEvent.ACTION_DOWN && abs(finger.y) < REACH) awning.tug = 1f
     }
 
     private fun step(elapsed: Float) {
-        seconds += elapsed
-        wave = (wave - elapsed / WAVE_S).coerceAtLeast(0f)
-        arrow = (arrow + elapsed / ARROW_S) % 1f
+        if (isHard) blow(elapsed)
+        awning.edge = if (bar.isVisible) bar.translationY / scene.unit else scene.edges.top - 30
+        awning.step(elapsed)
     }
 
-    private fun Sketch.drawLevel(canvas: Canvas) {
-        drawDashes(canvas)
-        val x = width / 2f
-        val y = (bar.bottom + height) / 2f
-        val half = 72 * dp
-        val tall = 40 * dp
-        canvas.drawRoundRect(x - half, y - tall, x + half, y + tall, 12 * dp, 12 * dp, stroke(ink, 3f))
-
-        // Out of the top edge, where it starts and where it is seen the longest
-        val shown = if (arrow < 0.8f) 1f else (1 - arrow) * 5
-        val tip = y - tall + (10 + 40 * (arrow / 0.6f).coerceAtMost(1f)) * dp
-        val paint = stroke(fill, 5f, shown)
-        canvas.drawLine(x, y - tall + 5 * dp, x, tip, paint)
-        canvas.drawLine(x - 9 * dp, tip - 9 * dp, x, tip, paint)
-        canvas.drawLine(x + 9 * dp, tip - 9 * dp, x, tip, paint)
+    private fun blow(elapsed: Float) {
+        weather += elapsed
+        val now = weather % WIND_EVERY
+        awning.wind = when {
+            now < CALM -> 0f
+            now < CALM + WARNING -> 0.35f
+            else -> 1f
+        }
+        if (found && !isFallen && filled < FULL) {
+            down += elapsed
+            if (down > STAYS) rollUp()
+        }
     }
 
-    private fun Sketch.drawDashes(canvas: Canvas) {
-        val path = Path()
-        val radius = bar.height / 2f
-        val steps = 60
-        fun sway(x: Float) = sin(x / (34 * dp) + seconds * 14) * wave * 9 * dp
-        for (side in listOf(-1, 1)) {
-            for (i in 0..steps) {
-                val x = bar.left + radius + (bar.width - 2 * radius) * i / steps
-                val y = bar.top + radius + side * radius + sway(x)
-                if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
-            }
+    /** Its spring is worn out: up it goes again, and the bars of the system with it. */
+    private fun rollUp() {
+        down = 0f
+        hidden = false
+        WindowCompat.getInsetsController(window, window.decorView).hide(WindowInsetsCompat.Type.systemBars())
+        bar.animate().translationY(-(bar.top + bar.height).toFloat()).setDuration(ROLLING_MS).withEndAction {
+            bar.isInvisible = true
+            found = false
         }
-        for ((x, start) in listOf(bar.left.toFloat() to 90f, bar.right - 2 * radius to -90f)) {
-            val top = bar.top + sway(x + radius)
-            path.addArc(x, top, x + 2 * radius, top + 2 * radius, start, 180f)
-        }
-        val paint = stroke(ink, 2f)
-        paint.pathEffect = DashPathEffect(floatArrayOf(7 * dp, 7 * dp), 0f)
-        canvas.drawPath(path, paint)
-        paint.pathEffect = null
     }
 
     private companion object {
-        const val REACH_DP = 40
+        const val REACH = 44f
         const val COMING_MS = 420L
-        const val WAVE_S = 0.9f
-        const val ARROW_S = 1.8f
+        const val ROLLING_MS = 220L
+
+        /** In the hard version: how many times it has to be pulled, and seconds it stays down. */
+        const val PULLS = 3
+        const val STAYS = 0.7f
+
+        /** The wind: how often, and for how long it is calm, then about to blow. */
+        const val WIND_EVERY = 4.2f
+        const val CALM = 2.3f
+        const val WARNING = 0.7f
     }
 }
