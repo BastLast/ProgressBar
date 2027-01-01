@@ -12,9 +12,11 @@ import android.os.VibrationAttributes
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.view.MotionEvent
+import androidx.annotation.VisibleForTesting
 import androidx.core.content.getSystemService
 import androidx.core.graphics.withRotation
 import androidx.core.graphics.withTranslation
+import androidx.core.view.doOnLayout
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.Sound
 import com.bastlast.progressbar.Sounds
@@ -28,6 +30,8 @@ import kotlin.math.sqrt
 /**
  * The phone rings: answer it. A hand over the sensor is not an ear, so the phone also has to have turned since
  * the level opened, and not to lie flat. The next level waits for the phone to come back in front of the eyes.
+ *
+ * HARDCORE: nobody is there between two calls; and once they have said all they had to, hang up at once.
  */
 class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) {
     private val vibrator by lazy { getSystemService<Vibrator>() }
@@ -43,6 +47,23 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
     private var atFirst: FloatArray? = null
 
     private var ring = 0f
+
+    /** How loud it rings, from 0 to 1, for who has to live beside it. */
+    private var noise = 0f
+
+    /** In the hard version: whether the call was taken, and seconds away from the ear, or too long at it. */
+    private var isTaken = false
+    private var away = 0f
+
+    /** Whether somebody is calling, or has only just given up. */
+    @VisibleForTesting
+    internal val isCalling get() = !isHard || scene.time % (CALL + SILENCE) in 0.3f..CALL
+
+    /** Whether the other one has hung up. */
+    @VisibleForTesting
+    internal val isOver get() = answered
+
+    override val fuse = 40
     private var lifted = 0f
 
     /** Barely a murmur for the win: the phone has only just left the ear. */
@@ -55,6 +76,7 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         scene.keepScreenOn = true
+        scene.doOnLayout { bar.translationY = TABLE * scene.unit }
     }
 
     override fun onPause() {
@@ -95,7 +117,7 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
 
     /** Picked up with a finger, the handset falls back and rings again. */
     private fun touch(action: Int, finger: PointF) {
-        if (action == MotionEvent.ACTION_DOWN && lifted == 0f && finger.y > 0) {
+        if (action == MotionEvent.ACTION_DOWN && lifted == 0f && abs(finger.x) < 110 && finger.y > 30) {
             lifted = 1f
             Sounds.stop(Sound.RING)
             vibrator?.cancel()
@@ -103,6 +125,8 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
     }
 
     private fun step(seconds: Float) {
+        noise = noise.towards(if (ringing) 1f else 0f, 14f, seconds)
+        if (isHard && !mind(seconds)) return
         if (answered) {
             if (!covered) {
                 filled = FULL
@@ -125,6 +149,17 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
         ringOn(seconds)
     }
 
+    /** Picked up while it rings, listened to until the end, then put down: whether all goes well so far. */
+    private fun mind(seconds: Float): Boolean {
+        if (!isTaken && atTheEar) {
+            if (isCalling || scene.time % (CALL + SILENCE) < CALL + LATE) isTaken = true else return false.also { fall() }
+        } else if (isTaken) {
+            away = if (answered == atTheEar) away + seconds else 0f
+            if (away > if (answered) HANG_UP else LOST) return false.also { fall() }
+        }
+        return true
+    }
+
     private fun ringOn(seconds: Float) {
         if (atTheEar) {
             return
@@ -135,7 +170,7 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
             return
         }
         ring += seconds
-        if (ring >= RING_EVERY) {
+        if (ring >= hard(RING_EVERY, RING_OFTEN) && isCalling) {
             ring = 0f
             vibrate(longArrayOf(0, 380, 160, 380))
             ringOut()
@@ -164,7 +199,8 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
         vibrator.vibrate(timings, -1, game)
     }
 
-    private fun Canvas.paint(): Unit = withTranslation(0f, 160f) {
+    private fun Canvas.paint(): Unit = withTranslation(0f, TABLE - 8) {
+        company(scene, noise, lifted)
         telephone()
         val up = sin(lifted * PI.toFloat())
         withTranslation(up * 14, -78 - up * 34 - if (ringing) abs(sin(scene.time * 40)) * 4 else 0f) {
@@ -238,5 +274,16 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
         const val SECOND_RING_MS = 540L
         const val RINGING = 0.95f
         const val FALL_SECONDS = 0.7f
+
+        /** From the place of a bar, down to the one that is the table. */
+        const val TABLE = 168f
+
+        /** In the hard version, in seconds: how long it rings and is silent, how often; how late one may be, how long off the ear, and how long until one hangs up. */
+        const val CALL = 4.6f
+        const val SILENCE = 2.8f
+        const val RING_OFTEN = 1.5f
+        const val LATE = 0.8f
+        const val LOST = 0.4f
+        const val HANG_UP = 2.5f
     }
 }
