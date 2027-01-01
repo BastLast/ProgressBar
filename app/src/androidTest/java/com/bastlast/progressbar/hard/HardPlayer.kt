@@ -1,12 +1,7 @@
 package com.bastlast.progressbar.hard
 
 import android.app.Activity
-import android.hardware.Sensor
-import android.hardware.SensorEvent
-import android.hardware.SensorEventListener
-import android.hardware.SensorManager
 import android.os.SystemClock
-import android.view.Surface
 import com.bastlast.progressbar.Hard
 import com.bastlast.progressbar.Hardcore
 import com.bastlast.progressbar.LevelPlayer
@@ -98,20 +93,6 @@ abstract class HardPlayer : LevelPlayer() {
 
     // The phone
 
-    /** Tells the level what a sensor of the phone would, along the axes of the screen; the real ones are not heard any more. */
-    protected fun Activity.feel(x: Float, y: Float, z: Float, type: Int = Sensor.TYPE_ACCELEROMETER) = onScreen {
-        val sensors = getSystemService(SensorManager::class.java)
-        sensors.unregisterListener(this as SensorEventListener)
-        val event = SensorEvent::class.java.getDeclaredConstructor(Int::class.javaPrimitiveType).apply { isAccessible = true }.newInstance(3)
-        val isOnItsLeft = @Suppress("DEPRECATION") windowManager.defaultDisplay.rotation != Surface.ROTATION_270
-        event.values[0] = if (isOnItsLeft) y else -y
-        event.values[1] = if (isOnItsLeft) -x else x
-        event.values[2] = z
-        event.sensor = sensors.getDefaultSensor(type)
-        event.timestamp = SystemClock.elapsedRealtimeNanos()
-        onSensorChanged(event)
-    }
-
     /** Held so for a while. */
     protected fun Activity.held(milliseconds: Long, x: Float, y: Float, z: Float) {
         val limit = SystemClock.uptimeMillis() + milliseconds
@@ -167,7 +148,8 @@ abstract class HardPlayer : LevelPlayer() {
 
     @Test fun oneFallAtATimeAndItStartsAgain() = ids.forEach { id ->
         val level = openHard(id) as Level
-        rest(Hardcore.GRACE_MS)
+        // By its own clock, which a slow phone holds back
+        waitUntil(20) { level.lived > Hardcore.GRACE_MS }
         onScreen {
             level.fall()
             level.fall()

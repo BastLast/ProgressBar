@@ -625,7 +625,9 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     private val fuseLasts by lazy { fuse * SECOND_MS * if (Hardcore.isPatient(this)) Hardcore.PATIENT else 1 }
 
     /** How long the level has been played and its fuse has burnt, in milliseconds. */
-    private var lived = 0f
+    @VisibleForTesting
+    internal var lived = 0f
+        private set
     private var burnt = 0f
     private var tickedAt = 0L
 

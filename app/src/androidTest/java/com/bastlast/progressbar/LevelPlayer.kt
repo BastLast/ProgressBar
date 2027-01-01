@@ -1,8 +1,13 @@
 package com.bastlast.progressbar
 
 import android.app.Activity
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
 import android.os.SystemClock
 import android.view.MotionEvent
+import android.view.Surface
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.children
@@ -48,6 +53,20 @@ abstract class LevelPlayer : Player() {
     }
 
     protected val Activity.dp get() = resources.displayMetrics.density
+
+    /** Tells the level what a sensor of the phone would, along the axes of the screen; the real ones are not heard any more. */
+    protected fun Activity.feel(x: Float, y: Float, z: Float, type: Int = Sensor.TYPE_ACCELEROMETER) = onScreen {
+        val sensors = getSystemService(SensorManager::class.java)
+        sensors.unregisterListener(this as SensorEventListener)
+        val event = SensorEvent::class.java.getDeclaredConstructor(Int::class.javaPrimitiveType).apply { isAccessible = true }.newInstance(3)
+        val isOnItsLeft = @Suppress("DEPRECATION") windowManager.defaultDisplay.rotation != Surface.ROTATION_270
+        event.values[0] = if (isOnItsLeft) y else -y
+        event.values[1] = if (isOnItsLeft) -x else x
+        event.values[2] = z
+        event.sensor = sensors.getDefaultSensor(type)
+        event.timestamp = SystemClock.elapsedRealtimeNanos()
+        onSensorChanged(event)
+    }
 
     /** Without waiting for the screen to be still, as [tap] does: these levels never are. */
     protected fun press(place: Pair<Float, Float>, heldFor: Long = 0) {
