@@ -1,6 +1,7 @@
 package com.bastlast.progressbar.levels
 
 import android.animation.ObjectAnimator
+import android.content.Intent
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
@@ -318,7 +319,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
             showHint()
             return
         }
-        ask(getString(if (clues == 0) R.string.hint_sure else R.string.hint_sure_again), ::showHint, R.string.hint_yes)
+        ask(getString(if (clues == 0) R.string.hint_sure else R.string.hint_sure_again), ::showHint, getString(R.string.hint_yes))
     }
 
     protected open fun showHint() {
@@ -389,7 +390,21 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         inRun -> ask(getString(R.string.run_skip, Run.write(Run.PENALTY_MS).substringBefore('.')), ::passOverInRun)
         isBehind() -> leave(Sound.SKIP)
         needsAnObject || Tokens.left(this) > 0 || patience.isOver -> ask(skipQuestion(), ::passOver)
-        else -> ask(getString(R.string.no_token), null)
+        else -> askToWinOneBack()
+    }
+
+    /** No token left: the way to the first level that holds one. */
+    private fun askToWinOneBack() {
+        val lent = Progress.skipped(this).filterValues { it == Payment.TOKEN }.keys - Progress.won(this)
+        val place = LEVELS.indexOfFirst { it.id in lent }
+        if (place < 0) {
+            ask(getString(R.string.no_token), null)
+            return
+        }
+        ask(getString(R.string.no_token), {
+            startActivity(Intent(this, LEVELS[place]))
+            finish()
+        }, getString(R.string.go_to_level, place + 1))
     }
 
     private fun skipQuestion() = Tokens.left(this).let { if (it > 0 && !needsAnObject) getString(R.string.skip_for_a_token, it) else getString(R.string.skip_for_free) }
@@ -421,14 +436,14 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     }
 
     /** Asked within the level: a window of its own would bring the bars of Android back. */
-    private fun ask(text: String, yes: (() -> Unit)?, @StringRes yesLabel: Int = R.string.skip_yes) {
+    private fun ask(text: String, yes: (() -> Unit)?, yesLabel: String = getString(R.string.skip_yes)) {
         currentFocus?.let {
             it.clearFocus()
             WindowCompat.getInsetsController(window, it).hide(WindowInsetsCompat.Type.ime())
         }
         findViewById<TextView>(R.id.question_text).text = text
         findViewById<TextView>(R.id.yes).apply {
-            setText(yesLabel)
+            this.text = yesLabel
             isVisible = yes != null
             setOnClickListener {
                 question.isVisible = false
@@ -450,13 +465,17 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         Achievements.win(this, javaClass.id, look, clues > freeClues, patience.seconds)
         isNew = javaClass.id !in Progress.won(this)
         Progress.win(this, javaClass.id)
-        if (Tokens.giveBack(this, javaClass.id)) {
-            after(TOKEN_AFTER_MS) { play(Sound.TOKEN) }
+        val isTokenBack = Tokens.giveBack(this, javaClass.id)
+        leave(Sound.WIN, if (isTokenBack) TOKEN_SHOWN_MS else 0)
+        if (isTokenBack) {
+            after(TOKEN_AFTER_MS) {
+                play(Sound.TOKEN)
+                appear(findViewById(R.id.token_back))
+            }
         }
-        leave(Sound.WIN)
     }
 
-    private fun leave(sound: Sound) {
+    private fun leave(sound: Sound, longer: Long = 0) {
         won = true
         play(sound)
         bar.setProgress(FULL, true)
@@ -473,7 +492,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
             curtain.isVisible = true
             curtain.animate().scaleX(1f).scaleY(1f).setDuration(CURTAIN_MS).setInterpolator(AccelerateInterpolator())
         }
-        after(FILLING_MS + CURTAIN_MS + 40, ::openNext)
+        after(FILLING_MS + CURTAIN_MS + 40 + longer, ::openNext)
     }
 
     private fun openNext() {
@@ -499,7 +518,8 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         private const val SWOLLEN = 2.2f
         private const val SWELL_MS = 200L
         private const val HOP = 1.15f
-        private const val TOKEN_AFTER_MS = 400L
+        private const val TOKEN_AFTER_MS = 480L
+        private const val TOKEN_SHOWN_MS = 1_000L
         private const val HELP_AFTER_MS = 90_000L
         private const val HELP_BACK_MS = 3_000L
         private const val WAY_OUT_MS = 15_000L

@@ -7,6 +7,7 @@
     <string name="skip_yes">Überspringen</string>
     <string name="keep_searching">Ich suche weiter</string>
     <string name="no_token">Keine Marken mehr! Gewinne ein übersprungenes Level: Dann bekommst du seine Marke zurück.</string>
+    <string name="go_to_level">Level %1$d ›</string>
     <string name="stuck">Na, hängst du fest?</string>
     <string name="tokens">Marken: %1$d. Jede überspringt ein Level und kommt zurück, sobald du es gewinnst.</string>
     <string name="code">Ein Code?</string>

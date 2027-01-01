@@ -14,6 +14,7 @@
 "game_center_offer" = "첫 업적 달성!\n업적을 Game Center에 보관할까요?\n원하지 않으면 아무것도 기기 밖으로 나가지 않아요.";
 "game_center_silent" = "Game Center에 연결하지 못했어요";
 "game_center_yes" = "네";
+"go_to_level" = "레벨 %1$d ›";
 "help" = "힌트";
 "hint_100_1" = "이미 다 알고 있어요.";
 "hint_100_2" = "예전에 했던 동작을 다시 하세요.";

@@ -7,6 +7,7 @@
     <string name="skip_yes">Pomiń</string>
     <string name="keep_searching">Szukam dalej</string>
     <string name="no_token">Brak żetonów! Wróć i wygraj pominięty poziom, a odzyskasz jego żeton.</string>
+    <string name="go_to_level">Poziom %1$d ›</string>
     <string name="stuck">Hej, utknęło?</string>
     <string name="tokens">Żetony: %1$d. Każdy pomija jeden poziom i wraca, gdy go wygrasz.</string>
     <string name="code">Jakiś kod?</string>

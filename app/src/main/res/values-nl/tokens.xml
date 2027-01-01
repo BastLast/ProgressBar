@@ -7,6 +7,7 @@
     <string name="skip_yes">Overslaan</string>
     <string name="keep_searching">Ik zoek verder</string>
     <string name="no_token">Geen munten meer! Win een overgeslagen level: dan krijg je de munt terug.</string>
+    <string name="go_to_level">Level %1$d ›</string>
     <string name="stuck">Hé, zit je vast?</string>
     <string name="tokens">Munten: %1$d. Elke munt slaat een level over, en komt terug zodra je het wint.</string>
     <string name="code">Een code?</string>

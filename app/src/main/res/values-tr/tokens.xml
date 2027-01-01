@@ -7,6 +7,7 @@
     <string name="skip_yes">Atla</string>
     <string name="keep_searching">Aramaya devam</string>
     <string name="no_token">Jeton kalmadı! Atladığın bir bölümü kazan, jetonunu geri versin.</string>
+    <string name="go_to_level">Bölüm %1$d ›</string>
     <string name="stuck">Hey, takıldın mı?</string>
     <string name="tokens">Jeton: %1$d. Her biri bir bölümü atlatır, bölümü kazanınca geri gelir.</string>
     <string name="code">Bir kod mu?</string>

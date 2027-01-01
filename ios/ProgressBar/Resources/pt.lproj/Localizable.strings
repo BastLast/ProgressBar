@@ -14,6 +14,7 @@
 "game_center_offer" = "Primeira conquista!\nGuardar as suas no Game Center?\nSenão, nada sai do seu aparelho.";
 "game_center_silent" = "Não foi possível conectar ao Game Center";
 "game_center_yes" = "Sim";
+"go_to_level" = "Nível %1$d ›";
 "help" = "Uma dica";
 "hint_100_1" = "Você já sabe tudo.";
 "hint_100_2" = "Repita o gesto de antes.";

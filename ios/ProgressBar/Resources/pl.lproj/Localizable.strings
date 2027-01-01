@@ -14,6 +14,7 @@
 "game_center_offer" = "Pierwsze osiągnięcie!\nZapisywać Twoje w Game Center?\nJeśli nie, nic nie opuści Twojego urządzenia.";
 "game_center_silent" = "Nie udało się połączyć z Game Center";
 "game_center_yes" = "Tak";
+"go_to_level" = "Poziom %1$d ›";
 "help" = "Wskazówka";
 "hint_100_1" = "Wszystko już umiesz.";
 "hint_100_2" = "Powtórz dawny ruch.";

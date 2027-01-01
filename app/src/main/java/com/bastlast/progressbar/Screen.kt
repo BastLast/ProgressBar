@@ -101,6 +101,14 @@ abstract class Screen(@LayoutRes private val layout: Int) : AppCompatActivity() 
         TheShop.show(this)
     }
 
+    /** The small arrow of the corner; who came straight here finds the menu. */
+    fun goBack(@Suppress("UNUSED_PARAMETER") view: View) {
+        if (isTaskRoot) {
+            startActivity(Intent(this, MainActivity::class.java))
+        }
+        finish()
+    }
+
     /** What a question is asked in, over a screen that has no place for one. */
     internal fun veil(): View = FrameLayout(this).apply {
         id = R.id.question

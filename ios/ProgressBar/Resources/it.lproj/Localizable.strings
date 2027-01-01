@@ -14,6 +14,7 @@
 "game_center_offer" = "Primo obiettivo!\nSalvare i tuoi su Game Center?\nAltrimenti nulla lascia il tuo dispositivo.";
 "game_center_silent" = "Connessione a Game Center non riuscita";
 "game_center_yes" = "Sì";
+"go_to_level" = "Livello %1$d ›";
 "help" = "Un indizio";
 "hint_100_1" = "Sai già tutto.";
 "hint_100_2" = "Rifai il gesto di allora.";

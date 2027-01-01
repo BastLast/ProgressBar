@@ -128,6 +128,30 @@
             android:textSize="14sp" />
     </LinearLayout>
 
+    <include
+        layout="@layout/back_sign"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Over the colour of the win, when it brings a token back -->
+    <TextView
+        style="@style/Heavy"
+        android:id="@+id/token_back"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:elevation="9dp"
+        android:outlineProvider="none"
+        android:text="@string/code_good"
+        android:textColor="?attr/on_fill"
+        android:textSize="36sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
     <!-- Only in a run: small, and out of the way of the fingers -->
     <TextView
         style="@style/Heavy"

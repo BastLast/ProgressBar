@@ -7,6 +7,7 @@
     <string name="skip_yes">Lewati</string>
     <string name="keep_searching">Cari lagi</string>
     <string name="no_token">Token habis! Menangkan level yang dilewati: tokennya akan kembali.</string>
+    <string name="go_to_level">Level %1$d ›</string>
     <string name="stuck">Hei, buntu?</string>
     <string name="tokens">Token: %1$d. Satu token melewati satu level, dan kembali setelah level itu dimenangkan.</string>
     <string name="code">Ada kode?</string>

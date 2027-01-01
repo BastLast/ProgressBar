@@ -624,6 +624,22 @@ final class SolveTests: XCTestCase {
         XCTAssertEqual(level.id, 2)
     }
 
+    /// Without a token, the game leads to the level that holds it, and tells when it comes back.
+    func testTheWayToTheTokenLent() {
+        open(1)
+        game.progress.skip(1)
+        game.play(2)
+        wait(91)
+        press("help")
+        press("hint_yes")
+        press("skip")
+        press("go_to_level")
+        XCTAssertEqual(level.id, 1)
+        for _ in 0..<5 { press("key") }
+        XCTAssertTrue(isWon)
+        XCTAssertEqual(game.progress.tokens, 1)
+    }
+
     /// The button on the icon wins its level again and again, but takes nobody there once it is won.
     func testTheIconWinsItsLevelPlayedAgain() {
         open(83)

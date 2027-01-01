@@ -7,6 +7,7 @@
     <string name="skip_yes">スキップ</string>
     <string name="keep_searching">もう少し考える</string>
     <string name="no_token">トークンがありません！スキップしたレベルをクリアすると、1枚戻ってきます。</string>
+    <string name="go_to_level">レベル%1$d ›</string>
     <string name="stuck">もしかして、行き詰まり？</string>
     <string name="tokens">トークン：%1$d。1枚で1レベルをスキップでき、クリアすると戻ってきます。</string>
     <string name="code">コードは？</string>

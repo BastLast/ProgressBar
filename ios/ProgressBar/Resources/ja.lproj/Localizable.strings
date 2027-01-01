@@ -14,6 +14,7 @@
 "game_center_offer" = "はじめての達成！\n記録をGame Centerに残しますか？\n残さなければ、何も端末の外に出ません。";
 "game_center_silent" = "Game Centerに接続できませんでした";
 "game_center_yes" = "はい";
+"go_to_level" = "レベル%1$d ›";
 "help" = "ヒント";
 "hint_100_1" = "もう全部知っています。";
 "hint_100_2" = "あのときの動きを、もう一度。";

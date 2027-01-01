@@ -7,6 +7,7 @@
     <string name="skip_yes">跳过</string>
     <string name="keep_searching">我再想想</string>
     <string name="no_token">代币用完了！回去通过一个跳过的关卡，就能拿回那枚代币。</string>
+    <string name="go_to_level">第%1$d关 ›</string>
     <string name="stuck">嘿，卡住了吗？</string>
     <string name="tokens">代币：%1$d。每枚可以跳过一关，通过那一关后就会还给你。</string>
     <string name="code">有代码吗？</string>

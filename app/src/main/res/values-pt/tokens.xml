@@ -7,6 +7,7 @@
     <string name="skip_yes">Pular</string>
     <string name="keep_searching">Vou continuar</string>
     <string name="no_token">Acabaram as fichas! Volte e vença um nível pulado: ele devolve a dele.</string>
+    <string name="go_to_level">Nível %1$d ›</string>
     <string name="stuck">Ei, travou?</string>
     <string name="tokens">Fichas: %1$d. Cada uma pula um nível e volta quando você o vence.</string>
     <string name="code">Um código?</string>

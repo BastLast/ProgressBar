@@ -14,6 +14,7 @@
 "game_center_offer" = "第一个成就！\n要把你的成就保存到 Game Center 吗？\n否则，任何数据都不会离开你的设备。";
 "game_center_silent" = "无法连接到 Game Center";
 "game_center_yes" = "好";
+"go_to_level" = "第%1$d关 ›";
 "help" = "提示";
 "hint_100_1" = "你早就全会了。";
 "hint_100_2" = "重复当初的那个动作。";

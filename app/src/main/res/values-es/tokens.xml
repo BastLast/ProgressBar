@@ -7,6 +7,7 @@
     <string name="skip_yes">Saltar</string>
     <string name="keep_searching">Sigo buscando</string>
     <string name="no_token">¡No quedan fichas! Vuelve y gana un nivel saltado: te devolverá la suya.</string>
+    <string name="go_to_level">Nivel %1$d ›</string>
     <string name="stuck">Eh, ¿te has atascado?</string>
     <string name="tokens">Fichas: %1$d. Cada una salta un nivel y vuelve cuando lo ganas.</string>
     <string name="code">¿Un código?</string>

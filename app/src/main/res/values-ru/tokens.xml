@@ -7,6 +7,7 @@
     <string name="skip_yes">Пропустить</string>
     <string name="keep_searching">Ещё поищу</string>
     <string name="no_token">Жетоны кончились! Пройдите пропущенный уровень, и он вернёт свой жетон.</string>
+    <string name="go_to_level">Уровень %1$d ›</string>
     <string name="stuck">Эй, не получается?</string>
     <string name="tokens">Жетоны: %1$d. Каждый пропускает один уровень и возвращается, когда вы его пройдёте.</string>
     <string name="code">Есть код?</string>

@@ -14,6 +14,7 @@
 "game_center_offer" = "Pencapaian pertama!\nSimpan pencapaianmu di Game Center?\nJika tidak, tak ada yang keluar dari perangkatmu.";
 "game_center_silent" = "Tidak dapat terhubung ke Game Center";
 "game_center_yes" = "Ya";
+"go_to_level" = "Level %1$d ›";
 "help" = "Petunjuk";
 "hint_100_1" = "Kamu sudah tahu semuanya.";
 "hint_100_2" = "Ulangi gerakan yang dulu.";

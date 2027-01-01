@@ -163,7 +163,7 @@ class Level: Screen {
         if isWon {
             wonFor += dt
             if step == 0 && wonFor >= 0.26 { step = 1; overflowScreen() }
-            if step == 1 && wonFor >= ending { step = 2; goOn(or: game.progress.afterWinning(id, isFirst: isFirstWin), from: paint.fill) }
+            if step == 1 && wonFor >= ending + (isTokenBack ? 1 : 0) { step = 2; goOn(or: game.progress.afterWinning(id, isFirst: isFirstWin), from: paint.fill) }
             return
         }
         if inRun {
@@ -263,13 +263,24 @@ class Level: Screen {
         flushSearch()
         Sounds.shared.play(.win)
         // Then the token comes back
-        if game.progress.skipped[id] == .token { DispatchQueue.main.asyncAfter(deadline: .now() + 0.55) { Sounds.shared.play(.token) } }
+        isTokenBack = game.progress.skipped[id] == .token
+        if isTokenBack { DispatchQueue.main.asyncAfter(deadline: .now() + 0.55) { [weak self] in self?.showToken() } }
         game.achievements.win(id, hinted: isHinted, searched: game.progress.searched(id))
         isFirstWin = !game.progress.won.contains(id)
         game.progress.win(id)
         tap(.heavy)
         bar.set(100)
         number.beat(1.15, 0.26)
+    }
+
+    private var isTokenBack = false
+
+    /// Over the colour of the win.
+    private func showToken() {
+        Sounds.shared.play(.token)
+        let words = Text(text("code_good"), Fonts.heavy(36), paint.onFill).fit(W - 110)
+        add(words, W / 2, H / 2).layer.zPosition = 92
+        words.pop()
     }
 
     /// The bar covers the screen, by the curtain or as the level draws it.
@@ -439,7 +450,12 @@ class Level: Screen {
         guard needsAnObject || progress.canSkip(id) else {
             sign.shakeSideways()
             tap(.medium)
-            ask(text("no_token"), [key(text("keep_searching"), "stay") { [unowned self] in self.dismissQuestion() }])
+            // The way to the first level that holds one
+            var keys = [key(text("keep_searching"), "stay") { [unowned self] in self.dismissQuestion() }]
+            if let place = Levels.order.firstIndex(where: { progress.skipped[$0] == .token && !progress.won.contains($0) }) {
+                keys.append(key(String(format: text("go_to_level"), place + 1), "go_to_level") { [game] in game.play(Levels.order[place]) })
+            }
+            ask(text("no_token"), keys)
             return
         }
         let isBehind = progress.skipped[id] != nil || progress.won.contains(id)

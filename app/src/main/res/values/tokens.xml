@@ -7,6 +7,7 @@
     <string name="skip_yes">Skip</string>
     <string name="keep_searching">Keep looking</string>
     <string name="no_token">No tokens left! Go back and win a level you skipped: it will give its token back.</string>
+    <string name="go_to_level">Level %1$d ›</string>
     <string name="stuck">Hey, stuck?</string>
     <string name="tokens">Tokens: %1$d. Each one skips a level, and comes back once you win it.</string>
     <string name="code">A code?</string>

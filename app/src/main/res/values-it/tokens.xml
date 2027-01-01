@@ -7,6 +7,7 @@
     <string name="skip_yes">Salta</string>
     <string name="keep_searching">Continuo a cercare</string>
     <string name="no_token">Gettoni finiti! Torna a vincere un livello saltato: ti restituirà il suo.</string>
+    <string name="go_to_level">Livello %1$d ›</string>
     <string name="stuck">Ehi, bloccato?</string>
     <string name="tokens">Gettoni: %1$d. Ognuno salta un livello, e torna quando lo vinci.</string>
     <string name="code">Un codice?</string>
