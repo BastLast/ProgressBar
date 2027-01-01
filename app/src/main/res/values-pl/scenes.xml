@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene6">Sierp księżyca i sowa śpiąca w dziupli drzewa; pasek jest jego gałęzią</string>
+    <string name="scene11">Cała scena leżąca na boku: rakieta na wyrzutni i wieża, która jest paskiem</string>
+    <string name="scene25">Obracająca się płyta ze strzałką na etykiecie; ramię gramofonu jest paskiem</string>
     <string name="scene27">Liczba jest w lustrzanym odbiciu. Poniżej pieczątka przechyla się razem z telefonem; obok jej odcisk: liczba zapisana normalnie i pełny pasek</string>
+    <string name="scene29">Ktoś w łóżku, w szlafmycy i z paskiem zamiast kołdry, ma otwarte jedno oko; obok świeci się lampa</string>
     <string name="scene30">Samolot czeka na początku pasa startowego, którym jest pasek; z telefonu rozchodzą się fale</string>
     <string name="scene30_air">Samolot krąży nad pasem lotniska, którym jest pasek, i nie ląduje</string>
+    <string name="scene32">Wieża zegarowa z dzwonem na końcu paska; ludzik z młotem zbliża się do niej sekunda po sekundzie</string>
+    <string name="scene36">Liczba się unosi; pod nią astronauta przywiązany do lądownika potrafi tylko podskakiwać na pasku</string>
     <string name="scene37">Gruby pasek z dziurą; przycisk pod nim ma rozmiar tej dziury</string>
     <string name="scene38">Zamknięte drzwi; ktoś puka trzy razy</string>
     <string name="scene39">Miarka zwijana w obudowie, z przyciskiem na górze</string>

@@ -245,7 +245,12 @@
 "scene100" = "Una barra en diez trozos y, debajo, un pequeño dibujo de un nivel anterior";
 "scene101" = "Una bola y un agujero a cada lado de un espejo";
 "scene102" = "Una barra detrás de una valla, visible solo entre las tablas";
+"scene11" = "Toda una escena tumbada de lado: un cohete en su plataforma de lanzamiento y una torre que es la barra";
+"scene25" = "Un disco que gira, con una flecha en la etiqueta; el brazo del tocadiscos es la barra";
 "scene27" = "El número está en espejo. Debajo, un sello de goma se inclina con el teléfono; al lado, su marca: el número al derecho y una barra llena";
+"scene29" = "Alguien en la cama con gorro de dormir y la barra por edredón mantiene un ojo abierto; al lado hay una lámpara encendida";
+"scene32" = "Una torre del reloj con su campana al final de la barra; un hombrecillo con un mazo se acerca segundo a segundo";
+"scene36" = "El número flota; debajo, un astronauta atado a su módulo solo consigue dar saltitos sobre la barra";
 "scene37" = "Una barra gruesa con un hueco; el botón de abajo es del tamaño del hueco";
 "scene38" = "Una puerta cerrada; alguien llama tres veces";
 "scene39" = "Una cinta métrica en su carcasa, con un botón encima";
@@ -268,6 +273,7 @@
 "scene57" = "Un caracol al principio de la barra";
 "scene58" = "Un reloj de agujas";
 "scene59" = "Tres canicas que huyen del dedo, y un cercado abierto por la izquierda";
+"scene6" = "Una luna medio oscura y un búho dormido en el hueco de un árbol; la barra es una de sus ramas";
 "scene60" = "Un balón bajo la barra, y una red bajo el cero";
 "scene61" = "Un teléfono que suena";
 "scene62" = "Un estanque bajo la barra: el número y un botón se reflejan en él";

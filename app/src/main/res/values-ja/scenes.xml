@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene6">三日月と、木のうろで眠るフクロウ。バーはその木の枝</string>
+    <string name="scene11">横倒しになった風景。発射台のロケットと、バーでできた塔</string>
+    <string name="scene25">回るレコード。ラベルには矢印。プレーヤーのアームがバー</string>
     <string name="scene27">数字が裏返しになっている。下ではスタンプがスマホと一緒に傾き、横にはその印影がある。正しい向きの数字と満タンのバー</string>
+    <string name="scene29">ナイトキャップ姿でベッドに入り、バーを布団にして片目を開けている人。隣でランプがついている</string>
     <string name="scene30">バーが滑走路になり、その端で飛行機が待っている。スマホから電波が広がっている</string>
     <string name="scene30_air">滑走路になったバーの上を、飛行機が着陸せずに回り続けている</string>
+    <string name="scene32">バーの端に時計塔と鐘。木づちを持った小さな人が一秒ごとに近づいていく</string>
+    <string name="scene36">数字が浮いている。その下で、着陸船につながれた宇宙飛行士がバーの上を小さく跳ねるだけ</string>
     <string name="scene37">穴のあいた太いバー。下のボタンは穴と同じ大きさ</string>
     <string name="scene38">閉まったドア。誰かが3回ノックしている</string>
     <string name="scene39">ケースに入った巻き尺。上にボタンがついている</string>

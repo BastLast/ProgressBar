@@ -245,7 +245,12 @@
 "scene100" = "A bar in ten pieces, and under it a small drawing from an earlier level";
 "scene101" = "A ball and a hole on each side of a mirror";
 "scene102" = "A bar behind a fence, seen only through the gaps between the boards";
+"scene11" = "A whole scene lying on its side: a rocket on its launch pad, and a tower that is the bar";
+"scene25" = "A record turning, with an arrow on its label; the arm of the turntable is the bar";
 "scene27" = "The number is back to front. Below, a rubber stamp leans as the phone does; next to it, its print: the number the right way round, and a full bar";
+"scene29" = "Someone in bed in a nightcap, the bar for a quilt, keeps one eye open; a lamp is lit beside them";
+"scene32" = "A clock tower and its bell at the end of the bar; a little man with a mallet walks up to it, second by second";
+"scene36" = "The number floats; under it, an astronaut tied to a lander only manages to hop on the bar";
 "scene37" = "A thick bar with a hole in it; the button below is as large as the hole";
 "scene38" = "A closed door; someone knocks three times";
 "scene39" = "A measuring tape in its case, with a button on top";
@@ -268,6 +273,7 @@
 "scene57" = "A snail at the start of the bar";
 "scene58" = "A clock with hands";
 "scene59" = "Three marbles that run away from the finger, and a fenced enclosure open on its left side";
+"scene6" = "A moon half dark, and an owl asleep in the hollow of a tree; the bar is a branch of it";
 "scene60" = "A ball under the bar, and a net under the zero";
 "scene61" = "A telephone ringing";
 "scene62" = "A pond under the bar: the number and a button are reflected in it";

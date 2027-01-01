@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene6">Una falce di luna e un gufo che dorme nel cavo di un albero; la barra è uno dei suoi rami</string>
+    <string name="scene11">Un\'intera scena coricata su un fianco: un razzo sulla rampa di lancio e una torre che è la barra</string>
+    <string name="scene25">Un disco che gira, con una freccia sull\'etichetta; il braccio del giradischi è la barra</string>
     <string name="scene27">Il numero è allo specchio. Sotto, un timbro si inclina con il telefono; accanto, la sua impronta: il numero dritto e una barra piena</string>
+    <string name="scene29">Qualcuno a letto con il berretto da notte, la barra per trapunta, tiene un occhio aperto; accanto una lampada è accesa</string>
     <string name="scene30">Un aereo aspetta all\'inizio di una pista, che è la barra; dal telefono partono delle onde</string>
     <string name="scene30_air">Un aereo gira sopra una pista, che è la barra, senza atterrare</string>
+    <string name="scene32">Una torre dell\'orologio con la campana in fondo alla barra; un omino con un martello si avvicina, secondo dopo secondo</string>
+    <string name="scene36">Il numero fluttua; sotto, un astronauta legato al suo modulo riesce solo a saltellare sulla barra</string>
     <string name="scene37">Una barra spessa con un buco; il pulsante sotto è grande quanto il buco</string>
     <string name="scene38">Una porta chiusa; qualcuno bussa tre volte</string>
     <string name="scene39">Un metro a nastro nella sua custodia, con un pulsante sopra</string>

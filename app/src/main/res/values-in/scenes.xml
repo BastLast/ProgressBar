@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene6">Bulan sabit, dan burung hantu tidur di lubang pohon; bilahnya adalah dahan pohon itu</string>
+    <string name="scene11">Seluruh pemandangan rebah ke samping: roket di landasannya, dan menara yang merupakan bilahnya</string>
+    <string name="scene25">Piringan hitam berputar, dengan panah di labelnya; lengan pemutarnya adalah bilahnya</string>
     <string name="scene27">Angkanya terbalik seperti di cermin. Di bawahnya, stempel ikut miring bersama ponsel; di sebelahnya, hasil capnya: angka yang benar dan bilah penuh</string>
+    <string name="scene29">Seseorang di tempat tidur bertopi tidur, berselimut bilah, membuka satu mata; lampu menyala di sampingnya</string>
     <string name="scene30">Pesawat menunggu di ujung landasan, yaitu bar; gelombang menyebar dari ponsel</string>
     <string name="scene30_air">Pesawat berputar-putar di atas landasan, yaitu bar, tanpa mendarat</string>
+    <string name="scene32">Menara jam dengan loncengnya di ujung bilah; orang kecil membawa palu mendekat detik demi detik</string>
+    <string name="scene36">Angkanya melayang; di bawahnya, astronaut yang terikat pada wahananya hanya bisa melompat kecil di atas bilah</string>
     <string name="scene37">Bar tebal dengan sebuah lubang; tombol di bawahnya seukuran lubang itu</string>
     <string name="scene38">Pintu tertutup; seseorang mengetuk tiga kali</string>
     <string name="scene39">Pita pengukur dalam wadahnya, dengan sebuah tombol di atasnya</string>

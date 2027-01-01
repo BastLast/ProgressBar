@@ -245,7 +245,12 @@
 "scene100" = "Pasek w dziesięciu kawałkach, a pod nim mały rysunek z wcześniejszego poziomu";
 "scene101" = "Kulka i otwór po każdej stronie lustra";
 "scene102" = "Pasek za płotem, widoczny tylko między deskami";
+"scene11" = "Cała scena leżąca na boku: rakieta na wyrzutni i wieża, która jest paskiem";
+"scene25" = "Obracająca się płyta ze strzałką na etykiecie; ramię gramofonu jest paskiem";
 "scene27" = "Liczba jest w lustrzanym odbiciu. Poniżej pieczątka przechyla się razem z telefonem; obok jej odcisk: liczba zapisana normalnie i pełny pasek";
+"scene29" = "Ktoś w łóżku, w szlafmycy i z paskiem zamiast kołdry, ma otwarte jedno oko; obok świeci się lampa";
+"scene32" = "Wieża zegarowa z dzwonem na końcu paska; ludzik z młotem zbliża się do niej sekunda po sekundzie";
+"scene36" = "Liczba się unosi; pod nią astronauta przywiązany do lądownika potrafi tylko podskakiwać na pasku";
 "scene37" = "Gruby pasek z dziurą; przycisk pod nim ma rozmiar tej dziury";
 "scene38" = "Zamknięte drzwi; ktoś puka trzy razy";
 "scene39" = "Miarka zwijana w obudowie, z przyciskiem na górze";
@@ -268,6 +273,7 @@
 "scene57" = "Ślimak na początku paska";
 "scene58" = "Zegar ze wskazówkami";
 "scene59" = "Trzy kulki, które uciekają przed palcem, i zagroda otwarta z lewej strony";
+"scene6" = "Księżyc w połowie ciemny i sowa śpiąca w dziupli drzewa; pasek jest jego gałęzią";
 "scene60" = "Piłka pod paskiem i siatka pod zerem";
 "scene61" = "Dzwoniący telefon";
 "scene62" = "Staw pod paskiem: odbijają się w nim liczba i przycisk";

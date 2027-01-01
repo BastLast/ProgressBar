@@ -2,9 +2,15 @@
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it.
      scene27 is for the level whose id is 27 in Levels.kt, not for the one that shows 27 -->
 <resources>
+    <string name="scene6">A crescent moon, and an owl asleep in the hollow of a tree; the bar is a branch of it</string>
+    <string name="scene11">A whole scene lying on its side: a rocket on its launch pad, and a tower that is the bar</string>
+    <string name="scene25">A record turning, with an arrow on its label; the arm of the turntable is the bar</string>
     <string name="scene27">The number is back to front. Below, a rubber stamp leans as the phone does; next to it, its print: the number the right way round, and a full bar</string>
+    <string name="scene29">Someone in bed in a nightcap, the bar for a quilt, keeps one eye open; a lamp is lit beside them</string>
     <string name="scene30">A plane waits at the start of a runway that is the bar; waves spread from the phone</string>
     <string name="scene30_air">A plane goes round and round above a runway that is the bar, without landing</string>
+    <string name="scene32">A clock tower and its bell at the end of the bar; a little man with a mallet walks up to it, second by second</string>
+    <string name="scene36">The number floats; under it, an astronaut tied to a lander only manages to hop on the bar</string>
     <string name="scene37">A thick bar with a hole in it; the button below is as large as the hole</string>
     <string name="scene38">A closed door; someone knocks three times</string>
     <string name="scene39">A measuring tape in its case, with a button on top</string>

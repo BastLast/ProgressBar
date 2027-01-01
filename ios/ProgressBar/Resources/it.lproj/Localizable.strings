@@ -245,7 +245,12 @@
 "scene100" = "Una barra in dieci pezzi e, sotto, un piccolo disegno di un livello precedente";
 "scene101" = "Una pallina e un buco su ogni lato di uno specchio";
 "scene102" = "Una barra dietro una staccionata, visibile solo tra le assi";
+"scene11" = "Un'intera scena coricata su un fianco: un razzo sulla rampa di lancio e una torre che è la barra";
+"scene25" = "Un disco che gira, con una freccia sull'etichetta; il braccio del giradischi è la barra";
 "scene27" = "Il numero è allo specchio. Sotto, un timbro si inclina con il telefono; accanto, la sua impronta: il numero dritto e una barra piena";
+"scene29" = "Qualcuno a letto con il berretto da notte, la barra per trapunta, tiene un occhio aperto; accanto una lampada è accesa";
+"scene32" = "Una torre dell'orologio con la campana in fondo alla barra; un omino con un martello si avvicina, secondo dopo secondo";
+"scene36" = "Il numero fluttua; sotto, un astronauta legato al suo modulo riesce solo a saltellare sulla barra";
 "scene37" = "Una barra spessa con un buco; il pulsante sotto è grande quanto il buco";
 "scene38" = "Una porta chiusa; qualcuno bussa tre volte";
 "scene39" = "Un metro a nastro nella sua custodia, con un pulsante sopra";
@@ -268,6 +273,7 @@
 "scene57" = "Una lumaca all’inizio della barra";
 "scene58" = "Un orologio con le lancette";
 "scene59" = "Tre biglie che scappano dal dito, e un recinto aperto a sinistra";
+"scene6" = "Una luna mezza scura e un gufo che dorme nel cavo di un albero; la barra è uno dei suoi rami";
 "scene60" = "Un pallone sotto la barra, e una rete sotto lo zero";
 "scene61" = "Un telefono che squilla";
 "scene62" = "Uno stagno sotto la barra: vi si riflettono il numero e un pulsante";

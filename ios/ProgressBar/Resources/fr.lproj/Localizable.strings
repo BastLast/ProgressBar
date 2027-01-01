@@ -245,7 +245,12 @@
 "scene100" = "Une barre en dix morceaux et, dessous, un petit dessin repris d'un ancien niveau";
 "scene101" = "Une bille et un trou de chaque côté d’un miroir";
 "scene102" = "Une barre derrière une palissade, visible seulement entre les planches";
+"scene11" = "Tout un décor couché sur le côté : une fusée sur son pas de tir, et une tour qui est la barre";
+"scene25" = "Un disque qui tourne, une flèche sur son étiquette ; le bras de la platine est la barre";
 "scene27" = "Le nombre est en miroir. Dessous, un tampon encreur penche avec le téléphone ; à côté, son empreinte : le nombre à l'endroit et une barre pleine";
+"scene29" = "Quelqu'un au lit, en bonnet de nuit, avec la barre pour couette, garde un œil ouvert ; une lampe est allumée à côté";
+"scene32" = "Une tour d'horloge et sa cloche au bout de la barre ; un petit homme avec un maillet s'en approche, seconde après seconde";
+"scene36" = "Le numéro flotte ; en dessous, un astronaute relié à son module n'arrive qu'à sautiller sur la barre";
 "scene37" = "Une barre épaisse avec un trou ; le bouton dessous a la taille du trou";
 "scene38" = "Une porte fermée ; on y frappe trois coups";
 "scene39" = "Un mètre ruban dans son boîtier, avec un bouton dessus";
@@ -268,6 +273,7 @@
 "scene57" = "Un escargot au début de la barre";
 "scene58" = "Une horloge à aiguilles";
 "scene59" = "Trois billes qui fuient le doigt, et un enclos ouvert à gauche";
+"scene6" = "Une lune à moitié sombre, et un hibou endormi dans le creux d'un arbre ; la barre en est une branche";
 "scene60" = "Un ballon sous la barre, et un filet sous le zéro";
 "scene61" = "Un téléphone qui sonne";
 "scene62" = "Un étang sous la barre : le nombre et un bouton s'y reflètent";

@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene6">Bir hilal ve ağaç kovuğunda uyuyan bir baykuş; çubuk ağacın bir dalı</string>
+    <string name="scene11">Yan yatmış koca bir sahne: fırlatma rampasında bir roket ve çubuktan bir kule</string>
+    <string name="scene25">Dönen bir plak, etiketinde bir ok; pikabın kolu çubuk</string>
     <string name="scene27">Sayı aynadaki gibi ters. Altında telefonla birlikte eğilen bir kaşe, yanında bıraktığı iz: düz bir sayı ve dolu bir çubuk</string>
+    <string name="scene29">Gece başlığıyla yatakta, yorganı çubuk olan biri tek gözünü açık tutuyor; yanında bir lamba yanıyor</string>
     <string name="scene30">Bir uçak, pist olan çubuğun başında bekliyor; telefondan dalgalar yayılıyor</string>
     <string name="scene30_air">Bir uçak, pist olan çubuğun üzerinde inmeden dönüp duruyor</string>
+    <string name="scene32">Çubuğun ucunda çanıyla bir saat kulesi; tokmaklı küçük bir adam saniye saniye ona yaklaşıyor</string>
+    <string name="scene36">Sayı süzülüyor; altında, aracına bağlı bir astronot çubuğun üstünde ancak zıplayabiliyor</string>
     <string name="scene37">Ortasında boşluk olan kalın bir çubuk; alttaki düğme boşlukla aynı boyda</string>
     <string name="scene38">Kapalı bir kapı; biri üç kez vuruyor</string>
     <string name="scene39">Kutusunda bir şerit metre, üstünde bir düğme</string>

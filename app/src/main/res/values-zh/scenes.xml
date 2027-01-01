@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene6">一弯新月，一只猫头鹰睡在树洞里；进度条是树的一根枝条</string>
+    <string name="scene11">整个场景侧躺着：发射台上的火箭，和一座由进度条做成的塔架</string>
+    <string name="scene25">一张转动的唱片，标签上有个箭头；唱臂就是进度条</string>
     <string name="scene27">数字是反的。下方的印章随手机一起倾斜；旁边是它印出的图案：正着的数字和满满的进度条</string>
+    <string name="scene29">有人戴着睡帽躺在床上，盖着进度条做的被子，睁着一只眼；旁边亮着一盏灯</string>
     <string name="scene30">进度条是一条跑道，一架飞机在起点等待，手机正向外发出电波</string>
     <string name="scene30_air">进度条是一条跑道，一架飞机在上空不停盘旋，无法降落</string>
+    <string name="scene32">进度条尽头有一座带钟的钟楼；一个拿着木槌的小人一秒一秒地走近</string>
+    <string name="scene36">数字漂浮着；下面，一名系在着陆器上的宇航员只能在进度条上小跳</string>
     <string name="scene37">一根有缺口的粗进度条，下面的按钮和缺口一样大</string>
     <string name="scene38">一扇关着的门，有人敲了三下</string>
     <string name="scene39">一把装在盒子里的卷尺，上面有一个按钮</string>

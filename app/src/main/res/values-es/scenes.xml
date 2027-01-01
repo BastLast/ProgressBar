@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene6">Una luna creciente y un búho dormido en el hueco de un árbol; la barra es una de sus ramas</string>
+    <string name="scene11">Toda una escena tumbada de lado: un cohete en su plataforma de lanzamiento y una torre que es la barra</string>
+    <string name="scene25">Un disco que gira, con una flecha en la etiqueta; el brazo del tocadiscos es la barra</string>
     <string name="scene27">El número está en espejo. Debajo, un sello de goma se inclina con el teléfono; al lado, su marca: el número al derecho y una barra llena</string>
+    <string name="scene29">Alguien en la cama con gorro de dormir y la barra por edredón mantiene un ojo abierto; al lado hay una lámpara encendida</string>
     <string name="scene30">Un avión espera al principio de una pista que es la barra; del teléfono salen ondas</string>
     <string name="scene30_air">Un avión da vueltas sobre una pista que es la barra, sin aterrizar</string>
+    <string name="scene32">Una torre del reloj con su campana al final de la barra; un hombrecillo con un mazo se acerca segundo a segundo</string>
+    <string name="scene36">El número flota; debajo, un astronauta atado a su módulo solo consigue dar saltitos sobre la barra</string>
     <string name="scene37">Una barra gruesa con un hueco; el botón de abajo es del tamaño del hueco</string>
     <string name="scene38">Una puerta cerrada; alguien llama tres veces</string>
     <string name="scene39">Una cinta métrica en su carcasa, con un botón encima</string>
