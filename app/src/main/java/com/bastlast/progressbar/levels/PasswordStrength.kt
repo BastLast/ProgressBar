@@ -1,6 +1,7 @@
 package com.bastlast.progressbar.levels
 
 import android.graphics.Canvas
+import android.graphics.Rect
 import android.os.Bundle
 import android.util.TypedValue
 import android.view.View
@@ -11,32 +12,38 @@ import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.constraintlayout.widget.ConstraintLayout.LayoutParams.MATCH_CONSTRAINT_SPREAD
 import androidx.constraintlayout.widget.ConstraintLayout.LayoutParams.PARENT_ID
 import androidx.constraintlayout.widget.ConstraintLayout.LayoutParams.UNSET
-import androidx.core.graphics.withRotation
-import androidx.core.graphics.withTranslation
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
 import androidx.core.widget.doAfterTextChanged
 import com.bastlast.progressbar.R
-import kotlin.math.PI
 import kotlin.math.min
-import kotlin.math.sin
 
 /**
  * The bar everyone knows: the one that judges passwords. What is written here is shown, and kept nowhere.
- * Lying down, a phone leaves little room above its keyboard: everything is at the top of the screen.
+ * Lying down, a phone leaves little room above its keyboard: everything is at the top of the screen. The padlock works
+ * out as the word gets stronger, and the bar is its barbell.
+ *
+ * HARDCORE: no sign may be used twice. Those already typed are written on the bar; one of them again is a fall.
  */
 class PasswordStrength : Level(R.layout.level49_field) {
     private val scene: Scene by lazy { Scene(this, R.string.scene49, behind = true, step = ::step, draw = { paint() }) }
     private var strength = 0
     private var refusal = 0f
     private var open = 0f
+    private var muscle = 0f
+    private val crayon by lazy { Crayon(scene) }
+
+    /** The signs of what is typed, once each. */
+    private var typed = emptyList<String>()
+    override val fuse = 75
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.setSoftInputMode(SOFT_INPUT_ADJUST_NOTHING or SOFT_INPUT_STATE_ALWAYS_VISIBLE)
         scene
         moveUp()
+        if (isHard) bar.foreground = OverTheBar { used(it) }
         findViewById<EditText>(R.id.secret).run {
             requestFocus()
             doAfterTextChanged { judge(it.toString()) }
@@ -77,6 +84,14 @@ class PasswordStrength : Level(R.layout.level49_field) {
         val before = strength
         val signs = password.codePoints().toArray()
         val different = signs.distinct().size
+        if (isHard) {
+            typed = signs.distinct().map { String(Character.toChars(it)) }
+            bar.invalidate()
+            if (signs.size > different) {
+                fall()
+                return
+            }
+        }
         val kinds = signs.map(::kind).distinct().size
         // A long sentence is strong too, the same letter again and again is not
         strength = 3 * different + 2 * min(signs.size, 3 * different) + 15 * kinds
@@ -98,25 +113,25 @@ class PasswordStrength : Level(R.layout.level49_field) {
 
     private fun step(seconds: Float) {
         refusal = (refusal - seconds * 1.8f).coerceAtLeast(0f)
+        muscle = muscle.towards((strength / 100f).coerceIn(0f, 1f), 9f, seconds)
         open = open.towards(if (strength >= FULL) 1f else 0f, 18f, seconds)
     }
 
-    /** The padlock stands between the number and the field, and shakes its head at a weak password. */
-    private fun Canvas.paint() {
+    /** The padlock stands between the number and the field, and the bar is its barbell. */
+    private fun Canvas.paint() = crayon.run {
+        canvas = this@paint
         val field = findViewById<View>(R.id.secret)
         val controls = findViewById<View>(R.id.controls)
-        val x = scene.toX(controls.left + field.left - LOCK_DP * resources.displayMetrics.density)
-        val y = scene.toY(controls.top + field.top + field.height / 2f)
-        withTranslation(x + sin(refusal * 6 * PI.toFloat()) * refusal * 8, y + 7) {
-            withRotation(-28 * open, 11f, -8f) {
-                drawArc(-11f, -27f - 5 * open, 11f, -5f - 5 * open, 180f, 180f, false, scene.line(scene.ink, 5f))
-                drawLine(11f, -16 - 5 * open, 11f, -4f, scene.line(scene.ink, 5f))
-                drawLine(-11f, -16 - 5 * open, -11f, -8 - 4 * open, scene.line(scene.ink, 5f))
-            }
-            drawRoundRect(-19f, -7f, 19f, 21f, 7f, 7f, scene.solid(scene.fill))
-            drawCircle(0f, 5f, 4f, scene.solid(scene.onFill))
-            drawLine(0f, 6f, 0f, 12f, scene.line(scene.onFill, 3.5f))
-        }
+        val (left, right) = scene.toX(bar.left.toFloat()) to scene.toX(bar.right.toFloat())
+        plates(left, right, 0f, muscle)
+        strongLock(scene.toX(controls.left + field.left - LOCK_DP * resources.displayMetrics.density), scene.toY(controls.top + field.bottom.toFloat()) + 2, muscle, refusal, open)
+    }
+
+    /** What has been typed already, written on the bar: never again. */
+    private fun Canvas.used(box: Rect) {
+        val size = box.height() * 0.8f
+        val writing = scene.lettering(scene.onFill, size)
+        typed.forEachIndexed { index, sign -> drawText(sign, box.height() * (0.7f + index * 0.92f), box.exactCenterY() + size * 0.36f, writing) }
     }
 
     private companion object {
@@ -124,7 +139,7 @@ class PasswordStrength : Level(R.layout.level49_field) {
 
         /** The width of the clues and a gap. */
         const val CLUES_DP = 232
-        const val LOCK_DP = 28
+        const val LOCK_DP = 42
 
         val SIGNS = listOf(
             Character.CONNECTOR_PUNCTUATION, Character.DASH_PUNCTUATION, Character.START_PUNCTUATION, Character.END_PUNCTUATION,

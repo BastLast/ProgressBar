@@ -17,7 +17,7 @@
     <string name="scene37">Une barre épaisse avec un trou ; le bouton dessous a la taille du trou</string>
     <string name="scene38">Une porte fermée ; on y frappe trois coups</string>
     <string name="scene39">Un mètre ruban dans son boîtier, avec un bouton dessus</string>
-    <string name="scene40">Deux barres l\'une sous l\'autre, chacune avec son bouton ; celle du bas est grise</string>
+    <string name="scene40">Deux files aux caisses d\'un magasin, chacune avec son bouton ; celle du haut est la vôtre, celle du bas est grise</string>
     <string name="scene41">La barre est un tuyau qui se remplit tout seul, et éclate quand l\'eau arrive à un point faible ; un canard flotte sur la flaque en dessous</string>
     <string name="scene42">Des pointillés à la place de la barre, et un écran avec une flèche qui descend de son bord haut</string>
     <string name="scene43">Une barre épaisse qui ne se remplit plus, et une paire de ciseaux</string>
@@ -26,7 +26,7 @@
     <string name="scene46">Le nombre a les yeux qui se ferment, au-dessus d\'un berceau qui balance lentement</string>
     <string name="scene47">La barre est faite de cinq cases : les trois du milieu sont pleines, les deux des bouts sont vides</string>
     <string name="scene48">Une couche à gratter recouvre tout ; un coin gratté laisse voir le bout d\'une barre vide, ouverte sur le dessus</string>
-    <string name="scene49">Un cadenas, et un champ où écrire un mot de passe</string>
+    <string name="scene49">Un cadenas avec des bras, endormi à côté d\'un champ où écrire un mot de passe ; la barre est son haltère</string>
     <string name="scene50">Un sablier dont tout le sable est en bas</string>
     <string name="scene51">Un tableau blanc sans barre : seulement deux taches d\'encre, là où elle devrait commencer et finir, et un feutre vide qui attend</string>
     <string name="scene53">Il pleut ; un petit personnage grognon garde la barre au sec sous un grand parapluie, dont le vent soulève les bords</string>
@@ -34,7 +34,7 @@
     <string name="scene55">Le niveau est vu de beaucoup trop près : le bas des chiffres et un bout de la barre, énormes</string>
     <string name="scene56">Une poêle sous un couvercle en verre, avec vingt-six grains de maïs, sur un feu tout bas ; son bouton tressaille de temps en temps</string>
     <string name="scene57">Un escargot au début de la barre</string>
-    <string name="scene58">Une horloge à aiguilles</string>
+    <string name="scene58">Une pendule à coucou avec ses aiguilles, et une plaque qui donne l\'heure qu\'elles montrent ; le coucou sort pour voir</string>
     <string name="scene59">Trois billes qui fuient le doigt, et un enclos ouvert à droite</string>
     <string name="scene60">Un ballon de basket au sol, sous la barre, et un filet sous le zéro, peint sur un panneau ; le public est accoudé à la barre</string>
     <string name="scene61">Un téléphone sonne sur la barre ; le perroquet d\'à côté se bouche les oreilles, et un vase tremble</string>

@@ -18,7 +18,7 @@
     <string name="scene37">A thick bar with a hole in it; the button below is as large as the hole</string>
     <string name="scene38">A closed door; someone knocks three times</string>
     <string name="scene39">A measuring tape in its case, with a button on top</string>
-    <string name="scene40">Two bars, one under the other, each with its button; the one below is grey</string>
+    <string name="scene40">Two queues at the tills of a shop, each with its button; the one above is yours, and the one below is grey</string>
     <string name="scene41">The bar is a pipe that fills by itself, and bursts when the water gets to a weak spot; a duck floats on the puddle below</string>
     <string name="scene42">Dashes where the bar should be, and a screen with an arrow coming down from its top edge</string>
     <string name="scene43">A thick bar that stops filling, and a pair of scissors</string>
@@ -27,7 +27,7 @@
     <string name="scene46">The number has sleepy eyes, above a cradle that rocks slowly</string>
     <string name="scene47">The bar is in five squares: the three in the middle are full, the two at the ends are empty</string>
     <string name="scene48">A layer to scratch covers everything; a scratched corner shows the end of an empty bar, open at the top</string>
-    <string name="scene49">A padlock, and a field where to write a password</string>
+    <string name="scene49">A padlock with arms, asleep beside a field where to write a password; the bar is its barbell</string>
     <string name="scene50">An hourglass with all its sand at the bottom</string>
     <string name="scene51">A whiteboard without a bar: only two blots of ink, where it should start and end, and an empty felt pen that waits</string>
     <string name="scene53">It is raining; someone small and grumpy keeps the bar dry under a large umbrella, and the wind lifts its edges</string>
@@ -35,7 +35,7 @@
     <string name="scene55">The level is seen from much too near: the bottom of the digits and a piece of the bar, huge</string>
     <string name="scene56">A pan under a glass lid, with twenty-six grains of corn, on a fire turned down low; its knob gives a start now and then</string>
     <string name="scene57">A snail at the start of the bar</string>
-    <string name="scene58">A clock with hands</string>
+    <string name="scene58">A cuckoo clock with hands, and a plate that gives the time they show; its cuckoo comes out to look</string>
     <string name="scene59">Three marbles that run away from the finger, and a fenced enclosure open on its right side</string>
     <string name="scene60">A basketball on the floor under the bar, and a net under the zero, which is painted on a backboard; the crowd leans on the bar</string>
     <string name="scene61">A telephone rings on the bar; the parrot beside it covers its ears, and a vase shakes</string>
