@@ -105,6 +105,9 @@ internal class CardPlayers(private val back: Scene, private val front: Scene) {
     private var seen = 1f
     private var pot = 0f
     private var sulk = 0f
+
+    /** Seconds they still chew. */
+    private var chewing = 0f
     private var won = 0f
 
     /** Where a finger hides the card from them, if one does, and how far they have leaned to look round it. */
@@ -123,6 +126,7 @@ internal class CardPlayers(private val back: Scene, private val front: Scene) {
 
     fun step(seconds: Float, seen: Float, pot: Float, won: Float) {
         this.seen = seen
+        chewing = if (pot < this.pot) 0.25f else (chewing - seconds).coerceAtLeast(0f)
         this.pot = pot
         this.won = won
         sulk = sulk.towards(if (won > 0) 1f else 0f, 9f, seconds)
@@ -376,7 +380,7 @@ internal class CardPlayers(private val back: Scene, private val front: Scene) {
 
     /** They eat what they can, as long as the card is seen. */
     private fun Canvas.crumbs(middle: Float) {
-        if (pot == 0f || seen < 0.5f || won > 0) return
+        if (chewing == 0f || seen < 0.5f) return
         for (crumb in 0..5) {
             val age = (time * 1.9f + crumb * 0.37f) % 1
             val x = (if (crumb % 2 == 0) at[FOX].x + 4 else at[GOOSE].x - 30) + sin(crumb * 2.4f) * (6 + age * 20)

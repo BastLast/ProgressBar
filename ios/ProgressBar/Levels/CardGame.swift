@@ -3,6 +3,9 @@ import UIKit
 /// A game of cards for biscuits. Everybody keeps theirs face down, but for the player, whose card is this very screen:
 /// the others lean over it and snigger. It is to be laid face down, as theirs. The card turns over as the phone does, and
 /// the less they see of it, the less they laugh; no finger turns it. The biscuits are won once the phone is up again.
+///
+/// HARDCORE: three hands, of any length. The phone buzzes at the end of each, and the card is to be shown at once: a mouse
+/// steals those left too long. See CardGameHard.
 final class CardGame: Level {
     private lazy var players = CardPlayers(Scenery(self), Scenery(self, over: true), paint)
     private let card = UIView(), face = UIView(), shadow = UIView()
@@ -13,10 +16,16 @@ final class CardGame: Level {
     private(set) var turned = 0.0
     /// Seconds since the biscuits are won, once that can be seen, and those spent waiting for it.
     private var won = 0.0, waited = 0.0
+    private(set) lazy var hands = CardHands()
+    private lazy var thief = CardThief(players.front, paint)
+    /// How far out the mouse is: it shows itself at first.
+    private var out = 1.0
     private var middle: CGFloat { min(H - barY - 80, 150) }
     private static let wide = CardPlayers.wide, high = CardPlayers.high
     /// Between which slopes of the phone the card turns over.
     private static let rises = 105.0, lies = 30.0
+    /// From which one the card is shown again, between two hands.
+    private static let seen = 75.0
     private static let scene = 1.3, patience = 4.0
     override var usesMotion: Bool { true }
 
@@ -38,6 +47,7 @@ final class CardGame: Level {
             corner.transform = .init(rotationAngle: .pi * CGFloat(half))
         }
         // Each pile over the card it is won beside
+        if isHard { CardHands.cut(players.front, paint) }
         players.pileUp()
         live(0)
     }
@@ -48,8 +58,19 @@ final class CardGame: Level {
     }
 
     override func tick(_ dt: Double) {
-        filled += dt * (isFaceDown ? 60 : -60)
-        live(dt)
+        if isHard { playHands(dt) } else { filled += dt * (isFaceDown ? 60 : -60) }
+        if !isEnded { live(dt) }
+    }
+
+    private func playHands(_ dt: Double) {
+        let event = hands.step(dt, isFaceDown, isUp: lean > CardGame.seen)
+        filled = hands.share * 100
+        switch event {
+        case .buzz: tap(.heavy); Sounds.shared.play(.hint)
+        case .tick: tap(.light); Sounds.shared.play(.knock, share: 0.4, degree: 6)
+        case .stolen: fall()
+        case nil: break
+        }
     }
 
     /// Nobody sees a phone that faces the table: the win waits for it to be up again, but not for ever.
@@ -79,6 +100,9 @@ final class CardGame: Level {
         shadow.center = CGPoint(x: 0, y: middle + CardGame.high / 2 - 3)
         shadow.transform = .init(scaleX: 1 - lift / CardGame.wide, y: 1)
         players.stake(middle)
+        guard isHard else { return }
+        out += ((isWon ? 0 : time < 1.5 ? 0.5 : turned / 180) - out) * min(1, 8 * dt)
+        thief.lurk(CGFloat(won > 0 ? 0 : out), CGFloat(time), from: CardGame.wide / 2 + 46, to: CardGame.wide / 2 - 6)
     }
 
     /// Two notes going down, for who is no longer looking.

@@ -25,6 +25,9 @@ import kotlin.math.sqrt
  * A game of cards for biscuits. Everybody keeps theirs face down, but for the player, whose card is this very screen:
  * the others lean over it and snigger. It is to be laid face down, as theirs. The card turns over as the phone does, and
  * the less they see of it, the less they laugh; no finger turns it. The biscuits are won once the phone is up again.
+ *
+ * HARDCORE: three hands, of any length. The phone buzzes at the end of each, and the card is to be shown at once: a mouse
+ * steals those left too long. See CardGameHard.kt.
  */
 class CardGame : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private val back: Scene by lazy { Scene(this, R.string.scene27, behind = true, step = ::step, draw = { players.run { heads() } }) }
@@ -37,6 +40,10 @@ class CardGame : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
 
     /** How far the card has turned over, from 0 to 180. */
     private var turned = 0f
+    private val hands by lazy { CardHands() }
+
+    /** How far out the mouse is: it shows itself at first. */
+    private var thief = 1f
     private val camera = Camera()
     private val slant = Matrix()
 
@@ -51,7 +58,7 @@ class CardGame : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         back.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         front.takeNumber()
         front.keepScreenOn = true
-        every(50) { filled += if (faceDown) 3 else -3 }
+        if (!isHard) every(50) { filled += if (faceDown) 3 else -3 }
     }
 
     override fun onSensorChanged(event: SensorEvent) {
@@ -70,10 +77,29 @@ class CardGame : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         val before = turned
         turned = turned.towards(((RISES - lean) / (RISES - LIES)).coerceIn(0f, 1f) * 180, 10f, seconds)
         if (before < 90 && turned >= 90) moan()
+        if (isHard && filled < FULL) playHands(seconds)
         if (filled == FULL) {
             if (won > 0 || lean > SEEN) won += seconds else waited += seconds
         }
         players.step(seconds, seen = (1 - turned / 90).coerceIn(0f, 1f), filled / FULL.toFloat(), won)
+    }
+
+    private fun playHands(seconds: Float) {
+        thief = thief.towards(if (back.time < SHOWN_S) 0.5f else turned / 180, 8f, seconds)
+        val event = hands.step(seconds, faceDown, isUp = lean > SEEN)
+        filled = (hands.share * FULL).toInt()
+        when (event) {
+            CardHands.Event.BUZZ -> {
+                front.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+                play(Sound.HINT)
+            }
+            CardHands.Event.TICK -> {
+                front.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                play(Sound.KNOCK, 1.6f, 0.4f)
+            }
+            CardHands.Event.STOLEN -> fall()
+            null -> Unit
+        }
     }
 
     /** Two notes going down, for who is no longer looking. */
@@ -110,11 +136,17 @@ class CardGame : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         withTranslation(0f, middle - lift) {
             withMatrix(slant) { if (turned < 90) face() else players.run { cardBack(WIDE, HIGH) } }
         }
+        if (isHard) {
+            hands(front)
+            thief(front, WIDE / 2 + 46, front.edges.bottom, WIDE / 2 - 6, if (won > 0) 0f else thief)
+        }
         players.run { biscuits(middle) }
     }
 
     private fun Canvas.face() {
         players.run { cardPaper(WIDE, HIGH) }
+        // The falls crack the whole card
+        number.foreground?.run { setBounds(-WIDE.toInt() / 2, -HIGH.toInt() / 2, WIDE.toInt() / 2, HIGH.toInt() / 2); draw(this@face) }
         drawText(number.text.toString(), 0f, 33f, front.lettering(front.ground, 92f))
         for (half in 0..1) withRotation(180f * half) {
             drawText(number.text.toString(), -WIDE / 2 + 20, -HIGH / 2 + 25, front.lettering(front.ground, 17f))
@@ -131,6 +163,7 @@ class CardGame : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         private const val SEEN = 75f
         const val WIDE = 212f
         const val HIGH = 138f
+        private const val SHOWN_S = 1.5f
         private const val SCENE_S = 1.3f
         private const val PATIENCE_S = 4f
     }

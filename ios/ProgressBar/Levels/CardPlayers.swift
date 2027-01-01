@@ -52,6 +52,8 @@ final class CardPlayers {
 
     /// How much of the card is seen, how full the bar is, and how much they sulk: all from 0 to 1.
     private var seen: CGFloat = 1, pot: CGFloat = 0, sulk: CGFloat = 0, won: CGFloat = 0, time: CGFloat = 0
+    /// Seconds they still chew.
+    private var chewing: CGFloat = 0
     /// Where a finger hides the card from them, if one does, and how far they have leaned to look round it.
     var covered: CGFloat?
     private var round: CGFloat = 0
@@ -263,6 +265,7 @@ final class CardPlayers {
     }
 
     func step(_ dt: CGFloat, seen: CGFloat, pot: CGFloat, won: CGFloat) {
+        chewing = pot < self.pot ? 0.25 : max(0, chewing - dt)
         (self.seen, self.pot, self.won) = (seen, pot, won)
         time += dt
         sulk = sulk.towards(won > 0 ? 1 : 0, 9, dt)
@@ -375,7 +378,7 @@ final class CardPlayers {
                 biscuit.bitten.center = place
             }
         }
-        let isEating = pot > 0 && seen >= 0.5 && won == 0
+        let isEating = chewing > 0 && seen >= 0.5
         for (index, crumb) in crumbs.enumerated() {
             let turn = CGFloat(index), age = (time * 1.9 + turn * 0.37).truncatingRemainder(dividingBy: 1), who = index % 2 == 0 ? CardPlayers.fox : CardPlayers.goose
             crumb.alpha = isEating ? 1 - age * age : 0
