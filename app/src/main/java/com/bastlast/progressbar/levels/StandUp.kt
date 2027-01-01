@@ -9,7 +9,9 @@ import android.os.Bundle
 import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import androidx.core.graphics.withClip
+import androidx.annotation.VisibleForTesting
 import androidx.core.graphics.withRotation
+import androidx.core.graphics.withScale
 import androidx.core.graphics.withTranslation
 import androidx.core.view.doOnLayout
 import androidx.core.view.isInvisible
@@ -26,6 +28,8 @@ import kotlin.random.Random
 /**
  * Tilt the phone until it stands up. A whole scene lies on its side: a rocket on its launch pad, held by a tower that
  * is the bar. Everything in it sags, until the sky is where it should be.
+ *
+ * In the hard version it is held still until it leaves, then a second one wants the other end of the phone.
  */
 class StandUp : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private class Puff(val x: Float, val y: Float, val drift: Float, val size: Float, var age: Float = 0f)
@@ -42,6 +46,18 @@ class StandUp : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private val puffs = mutableListOf<Puff>()
     private var nextPuff = 0f
 
+    /** In the hard version: how many rockets have left, for how long the phone has stood, and whether one is leaving. */
+    @VisibleForTesting
+    internal var left = 0
+        private set
+    private var held = 0f
+    private var lift = 0f
+    private var leaves = false
+
+    /** 1 when the sky is on the left, -1 when it is on the right, and where it is going. */
+    private var side = 1f
+    private var goal = 1f
+
     /** The ground is on the right, where the bottom of the phone is. */
     private val floor get() = scene.reach - 6
     private val tail get() = floor - 52
@@ -53,11 +69,40 @@ class StandUp : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     }
 
     override fun onSensorChanged(event: SensorEvent) {
+        if (isHard) {
+            // Either end is the first
+            if (left == 0 && held == 0f && abs(event.values[1]) > 2.5f) goal = if (event.values[1] > 0) 1f else -1f
+            lift = (event.values[1] * goal / STANDING).coerceIn(0f, 1f)
+            return
+        }
         filled = (event.values[1] * FULL / STANDING).toInt()
     }
 
+    /** Standing, it counts; no more, once it counts, it falls. The second one only knows the other end. */
+    private fun stand(seconds: Float) {
+        if (leaves) {
+            if (gone < 0.55f) return
+            leaves = false
+            gone = 0f
+            goal = -goal
+            stood = 0f
+            lift = 0f
+        }
+        when {
+            lift > 0.97f -> held += seconds
+            lift > 0.85f -> Unit
+            held > 0.35f -> return fall()
+            else -> held = 0f
+        }
+        filled = min((left + held / HOLD) * FULL / 2, FULL - 1f).toInt()
+        if (held < HOLD) return
+        held = 0f
+        left++
+        if (left == 2) filled = FULL else leaves = true
+    }
+
     private fun touch(action: Int, finger: PointF) {
-        if (action == MotionEvent.ACTION_DOWN && finger.x > tail - LONG - 60 && abs(finger.y - AXIS) < 76) {
+        if (action == MotionEvent.ACTION_DOWN && finger.x * goal > tail - LONG - 60 && abs(finger.y - AXIS) < 76) {
             cough = 1f
             play(Sound.KNOCK, 0.8f, 0.4f)
             scene.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
@@ -65,8 +110,10 @@ class StandUp : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     }
 
     private fun step(seconds: Float) {
-        val isWon = filled == FULL
-        stood = stood.towards(filled / FULL.toFloat(), 10f, seconds)
+        if (isHard && filled < FULL) stand(seconds)
+        val isWon = filled == FULL || leaves
+        side = side.towards(goal, 12f, seconds)
+        stood = stood.towards(if (!isHard) filled / FULL.toFloat() else if (isWon) 1f else lift, 10f, seconds)
         nextCough -= seconds
         if (nextCough <= 0) {
             nextCough = 3.4f
@@ -92,7 +139,7 @@ class StandUp : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     /** In degrees, how far what should be upright falls towards the bottom of the screen. */
     private val sag get() = (1 - stood) * (1 - cough * 0.8f)
 
-    private fun Canvas.paint() {
+    private fun Canvas.paint() = withScale(if (abs(side) < 0.05f) 0.05f else side, 1f) {
         sky()
         ground()
         tower()
@@ -151,7 +198,11 @@ class StandUp : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         }
         val outline = Path().apply { addRoundRect(-reach, -8f, end, 8f, 8f, 8f, Path.Direction.CW) }
         drawPath(outline, scene.solid(scene.track))
-        if (filled > 0) withClip(outline) { drawRect(-reach, -8f, -reach + (end + reach) * filled / FULL, 8f, scene.solid(scene.fill)) }
+        if (filled > 0) withClip(outline) {
+            // From the left, as every bar, even when the stage is turned round
+            val long = (end + reach) * filled / FULL
+            drawRect(if (goal > 0) -reach else end - long, -8f, if (goal > 0) long - reach else end, 8f, scene.solid(scene.fill))
+        }
     }
 
     /** Its nose to the left, from the end of its tail. */
@@ -218,6 +269,9 @@ class StandUp : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         const val AXIS = 64f
         const val TOWER = 158f
         const val LONG = 262f
+
+        /** How long the phone has to stand, in the hard version. */
+        const val HOLD = 1.5f
         const val ACCELERATION = 11_000f
         const val PUFF_SECONDS = 0.8f
         const val STARS = 26

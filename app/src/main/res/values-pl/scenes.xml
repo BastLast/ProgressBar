@@ -9,8 +9,10 @@
     <string name="scene13">Zbyt pełna walizka na taśmie, którą jest pasek; zamykają ją trzy cyfry</string>
     <string name="scene10">Dwa kręgle grają w ping-ponga na pasku; piłka odbija się na rakietce lewego</string>
     <string name="scene7">Winda zawieszona na pasku, nad drzwiami napis 100; przed nią czekają hipopotam, żyrafa i pingwin, każde z wypisaną wagą</string>
+    <string name="scene15">Za paskiem tłum czeka na swój rytm; niżej bęben z dwiema kreskami i talerz z jedną</string>
     <string name="scene21">Pociąg stoi na szynie, którą jest pasek; w jednym z okien ktoś macha, a potem czeka</string>
     <string name="scene22">Zamknięty akordeon pośrodku szyny długiej jak pasek; jego miech lekko oddycha</string>
+    <string name="scene24">Pasek to kosz czyściciela okien, zawieszony na linie z każdej strony; każda lina schodzi do swojego przycisku</string>
     <string name="scene27">Pojedynek na karty, każdy ma jedną. Lis naprzeciwko trzyma obie łapy na swojej, zakrytej; twoja, 37, jest odkryta, a on pochyla się, żeby ją zobaczyć. Odwraca się razem z telefonem</string>
     <string name="scene29">Ktoś w łóżku, w szlafmycy i z paskiem zamiast kołdry, ma otwarte jedno oko; obok świeci się lampa</string>
     <string name="scene28">Poziomica widziana z góry; na środku okrągłego szkła pierścień i bąbelek, który krąży wokół niego</string>
@@ -21,12 +23,12 @@
     <string name="scene31">Kserokopiarka pod paskiem: na szybie leży kawałek paska, a z maszyny wychodzi pusta kartka</string>
     <string name="scene33">Samochód z maską przy murze, na końcu drogi, którą jest pasek; na znaku strzałka zawracająca</string>
     <string name="scene35">Telegraf, którego drutem jest pasek: przycisk to jego klucz, a taśma papieru jest pusta</string>
-    <string name="scene37">Gruby pasek z dziurą; przycisk pod nim ma rozmiar tej dziury</string>
+    <string name="scene37">Furgonetka czeka na moście, czyli pasku, przed dziurą; niżej na barce leży przycisk wielkości dziury</string>
     <string name="scene38">Zamknięte drewniane drzwi, pod nimi światło i dwie stopy; ktoś w środku puka trzy razy</string>
     <string name="scene39">Taśma miernicza w obudowie z przyciskiem na górze; pod nią długi wąż leży nieruchomo, by dać się zmierzyć</string>
     <string name="scene40">Dwie kolejki do kas w sklepie, każda ze swoim przyciskiem; górna jest twoja, dolna jest szara</string>
     <string name="scene41">Pasek to rura, która napełnia się sama i pęka, gdy woda dojdzie do słabego miejsca; na kałuży poniżej pływa kaczka</string>
-    <string name="scene42">Kreski zamiast paska i ekran ze strzałką schodzącą z górnej krawędzi</string>
+    <string name="scene42">Trzy lody topią się w słońcu; kreski w miejscu paska i frędzle markizy na samej górze ekranu</string>
     <string name="scene43">Gruby pasek, który przestaje się napełniać, z pustym końcem; pod nim krab tnie powietrze szczypcami</string>
     <string name="scene44">Huśtawka równoważna na placu zabaw: to pasek. Liczba stoi na lewym końcu i go przeważa; na drugim końcu dziecko zostało w powietrzu</string>
     <string name="scene45">Siedem klawiszy pianina; fala przebiega po nich od lewej do prawej</string>

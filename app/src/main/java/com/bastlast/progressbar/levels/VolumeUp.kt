@@ -6,6 +6,7 @@ import android.graphics.PointF
 import android.os.Bundle
 import android.view.KeyEvent
 import android.view.MotionEvent
+import androidx.annotation.VisibleForTesting
 import androidx.core.graphics.withRotation
 import androidx.core.graphics.withTranslation
 import com.bastlast.progressbar.R
@@ -14,10 +15,13 @@ import kotlin.math.cos
 import kotlin.math.exp
 import kotlin.math.hypot
 import kotlin.math.sin
+import kotlin.random.Random
 
 /**
  * Turn the volume up, with the buttons on the side of the phone. The bar is the dial of an old radio, whose knob turns
  * by itself but not under the finger; a note would like to get out of it.
+ *
+ * In the hard version an arrow comes up where the cassette is: up or down, and not in a while.
  */
 class VolumeUp : Level() {
     private val scene: Scene by lazy { Scene(this, R.string.scene17, behind = true, step = ::step, draw = { paint() }, touch = ::touch) }
@@ -31,6 +35,15 @@ class VolumeUp : Level() {
     /** How much the finger has just pushed each loudspeaker, and the knob. */
     private val pushed = FloatArray(2)
     private var forced = 0f
+
+    override val fuse = 30
+
+    /** In the hard version: whether the arrow goes up, how many were followed, and for how long this one has waited. */
+    @VisibleForTesting
+    internal var isUp = Random.nextBoolean()
+        private set
+    private var followed = 0
+    private var waited = 0f
 
     private val low get() = scene.edges.bottom - 14
     private val middle get() = (low + 18) / 2
@@ -51,9 +64,19 @@ class VolumeUp : Level() {
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean = when (keyCode) {
-        KeyEvent.KEYCODE_VOLUME_UP -> true.also { filled += 15 }
-        KeyEvent.KEYCODE_VOLUME_DOWN -> true.also { filled -= 15 }
+        KeyEvent.KEYCODE_VOLUME_UP -> true.also { if (isHard) follow(true, event) else filled += 15 }
+        KeyEvent.KEYCODE_VOLUME_DOWN -> true.also { if (isHard) follow(false, event) else filled -= 15 }
         else -> super.onKeyDown(keyCode, event)
+    }
+
+    /** A button held down only counts once. */
+    private fun follow(up: Boolean, event: KeyEvent?) {
+        if ((event?.repeatCount ?: 0) > 0) return
+        if (up != isUp) return fall()
+        followed++
+        waited = 0f
+        isUp = Random.nextBoolean()
+        filled = followed * FULL / MOVES
     }
 
     private fun touch(action: Int, finger: PointF) {
@@ -63,6 +86,11 @@ class VolumeUp : Level() {
     }
 
     private fun step(seconds: Float) {
+        // The first one has all its time
+        if (isHard && followed in 1 until MOVES) {
+            waited += seconds
+            if (waited > PATIENCE) fall()
+        }
         loud = loud.towards(filled / FULL.toFloat(), 9f, seconds)
         beat += seconds * 2
         rings += seconds * (0.35f + 0.35f * loud)
@@ -85,6 +113,7 @@ class VolumeUp : Level() {
         drawRoundRect(-scene.reach - 8, -half - 7, scene.reach + 8, half + 7, half + 7, half + 7, scene.solid(scene.ground))
         for (side in 0..1) speaker(side)
         cassette()
+        if (isHard && filled < FULL) arrow()
         knob()
     }
 
@@ -145,6 +174,16 @@ class VolumeUp : Level() {
         drawLine(-16f, 7f, 16f, 7f, scene.line(scene.shade(0.38f), 3f))
     }
 
+    private fun Canvas.arrow() = withTranslation(0f, 64f) {
+        drawRoundRect(-86f, -34f, 86f, 34f, 10f, 10f, scene.solid(scene.ground))
+        scale(1f, if (isUp) 1f else -1f)
+        val hop = exp(-6 * waited) * 6
+        val paint = scene.line(scene.fill.faded(1 - 0.75f * waited / PATIENCE), 8f)
+        drawLine(0f, 20f - hop, 0f, -18f - hop, paint)
+        drawLine(0f, -18f - hop, -16f, -3f - hop, paint)
+        drawLine(0f, -18f - hop, 16f, -3f - hop, paint)
+    }
+
     /** Turned by the volume alone: forced, it only trembles. */
     private fun Canvas.knob() = withTranslation(0f, low - KNOB_UP) {
         for (mark in 0..MARKS) {
@@ -160,6 +199,8 @@ class VolumeUp : Level() {
 
     private companion object {
         val SIDES = floatArrayOf(-1f, 1f)
+        const val MOVES = 7
+        const val PATIENCE = 2.5f
         const val TOP = 30f
         const val CONE = 62f
         const val HANDLE = 132f

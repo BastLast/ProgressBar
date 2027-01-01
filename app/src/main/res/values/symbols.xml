@@ -8,6 +8,7 @@
     <string name="plus" translatable="false">+</string>
     <string name="once" translatable="false">—</string>
     <string name="twice" translatable="false">— —</string>
+    <string name="thrice" translatable="false">— — —</string>
     <string name="zero" translatable="false">0</string>
     <string name="number58" translatable="false">58</string>
     <string name="number29" translatable="false">29</string>

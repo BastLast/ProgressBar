@@ -2,6 +2,8 @@ import UIKit
 
 /// Tilt the phone until it stands up, on either end. A whole scene lies on its side: a rocket on its launch pad, held by
 /// a tower that is the bar. Everything in it sags, until the sky is where it should be.
+///
+/// In the hard version it is held still until it leaves, then a second one wants the other end of the phone.
 final class StandUp: Level {
     private struct Puff { let x: CGFloat, y: CGFloat, drift: CGFloat, size: CGFloat; var age = 0.0 }
 
@@ -24,6 +26,10 @@ final class StandUp: Level {
     private var cough: CGFloat = 0, nextCough = 1.6, gone: CGFloat = 0
     private var puffs: [Puff] = [], nextPuff: CGFloat = 0, frames = 0
 
+    /// In the hard version: how many rockets have left, for how long the phone has stood, and whether one is leaving.
+    private(set) var left = 0
+    private var held = 0.0, leaves = false
+    private static let hold = 1.5
     private var reach: CGFloat { barWidth / 2 }
     /// The ground is where the bottom of the phone will be.
     private var floor: CGFloat { reach - 6 }
@@ -51,9 +57,27 @@ final class StandUp: Level {
     override func moved(_ motion: Motion, _ dt: Double) {
         let standing = standing ?? Standing(motion)
         self.standing = standing
+        if isHard { stand(standing.way(motion), dt); return }
         if abs(motion.held.x) > 0.25 { goal = motion.held.x > 0 ? -1 : 1 }
         filled = standing.share(motion) / 0.95 * 100
     }
+
+    /// Standing, it counts; no more, once it counts, it falls. The second one only knows the other end.
+    private func stand(_ way: Double, _ dt: Double) {
+        guard !leaves else { return }
+        if left == 0 && held == 0 && abs(way) > 0.25 { goal = way > 0 ? -1 : 1 }
+        let share = (-way * Double(goal) / 0.95).clamped(0, 1)
+        lift = CGFloat(share)
+        if share > 0.97 { held += dt } else if held > 0.35 && share < 0.85 { fall(); return } else if share < 0.85 { held = 0 }
+        filled = min(Double(left) * 50 + held / StandUp.hold * 50, 99)
+        guard held >= StandUp.hold else { return }
+        held = 0
+        left += 1
+        if left == 2 { filled = 100 } else { leaves = true }
+    }
+
+    /// How far the phone stands, in the hard version, where the bar counts.
+    private var lift: CGFloat = 0
 
     override func down(_ p: CGPoint) {
         let x = (p.x - W / 2) * goal, y = p.y - barY
@@ -74,18 +98,26 @@ final class StandUp: Level {
         life += dt
         side = side.towards(goal, 12, dt)
         stage.transform = CGAffineTransform(scaleX: abs(side) < 0.05 ? 0.05 : side, y: 1)
-        stood = stood.towards(CGFloat(filled) / 100, 10, dt)
+        stood = stood.towards(isHard ? isWon || leaves ? 1 : lift : CGFloat(filled) / 100, 10, dt)
         nextCough -= dt
         if nextCough <= 0 {
             nextCough = 3.4
             cough = max(cough, 0.75)
         }
         cough = cough.towards(0, 3.2, dt)
-        if isWon {
+        if leaves && gone > 0.55 {
+            // The next one is ready, head down
+            leaves = false
+            gone = 0
+            goal = -goal
+            stood = 0
+            rocket.transform = .identity
+        }
+        if isWon || leaves {
             gone += CGFloat(dt)
             rocket.transform = CGAffineTransform(translationX: -5_500 * gone * gone, y: 0)
         }
-        nextPuff -= CGFloat(dt) * (power * 1.4 + (isWon ? 3 : 0))
+        nextPuff -= CGFloat(dt) * (power * 1.4 + (isWon || leaves ? 3 : 0))
         if nextPuff <= 0 && power > 0.12 {
             nextPuff = 0.06
             let way: CGFloat = Bool.random() ? 1 : -1

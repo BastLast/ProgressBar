@@ -9,8 +9,10 @@
     <string name="scene13">막대가 컨베이어 벨트이고 그 위에 너무 꽉 찬 여행 가방이 있음. 숫자 세 개로 잠겨 있음</string>
     <string name="scene10">핀 두 개가 막대 위에서 탁구를 침. 공은 왼쪽 핀의 라켓 위에서 튀고 있음</string>
     <string name="scene7">막대에 매달린 엘리베이터, 문 위에는 100이라고 쓰여 있음. 그 앞에서 몸무게가 적힌 하마, 기린, 펭귄이 기다림</string>
+    <string name="scene15">막대 뒤에서 관중이 리듬을 기다립니다. 아래에는 줄이 두 개인 북과 한 개인 심벌즈가 있습니다</string>
     <string name="scene21">막대로 된 레일 위에 멈춰 선 기차. 한 창문에서 누군가 손을 흔들고 기다림</string>
     <string name="scene22">막대만큼 긴 레일 한가운데 닫힌 아코디언. 주름통이 살짝 숨을 쉼</string>
+    <string name="scene24">막대는 유리창 청소부의 곤돌라로, 양 끝이 밧줄에 매달려 있습니다. 밧줄은 저마다 자기 버튼으로 내려옵니다</string>
     <string name="scene27">카드 한 장씩으로 하는 대결. 맞은편 여우는 엎어 둔 자기 카드를 두 앞발로 누르고, 앞면이 보이는 당신의 카드 37을 들여다봄. 카드는 휴대폰과 함께 뒤집힘</string>
     <string name="scene29">잠옷 모자를 쓰고 막대를 이불 삼아 누워 한쪽 눈을 뜨고 있는 누군가. 옆에는 램프가 켜져 있다</string>
     <string name="scene28">위에서 본 수평계. 둥근 유리 가운데에 고리가 있고, 기포가 그 주위를 떠돎</string>
@@ -21,12 +23,12 @@
     <string name="scene31">막대 아래의 복사기. 유리 위에 막대 조각이 놓여 있고 빈 종이가 나옴</string>
     <string name="scene33">막대로 된 길 끝에서 벽에 코를 댄 자동차. 표지판에는 되돌아가는 화살표</string>
     <string name="scene35">막대가 전선인 전신기. 버튼이 전건이고 종이 띠는 비어 있음</string>
-    <string name="scene37">구멍이 난 두꺼운 막대. 아래 버튼은 구멍과 크기가 같음</string>
+    <string name="scene37">막대인 다리 위에서 승합차가 구멍 앞에 멈춰 있습니다. 아래 바지선에는 구멍만 한 버튼이 있습니다</string>
     <string name="scene38">닫힌 나무 문, 아래로 빛과 두 발이 보임. 안에서 누군가 세 번 노크함</string>
     <string name="scene39">위에 버튼이 달린 줄자. 아래에는 긴 뱀이 길이를 재려고 가만히 있음</string>
     <string name="scene40">가게 계산대의 두 줄, 각각 버튼이 있음. 위가 당신의 줄이고 아래는 회색</string>
     <string name="scene41">막대는 저절로 차오르는 관이고, 물이 약한 곳에 닿으면 터짐. 아래 웅덩이에는 오리가 떠 있음</string>
-    <string name="scene42">막대 자리에 점선, 그리고 위쪽 끝에서 화살표가 내려오는 화면</string>
+    <string name="scene42">아이스크림 세 개가 햇볕에 녹습니다. 막대가 있을 자리에는 점선이, 화면 맨 위에는 차양 끝자락이 보입니다</string>
     <string name="scene43">더 이상 차지 않아 끝이 빈 굵은 막대. 아래에서 게가 집게로 허공을 자름</string>
     <string name="scene44">놀이터의 시소가 막대임. 숫자가 왼쪽 끝에 서서 내리누르고, 반대쪽 끝에는 아이가 공중에 떠 있음</string>
     <string name="scene45">피아노 건반 일곱 개. 물결이 왼쪽에서 오른쪽으로 지나감</string>

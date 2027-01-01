@@ -28,6 +28,9 @@ import kotlin.random.Random
 class Brightness : Level() {
     override val whenLeft = WhenLeft.BURNS
 
+    /** Nothing harder: each phone has its own range, and light that changes by itself. */
+    override val fuse = 90
+
     private class Star(val x: Float, val y: Float, val size: Float, val seed: Float)
 
     private val scene: Scene by lazy { Scene(this, R.string.scene16, behind = true, step = ::step, draw = { paint() }, touch = ::touch) }
