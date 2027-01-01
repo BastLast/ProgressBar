@@ -194,7 +194,7 @@ final class Editor: Screen {
             ])
         }
         let share = Post.shared == nil ? [] : [Choose.item(text("w_share"), sign: "square.and.arrow.up", subtitle: draft.item.isWon ? nil : text("w_not_won")) { [unowned self] in self.share(self.draft.item) }]
-        return UIMenu(children: [clue, colours] + share + [ Choose.apart([delete])])
+        return UIMenu(children: [clue, colours] + share + [Choose.apart([delete])])
     }
 
     // MARK: What is selected

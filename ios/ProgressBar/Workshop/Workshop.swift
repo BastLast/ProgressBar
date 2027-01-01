@@ -105,18 +105,18 @@ final class Workshop: Screen {
             }
         ])
         // And for who does not think of staying
-        let more = UIButton(type: .custom)
+        let corner = UIButton(type: .custom)
         let dots = symbol("ellipsis", 15, Look.colour.paint(1).ink)
-        more.sized(44, 36)
-        more.addSubview(dots)
+        corner.sized(44, 36)
+        corner.addSubview(dots)
         dots.at(22, 18)
-        more.menu = tile.menu
-        more.showsMenuAsPrimaryAction = true
-        if #available(iOS 16, *) { more.preferredMenuElementOrder = .fixed }
-        more.accessibilityLabel = text("w_more")
-        more.named(name + "_more")
-        tile.addSubview(more)
-        more.at(size.width - 22, size.height - 16)
+        corner.menu = tile.menu
+        corner.showsMenuAsPrimaryAction = true
+        if #available(iOS 16, *) { corner.preferredMenuElementOrder = .fixed }
+        corner.accessibilityLabel = text("w_more")
+        corner.named(name + "_more")
+        tile.addSubview(corner)
+        corner.at(size.width - 22, size.height - 16)
         return tile
     }
 
