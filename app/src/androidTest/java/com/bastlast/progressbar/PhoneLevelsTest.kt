@@ -107,6 +107,23 @@ class PhoneLevelsTest : LevelPlayer() {
         assertWon(16)
     }
 
+    /** The brighter the screen can get in the sun, the less the end of the slider tells: it may stay under 80. */
+    @Test fun brightness_onAPhoneThatKeepsMostForTheSun() {
+        shell("settings put system screen_brightness_mode 0")
+        for (highest in listOf(70, 40)) {
+            for (start in listOf(2, highest / 3, highest)) {
+                brighten(start)
+                open(16)
+                rest(1_000)
+                assertFalse("from $start to $highest: nothing was turned up", hasWon(16))
+                if (start == highest) brighten(highest / 2)
+                assertFalse("from $start to $highest: turned down", hasWon(16))
+                brighten(highest)
+                assertWon(16)
+            }
+        }
+    }
+
     @Test fun brightness_atItsHighestFromTheStart() {
         shell("settings put system screen_brightness_mode 0")
         brighten(255)
