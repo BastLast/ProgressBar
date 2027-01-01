@@ -184,8 +184,16 @@ class Screen: UIView {
     // MARK: A question drawn over the screen
 
     private(set) var question: UIView?
-    /// What the question says.
-    private(set) weak var questionText: Text?
+    private weak var questionText: Text?
+
+    /// Says something else in the question that is shown, in the same place.
+    func reword(_ words: String) {
+        guard let label = questionText else { return }
+        let middle = label.center
+        label.set(words)
+        label.fit(420).center = middle
+    }
+
 
     /// A card with a few words and keys. While it is there, nothing else on the screen reacts.
     func ask(_ words: String, field: UITextField? = nil, atTop: Bool = false, _ keys: [Key]) {

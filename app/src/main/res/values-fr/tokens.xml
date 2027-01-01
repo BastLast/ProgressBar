@@ -9,7 +9,7 @@
     <string name="no_token">Plus de jeton ! Revenez gagner un niveau passé : il vous rendra le sien.</string>
     <string name="go_to_level">Niveau %1$d ›</string>
     <string name="stuck">Hé, ça coince ?</string>
-    <string name="tokens">Jetons : %1$d. Chacun permet de passer un niveau, et revient quand vous le gagnez.</string>
+    <string name="tokens">Jetons : %1$d. Chacun permet de passer un niveau. Gagnez ce niveau plus tard, et le jeton revient.</string>
     <string name="code">Un code ?</string>
     <string name="code_good">Un jeton de plus !</string>
     <string name="code_used">Déjà utilisé</string>

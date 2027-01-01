@@ -46,7 +46,7 @@ final class FakeEnding: Level {
     /// The clue takes the right of the screen: the bars leave it to it.
     override func help() {
         super.help()
-        guard rank == 1 else { return }
+        guard field.transform == .identity else { return }
         let left = field.frame.minX
         UIView.animate(withDuration: 0.3) {
             self.field.transform = .init(scaleX: 0.66, y: 1)

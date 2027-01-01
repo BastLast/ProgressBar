@@ -31,6 +31,7 @@ class LevelChoice : Screen(R.layout.activity_level_choice) {
     override fun onResume() {
         super.onResume()
         val grid = findViewById<GridLayout>(R.id.levels)
+        val here = Progress.current(this)
         val skipped = Progress.skipped(this).keys - Progress.won(this)
         LEVELS.forEachIndexed { index, screen ->
             grid.getChildAt(index).apply {
@@ -43,6 +44,8 @@ class LevelChoice : Screen(R.layout.activity_level_choice) {
                 val isPassed = isEnabled && screen.id in skipped
                 (this as TextView).setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, 0, if (isPassed) R.drawable.still_empty else 0)
                 TextViewCompat.setCompoundDrawableTintList(this, textColors)
+                // Where the player is
+                setBackgroundResource(if (screen == here) R.drawable.here else 0)
                 setOnClickListener { startActivity(Intent(this@LevelChoice, screen)) }
             }
         }

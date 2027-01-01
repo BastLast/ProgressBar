@@ -231,7 +231,7 @@
 "play_again" = "Main ulang satu level";
 "plug" = "Colokan listrik";
 "rate" = "Beri nilai";
-"rules" = "Isi bilahnya untuk lanjut ke level berikutnya. Cara mengisinya selalu berbeda: temukan caranya, dengan jari atau dengan ponsel.\n\nBuntu? Setelah beberapa saat, “?” akan muncul: isinya petunjuk, dan jalan untuk melewati level.";
+"rules" = "Isi bilahnya untuk lanjut ke level berikutnya. Cara mengisinya selalu berbeda: temukan caranya, dengan jari atau dengan ponsel.\n\nBuntu? Setelah beberapa saat, “?” akan muncul: isinya petunjuk, dan dengan satu token kamu bisa melewati level. Kamu mulai dengan satu token.";
 "run_go" = "Ayo mulai";
 "run_new_record" = "Rekor baru!";
 "run_passed" = "Level dilewati: %1$d";

@@ -231,7 +231,7 @@
 "play_again" = "Rejouer un niveau";
 "plug" = "Une prise électrique";
 "rate" = "Noter le jeu";
-"rules" = "Remplissez la barre pour passer au niveau suivant. Elle se remplit chaque fois autrement : à vous de trouver comment, avec les doigts ou avec le téléphone.\n\nVous séchez ? Au bout d'un moment, un « ? » apparaît : il donne des indices, et permet de passer le niveau.";
+"rules" = "Remplissez la barre pour passer au niveau suivant. Elle se remplit chaque fois autrement : à vous de trouver comment, avec les doigts ou avec le téléphone.\n\nVous séchez ? Au bout d'un moment, un « ? » apparaît : il donne des indices et, contre un jeton, permet de passer le niveau. Vous commencez avec un jeton.";
 "run_go" = "C'est parti";
 "run_new_record" = "Nouveau record !";
 "run_passed" = "Niveaux passés : %1$d";
@@ -318,7 +318,7 @@
 "stuck" = "Hé, ça coince ?";
 "swipe" = "Une bille dans sa glissière";
 "the_end" = "Bravo, toutes les barres sont pleines !\nMerci d'avoir joué. D'autres niveaux arriveront.";
-"tokens" = "Jetons : %1$d. Chacun permet de passer un niveau, et revient quand vous le gagnez.";
+"tokens" = "Jetons : %1$d. Chacun permet de passer un niveau. Gagnez ce niveau plus tard, et le jeton revient.";
 "w_add" = "Ajouter";
 "w_add_first" = "Ajoutez un objet pour commencer.";
 "w_and" = "Et";

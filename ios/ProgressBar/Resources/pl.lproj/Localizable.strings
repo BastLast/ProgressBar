@@ -231,7 +231,7 @@
 "play_again" = "Zagraj poziom ponownie";
 "plug" = "Wtyczka";
 "rate" = "Oceń grę";
-"rules" = "Wypełnij pasek, aby przejść do następnego poziomu. Za każdym razem wypełnia się inaczej: odkryj jak, palcami albo telefonem.\n\nUtknęło? Po chwili pojawi się „?”: daje wskazówki i pozwala pominąć poziom.";
+"rules" = "Wypełnij pasek, aby przejść do następnego poziomu. Za każdym razem wypełnia się inaczej: odkryj jak, palcami albo telefonem.\n\nUtknęło? Po chwili pojawi się „?”: daje wskazówki, a za żeton pozwala pominąć poziom. Na początek masz jeden żeton.";
 "run_go" = "Zaczynamy";
 "run_new_record" = "Nowy rekord!";
 "run_passed" = "Pominięte poziomy: %1$d";

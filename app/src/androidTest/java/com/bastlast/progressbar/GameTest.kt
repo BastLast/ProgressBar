@@ -7,6 +7,7 @@ import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import androidx.core.content.edit
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.levels.GrandFinale
@@ -121,8 +122,14 @@ class GameTest : LevelPlayer() {
         assertEquals(0, Tokens.left(context))
         assertTrue(!hasWon(1))
         assertEquals(LEVELS[1], Progress.current(context))
-        shown()!!.run { click(R.id.skip); rest(500); assertTrue("no token, no way out", !onScreen { findViewById<View>(R.id.yes).isShown }) }
-        open(Intent(context, LEVELS[0])).run { repeat(5) { tap(at(R.id.button)) } }
+        // No token, no way out, but the way to the level that holds it
+        shown()!!.run { click(R.id.skip); rest(500); click(R.id.yes) }
+        assertTrue("level 1 is back", waitUntil { shown()?.let { it.javaClass == LEVELS[0] && onScreen { it.hasWindowFocus() } } == true })
+        rest(500)
+        shown()!!.run {
+            repeat(5) { tap(at(R.id.button)) }
+            assertTrue("the token is seen coming back", waitUntil { onScreen { findViewById<View>(R.id.token_back).isShown } })
+        }
         assertWon(1)
         assertEquals(1, Tokens.left(context))
         Tokens.giveBack(context, 1)
@@ -158,6 +165,26 @@ class GameTest : LevelPlayer() {
         level.click(R.id.yes)
         assertEquals(Payment.FREE, Progress.skipped(context)[14])
         assertEquals(1, Tokens.left(context))
+    }
+
+    /** Two clues each, asked for one by one, that stay in sight; who comes back finds those already read at once. */
+    @Test fun theCluesStayAndAreFoundAgain() {
+        forgetTokens()
+        LEVELS.forEach { assertEquals("$it", 2, it.hints(context).size) }
+        val hints = LEVELS[0].hints(context)
+        fun Activity.text(id: Int) = onScreen { findViewById<TextView>(id).takeIf { it.isShown }?.text?.toString() }
+        open(1).run {
+            click(R.id.help); click(R.id.yes)
+            assertEquals(hints[0], text(R.id.hint))
+            assertEquals(null, text(R.id.hint_before))
+            click(R.id.more); click(R.id.yes)
+            assertEquals(hints[0], text(R.id.hint_before))
+            assertEquals(hints[1], text(R.id.hint))
+            assertEquals(null, text(R.id.more))
+        }
+        open(1).run {
+            assertTrue("as they were left", waitUntil { text(R.id.hint) == hints[1] && text(R.id.hint_before) == hints[0] })
+        }
     }
 
     @Test fun theCodeOfCrowniclesIsWorthOneToken() {

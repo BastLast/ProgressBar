@@ -19,6 +19,6 @@
     <string name="same_author">Do mesmo criador</string>
     <string name="crownicles">Crownicles, um jogo de aventura medieval</string>
     <string name="the_end">Parabéns, todas as barras estão cheias!\nObrigado por jogar. Mais níveis virão.</string>
-    <string name="rules">Encha a barra para passar ao próximo nível. Ela enche de um jeito diferente a cada vez: descubra como, com os dedos ou com o celular.\n\nTravou? Depois de um tempo aparece um “?”: ele dá dicas e permite pular o nível.</string>
+    <string name="rules">Encha a barra para passar ao próximo nível. Ela enche de um jeito diferente a cada vez: descubra como, com os dedos ou com o celular.\n\nTravou? Depois de um tempo aparece um “?”: ele dá dicas e, por uma ficha, permite pular o nível. Você começa com uma ficha.</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 </resources>

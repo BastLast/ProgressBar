@@ -4,7 +4,7 @@
 
 ## Français
 
-**Vous séchez ?** Au bout de 30 secondes, un « ? » apparaît en haut du niveau : il donne un indice, parfois deux, et permet de passer le niveau contre un jeton. Le jeton vous est rendu si vous revenez gagner le niveau. Après vingt minutes de recherche sans jeton, le niveau peut être passé gratuitement.
+**Vous séchez ?** Au bout d'une minute, un « ? » apparaît en haut du niveau : il donne deux indices, l'un après l'autre, et permet de passer le niveau contre un jeton. Le jeton vous est rendu si vous revenez gagner le niveau. Après vingt minutes de recherche sans jeton, le niveau peut être passé gratuitement.
 
 **Un niveau ne réagit pas ?**
 
@@ -20,7 +20,7 @@
 
 ## English
 
-**Stuck?** After 30 seconds, a “?” appears at the top of the level: it gives a hint, sometimes two, and lets you skip the level for a token. You get the token back if you return and win the level. After twenty minutes of searching with no token left, the level can be skipped for free.
+**Stuck?** After a minute, a “?” appears at the top of the level: it gives two hints, one after the other, and lets you skip the level for a token. You get the token back if you return and win the level. After twenty minutes of searching with no token left, the level can be skipped for free.
 
 **A level does not react?**
 

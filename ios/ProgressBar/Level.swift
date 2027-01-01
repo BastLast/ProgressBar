@@ -74,6 +74,8 @@ class Level: Screen {
     var isClueHelp: Bool { true }
     /// How long the win lasts before the next level.
     var ending: Double { 0.56 }
+    /// How low the clues may come: down to the bar, where there is nothing else above it.
+    var clueFloor: CGFloat { bar.isHidden || bar.frame.minY < 40 ? barY : min(barY, bar.frame.minY) }
     /// What covers the screen once the level is won: the bar, unless it is hidden.
     var overflow: CGRect { bar.frame }
 
@@ -179,6 +181,7 @@ class Level: Screen {
         waiting.removeAll { $0.at <= time }
         for one in due where !isWon { one.action() }
         if !isWon { tick(dt) }
+        if time > 0.5 { showCluesAgain() }
         if needsAnObject && time > 15 && helpSign == nil && clues == nil && !isWon { showWayOut() }
         if time > (inRun ? min(15, patience) : max(3, patience - searchedBefore)) && helpSign == nil && !isWon { offerHelp() }
     }
@@ -377,6 +380,21 @@ class Level: Screen {
         UIView.animate(withDuration: 0.32, delay: 0, options: .allowUserInteraction) { skip.alpha = 1 }
     }
 
+    private var isBack = false, isQuiet = false
+
+    /// Who comes back to a level finds the clues read there as they were left.
+    private func showCluesAgain() {
+        guard !isBack else { return }
+        isBack = true
+        let read = game.progress.cluesRead(id)
+        guard isClueHelp, !inRun, !isWon, rank == 0, read > 0, !game.progress.won.contains(id) else { return }
+        offerHelp()
+        rank = min(read, Levels.hints(id)) - 1
+        isQuiet = true
+        help()
+        isQuiet = false
+    }
+
     /// Whether a clue was read since the level opened.
     private var isHinted = false
     /// How long it was searched the other times: who comes back to a level does not wait for the clues all over again.
@@ -407,7 +425,7 @@ class Level: Screen {
         isHinted = isHinted || isClueHelp
         if isClueHelp { game.achievements.readHint() }
         game.progress.read(rank, of: id)
-        Sounds.shared.play(.hint)
+        if !isQuiet { Sounds.shared.play(.hint) }
         clues?.removeFromSuperview()
         helpSign?.isHidden = true
         let box = Clues(), right = barLeft + barWidth, width: CGFloat = 232
@@ -419,20 +437,22 @@ class Level: Screen {
             return clue.fit(width).named(one == rank ? "clue" : "clue_before")
         }
         let high = texts.reduce(10 + 44) { $0 + $1.bounds.height + 4 }
-        for (one, clue) in zip(1...rank, texts) where one == rank || high < bar.frame.minY {
+        for (one, clue) in zip(1...rank, texts) where one == rank || high < clueFloor {
             if one < rank { clue.alpha = 0.55 }
             box.addSubview(clue)
             clue.at(width - clue.bounds.width / 2, y + clue.bounds.height / 2)
             y += clue.bounds.height + 4
         }
-        if Levels.hints(id) > rank {
+        let skip = SkipSign(self, room: width)
+        let isMore = Levels.hints(id) > rank, isLow = isMore && 10 + y + 40 + skip.bounds.height > clueFloor
+        if isMore {
             let more = Link(text("more_help"), paint, size: 14, side: 0, height: 40).named("more")
             more.onPress = { [unowned self] in self.askForClue() }
             box.addSubview(more)
-            more.at(width - more.bounds.width / 2, y + 20)
-            y += 40
+            // Beside the way out where there is no room above it
+            more.at(width - more.bounds.width / 2 - (isLow ? skip.bounds.width + 20 : 0), y + (isLow ? skip.bounds.height / 2 : 20))
+            if !isLow { y += 40 }
         }
-        let skip = SkipSign(self, room: width)
         box.addSubview(skip)
         skip.at(width - skip.bounds.width / 2, y + skip.bounds.height / 2)
         box.sized(width, y + skip.bounds.height)

@@ -150,6 +150,12 @@ final class LevelChoice: Screen {
             let isPassed = open && game.progress.skipped[id] != nil && !game.progress.won.contains(id)
             tile.alpha = isPassed ? 0.7 : open ? 1 : 0.25
             if isPassed { tile.leaveEmpty(own.fill) }
+            // Where the player is
+            if id == current {
+                tile.layer.cornerRadius = 16
+                tile.layer.borderWidth = 2
+                tile.layer.borderColor = (game.progress.look == .full ? paint.ink : own.fill).cgColor
+            }
             tile.onPress = { [game] in game.play(id) }
             scroll.addSubview(tile)
             tile.at(W / 2 + (CGFloat(index % columns) - 4.5) * cell.width, top + (CGFloat(index / columns) + 0.5) * cell.height)
@@ -406,7 +412,7 @@ final class Settings: Screen, UITextFieldDelegate {
         field.becomeFirstResponder()
     }
 
-    @objc private func typed() { questionText?.set(text("code")) }
+    @objc private func typed() { reword(text("code")) }
 
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
         check()
@@ -443,7 +449,7 @@ final class Settings: Screen, UITextFieldDelegate {
         switch answer {
         case .wrong:
             field.shakeSideways()
-            questionText?.set(text("code_wrong"))
+            reword(text("code_wrong"))
             UIAccessibility.post(notification: .announcement, argument: text("code_wrong"))
             Sounds.shared.play(.fail)
             UINotificationFeedbackGenerator().notificationOccurred(.error)

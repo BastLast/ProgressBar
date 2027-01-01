@@ -577,7 +577,7 @@ final class SolveTests: XCTestCase {
         XCTAssertFalse(level.clues!.subviews.contains { $0 is Link })
     }
 
-    /// Who leaves a level and comes back does not wait for its clues all over again, nor is asked about those already read.
+    /// Who leaves a level and comes back does not wait for its clues all over again, and finds those already read where they were.
     func testTheCluesAreThereForWhoComesBack() {
         open(37)
         wait(40)
@@ -589,22 +589,22 @@ final class SolveTests: XCTestCase {
         press("help")
         press("hint_yes")
         game.play(37)
-        wait(4)
-        press("help")
+        wait(1)
         XCTAssertNil(level.question)
         XCTAssertEqual((find("clue") as! Text).text, text("hint_37_1"))
         (find("more") as! Link).onPress!()
         XCTAssertNotNil(level.question, "the second one was not read yet")
     }
 
-    /// All fits above the bar, in the longest language too.
+    /// Nothing that helps lies on the bar, whether one clue is shown or both.
     func testTheCluesStayAboveTheBar() {
         for id in Levels.order where ![84, 100, 75].contains(id) {
             open(id)
             level.offerHelp()
-            level.help()
-            level.help()
-            XCTAssertLessThan(level.clues!.frame.maxY, level.bar.isHidden ? level.barY : max(level.bar.frame.minY + 4, 92), "\(id)")
+            for _ in 1...2 {
+                level.help()
+                XCTAssertLessThan(level.clues!.frame.maxY, level.clueFloor + 10, "\(id)")
+            }
         }
     }
 

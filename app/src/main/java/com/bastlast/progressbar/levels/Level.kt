@@ -17,6 +17,7 @@ import android.view.ViewGroup
 import android.view.animation.AccelerateInterpolator
 import android.view.animation.CycleInterpolator
 import android.view.animation.DecelerateInterpolator
+import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.annotation.LayoutRes
@@ -26,7 +27,6 @@ import androidx.core.content.getSystemService
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnLayout
-import androidx.core.view.doOnNextLayout
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import com.bastlast.progressbar.Achievements
@@ -235,6 +235,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         }
         if (needsAnObject) after(WAY_OUT_MS, ::showWayOut)
         after(if (inRun) HELP_IN_RUN_MS else helpDelay()) { if (clues == 0 && !needsAnObject) callAttention(findViewById(R.id.help)) }
+        after(ENTRANCE_MS + 100, ::showCluesAgain)
         patience.stir()
         after(SECOND_MS, ::waitWithThem)
         listenToMoves()
@@ -322,16 +323,24 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         ask(getString(if (clues == 0) R.string.hint_sure else R.string.hint_sure_again), ::showHint, getString(R.string.hint_yes))
     }
 
-    protected open fun showHint() {
+    protected open fun showHint() = showHint(isHeard = true)
+
+    private fun showHint(isHeard: Boolean) {
         if (clues >= freeClues) {
             Achievements.readHint(this)
             TheShop.count(this)
         }
         val hints = javaClass.hints(this)
+        // The bar of a few levels is higher than elsewhere: less is written, side by side
+        val isCramped = bar.top < findViewById<View>(R.id.level).height / 3
+        findViewById<LinearLayout>(R.id.ways).run {
+            orientation = if (isCramped) LinearLayout.HORIZONTAL else LinearLayout.VERTICAL
+            showDividers = if (isCramped) LinearLayout.SHOW_DIVIDER_MIDDLE else LinearLayout.SHOW_DIVIDER_NONE
+        }
         // The one before stays in sight, paler: each clue follows from the last
         findViewById<TextView>(R.id.hint_before).run {
             text = hints.getOrNull(clues - 1)
-            isVisible = clues > 0
+            isVisible = clues > 0 && !isCramped
         }
         findViewById<TextView>(R.id.hint).run {
             text = hints[clues++]
@@ -344,13 +353,19 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         }
         findViewById<View>(R.id.help).isVisible = false
         appear(findViewById(R.id.hints))
-        findViewById<View>(R.id.hints).doOnNextLayout { hints ->
-            // Both clues do not fit where the bar is higher than elsewhere
-            if (hints.bottom > bar.top && bar.top < hints.rootView.height / 3) {
-                hints.post { findViewById<View>(R.id.hint_before).isVisible = false }
-            }
+        if (isHeard) {
+            play(Sound.HINT)
         }
-        play(Sound.HINT)
+    }
+
+    /** Who comes back to a level finds the clues read there as they were left. */
+    private fun showCluesAgain() {
+        val read = patience.cluesRead
+        if (won || inRun || clues > 0 || read == 0 || freeClues > 0 || javaClass.id in Progress.won(this)) {
+            return
+        }
+        clues = read.coerceAtMost(javaClass.hints(this).size) - 1
+        showHint(isHeard = false)
     }
 
     /** The way out alone, with the clue still to be asked for. */

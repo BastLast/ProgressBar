@@ -19,6 +19,6 @@
     <string name="same_author">같은 제작자의 게임</string>
     <string name="crownicles">Crownicles, 중세 모험 게임</string>
     <string name="the_end">축하합니다, 모든 바가 가득 찼어요!\n플레이해 주셔서 감사합니다. 새 레벨이 추가될 거예요.</string>
-    <string name="rules">바를 가득 채우면 다음 레벨로 넘어갑니다. 채우는 방법은 매번 달라요. 손가락이나 휴대폰으로 직접 찾아보세요.\n\n막혔나요? 조금 기다리면 “?”가 나타나요. 힌트를 보거나 레벨을 건너뛸 수 있어요.</string>
+    <string name="rules">바를 가득 채우면 다음 레벨로 넘어갑니다. 채우는 방법은 매번 달라요. 손가락이나 휴대폰으로 직접 찾아보세요.\n\n막혔나요? 조금 기다리면 “?”가 나타나요. 힌트를 보거나, 토큰 하나로 레벨을 건너뛸 수 있어요. 처음에 토큰 하나를 갖고 시작해요.</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 </resources>
