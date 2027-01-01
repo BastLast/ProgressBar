@@ -14,6 +14,13 @@
         android:text="@string/twice" />
 
     <Button
+        android:id="@+id/third"
+        style="@style/Key"
+        android:layout_gravity="center"
+        android:text="@string/thrice"
+        android:visibility="gone" />
+
+    <Button
         android:id="@+id/right"
         style="@style/Key"
         android:layout_gravity="center"
