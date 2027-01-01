@@ -30,8 +30,13 @@ struct Recipe: Codable, Equatable {
     mutating func add(_ kind: Thing.Kind) -> Int {
         let id = (things.map(\.id).max() ?? 0) + 1
         var new = Thing(id: id, kind: kind)
-        // Beside those already there, not over them
-        while things.contains(where: { abs($0.x - new.x) < 20 && abs($0.y - new.y) < 40 }), new.x < 900 { new.x += 60; new.y = min(940, new.y + 90) }
+        // Beside those already there, not over them, as far as there is room
+        func meets(_ x: Int, _ y: Int) -> Bool {
+            things.contains { abs($0.x - x) * 760 < ($0.w + new.w + 16) * 500 && abs($0.y - y) * 400 < ($0.h + new.h + 16) * 500 }
+        }
+        if meets(new.x, new.y), let free = [new.y, 720, 250, 560, 880].lazy.flatMap({ y in [500, 300, 700, 150, 850].map { (x: $0, y: y) } }).first(where: { !meets($0.x, $0.y) }) {
+            (new.x, new.y) = free
+        }
         things.append(new)
         return id
     }
@@ -136,7 +141,7 @@ struct Thing: Codable, Equatable {
 struct When: Codable, Equatable {
     enum Kind: String, Codable, CaseIterable {
         // The finger
-        case press, release, tap, swipeLeft, swipeRight, swipeUp, swipeDown, doubleTap, pinchIn, pinchOut, held, over, finger
+        case press, release, elsewhere, tap, swipeLeft, swipeRight, swipeUp, swipeDown, doubleTap, pinchIn, pinchOut, held, over, finger
         // The phone in the hand
         case shake, knock, drop, turnLeft, turnRight, tiltLeft, tiltRight, flat, faceDown, upright, onEnd, upsideDown, north
         // Its sides and its settings
@@ -151,11 +156,11 @@ struct When: Codable, Equatable {
         /// Whether it lasts: only then can it be a condition, or go on and on.
         var isState: Bool {
             switch self {
-            case .press, .release, .tap, .swipeLeft, .swipeRight, .swipeUp, .swipeDown, .doubleTap, .pinchIn, .pinchOut, .shake, .knock, .drop, .turnLeft, .turnRight, .volumeUp, .volumeDown, .comeBack, .start, .every, .minute: return false
+            case .press, .release, .elsewhere, .tap, .swipeLeft, .swipeRight, .swipeUp, .swipeDown, .doubleTap, .pinchIn, .pinchOut, .shake, .knock, .drop, .turnLeft, .turnRight, .volumeUp, .volumeDown, .comeBack, .start, .every, .minute: return false
             default: return true
             }
         }
-        var takesThing: Bool { [.press, .release, .held, .over, .atLeast, .atMost, .same, .more, .touching, .visible].contains(self) }
+        var takesThing: Bool { [.press, .release, .elsewhere, .held, .over, .atLeast, .atMost, .same, .more, .touching, .visible].contains(self) }
         var takesOther: Bool { self == .touching || self == .same || self == .more }
         /// Whether what it speaks of has to count something.
         var needsCount: Bool { self == .atLeast || self == .atMost || self == .same || self == .more }
@@ -164,7 +169,7 @@ struct When: Codable, Equatable {
     }
 
     static let groups: [(name: String, kinds: [Kind])] = [
-        ("finger", [.press, .release, .held, .over, .finger, .tap, .doubleTap, .swipeLeft, .swipeRight, .swipeUp, .swipeDown, .pinchOut, .pinchIn]),
+        ("finger", [.press, .held, .release, .elsewhere, .over, .finger, .tap, .doubleTap, .swipeLeft, .swipeRight, .swipeUp, .swipeDown, .pinchOut, .pinchIn]),
         ("hand", [.shake, .knock, .drop, .turnLeft, .turnRight, .tiltLeft, .tiltRight, .flat, .faceDown, .upright, .onEnd, .upsideDown, .north]),
         ("phone", [.volumeUp, .volumeDown, .loudest, .plugged, .near, .bright, .dim, .dark, .comeBack, .airplane, .lamp, .night]),
         ("time", [.start, .every, .after, .still, .minute]),
@@ -232,6 +237,8 @@ struct Rule: Codable, Equatable {
     /// Done one time in so many, or the first time and never again.
     var nth = 1
     var isSingle = false
+    /// One chance in `nth`, rather than one time in `nth`.
+    var isLucky = false
     var ifs: [Condition] = []
     /// In seconds.
     var wait = 0.0
@@ -296,7 +303,7 @@ extension Step {
 extension Rule {
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
-        self.init(when: try c.decode(When.self, forKey: .when), goesOn: try c.get(.goesOn, false), nth: try c.get(.nth, 1), isSingle: try c.get(.isSingle, false),
+        self.init(when: try c.decode(When.self, forKey: .when), goesOn: try c.get(.goesOn, false), nth: try c.get(.nth, 1), isSingle: try c.get(.isSingle, false), isLucky: try c.get(.isLucky, false),
                   ifs: try c.get(.ifs, []), wait: try c.get(.wait, 0), then: try c.decode([Step].self, forKey: .then), orElse: try c.get(.orElse, []))
     }
 }

@@ -54,10 +54,10 @@ final class Workshop: Screen {
             grid.section(text("w_title"), [], on: scroll)
             grid.note(text(game.run.isUnlocked ? "w_locked" : "w_locked_far"), on: scroll)
         }
-        let received = shelf.received
-        if !received.isEmpty {
-            grid.section("\(text("w_received"))  \(received.filter(\.isWon).count)/\(received.count)", received.enumerated().map { index, item in
-                tile(item, grid.size, "received\(index + 1)") { [unowned self] in self.play(item) }
+        let received = shelf.received.filter { !$0.isExample }, examples = shelf.received.filter(\.isExample)
+        for (name, items) in [("received", received), ("example", examples)] where !items.isEmpty {
+            grid.section("\(text("w_\(name)"))  \(items.filter(\.isWon).count)/\(items.count)", items.enumerated().map { index, item in
+                tile(item, grid.size, "\(name)\(index + 1)") { [unowned self] in self.play(item) }
             }, on: scroll)
         }
         scroll.contentSize = CGSize(width: W, height: grid.y)
@@ -104,6 +104,19 @@ final class Workshop: Screen {
                 ])
             }
         ])
+        // And for who does not think of staying
+        let more = UIButton(type: .custom)
+        let dots = symbol("ellipsis", 15, Look.colour.paint(1).ink)
+        more.sized(44, 36)
+        more.addSubview(dots)
+        dots.at(22, 18)
+        more.menu = tile.menu
+        more.showsMenuAsPrimaryAction = true
+        if #available(iOS 16, *) { more.preferredMenuElementOrder = .fixed }
+        more.accessibilityLabel = text("w_more")
+        more.named(name + "_more")
+        tile.addSubview(more)
+        more.at(size.width - 22, size.height - 16)
         return tile
     }
 

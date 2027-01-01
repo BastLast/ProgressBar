@@ -210,6 +210,31 @@ final class WorkshopTests: XCTestCase {
         XCTAssertEqual(machine.states[1]!.value, 21)
     }
 
+    func testTouchingElsewhere() {
+        let machine = machine([Rule(when: When(kind: .elsewhere, thing: 2), then: [Step(kind: .win)])], [.bar, .button, .disc])
+        machine.post(.tap, 2)
+        machine.tick(1 / 60)
+        XCTAssertFalse(machine.isWon)
+        // Another thing, as well as nothing at all
+        machine.post(.tap, 3)
+        machine.tick(1 / 60)
+        XCTAssertTrue(machine.isWon)
+    }
+
+    func testChance() {
+        let machine = machine([Rule(when: When(kind: .press, thing: 2), nth: 3, isLucky: true, then: [Step(kind: .add, thing: 1, amount: 1)])], [.number, .button])
+        for _ in 0..<900 { machine.post(.press, 2); machine.tick(1 / 60) }
+        XCTAssertTrue((200...400).contains(Int(machine.states[1]!.value)), "\(machine.states[1]!.value)")
+    }
+
+    /// Nothing new hides what is there, nor is hidden by it.
+    func testWhatIsAddedFindsItsPlace() {
+        var recipe = Recipe.first()
+        for kind in [Thing.Kind.number, .button, .box, .sign, .disc] { recipe.add(kind) }
+        let machine = Machine(recipe, canvas: CGSize(width: 867, height: 400)), ids = recipe.things.map(\.id)
+        for one in ids { for other in ids where one < other { XCTAssertFalse(machine.frame(one).intersects(machine.frame(other)), "\(one) \(other)") } }
+    }
+
     func testOtherwise() {
         let isFull = Condition(when: When(kind: .atLeast, thing: 1, amount: 50))
         let machine = machine([

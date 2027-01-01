@@ -67,7 +67,8 @@ final class WordPad: UIView {
     required init?(coder: NSCoder) { nil }
 
     private func write() {
-        line.text = keys.isEmpty ? "…" : Words.read(keys.joined(separator: " "))
+        line.textColor = screen.paint.ink.withAlphaComponent(keys.isEmpty ? 0.5 : 1)
+        line.text = keys.isEmpty ? text("w_choose_words") : Words.read(keys.joined(separator: " "))
         for chip in chips { chip.isEnabled = keys.count < Words.most }
     }
 

@@ -497,20 +497,8 @@
     "zh-Hans": "规则"
   },
   "w_level": {
-    "en": "Level",
-    "fr": "Niveau",
-    "de": "Level",
-    "es": "Nivel",
-    "it": "Livello",
-    "nl": "Level",
-    "pl": "Poziom",
-    "pt": "Nível",
-    "id": "Level",
-    "ja": "レベル",
-    "ko": "레벨",
-    "ru": "Уровень",
-    "tr": "Bölüm",
-    "zh-Hans": "关卡"
+    "en": "Settings",
+    "fr": "Réglages"
   },
   "w_undo": {
     "en": "Undo",
@@ -641,20 +629,8 @@
     "zh-Hans": "提示"
   },
   "w_loose_no": {
-    "en": "Cannot be dragged",
-    "fr": "Fixe",
-    "de": "Nicht verschiebbar",
-    "es": "No se puede arrastrar",
-    "it": "Non trascinabile",
-    "nl": "Niet versleepbaar",
-    "pl": "Nie można przeciągać",
-    "pt": "Não pode ser arrastado",
-    "id": "Tidak bisa digeser",
-    "ja": "動かせない",
-    "ko": "끌 수 없음",
-    "ru": "Нельзя двигать",
-    "tr": "Sürüklenemez",
-    "zh-Hans": "不可拖动"
+    "en": "Fixed",
+    "fr": "Fixe"
   },
   "w_loose_free": {
     "en": "Can be dragged",
@@ -1009,20 +985,8 @@
     "zh-Hans": "这一关还没有获胜的办法：请添加一条以“通过关卡”结尾的规则。"
   },
   "w_won": {
-    "en": "Won! Your level can be finished.",
-    "fr": "Gagné ! Votre niveau est faisable.",
-    "de": "Gewonnen! Dein Level ist schaffbar.",
-    "es": "¡Ganado! Tu nivel se puede superar.",
-    "it": "Vinto! Il tuo livello si può finire.",
-    "nl": "Gewonnen! Je level is haalbaar.",
-    "pl": "Wygrana! Twój poziom da się ukończyć.",
-    "pt": "Venceu! Dá para terminar o seu nível.",
-    "id": "Menang! Level-mu bisa diselesaikan.",
-    "ja": "クリア！このレベルはちゃんと解けるよ。",
-    "ko": "성공! 이 레벨은 깰 수 있습니다.",
-    "ru": "Победа! Ваш уровень можно пройти.",
-    "tr": "Kazandın! Bölümün bitirilebiliyor.",
-    "zh-Hans": "赢了！你的关卡可以通关。"
+    "en": "Won! Your level can be finished: it is in the workshop.",
+    "fr": "Gagné ! Votre niveau est faisable, il est rangé dans l’atelier."
   },
   "w_other": {
     "en": "Other…",
@@ -2001,52 +1965,16 @@
     "zh-Hans": "无人触碰已达"
   },
   "w_when_atLeast": {
-    "en": "is at least",
-    "fr": "est au moins à",
-    "de": "ist mindestens",
-    "es": "es al menos",
-    "it": "è almeno",
-    "nl": "is minstens",
-    "pl": "wynosi co najmniej",
-    "pt": "é no mínimo",
-    "id": "minimal",
-    "ja": "が次の値以上：",
-    "ko": "다음 값 이상:",
-    "ru": "не меньше",
-    "tr": "en az şu kadar:",
-    "zh-Hans": "至少为"
+    "en": "reaches",
+    "fr": "atteint"
   },
   "w_when_atMost": {
-    "en": "is at most",
-    "fr": "est au plus à",
-    "de": "ist höchstens",
-    "es": "es como máximo",
-    "it": "è al massimo",
-    "nl": "is hoogstens",
-    "pl": "wynosi co najwyżej",
-    "pt": "é no máximo",
-    "id": "maksimal",
-    "ja": "が次の値以下：",
-    "ko": "다음 값 이하:",
-    "ru": "не больше",
-    "tr": "en çok şu kadar:",
-    "zh-Hans": "至多为"
+    "en": "drops to",
+    "fr": "descend à"
   },
   "w_when_touching": {
-    "en": "touches",
-    "fr": "touche",
-    "de": "berührt",
-    "es": "toca",
-    "it": "tocca",
-    "nl": "raakt",
-    "pl": "dotyka",
-    "pt": "toca",
-    "id": "menyentuh",
-    "ja": "が次に触れる：",
-    "ko": "다음에 닿음:",
-    "ru": "касается:",
-    "tr": "şuna değiyor:",
-    "zh-Hans": "碰到"
+    "en": "meets",
+    "fr": "rencontre"
   },
   "w_when_visible": {
     "en": "can be seen",
@@ -5305,11 +5233,191 @@
     "fr": "la première fois seulement"
   },
   "w_one_in": {
-    "en": "one time in %d",
-    "fr": "une fois sur %d"
+    "en": "every %d times",
+    "fr": "toutes les %d fois"
   },
   "w_no_win_bar": {
     "en": "Nothing wins this level yet. Win it when the bar is full?",
     "fr": "Rien ne fait gagner ce niveau. Gagner quand la barre est pleine ?"
+  },
+  "w_when_elsewhere": {
+    "en": "the finger misses",
+    "fr": "on touche à côté de"
+  },
+  "w_if_atLeast": {
+    "en": "is at least",
+    "fr": "est au moins à"
+  },
+  "w_if_atMost": {
+    "en": "is at most",
+    "fr": "est au plus à"
+  },
+  "w_if_touching": {
+    "en": "is touching",
+    "fr": "touche"
+  },
+  "w_pick_press": {
+    "en": "something is pressed",
+    "fr": "on appuie sur un objet"
+  },
+  "w_pick_release": {
+    "en": "something is let go",
+    "fr": "on lâche un objet"
+  },
+  "w_pick_held": {
+    "en": "something is held down",
+    "fr": "on garde le doigt sur un objet"
+  },
+  "w_pick_elsewhere": {
+    "en": "the finger misses something",
+    "fr": "on touche à côté d’un objet"
+  },
+  "w_pick_over": {
+    "en": "the finger slides over something",
+    "fr": "le doigt passe sur un objet"
+  },
+  "w_pick_atLeast": {
+    "en": "a bar or a number reaches…",
+    "fr": "une barre ou un nombre atteint…"
+  },
+  "w_pick_atMost": {
+    "en": "a bar or a number drops to…",
+    "fr": "une barre ou un nombre descend à…"
+  },
+  "w_pick_same": {
+    "en": "two numbers are the same",
+    "fr": "deux nombres sont égaux"
+  },
+  "w_pick_more": {
+    "en": "a number is more than another",
+    "fr": "un nombre dépasse un autre"
+  },
+  "w_pick_touching": {
+    "en": "two things meet",
+    "fr": "deux objets se rencontrent"
+  },
+  "w_pick_visible": {
+    "en": "something can be seen",
+    "fr": "un objet est visible"
+  },
+  "w_pick_every": {
+    "en": "every few seconds",
+    "fr": "toutes les … secondes"
+  },
+  "w_pick_after": {
+    "en": "after a while",
+    "fr": "au bout d’un moment"
+  },
+  "w_pick_still": {
+    "en": "nothing is touched for a while",
+    "fr": "on ne touche à rien un moment"
+  },
+  "w_pick_do_add": {
+    "en": "Add to a bar or a number",
+    "fr": "Ajouter à une barre ou un nombre"
+  },
+  "w_pick_do_set": {
+    "en": "Set a bar or a number",
+    "fr": "Régler une barre ou un nombre"
+  },
+  "w_pick_do_take": {
+    "en": "Take from a bar or a number",
+    "fr": "Enlever à une barre ou un nombre"
+  },
+  "w_pick_do_show": {
+    "en": "Show something",
+    "fr": "Montrer un objet"
+  },
+  "w_pick_do_hide": {
+    "en": "Hide something",
+    "fr": "Cacher un objet"
+  },
+  "w_pick_do_jump": {
+    "en": "Move something anywhere",
+    "fr": "Déplacer un objet au hasard"
+  },
+  "w_pick_do_goTo": {
+    "en": "Put something on another",
+    "fr": "Mettre un objet sur un autre"
+  },
+  "w_pick_do_stick": {
+    "en": "Keep something beside another",
+    "fr": "Garder un objet à côté d’un autre"
+  },
+  "w_pick_do_toward": {
+    "en": "Send something towards another",
+    "fr": "Faire avancer un objet vers un autre"
+  },
+  "w_pick_do_copy": {
+    "en": "Copy a value into another",
+    "fr": "Copier une valeur dans une autre"
+  },
+  "w_pick_do_measure": {
+    "en": "Fill a bar up to something",
+    "fr": "Remplir une barre jusqu’à un objet"
+  },
+  "w_pick_do_turnTo": {
+    "en": "Turn something by a number",
+    "fr": "Tourner un objet selon un nombre"
+  },
+  "w_empty": {
+    "en": "Empty it",
+    "fr": "Remettre à zéro"
+  },
+  "w_count_times": {
+    "en": "Count the times",
+    "fr": "Compter les fois"
+  },
+  "w_by_chance": {
+    "en": "By chance",
+    "fr": "Au hasard"
+  },
+  "w_one_chance": {
+    "en": "one chance in %d",
+    "fr": "une chance sur %d"
+  },
+  "w_example": {
+    "en": "Examples",
+    "fr": "Exemples"
+  },
+  "w_no_clue": {
+    "en": "None yet",
+    "fr": "Aucun pour l’instant"
+  },
+  "w_choose_words": {
+    "en": "Choose words below",
+    "fr": "Choisissez des mots ci-dessous"
+  },
+  "w_colour_1": {
+    "en": "Coral",
+    "fr": "Corail"
+  },
+  "w_colour_2": {
+    "en": "Blue",
+    "fr": "Bleu"
+  },
+  "w_colour_3": {
+    "en": "Green",
+    "fr": "Vert"
+  },
+  "w_colour_4": {
+    "en": "Purple",
+    "fr": "Violet"
+  },
+  "w_colour_5": {
+    "en": "Orange",
+    "fr": "Orange"
+  },
+  "w_colour_6": {
+    "en": "Pink",
+    "fr": "Rose"
+  },
+  "w_colour_7": {
+    "en": "Yellow",
+    "fr": "Jaune"
+  },
+  "word_until": {
+    "en": "until",
+    "fr": "jusqu’à"
   }
 }

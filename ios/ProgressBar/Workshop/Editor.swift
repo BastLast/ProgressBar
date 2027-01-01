@@ -51,9 +51,13 @@ final class Draft {
 
     /// What a new rule does before its maker says: something that shows.
     func usualStep(for kind: When.Kind) -> Step {
-        if kind == .atLeast { return Step(kind: .win) }
-        guard let bar = recipe.things.first(where: { $0.kind == .bar }) else { return Step(kind: kind == .touching ? .win : .sound) }
-        return Step(kind: .add, thing: bar.id, amount: 10)
+        let wins = recipe.rules.contains { $0.steps.contains { $0.kind == .win } }
+        if !wins && [.atLeast, .touching].contains(kind) { return Step(kind: .win) }
+        if kind == .elsewhere { return Step(kind: .fail) }
+        if let counter = recipe.things.first(where: { $0.kind == .bar }) ?? recipe.things.first(where: { $0.kind == .number }), ![.atLeast, .atMost].contains(kind) {
+            return Step(kind: .add, thing: counter.id, amount: counter.kind == .bar ? 10 : 1)
+        }
+        return Step(kind: wins ? .sound : .win)
     }
 
     /// "Button 2": things are told apart by their rank among those of their kind.
@@ -88,6 +92,7 @@ final class Editor: Screen {
         stage.transform = CGAffineTransform(scaleX: scale, y: scale)
         add(stage, W - side - W * scale / 2, 8 + H * scale / 2)
         stage.onChange = { [unowned self] in self.refresh() }
+        stage.onClue = { [unowned self] in self.writeClue() }
         details.frame = CGRect(x: side + 128, y: H - 58, width: W - 2 * side - 128, height: 52)
         details.showsHorizontalScrollIndicator = false
         details.contentInsetAdjustmentBehavior = .never
@@ -168,25 +173,28 @@ final class Editor: Screen {
         })
     }
 
+    private func writeClue() {
+        WordPad.open(on: self, draft.recipe.clue) { [unowned self] clue in self.draft.change { $0.clue = clue }; self.refresh() }
+    }
+
     private func levelMenu() -> UIMenu {
         let recipe = draft.recipe
         let colours = UIMenu(title: text("w_colour"), image: UIImage(systemName: "paintpalette"), children: (1...7).map { place in
             let swatch = UIImage(systemName: "circle.fill")?.withTintColor(Look.colour.paint(place).fill, renderingMode: .alwaysOriginal)
-            return UIAction(title: "\(place)", image: swatch, state: recipe.colour == place ? .on : .off) { [unowned self] _ in
+            return UIAction(title: text("w_colour_\(place)"), image: swatch, state: recipe.colour == place ? .on : .off) { [unowned self] _ in
                 self.draft.change { $0.colour = place }
                 self.game.show(Editor(self.game, self.draft))
             }
         })
-        let clue = Choose.item(text("w_clue"), sign: "questionmark", subtitle: recipe.clue.isEmpty ? nil : Words.read(recipe.clue)) { [unowned self] in
-            WordPad.open(on: self, recipe.clue) { [unowned self] clue in self.draft.change { $0.clue = clue }; self.refresh() }
-        }
+        let clue = Choose.item(text("w_clue"), sign: "questionmark", subtitle: recipe.clue.isEmpty ? text("w_no_clue") : Words.read(recipe.clue)) { [unowned self] in self.writeClue() }
         let delete = Choose.item(text("w_delete_level"), sign: "trash", isBad: true) { [unowned self] in
             self.ask(text("w_delete_sure"), [
                 self.key(text("back"), "stay") { [unowned self] in self.dismissQuestion() },
                 self.key(text("w_delete"), "delete") { [unowned self] in self.draft.delete(); self.game.show(Workshop(self.game)) }
             ])
         }
-        return UIMenu(children: [colours, clue, Choose.apart([delete])])
+        let share = Post.shared == nil ? [] : [Choose.item(text("w_share"), sign: "square.and.arrow.up", subtitle: draft.item.isWon ? nil : text("w_not_won")) { [unowned self] in self.share(self.draft.item) }]
+        return UIMenu(children: [clue, colours] + share + [ Choose.apart([delete])])
     }
 
     // MARK: What is selected
@@ -229,10 +237,10 @@ final class Editor: Screen {
         bin.accessibilityLabel = text("w_delete")
         put(bin)
         // What the thing does, from the thing itself
-        let kinds: [When.Kind] = (thing.counts ? [.atLeast, .atMost] : []) + [.press, .held, .release, .over, .touching]
+        let kinds: [When.Kind] = (thing.counts ? [.atLeast, .atMost] : []) + [.press, .held, .release, .elsewhere, .over, .touching]
         put(Chip(text("w_rule"), paint, sign: "plus", isStrong: true, menu: UIMenu(title: draft.name(id), children: kinds.filter { $0 != .touching || draft.recipe.things.count > 1 }.map { kind in
-            Choose.item(text("w_when_\(kind.rawValue)"), sign: "bolt") { [unowned self] in
-                var when = When(kind: kind, thing: id, amount: kind == .atLeast ? 100 : 0)
+            Choose.item(RulesPage.pick(kind), sign: "bolt") { [unowned self] in
+                var when = When(kind: kind, thing: id, amount: kind == .atLeast ? (thing.kind == .bar ? 100 : 10) : 0)
                 if kind.takesOther { when.other = self.draft.recipe.things.first { $0.id != id }?.id }
                 self.draft.change { $0.rules.append(Rule(when: when, then: [self.draft.usualStep(for: kind)])) }
                 self.game.show(RulesPage(self.game, self.draft, atEnd: true))
@@ -283,6 +291,8 @@ final class Editor: Screen {
 /// The level, still: a finger selects a thing, takes it along, or pulls its corner.
 final class EditorStage: UIView {
     var onChange: (() -> Void)?
+    /// The sign of the clue was pressed.
+    var onClue: (() -> Void)?
     private let draft: Draft, paint: Paint, canvas: CGSize
     private var views: [ThingView] = []
     private let frameSign = UIView(), corner = UIView(), middle = UIView()
@@ -372,6 +382,7 @@ final class EditorStage: UIView {
             live = now
             return
         }
+        if p.distance(to: CGPoint(x: canvas.width - 34, y: 33)) < 36, thing(at: p) == nil { onClue?(); return }
         draft.selected = thing(at: p)
         live = draft.recipe.thing(draft.selected)
         hold = live.map { .moving(p - centre($0)) }

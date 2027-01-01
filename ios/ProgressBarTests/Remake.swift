@@ -105,7 +105,7 @@ final class Hand {
         // What cannot be seen cannot be touched
         guard machine.states[id]?.isHidden == false else { return }
         touch()
-        machine.post(.tap)
+        machine.post(.tap, id)
         machine.world.held.insert(id)
         machine.world.over.insert(id)
         machine.world.finger = CGPoint(x: machine.frame(id).midX, y: machine.frame(id).midY)

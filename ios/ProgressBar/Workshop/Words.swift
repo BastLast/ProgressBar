@@ -10,7 +10,7 @@ enum Words {
         ("things", ["finger", "phone", "screen", "bar", "button", "number", "light", "sound", "charger", "table", "sky", "door", "cat", "banana", "nothing", "everything"]),
         ("where", ["flat", "left", "right", "up", "down", "here", "elsewhere", "behind", "inside", "north"]),
         ("how", ["fast", "slow", "long", "short", "big", "small", "hot", "cold", "dark", "bright", "empty", "full", "first", "last", "together", "alone"]),
-        ("links", ["not", "more", "less", "and", "or", "then", "before", "after", "with", "without", "too", "never", "always", "now", "again"]),
+        ("links", ["not", "more", "less", "and", "or", "then", "before", "after", "until", "with", "without", "too", "never", "always", "now", "again"]),
         ("talking", ["hello", "ok", "yes", "no", "thanks", "sorry", "bravo", "almost", "help", "lost", "patience", "easy", "hard", "secret", "trap", "lie", "truth", "maybe"]),
         ("signs", ["!", "?", "…", "+", "-", "%", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9"])
     ]

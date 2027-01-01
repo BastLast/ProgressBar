@@ -21,7 +21,12 @@ final class Chip: UIButton {
         }
         sized(min(widest, max(44, width)), Chip.high)
         accessibilityLabel = title
-        if let menu { self.menu = menu; showsMenuAsPrimaryAction = true }
+        if let menu {
+            self.menu = menu
+            showsMenuAsPrimaryAction = true
+            // As written, even when it opens upwards
+            if #available(iOS 16, *) { preferredMenuElementOrder = .fixed }
+        }
         if let action { addAction(UIAction { _ in action() }, for: .touchUpInside) }
         addTarget(Sounds.shared, action: #selector(Sounds.touched), for: .touchDown)
     }

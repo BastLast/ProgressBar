@@ -55,7 +55,8 @@ final class ChainPage: Screen {
         let all = shelf.mine.reversed() + shelf.received.filter { !$0.isChain }, won = all.filter(\.isWon)
         if count < Shelf.Item.longest {
             grid.section(text("w_add"), won.enumerated().map { index, level in
-                let tile = LevelTile(level, self, grid.size).named("choice\(index + 1)")
+                // Without the tick of what is won: it would look chosen already
+                let tile = LevelTile(level.recipes[0], self, grid.size).named("choice\(index + 1)")
                 tile.onPress = { [unowned self] in self.change { $0.append(level.recipes[0]) } }
                 return tile
             }, on: scroll)

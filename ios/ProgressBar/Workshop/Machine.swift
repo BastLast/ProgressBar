@@ -134,7 +134,8 @@ final class Machine {
             } else if when.kind == .start {
                 if isStarting { fire(index, allowed[index]) }
             } else {
-                for event in heard where event.kind == when.kind && (when.thing == nil || event.thing == when.thing) { fire(index, allowed[index]) }
+                // Touching elsewhere is touching the screen, but not that thing
+                for event in heard where when.kind == .elsewhere ? event.kind == .tap && event.thing != when.thing : event.kind == when.kind && (when.thing == nil || event.thing == when.thing) { fire(index, allowed[index]) }
             }
         }
         crossing = []
@@ -166,8 +167,12 @@ final class Machine {
         let rule = recipe.rules[index]
         guard !isWon else { return }
         guard isAllowed else { run(rule.orElse, 1); return }
-        counts[index] += 1
-        guard counts[index] % rule.nth == 0, !rule.isSingle || counts[index] == rule.nth else { return }
+        if rule.isLucky {
+            guard Int.random(in: 1...rule.nth) == 1 else { return }
+        } else {
+            counts[index] += 1
+            guard counts[index] % rule.nth == 0, !rule.isSingle || counts[index] == rule.nth else { return }
+        }
         if rule.wait > 0 {
             if later.count < 200 { later.append((time + rule.wait, rule.then)) }
         } else {

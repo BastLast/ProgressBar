@@ -351,7 +351,7 @@ final class MadeLevel: Screen {
     func press(_ id: Int?) {
         guard !isOver, question == nil else { return }
         machine.world.still = 0
-        machine.post(.tap)
+        machine.post(.tap, id)
         guard let id else { return }
         machine.world.held.insert(id)
         machine.post(.press, id)
