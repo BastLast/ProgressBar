@@ -155,10 +155,13 @@ final class Hand {
         }
         if let id = move.drag, let to = move.to, let way = recipe.thing(id)?.loose, way != .no {
             let start = machine.frame(id)
+            machine.dropped = []
             down(id)
             for step in 1...20 {
                 let share = Double(step) / 20, end = point(to[0], to[1])
                 let p = CGPoint(x: way == .upAndDown ? start.midX : start.midX + (end.x - start.midX) * share, y: way == .across ? start.midY : start.midY + (end.y - start.midY) * share)
+                // Torn from the finger
+                if machine.dropped.contains(id) { break }
                 machine.move(id, to: p)
                 finger(at: p)
                 pass(1 / 60)

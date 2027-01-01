@@ -70,7 +70,7 @@ struct Recipe: Codable, Equatable {
             && things.reduce(0) { $0 + $1.w.clamped(0, 1000) * $1.h.clamped(0, 1000) } <= Recipe.mostRoom
             && things.allSatisfy { thing in
                 (0...1000).contains(thing.x) && (0...1000).contains(thing.y) && (8...1000).contains(thing.w) && (8...1000).contains(thing.h)
-                    && (thing.kind == .sign ? Thing.signs.contains(thing.words) : Words.areKnown(thing.words)) && (thing.kind == .bar ? 0...100 : -9999...9999).contains(thing.value) && (0..<360).contains(thing.turn)
+                    && (thing.kind == .sign ? Thing.signs.contains(thing.words) : Words.areKnown(thing.words)) && (thing.kind == .bar ? 0...100 : -9999...9999).contains(thing.value) && (0..<360).contains(thing.turn) && (0...2000).contains(thing.pace)
             }
             && rules.allSatisfy { rule in
                 holds(rule.when) && rule.ifs.count <= Recipe.mostSteps && rule.ifs.allSatisfy { $0.when.kind.isState && holds($0.when) }
@@ -78,7 +78,7 @@ struct Recipe: Codable, Equatable {
                     && (0...60).contains(rule.wait) && (1...100).contains(rule.nth)
                     && rule.steps.allSatisfy {
                         knows($0.thing, $0.kind.takesThing) && knows($0.other, $0.kind.takesOther)
-                            && (-9999...9999).contains($0.amount) && Words.areKnown($0.words)
+                            && (-9999...9999).contains($0.amount) && Words.areKnown($0.words) && (0...600).contains($0.after)
                     }
             }
     }
@@ -96,6 +96,8 @@ struct Recipe: Codable, Equatable {
 /// Something on the screen. Its centre is in thousandths of the screen, its size in points of the canvas.
 struct Thing: Codable, Equatable {
     enum Kind: String, Codable, CaseIterable { case bar, number, words, button, box, disc, sign }
+    /// How it goes about by itself.
+    enum Roam: String, Codable, CaseIterable { case no, across, upAndDown, round }
     enum Loose: String, Codable, CaseIterable { case no, free, across, upAndDown }
     enum Tint: String, Codable, CaseIterable { case fill, ink, mid, line, ground }
 
@@ -114,6 +116,9 @@ struct Thing: Codable, Equatable {
     var isHidden = false
     /// Whether the finger can take it along, and which way.
     var loose = Loose.no
+    var roam = Roam.no
+    /// How fast it does, at most, in points per second; it goes as much further.
+    var pace = 250
     /// Drawn back to front.
     var isMirrored = false
 
@@ -149,7 +154,7 @@ struct When: Codable, Equatable {
         // Only an Android game can tell
         case airplane, lamp, night
         // Time
-        case start, every, after, still, minute
+        case start, always, every, after, still, minute
         // The screen
         case atLeast, atMost, same, more, touching, visible
 
@@ -172,7 +177,7 @@ struct When: Codable, Equatable {
         ("finger", [.press, .held, .release, .elsewhere, .over, .finger, .tap, .doubleTap, .swipeLeft, .swipeRight, .swipeUp, .swipeDown, .pinchOut, .pinchIn]),
         ("hand", [.shake, .knock, .drop, .turnLeft, .turnRight, .tiltLeft, .tiltRight, .flat, .faceDown, .upright, .onEnd, .upsideDown, .north]),
         ("phone", [.volumeUp, .volumeDown, .loudest, .plugged, .near, .bright, .dim, .dark, .comeBack, .airplane, .lamp, .night]),
-        ("time", [.start, .every, .after, .still, .minute]),
+        ("time", [.start, .always, .every, .after, .still, .minute]),
         ("screen", [.atLeast, .atMost, .same, .more, .touching, .visible])
     ]
     /// What only one of the two games can feel: a level that needs it cannot be won on the other.
@@ -203,10 +208,11 @@ struct Step: Codable, Equatable {
         case add, take, set, copy, measure, random
         // A sensor, as a number
         case readLight, readTilt, readNorth, readTurn, readSeconds, readAway
-        case left, right, up, down, goTo, stick, toward, follow, drift, roll, slide, lean, jump
-        case turn, turnTo, widen, heighten, show, hide, toggle, write, paint, fail, sound, buzz, reset, win
+        case home, left, right, up, down, goTo, stick, toward, follow, drift, roll, slide, lean, jump
+        case turn, turnTo, widen, heighten, show, hide, toggle,
+             /* not chosen yet */ nothing, write, paint, fail, sound, buzz, reset, win
 
-        var takesThing: Bool { ![.fail, .sound, .buzz, .reset, .win].contains(self) }
+        var takesThing: Bool { ![.nothing, .fail, .sound, .buzz, .reset, .win].contains(self) }
         var takesOther: Bool { [.goTo, .stick, .toward, .copy, .measure, .turnTo].contains(self) }
         /// What reads better after the thing: "the button goes onto the bar".
         var comesAfter: Bool { takesOther }
@@ -226,6 +232,8 @@ struct Step: Codable, Equatable {
     var words = ""
     var tint = Thing.Tint.fill
     var tune = Tune.hint
+    /// How long after the step before, in tenths of a second.
+    var after = 0
 
     func names(_ id: Int) -> Bool { thing == id || other == id }
 }
@@ -272,7 +280,7 @@ extension Thing {
         (x, y, w, h) = (try c.get(.x, x), try c.get(.y, y), try c.get(.w, w), try c.get(.h, h))
         (turn, value, words) = (try c.get(.turn, turn), try c.get(.value, value), try c.get(.words, words))
         (tint, isHidden, loose) = (try c.get(.tint, tint), try c.get(.isHidden, false), try c.get(.loose, .no))
-        isMirrored = try c.get(.isMirrored, false)
+        (isMirrored, roam, pace) = (try c.get(.isMirrored, false), try c.get(.roam, .no), try c.get(.pace, 250))
     }
 }
 
@@ -296,7 +304,7 @@ extension Step {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         self.init(kind: try c.decode(Kind.self, forKey: .kind), thing: try c.decodeIfPresent(Int.self, forKey: .thing),
                   other: try c.decodeIfPresent(Int.self, forKey: .other), amount: try c.get(.amount, 0),
-                  words: try c.get(.words, ""), tint: try c.get(.tint, .fill), tune: try c.get(.tune, .hint))
+                  words: try c.get(.words, ""), tint: try c.get(.tint, .fill), tune: try c.get(.tune, .hint), after: try c.get(.after, 0))
     }
 }
 

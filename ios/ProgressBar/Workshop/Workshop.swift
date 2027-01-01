@@ -83,7 +83,11 @@ final class Workshop: Screen {
         // Under a finger that stays
         var more: [UIMenuElement] = []
         if item.isExample, Workshop.isOpen(game) {
-            more.append(Choose.item(text("w_see_how"), sign: "wrench.and.screwdriver") { [game] in game.show(Editor(game, Draft(Shelf.Item(item.recipes)))) })
+            more.append(Choose.item(text("w_see_how"), sign: "wrench.and.screwdriver") { [game] in
+                let editor = Editor(game, Draft(Shelf.Item(item.recipes)))
+                game.show(editor)
+                editor.ask(text("w_is_copy"), [editor.key("OK", "ok") { [unowned editor] in editor.dismissQuestion() }])
+            })
         }
         if Post.shared != nil {
             if item.isReceived {
@@ -239,6 +243,8 @@ final class LevelTile: UIButton {
         self.init(item.next, screen, size)
         let paint = Look.colour.paint(item.next?.colour ?? 1)
         let sign = symbol(item.isWon ? "checkmark.circle.fill" : "circle", 16, item.isWon ? paint.fill : paint.mid)
+        // An empty ring on one's own would look like a box to tick
+        sign.isHidden = !item.isWon && !item.isReceived
         addSubview(sign)
         sign.at(size.width - 15, 15)
         accessibilityValue = text(item.isWon ? "w_is_won" : "w_not_won")

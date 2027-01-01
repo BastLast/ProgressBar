@@ -146,7 +146,7 @@ enum Samples {
         let bar = recipe.add(.bar), button = recipe.add(.button)
         recipe.rules = [
             Rule(when: When(kind: .press, thing: button), then: [Step(kind: .add, thing: bar, amount: 20), Step(kind: .jump, thing: button)]),
-            Rule(when: When(kind: .after, amount: 0), goesOn: true, then: [Step(kind: .take, thing: bar, amount: 12)]),
+            Rule(when: When(kind: .always), goesOn: true, then: [Step(kind: .take, thing: bar, amount: 12)]),
             Rule(when: When(kind: .atLeast, thing: bar, amount: 100), then: [Step(kind: .win)])
         ]
         return recipe

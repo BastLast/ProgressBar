@@ -117,6 +117,7 @@ final class MadeLevel: Screen {
     private var lastShake = -1.0, lastTouch = -1.0, turned = 0.0, falling = 0.0, darkFor = 0.0
     private var lastMotion: TimeInterval?
     private var lastMinute: Int?
+    private var torn: Set<Int> = []
     private var leader: UITouch?, isLifted = false
     private var lastTap = (time: -1.0, place: CGPoint.zero), spread: CGFloat?
     private var lastForce = SIMD3<Double>()
@@ -246,6 +247,10 @@ final class MadeLevel: Screen {
         sing(before)
         for effect in machine.effects { feel(effect) }
         machine.effects = []
+        // Torn from the finger that held it
+        for id in machine.dropped { for (touch, one) in fingers where one.thing == id { fingers[touch] = (nil, one.from, one.grip); release(id) } }
+        torn = machine.dropped
+        machine.dropped = []
         let canvas = CGSize(width: W, height: H)
         for view in views { machine.states[view.thing.id].map { view.show($0, on: canvas) } }
         if machine.isWon { win() }
@@ -370,6 +375,9 @@ final class MadeLevel: Screen {
     private func lift(_ id: Int?) {
         if !fingers.values.contains(where: { $0.thing == id }) { release(id) }
     }
+
+    /// Whether it was just taken out of the finger.
+    func isTorn(_ id: Int) -> Bool { torn.contains(id) }
 
     func drag(_ id: Int?, to centre: CGPoint) {
         guard let id, !isOver, question == nil, let way = recipe.thing(id)?.loose, way != .no else { return }

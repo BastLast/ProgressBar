@@ -45,7 +45,7 @@ enum Templates {
         ($0.things[0].x, $0.things[0].y, $0.things[0].w, $0.things[0].h, $0.things[0].tint) = (800, 480, 76, 76, .line)
         ($0.things[1].x, $0.things[1].y, $0.things[1].w, $0.things[1].h) = (200, 700, 44, 44)
         $0.rules = [
-            Rule(when: When(kind: .after), goesOn: true, then: [Step(kind: .slide, thing: 2, amount: 300)]),
+            Rule(when: When(kind: .always), goesOn: true, then: [Step(kind: .slide, thing: 2, amount: 300)]),
             Rule(when: When(kind: .touching, thing: 2, other: 1), then: [Step(kind: .win)])
         ]
     }

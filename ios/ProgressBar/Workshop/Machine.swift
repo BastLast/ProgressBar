@@ -55,6 +55,8 @@ final class Machine {
     private var later: [(at: Double, steps: [Step])] = []
     /// When the level opened, or was last started over.
     private var began: Double?
+    /// Sent elsewhere all at once: no finger holds them any more.
+    var dropped: Set<Int> = []
     private var crossing: Set<Int> = []
     private var lastFinger: CGPoint?, pulled = CGVector.zero
     /// How high and how low each count went during this tick and the one before: a bar that is full for an instant
@@ -107,6 +109,7 @@ final class Machine {
         lastFinger = world.finger
         defer { glide(dt); world.turned = 0 }
         for one in due { run(one.steps, 1) }
+        for thing in recipe.things where thing.roam != .no && !(thing.loose != .no && world.held.contains(thing.id)) { roam(thing, dt) }
         // What just happened is weighed against how things were: a rule must not open the way to the next one, or a
         // button could never switch something on, then off
         let allowed = recipe.rules.map { $0.when.kind.isState || allows($0) }
@@ -173,11 +176,18 @@ final class Machine {
             counts[index] += 1
             guard counts[index] % rule.nth == 0, !rule.isSingle || counts[index] == rule.nth else { return }
         }
-        if rule.wait > 0 {
-            if later.count < 200 { later.append((time + rule.wait, rule.then)) }
-        } else {
-            run(rule.then, 1)
+        // One step may wait for the one before
+        var at = rule.wait, group: [Step] = []
+        func send() {
+            guard !group.isEmpty else { return }
+            if at > 0 { if later.count < 200 { later.append((time + at, group)) } } else { run(group, 1) }
+            group = []
         }
+        for step in rule.then {
+            if step.after > 0 { send(); at += Double(step.after) / 10 }
+            group.append(step)
+        }
+        send()
     }
 
     private func allows(_ rule: Rule) -> Bool { rule.ifs.allSatisfy { holds($0.when) != $0.isNot } }
@@ -186,6 +196,7 @@ final class Machine {
         let up = world.up, amount = Double(when.amount)
         switch when.kind {
         case .held: return when.thing.map(world.held.contains) ?? false
+        case .always: return true
         case .over: return when.thing.map { world.over.contains($0) || crossing.contains($0) } ?? false
         case .finger: return world.finger != nil || !world.held.isEmpty
         case .loudest: return world.isLoudest
@@ -264,7 +275,10 @@ final class Machine {
             case .right: shift(step.thing, amount, 0)
             case .up: shift(step.thing, 0, -amount)
             case .down: shift(step.thing, 0, amount)
-            case .goTo: if let to = step.other.flatMap({ states[$0] }) { change(step.thing) { $0.x = to.x; $0.y = to.y; $0.vx = 0; $0.vy = 0 } }
+            case .nothing: break
+            case .home: if let id = step.thing, let own = recipe.thing(id) { change(id) { $0.x = Double(own.x); $0.y = Double(own.y); $0.vx = 0; $0.vy = 0 }; dropped.insert(id) }
+            case .goTo: if share == 1, let id = step.thing { dropped.insert(id) }
+                if let to = step.other.flatMap({ states[$0] }) { change(step.thing) { $0.x = to.x; $0.y = to.y; $0.vx = 0; $0.vy = 0 } }
             case .stick: stick(step.thing, step.other)
             case .toward: head(step.thing, step.other, amount)
             case .drift: shift(step.thing, pulled.dx * Double(step.amount) / 100, pulled.dy * Double(step.amount) / 100)
@@ -279,7 +293,7 @@ final class Machine {
             case .turn: change(step.thing) { $0.turn = ($0.turn + amount).truncatingRemainder(dividingBy: 360) }
             case .widen: resize(step.thing, amount, 0)
             case .heighten: resize(step.thing, 0, amount)
-            case .jump: if isBeat { change(step.thing) { $0.x = .random(in: 120...880); $0.y = .random(in: 150...850) } }
+            case .jump: if isBeat { step.thing.map { _ = dropped.insert($0) }; change(step.thing) { $0.x = .random(in: 120...880); $0.y = .random(in: 150...850) } }
             case .show: change(step.thing) { $0.isHidden = false }
             case .hide: change(step.thing) { $0.isHidden = true }
             case .write: change(step.thing) { $0.words = step.words }
@@ -296,6 +310,7 @@ final class Machine {
     /// Everything as it was, time included.
     private func startOver() {
         layOut()
+        dropped.formUnion(recipe.things.map(\.id))
         later = []
         reached = [:]
         reaching = [:]
@@ -303,6 +318,17 @@ final class Machine {
         clocks = clocks.map { _ in 0 }
         counts = counts.map { _ in 0 }
         was = recipe.rules.map { !$0.goesOn && holds($0.when) && $0.when.kind != .after }
+    }
+
+    /// There and back, or round, every four seconds; what the rules do to it adds up.
+    private func roam(_ thing: Thing, _ dt: Double) {
+        let along = (time - (began ?? time)) * .pi / 2, step = Double(thing.pace) * dt
+        switch thing.roam {
+        case .no: break
+        case .across: shift(thing.id, cos(along) * step, 0)
+        case .upAndDown: shift(thing.id, 0, cos(along) * step)
+        case .round: shift(thing.id, cos(along) * step, sin(along) * step)
+        }
     }
 
     private func glide(_ dt: Double) {

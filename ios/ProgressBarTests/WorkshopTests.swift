@@ -210,6 +210,55 @@ final class WorkshopTests: XCTestCase {
         XCTAssertEqual(machine.states[1]!.value, 21)
     }
 
+    /// A trap takes the thing out of the finger that holds it.
+    func testATrapTearsAwayWhatIsHeld() {
+        var recipe = Templates.all.first { $0.name == "drag" }!.recipe
+        let trap = recipe.add(.disc)
+        (recipe.things[2].x, recipe.things[2].y) = (500, 500)
+        recipe.rules.append(Rule(when: When(kind: .touching, thing: 1, other: trap), then: [Step(kind: .home, thing: 1)]))
+        let (level, ended) = play(recipe)
+        pass(0.2, level)
+        func drag(through p: CGPoint) {
+            let id = level.thing(at: CGPoint(x: level.W * 0.2, y: level.H * 0.6))
+            XCTAssertEqual(id, 1)
+            level.press(id)
+            for step in 1...40 {
+                let share = CGFloat(step) / 40
+                if !level.isTorn(1) { level.drag(1, to: CGPoint(x: level.W * (0.2 + 0.6 * share), y: level.H * 0.6 + (p.y - level.H * 0.6) * sin(share * .pi) + (level.H * -0.2) * share)) }
+                pass(1 / 60 + 0.001, level)
+            }
+            level.release(1)
+        }
+        drag(through: CGPoint(x: level.W / 2, y: level.H * 0.6))
+        pass(1, level)
+        XCTAssertNil(ended())
+        XCTAssertEqual(level.machine.states[1]!.x, 200, accuracy: 1)
+    }
+
+    func testStepsMayFollowEachOther() {
+        let machine = machine([Rule(when: When(kind: .tap), then: [Step(kind: .add, thing: 1, amount: 10), Step(kind: .add, thing: 1, amount: 20, after: 10)])])
+        machine.post(.tap)
+        wait(machine, 0.5)
+        XCTAssertEqual(machine.states[1]!.value, 10)
+        wait(machine, 0.6)
+        XCTAssertEqual(machine.states[1]!.value, 30)
+    }
+
+    func testWhatGoesAboutComesBack() {
+        var recipe = Recipe()
+        recipe.add(.disc)
+        (recipe.things[0].roam, recipe.things[0].y) = (.across, 500)
+        let machine = Machine(recipe, canvas: canvas)
+        wait(machine, 1)
+        let far = machine.states[1]!.x
+        XCTAssertGreaterThan(far, 650)
+        wait(machine, 2)
+        XCTAssertLessThan(machine.states[1]!.x, 350)
+        wait(machine, 1)
+        XCTAssertEqual(machine.states[1]!.x, 500, accuracy: 6)
+        XCTAssertEqual(machine.states[1]!.y, 500)
+    }
+
     func testTouchingElsewhere() {
         let machine = machine([Rule(when: When(kind: .elsewhere, thing: 2), then: [Step(kind: .win)])], [.bar, .button, .disc])
         machine.post(.tap, 2)
@@ -338,8 +387,8 @@ final class WorkshopTests: XCTestCase {
     func testEveryNameHasItsText() {
         var keys = Words.groups.dropLast().flatMap(\.keys).map { "word_\($0)" } + Words.groups.map { "w_words_\($0.name)" }
         keys += When.Kind.allCases.map { "w_when_\($0.rawValue)" } + Step.Kind.allCases.map { "w_do_\($0.rawValue)" }
-        keys += Thing.Kind.allCases.map { "w_\($0.rawValue)" } + Thing.Tint.allCases.map { "w_tint_\($0.rawValue)" } + Thing.Loose.allCases.map { "w_loose_\($0.rawValue)" } + When.groups.map { "w_group_\($0.name)" }
-        keys += Step.Tune.allCases.map { "w_tune_\($0.rawValue)" } + ["count", "read", "move", "look", "feel", "end"].map { "w_steps_\($0)" }
+        keys += Thing.Kind.allCases.map { "w_\($0.rawValue)" } + Thing.Tint.allCases.map { "w_tint_\($0.rawValue)" } + Thing.Loose.allCases.map { "w_loose_\($0.rawValue)" } + Thing.Roam.allCases.map { "w_roam_\($0.rawValue)" } + Thing.signs.map { "w_sign_\($0)" } + When.groups.map { "w_group_\($0.name)" }
+        keys += Step.Tune.allCases.map { "w_tune_\($0.rawValue)" } + ["count", "read", "move", "look", "feel"].map { "w_steps_\($0)" }
         keys += When.rare.map { "w_rare_\($0.rawValue)" }
         for key in keys { XCTAssertNotEqual(text(key), key) }
         for sign in Thing.signs { XCTAssertNotNil(Thing.image(sign), sign) }

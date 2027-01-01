@@ -1009,20 +1009,8 @@
     "zh-Hans": "这一关还没有获胜的办法：请添加一条以“通过关卡”结尾的规则。"
   },
   "w_won": {
-    "en": "Won! Your level can be finished: it is in the workshop.",
-    "fr": "Gagné ! Votre niveau est faisable, il est rangé dans l’atelier.",
-    "de": "Geschafft! Dein Level ist lösbar: Es liegt in der Werkstatt.",
-    "es": "¡Superado! Tu nivel se puede ganar: está en el taller.",
-    "it": "Superato! Il tuo livello si può vincere: è nell’officina.",
-    "nl": "Gehaald! Je level is te winnen: het staat in de werkplaats.",
-    "pl": "Wygrana! Twój poziom da się ukończyć: jest w warsztacie.",
-    "pt": "Venceu! Dá para vencer seu nível: ele está na oficina.",
-    "id": "Menang! Level buatanmu bisa diselesaikan: ada di bengkel.",
-    "ja": "クリア！このレベルはちゃんとクリアできるよ。工房に入れておいたよ。",
-    "ko": "클리어! 깰 수 있는 레벨입니다. 작업실에 넣어 두었습니다.",
-    "ru": "Победа! Ваш уровень можно пройти: он в мастерской.",
-    "tr": "Kazandın! Bölümün geçilebiliyor: atölyede duruyor.",
-    "zh-Hans": "通关！你的关卡可以完成，已放进工坊。"
+    "en": "Won! Your level works, and waits for you in the workshop.",
+    "fr": "Gagné ! Votre niveau marche, il vous attend dans l’atelier."
   },
   "w_other": {
     "en": "Other…",
@@ -2193,20 +2181,8 @@
     "zh-Hans": "移到其上："
   },
   "w_do_jump": {
-    "en": "Move anywhere",
-    "fr": "Déplacer au hasard",
-    "de": "Irgendwohin bewegen",
-    "es": "Mover a cualquier sitio",
-    "it": "Sposta a caso",
-    "nl": "Ergens heen bewegen",
-    "pl": "Przesuń gdziekolwiek",
-    "pt": "Mover para qualquer lugar",
-    "id": "Pindahkan ke mana saja",
-    "ja": "どこかへ動かす：",
-    "ko": "아무 데로나 이동:",
-    "ru": "Переместить куда угодно:",
-    "tr": "Rastgele bir yere götür:",
-    "zh-Hans": "随机移动"
+    "en": "Move at random",
+    "fr": "Déplacer au hasard"
   },
   "w_do_show": {
     "en": "Show",
@@ -4641,20 +4617,8 @@
     "zh-Hans": "移动"
   },
   "w_steps_look": {
-    "en": "Change the look",
-    "fr": "Changer l’aspect",
-    "de": "Aussehen ändern",
-    "es": "Cambiar el aspecto",
-    "it": "Cambiare l’aspetto",
-    "nl": "Uiterlijk veranderen",
-    "pl": "Zmiana wyglądu",
-    "pt": "Mudar a aparência",
-    "id": "Ubah tampilan",
-    "ja": "見た目を変える",
-    "ko": "모양 바꾸기",
-    "ru": "Внешний вид",
-    "tr": "Görünümü değiştirme",
-    "zh-Hans": "改变外观"
+    "en": "Show, hide, change",
+    "fr": "Montrer, cacher, changer"
   },
   "w_steps_feel": {
     "en": "Sound and vibration",
@@ -5921,20 +5885,8 @@
     "zh-Hans": "隐藏某物"
   },
   "w_pick_do_jump": {
-    "en": "Move something anywhere",
-    "fr": "Déplacer un objet au hasard",
-    "de": "Etwas irgendwohin bewegen",
-    "es": "Mover algo a cualquier sitio",
-    "it": "Sposta qualcosa a caso",
-    "nl": "Iets ergens heen bewegen",
-    "pl": "Przesuń coś gdziekolwiek",
-    "pt": "Mover algo para qualquer lugar",
-    "id": "Pindahkan sesuatu ke mana saja",
-    "ja": "何かをどこかへ動かす",
-    "ko": "무언가를 아무 데로나 이동",
-    "ru": "Переместить что-то куда угодно",
-    "tr": "Bir şeyi rastgele bir yere götür",
-    "zh-Hans": "随机移动某物"
+    "en": "Move something to a random place",
+    "fr": "Déplacer un objet n’importe où, au hasard"
   },
   "w_pick_do_goTo": {
     "en": "Put something on another",
@@ -6287,5 +6239,129 @@
     "ru": "Уровень",
     "tr": "Bölüm",
     "zh-Hans": "关卡"
+  },
+  "w_sign_star": {
+    "en": "Star",
+    "fr": "Étoile"
+  },
+  "w_sign_heart": {
+    "en": "Heart",
+    "fr": "Cœur"
+  },
+  "w_sign_bolt": {
+    "en": "Bolt",
+    "fr": "Éclair"
+  },
+  "w_sign_flame": {
+    "en": "Flame",
+    "fr": "Flamme"
+  },
+  "w_sign_drop": {
+    "en": "Drop",
+    "fr": "Goutte"
+  },
+  "w_sign_moon": {
+    "en": "Moon",
+    "fr": "Lune"
+  },
+  "w_sign_bell": {
+    "en": "Bell",
+    "fr": "Cloche"
+  },
+  "w_sign_lock": {
+    "en": "Lock",
+    "fr": "Cadenas"
+  },
+  "w_sign_key": {
+    "en": "Key",
+    "fr": "Clé"
+  },
+  "w_sign_eye": {
+    "en": "Eye",
+    "fr": "Œil"
+  },
+  "w_sign_leaf": {
+    "en": "Leaf",
+    "fr": "Feuille"
+  },
+  "w_sign_plus": {
+    "en": "Plus",
+    "fr": "Plus"
+  },
+  "w_sign_pawprint": {
+    "en": "Paw",
+    "fr": "Patte"
+  },
+  "w_sign_camera": {
+    "en": "Camera",
+    "fr": "Appareil photo"
+  },
+  "w_sign_iphone": {
+    "en": "Phone",
+    "fr": "Téléphone"
+  },
+  "w_sign_sun.max": {
+    "en": "Sun",
+    "fr": "Soleil"
+  },
+  "w_sign_arrowshape.right": {
+    "en": "Arrow",
+    "fr": "Flèche"
+  },
+  "w_sign_music.note": {
+    "en": "Music note",
+    "fr": "Note de musique"
+  },
+  "w_when_always": {
+    "en": "all the time",
+    "fr": "tout le temps"
+  },
+  "w_do_home": {
+    "en": "Send back to its start",
+    "fr": "Renvoyer au départ"
+  },
+  "w_pick_do_home": {
+    "en": "Send something back to its start",
+    "fr": "Renvoyer un objet à son départ"
+  },
+  "w_do_nothing": {
+    "en": "Do what?",
+    "fr": "Faire quoi ?"
+  },
+  "w_roam_no": {
+    "en": "Still",
+    "fr": "Immobile"
+  },
+  "w_roam_across": {
+    "en": "Goes left and right",
+    "fr": "Va et vient"
+  },
+  "w_roam_upAndDown": {
+    "en": "Goes up and down",
+    "fr": "Monte et descend"
+  },
+  "w_roam_round": {
+    "en": "Goes round",
+    "fr": "Tourne en rond"
+  },
+  "w_pace_small": {
+    "en": "A little",
+    "fr": "Un peu"
+  },
+  "w_pace_middle": {
+    "en": "Medium",
+    "fr": "Moyen"
+  },
+  "w_pace_large": {
+    "en": "A lot",
+    "fr": "Beaucoup"
+  },
+  "w_rules_gone": {
+    "en": "%@ is gone, and so are the rules about it: %d.",
+    "fr": "%@ a disparu, et les règles qui en parlaient aussi : %d."
+  },
+  "w_is_copy": {
+    "en": "This is a copy of your own: the example will not change.",
+    "fr": "C’est une copie à vous : l’exemple ne changera pas."
   }
 }
