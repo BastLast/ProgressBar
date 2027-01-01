@@ -3,11 +3,14 @@ package com.bastlast.progressbar.hard
 import android.app.Activity
 import android.os.SystemClock
 import android.view.KeyEvent
+import android.view.MotionEvent
 import android.view.View
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.levels.BothButtons
 import com.bastlast.progressbar.levels.HiddenBar
+import com.bastlast.progressbar.levels.LongBrick
+import com.bastlast.progressbar.levels.Melody
 import com.bastlast.progressbar.levels.MissingPiece
 import com.bastlast.progressbar.levels.ShakePhone
 import com.bastlast.progressbar.levels.StandUp
@@ -38,6 +41,29 @@ class HardLot2Test : HardPlayer() {
             }
         },
         24 to { balance() },
+        26 to {
+            val singers = listOf(R.id.square1, R.id.square2, R.id.square3, R.id.square4)
+            repeat(3) {
+                waitFor { (this as Melody).listening }
+                for (singer in onScreen { (this as Melody).melody }) {
+                    tapHard(at(singers[singer]))
+                    rest(120)
+                }
+            }
+        },
+        // There, back and there again
+        45 to {
+            live(900)
+            slide(-280f, 280f, -280f, 280f)
+        },
+        // Carried over its place, and let go as soon as it stands
+        70 to {
+            repeat(2) {
+                live(700)
+                if (!isOver) carry()
+                live(1_700)
+            }
+        },
         // As the number does
         18 to {
             while (!isOver) {
@@ -81,6 +107,20 @@ class HardLot2Test : HardPlayer() {
             rest(1_500)
         },
         15 to { for (beat in 0 until 12) if (!isOver) press(at(if (beat % 3 == 0) R.id.right else R.id.left)) },
+        26 to {
+            val singers = listOf(R.id.square1, R.id.square2, R.id.square3, R.id.square4)
+            repeat(3) {
+                waitFor { (this as Melody).listening }
+                for (singer in onScreen { (this as Melody).melody }.take(4)) if (!isOver) press(at(singers[singer]))
+            }
+        },
+        45 to { glide(-280f to 120f, 280f to 120f, during = 250) },
+        70 to {
+            press(on(0f, LongBrick.HOVER))
+            rest(400)
+            glide(0f to LongBrick.HOVER, 64f to LongBrick.HOVER)
+            rest(1_800)
+        },
         18 to {
             val limit = SystemClock.uptimeMillis() + 9_000
             while (!isOver && SystemClock.uptimeMillis() < limit) {
@@ -104,6 +144,29 @@ class HardLot2Test : HardPlayer() {
     private fun Activity.stand(end: Int, rockets: Int) {
         val limit = SystemClock.uptimeMillis() + 12_000
         while (!isOver && SystemClock.uptimeMillis() < limit && onScreen { (this as StandUp).left } < rockets) held(100, -9.7f * end, 1f, 1f)
+    }
+
+    /** One finger from place to place along the keys, as fast as the keys ask for. */
+    private fun Activity.slide(vararg places: Float) {
+        val down = SystemClock.uptimeMillis()
+        send(MotionEvent.ACTION_DOWN, down, near(on(places.first(), 120f)))
+        for ((from, to) in places.toList().zipWithNext()) for (step in 1..8) {
+            if (!isOver) send(MotionEvent.ACTION_MOVE, down, on(from + (to - from) * step / 8, 120f))
+            rest(20)
+        }
+        send(MotionEvent.ACTION_UP, down, on(places.last(), 120f))
+    }
+
+    private fun Activity.carry() {
+        val x = onScreen { LongBrick.LEFT + ((this as LongBrick).gap + 0.5f) * LongBrick.SIDE }
+        val down = SystemClock.uptimeMillis()
+        send(MotionEvent.ACTION_DOWN, down, near(on(0f, LongBrick.HOVER)))
+        for (step in 1..8) {
+            send(MotionEvent.ACTION_MOVE, down, on(x * step / 8, LongBrick.HOVER))
+            rest(20)
+        }
+        waitFor { (this as LongBrick).isReady }
+        send(MotionEvent.ACTION_UP, down, on(x, LongBrick.HOVER))
     }
 
     /** From the very edge: the system hears it, not the level. */

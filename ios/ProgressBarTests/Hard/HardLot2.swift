@@ -5,6 +5,7 @@ import XCTest
 extension SolveTests {
     static let oldStillWinsLot2: [Int: String] = [
         16: "nothing harder there, on purpose: each phone has its own range, and light that changes by itself",
+        26: "the test is told the melody: a player has to keep seven notes in mind",
         20: "nothing to do but wait, longer"
     ]
 
@@ -35,6 +36,31 @@ extension SolveTests {
                     self.waitFor(6) { abs(level.leaning) > 6 }
                     hold(level.leaning < 0, level.leaning > 0)
                     self.waitFor(3) { abs(level.leaning) < 2 }
+                }
+            },
+            26: {
+                let level = self.level as! Melody
+                for _ in 0..<3 where !self.isOver {
+                    self.waitFor { level.isListening }
+                    for singer in level.melody { self.pressHard("square\(singer)"); self.wait(0.35) }
+                }
+            },
+            // There, back and there again
+            45: {
+                self.wait(1)
+                let first = self.middle("note0"), last = self.middle("note6")
+                self.dragHard([first, last, first, last], in: 1.2)
+            },
+            // Carried over its place, and let go as soon as it stands
+            70: {
+                let level = self.level as! LongBrick
+                for _ in 0..<2 where !self.isOver {
+                    self.wait(0.8)
+                    let piece = self.middle("piece")
+                    self.drag([piece, self.at(level.well, piece.y)], in: 0.4, up: false)
+                    self.waitFor(4) { level.isReady }
+                    if !self.isOver { self.drag([self.at(level.well, piece.y), self.at(level.well + 1, piece.y)], in: 0.05) }
+                    self.wait(1.6)
                 }
             },
             // As the number does
@@ -101,6 +127,12 @@ extension SolveTests {
         lose(15, "out of rhythm") { for name in ["right", "right"] { press(name); wait(0.2) } }
         lose(15, "too slow") { press("right"); wait(1.1) }
         lose(24, "never let go") { for name in ["left", "right"] { (find(name) as! Key).isHighlighted = true }; wait(8) }
+        lose(26, "a wrong note") {
+            let level = level as! Melody
+            waitFor { level.isListening }
+            press("square\((level.melody[0] + 1) % 4)")
+        }
+        lose(70, "let go lying") { let piece = middle("piece"); drag([piece, at(piece.x - 90, piece.y)]); wait(1) }
         lose(18, "shaken while it is calm") {
             let level = level as! ShakePhone
             waitFor { !level.isTrembling }
