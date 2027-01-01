@@ -117,7 +117,8 @@ final class ObjectTests: Player {
         for _ in 0..<4 { app.buttons["digit1"].tap() }
         assertWon(52)
     }
-    func testUmbrella() { open(53); drag(W / 2, H / 2, W / 2, H / 2 - 110); assertWon(53) }
+    func testUmbrella() { open(53); drag(W / 2, H * 0.55, W / 2, H * 0.55 - 170, hold: 0.5); assertWon(53) }
+    func testLeakyBar() { open(41); for hole in [0.35, 0.62, 0.86] as [CGFloat] { at(barLeft + barWidth * hole, barY).press(forDuration: 4) }; assertWon(41) }
     func testPondReflection() {
         open(62)
         for (x, y) in [(0.24, 54), (0.14, 100), (0.33, 76)] as [(CGFloat, CGFloat)] { at(W * x, barY - y).tap(); usleep(500_000) }

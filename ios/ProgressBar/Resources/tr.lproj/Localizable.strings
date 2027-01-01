@@ -275,7 +275,7 @@
 "scene38" = "Kapalı bir kapı; biri üç kez vuruyor";
 "scene39" = "Kutusunda bir şerit metre, üstünde bir düğme";
 "scene40" = "Alt alta iki çubuk, her birinin kendi düğmesi var; alttaki gri";
-"scene41" = "Çubuk kendi kendine doluyor ama bir delikten sızdırıyor";
+"scene41" = "Çubuk kendi kendine dolan bir boru, su zayıf bir yere gelince patlıyor; alttaki su birikintisinde bir ördek yüzüyor";
 "scene42" = "Çubuğun yerinde kesik çizgiler ve üst kenarından aşağı ok inen bir ekran";
 "scene43" = "Dolması duran kalın bir çubuk ve bir makas";
 "scene44" = "Sayı, tahterevalli gibi eğilen çubuğun sol ucunda duruyor";
@@ -286,7 +286,7 @@
 "scene49" = "Bir asma kilit ve parola yazılacak bir alan";
 "scene50" = "Tüm kumu altta olan bir kum saati";
 "scene51" = "Çubuk yok, yalnızca başlaması ve bitmesi gereken yerlerde iki nokta var; ilki atıyor";
-"scene53" = "Yağmur yağıyor ve açık bir şemsiye çubuğu örtüyor";
+"scene53" = "Yağmur yağıyor; küçük ve asık suratlı biri çubuğu büyük bir şemsiyenin altında kuru tutuyor, rüzgâr da kenarlarını kaldırıyor";
 "scene54" = "Yuvarlanan bir bilye ve ekranın kenarındaki deliğin çevresinde atan bir halka";
 "scene55" = "Bölüm çok fazla yakından görünüyor: rakamların altı ve çubuğun bir parçası, kocaman";
 "scene56" = "İçinde dokuz mısır tanesi olan bir tava";

@@ -18,7 +18,7 @@
     <string name="scene38">閉まったドア。誰かが3回ノックしている</string>
     <string name="scene39">ケースに入った巻き尺。上にボタンがついている</string>
     <string name="scene40">上下に並んだ2本のバーと、それぞれのボタン。下のバーは灰色</string>
-    <string name="scene41">バーはひとりでに増えるが、穴からもれている</string>
+    <string name="scene41">バーはひとりでに満ちていく管で、水が弱いところに届くと破れる。下の水たまりにはアヒルが浮かんでいる</string>
     <string name="scene42">バーの場所に点線、そして上端から矢印が下りてくる画面</string>
     <string name="scene43">増えるのが止まった太いバーと、はさみ</string>
     <string name="scene44">バーの左端に数字がのり、シーソーのように傾いている</string>
@@ -29,7 +29,7 @@
     <string name="scene49">南京錠と、パスワードの入力欄</string>
     <string name="scene50">砂がすべて下に落ちた砂時計</string>
     <string name="scene51">バーはなく、始まりと終わりの場所に点が二つだけ。最初の点が脈打っている</string>
-    <string name="scene53">雨が降り、開いた傘がバーをおおっている</string>
+    <string name="scene53">雨の中、むっつりした小さな人が大きな傘でバーを濡れないように守っている。風が傘のふちを持ち上げる</string>
     <string name="scene54">転がる玉と、画面の端の穴のまわりで脈打つ輪</string>
     <string name="scene55">近すぎるレベル。数字の下の部分とバーの一部が、とても大きく見える</string>
     <string name="scene56">トウモロコシの粒が9つ入ったフライパン</string>

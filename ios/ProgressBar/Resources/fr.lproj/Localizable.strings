@@ -275,7 +275,7 @@
 "scene38" = "Une porte fermée ; on y frappe trois coups";
 "scene39" = "Un mètre ruban dans son boîtier, avec un bouton dessus";
 "scene40" = "Deux barres l'une sous l'autre, chacune avec son bouton ; celle du bas est grise";
-"scene41" = "La barre se remplit toute seule, mais fuit par un trou";
+"scene41" = "La barre est un tuyau qui se remplit tout seul, et éclate quand l'eau arrive à un point faible ; un canard flotte sur la flaque en dessous";
 "scene42" = "Des pointillés à la place de la barre, et un écran avec une flèche qui descend de son bord haut";
 "scene43" = "Une barre épaisse qui ne se remplit plus, et une paire de ciseaux";
 "scene44" = "Le nombre est posé au bout gauche de la barre, qui penche comme une bascule";
@@ -286,7 +286,7 @@
 "scene49" = "Un cadenas, et un champ où écrire un mot de passe";
 "scene50" = "Un sablier dont tout le sable est en bas";
 "scene51" = "Pas de barre, seulement deux points là où elle commence et finit ; le premier bat";
-"scene53" = "Il pleut, et un parapluie ouvert couvre la barre";
+"scene53" = "Il pleut ; un petit personnage grognon garde la barre au sec sous un grand parapluie, dont le vent soulève les bords";
 "scene54" = "Une bille qui roule, et un anneau qui bat autour d'un trou au bord de l'écran";
 "scene55" = "Le niveau est vu de beaucoup trop près : le bas des chiffres et un bout de la barre, énormes";
 "scene56" = "Une poêle avec neuf grains de maïs";

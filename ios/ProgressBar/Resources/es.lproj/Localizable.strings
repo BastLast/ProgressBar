@@ -275,7 +275,7 @@
 "scene38" = "Una puerta cerrada; alguien llama tres veces";
 "scene39" = "Una cinta métrica en su carcasa, con un botón encima";
 "scene40" = "Dos barras, una debajo de la otra, cada una con su botón; la de abajo es gris";
-"scene41" = "La barra se llena sola, pero pierde por un agujero";
+"scene41" = "La barra es una tubería que se llena sola y revienta cuando el agua llega a un punto débil; un pato flota en el charco de abajo";
 "scene42" = "Una línea de puntos en lugar de la barra, y una pantalla con una flecha que baja desde el borde superior";
 "scene43" = "Una barra gruesa que deja de llenarse, y unas tijeras";
 "scene44" = "El número está sobre el extremo izquierdo de la barra, que se inclina como un balancín";
@@ -286,7 +286,7 @@
 "scene49" = "Un candado, y un campo donde escribir una contraseña";
 "scene50" = "Un reloj de arena con toda la arena abajo";
 "scene51" = "No hay barra, solo dos puntos donde debería empezar y acabar; el primero late";
-"scene53" = "Llueve, y un paraguas abierto cubre la barra";
+"scene53" = "Llueve; alguien pequeño y gruñón mantiene la barra seca bajo un gran paraguas, y el viento le levanta los bordes";
 "scene54" = "Una canica que rueda, y un anillo que late alrededor de un agujero en el borde de la pantalla";
 "scene55" = "El nivel se ve desde demasiado cerca: la parte baja de las cifras y un trozo de la barra, enormes";
 "scene56" = "Una sartén con nueve granos de maíz";

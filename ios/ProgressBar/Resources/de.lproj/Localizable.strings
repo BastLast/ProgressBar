@@ -275,7 +275,7 @@
 "scene38" = "Eine geschlossene Tür; jemand klopft dreimal";
 "scene39" = "Ein Maßband in seinem Gehäuse, mit einem Knopf obendrauf";
 "scene40" = "Zwei Balken untereinander, jeder mit seinem Knopf; der untere ist grau";
-"scene41" = "Der Balken füllt sich von selbst, verliert aber durch ein Loch";
+"scene41" = "Der Balken ist ein Rohr, das sich von selbst füllt und platzt, wenn das Wasser eine schwache Stelle erreicht; auf der Pfütze darunter schwimmt eine Ente";
 "scene42" = "Striche statt des Balkens und ein Bildschirm mit einem Pfeil, der vom oberen Rand kommt";
 "scene43" = "Ein dicker Balken, der sich nicht weiter füllt, und eine Schere";
 "scene44" = "Die Zahl steht am linken Ende des Balkens, der sich wie eine Wippe neigt";
@@ -286,7 +286,7 @@
 "scene49" = "Ein Vorhängeschloss und ein Feld für ein Passwort";
 "scene50" = "Eine Sanduhr, deren Sand ganz unten liegt";
 "scene51" = "Kein Balken, nur zwei Punkte, wo er anfangen und enden sollte; der erste pulsiert";
-"scene53" = "Es regnet, und ein offener Regenschirm bedeckt den Balken";
+"scene53" = "Es regnet; jemand Kleines und Mürrisches hält den Balken unter einem großen Schirm trocken, und der Wind hebt dessen Ränder";
 "scene54" = "Eine rollende Murmel und ein pulsierender Ring um ein Loch am Bildschirmrand";
 "scene55" = "Das Level ist viel zu nah zu sehen: der untere Teil der Ziffern und ein Stück des Balkens, riesig";
 "scene56" = "Eine Pfanne mit neun Maiskörnern";

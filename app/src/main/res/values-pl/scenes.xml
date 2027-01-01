@@ -18,7 +18,7 @@
     <string name="scene38">Zamknięte drzwi; ktoś puka trzy razy</string>
     <string name="scene39">Miarka zwijana w obudowie, z przyciskiem na górze</string>
     <string name="scene40">Dwa paski, jeden pod drugim, każdy ze swoim przyciskiem; dolny jest szary</string>
-    <string name="scene41">Pasek napełnia się sam, ale przecieka przez dziurę</string>
+    <string name="scene41">Pasek to rura, która napełnia się sama i pęka, gdy woda dojdzie do słabego miejsca; na kałuży poniżej pływa kaczka</string>
     <string name="scene42">Kreski zamiast paska i ekran ze strzałką schodzącą z górnej krawędzi</string>
     <string name="scene43">Gruby pasek, który przestał się napełniać, i nożyczki</string>
     <string name="scene44">Liczba stoi na lewym końcu paska, który przechyla się jak huśtawka</string>
@@ -29,7 +29,7 @@
     <string name="scene49">Kłódka i pole do wpisania hasła</string>
     <string name="scene50">Klepsydra z całym piaskiem na dole</string>
     <string name="scene51">Nie ma paska, tylko dwie kropki tam, gdzie powinien się zaczynać i kończyć; pierwsza pulsuje</string>
-    <string name="scene53">Pada deszcz, a otwarty parasol zasłania pasek</string>
+    <string name="scene53">Pada; ktoś mały i nadąsany osłania pasek dużym parasolem, a wiatr unosi jego brzegi</string>
     <string name="scene54">Tocząca się kulka i pulsujący pierścień wokół dziury przy krawędzi ekranu</string>
     <string name="scene55">Poziom widać ze zbyt bliska: dół cyfr i kawałek paska, ogromne</string>
     <string name="scene56">Patelnia z dziewięcioma ziarnami kukurydzy</string>

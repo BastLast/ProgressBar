@@ -35,7 +35,7 @@ extension SolveTests {
             for _ in 0..<3 { press("top"); wait(0.2) }
         case 41:
             for hole in [0.35, 0.62, 0.86] as [CGFloat] {
-                wait(2)
+                wait(2.2)
                 let p = at(l.barLeft + l.barWidth * hole, l.barY)
                 l.down(p); wait(1.2); l.up(p)
             }
