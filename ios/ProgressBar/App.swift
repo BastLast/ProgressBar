@@ -19,14 +19,14 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let window = GameWindow(windowScene: scene)
         let game = Game(progress: Progress(playable: { Levels.isPlayable($0, on: sensors) }), sensors: sensors)
         window.rootViewController = game
-        if options.shortcutItem?.type == AppShortcut.button { game.pressedOnIcon() }
+        if let item = options.shortcutItem, let worth = AppShortcut.worth(item.type) { game.pressedOnIcon(worth) }
         window.makeKeyAndVisible()
         self.window = window
     }
 
     func windowScene(_ scene: UIWindowScene, performActionFor item: UIApplicationShortcutItem, completionHandler: @escaping (Bool) -> Void) {
-        let isOurs = item.type == AppShortcut.button
-        if isOurs { (window?.rootViewController as? Game)?.pressedOnIcon() }
-        completionHandler(isOurs)
+        let worth = AppShortcut.worth(item.type)
+        if let worth { (window?.rootViewController as? Game)?.pressedOnIcon(worth) }
+        completionHandler(worth != nil)
     }
 }
