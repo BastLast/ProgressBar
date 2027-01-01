@@ -97,8 +97,11 @@ final class ThingView: UIView {
 
     /// A whole level, still, at the size of the canvas.
     static func picture(_ recipe: Recipe, _ paint: Paint, _ canvas: CGSize, ghost: Bool = false) -> [ThingView] {
+        let roams = recipe.things
+        var recipe = recipe
+        for index in recipe.things.indices { recipe.things[index].roam = .no }
         let machine = Machine(recipe, canvas: canvas)
-        return recipe.things.compactMap { thing in
+        return roams.compactMap { thing in
             let view = ThingView(thing, paint)
             machine.states[thing.id].map { view.show($0, on: canvas, ghost: ghost) }
             return view

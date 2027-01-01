@@ -52,7 +52,7 @@ enum Choose {
     /// A few amounts, or another one typed in.
     static func amount(_ now: Int, _ some: [Int], unit: String = "", tenths: Bool = false, on game: Game, _ done: @escaping (Int) -> Void) -> UIMenu {
         let items = some.map { one in item(write(one, unit, tenths), isOn: one == now) { done(one) } }
-        return UIMenu(children: items + [apart([item(text("w_other"), sign: "keyboard") { type(now, tenths, on: game, done) }])])
+        return UIMenu(children: [apart([item(text("w_other"), sign: "keyboard") { type(now, tenths, on: game, done) }])] + items)
     }
 
     static func write(_ amount: Int, _ unit: String = "", _ tenths: Bool = false) -> String {
@@ -68,7 +68,8 @@ enum Choose {
             guard let typed = alert?.textFields?.first?.text?.replacingOccurrences(of: ",", with: "."), let value = Double(typed), abs(value) < 10_000 else { return }
             done(Int((value * (tenths ? 10 : 1)).rounded()))
         })
-        game.present(alert, animated: true)
+        // Typing replaces what was there
+        game.present(alert, animated: true) { [weak alert] in alert?.textFields?.first?.selectAll(nil) }
     }
 
 }

@@ -197,7 +197,7 @@ final class WorkshopTests: XCTestCase {
         machine.world.turned = 45
         machine.tick(1 / 60)
         machine.tick(1 / 60)
-        XCTAssertEqual([1, 2, 3, 4].map { Int(machine.states[$0]!.value.rounded()) }, [30, 30, 10, 46])
+        XCTAssertEqual([1, 2, 3, 4].map { Int(machine.states[$0]!.value.rounded()) }, [30, 30, 10, 45])
     }
 
     func testARuleMayWaitForItsThirdTimeOrServeOnce() {
@@ -259,6 +259,23 @@ final class WorkshopTests: XCTestCase {
         wait(machine, 1)
         XCTAssertEqual(machine.states[1]!.x, 500, accuracy: 6)
         XCTAssertEqual(machine.states[1]!.y, 500)
+    }
+
+    /// However far it is asked to go, it stays in sight, round its place.
+    func testWhatGoesRoundStaysOnTheScreen() {
+        for (roam, y) in [(Thing.Roam.round, 700), (.round, 300), (.upAndDown, 850), (.across, 500)] {
+            var recipe = Recipe()
+            recipe.add(.sign)
+            (recipe.things[0].roam, recipe.things[0].pace, recipe.things[0].y) = (roam, 500, y)
+            let machine = Machine(recipe, canvas: canvas), screen = CGRect(origin: .zero, size: canvas).insetBy(dx: -2, dy: -2)
+            var sum = 0.0
+            for _ in 0..<240 {
+                machine.tick(1 / 60)
+                sum += machine.states[1]!.y
+                XCTAssertTrue(screen.contains(machine.frame(1)), "\(roam) \(y) \(machine.frame(1))")
+            }
+            XCTAssertEqual(sum / 240, Double(y), accuracy: 15, "\(roam)")
+        }
     }
 
     func testTouchingElsewhere() {

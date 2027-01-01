@@ -62,6 +62,13 @@ enum Debug {
         case "editor", "rules":
             let draft = Draft(Shelf.Item([Samples.all[0]]), on: Shelf(FileManager.default.temporaryDirectory.appendingPathComponent("debug.json")))
             draft.selected = 1
+            // Something that goes about, to see it do so
+            draft.change { recipe in
+                let id = recipe.add(.sign)
+                (recipe.things[id - 1].words, recipe.things[id - 1].roam, recipe.things[id - 1].tint) = ("ladybug", .round, .ink)
+                recipe.rules.insert(Rule(when: When(kind: .every, amount: 20), then: [Step(kind: .toggle, thing: id)]), at: 0)
+                draft.selected = id
+            }
             return name == "editor" ? Editor(game, draft) : RulesPage(game, draft)
         default: return Menu(game)
         }

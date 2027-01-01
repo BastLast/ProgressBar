@@ -100,6 +100,7 @@ final class Workshop: Screen {
                 }
             }
         }
+        if !item.isReceived { more.insert(Choose.item(text("w_edit"), sign: "pencil", action), at: 0) }
         tile.menu = UIMenu(children: [Choose.item(text("play"), sign: "play.fill", isOff: item.recipes.isEmpty) { [unowned self] in self.play(item) }] + more + [
             Choose.item(text("w_delete"), sign: "trash", isBad: true) { [unowned self] in
                 self.ask(text(item.isChain ? "w_delete_chain_sure" : "w_delete_sure"), [

@@ -97,7 +97,7 @@ final class RulesPage: Screen {
 
         var lines: [[UIView]] = []
         // When
-        var first: [UIView] = [say("w_when")] + chips(rule.when, onlyStates: false, goesOn: rule.goesOn) { new in
+        var first: [UIView] = (rule.when.kind == .every ? [] : [say("w_when")]) + chips(rule.when, onlyStates: false, goesOn: rule.goesOn) { new in
             set { $0.when = new; if !new.kind.isState { $0.goesOn = false }; if new.kind == .always { ($0.goesOn, $0.wait, $0.nth, $0.isSingle, $0.isLucky) = (true, 0, 1, false, false) } }
         }
         // How often
@@ -112,7 +112,7 @@ final class RulesPage: Screen {
         var ways = [way(1, false, false), way(1, true, false)]
         if rule.when.kind.isState { ways.append(Choose.item(text("w_as_long"), isOn: rule.goesOn) { set { ($0.nth, $0.isSingle, $0.isLucky, $0.goesOn, $0.wait) = (1, false, false, true, 0) } }) }
         let counted = [UIMenu(title: text("w_count_times"), children: [2, 3, 4, 5, 7, 10].map { way($0, false, false) }), UIMenu(title: text("w_by_chance"), children: [2, 3, 5, 10].map { way($0, false, true) })]
-        if rule.when.kind != .always { first.append(Chip(rule.goesOn ? text("w_as_long") : often(rule.nth, rule.isSingle, rule.isLucky), paint, menu: UIMenu(children: [Choose.apart(ways)] + counted)).named("often")) }
+        if ![.always, .every, .start].contains(rule.when.kind) { first.append(Chip(rule.goesOn ? text("w_as_long") : often(rule.nth, rule.isSingle, rule.isLucky), paint, menu: UIMenu(children: [Choose.apart(ways)] + counted)).named("often")) }
         if rule.ifs.count < Recipe.mostSteps {
             first.append(Chip(text("w_if"), paint, sign: "plus", menu: whens(nil, onlyStates: true, about: rule.when, orNot: { new in set { $0.ifs.append(Condition(when: new, isNot: true)) } }) { new in
                 set { $0.ifs.append(Condition(when: new)) }
@@ -210,10 +210,11 @@ final class RulesPage: Screen {
     // MARK: Menus
 
     /// What is meant, when nothing says it. `about` is the trigger of the rule, where there is one already.
-    private func guess(needsCount: Bool = false, isTouched: Bool = false, isMoved: Bool = false, _ about: When? = nil) -> Int? {
+    private func guess(needsCount: Bool = false, isTouched: Bool = false, isMoved: Bool = false, isHidden: Bool? = nil, _ about: When? = nil) -> Int? {
         let things = draft.recipe.things.filter { !needsCount || $0.counts }
         func first(_ fits: (Thing) -> Bool) -> Int? { things.first { fits($0) && $0.id == draft.selected }?.id ?? things.first(where: fits)?.id }
         let spoken = [about?.thing, about?.other].compactMap { $0 }
+        if let isHidden, let id = first({ $0.isHidden == isHidden && !(isHidden == false && $0.counts) }) { return id }
         if isTouched {
             // A finger is for buttons, hardly ever for bars
             return things.first { spoken.contains($0.id) && !$0.counts }?.id ?? first { $0.kind == .button } ?? first { !$0.counts && $0.kind != .words } ?? things.first?.id
@@ -250,6 +251,8 @@ final class RulesPage: Screen {
     /// A whole phrase where nothing else says what it is about: in a menu.
     static func pick(_ kind: When.Kind) -> String { other("w_pick_\(kind.rawValue)", "w_when_\(kind.rawValue)") }
     static func pick(_ kind: Step.Kind) -> String { other("w_pick_do_\(kind.rawValue)", "w_do_\(kind.rawValue)") }
+    /// "Every 2 s" begins its sentence, where the others follow "when".
+    private static func start(_ kind: When.Kind) -> String { let words = text("w_when_\(kind.rawValue)"); return kind == .every ? words.prefix(1).uppercased() + words.dropFirst() : words }
     private static func other(_ key: String, _ usual: String) -> String { let words = text(key); return words == key ? text(usual) : words }
 
     private func whens(_ now: When?, onlyStates: Bool, about: When? = nil, orNot: ((When) -> Void)? = nil, _ done: @escaping (When) -> Void) -> UIMenu {
@@ -286,7 +289,7 @@ final class RulesPage: Screen {
 
     private func chips(_ when: When, onlyStates: Bool, goesOn: Bool = false, about: When? = nil, _ done: @escaping (When) -> Void) -> [UIView] {
         func set(_ how: (inout When) -> Void) { var new = when; how(&new); done(new) }
-        var all: [UIView] = [Chip(onlyStates || goesOn ? Self.other("w_if_\(when.kind.rawValue)", "w_when_\(when.kind.rawValue)") : text("w_when_\(when.kind.rawValue)"), paint, widest: 330, menu: whens(when, onlyStates: onlyStates, about: about, done))]
+        var all: [UIView] = [Chip(onlyStates || goesOn ? Self.other("w_if_\(when.kind.rawValue)", "w_when_\(when.kind.rawValue)") : Self.start(when.kind), paint, widest: 330, menu: whens(when, onlyStates: onlyStates, about: about, done))]
         if when.kind.takesThing {
             // "The bar reaches", but "the finger presses the button"
             let thing = things(when.thing, needsCount: when.kind.needsCount) { id in set { $0.thing = id } }
@@ -296,7 +299,7 @@ final class RulesPage: Screen {
         if when.kind.isInSeconds {
             all.append(Chip(Choose.write(when.amount, " s", true), paint, menu: Choose.amount(when.amount, [5, 10, 20, 30, 50, 100], unit: " s", tenths: true, on: game) { new in set { $0.amount = new.clamped(0, 1000) } }))
         } else if when.kind.takesAmount {
-            all.append(Chip("\(when.amount)", paint, menu: Choose.amount(when.amount, [0, 1, 5, 10, 25, 50, 75, 100], on: game) { new in set { $0.amount = new } }))
+            all.append(Chip("\(when.amount)", paint, menu: Choose.amount(when.amount, draft.recipe.thing(when.thing)?.kind == .bar ? [0, 10, 25, 50, 75, 100] : [0, 1, 2, 3, 5, 10, 20], on: game) { new in set { $0.amount = new } }))
         }
         return all
     }
@@ -311,12 +314,12 @@ final class RulesPage: Screen {
         ]
         func one(_ kind: Step.Kind) -> UIAction {
             let isMove = [.home, .left, .right, .up, .down, .jump, .goTo, .toward, .stick, .follow, .drift, .roll, .slide, .lean].contains(kind)
-            let writes = kind == .write, thing = writes ? draft.recipe.things.first { $0.kind == .words || $0.kind == .button }?.id : guess(needsCount: kind.needsCount, isMoved: isMove, about)
+            let writes = kind == .write, thing = writes ? draft.recipe.things.first { $0.kind == .words || $0.kind == .button }?.id : guess(needsCount: kind.needsCount, isMoved: isMove, isHidden: kind == .show ? true : nil, about)
             return Choose.item(Self.pick(kind), isOn: kind == now?.kind, isOff: kind.takesThing && thing == nil) { [unowned self] in
                 var new = Step(kind: kind)
                 if kind.takesThing {
                     // From counting to moving, it is rarely the same thing
-                    let isAlike = now.map { $0.kind.takesThing && $0.kind.needsCount == kind.needsCount } ?? false, kept = isAlike ? now?.thing.flatMap(self.draft.recipe.thing) : nil
+                    let isAlike = now.map { $0.kind.takesThing && kind != .show && $0.kind.needsCount == kind.needsCount } ?? false, kept = isAlike ? now?.thing.flatMap(self.draft.recipe.thing) : nil
                     new.thing = !writes && kept.map { $0.counts || !kind.needsCount } == true ? kept?.id : thing
                 }
                 if kind.takesOther { new.other = self.other(than: new.thing, needsCount: kind.otherCounts) }

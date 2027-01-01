@@ -78,6 +78,7 @@ final class Machine {
             ($0.id, State(x: Double($0.x), y: Double($0.y), value: Double($0.value), words: $0.words, tint: $0.tint, isHidden: $0.isHidden,
                              turn: Double($0.turn), w: Double($0.w), h: Double($0.h)))
         })
+        for thing in recipe.things where thing.roam == .round { shift(thing.id, 0, -thing.reach(on: (canvas.width, canvas.height))) }
     }
 
     /// Something happened; the rules hear of it at the next tick.
@@ -322,11 +323,12 @@ final class Machine {
 
     /// There and back, or round, every four seconds; what the rules do to it adds up.
     private func roam(_ thing: Thing, _ dt: Double) {
-        let along = (time - (began ?? time)) * .pi / 2, step = Double(thing.pace) * dt
+        let along = (time - (began ?? time)) * .pi / 2, step = thing.reach(on: (canvas.width, canvas.height)) * .pi / 2 * dt
         switch thing.roam {
         case .no: break
         case .across: shift(thing.id, cos(along) * step, 0)
         case .upAndDown: shift(thing.id, 0, cos(along) * step)
+        // Its place is the middle of the ring: it starts from the top
         case .round: shift(thing.id, cos(along) * step, sin(along) * step)
         }
     }

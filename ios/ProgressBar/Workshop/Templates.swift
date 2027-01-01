@@ -61,10 +61,11 @@ enum Templates {
         $0.rules = [Rule(when: When(kind: .faceDown), goesOn: true, then: [Step(kind: .add, thing: 1, amount: 40)]), full]
     }
 
-    /// Nothing has to be counted by hand: a rule can wait for its fifth time.
-    private static let count = make(2, [.words, .button]) {
-        $0.things[0].words = "count …"
-        $0.rules = [Rule(when: When(kind: .press, thing: 2), nth: 5, then: [Step(kind: .win)])]
+    private static let count = make(2, [.number, .button]) {
+        $0.rules = [
+            Rule(when: When(kind: .press, thing: 2), then: [Step(kind: .add, thing: 1, amount: 1)]),
+            Rule(when: When(kind: .atLeast, thing: 1, amount: 5), then: [Step(kind: .win)])
+        ]
     }
 
     /// The right one among two.

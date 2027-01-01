@@ -102,7 +102,8 @@ struct Thing: Codable, Equatable {
     enum Tint: String, Codable, CaseIterable { case fill, ink, mid, line, ground }
 
     /// Drawn on both games: a sign that one lacks cannot be offered by the other.
-    static let signs = ["star", "heart", "bolt", "flame", "drop", "moon", "sun.max", "bell", "lock", "key", "eye", "leaf", "arrowshape.right", "music.note", "iphone", "plus", "pawprint", "camera"]
+    static let signs = ["star", "heart", "bolt", "flame", "drop", "moon", "sun.max", "bell", "lock", "key", "eye", "leaf", "arrowshape.right", "music.note", "iphone", "plus", "pawprint", "camera",
+                        "ladybug", "hare", "tortoise", "ant", "face.smiling", "crown"]
 
     let id: Int
     let kind: Kind
@@ -127,13 +128,21 @@ struct Thing: Codable, Equatable {
         self.kind = kind
         switch kind {
         case .bar: break
-        case .number: (w, h, y, value, tint) = (160, 100, 220, 1, .ink)
+        case .number: (w, h, y, tint) = (160, 100, 220, .ink)
         case .words: (w, h, y, words, tint) = (240, 32, 220, "hello", .ink)
         case .button: (w, h, y, words) = (150, 64, 720, "ok")
         case .box: (w, h, y) = (80, 80, 700)
         case .disc: (w, h, y) = (64, 64, 700)
         case .sign: (w, h, y, words) = (64, 64, 700, Thing.signs[0])
         }
+    }
+
+    /// How far it goes from its place by itself, in points of the canvas: as asked, or as far as the screen lets it.
+    func reach(on canvas: (w: Double, h: Double)) -> Double {
+        let asked = Double(pace) * 2 / .pi * (roam == .round ? 0.5 : 1)
+        let side = min(Double(x), 1000 - Double(x)) / 1000 * canvas.w - Double(w) / 2, height = min(Double(y), 1000 - Double(y)) / 1000 * canvas.h - Double(h) / 2
+        let room = roam == .across ? side : roam == .upAndDown ? height : min(side, height)
+        return min(asked, max(15, room))
     }
 
     /// Whether it counts something.
