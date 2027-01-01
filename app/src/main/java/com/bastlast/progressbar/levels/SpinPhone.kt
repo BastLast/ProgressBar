@@ -27,6 +27,9 @@ import kotlin.math.sin
 /**
  * Spin the phone on the table, one full turn clockwise. It is a turntable: the bar is the arm that follows the groove,
  * to the heart of the record. A finger may scratch the record, which plays nothing.
+ *
+ * HARDCORE: one turn that way, then one turn back, for the other side of the record: its arrow says so. Going on the same
+ * way makes the needle jump, and is a fall.
  */
 class SpinPhone : SensorLevel(Sensor.TYPE_GYROSCOPE) {
     private class Note(var x: Float, var y: Float, val lean: Float, var age: Float = 0f)
@@ -51,6 +54,8 @@ class SpinPhone : SensorLevel(Sensor.TYPE_GYROSCOPE) {
 
     private val middle get() = -scene.reach + 152
 
+    override val fuse = 40
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         bar.isInvisible = true
@@ -67,10 +72,31 @@ class SpinPhone : SensorLevel(Sensor.TYPE_GYROSCOPE) {
         pace = -event.values[2]
         if (last != 0L) {
             // The gyroscope counts anticlockwise, in radians per second
-            turned = (turned - event.values[2] * (event.timestamp - last) / NANOSECONDS).coerceAtLeast(0.0)
-            filled = (turned * FULL / (2 * PI)).toInt()
+            val moved = -event.values[2] * (event.timestamp - last) / NANOSECONDS
+            if (isHard) {
+                turnBack(moved)
+            } else {
+                turned = (turned + moved).coerceAtLeast(0.0)
+                filled = (turned * FULL / (2 * PI)).toInt()
+            }
         }
         last = event.timestamp
+    }
+
+    /** Whether it has made its turn, and has to come back. */
+    internal var isComingBack = false
+        private set
+
+    private fun turnBack(moved: Double) {
+        turned = if (isComingBack) turned - moved else (turned + moved).coerceAtLeast(0.0)
+        if (isComingBack && turned < -TOO_FAR) fall()
+        filled = ((if (isComingBack) FULL / 2 else 0) + turned.coerceIn(0.0, A_TURN) * FULL / (2 * A_TURN)).toInt()
+        if (!isComingBack && turned >= A_TURN) {
+            isComingBack = true
+            turned = 0.0
+            bump = 1f
+            scene.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+        }
     }
 
     private fun touch(action: Int, finger: PointF) {
@@ -153,6 +179,8 @@ class SpinPhone : SensorLevel(Sensor.TYPE_GYROSCOPE) {
         }
         drawCircle(0f, 0f, 46f, scene.solid(if (scene.isInkDark) scene.ground else scene.fill))
         withRotation(angle * DEGREES) {
+            // It tells when to come back
+            if (isComingBack) scale(-1f, 1f)
             val arrow = if (scene.isInkDark) scene.ink else scene.onFill
             drawArc(-27f, -27f, 27f, 27f, -60f, 285f, false, scene.line(arrow, 7f))
             // Its head, at the end of the arc
@@ -199,6 +227,10 @@ class SpinPhone : SensorLevel(Sensor.TYPE_GYROSCOPE) {
 
     private companion object {
         const val NANOSECONDS = 1e9
+
+        /** What is enough of a turn in the HARDCORE mode, and how much further it may go: a hand does not stop at once. */
+        const val A_TURN = PI * 1.75
+        const val TOO_FAR = PI * 0.4
         const val DEGREES = 180 / PI.toFloat()
 
         /** The record turns as its arrow did: once in four seconds. */

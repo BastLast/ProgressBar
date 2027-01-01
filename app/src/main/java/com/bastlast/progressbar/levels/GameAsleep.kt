@@ -24,6 +24,8 @@ import kotlin.math.sin
 /**
  * Let the game sleep: the bar only fills while nobody is looking at it. It is the quilt of someone in bed, who nods
  * off but keeps an eye on the player. Turning the lamp off is not enough: the screen is still lit.
+ *
+ * HARDCORE: ten seconds of sleep, no more and no less: the clock on the wall shows how long that is.
  */
 class GameAsleep : Level() {
     override val whenLeft = WhenLeft.WAITS
@@ -48,6 +50,9 @@ class GameAsleep : Level() {
     /** Where it looks, from -1 to 1 both ways. */
     private val gaze = PointF()
     private var finger: PointF? = null
+
+    override val fuse = 60
+    private val crayon by lazy { Crayon(scene) }
 
     private val table get() = -scene.reach + 44
     private val head get() = -scene.reach + 190
@@ -78,7 +83,14 @@ class GameAsleep : Level() {
             asleep = 1f
             watching = 0f
             other = 0f
-            filled = ((SystemClock.elapsedRealtime() - leftAt) * FULL / NAP_MS).coerceIn(0, FULL.toLong()).toInt()
+            val nap = SystemClock.elapsedRealtime() - leftAt
+            leftAt = 0
+            if (isHard) {
+                // Told once its screen is there again
+                after(200) { if (nap in SHORTEST_MS..LONGEST_MS) filled = FULL else fall() }
+            } else {
+                filled = (nap * FULL / NAP_MS).coerceIn(0, FULL.toLong()).toInt()
+            }
         }
     }
 
@@ -121,6 +133,10 @@ class GameAsleep : Level() {
         sleeper()
         quilt()
         snore()
+        if (isHard) crayon.run {
+            canvas = this@paint
+            tenSeconds(scene.reach * 0.52f, 8f)
+        }
     }
 
     private fun Canvas.lamp() = withTranslation(table, 0f) {
@@ -268,6 +284,9 @@ class GameAsleep : Level() {
 
     private companion object {
         const val LEFT_AT = "leftAt"
+        /** What a nap of ten seconds may last in the HARDCORE mode, counted in one's head. */
+        const val SHORTEST_MS = 8_000L
+        const val LONGEST_MS = 12_000L
         const val NAP_MS = 5_000L
 
         /** From the place of a bar, down to the middle of the quilt, the head, the lamp and the floor. */

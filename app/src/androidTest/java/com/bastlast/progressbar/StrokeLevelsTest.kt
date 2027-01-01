@@ -8,11 +8,13 @@ import android.view.View
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.levels.GreasyPattern
 import com.bastlast.progressbar.levels.PiggyBank
+import com.bastlast.progressbar.levels.ZeroBasket
 import com.bastlast.progressbar.levels.id
 import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.sin
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -107,6 +109,9 @@ class StrokeLevelsTest : LevelPlayer() {
         }
         send(MotionEvent.ACTION_UP, down, down + 101, place(101))
         rest(1_800)
+        // On a busy machine it is still in the air
+        waitUntil { onScreen { !(this as ZeroBasket).isFlying } }
+        rest(300)
     }
 
     /** Soft, hard, too flat or in a lob, as hands throw: towards the zero, it goes in. */
@@ -128,7 +133,7 @@ class StrokeLevelsTest : LevelPlayer() {
 
     private fun Activity.breakThePig() {
         // A busy machine loses a blow now and then
-        repeat(30) {
+        repeat(40) {
             if (onScreen { (this as PiggyBank).coinsOnTheFloor.isEmpty() }) {
                 press(on(0f, 120f))
                 rest(120)
@@ -154,7 +159,7 @@ class StrokeLevelsTest : LevelPlayer() {
     }
 
     @Test fun piggyBank_crackedOnly() = mistake(86) {
-        repeat(19) { press(on(0f, 120f)) }
+        repeat(27) { press(on(0f, 120f)) }
         repeat(6) { press(on(-300f, 150f)) }
     }
 
@@ -194,15 +199,37 @@ class StrokeLevelsTest : LevelPlayer() {
         assertEquals(once.toFloat(), filled().toFloat(), 2f)
     }
 
-    @Test fun drawBar() = play(51) { glide(12 - reach to 0f, 0f to 40f, reach - 12 to 5f, during = 400) }
+    @Test fun drawBar() = play(51) {
+        glide(12 - reach to 0f, 0f to 40f, reach - 12 to 5f, during = 400)
+        rest(300)
+        assertFalse("never in one stroke", hasWon(51))
+        assertEquals(59f, filled().toFloat(), 4f)
+        glide(reach - 12 to 0f, 0f to 20f, during = 400)
+    }
 
-    @Test fun drawBar_fromTheOtherEnd() = play(51) { glide(reach - 12 to 0f, 12 - reach to 0f, during = 400) }
+    @Test fun drawBar_fromTheOtherEnd() = play(51) {
+        glide(reach - 12 to 0f, 12 - reach to 0f, during = 400)
+        glide(12 - reach to 0f, 0f to 0f, during = 400)
+    }
 
-    @Test fun drawBar_liftingTheFinger() = mistake(51) {
+    @Test fun drawBar_alwaysFromTheSameEnd() = mistake(51, highest = 62) {
         press(on(12 - reach, 0f))
         press(on(reach - 12, 0f))
-        glide(12 - reach to 0f, reach * 0.8f to 0f, during = 400)
-        glide(reach * 0.8f to 0f, reach - 12 to 0f, during = 100)
+        repeat(3) { glide(12 - reach to 0f, reach - 12 to 0f, during = 400) }
+        // From where it stopped, or from the middle, it is dry
+        glide(reach * 0.15f to 0f, reach - 12 to 0f, during = 200)
+        glide(0f to 0f, reach - 12 to 0f, during = 200)
+    }
+
+    @Test fun drawBar_aDoodleGoesNowhere() = mistake(51, highest = 75) {
+        for (side in listOf(-1, 1)) glide(*Array(16) { side * (reach - 12 - it * 12) to if (it % 2 == 0) 0f else 60f }, during = 60)
+    }
+
+    @Test fun drawBar_theEraser() = mistake(51) {
+        glide(12 - reach to 0f, 0f to 0f, during = 300)
+        assertTrue("${filled()}", filled() > 30)
+        press(on(236f, 180f))
+        live(700)
     }
 
     /** Two fingers, this far from the middle at the start and at the end. */

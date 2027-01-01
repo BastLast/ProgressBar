@@ -19,4 +19,8 @@
     <string name="same_author">From the same maker</string>
     <string name="crownicles">Crownicles, a medieval adventure game</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
+
+    <!-- Where players meet; the same for all languages -->
+    <string name="discord" translatable="false">Discord</string>
+    <string name="discord_url" translatable="false">https://discord.gg/UTjWH8NRvH</string>
 </resources>

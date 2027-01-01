@@ -25,6 +25,7 @@ import kotlin.math.sin
  */
 class CopyPaste : Level(R.layout.copy_paste) {
     override val whenLeft = WhenLeft.BURNS
+    override val fuse = 75
 
     private val scene: Scene by lazy { Scene(this, R.string.scene31, behind = true, step = ::step, draw = { paint() }, touch = ::touch) }
 

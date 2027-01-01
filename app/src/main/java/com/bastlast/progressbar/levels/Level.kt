@@ -696,7 +696,8 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
 
     private fun burn() {
         val now = SystemClock.uptimeMillis()
-        val passed = (now - tickedAt).toFloat()
+        // A phone that lags draws more slowly than time goes: the fuse waits for the drawing, as on the iPhone
+        val passed = (now - tickedAt).toFloat().coerceAtMost(LONGEST_FRAME_MS)
         tickedAt = now
         if (!asking) {
             lived += passed
@@ -868,6 +869,9 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         private const val HELP_IN_RUN_MS = 15_000L
         private const val CLOCK_MS = 100L
         private const val SECOND_MS = 1_000L
+
+        /** As in Scene: a longer one counts for no more. */
+        private const val LONGEST_FRAME_MS = 50f
         private const val CALM_MS = 3_000L
         private const val MOVED = 0.5f
         private const val OFFER_AFTER_MS = 700L

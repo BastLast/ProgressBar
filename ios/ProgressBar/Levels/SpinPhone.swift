@@ -2,6 +2,9 @@ import UIKit
 
 /// Spin the phone on the table, one full turn clockwise. It is a turntable: the bar is the arm that follows the groove,
 /// to the heart of the record. A finger may scratch the record, which plays nothing.
+///
+/// HARDCORE: one turn that way, then one turn back, for the other side of the record: its arrow says so. Going on the same
+/// way makes the needle jump, and is a fall.
 final class SpinPhone: Level {
     private struct Note { var x: CGFloat, y: CGFloat; let lean: CGFloat; var age = 0.0 }
 
@@ -38,8 +41,27 @@ final class SpinPhone: Level {
 
     override func moved(_ motion: Motion, _ dt: Double) {
         pace = CGFloat(-motion.spin)
+        if isHard { turnBack(-motion.spin * dt); return }
         turned = max(0, turned - motion.spin * dt)
         filled = turned / (2 * .pi) * 100
+    }
+
+    /// What is enough of a turn in the HARDCORE mode, and how much further it may go: a hand does not stop at once.
+    private static let aTurn = Double.pi * 1.75, tooFar = Double.pi * 0.4
+    /// Whether it has made its turn, and has to come back.
+    private(set) var isComingBack = false
+    override var fuse: Double { 40 }
+
+    private func turnBack(_ moved: Double) {
+        turned = isComingBack ? turned - moved : max(0, turned + moved)
+        if isComingBack && turned < -SpinPhone.tooFar { fall(); return }
+        filled = (isComingBack ? 50 : 0) + turned.clamped(0, SpinPhone.aTurn) / SpinPhone.aTurn * 50
+        if !isComingBack && turned >= SpinPhone.aTurn {
+            isComingBack = true
+            turned = 0
+            bump = 1
+            tap(.heavy)
+        }
     }
 
     private func seen(_ p: CGPoint) -> CGPoint { CGPoint(x: p.x - W / 2 - middle, y: p.y - barY - SpinPhone.middleY) }
@@ -77,7 +99,8 @@ final class SpinPhone: Level {
         life += dt
         speed = grip != nil ? 0 : speed.towards(SpinPhone.turn + 1.6 * pace + (isWon ? 14 : 0), 5, dt)
         angle += speed * CGFloat(dt)
-        record.transform = CGAffineTransform(rotationAngle: angle)
+        // Its arrow tells when to come back
+        record.transform = CGAffineTransform(rotationAngle: angle).scaledBy(x: isComingBack ? -1 : 1, y: 1)
         way = way.towards(CGFloat(filled) / 100, 12, dt)
         bump = bump.towards(0, 6, dt)
         nextNote -= CGFloat(dt) * (isWon ? 6 : max(0, pace) * 0.9)

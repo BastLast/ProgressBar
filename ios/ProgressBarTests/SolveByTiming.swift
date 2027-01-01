@@ -48,7 +48,7 @@ extension SolveTests {
             press("key")
             XCTAssertFalse(isWon)
             wait(1.5)
-            while level.reached < 97 { wait(1.0 / 60) }
+            while level.reached < 97 && !level.isFallen { wait(1.0 / 60) }
             press("key")
             wait(1)
         default: return false

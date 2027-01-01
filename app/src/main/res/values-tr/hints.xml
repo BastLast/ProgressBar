@@ -203,8 +203,8 @@
         <item>Kum saati bitince ne yaparsın?</item>
     </string-array>
     <string-array name="hints_51">
-        <item>Çubuk nereye gitti?</item>
-        <item>İki nokta sadece bir çizgi bekliyor.</item>
+        <item>Kalem boş. Ama tahtada mürekkep var.</item>
+        <item>Hiçbir zaman sonuna kadar gidemiyor. Ama çizilen kalıyor.</item>
     </string-array>
     <string-array name="hints_52">
         <item>Kod gözünün önünde. Her bölümde vardı.</item>
@@ -223,8 +223,8 @@
         <item>Haritada daha geniş bir alan görmek ister gibi.</item>
     </string-array>
     <string-array name="hints_56">
-        <item>Sakinleşmesini bekle.</item>
-        <item>Patladığı sürece ateşte tut.</item>
+        <item>Ateş çok kısık. Tek gereken bir el atmak.</item>
+        <item>Patladığı sürece ateşte tut. Daha fazla değil.</item>
     </string-array>
     <string-array name="hints_57">
         <item>Aceleye getirilmeyi sevmez.</item>

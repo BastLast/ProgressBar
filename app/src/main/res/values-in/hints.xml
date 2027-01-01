@@ -203,8 +203,8 @@
         <item>Kalau jam pasir sudah habis, biasanya diapakan?</item>
     </string-array>
     <string-array name="hints_51">
-        <item>Ke mana barnya?</item>
-        <item>Kedua titik itu tinggal menunggu sebuah garis.</item>
+        <item>Spidolnya kosong. Tapi ada tinta di papan.</item>
+        <item>Ia tak pernah sampai ke ujung. Tapi yang sudah digambar tetap ada.</item>
     </string-array>
     <string-array name="hints_52">
         <item>Kodenya ada di depan matamu. Di setiap level selalu ada.</item>
@@ -223,8 +223,8 @@
         <item>Seperti di peta, saat ingin melihat lebih luas.</item>
     </string-array>
     <string-array name="hints_56">
-        <item>Tunggu sampai tenang.</item>
-        <item>Biarkan di atas api selama masih meletup.</item>
+        <item>Apinya kecil sekali. Ia cuma butuh uluran tangan.</item>
+        <item>Biarkan di atas api selama masih meletup. Jangan lebih lama.</item>
     </string-array>
     <string-array name="hints_57">
         <item>Ia tidak suka diburu-buru.</item>

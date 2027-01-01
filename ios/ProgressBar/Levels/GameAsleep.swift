@@ -2,9 +2,15 @@ import UIKit
 
 /// Let the game sleep: the bar only fills while nobody is looking at it. It is the quilt of someone in bed, who nods
 /// off but keeps an eye on the player. Turning the lamp off is not enough: the screen is still lit.
+///
+/// HARDCORE: ten seconds of sleep, no more and no less: the clock on the wall shows how long that is.
 final class GameAsleep: Level {
     override var whenLeft: WhenLeft { .waits }
     private static let nap = 5.0
+    /// What a nap of ten seconds may last in the HARDCORE mode, counted in one's head.
+    private static let tenOrSo = 8.0...12.0
+    private var timer: Picture?
+    override var fuse: Double { 60 }
     /// From the place of a bar, down to the middle of the quilt, the head, the lamp and the floor.
     private static let quilt: CGFloat = 128, head: CGFloat = 72, lamp: CGFloat = 84, floor: CGFloat = 200
     private static let nodding = 6.5, startled = 1.1, believing = 2.2
@@ -33,6 +39,7 @@ final class GameAsleep: Level {
         _ = Picture(self, CGRect(x: 110 - reach, y: 10, width: barWidth - 110, height: 200)) { [unowned self] in self.bed($0) }
         sleeper = Picture(self, CGRect(x: head - 66, y: -40, width: 220, height: 180)) { [unowned self] in self.sleeper($0); self.snore($0) }
         bedding = Picture(self, CGRect(x: start - 20, y: 56, width: end - start + 44, height: 116)) { [unowned self] in self.quilt($0) }
+        if isHard { timer = Picture(self, CGRect(x: reach * 0.52 - 46, y: -42, width: 92, height: 98)) { [unowned self] in Crayon(on: $0, time: CGFloat(self.life)).tenSeconds(self.reach * 0.52, 8) } }
         // The phone may have closed the game while it was asleep
         if let since = progress.asleepSince { after(0.4) { [unowned self] in self.woke(after: Date().timeIntervalSince(since)) } }
     }
@@ -45,7 +52,11 @@ final class GameAsleep: Level {
         asleep = 1
         watching = 0
         other = 0
-        filled = nap / GameAsleep.nap * 100
+        if isHard {
+            if GameAsleep.tenOrSo.contains(nap) { filled = 100 } else { fall() }
+        } else {
+            filled = nap / GameAsleep.nap * 100
+        }
         bedding.redraw()
         sleeper.redraw()
     }
@@ -94,6 +105,7 @@ final class GameAsleep: Level {
         if abs(light - before) > 0.001 { lampPicture.redraw() }
         sleeper.redraw()
         bedding.redraw()
+        timer?.redraw()
     }
 
     private var breath: CGFloat { CGFloat(sin(life * 2 * .pi / 3.6)) }

@@ -203,8 +203,8 @@
         <item>沙漏漏完了，该拿它怎么办？</item>
     </string-array>
     <string-array name="hints_51">
-        <item>进度条去哪儿了？</item>
-        <item>那两个点，就差一条线了。</item>
+        <item>笔是空的。可是白板上有墨水。</item>
+        <item>它总是画不到头。但画好的会留下。</item>
     </string-array>
     <string-array name="hints_52">
         <item>密码就在你眼前。每一关里都有。</item>
@@ -223,8 +223,8 @@
         <item>就像看地图时，想看得更广一点。</item>
     </string-array>
     <string-array name="hints_56">
-        <item>等它平静下来。</item>
-        <item>只要还在爆，就别离火。</item>
+        <item>火太小了，就差有人搭把手。</item>
+        <item>只要还在爆，就别离火。但也别再久了。</item>
     </string-array>
     <string-array name="hints_57">
         <item>它不喜欢被催。</item>
