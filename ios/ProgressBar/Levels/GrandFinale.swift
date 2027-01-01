@@ -1,6 +1,9 @@
 import UIKit
 
-/// The whole game in one bar: ten gestures learnt long ago, then the bar is the player's to pour over the screen.
+/// The whole game in one bar: ten gestures learnt long ago, then the bar is the player's to pour over the screen. Each is
+/// shown as the level it was learnt in, in small.
+///
+/// HARDCORE: ten memories of that mode, by its rules: see `HardFinale`. One fuse for all.
 final class GrandFinale: Level {
     enum Move: Int, CaseIterable { case press, swipe, hold, number, stretch, volume, stand, nothing, leak, pour }
 
@@ -10,10 +13,15 @@ final class GrandFinale: Level {
     private var cuts: [UIView] = []
     private var button: Key?
     private var from: CGPoint?, finger: CGPoint?
-    private var calm = 0.0, held = 0.0, drip = 0.0
+    private var calm = 0.0, held = 0.0
     private var standing: Standing?
     private var isStanding = false
     private let flood = UIView()
+    override var fuse: Double { 110 }
+    /// What is asked for, in the HARDCORE mode, and its picture, or that of the level remembered.
+    private(set) lazy var memories = HardFinale(fall: { [unowned self] in self.fall() }, tap: { [unowned self] in self.tap() })
+    private var picture: Picture!
+    private var age: CGFloat = 0, rolled: CGFloat = 0, spread: CGFloat = 0
 
     override var usesMotion: Bool { true }
     override var patience: Double { since + super.patience }
@@ -38,6 +46,8 @@ final class GrandFinale: Level {
         flood.isHidden = true
         flood.isUserInteractionEnabled = false
         addSubview(flood)
+        picture = Picture(self, CGRect(x: -W / 2, y: -26, width: W, height: H - barY + 26), behind: false) { [unowned self] in self.paint(Crayon(on: $0, time: self.age)) }
+        if isHard { return }
         addGestureRecognizer(UIPinchGestureRecognizer(target: self, action: #selector(pinched)))
         game.sensors.onVolume = { [weak self] _, _ in if self?.move == .volume { self?.remembered() } }
         game.sensors.watchVolume(true)
@@ -46,11 +56,12 @@ final class GrandFinale: Level {
 
     override func closed() {
         super.closed()
+        if isHard { return }
         game.sensors.onVolume = nil
         game.sensors.watchVolume(false)
     }
 
-    override func woke(after nap: TimeInterval) { game.sensors.watchVolume(true) }
+    override func woke(after nap: TimeInterval) { if !isHard { game.sensors.watchVolume(true) } }
 
     // MARK: One memory after the other
 
@@ -64,23 +75,17 @@ final class GrandFinale: Level {
     private func show() {
         since = time
         (calm, held) = (0, 0)
+        (rolled, spread) = (0, 0)
         let low = below + 6
         switch move {
         case .press: button = prop(key("+", "key") { [unowned self] in self.remembered() }, W / 2, low)
-        case .swipe: _ = prop(symbol("arrow.right", 54, paint.fill), W / 2, low)
-        case .hold: button = prop(key("+", "key") {}, W / 2, low)
-        case .number, .nothing: break
-        case .stretch: _ = prop(symbol("arrow.left.and.right", 54, paint.fill), W / 2, low)
-        case .volume where game.sensors.hasMotion: _ = prop(symbol("music.note", 54, paint.fill), W / 2, low)
-        case .stand where game.sensors.hasMotion: _ = prop(symbol("iphone.landscape", 60, paint.fill), W / 2, low)
+        case .hold: button = prop(key("+", "key") {}, W / 2, barY + HardFinale.y)
         // Without its sensor, a memory is a mere button
-        case .volume, .stand: button = prop(key("+", "key") { [unowned self] in self.remembered() }, W / 2, low)
+        case .volume where !game.sensors.hasMotion, .stand where !game.sensors.hasMotion: button = prop(key("+", "key") { [unowned self] in self.remembered() }, W / 2, low)
+        case .swipe, .number, .stretch, .volume, .stand, .nothing: break
         case .leak:
+            // Where it is, for who looks for it
             let hole = UIView().sized(26, 26)
-            hole.backgroundColor = paint.ground
-            hole.layer.borderColor = paint.ink.cgColor
-            hole.layer.borderWidth = 3
-            hole.layer.cornerRadius = 13
             hole.isUserInteractionEnabled = false
             _ = prop(hole, leak.x, leak.y).named("hole")
         case .pour:
@@ -92,6 +97,31 @@ final class GrandFinale: Level {
     }
 
     private var leak: CGPoint { CGPoint(x: barLeft + barWidth * 0.8, y: barY) }
+
+    /// The level it comes from, in small.
+    private func paint(_ crayon: Crayon) {
+        if isHard { memories.paint(crayon); return }
+        let y = HardFinale.y, t = CGFloat(time - since), beat = max(0, sin(age * 5)) * (0.3 + 0.7 * ((t - 3) / 4).clamped(0, 1))
+        switch move {
+        case .swipe: crayon.smallLane(0, y, -1, rolled + (rolled > 0 ? 0 : beat * 0.08), 0)
+        case .hold: crayon.coldButton(0, y, min(1, CGFloat(held) / 1.2), button?.isHighlighted == true ? 1 : 0)
+        case .stretch:
+            let half = 34 + 100 * spread + beat * 10
+            crayon.smallAccordion(0, y, half)
+            for side in [-1, 1] as [CGFloat] { chevron(crayon, side * (half + 66 + beat * 6), y, side > 0 ? 0 : 180) }
+        case .volume where game.sensors.hasMotion:
+            crayon.smallRadio(0, y, 0.3 + beat * 0.4, 0)
+            chevron(crayon, 150, y - 6 - beat * 10, -90)
+        case .stand where game.sensors.hasMotion: crayon.smallRocket(0, y, (1 - cos(t * 2.4)) / 2)
+        case .nothing: crayon.plainKey(0, y, "+", crayon.fill.faded(0.6), 1)
+        case .leak: crayon.smallLeak(leak.x - W / 2, 176, held > 0 ? 1 : 0, CGFloat(held) / 0.9)
+        case .press, .number, .volume, .stand, .pour: break
+        }
+    }
+
+    private func chevron(_ crayon: Crayon, _ x: CGFloat, _ y: CGFloat, _ turn: CGFloat) {
+        crayon.at(x, y, turn: turn) { crayon.trace(crayon.through(-5, -11, 6, 0, -5, 11, isClosed: false), paint.ink, 5) }
+    }
 
     private func remembered() {
         guard let next = Move(rawValue: move.rawValue + 1) else { return }
@@ -107,12 +137,17 @@ final class GrandFinale: Level {
     }
 
     override func tick(_ dt: Double) {
+        age += CGFloat(dt)
+        picture.redraw()
+        if isHard { climb(dt); return }
         // The longer one hesitates, the plainer the drawing
         let t = time - since, size = CGFloat(1 + min(1, t / 8))
         let wave = CGFloat(sin(t * 5)), base = Double(move.rawValue) * 10
         switch move {
         case .press, .pour: break
-        case .swipe: props.first?.transform = .init(translationX: wave * 14 * size, y: 0)
+        case .swipe:
+            if rolled > 0 { rolled = min(1, rolled + CGFloat(dt) / 0.25) }
+            if rolled == 1 { remembered() }
         case .hold:
             if button?.isHighlighted == true {
                 held += dt
@@ -125,11 +160,8 @@ final class GrandFinale: Level {
                 props.first?.transform = .init(scaleX: 1 - (1 + wave) * 0.03 * size, y: 1 - (1 + wave) * 0.03 * size)
             }
         case .number: number.transform = .init(scaleX: 1 + (1 + wave) * 0.05 * size, y: 1 + (1 + wave) * 0.05 * size)
-        case .stretch: props.first?.transform = .init(scaleX: 1 + (1 + wave) * 0.15 * size, y: 1)
-        case .volume: props.first?.transform = .init(translationX: 0, y: wave * 7 * size)
-        case .stand:
-            if game.sensors.hasMotion { props.first?.transform = .init(rotationAngle: (1 + wave) * .pi / 4) }
-            if isStanding { remembered() }
+        case .stretch, .volume: break
+        case .stand: if isStanding { remembered() }
         case .nothing:
             // Only the bar moves, by itself, as long as it is left alone
             calm += dt
@@ -138,24 +170,30 @@ final class GrandFinale: Level {
         case .leak:
             let isOn = finger.map { $0.distance(to: leak) < 48 } ?? false
             held = isOn ? held + dt : 0
-            props.first?.transform = .init(scaleX: 1 + CGFloat(held) * 0.7, y: 1 + CGFloat(held) * 0.7)
-            drip += dt
-            if !isOn && drip > 0.22 { drip = 0; drop() }
             if held > 0.9 { remembered() }
         }
     }
 
-    private func drop() {
-        let drop = UIView().sized(9, 9)
-        drop.backgroundColor = paint.fill
-        drop.layer.cornerRadius = 4.5
-        drop.isUserInteractionEnabled = false
-        add(drop, leak.x, leak.y + 16)
-        UIView.animate(withDuration: 0.7, delay: 0, options: .curveEaseIn, animations: { drop.center.y = self.H + 20 }, completion: { _ in drop.removeFromSuperview() })
+    /// In the HARDCORE mode, which has no clue and no sensor.
+    private func climb(_ dt: Double) {
+        guard memories.step(CGFloat(dt)) else {
+            if memories.memory != .pull { bar.set(Double(memories.index) * 10 + Double(min(1, memories.done)) * 10); return }
+            let up = barY - 8 - whole.minY, low = whole.maxY - barY - 8
+            flood.frame = CGRect(x: bar.frame.minX, y: barY - 8 - up * memories.sides[0], width: barWidth, height: 16 + up * memories.sides[0] + low * memories.sides[1])
+            return
+        }
+        if memories.memory == .pull && memories.done >= 0.999 { filled = 100; return }
+        filled = Double(memories.index) * 10
+        guard memories.memory == .pull else { return }
+        cuts.forEach { $0.isHidden = true }
+        bar.set(100)
+        clipsToBounds = false
+        flood.isHidden = false
+        bringSubviewToFront(flood)
     }
 
     override func moved(_ motion: Motion, _ dt: Double) {
-        guard move == .stand else { standing = nil; return }
+        guard move == .stand, !isHard else { standing = nil; return }
         let standing = standing ?? Standing(motion)
         self.standing = standing
         isStanding = standing.share(motion) > 0.9
@@ -164,18 +202,22 @@ final class GrandFinale: Level {
     // MARK: Fingers
 
     override func touched(_ p: CGPoint) {
-        guard move == .nothing else { return }
+        guard move == .nothing, !isHard else { return }
         if calm > 0.3 { shake() }
         calm = 0
     }
 
+    private func seen(_ p: CGPoint) -> CGPoint { CGPoint(x: p.x - W / 2, y: p.y - barY) }
+
     override func down(_ p: CGPoint) {
+        if isHard { memories.down(seen(p)); return }
         (from, finger) = (p, p)
         guard move == .number else { return }
         if number.frame.insetBy(dx: -30, dy: -24).contains(p) { remembered() } else { number.hop() }
     }
 
     override func move(_ p: CGPoint) {
+        if isHard { memories.move(seen(p)); return }
         finger = p
         guard move == .pour, let from else { return }
         let far = whole.insetBy(dx: -10, dy: -10), share = min(1, abs(p.y - from.y) / 170)
@@ -186,15 +228,20 @@ final class GrandFinale: Level {
     }
 
     override func up(_ p: CGPoint) {
+        if isHard { memories.up(seen(p)); return }
         defer { from = nil; finger = nil }
         guard let from else { return }
-        if move == .swipe, p.x - from.x > 40, abs(p.y - from.y) < p.x - from.x { remembered() }
+        if move == .swipe, p.x - from.x > 40, abs(p.y - from.y) < p.x - from.x { rolled = max(rolled, 0.01) }
         if move == .pour { UIView.animate(withDuration: 0.2) { self.flood.frame = self.bar.frame } }
     }
 
     @objc private func pinched(_ pinch: UIPinchGestureRecognizer) { if question == nil { stretched(pinch.scale) } }
 
-    func stretched(_ scale: CGFloat) { if move == .stretch && scale > 1.5 { remembered() } }
+    func stretched(_ scale: CGFloat) {
+        guard move == .stretch && !isHard else { return }
+        spread = ((scale - 1) / 0.5).clamped(0, 1)
+        if scale > 1.5 { remembered() }
+    }
 
     // MARK: The end of the game
 

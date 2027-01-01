@@ -20,7 +20,7 @@ class NinetyNine : Level() {
     override val whenLeft = WhenLeft.BURNS
 
     private val scene: Scene by lazy { Scene(this, R.string.scene99, step = ::step, draw = { paint() }, touch = ::touch) }
-    private val kept by lazy { keptIn(hard("level99", "level99.hard")) }
+    private val kept by lazy { keptIn("level99") }
     private val percent = NumberFormat.getPercentInstance()
 
     /** Whether the player saw it stuck, then came back. */

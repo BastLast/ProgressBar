@@ -52,6 +52,39 @@ extension SolveTests {
                     self.react()
                 }
             },
+            // The ten memories, each by its own rules
+            100: {
+                let m = (self.level as! GrandFinale).memories, y = HardFinale.y
+                func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { self.at(self.level.W / 2 + x, self.level.barY + y) }
+                func toss(_ way: CGFloat) { if !self.isOver { self.drag([p(-way * 60, 150), p(way * 60, 150)], in: 0.12) } }
+                self.wait(1.5)
+                var clock = 0
+                while !self.isOver && clock < 4_000 {
+                    clock += 1
+                    let before = m.memory
+                    switch before {
+                    case .signs: self.waitFor { m.isPlus }; self.tapHard(p(0, y)); self.wait(0.1)
+                    case .numbers: self.react(); self.tapHard(p(CGFloat(m.place - 1) * 190, y)); self.wait(0.3)
+                    case .lane: self.react(); toss(-m.side); self.wait(0.8)
+                    case .snow:
+                        self.react()
+                        let start = self.near(p(0, y))
+                        self.level.touched(start); self.level.down(start)
+                        while m.memory == .snow && !self.isOver { self.level.move(self.near(p(m.x, y))); self.wait(0.15) }
+                        self.level.up(start)
+                    case .tennis:
+                        if m.way == 1 { toss(1) } else { self.waitFor(3) { m.way > 0.5 || m.memory != .tennis }; self.wait(max(0, (0.8 - Double(m.way)) * 1.3)); if m.memory == .tennis { toss(-m.side) } }
+                        self.wait(0.05)
+                    case .ledges: self.react(); let b = m.button; self.tapHard(p(b.x, b.y)); self.wait(0.3)
+                    case .bell: self.waitFor { m.second > 7.6 }; self.tapHard(p(HardFinale.key, y)); self.wait(0.1)
+                    case .hands: self.wait(0.2)
+                    case .lace: for side in [1, -1] as [CGFloat] where !self.isOver { self.react(); self.dragHard([p(side * 128, y + 44), p(side * 200, y + 50)]); self.wait(0.3) }
+                    case .pull: for side in [-1, 1] as [CGFloat] where !self.isOver { self.dragHard([p(0, 0), p(0, side * 125)], in: 0.4); self.react() }
+                    }
+                    if m.memory != before { self.wait(0.3) }
+                }
+                self.wait(0.5)
+            },
             // Left twice
             99: {
                 for _ in 0..<2 {
