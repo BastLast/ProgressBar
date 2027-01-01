@@ -21,6 +21,8 @@ import kotlin.math.sqrt
 
 /** What fills the bar is in a piggy bank: turn the phone upside down, then tap or shake it, for the coins to fall out. */
 class PiggyBank : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
+    override val isStepFelt = false
+
     private val scene: Scene by lazy { Scene(this, R.string.scene86, step = ::step, draw = { paint() }, touch = ::touch) }
 
     private val gravity = FloatArray(3)

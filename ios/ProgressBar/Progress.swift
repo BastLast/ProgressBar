@@ -116,6 +116,11 @@ final class Progress {
 
     func asked(_ id: Int) { store.set(true, forKey: "asked.\(id)") }
 
+    /// How many clues of a level were read, over all the visits.
+    func cluesRead(_ id: Int) -> Int { store.integer(forKey: "clues.\(id)") }
+
+    func read(_ rank: Int, of id: Int) { store.set(max(rank, cluesRead(id)), forKey: "clues.\(id)") }
+
     // MARK: Settings
 
     var look: Look {

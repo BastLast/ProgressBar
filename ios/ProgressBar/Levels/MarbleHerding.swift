@@ -14,6 +14,8 @@ final class MarbleHerding: Level {
     /// The balls still out.
     var strays: [CGPoint] { balls.filter { !$0.isIn }.map(\.at) }
 
+    override var clueFloor: CGFloat { top - 8 }
+
     override func build() {
         number.font = Fonts.heavy(66)
         number.fit().at(W / 2, 48)

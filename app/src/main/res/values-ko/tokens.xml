@@ -2,21 +2,23 @@
 <!-- Passing over a level, and starting over -->
 <resources>
     <string name="more_help">힌트 하나 더 ›</string>
-    <string name="skip_for_a_token">토큰 하나로 이 레벨을 건너뛸까요?\n남은 토큰: %1$d</string>
+    <string name="skip_for_a_token">토큰 하나로 이 레벨을 건너뛸까요?\n나중에 깨면 토큰을 돌려받아요.\n남은 토큰: %1$d</string>
     <string name="skip_for_free">이 레벨을 건너뛸까요? 이번엔 공짜예요.</string>
     <string name="skip_yes">건너뛰기</string>
     <string name="keep_searching">더 찾아볼게요</string>
     <string name="no_token">토큰이 없어요! 건너뛴 레벨을 깨면 토큰을 돌려받아요.</string>
+    <string name="go_to_level">레벨 %1$d ›</string>
     <string name="stuck">혹시 막혔나요?</string>
-    <string name="tokens">토큰: %1$d</string>
+    <string name="tokens">토큰: %1$d. 하나로 레벨 하나를 건너뛰고, 그 레벨을 깨면 돌려받아요.</string>
     <string name="code">코드가 있나요?</string>
     <string name="code_good">토큰 하나 추가!</string>
     <string name="code_used">이미 사용했어요</string>
+    <string name="code_wrong">쓸 수 없는 코드예요</string>
     <string name="start_over_title">전부 뒤섞었어요</string>
     <string name="start_over">새 레벨이 가득하고, 예전 레벨도 많이 바뀌어서 지금까지의 진행이 의미가 없어졌어요. 모두 처음부터 다시 시작해요!\n\n미안한 마음에, 레벨을 건너뛸 토큰을 하나 더 드려요.</string>
     <string name="start_over_go">시작하기</string>
     <string name="hint_sure">힌트를 볼까요?</string>
-    <string name="hint_sure_again">힌트를 하나 더 볼까요?\n이건 거의 정답이에요.</string>
+    <string name="hint_sure_again">힌트를 하나 더 볼까요?\n이번엔 좀 더 알려 줘요.</string>
     <string name="hint_yes">힌트 보기</string>
     <string name="code_crownicles">오, 그거 진짜 재밌는 게임이죠!</string>
 </resources>

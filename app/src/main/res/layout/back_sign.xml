@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The way back to the menu: the bars of Android, and its own way back, are out of sight -->
+<ImageView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/back"
+    android:layout_width="56dp"
+    android:layout_height="56dp"
+    android:alpha="0.6"
+    android:contentDescription="@string/back"
+    android:elevation="3dp"
+    android:onClick="goBack"
+    android:outlineProvider="none"
+    android:scaleType="center"
+    android:src="@drawable/back_sign" />

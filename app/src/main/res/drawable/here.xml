@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Around the number of the level the player has got to -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetLeft="4dp"
+    android:insetTop="8dp"
+    android:insetRight="4dp"
+    android:insetBottom="8dp">
+
+    <shape android:shape="rectangle">
+        <stroke android:width="2dp" android:color="?attr/ink" />
+        <corners android:radius="16dp" />
+    </shape>
+</inset>

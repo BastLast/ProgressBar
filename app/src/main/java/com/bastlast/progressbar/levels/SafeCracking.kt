@@ -33,6 +33,8 @@ import kotlin.math.sin
  * turned, or the gyroscope when it lies flat. A finger does not turn the dial: the safe leans, as the phone should.
  */
 class SafeCracking : SensorLevel(Sensor.TYPE_ACCELEROMETER, Sensor.TYPE_GYROSCOPE) {
+    override val isStepFelt = false
+
     private val scene: Scene by lazy { Scene(this, R.string.scene89, step = ::step, draw = { paint() }, touch = ::touch) }
     private val vibrator by lazy { getSystemService<Vibrator>() }
 

@@ -556,7 +556,7 @@ final class SolveTests: XCTestCase {
 
     func testCluesComeOneAfterTheOther() {
         open(37)
-        wait(89)
+        wait(59)
         XCTAssertNil(level.helpSign)
         wait(2)
         XCTAssertNotNil(level.helpSign)
@@ -569,11 +569,43 @@ final class SolveTests: XCTestCase {
         press("hint_yes")
         XCTAssertTrue(has(.nudge))
         XCTAssertEqual((find("clue") as! Text).text, text("hint_37_1"))
-        (level.clues!.subviews.compactMap { $0 as? HelpSign }.first)!.onPress!()
+        (find("more") as! Link).onPress!()
         XCTAssertEqual((find("clue") as! Text).text, text("hint_37_1"))
         press("hint_yes")
         XCTAssertEqual((find("clue") as! Text).text, text("hint_37_2"))
-        XCTAssertTrue(level.clues!.subviews.compactMap { $0 as? HelpSign }.isEmpty)
+        XCTAssertEqual((find("clue_before") as! Text).text, text("hint_37_1"), "the first one stays in sight")
+        XCTAssertFalse(level.clues!.subviews.contains { $0 is Link })
+    }
+
+    /// Who leaves a level and comes back does not wait for its clues all over again, and finds those already read where they were.
+    func testTheCluesAreThereForWhoComesBack() {
+        open(37)
+        wait(40)
+        level.closed()
+        game.play(37)
+        wait(10)
+        XCTAssertNil(level.helpSign)
+        wait(15)
+        press("help")
+        press("hint_yes")
+        game.play(37)
+        wait(1)
+        XCTAssertNil(level.question)
+        XCTAssertEqual((find("clue") as! Text).text, text("hint_37_1"))
+        (find("more") as! Link).onPress!()
+        XCTAssertNotNil(level.question, "the second one was not read yet")
+    }
+
+    /// Nothing that helps lies on the bar, whether one clue is shown or both.
+    func testTheCluesStayAboveTheBar() {
+        for id in Levels.order where ![84, 100, 75].contains(id) {
+            open(id)
+            level.offerHelp()
+            for _ in 1...2 {
+                level.help()
+                XCTAssertLessThan(level.clues!.frame.maxY, level.clueFloor + 10, "\(id)")
+            }
+        }
     }
 
     func testSkippingAsksFirst() {
@@ -590,6 +622,22 @@ final class SolveTests: XCTestCase {
         press("leave")
         XCTAssertEqual(game.progress.tokens, 0)
         XCTAssertEqual(level.id, 2)
+    }
+
+    /// Without a token, the game leads to the level that holds it, and tells when it comes back.
+    func testTheWayToTheTokenLent() {
+        open(1)
+        game.progress.skip(1)
+        game.play(2)
+        wait(91)
+        press("help")
+        press("hint_yes")
+        press("skip")
+        press("go_to_level")
+        XCTAssertEqual(level.id, 1)
+        for _ in 0..<5 { press("key") }
+        XCTAssertTrue(isWon)
+        XCTAssertEqual(game.progress.tokens, 1)
     }
 
     /// The button on the icon wins its level again and again, but takes nobody there once it is won.
@@ -615,6 +663,16 @@ final class SolveTests: XCTestCase {
         level.slept()
         level.woke(after: 2)
         XCTAssertTrue(game.screen is Menu)
+    }
+
+    func testTheWayBackLeadsWhereTheLevelWasOpened() {
+        open(1)
+        (find("back") as! BackSign).onPress!()
+        XCTAssertTrue(game.screen is Menu)
+        game.show(LevelChoice(game))
+        game.play(1)
+        (find("back") as! BackSign).onPress!()
+        XCTAssertTrue(game.screen is LevelChoice)
     }
 
     func testTheListIsFoundWhereItWasLeft() {

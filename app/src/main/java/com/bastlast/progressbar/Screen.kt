@@ -3,6 +3,7 @@ package com.bastlast.progressbar
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.media.AudioManager
+import android.os.Build
 import android.os.Bundle
 import android.view.MotionEvent
 import android.view.View
@@ -39,6 +40,11 @@ abstract class Screen(@LayoutRes private val layout: Int) : AppCompatActivity() 
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(layout)
+        // One screen takes the place of another at once: what moves between two levels is the colour of the win
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, 0, 0)
+            overrideActivityTransition(OVERRIDE_TRANSITION_CLOSE, 0, 0)
+        }
         // The buttons of the phone turn the game up and down, even between two sounds
         volumeControlStream = AudioManager.STREAM_MUSIC
     }
@@ -99,6 +105,14 @@ abstract class Screen(@LayoutRes private val layout: Int) : AppCompatActivity() 
             recreate()
         }
         TheShop.show(this)
+    }
+
+    /** The small arrow of the corner; who came straight here finds the menu. */
+    fun goBack(@Suppress("UNUSED_PARAMETER") view: View) {
+        if (isTaskRoot) {
+            startActivity(Intent(this, MainActivity::class.java))
+        }
+        finish()
     }
 
     /** What a question is asked in, over a screen that has no place for one. */

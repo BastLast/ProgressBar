@@ -22,6 +22,8 @@ import kotlin.random.Random
  * near. Stay on each for a second.
  */
 class BlindSearch : Level() {
+    override val isStepFelt = false
+
     private class Wave(val x: Float, val y: Float, val size: Float, val life: Float, var age: Float = 0f)
 
     private val vibrator by lazy { getSystemService<Vibrator>() }

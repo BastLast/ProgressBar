@@ -22,7 +22,7 @@ final class GrandFinale: Level {
 
     /// The clue of the level the gesture comes from.
     override func hint(_ rank: Int) -> String {
-        rank == 1 ? super.hint(1) : ["hint_1_1", "hint_4_1", "hint_12_1", "hint_19_1", "hint_22_1", "hint_17_1", "hint_11_1", "hint_20_1", "hint_41_2", "hint_87_2"][move.rawValue]
+        rank == 1 ? super.hint(1) : ["hint_1_1", "hint_4_2", "hint_12_2", "hint_19_2", "hint_22_2", "hint_17_2", "hint_11_2", "hint_20_2", "hint_41_2", "hint_87_2"][move.rawValue]
     }
 
     override func build() {

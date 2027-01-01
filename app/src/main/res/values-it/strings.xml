@@ -8,7 +8,6 @@
     <string name="help">Un indizio</string>
     <string name="skip">Salta questo livello ›</string>
     <string name="play_again">Rigioca un livello</string>
-    <string name="look">Stile</string>
     <string name="look_colour">Un colore per livello</string>
     <string name="look_mono">Bianco e nero</string>
     <string name="look_full">Tutto colore</string>
@@ -20,6 +19,6 @@
     <string name="same_author">Dallo stesso autore</string>
     <string name="crownicles">Crownicles, un gioco d’avventura medievale</string>
     <string name="the_end">Bravo, tutte le barre sono piene!\nGrazie per aver giocato. Arriveranno altri livelli.</string>
-    <string name="rules">Riempi la barra per passare al livello successivo. Si riempie ogni volta in modo diverso: scopri come, con le dita o con il telefono.\n\nBloccato? Prima o poi appare un «?».</string>
+    <string name="rules">Riempi la barra per passare al livello successivo. Si riempie ogni volta in modo diverso: scopri come, con le dita o con il telefono.\n\nBloccato? Dopo un po\' appare un «?»: dà indizi e, per un gettone, permette di saltare il livello. Inizi con un gettone.</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 </resources>

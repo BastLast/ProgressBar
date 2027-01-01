@@ -6,6 +6,8 @@ import UIKit
 /// and a faint noise. Staying on one draws its bolt and fills a third of the bar. Gravity tells how far the phone is
 /// turned, or the gyroscope when it lies flat. A finger does not turn the dial: the safe leans, as the phone should.
 final class SafeCracking: Level {
+    override var isStepFelt: Bool { false }
+
     /// How much faster than the phone the dial turns.
     private static let gear = 3.0
     private(set) var lock = SafeLock()

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Under the number of a level passed over: a small empty bar, still to fill. The number is 68 dp wide and 80 high -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetLeft="19dp"
+    android:insetTop="59dp"
+    android:insetRight="19dp"
+    android:insetBottom="14dp">
+
+    <shape android:shape="rectangle">
+        <stroke android:width="1.5dp" android:color="?attr/fill" />
+        <corners android:radius="3.5dp" />
+    </shape>
+</inset>

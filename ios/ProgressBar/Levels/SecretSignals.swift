@@ -4,6 +4,8 @@ import UIKit
 /// Send back the short and long signals of the phone: three of them, then four, then five. Only the hand can
 /// tell them apart; the button blinks along on a device that cannot vibrate, or once a clue was asked for.
 final class SecretSignals: Level {
+    override var isStepFelt: Bool { false }
+
     /// Only the hand listens.
     override func loudness(of sound: Sounds.Name) -> Float { sound == .press ? 0 : 1 }
 

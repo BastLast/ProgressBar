@@ -104,10 +104,10 @@ final class Speedrun: Screen {
 final class Link: UIControl {
     var onPress: (() -> Void)?
 
-    init(_ title: String, _ paint: Paint) {
-        let words = Text(title, Fonts.medium(16), paint.ink).fit()
+    init(_ title: String, _ paint: Paint, size: CGFloat = 16, side: CGFloat = 16, height: CGFloat = 48) {
+        let words = Text(title, Fonts.medium(size), paint.ink).fit()
         super.init(frame: .zero)
-        sized(words.bounds.width + 32, 48)
+        sized(words.bounds.width + 2 * side, height)
         addSubview(words)
         words.at(bounds.midX, bounds.midY)
         isAccessibilityElement = true
@@ -122,7 +122,7 @@ final class Link: UIControl {
     @objc private func pressed() { onPress?() }
 }
 
-/// Every level, to play one again; those not reached yet stay dim.
+/// Every level, to play one again; those passed over are paler, over a bar still to fill, those not reached yet dim.
 final class LevelChoice: Screen {
     /// Where the list was left, and which level was the next one then.
     struct Place { let share: CGFloat, current: Int? }
@@ -147,7 +147,15 @@ final class LevelChoice: Screen {
             if game.progress.look == .full { tile.backgroundColor = own.ground; tile.layer.cornerRadius = 16 }
             tile.isEnabled = open
             if !open { tile.accessibilityTraits = [.button, .notEnabled] }
-            tile.alpha = open ? 1 : 0.25
+            let isPassed = open && game.progress.skipped[id] != nil && !game.progress.won.contains(id)
+            tile.alpha = isPassed ? 0.7 : open ? 1 : 0.25
+            if isPassed { tile.leaveEmpty(own.fill) }
+            // Where the player is
+            if id == current {
+                tile.layer.cornerRadius = 16
+                tile.layer.borderWidth = 2
+                tile.layer.borderColor = (game.progress.look == .full ? paint.ink : own.fill).cgColor
+            }
             tile.onPress = { [game] in game.play(id) }
             scroll.addSubview(tile)
             tile.at(W / 2 + (CGFloat(index % columns) - 4.5) * cell.width, top + (CGFloat(index / columns) + 0.5) * cell.height)
@@ -242,6 +250,18 @@ private final class Tile: UIControl {
 
     required init?(coder: NSCoder) { nil }
 
+    /// A small empty bar under the number: this one is still to be won.
+    func leaveEmpty(_ color: UIColor) {
+        let bar = UIView().sized(30, 7)
+        bar.layer.cornerRadius = 3.5
+        bar.layer.borderWidth = 1.5
+        bar.layer.borderColor = color.cgColor
+        bar.isUserInteractionEnabled = false
+        addSubview(bar)
+        bar.at(bounds.midX, bounds.midY + 22)
+        accessibilityValue = "0 %"
+    }
+
     override func layoutSubviews() { super.layoutSubviews(); label.at(bounds.midX, bounds.midY) }
     @objc private func pressed() { onPress?() }
 }
@@ -266,7 +286,7 @@ final class Settings: Screen, UITextFieldDelegate {
 
     override func opened() {
         let y = H / 2
-        title(text("look"), 36, W / 2, y - 164)
+        title(text("settings"), 36, W / 2, y - 164)
         showSwitches()
         row(Look.allCases.map(preview), gap: 16, y: y - 56)
         count = words("", 16, W / 2, y + 52)
@@ -318,7 +338,7 @@ final class Settings: Screen, UITextFieldDelegate {
 
     private func write() {
         count.set(String(format: text("tokens"), game.progress.tokens))
-        count.named("tokens").fit().at(W / 2, H / 2 + 52)
+        count.named("tokens").fit(W - 110).at(W / 2, H / 2 + 52)
     }
 
     private func preview(_ look: Look) -> UIView {
@@ -381,6 +401,8 @@ final class Settings: Screen, UITextFieldDelegate {
         field.returnKeyType = .done
         field.keyboardAppearance = .dark
         field.accessibilityLabel = text("code")
+        // A new try is no longer wrong
+        field.addTarget(self, action: #selector(typed), for: .editingChanged)
         field.accessibilityIdentifier = "field"
         // Above the keyboard, which covers more than half of the screen
         ask(text("code"), field: field, atTop: true, [
@@ -389,6 +411,8 @@ final class Settings: Screen, UITextFieldDelegate {
         ])
         field.becomeFirstResponder()
     }
+
+    @objc private func typed() { reword(text("code")) }
 
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
         check()
@@ -421,13 +445,16 @@ final class Settings: Screen, UITextFieldDelegate {
             receive(code) { [game] _ in game.show(Workshop(game)) }
             return
         }
-        switch game.progress.enter(code: field.text ?? "") {
+        let answer = game.progress.enter(code: field.text ?? "")
+        switch answer {
         case .wrong:
             field.shakeSideways()
+            reword(text("code_wrong"))
+            UIAccessibility.post(notification: .announcement, argument: text("code_wrong"))
             Sounds.shared.play(.fail)
             UINotificationFeedbackGenerator().notificationOccurred(.error)
         case .used, .right:
-            let used = field.text != nil && count.text?.contains("\(game.progress.tokens)") == true
+            let used = answer == .used
             dismissQuestion()
             write()
             if !used { Sounds.shared.play(.token) }

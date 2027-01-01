@@ -184,6 +184,16 @@ class Screen: UIView {
     // MARK: A question drawn over the screen
 
     private(set) var question: UIView?
+    private weak var questionText: Text?
+
+    /// Says something else in the question that is shown, in the same place.
+    func reword(_ words: String) {
+        guard let label = questionText else { return }
+        let middle = label.center
+        label.set(words)
+        label.fit(420).center = middle
+    }
+
 
     /// A card with a few words and keys. While it is there, nothing else on the screen reacts.
     func ask(_ words: String, field: UITextField? = nil, atTop: Bool = false, _ keys: [Key]) {
@@ -217,6 +227,7 @@ class Screen: UIView {
         card.transform = CGAffineTransform(translationX: 0, y: 24)
         UIView.animate(withDuration: 0.2) { veil.alpha = 1; card.transform = .identity }
         question = veil
+        questionText = label
         UIAccessibility.post(notification: .screenChanged, argument: label)
     }
 
@@ -322,6 +333,7 @@ final class Game: UIViewController {
         screen?.closed()
         screen?.removeFromSuperview()
         screen = next
+        if !(next is Level) { isFromTheList = next is LevelChoice }
         view.addSubview(next)
         fit()
         setNeedsStatusBarAppearanceUpdate()
@@ -339,6 +351,12 @@ final class Game: UIViewController {
         run.putAside()
         show(Menu(self))
     }
+
+    /// Whether the levels are those of someone who came by the list.
+    private var isFromTheList = false
+
+    /// Where a level was opened from: the list, or the menu.
+    func back() { isFromTheList ? show(LevelChoice(self)) : menu() }
 
     /// A level by its id, or the end when there is none left.
     func play(_ id: Int?, from colour: UIColor? = nil) {
@@ -433,6 +451,8 @@ final class Game: UIViewController {
     }
 
     @objc private func woke() {
+        // Shown by the way back in, it would stay
+        setNeedsUpdateOfHomeIndicatorAutoHidden()
         settled = 0
         last = 0
         if let leftAt { screen?.woke(after: Date().timeIntervalSince(leftAt)) }

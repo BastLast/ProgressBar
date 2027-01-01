@@ -3,6 +3,8 @@ import UIKit
 
 /// Two buttons are there, but cannot be seen: the closer the finger, the faster it beats.
 final class BlindSearch: Level {
+    override var isStepFelt: Bool { false }
+
     /// Where the button hides, which the tests have to know.
     private(set) var spot = CGPoint.zero
     private var finger: CGPoint?, since = 0.0, hold = 0.0, isFound = false

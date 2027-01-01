@@ -80,7 +80,7 @@ class LinkedPieces : Level() {
             val pushed = if (piece == touched) sin((since * 5).coerceAtMost(1f) * PI.toFloat()) * -0.07f else 0f
             val beat = if (piece == beating) maxOf(0f, sin(scene.time * 7)) else 0f
             withTranslation((piece - PIECES / 2) * pitch, MIDDLE) {
-                withScale(1 + pushed + beat * 0.05f, 1 + pushed + beat * 0.12f) { piece(shown[piece], beat) }
+                withScale(1 + pushed + beat * 0.06f, 1 + pushed + beat * 0.2f) { piece(shown[piece], beat) }
             }
         }
     }

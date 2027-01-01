@@ -18,7 +18,7 @@ PLAY = IOS.parent / 'app/src/play/res'
 FILES = ('strings.xml', 'hints.xml', 'tokens.xml', 'scenes.xml', 'run.xml', 'shop.xml')
 # What only the Android game says: nobody played before on an iPhone, neither the flashlight nor the airplane mode
 # can be read there, and Apple only lets its own words ask for stars
-LEFT_OUT = {'ask_stars', 'start_over', 'start_over_title', 'start_over_go', 'more_help', 'scene30', 'scene30_air', 'scene69', 'hint_30_1', 'hint_30_2', 'hint_69_1', 'hint_69_2'}
+LEFT_OUT = {'ask_stars', 'start_over', 'start_over_title', 'start_over_go', 'scene30', 'scene30_air', 'scene69', 'hint_30_1', 'hint_30_2', 'hint_69_1', 'hint_69_2'}
 # The languages Android spells its own way
 CODES = {'in': 'id', 'zh': 'zh-Hans'}
 

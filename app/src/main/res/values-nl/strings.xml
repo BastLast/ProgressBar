@@ -8,7 +8,6 @@
     <string name="help">Een hint</string>
     <string name="skip">Dit level overslaan ›</string>
     <string name="play_again">Level opnieuw spelen</string>
-    <string name="look">Stijl</string>
     <string name="look_colour">Een kleur per level</string>
     <string name="look_mono">Zwart-wit</string>
     <string name="look_full">Volle kleur</string>
@@ -20,6 +19,6 @@
     <string name="same_author">Van dezelfde maker</string>
     <string name="crownicles">Crownicles, een middeleeuws avonturenspel</string>
     <string name="the_end">Bravo, alle balken zijn vol!\nBedankt voor het spelen. Er komen meer levels.</string>
-    <string name="rules">Vul de balk om naar het volgende level te gaan. Hij vult zich elke keer anders: ontdek hoe, met je vingers of met de telefoon.\n\nZit je vast? Uiteindelijk verschijnt er een ‘?’.</string>
+    <string name="rules">Vul de balk om naar het volgende level te gaan. Hij vult zich elke keer anders: ontdek hoe, met je vingers of met de telefoon.\n\nZit je vast? Na een tijdje verschijnt er een ‘?’: die geeft hints, en voor een munt kun je het level overslaan. Je begint met één munt.</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 </resources>

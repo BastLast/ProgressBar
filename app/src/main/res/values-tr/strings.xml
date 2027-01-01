@@ -8,7 +8,6 @@
     <string name="help">Bir ipucu</string>
     <string name="skip">Bu bölümü geç ›</string>
     <string name="play_again">Bir bölümü yeniden oyna</string>
-    <string name="look">Stil</string>
     <string name="look_colour">Her bölüme bir renk</string>
     <string name="look_mono">Siyah beyaz</string>
     <string name="look_full">Tam renk</string>
@@ -20,6 +19,6 @@
     <string name="same_author">Aynı geliştiriciden</string>
     <string name="crownicles">Crownicles, bir Orta Çağ macera oyunu</string>
     <string name="the_end">Bravo, bütün çubuklar doldu!\nOynadığın için teşekkürler. Yeni bölümler gelecek.</string>
-    <string name="rules">Sonraki bölüme geçmek için çubuğu doldur. Her seferinde farklı dolar: nasıl olduğunu parmaklarınla ya da telefonla sen bul.\n\nTakıldın mı? Sonunda bir “?” belirir.</string>
+    <string name="rules">Sonraki bölüme geçmek için çubuğu doldur. Her seferinde farklı dolar: nasıl olduğunu parmaklarınla ya da telefonla sen bul.\n\nTakıldın mı? Bir süre sonra bir “?” belirir: ipucu verir, bir jeton karşılığında da bölümü atlatır. Bir jetonla başlarsın.</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 </resources>

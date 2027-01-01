@@ -4,13 +4,12 @@
     <string name="levels">Levels</string>
     <string name="explain">Info</string>
     <string name="settings">Settings</string>
-    <string name="look">Style</string>
     <string name="look_colour">A colour per level</string>
     <string name="look_mono">Black and white</string>
     <string name="look_full">Full colour</string>
     <string name="sound">Sound</string>
     <string name="back">Back</string>
-    <string name="rules">Fill the bar to reach the next level. It fills differently every time: it is up to you to find out how, with your fingers or with the phone.\n\nStuck? A “?” shows up in the end.</string>
+    <string name="rules">Fill the bar to reach the next level. It fills differently every time: it is up to you to find out how, with your fingers or with the phone.\n\nStuck? After a while, a “?” shows up: it gives hints and, for a token, lets you skip the level. You have one token to start with.</string>
     <string name="the_end">Well done, every bar is full!\nThank you for playing. More levels will come.</string>
     <string name="play_again">Play a level again</string>
     <string name="help">A hint</string>

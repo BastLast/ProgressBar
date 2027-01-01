@@ -2,21 +2,23 @@
 <!-- Passing over a level, and starting over -->
 <resources>
     <string name="more_help">Kolejna wskazówka ›</string>
-    <string name="skip_for_a_token">Pominąć ten poziom za żeton?\nPozostałe żetony: %1$d</string>
+    <string name="skip_for_a_token">Pominąć ten poziom za żeton?\nWygraj go później, a odzyskasz żeton.\nPozostałe żetony: %1$d</string>
     <string name="skip_for_free">Pominąć ten poziom? Na koszt firmy.</string>
     <string name="skip_yes">Pomiń</string>
     <string name="keep_searching">Szukam dalej</string>
     <string name="no_token">Brak żetonów! Wróć i wygraj pominięty poziom, a odzyskasz jego żeton.</string>
+    <string name="go_to_level">Poziom %1$d ›</string>
     <string name="stuck">Hej, utknęło?</string>
-    <string name="tokens">Żetony: %1$d</string>
+    <string name="tokens">Żetony: %1$d. Każdy pomija jeden poziom i wraca, gdy go wygrasz.</string>
     <string name="code">Jakiś kod?</string>
     <string name="code_good">Dodatkowy żeton!</string>
     <string name="code_used">Już użyty</string>
+    <string name="code_wrong">Ten kod nic nie daje</string>
     <string name="start_over_title">Wszystko pozmienialiśmy</string>
     <string name="start_over">Wszędzie nowe poziomy, a stare tak przerobione, że twoje postępy nic już nie znaczyły. Wszyscy zaczynają od zera!\n\nNa przeprosiny dajemy dodatkowy żeton na pominięcie poziomu.</string>
     <string name="start_over_go">Zaczynamy</string>
     <string name="hint_sure">Pokazać wskazówkę?</string>
-    <string name="hint_sure_again">Pokazać kolejną wskazówkę?\nTa to prawie odpowiedź.</string>
+    <string name="hint_sure_again">Pokazać kolejną wskazówkę?\nTa mówi więcej.</string>
     <string name="hint_yes">Pokaż wskazówkę</string>
     <string name="code_crownicles">O tak, super gra!</string>
 </resources>

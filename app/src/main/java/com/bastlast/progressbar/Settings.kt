@@ -10,6 +10,7 @@ import android.widget.TextView
 import androidx.annotation.StringRes
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.widget.doAfterTextChanged
 
 /** Where the player chooses how the game looks: each look is shown as a small level painted with it. */
 class Settings : Screen(R.layout.activity_settings) {
@@ -31,6 +32,8 @@ class Settings : Screen(R.layout.activity_settings) {
     override fun onResume() {
         super.onResume()
         countTokens()
+        // A new try is no longer wrong
+        findViewById<EditText>(R.id.code).doAfterTextChanged { countTokens() }
         findViewById<EditText>(R.id.code).setOnEditorActionListener { field, _, _ ->
             val surprise = Surprise.of(field.text.toString())
             if (surprise != null) {
@@ -48,6 +51,7 @@ class Settings : Screen(R.layout.activity_settings) {
                 Tokens.Answer.ALREADY_USED -> answer(field, R.string.code_used)
                 Tokens.Answer.WRONG -> {
                     play(Sound.FAIL)
+                    findViewById<TextView>(R.id.tokens).setText(R.string.code_wrong)
                     field.animate().translationX(SHAKE_PX).setInterpolator(CycleInterpolator(3f)).setDuration(SHAKE_MS)
                         .withEndAction { field.translationX = 0f }
                 }

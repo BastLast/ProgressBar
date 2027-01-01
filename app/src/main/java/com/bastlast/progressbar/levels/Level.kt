@@ -1,10 +1,12 @@
 package com.bastlast.progressbar.levels
 
 import android.animation.ObjectAnimator
+import android.content.Intent
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -16,6 +18,7 @@ import android.view.ViewGroup
 import android.view.animation.AccelerateInterpolator
 import android.view.animation.CycleInterpolator
 import android.view.animation.DecelerateInterpolator
+import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.annotation.LayoutRes
@@ -82,6 +85,9 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     /** What the bar sings when it goes up. */
     protected open val stepSound = Sound.STEP
     private val scale = Scale()
+
+    /** Whether a step of the bar is felt: not where the hand has something else to feel, nor where the phone would feel itself. */
+    protected open val isStepFelt = true
 
     /** How full the bar is; reaching 100 wins the level. */
     protected var filled = 0
@@ -174,6 +180,9 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
 
     /** The bar thickens for an instant when it takes a step; what fills it little by little leaves it still. */
     private fun swell() {
+        if (isStepFelt) {
+            bar.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+        }
         ObjectAnimator.ofFloat(bar, View.SCALE_Y, 1f, SWOLLEN, 1f).setDuration(SWELL_MS).start()
     }
 
@@ -226,7 +235,8 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
             findViewById<View>(R.id.level).doOnLayout { placeClock() }
         }
         if (needsAnObject) after(WAY_OUT_MS, ::showWayOut)
-        after(if (inRun) HELP_IN_RUN_MS else HELP_AFTER_MS) { if (clues == 0 && !needsAnObject) appear(findViewById(R.id.help)) }
+        after(if (inRun) HELP_IN_RUN_MS else helpDelay()) { if (clues == 0 && !needsAnObject) callAttention(findViewById(R.id.help)) }
+        after(ENTRANCE_MS + 100, ::showCluesAgain)
         patience.stir()
         after(SECOND_MS, ::waitWithThem)
         listenToMoves()
@@ -235,6 +245,9 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
             after(OFFER_AFTER_MS) { if (!won && !asking) TheShop.offer(this, question) }
         }
     }
+
+    /** Who comes back to a level does not wait for its clues all over again. */
+    private fun helpDelay() = if (javaClass.id in Progress.won(this)) HELP_AFTER_MS else (HELP_AFTER_MS - patience.seconds * SECOND_MS).coerceAtLeast(HELP_BACK_MS)
 
     /** On the left, but where a level has its number up there: then it is on the right of all, beyond a bar cut short. */
     private fun placeClock() {
@@ -303,26 +316,57 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         if (won || asking) {
             return
         }
-        ask(getString(if (clues == 0) R.string.hint_sure else R.string.hint_sure_again), ::showHint, R.string.hint_yes)
+        // One read already is shown again at once
+        if (clues < patience.cluesRead) {
+            showHint()
+            return
+        }
+        ask(getString(if (clues == 0) R.string.hint_sure else R.string.hint_sure_again), ::showHint, getString(R.string.hint_yes))
     }
 
-    protected open fun showHint() {
-        if (clues >= freeClues) {
+    protected open fun showHint() = showHint(isHeard = true)
+
+    private fun showHint(isHeard: Boolean) {
+        if (isHeard && clues >= freeClues) {
             Achievements.readHint(this)
             TheShop.count(this)
         }
         val hints = javaClass.hints(this)
+        // The bar of a few levels is higher than elsewhere: less is written, side by side
+        val isCramped = bar.top < findViewById<View>(R.id.level).height / 3
+        findViewById<LinearLayout>(R.id.ways).run {
+            orientation = if (isCramped) LinearLayout.HORIZONTAL else LinearLayout.VERTICAL
+            showDividers = if (isCramped) LinearLayout.SHOW_DIVIDER_MIDDLE else LinearLayout.SHOW_DIVIDER_NONE
+        }
+        // The one before stays in sight, paler: each clue follows from the last
+        findViewById<TextView>(R.id.hint_before).run {
+            text = hints.getOrNull(clues - 1)
+            isVisible = clues > 0 && !isCramped
+        }
         findViewById<TextView>(R.id.hint).run {
             text = hints[clues++]
             isVisible = true
         }
+        patience.cluesRead = clues
         findViewById<TextView>(R.id.more).run {
             setText(R.string.more_help)
             isVisible = clues < hints.size
         }
         findViewById<View>(R.id.help).isVisible = false
         appear(findViewById(R.id.hints))
-        play(Sound.HINT)
+        if (isHeard) {
+            play(Sound.HINT)
+        }
+    }
+
+    /** Who comes back to a level finds the clues read there as they were left. */
+    private fun showCluesAgain() {
+        val read = patience.cluesRead
+        if (won || inRun || clues > 0 || read == 0 || freeClues > 0 || javaClass.id in Progress.won(this)) {
+            return
+        }
+        clues = read.coerceAtMost(javaClass.hints(this).size) - 1
+        showHint(isHeard = false)
     }
 
     /** The way out alone, with the clue still to be asked for. */
@@ -333,6 +377,15 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         findViewById<View>(R.id.hint).isVisible = false
         findViewById<TextView>(R.id.more).setText(R.string.help)
         appear(findViewById(R.id.hints))
+    }
+
+    /** Small and in a corner, the "?" says that it has come. */
+    private fun callAttention(help: View) {
+        if (help.isVisible) {
+            return
+        }
+        appear(help)
+        after(ENTRANCE_MS + 80) { ObjectAnimator.ofFloat(help, View.TRANSLATION_Y, 0f, -ENTRANCE_PX, 0f, -ENTRANCE_PX / 3, 0f).setDuration(CALL_MS).start() }
     }
 
     private fun appear(view: View) {
@@ -353,7 +406,21 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         inRun -> ask(getString(R.string.run_skip, Run.write(Run.PENALTY_MS).substringBefore('.')), ::passOverInRun)
         isBehind() -> leave(Sound.SKIP)
         needsAnObject || Tokens.left(this) > 0 || patience.isOver -> ask(skipQuestion(), ::passOver)
-        else -> ask(getString(R.string.no_token), null)
+        else -> askToWinOneBack()
+    }
+
+    /** No token left: the way to the first level that holds one. */
+    private fun askToWinOneBack() {
+        val lent = Progress.skipped(this).filterValues { it == Payment.TOKEN }.keys - Progress.won(this)
+        val place = LEVELS.indexOfFirst { it.id in lent }
+        if (place < 0) {
+            ask(getString(R.string.no_token), null)
+            return
+        }
+        ask(getString(R.string.no_token), {
+            startActivity(Intent(this, LEVELS[place]))
+            finish()
+        }, getString(R.string.go_to_level, place + 1))
     }
 
     private fun skipQuestion() = Tokens.left(this).let { if (it > 0 && !needsAnObject) getString(R.string.skip_for_a_token, it) else getString(R.string.skip_for_free) }
@@ -385,14 +452,14 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     }
 
     /** Asked within the level: a window of its own would bring the bars of Android back. */
-    private fun ask(text: String, yes: (() -> Unit)?, @StringRes yesLabel: Int = R.string.skip_yes) {
+    private fun ask(text: String, yes: (() -> Unit)?, yesLabel: String = getString(R.string.skip_yes)) {
         currentFocus?.let {
             it.clearFocus()
             WindowCompat.getInsetsController(window, it).hide(WindowInsetsCompat.Type.ime())
         }
         findViewById<TextView>(R.id.question_text).text = text
         findViewById<TextView>(R.id.yes).apply {
-            setText(yesLabel)
+            this.text = yesLabel
             isVisible = yes != null
             setOnClickListener {
                 question.isVisible = false
@@ -414,13 +481,17 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         Achievements.win(this, javaClass.id, look, clues > freeClues, patience.seconds)
         isNew = javaClass.id !in Progress.won(this)
         Progress.win(this, javaClass.id)
-        if (Tokens.giveBack(this, javaClass.id)) {
-            after(TOKEN_AFTER_MS) { play(Sound.TOKEN) }
+        val isTokenBack = Tokens.giveBack(this, javaClass.id)
+        leave(Sound.WIN, if (isTokenBack) TOKEN_SHOWN_MS else 0)
+        if (isTokenBack) {
+            after(TOKEN_AFTER_MS) {
+                play(Sound.TOKEN)
+                appear(findViewById(R.id.token_back))
+            }
         }
-        leave(Sound.WIN)
     }
 
-    private fun leave(sound: Sound) {
+    private fun leave(sound: Sound, longer: Long = 0) {
         won = true
         play(sound)
         bar.setProgress(FULL, true)
@@ -437,13 +508,17 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
             curtain.isVisible = true
             curtain.animate().scaleX(1f).scaleY(1f).setDuration(CURTAIN_MS).setInterpolator(AccelerateInterpolator())
         }
-        after(FILLING_MS + CURTAIN_MS + 40, ::openNext)
+        after(FILLING_MS + CURTAIN_MS + 40 + longer, ::openNext)
     }
 
     private fun openNext() {
         val next = if (inRun) Run.after(this) else Progress.after(this, javaClass, isNew)
         startActivity(next.putExtra(FROM_A_WIN, true).putExtra(COLOUR_WON, paint(R.attr.fill)))
         finish()
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            @Suppress("DEPRECATION")
+            overridePendingTransition(0, 0)
+        }
     }
 
     companion object {
@@ -457,13 +532,16 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         private const val CURTAIN_MS = 260L
         private const val ENTRANCE_MS = 320L
         private const val ENTRANCE_PX = 36f
+        private const val CALL_MS = 500L
         private const val SHAKE_PX = 24f
         private const val SHAKE_MS = 280L
         private const val SWOLLEN = 2.2f
         private const val SWELL_MS = 200L
         private const val HOP = 1.15f
-        private const val TOKEN_AFTER_MS = 400L
-        private const val HELP_AFTER_MS = 90_000L
+        private const val TOKEN_AFTER_MS = 480L
+        private const val TOKEN_SHOWN_MS = 1_000L
+        private const val HELP_AFTER_MS = 60_000L
+        private const val HELP_BACK_MS = 3_000L
         private const val WAY_OUT_MS = 15_000L
         private const val HELP_IN_RUN_MS = 15_000L
         private const val CLOCK_MS = 100L

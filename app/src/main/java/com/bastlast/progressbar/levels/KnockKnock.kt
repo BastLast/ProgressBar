@@ -31,6 +31,8 @@ import kotlin.math.sqrt
  * the finger. A hand that moves does none of the three, and does not count; nor does it cost the knocks before it.
  */
 class KnockKnock : Level(), SensorEventListener {
+    override val isStepFelt = false
+
     private val sensors by lazy { getSystemService<SensorManager>() }
     private val vibrator by lazy { getSystemService<Vibrator>() }
     private val sketch by lazy { Sketch(this, R.string.scene38, ::step) { drawLevel(it) } }
