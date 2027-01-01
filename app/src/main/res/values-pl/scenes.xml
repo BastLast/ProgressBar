@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene4">Kula do kręgli na początku toru, którym jest pasek; na drugim końcu, po prawej, czeka pięć kręgli</string>
+    <string name="scene5">Gumowy pasek z syczącą dziurą i pompka, która go nadmuchuje; przycisk jest jej uchwytem</string>
+    <string name="scene8">Puzon pod paskiem; jego suwak można wysuwać, a z czary wychodzą fale</string>
+    <string name="scene10">Dwa kręgle grają w ping-ponga na pasku; piłka odbija się na rakietce lewego</string>
     <string name="scene7">Winda zawieszona na pasku, nad drzwiami napis 100; przed nią czekają hipopotam, żyrafa i pingwin, każde z wypisaną wagą</string>
     <string name="scene21">Pociąg stoi na szynie, którą jest pasek; w jednym z okien ktoś macha, a potem czeka</string>
     <string name="scene22">Zamknięty akordeon pośrodku szyny długiej jak pasek; jego miech lekko oddycha</string>

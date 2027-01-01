@@ -3,6 +3,10 @@ package com.bastlast.progressbar.levels
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.Rect
+import android.view.View
+import android.view.ViewGroup
+import com.bastlast.progressbar.R
 import androidx.core.graphics.withRotation
 import androidx.core.graphics.withSave
 import kotlin.math.pow
@@ -68,13 +72,23 @@ internal class Crayon(val scene: Scene) {
 }
 
 /** What is drawn over the bar itself, in its own pixels. */
-internal class OverTheBar(private val draw: Canvas.(android.graphics.Rect) -> Unit) : android.graphics.drawable.Drawable() {
+internal class OverTheBar(private val draw: Canvas.(Rect) -> Unit) : android.graphics.drawable.Drawable() {
     override fun draw(canvas: Canvas) = canvas.draw(bounds)
     override fun setAlpha(alpha: Int) = Unit
     override fun setColorFilter(filter: android.graphics.ColorFilter?) = Unit
 
     @Deprecated("Deprecated in Java")
     override fun getOpacity() = android.graphics.PixelFormat.TRANSLUCENT
+}
+
+/** Puts the middle of a view at a place of the drawing, wherever its layout has it. */
+internal fun Scene.put(view: View, x: Float, y: Float) {
+    val screen = parent as ViewGroup
+    val box = Rect(0, 0, view.width, view.height)
+    screen.offsetDescendantRectToMyCoords(view, box)
+    val bar = screen.findViewById<View>(R.id.bar)
+    view.translationX = bar.left + bar.width / 2f + x * unit - box.exactCenterX()
+    view.translationY = bar.top + bar.height / 2f + y * unit - box.exactCenterY()
 }
 
 internal fun Path.to(x: Float, y: Float) = lineTo(x, y)

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene4">Uma bola de boliche no início da pista, que é a barra; cinco pinos esperam na outra ponta, à direita</string>
+    <string name="scene5">Uma barra de borracha com um furo que assobia, e a bomba que a enche; o botão é o cabo</string>
+    <string name="scene8">Um trombone sob a barra; sua vara pode ser puxada, e ondas saem da campana</string>
+    <string name="scene10">Dois pinos jogam pingue-pongue na barra; a bola quica na raquete do que está à esquerda</string>
     <string name="scene7">Um elevador pendurado na barra, com 100 escrito acima das portas; no corredor, um hipopótamo, uma girafa e um pinguim, cada um com seu peso escrito</string>
     <string name="scene21">Um trem parado sobre um trilho que é a barra; em uma janela alguém acena e depois espera</string>
     <string name="scene22">Um acordeão fechado no meio de um trilho do tamanho de uma barra; o fole respira um pouco</string>

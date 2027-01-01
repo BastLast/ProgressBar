@@ -254,6 +254,7 @@
 "run_rules" = "Tüm bölümler art arda, zamana karşı. Çıktığında süre durur: sonra devam edebilirsin.";
 "run_skip" = "Bu bölümü geçmek ister misin?\nSürene %1$@ eklenir.";
 "same_author" = "Aynı geliştiriciden";
+"scene10" = "İki lobut çubuğun üzerinde masa tenisi oynuyor; top soldakinin raketinde zıplıyor";
 "scene100" = "On parça hâlinde bir çubuk ve altında önceki bir bölümden küçük bir çizim";
 "scene101" = "Aynanın her iki yanında bir top ve bir delik";
 "scene102" = "Çitin arkasında bir çubuk, yalnızca tahtaların arasından görünüyor";
@@ -276,6 +277,7 @@
 "scene37" = "Ortasında boşluk olan kalın bir çubuk; alttaki düğme boşlukla aynı boyda";
 "scene38" = "Kapalı bir ahşap kapı, altında ışık ve iki ayak; içeride biri üç kez vuruyor";
 "scene39" = "Üstünde düğmesi olan bir şerit metre; altında uzun bir yılan ölçülmek için kıpırdamadan duruyor";
+"scene4" = "Kulvarının başında bir bowling topu, kulvar çubuğun kendisi; öbür uçta, sağda beş lobut bekliyor";
 "scene40" = "Bir dükkânın kasalarında iki sıra, her birinin kendi düğmesi var; üstteki senin sıran, alttaki gri";
 "scene41" = "Çubuk kendi kendine dolan bir boru, su zayıf bir yere gelince patlıyor; alttaki su birikintisinde bir ördek yüzüyor";
 "scene42" = "Çubuğun yerinde kesik çizgiler ve üst kenarından aşağı ok inen bir ekran";
@@ -286,6 +288,7 @@
 "scene47" = "Çubuk beş kareden oluşuyor: ortadaki üçü dolu, uçlardaki ikisi boş";
 "scene48" = "Kazınacak bir katman her şeyi kaplıyor; kazınmış bir köşeden, üstü açık boş bir çubuğun ucu görünüyor";
 "scene49" = "Kolları olan bir asma kilit, parola yazılacak bir alanın yanında uyuyor; çubuk onun halteri";
+"scene5" = "Tıslayan bir deliği olan lastik bir çubuk ve onu şişiren pompa; düğme pompanın kolu";
 "scene50" = "Tüm kumu altta olan bir kum saati";
 "scene51" = "Çubuğu olmayan beyaz bir tahta: yalnızca başlaması ve bitmesi gereken yerlerde iki mürekkep lekesi ve bekleyen boş bir keçeli kalem";
 "scene52" = "Çubukla sürgülenmiş bir sandık ve iki haneli bir asma kilit; bir papağan sayıya bakıp durmadan tekrarlıyor";
@@ -316,6 +319,7 @@
 "scene77" = "Çubuğun altında hiçbir şey yok; çubuk bir kez kalp gibi atıyor";
 "scene78" = "Fazlasıyla dolu bir bavul, fermuarı açık: çubuk. Yol üstünde bir çorap ve bir kravat dışarı sarkıyor";
 "scene79" = "Tel gibi titreşen bir çubuk";
+"scene8" = "Çubuğun altında bir trombon; sürgüsü çekilebiliyor ve ağzından dalgalar çıkıyor";
 "scene80" = "Farklı derinliklerde süzülen altı çubuk parçası";
 "scene81" = "Yuvasının önünde bir USB bellek";
 "scene82" = "Ufka uzanan ağaçlı bir yol, en ucunda minicik bir çubuk ve ön planda geniş kesik çizgiler";
@@ -347,7 +351,6 @@
 "sound" = "Ses";
 "speedrun" = "Speedrun";
 "stuck" = "Hey, takıldın mı?";
-"swipe" = "Yuvasında bir top";
 "the_end" = "Bravo, bütün çubuklar doldu!\nOynadığın için teşekkürler. Yeni bölümler gelecek.";
 "tokens" = "Jeton: %1$d. Her biri bir bölümü atlatır, bölümü kazanınca geri gelir.";
 "w_add" = "Ekle";

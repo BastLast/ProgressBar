@@ -254,6 +254,7 @@
 "run_rules" = "Alle Level hintereinander, gegen die Uhr. Sie hält an, wenn du rausgehst: Du kannst später weitermachen.";
 "run_skip" = "Dieses Level überspringen?\nDas kostet dich %1$@ extra.";
 "same_author" = "Vom selben Entwickler";
+"scene10" = "Zwei Kegel spielen auf dem Balken Tischtennis; der Ball hüpft auf dem Schläger des linken";
 "scene100" = "Ein Balken in zehn Stücken und darunter eine kleine Zeichnung aus einem früheren Level";
 "scene101" = "Eine Kugel und ein Loch auf jeder Seite eines Spiegels";
 "scene102" = "Ein Balken hinter einem Zaun, nur zwischen den Brettern zu sehen";
@@ -276,6 +277,7 @@
 "scene37" = "Ein dicker Balken mit einer Lücke; der Knopf darunter ist so groß wie die Lücke";
 "scene38" = "Eine geschlossene Holztür, darunter Licht und zwei Füße; jemand drinnen klopft dreimal";
 "scene39" = "Ein Maßband in seinem Gehäuse, mit einem Knopf obendrauf; darunter hält eine lange Schlange still, um gemessen zu werden";
+"scene4" = "Eine Bowlingkugel am Anfang ihrer Bahn, die der Balken ist; am anderen Ende, rechts, warten fünf Kegel";
 "scene40" = "Zwei Schlangen an den Kassen eines Ladens, jede mit ihrem Knopf; die obere ist deine, die untere ist grau";
 "scene41" = "Der Balken ist ein Rohr, das sich von selbst füllt und platzt, wenn das Wasser eine schwache Stelle erreicht; auf der Pfütze darunter schwimmt eine Ente";
 "scene42" = "Striche statt des Balkens und ein Bildschirm mit einem Pfeil, der vom oberen Rand kommt";
@@ -286,6 +288,7 @@
 "scene47" = "Der Balken besteht aus fünf Feldern: Die drei mittleren sind voll, die zwei äußeren leer";
 "scene48" = "Eine Schicht zum Rubbeln bedeckt alles; eine freigekratzte Ecke zeigt das Ende eines leeren, oben offenen Balkens";
 "scene49" = "Ein Vorhängeschloss mit Armen schläft neben einem Feld für ein Passwort; der Balken ist seine Hantel";
+"scene5" = "Ein Balken aus Gummi mit einem zischenden Loch und die Pumpe, die ihn aufbläst; der Knopf ist ihr Griff";
 "scene50" = "Eine Sanduhr, deren Sand ganz unten liegt";
 "scene51" = "Eine weiße Tafel ohne Balken: nur zwei Tintenkleckse, wo er anfangen und enden sollte, und ein leerer Filzstift, der wartet";
 "scene52" = "Eine Truhe, vom Balken versperrt, und ein Vorhängeschloss mit zwei Ziffern; ein Papagei schaut auf die Zahl und sagt sie immer wieder";
@@ -316,6 +319,7 @@
 "scene77" = "Nichts unter dem Balken, der einmal schlägt wie ein Herz";
 "scene78" = "Ein viel zu voller Koffer mit offenem Reißverschluss: dem Balken. Unterwegs hängen eine Socke und eine Krawatte heraus";
 "scene79" = "Ein Balken, der wie eine Saite schwingt";
+"scene8" = "Eine Posaune unter dem Balken; ihr Zug lässt sich ziehen, und aus dem Trichter kommen Wellen";
 "scene80" = "Sechs Balkenstücke, die in unterschiedlicher Tiefe schweben";
 "scene81" = "Ein USB-Stecker vor seiner Buchse";
 "scene82" = "Eine von Bäumen gesäumte Straße bis zum Horizont, ganz hinten ein winziger Balken und vorne breite Striche";
@@ -347,7 +351,6 @@
 "sound" = "Ton";
 "speedrun" = "Speedrun";
 "stuck" = "Na, hängst du fest?";
-"swipe" = "Eine Kugel in ihrer Bahn";
 "the_end" = "Bravo, alle Balken sind voll!\nDanke fürs Spielen. Weitere Level folgen.";
 "tokens" = "Marken: %1$d. Jede überspringt ein Level und kommt zurück, sobald du es gewinnst.";
 "w_add" = "Hinzufügen";

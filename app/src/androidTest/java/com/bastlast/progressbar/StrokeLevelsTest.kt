@@ -29,7 +29,7 @@ class StrokeLevelsTest : LevelPlayer() {
         val bar = onScreen { findViewById<android.widget.SeekBar>(R.id.slider) }
         val start = area[0] + bar.paddingLeft
         val y = area[1] + bar.height / 2f
-        val x = start + (bar.width - bar.paddingLeft - bar.paddingRight) * 0.804f
+        val x = start + (bar.width - bar.paddingLeft - bar.paddingRight) * 0.62f
         val down = SystemClock.uptimeMillis()
         send(MotionEvent.ACTION_DOWN, down, start + 1f to y)
         for (step in 1..10) {
