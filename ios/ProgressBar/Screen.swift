@@ -124,7 +124,7 @@ class Screen: UIView {
 
     /// The way to the modes for who knows all the levels.
     func challenges() -> UIView {
-        let card = card(symbol("flame.fill", 24, Hardcore.paint(1, game.progress.look).fill), text("challenges_which"), text("challenges_open"), paint.ink) { [game] in game.show(Challenges(game)) }
+        let card = card(symbol("flame.fill", 24, Hardcore.paint(1, game.progress.look).fill), Hardcore.name, text("challenges_open"), paint.ink) { [game] in game.show(Challenges(game)) }
         card.layer.borderWidth = 1
         card.layer.borderColor = paint.line.cgColor
         return card.named("challenges")

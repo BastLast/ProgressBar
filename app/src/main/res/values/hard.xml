@@ -2,7 +2,6 @@
 <resources>
     <!-- The HARDCORE mode: each level in a harder version, in a row, for the fewest falls. Its name is the same everywhere -->
     <string name="hardcore" translatable="false">HARDCORE</string>
-    <string name="challenges_which" translatable="false">Speedrun · HARDCORE</string>
     <string name="challenges">Challenges</string>
     <string name="speedrun_short">Every level, against the clock</string>
     <string name="hard_short">Every level, worse</string>
