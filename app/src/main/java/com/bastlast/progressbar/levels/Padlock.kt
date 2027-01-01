@@ -5,19 +5,19 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import androidx.annotation.VisibleForTesting
-import androidx.core.view.doOnLayout
 import androidx.core.view.isVisible
 import com.bastlast.progressbar.R
+import com.bastlast.progressbar.Sound
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.random.Random
 
 /**
- * Open the suitcase, packed too full: the closer its three digits are to the code, the fuller the bar, and the more it
- * swells.
+ * Set the three dials of the kettle: the closer they are to the right ones, the hotter it gets, which the bar tells, being
+ * its thermometer. At the right ones it boils.
  *
- * HARDCORE: four digits, and the bar only tells once they have been left alone for a moment.
+ * HARDCORE: four dials, and each touch lets out a cloud of steam: the bar only tells once it has cleared.
  */
 class Padlock : Level(R.layout.padlock) {
     private val scene: Scene by lazy { Scene(this, R.string.scene13, behind = true, step = ::step, draw = { paint() }) }
@@ -28,11 +28,11 @@ class Padlock : Level(R.layout.padlock) {
     /** Never a digit already in place, so that each of them has to be found. */
     private val code by lazy { List(digits.size) { Random.nextInt(2, DIGITS - 1) } }
 
-    /** What is left of the jump of each digit, how full the suitcase looks, and how much it jumps. */
+    /** What is left of the jump of each dial, how hot the kettle looks, and for how long it has been boiling. */
     private val jumps = FloatArray(4)
-    private var full = 0f
-    private var beat = 0f
-    private var open = 0f
+    private var hot = 0f
+    private var boiling = 0f
+    private var isBoiling = false
     private var waits = 0f
 
     /** Whether the bar has not told yet. */
@@ -43,57 +43,66 @@ class Padlock : Level(R.layout.padlock) {
         super.onCreate(savedInstanceState)
         scene.keepScreenOn = true
         digits.forEach { it.isVisible = true }
-        findViewById<View>(R.id.level).doOnLayout { bar.translationY = BELT * scene.unit }
         compare()
     }
 
     override fun press(view: View) {
+        if (isBoiling) return
         val digit = view as Button
         digit.text = ((digit.text.toString().toInt() + 1) % DIGITS).toString()
         jumps[digits.indexOf(digit)] = 1f
-        beat = 1f
-        if (isHard) waits = THINKS else compare()
+        if (isHard) waits = CLEARS else compare()
     }
 
-    /** On a lock 9 is next to 0, so no digit is ever further than half a turn away. */
+    /** On a dial 9 is next to 0, so no digit is ever further than half a turn away. */
     private fun compare() {
         val away = digits.zip(code).sumOf { (digit, right) ->
             val gap = abs(digit.text.toString().toInt() - right)
             min(gap, DIGITS - gap)
         }
-        filled = FULL - away * FULL / (digits.size * DIGITS / 2)
+        isBoiling = away == 0
+        // The last hundredth is for it to whistle
+        filled = min(FULL - 1, FULL - away * FULL / (digits.size * DIGITS / 2))
+        if (isBoiling) play(Sound.CLICK)
     }
 
     private fun step(seconds: Float) {
         if (waits > 0) {
             waits -= seconds
             if (waits <= 0) compare()
+            // The bar is over the scene: it goes, for the steam to be seen
+            bar.alpha = 1 - (waits / CLEARS * 1.8f).coerceIn(0f, 1f)
         }
-        beat = max(0f, beat - seconds * 7)
-        full = full.towards(filled / 100f, 9f, seconds)
-        if (filled == FULL) open += seconds
-        val apart = hard(118f, 112f)
+        if (isBoiling) {
+            boiling += seconds
+            if (boiling > WHISTLES) filled = FULL
+        }
+        hot = hot.towards(filled / 100f, 7f, seconds)
         digits.forEachIndexed { index, digit ->
             jumps[index] = max(0f, jumps[index] - seconds * 8)
-            scene.put(digit, (index - (digits.size - 1) / 2f) * apart, BELT - 62 - jumps[index] * 9)
+            scene.put(digit, dial(index), DIALS - jumps[index] * 9)
         }
     }
 
+    private fun dial(index: Int) = scene.reach - 62 - (digits.size - 1 - index) * 111
+
     private fun Canvas.paint() = crayon.run {
         canvas = this@paint
-        belt(scene.reach, BELT)
-        if (open > 0) clothes(BELT - 120, open)
-        suitcase(BELT - 9, hard(212f, 256f), HIGH, full, beat, min(1f, open * 7))
+        val kettle = -scene.reach + hard(128f, 92f)
+        val boil = min(1f, boiling * 5)
+        thermometer(scene.reach, hot)
+        if (waits > 0) mist(scene.reach, waits / CLEARS)
+        stand(kettle, dial(0) - 66, scene.reach + 4, hot)
+        steam(kettle, hot, boil)
+        kettle(kettle, hot, boil)
     }
 
     private companion object {
         const val DIGITS = 10
+        const val DIALS = 134f
 
-        /** How far under its usual place the bar is, and how high the suitcase on it. */
-        const val BELT = 158f
-        const val HIGH = 150f
-
-        /** Seconds without a press before the bar tells, in the HARDCORE mode. */
-        const val THINKS = 0.8f
+        /** Seconds without a press before the steam has cleared, in the HARDCORE mode, and how long it whistles. */
+        const val CLEARS = 0.8f
+        const val WHISTLES = 0.9f
     }
 }

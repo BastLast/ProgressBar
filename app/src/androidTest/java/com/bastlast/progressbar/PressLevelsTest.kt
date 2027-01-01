@@ -117,6 +117,8 @@ class PressLevelsTest : LevelPlayer() {
             }
             repeat(best.indexOf(best.max()) + 1) { if (!isFinishing) tap(button) }
         }
+        // It whistles first
+        live(1_500)
     }
 
     @Test fun numberButton() = play(19) { repeat(7) { tap(at(R.id.number)) } }
