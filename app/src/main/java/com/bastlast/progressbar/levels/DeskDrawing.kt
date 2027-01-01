@@ -2,6 +2,7 @@ package com.bastlast.progressbar.levels
 
 import kotlin.math.abs
 import kotlin.math.max
+import kotlin.math.min
 import kotlin.math.sin
 
 // The computer of MouseArrow, on its desk. Drawn the same on iPhone, in DeskDrawing.swift.
@@ -16,8 +17,8 @@ internal fun Crayon.computer(reach: Float, edge: Float, low: Float) {
     box(-reach - 8, -154f, reach + 8, 138f, 7f, shade(0.07f))
     disc(0f, 146f, 3f, fill)
     // The keyboard, seen from above
-    box(-286f, 184f, -40f, low - 5, 7f, shade(0.3f))
-    val tall = (low - 197) / 3
+    val tall = min(16f, (low - 197) / 3)
+    box(-286f, 184f, -40f, 192 + 3 * (tall + 1.5f), 7f, shade(0.3f))
     each(3) { row ->
         each(14) { key ->
             val x = -278f + key * 16.6f + row * 2
@@ -30,7 +31,7 @@ internal fun Crayon.computer(reach: Float, edge: Float, low: Float) {
 
 /** The mouse of the desk, which goes as the arrow does; [turned], its tail is on the wrong side and so is all the rest. */
 internal fun Crayon.deskMouse(x: Float, y: Float, low: Float, pressed: Float, isTurned: Boolean) {
-    box(60f, 181f, 320f, low - 3, 9f, shade(0.2f))
+    box(60f, 181f, 320f, min(low - 3, 262f), 9f, shade(0.2f))
     if (isTurned) {
         trace(from(x, y + 16) { curve(x, y + 40, x + 50, y + 20, x + 90, low + 20) }, shade(0.55f), 3f)
     } else {

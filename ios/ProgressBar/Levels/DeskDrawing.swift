@@ -12,8 +12,8 @@ extension Crayon {
         box(-reach - 8, -154, reach + 8, 138, 7, shade(0.07))
         disc(0, 146, 3, fill)
         // The keyboard, seen from above
-        box(-286, 184, -40, low - 5, 7, shade(0.3))
-        let tall = (low - 197) / 3
+        let tall = min(16, (low - 197) / 3)
+        box(-286, 184, -40, 192 + 3 * (tall + 1.5), 7, shade(0.3))
         each(3) { row in
             each(14) { key in
                 let x = -278 + key * 16.6 + row * 2
@@ -26,7 +26,7 @@ extension Crayon {
 
     /// The mouse of the desk, which goes as the arrow does; [turned], its tail is on the wrong side and so is all the rest.
     func deskMouse(_ x: CGFloat, _ y: CGFloat, _ low: CGFloat, _ pressed: CGFloat, _ isTurned: Bool) {
-        box(60, 181, 320, low - 3, 9, shade(0.2))
+        box(60, 181, 320, min(low - 3, 262), 9, shade(0.2))
         if isTurned {
             trace(from(x, y + 16) { $0.curve(x, y + 40, x + 50, y + 20, x + 90, low + 20) }, shade(0.55), 3)
         } else {

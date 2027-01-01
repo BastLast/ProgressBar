@@ -72,6 +72,8 @@ class HardLot5Test : HardPlayer() {
         }
     )
 
+    override val oldStillWins = mapOf(85 to "the same gesture, which only asks to wait for the sign: it may just be going by")
+
     private fun android.view.View.progress() = (this as android.widget.ProgressBar).progress
 
     override val old = mapOf<Int, Activity.() -> Unit>(
@@ -85,7 +87,6 @@ class HardLot5Test : HardPlayer() {
                 rest(400)
             }
         },
-        85 to { for (index in 0..1) { if (!isOver) glide(onScreen { (this as TwoZeros).zerosAt[index] }, 120f to 88f); rest(300) } },
         92 to {
             val street = this as BehindTheWall
             press(at(R.id.button))
