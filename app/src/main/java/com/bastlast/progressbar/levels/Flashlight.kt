@@ -43,6 +43,9 @@ class Flashlight : Level() {
     private var switched = false
     private var surprise = 0f
 
+    /** For how long the cave was seen lit, from 0 to 1. */
+    private var seen = 0f
+
     /** In the hard version: how many flashes were answered, whether the last one was, and when it began. */
     private var answered = 0
     private var flashes = 0
@@ -109,8 +112,7 @@ class Flashlight : Level() {
         wasAnswered = true
         answered++
         surprise = 1f
-        filled = answered * FULL / ANSWERS
-        if (answered == ANSWERS) switched = true
+        if (answered == ANSWERS) switched = true else filled = answered * FULL / ANSWERS
     }
 
     /** Regular, to be counted without looking. */
@@ -146,8 +148,10 @@ class Flashlight : Level() {
         if (switched) {
             surprise = 1f
             light = (light + seconds * 5).coerceAtMost(1f)
-            if (light == 1f) {
-                filled = FULL
+            // Long enough to see who was there
+            if (light == 1f && filled < FULL) {
+                seen += seconds / SEEN_SECONDS
+                filled = max(filled, (seen * FULL).toInt().coerceAtMost(FULL))
             }
             return
         }
@@ -181,6 +185,7 @@ class Flashlight : Level() {
     private companion object {
         const val PATIENCE_SECONDS = 4f
         const val GLIMPSE_SECONDS = 0.5f
+        const val SEEN_SECONDS = 0.9f
         const val LAMP_OFF_MS = 400L
 
         /** The lighthouse: when it first shines, how often, and for how long. */

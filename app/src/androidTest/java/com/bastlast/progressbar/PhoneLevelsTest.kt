@@ -286,7 +286,7 @@ class PhoneLevelsTest : LevelPlayer() {
             assertEquals("a mistake wins nothing", 0, filled())
             repeat(3) {
                 listen()
-                message.forEach { long -> tap(at(R.id.button), heldFor = if (long) 500 else 60); rest(100) }
+                message.forEach { long -> press(at(R.id.button), heldFor = if (long) 500 else 60); rest(100) }
             }
         }
     }
