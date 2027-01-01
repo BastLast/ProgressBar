@@ -37,7 +37,7 @@
     <string name="scene58">Jam dengan jarum</string>
     <string name="scene59">Tiga kelereng yang lari dari jari, dan kandang yang terbuka di sisi kanan</string>
     <string name="scene60">Bola basket di lantai, di bawah bar, dan jaring di bawah angka nol yang tertulis di papan; penonton bersandar pada bar</string>
-    <string name="scene61">Telepon yang berdering</string>
+    <string name="scene61">Telepon berdering di atas bar; burung beo di sebelahnya menutup telinga, dan vas bergetar</string>
     <string name="scene62">Kolam di bawah bar: angka dan sebuah tombol terpantul di dalamnya</string>
     <string name="scene63">Seluruh level tercetak di selembar kertas yang satu sudutnya terangkat</string>
     <string name="scene64">Video yang sedang diputar: tombol jeda, dan waktu yang berjalan sampai 1:40</string>
@@ -48,12 +48,12 @@
     <string name="scene69">Kegelapan, dan garis bentuk senter</string>
     <string name="scene70">Empat baris bata dengan satu kolom kosong, dan sebuah balok panjang tergeletak di atasnya</string>
     <string name="scene71">Angka dua digit, dan bar yang terisi sebanyak itu</string>
-    <string name="scene72">Kelereng di awal bar, dan mata yang mengawasinya</string>
+    <string name="scene72">Pencuri di balik tanaman di awal bar, permata di ujungnya; di antaranya, monster yang satu-satunya matanya membuka dan menutup</string>
     <string name="scene74">Kamar yang bergerak bersama ponsel; boneka beruang di rak memandangi tali yang ujungnya tidak terlihat</string>
     <string name="scene75">Tampak seperti akhir permainan, tetapi salah satu bar kecil belum penuh</string>
     <string name="scene76">Gembok besar dengan empat digit</string>
     <string name="scene77">Tidak ada apa-apa di bawah bar, yang berdetak sekali seperti jantung</string>
-    <string name="scene78">Ritsleting terbuka sebagai ganti bilah, dengan kepalanya di ujung kiri</string>
+    <string name="scene78">Koper yang terlalu penuh dengan ritsleting terbuka: barnya. Kaus kaki dan dasi menjuntai di tengah jalan</string>
     <string name="scene79">Bar yang bergetar seperti senar</string>
     <string name="scene80">Enam potongan bar yang melayang di kedalaman berbeda</string>
     <string name="scene81">Diska USB di depan colokannya</string>
@@ -75,7 +75,7 @@
     <string name="scene95">Tabung pasta gigi penuh yang tergeletak, dengan tutup terpasang</string>
     <string name="scene96">Bar untuk lima bagian, gelas untuk lima bagian, dan gelas untuk tiga bagian</string>
     <string name="scene97">Kucing yang tidur di atas bar</string>
-    <string name="scene98">Tombol yang sudah tertekan, tersangkut di rumahnya</string>
+    <string name="scene98">Robot mengangkat bar di atas kepalanya; tombol yang sudah tertekan tersangkut di mulutnya dan membuatnya batuk</string>
     <string name="scene99">99 persen, dan roda yang terus berputar</string>
     <string name="scene100">Bar dalam sepuluh potongan, dan di bawahnya gambar kecil dari level sebelumnya</string>
     <!-- The shortcut on the icon of the game, on the home screen -->

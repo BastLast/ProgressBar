@@ -37,7 +37,7 @@
     <string name="scene58">Un orologio con le lancette</string>
     <string name="scene59">Tre biglie che scappano dal dito, e un recinto aperto a destra</string>
     <string name="scene60">Un pallone da basket a terra, sotto la barra, e una rete sotto lo zero, dipinto su un tabellone; il pubblico è appoggiato alla barra</string>
-    <string name="scene61">Un telefono che squilla</string>
+    <string name="scene61">Un telefono squilla sulla barra; il pappagallo accanto si tappa le orecchie e un vaso trema</string>
     <string name="scene62">Uno stagno sotto la barra: vi si riflettono il numero e un pulsante</string>
     <string name="scene63">Tutto il livello è stampato su un foglio, con un angolo sollevato</string>
     <string name="scene64">Un video in riproduzione: un pulsante di pausa, e un tempo che arriva a 1:40</string>
@@ -48,12 +48,12 @@
     <string name="scene69">Il buio, e il contorno di una torcia</string>
     <string name="scene70">Quattro file di mattoni con una colonna vuota, e un pezzo lungo sdraiato sopra</string>
     <string name="scene71">Un numero di due cifre e una barra piena altrettanto</string>
-    <string name="scene72">Una biglia all’inizio della barra, e un occhio che la guarda</string>
+    <string name="scene72">Un ladro dietro una pianta all\'inizio della barra, una gemma in fondo; in mezzo, un mostro il cui unico occhio si apre e si chiude</string>
     <string name="scene74">Una stanza che si muove con il telefono; un orsacchiotto su una mensola guarda uno spago di cui non si vede la fine</string>
     <string name="scene75">Sembra la fine del gioco, ma una delle piccole barre non è piena</string>
     <string name="scene76">Un grosso lucchetto a quattro cifre</string>
     <string name="scene77">Niente sotto la barra, che batte una volta come un cuore</string>
-    <string name="scene78">Una cerniera aperta al posto della barra, con il cursore all’estremità sinistra</string>
+    <string name="scene78">Una valigia troppo piena con la cerniera aperta: la barra. Lungo la strada spuntano un calzino e una cravatta</string>
     <string name="scene79">Una barra che vibra come una corda</string>
     <string name="scene80">Sei pezzi di barra che galleggiano a profondità diverse</string>
     <string name="scene81">Una chiavetta USB davanti alla sua presa</string>
@@ -75,7 +75,7 @@
     <string name="scene95">Un tubetto di dentifricio pieno, sdraiato, con il suo tappo</string>
     <string name="scene96">Una barra da cinque parti, un bicchiere da cinque e un bicchiere da tre</string>
     <string name="scene97">Un gatto che dorme sulla barra</string>
-    <string name="scene98">Un pulsante già premuto, incastrato nella sua sede</string>
+    <string name="scene98">Un robot tiene la barra sopra la testa; un pulsante già premuto è incastrato nella sua bocca e lo fa tossire</string>
     <string name="scene99">99 per cento, e una rotella che gira senza fine</string>
     <string name="scene100">Una barra in dieci pezzi e, sotto, un piccolo disegno di un livello precedente</string>
     <!-- The shortcut on the icon of the game, on the home screen -->

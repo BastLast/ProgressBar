@@ -37,7 +37,7 @@
     <string name="scene58">Zegar ze wskazówkami</string>
     <string name="scene59">Trzy kulki, które uciekają przed palcem, i zagroda otwarta z prawej strony</string>
     <string name="scene60">Piłka do koszykówki na podłodze pod paskiem i siatka pod zerem namalowanym na tablicy; publiczność opiera się o pasek</string>
-    <string name="scene61">Dzwoniący telefon</string>
+    <string name="scene61">Na pasku dzwoni telefon; papuga obok zatyka uszy, a wazon się trzęsie</string>
     <string name="scene62">Staw pod paskiem: odbijają się w nim liczba i przycisk</string>
     <string name="scene63">Cały poziom jest wydrukowany na kartce, której róg odstaje</string>
     <string name="scene64">Odtwarzany film: przycisk pauzy i czas, który dochodzi do 1:40</string>
@@ -48,12 +48,12 @@
     <string name="scene69">Ciemność i zarys latarki</string>
     <string name="scene70">Cztery rzędy klocków z jedną pustą kolumną i długi klocek leżący nad nimi</string>
     <string name="scene71">Liczba dwucyfrowa i pasek wypełniony w takim samym stopniu</string>
-    <string name="scene72">Kulka na początku paska i oko, które na nią patrzy</string>
+    <string name="scene72">Złodziej za rośliną na początku paska, klejnot na końcu; między nimi potwór, którego jedyne oko otwiera się i zamyka</string>
     <string name="scene74">Pokój, który porusza się razem z telefonem; miś na półce patrzy na sznurek, którego końca nie widać</string>
     <string name="scene75">Wygląda to na koniec gry, ale jeden z małych pasków nie jest pełny</string>
     <string name="scene76">Duża kłódka z czterema cyframi</string>
     <string name="scene77">Nic pod paskiem, który uderza raz jak serce</string>
-    <string name="scene78">Otwarty zamek błyskawiczny zamiast paska, z suwakiem na lewym końcu</string>
+    <string name="scene78">Zbyt pełna walizka z otwartym zamkiem: to pasek. Po drodze wystają skarpetka i krawat</string>
     <string name="scene79">Pasek, który drga jak struna</string>
     <string name="scene80">Sześć kawałków paska unoszących się na różnych głębokościach</string>
     <string name="scene81">Wtyczka USB przed gniazdem</string>
@@ -75,7 +75,7 @@
     <string name="scene95">Pełna tubka pasty do zębów, leżąca, z nakrętką</string>
     <string name="scene96">Pasek na pięć części, szklanka na pięć i szklanka na trzy</string>
     <string name="scene97">Kot śpiący na pasku</string>
-    <string name="scene98">Przycisk już wciśnięty, zablokowany w obudowie</string>
+    <string name="scene98">Robot trzyma pasek nad głową; w ustach utknął mu już wciśnięty przycisk, przez który kaszle</string>
     <string name="scene99">99 procent i kółko, które kręci się bez końca</string>
     <string name="scene100">Pasek w dziesięciu kawałkach, a pod nim mały rysunek z wcześniejszego poziomu</string>
     <!-- The shortcut on the icon of the game, on the home screen -->

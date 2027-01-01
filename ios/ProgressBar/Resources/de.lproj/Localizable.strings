@@ -295,7 +295,7 @@
 "scene59" = "Drei Murmeln, die vor dem Finger fliehen, und ein Gehege, das links offen ist";
 "scene6" = "Ein halb dunkler Mond und eine Eule, die in einer Baumhöhle schläft; der Balken ist ein Ast des Baums";
 "scene60" = "Ein Basketball auf dem Boden unter dem Balken und ein Netz unter der Null, die auf einem Korbbrett steht; das Publikum lehnt am Balken";
-"scene61" = "Ein klingelndes Telefon";
+"scene61" = "Auf dem Balken klingelt ein Telefon; der Papagei daneben hält sich die Ohren zu, und eine Vase wackelt";
 "scene62" = "Ein Teich unter dem Balken: Die Zahl und ein Knopf spiegeln sich darin";
 "scene63" = "Das ganze Level ist auf ein Blatt gedruckt, eine Ecke steht ab";
 "scene64" = "Ein laufendes Video: eine Pausetaste und eine Zeit, die bis 1:40 geht";
@@ -306,12 +306,12 @@
 "scene7" = "Ein Aufzug, der am Balken hängt, über den Türen steht 100; davor warten ein Nilpferd, eine Giraffe und ein Pinguin, jeder mit seinem Gewicht beschriftet";
 "scene70" = "Vier Reihen Steine mit einer leeren Spalte und darüber ein langes, liegendes Teil";
 "scene71" = "Eine zweistellige Zahl und ein Balken, der genau so voll ist";
-"scene72" = "Eine Murmel am Anfang des Balkens und ein Auge, das sie beobachtet";
+"scene72" = "Ein Dieb hinter einer Pflanze am Anfang des Balkens, ein Edelstein am Ende; dazwischen ein Monster, dessen einziges Auge auf- und zugeht";
 "scene74" = "Ein Zimmer, das sich mit dem Handy bewegt; ein Teddybär auf einem Regal schaut auf eine Schnur, deren Ende man nicht sieht";
 "scene75" = "Es sieht aus wie das Ende des Spiels, aber einer der kleinen Balken ist nicht voll";
 "scene76" = "Ein großes Vorhängeschloss mit vier Ziffern";
 "scene77" = "Nichts unter dem Balken, der einmal schlägt wie ein Herz";
-"scene78" = "Ein offener Reißverschluss anstelle des Balkens, der Schieber am linken Ende";
+"scene78" = "Ein viel zu voller Koffer mit offenem Reißverschluss: dem Balken. Unterwegs hängen eine Socke und eine Krawatte heraus";
 "scene79" = "Ein Balken, der wie eine Saite schwingt";
 "scene80" = "Sechs Balkenstücke, die in unterschiedlicher Tiefe schweben";
 "scene81" = "Ein USB-Stecker vor seiner Buchse";
@@ -333,7 +333,7 @@
 "scene95" = "Eine volle Zahnpastatube, liegend, mit Deckel";
 "scene96" = "Ein Balken mit fünf Teilen, ein Glas mit fünf und ein Glas mit drei";
 "scene97" = "Eine Katze schläft auf dem Balken";
-"scene98" = "Ein schon gedrückter Knopf, der in seiner Fassung klemmt";
+"scene98" = "Ein Roboter hält den Balken über seinen Kopf; ein schon gedrückter Knopf steckt in seinem Mund fest und lässt ihn husten";
 "scene99" = "99 Prozent und ein Rad, das sich endlos dreht";
 "settings" = "Optionen";
 "skip" = "Level überspringen ›";

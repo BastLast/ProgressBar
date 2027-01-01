@@ -295,7 +295,7 @@
 "scene59" = "Tiga kelereng yang lari dari jari, dan kandang yang terbuka di sisi kiri";
 "scene6" = "Bulan setengah gelap, dan burung hantu tidur di lubang pohon; bilahnya adalah dahan pohon itu";
 "scene60" = "Bola basket di lantai, di bawah bar, dan jaring di bawah angka nol yang tertulis di papan; penonton bersandar pada bar";
-"scene61" = "Telepon yang berdering";
+"scene61" = "Telepon berdering di atas bar; burung beo di sebelahnya menutup telinga, dan vas bergetar";
 "scene62" = "Kolam di bawah bar: angka dan sebuah tombol terpantul di dalamnya";
 "scene63" = "Seluruh level tercetak di selembar kertas yang satu sudutnya terangkat";
 "scene64" = "Video yang sedang diputar: tombol jeda, dan waktu yang berjalan sampai 1:40";
@@ -306,12 +306,12 @@
 "scene7" = "Lift yang tergantung pada bar, dengan tulisan 100 di atas pintunya; di depannya menunggu kuda nil, jerapah, dan penguin, masing-masing dengan beratnya";
 "scene70" = "Empat baris bata dengan satu kolom kosong, dan sebuah balok panjang tergeletak di atasnya";
 "scene71" = "Angka dua digit, dan bar yang terisi sebanyak itu";
-"scene72" = "Kelereng di awal bar, dan mata yang mengawasinya";
+"scene72" = "Pencuri di balik tanaman di awal bar, permata di ujungnya; di antaranya, monster yang satu-satunya matanya membuka dan menutup";
 "scene74" = "Kamar yang bergerak bersama ponsel; boneka beruang di rak memandangi tali yang ujungnya tidak terlihat";
 "scene75" = "Tampak seperti akhir permainan, tetapi salah satu bar kecil belum penuh";
 "scene76" = "Gembok besar dengan empat digit";
 "scene77" = "Tidak ada apa-apa di bawah bar, yang berdetak sekali seperti jantung";
-"scene78" = "Ritsleting terbuka sebagai ganti bilah, dengan kepalanya di ujung kiri";
+"scene78" = "Koper yang terlalu penuh dengan ritsleting terbuka: barnya. Kaus kaki dan dasi menjuntai di tengah jalan";
 "scene79" = "Bar yang bergetar seperti senar";
 "scene80" = "Enam potongan bar yang melayang di kedalaman berbeda";
 "scene81" = "Diska USB di depan colokannya";
@@ -333,7 +333,7 @@
 "scene95" = "Tabung pasta gigi penuh yang tergeletak, dengan tutup terpasang";
 "scene96" = "Bar untuk lima bagian, gelas untuk lima bagian, dan gelas untuk tiga bagian";
 "scene97" = "Kucing yang tidur di atas bar";
-"scene98" = "Tombol yang sudah tertekan, tersangkut di rumahnya";
+"scene98" = "Robot mengangkat bar di atas kepalanya; tombol yang sudah tertekan tersangkut di mulutnya dan membuatnya batuk";
 "scene99" = "99 persen, dan roda yang terus berputar";
 "settings" = "Setelan";
 "skip" = "Lewati level ini ›";
