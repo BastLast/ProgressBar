@@ -419,7 +419,7 @@ final class LaterTests: Player {
         drag(thread[1] - 90, y, barLeft + barWidth, y)
         assertWon(78)
     }
-    func testStepBack() { open(55); sleep(3); app.windows.firstMatch.pinch(withScale: 0.1, velocity: -3); assertWon(55) }
+    func testStepBack() { open(55); sleep(3); for _ in 0..<3 where number.label == "72" { app.windows.firstMatch.pinch(withScale: 0.1, velocity: -3) }; assertWon(55) }
     func testVideoBar() { open(64); for _ in 0..<12 { at(W * 0.8, below).doubleTap() }; assertWon(64) }
     func testRubberBand() { open(79); sleep(1); drag(W / 2, barY, W / 2 + 20, barY + 150, hold: 0.2); assertWon(79) }
     func testAskForHelp() {

@@ -36,7 +36,7 @@ extension SolveTests {
             drag([b, at((a.x + b.x) / 2, a.y + 20)], in: 0.5); wait(0.6)
         case 55:
             wait(1.6)
-            for _ in 0..<3 { let p = at(W / 2, H / 2); tap(p); wait(0.1); tap(p); wait(0.7) }
+            for _ in 0..<5 where !isWon { let p = at(W / 2, H / 2); tap(p); wait(0.1); tap(p); wait(0.7) }
             wait(0.5)
         case 57:
             // Slowly, in small steps, with a rest halfway

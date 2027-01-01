@@ -59,11 +59,14 @@ class HardLot3Test : HardPlayer() {
         },
         44 to {
             live(600)
-            carry(-span, span)
-            // It is full, and runs over
-            waitFor { (this as Seesaw).brim.isFull }
-            carry(span, 0f)
-            live(2_500)
+            var at = -1f
+            while (!isOver) {
+                react()
+                val even = onScreen { (this as Seesaw).even }
+                if (at != even) carry(at * span, even * span)
+                at = even
+                live(1_600)
+            }
         },
         81 to {
             live(600)
@@ -260,15 +263,6 @@ class HardLot3Test : HardPlayer() {
             live(700)
             assertEquals(0, falls)
             plug()
-        }
-        assertEquals(1, falls)
-    }
-
-    @Test fun theSeesawRunsOver() {
-        openHard(44).run {
-            live(1_700)
-            carry(-span, span)
-            live(5_500)
         }
         assertEquals(1, falls)
     }

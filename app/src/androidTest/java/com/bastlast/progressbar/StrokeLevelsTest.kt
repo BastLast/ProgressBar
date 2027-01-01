@@ -250,13 +250,13 @@ class StrokeLevelsTest : LevelPlayer() {
 
     @Test fun stepBack() = play(55) {
         rest(FALL_MS)
-        repeat(3) { if (!hasWon(55)) pinch(240f, 70f) }
+        repeat(5) { if (!hasWon(55)) pinch(240f, 70f) }
     }
 
     @Test fun stepBack_tappingTwice() = play(55) {
         rest(FALL_MS)
-        repeat(3) {
-            repeat(2) { press(on(0f, 60f)) }
+        repeat(5) {
+            if (!hasWon(55)) repeat(2) { press(on(0f, 60f)) }
             rest(800)
         }
     }

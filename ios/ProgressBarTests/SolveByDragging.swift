@@ -33,7 +33,7 @@ extension SolveTests {
         switch id {
         case 37: drag([middle("piece"), at(W / 2 + 12, l.barY - 8)]); wait(1.2)
         case 39: press("brake"); pullTape(); wait(0.6)
-        case 44: drag([middle("weight"), at(W - 90, 100)], in: 0.8); wait(4)
+        case 44: drag([middle("weight"), at((l as! Seesaw).even, 100)], in: 0.8); wait(4)
         case 53:
             let p = at(W / 2, l.barY + 40)
             // A flick stretches it, and no more

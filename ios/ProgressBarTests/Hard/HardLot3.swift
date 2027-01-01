@@ -49,13 +49,14 @@ extension SolveTests {
                 }
             },
             44: {
+                let seesaw = self.level as! Seesaw
                 self.wait(0.6)
-                self.dragHard([self.middle("weight"), self.at(self.level.W - 90, 100)], in: 0.5)
-                // It is full, and runs over
-                self.waitFor(8) { (self.level as! Seesaw).brim.isFull }
-                let from = self.middle("weight")
-                self.dragHard([from, self.at(self.level.W / 2, from.y)], in: 0.5)
-                self.wait(2.5)
+                while !self.isOver {
+                    self.react()
+                    let from = self.middle("weight")
+                    if abs(from.x - seesaw.even) > 8 { self.dragHard([from, self.at(seesaw.even, from.y)], in: 0.5) }
+                    self.wait(1.6)
+                }
             },
             81: {
                 self.wait(0.6)
@@ -179,17 +180,6 @@ extension SolveTests {
         drag([at(W - corner.x, H - corner.y), at(W - corner.x, H - corner.y + 8)])
         XCTAssertEqual(falls, 0)
         drag([at(W - corner.x, H - corner.y), at(W / 2, H / 2)])
-        XCTAssertEqual(falls, 1)
-    }
-
-    func testTheSeesawRunsOver() {
-        openHard(44)
-        wait(1)
-        drag([middle("weight"), at(level.W - 90, 100)], in: 0.5)
-        waitFor(8) { (self.level as! Seesaw).brim.isFull }
-        wait(1.5)
-        XCTAssertEqual(falls, 0, "it is seen first")
-        wait(1)
         XCTAssertEqual(falls, 1)
     }
 

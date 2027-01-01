@@ -16,19 +16,16 @@ import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.sin
 import kotlin.math.tan
+import kotlin.random.Random
 
 /**
- * The bar is the seesaw of a playground. The number is heavy, and it leans on its side: carry it to the other end, where
- * a child has been left up in the air, and the bar flows full.
+ * The bar is the seesaw of a playground. The number is heavy, and has left a child up in the air: as on any seesaw, the
+ * heavier one comes nearer to the middle, until both are level. The level it is, the fuller the bar.
  *
- * HARDCORE: the bar does not stop once it is full, it gives way under the number, which is to be brought back to the
- * middle in time, and the seesaw kept level. See SeesawHard.kt.
+ * HARDCORE: the child does not sit still. Level, it moves to another seat, twice, and all is to be done again.
  */
 class Seesaw : Level() {
     private val scene: Scene by lazy { Scene(this, R.string.scene44, behind = true, step = ::step, draw = { paint() }, touch = ::touch) }
-
-    @VisibleForTesting
-    internal val brim by lazy { Brim() }
 
     /** Where the number stands on the bar, from -1 to 1. */
     private var place = -1f
@@ -40,7 +37,17 @@ class Seesaw : Level() {
     internal var angle = -LEANING
         private set
     private var swing = 0f
-    private var amount = LEFT_BEHIND
+    private var lit = 0f
+
+    /** Where the child sits, from the middle to its end, and how long all has been level. */
+    private var seat = 1f
+    private var seatShown = 1f
+    private var evenFor = 0f
+    private var rounds = 0
+
+    /** Where the heavy one balances the child, in parts of its way. */
+    @VisibleForTesting
+    internal val even get() = -HEAVIER * seat
 
     /** The child is left alone at its end. */
     private val span get() = scene.reach - number.width / 2f / scene.unit - 52
@@ -84,20 +91,24 @@ class Seesaw : Level() {
         swing *= 1 - 2.5f * elapsed
         lifted += ((if (held) 1f else 0f) - lifted) * elapsed * 12
         // Held by the player, it weighs less
-        angle += (place * LEANING * (1 - 0.45f * lifted) - angle) * elapsed * 5
-        val still = LEFT_BEHIND + max(0f, HALF - LEFT_BEHIND - abs(angle) * 6)
-        if (isHard && brim.isFull) {
-            brim.step(elapsed, angle)
-            if (brim.isSpilt) fall()
-            if (brim.isLost) amount = 90f
-            if (brim.isSteady) filled = FULL
-        } else {
-            if (angle > FLOWING) amount += elapsed * 70 else amount += (still - amount) * elapsed * 3
-            if (isHard && amount >= FULL) {
-                brim.fill()
+        val goal = ((place - even) * LEVERAGE).coerceIn(-LEANING, LEANING)
+        angle += (goal * (1 - 0.2f * lifted) - angle) * elapsed * 5
+        seatShown = seatShown.towards(seat, 4f, elapsed)
+        val isEven = abs(angle) < EVEN
+        // It spreads from the middle as the seesaw comes level
+        lit = lit.towards(if (isEven) 1f else max(0.04f, 1 - abs(angle) / LEANING), 9f, elapsed)
+        evenFor = if (isEven && !held) evenFor + elapsed else 0f
+        if (filled < FULL && evenFor > hard(0.6f, 0.9f)) {
+            rounds++
+            evenFor = 0f
+            if (rounds == hard(1, 3)) {
+                filled = FULL
+            } else {
+                filled = rounds * 33
+                // Off to another seat
+                seat = if (rounds == 1) 0.35f + Random.nextFloat() * 0.2f else 0.8f + Random.nextFloat() * 0.2f
                 play(Sound.KNOCK)
             }
-            filled = if (isHard) amount.toInt().coerceAtMost(FULL - 1) else amount.toInt()
         }
 
         val x = place * span
@@ -118,11 +129,7 @@ class Seesaw : Level() {
         withRotation(shownAngle) {
             drawRoundRect(-reach - 4, -half - 4, reach + 4, half + 4, half + 4, half + 4, scene.solid(scene.ground))
             drawRoundRect(-reach, -half, reach, half, half, half, scene.solid(scene.track))
-            // It gathers at the low end, and spreads from there
-            val long = 2 * reach * amount.coerceIn(0f, 100f) / FULL
-            val low = (angle / FLOWING / 2 + 0.5f).coerceIn(0f, 1f)
-            val left = -reach + (2 * reach - long) * low
-            drawRoundRect(left, -half, left + long, half, half, half, scene.solid(scene.fill))
+            drawRoundRect(-reach * lit, -half, reach * lit, half, half, half, scene.solid(scene.fill))
             // What one holds on to
             for (side in listOf(-1, 1)) {
                 val x = side * (reach - 52)
@@ -130,10 +137,9 @@ class Seesaw : Level() {
                 drawLine(x, -half, x, -half - 24, scene.line(scene.shade(0.55f), 6f))
                 drawLine(x - 9, -half - 25, x + 9, -half - 25, scene.line(scene.shade(0.55f), 7f))
             }
-            withTranslation(reach - 26, -half) { rotate(-shownAngle * 0.6f); child(scene, height = -angle / LEANING, isWet = isHard && brim.isFull) }
+            withTranslation((reach - 26) * seatShown, -half) { rotate(-shownAngle * 0.6f); child(scene, isGlad = abs(angle) < EVEN) }
         }
         circle(scene)
-        if (isHard) spill(scene, brim, shownAngle)
     }
 
     private fun Canvas.circle(scene: Scene) {
@@ -146,9 +152,11 @@ class Seesaw : Level() {
         const val REACH_DP = 56
         const val LEANING = 9f
         const val SWING = 4f
-        const val FLOWING = 4f
-        const val LEFT_BEHIND = 30f
-        const val HALF = 50f
+
+        /** Where it balances the child; how fast it leans from there; and what is level, in degrees. */
+        const val HEAVIER = 0.36f
+        const val LEVERAGE = 16f
+        const val EVEN = 1.2f
         val FOOT = told("M 0 4 L 38 $GRASS L -38 $GRASS Z")
         val FOOT_STRIPES = told("M -16 62 L 16 62 M -25 92 L 25 92")
     }
@@ -189,25 +197,24 @@ private fun Canvas.playground(scene: Scene) {
     }
 }
 
-/** From 1, left up there, to -1, back on the ground; its origin is where it sits. */
-private fun Canvas.child(scene: Scene, height: Float, isWet: Boolean) {
-    val isDown = height < -0.3f
-    val kick = if (isDown) 0f else sin(scene.time * 5) * 7
+/** Its origin is where it sits; level at last, it throws its hands up. */
+private fun Canvas.child(scene: Scene, isGlad: Boolean) {
+    val kick = if (isGlad) 0f else sin(scene.time * 5) * 7
     for (side in listOf(-1f, 1f)) for (layer in 0..1) {
         val colour = if (layer == 0) scene.ground else scene.ink
         val wide = if (layer == 0) 13f else 7.5f
         drawLine(side * 7, -6f, side * 11, 8f, scene.line(colour, wide))
         drawLine(side * 11, 8f, side * 12 + kick * side, 24f, scene.line(colour, wide))
         // Holding on, or hands up
-        val handY = if (isDown && !isWet) -66f - abs(sin(scene.time * 9 + side)) * 6 else if (isWet) -64f else -14f
-        drawLine(side * 12, -31f, side * if (isWet) 12f else if (isDown) 26f else -22f * side, handY, scene.line(colour, wide - 1))
+        val handY = if (isGlad) -66f - abs(sin(scene.time * 9 + side)) * 6 else -14f
+        drawLine(side * 12, -31f, if (isGlad) side * 26 else -22f, handY, scene.line(colour, wide - 1))
     }
     part(scene, SHIRT, scene.fill, round = 3f)
     for (stripe in 0..1) drawLine(-13f, -27f + stripe * 11, 13f, -27f + stripe * 11, scene.line(scene.ground, 3.5f))
     drawCircle(0f, -50f, 18f, scene.solid(scene.ground))
     drawCircle(0f, -50f, 15f, scene.solid(scene.ink))
-    for (side in listOf(-1f, 1f)) drawCircle(side * 5 - 3, -49f + if (isDown) 0f else 2f, 2.3f, scene.solid(scene.ground))
-    if (isDown && !isWet) drawArc(-9f, -50f, 3f, -38f, 0f, 180f, true, scene.solid(scene.ground))
+    for (side in listOf(-1f, 1f)) drawCircle(side * 5 - 3, -49f + if (isGlad) 0f else 2f, 2.3f, scene.solid(scene.ground))
+    if (isGlad) drawArc(-9f, -50f, 3f, -38f, 0f, 180f, true, scene.solid(scene.ground))
     else drawPath(from(-8f, -40f) { quadTo(-3f, -44f, 2f, -40f) }, scene.line(scene.ground, 2.5f))
     part(scene, CAP, scene.shade(0.5f), round = 2f)
     drawLine(-14f, -53f, -27f, -51f, scene.line(scene.ground, 9f))

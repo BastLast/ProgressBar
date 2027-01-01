@@ -10,7 +10,7 @@ final class Playground {
     private let scene: Scenery
     private(set) var child: Picture!
     private var swings: [UIView] = [], tufts: [UIView] = []
-    private var life = 0.0, height: CGFloat = 1, isWet = false
+    private var life = 0.0, isGlad = false
 
     init(_ level: Level, pivot: CGFloat) {
         self.level = level
@@ -49,20 +49,20 @@ final class Playground {
         told(scene, "M -16 62 L 16 62 M -25 92 L 25 92", shade(0.3), 7)
     }
 
-    /// The child from 1, left up there, to -1, back on the ground.
-    func live(_ dt: Double, height: CGFloat, isWet: Bool) {
+    /// Level at last, the child throws its hands up.
+    func live(_ dt: Double, isGlad: Bool) {
         life += dt
-        (self.height, self.isWet) = (height, isWet)
+        self.isGlad = isGlad
         for (index, swing) in swings.enumerated() { swing.transform = .init(rotationAngle: CGFloat(sin(life * 1.3 + Double(index))) * 0.157) }
         for (index, tuft) in tufts.enumerated() { tuft.transform = CGAffineTransform(a: 1, b: 0, c: CGFloat(sin(life * 1.4 + Double(index))) * 0.2, d: 1, tx: 0, ty: 0) }
         child.redraw()
     }
 
     private func draw(_ art: Picture) {
-        let ink = art.paint.ink, dark = art.paint.ground, isDown = height < -0.3, kick = isDown ? 0 : CGFloat(sin(life * 5)) * 7
+        let ink = art.paint.ink, dark = art.paint.ground, kick = isGlad ? 0 : CGFloat(sin(life * 5)) * 7
         for side in [-1, 1] as [CGFloat] {
             // Holding on, or hands up
-            let hand = isWet ? CGPoint(x: side * 12, y: -64) : isDown ? CGPoint(x: side * 26, y: -66 - CGFloat(abs(sin(life * 9 + Double(side)))) * 6) : CGPoint(x: -22, y: -14)
+            let hand = isGlad ? CGPoint(x: side * 26, y: -66 - CGFloat(abs(sin(life * 9 + Double(side)))) * 6) : CGPoint(x: -22, y: -14)
             for (colour, wide) in [(dark, 13), (ink, 7.5)] as [(UIColor, CGFloat)] {
                 art.stroke(side * 7, -6, side * 11, 8, colour, wide)
                 art.stroke(side * 11, 8, side * (12 + kick), 24, colour, wide)
@@ -73,8 +73,8 @@ final class Playground {
         for stripe in [-27, -16] as [CGFloat] { art.stroke(-13, stripe, 13, stripe, dark, 3.5) }
         art.circle(0, -50, 18, dark)
         art.circle(0, -50, 15, ink)
-        for side in [-8, 2] as [CGFloat] { art.circle(side, isDown ? -49 : -47, 2.3, dark) }
-        if isDown && !isWet {
+        for side in [-8, 2] as [CGFloat] { art.circle(side, isGlad ? -49 : -47, 2.3, dark) }
+        if isGlad {
             let mouth = UIBezierPath()
             mouth.arc(-3, -44, 6, 0, 180, closed: true)
             art.fill(mouth, dark)

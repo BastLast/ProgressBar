@@ -108,7 +108,7 @@
 "hint_43_1" = "What if the bar were too long?";
 "hint_43_2" = "Your finger can slice. Keep only what is full.";
 "hint_44_1" = "That number is quite heavy.";
-"hint_44_2" = "At the other end, it would tip the scales.";
+"hint_44_2" = "On a seesaw, the heavier one sits nearer the middle.";
 "hint_45_1" = "One key at a time will get you nowhere.";
 "hint_45_2" = "One finger is enough, as long as it never leaves the screen.";
 "hint_46_1" = "Shh. It is falling asleep.";
@@ -299,7 +299,7 @@
 "scene52" = "A chest barred by the bar, and a padlock with two digits; a parrot looks at the number and says it again and again";
 "scene53" = "It is raining; someone small and grumpy keeps the bar dry under a large umbrella, and the wind lifts its edges";
 "scene54" = "A golf ball that rolls, a club that is the bar, and a flag beside the hole at the edge of the screen; a mole watches";
-"scene55" = "The level is seen from much too near: the bottom of the digits and a piece of the bar, huge";
+"scene55" = "An ordinary level, 72, with an empty bar; but all around it are the edges of a phone, held in two hands";
 "scene56" = "A pan under a glass lid, with twenty-six grains of corn, on a fire turned down low; its knob gives a start now and then";
 "scene57" = "A snail at the start of the bar";
 "scene58" = "A cuckoo clock with hands, and a plate that gives the time they show; its cuckoo comes out to look";

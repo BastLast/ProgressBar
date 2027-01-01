@@ -108,7 +108,7 @@
 "hint_43_1" = "Ya çubuk fazla uzunsa?";
 "hint_43_2" = "Parmağın kesmeyi bilir. Sadece dolu olanı bırak.";
 "hint_44_1" = "Bu sayı epey ağır.";
-"hint_44_2" = "Öbür uçta olsa dengeyi değiştirirdi.";
+"hint_44_2" = "Tahterevallide ağır olan ortaya daha yakın oturur.";
 "hint_45_1" = "Tuşlara tek tek basarak bir yere varamazsın.";
 "hint_45_2" = "Ekrandan hiç kalkmazsa tek parmak yeter.";
 "hint_46_1" = "Şşş. Uykuya dalıyor.";
@@ -299,7 +299,7 @@
 "scene52" = "Çubukla sürgülenmiş bir sandık ve iki haneli bir asma kilit; bir papağan sayıya bakıp durmadan tekrarlıyor";
 "scene53" = "Yağmur yağıyor; küçük ve asık suratlı biri çubuğu büyük bir şemsiyenin altında kuru tutuyor, rüzgâr da kenarlarını kaldırıyor";
 "scene54" = "Yuvarlanan bir golf topu, çubuktan bir golf sopası ve ekranın kenarındaki deliğin yanında bir bayrak; bir köstebek izliyor";
-"scene55" = "Bölüm çok fazla yakından görünüyor: rakamların altı ve çubuğun bir parçası, kocaman";
+"scene55" = "Sıradan bir bölüm, 72, çubuğu boş; ama çevresinde iki elle tutulan bir telefonun kenarları görünüyor";
 "scene56" = "Cam kapaklı bir tava, içinde yirmi altı mısır tanesi, çok kısık ateşte; ocağın düğmesi ara sıra irkiliyor";
 "scene57" = "Çubuğun başında bir salyangoz";
 "scene58" = "Akrebi ve yelkovanı olan guguklu bir saat ve gösterdikleri saati yazan bir levha; guguk kuşu bakmaya çıkıyor";

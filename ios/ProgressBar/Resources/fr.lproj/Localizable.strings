@@ -108,7 +108,7 @@
 "hint_43_1" = "Et si c'était la barre qui était trop longue ?";
 "hint_43_2" = "Votre doigt peut trancher. Ne gardez que ce qui est plein.";
 "hint_44_1" = "Ce nombre est bien lourd.";
-"hint_44_2" = "À l'autre bout, il ferait pencher la balance.";
+"hint_44_2" = "Sur une balançoire à bascule, le plus lourd s’assoit plus près du milieu.";
 "hint_45_1" = "Touche par touche, vous n'y arriverez pas.";
 "hint_45_2" = "Un doigt suffit, s'il ne se lève pas.";
 "hint_46_1" = "Chut. Elle s'endort.";
@@ -299,7 +299,7 @@
 "scene52" = "Un coffre fermé par la barre, et un cadenas à deux chiffres ; un perroquet regarde le nombre et le répète sans arrêt";
 "scene53" = "Il pleut ; un petit personnage grognon garde la barre au sec sous un grand parapluie, dont le vent soulève les bords";
 "scene54" = "Une balle de golf qui roule, un club qui est la barre, et un drapeau près du trou au bord de l'écran ; une taupe regarde";
-"scene55" = "Le niveau est vu de beaucoup trop près : le bas des chiffres et un bout de la barre, énormes";
+"scene55" = "Un niveau ordinaire, le 72, et sa barre vide ; mais tout autour, on voit les bords d’un téléphone tenu à deux mains";
 "scene56" = "Une poêle sous un couvercle en verre, avec vingt-six grains de maïs, sur un feu tout bas ; son bouton tressaille de temps en temps";
 "scene57" = "Un escargot au début de la barre";
 "scene58" = "Une pendule à coucou avec ses aiguilles, et une plaque qui donne l'heure qu'elles montrent ; le coucou sort pour voir";

@@ -1,7 +1,7 @@
 {
  "id": 44,
- "verdict": "same",
- "lost": "",
+ "verdict": "close",
+ "lost": "The number goes to the other end, where the bar fills: here it has to balance the child.",
  "recipe": {
   "format": 1,
   "colour": 47,

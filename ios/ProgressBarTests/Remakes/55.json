@@ -1,4 +1,4 @@
-{"id": 55, "verdict": "same", "lost": "",
+{"id": 55, "verdict": "close", "lost": "No phone, nobody and no planet on the way back: only the level, seen from too near.",
  "recipe": {"format": 1, "colour": 72, "clue": "too big !",
   "things": [
    {"id": 1, "kind": "number", "x": 500, "y": 210, "w": 160, "h": 100, "value": 72, "tint": "ink"},

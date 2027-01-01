@@ -11,6 +11,7 @@ import com.bastlast.progressbar.levels.GlowInTheDark
 import com.bastlast.progressbar.levels.LongBrick
 import com.bastlast.progressbar.levels.MarbleHerding
 import com.bastlast.progressbar.levels.MouseArrow
+import com.bastlast.progressbar.levels.Seesaw
 import com.bastlast.progressbar.levels.SleepingCat
 import com.bastlast.progressbar.levels.TwoZeros
 import com.bastlast.progressbar.levels.Umbrella
@@ -50,16 +51,14 @@ class DragLevelsTest : LevelPlayer() {
     }
 
     @Test fun seesaw() = play(44) {
-        rest(400)
-        val bar = box(R.id.bar)
+        live(400)
         val (x, y) = at(R.id.number)
-        swipe(bar.right - 60 * dp to bar.middle, bar.right - 60 * dp to bar.middle + 60 * dp)
+        val middle = box(R.id.bar).centre
+        // At the other end, it only crushes the child
+        swipe(x to y, 2 * middle - x to y)
+        rest(2_000)
         assertNotWonYet(44)
-        swipe(x to y, bar.centre to y)
-        rest(1_800)
-        assertTrue("half full once level", filled() in 40..60)
-        assertNotWonYet(44)
-        swipe(bar.centre to y, bar.right to y)
+        swipe(2 * middle - x to y, middle + (middle - x) * onScreen { (this as Seesaw).even } to y)
         rest(2_500)
     }
 
