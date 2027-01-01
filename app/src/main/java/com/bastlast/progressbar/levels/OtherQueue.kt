@@ -54,6 +54,7 @@ class OtherQueue : Level() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        scene.keepScreenOn = true
         bar.isInvisible = true
         findViewById<View>(R.id.level).doOnLayout { bar.translationY = FIRST_Y * scene.unit }
     }

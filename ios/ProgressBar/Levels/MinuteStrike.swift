@@ -71,9 +71,9 @@ final class MinuteStrike: Level {
         shake()
     }
 
-    private var second: Int { Int(now().timeIntervalSince1970) % period }
+    private var second: Int { Int(now().timeIntervalSince1970) % hard(60, 20) }
     /// One second more than what the clock shows, and one less: who misses it waits for a whole minute.
-    private var strikes: Bool { second <= 1 || second >= period - 1 }
+    private var strikes: Bool { second <= 1 || second >= hard(59, 19) }
     /// Whether the fog is there, which lifts once it is too late.
     private var isFoggy: Bool { isHard && !isWon && (second <= 1 || second >= MinuteStrike.hiddenFrom) }
 
