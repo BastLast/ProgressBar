@@ -76,6 +76,11 @@ class HardLot6Test : HardPlayer() {
             live(1_500)
             while (!isOver) {
                 react()
+                // Full, it is over: one more would be for the next level
+                if (filled() == 100) {
+                    rest(50)
+                    continue
+                }
                 tapHard(on(0f, 60f))
                 rest(40)
                 tapHard(on(0f, 60f))
@@ -138,7 +143,7 @@ class HardLot6Test : HardPlayer() {
                 tapHard(on(0f, 128f))
             }
         },
-        72 to { sneak(pace = 200f) }
+        72 to { sneak(pace = 150f) }
     )
 
     override val old = mapOf<Int, Activity.() -> Unit>(
