@@ -1,15 +1,19 @@
 package com.bastlast.progressbar.levels
 
 import android.graphics.Canvas
+import android.os.Build
 import android.os.Bundle
 import android.view.HapticFeedbackConstants
 import android.view.View
 import androidx.annotation.VisibleForTesting
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.doOnLayout
+import androidx.core.view.updateLayoutParams
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.Sound
 import kotlin.math.PI
 import kotlin.math.abs
+import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sin
 
@@ -41,13 +45,25 @@ class PingPong : SwipeLevel() {
     /** Whether the ball may be sent. */
     @VisibleForTesting
     internal val isThere get() = way >= hard(0f, if (returns == 0) 0f else SOON)
-    private val table get() = min(scene.reach + 50, scene.edges.right - 37)
+    /** How far a camera in the screen comes in from a side, on both: the phone may be turned round. */
+    private val camera: Float get() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return 0f
+        return window.decorView.rootWindowInsets?.displayCutout?.let { max(it.safeInsetLeft, it.safeInsetRight) / scene.unit } ?: 0f
+    }
+
+    /** Where the players stand, clear of it. */
+    private val table get() = min(scene.reach + 50, scene.edges.right - max(37f, camera + 26))
     private val bat get() = table - 44
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         scene.keepScreenOn = true
-        findViewById<View>(R.id.level).doOnLayout { bar.translationY = TABLE * scene.unit }
+        findViewById<View>(R.id.level).doOnLayout { level ->
+            bar.translationY = TABLE * scene.unit
+            // The table is shorter where they would stand behind it
+            val room = (level.width - 2 * (max(37f, camera + 26) + 37) * scene.unit) / level.width
+            if (room < BAR_SHARE) level.post { bar.updateLayoutParams<ConstraintLayout.LayoutParams> { matchConstraintPercentWidth = room } }
+        }
     }
 
     override fun swiped(toTheRight: Boolean) {
@@ -104,6 +120,8 @@ class PingPong : SwipeLevel() {
 
     private companion object {
         /** How far under its usual place the bar is, then the floor; and where the bats are. */
+        /** As in the layout. */
+        const val BAR_SHARE = 0.86f
         const val TABLE = 62f
         const val FLOOR = 166f
         const val HIGH = 22f

@@ -22,10 +22,12 @@ final class PingPong: SwipeLevel {
     private var held: CGFloat = 0
     private var isRally: Bool { isHard && returns > 0 }
     private var isThere: Bool { !isRally || way >= PingPong.soon }
-    private var end: CGFloat { min(barWidth / 2 + 50, W / 2 - 37) }
+    /// Where the players stand, clear of a camera in the screen, and the half of the table between them.
+    private var end: CGFloat { min(barWidth / 2 + 50, W / 2 - max(37, margin + 26)) }
+    private var half: CGFloat { min(barWidth / 2, end - 37) }
 
     override func build() {
-        bar.center.y = barY + PingPong.table
+        bar.sized(2 * half, bar.bounds.height).at(W / 2, barY + PingPong.table)
         picture = Picture(self, CGRect(x: -W / 2, y: -60, width: W, height: 236), behind: true) { [unowned self] in self.paint(Crayon(on: $0, time: self.age)) }
     }
 
@@ -68,7 +70,7 @@ final class PingPong: SwipeLevel {
 
     private func paint(_ crayon: Crayon) {
         let high = PingPong.high, table = PingPong.table, bat = end - 44
-        crayon.tennisTable(barWidth / 2, table, PingPong.floor)
+        crayon.tennisTable(half, table, PingPong.floor)
         // It rises and falls on the bat of who has it
         let hop = way >= 1 && !isRally ? abs(sin(held * .pi / 0.5)) * 24 : 0
         let from = onTheLeft ? bat : -bat, ballX = from - 2 * from * way
