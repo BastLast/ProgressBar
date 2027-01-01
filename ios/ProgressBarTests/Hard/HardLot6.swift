@@ -26,6 +26,15 @@ extension SolveTests {
                 }
                 if !self.isOver { self.level.up(from) }
             },
+            66: {
+                let die = self.level as! SixFaces
+                while let asked = die.asked, !self.isOver {
+                    self.react()
+                    self.hold = self.held(asked.x, asked.y, asked.z)
+                    self.waitFor { die.asked != asked }
+                }
+                self.wait(1)
+            },
             61: {
                 let phone = self.level as! PhoneCall
                 self.wait(1)

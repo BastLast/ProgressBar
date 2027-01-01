@@ -7,6 +7,7 @@ import android.view.MotionEvent
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.levels.PhoneCall
 import com.bastlast.progressbar.levels.ShutEye
+import com.bastlast.progressbar.levels.SixFaces
 import com.bastlast.progressbar.levels.StuckButton
 import com.bastlast.progressbar.levels.ZipFastener
 import kotlin.math.PI
@@ -21,6 +22,15 @@ class HardLot6Test : HardPlayer() {
         78 to {
             val level = this as ZipFastener
             zip(onScreen { level.threads }.flatMap { listOf(it + 0.02f, it - 0.11f) } + 1.03f)
+        },
+        66 to {
+            val die = this as SixFaces
+            while (!isOver) {
+                val asked = onScreen { die.asked } ?: break
+                react()
+                val limit = SystemClock.uptimeMillis() + 4_000
+                while (!isOver && onScreen { die.asked } == asked && SystemClock.uptimeMillis() < limit) held(60, asked.x * 9.8f, asked.y * 9.8f, asked.z * 9.8f)
+            }
         },
         61 to {
             val phone = this as PhoneCall
@@ -49,6 +59,9 @@ class HardLot6Test : HardPlayer() {
 
     override val old = mapOf<Int, Activity.() -> Unit>(
         78 to { zip(listOf(0.6f, 0.35f, 0.9f, 0.68f, 1.05f)) },
+        66 to {
+            for ((x, y, z) in listOf(Triple(0f, 0f, 1f), Triple(1f, 0f, 0f), Triple(0f, 1f, 0f), Triple(-1f, 0f, 0f), Triple(0f, -1f, 0f), Triple(0f, 0f, -1f))) held(1_000, x * 9.8f, y * 9.8f, z * 9.8f)
+        },
         61 to {
             held(800, 0f, 5f, 8f)
             answer { false }
