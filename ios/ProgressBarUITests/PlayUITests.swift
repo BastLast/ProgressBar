@@ -71,7 +71,7 @@ final class FirstTouchTests: Player {
     func testNumberButton() { open(19); for _ in 0..<5 { at(W / 2, barY / 2).tap() }; assertWon(19) }
     func testWavingHand() { open(21); for _ in 0..<5 { drag(W * 0.2, H * 0.7, W * 0.8, H * 0.7) }; assertWon(21) }
     func testStretchBar() { open(22); app.windows.firstMatch.pinch(withScale: 4, velocity: 3); assertWon(22) }
-    func testGoBack() { open(33); for _ in 0..<5 { drag(4, H / 2, W * 0.4, H / 2) }; assertWon(33) }
+    func testGoBack() { open(33); for _ in 0..<3 { drag(4, H / 2, W * 0.4, H / 2) }; assertWon(33) }
     func testLyingBar() { open(34); drag(barLeft + barWidth - 2, barY, barLeft - 10, barY, hold: 0.2); assertWon(34) }
     func testHiddenBar() {
         open(42)
@@ -113,7 +113,7 @@ final class ObjectTests: Player {
         // A pull too short to be felt is made again
         // The lock is lower on a taller screen
         let top = H * 0.26 + 30 + (H - 400) * 0.35
-        for _ in 0..<4 where number.label == here { drag(W / 2, top, W / 2, top - 100, hold: 0.3); sleep(1) }
+        for _ in 0..<2 where number.label == here { drag(W / 2, top, W / 2, top - 100, hold: 0.3); sleep(1) }
         assertWon(76)
     }
     func testUsbKey() {
@@ -272,7 +272,7 @@ final class UprightTests: Player {
     }
 
     func testMissingPiece() { open(37); snap("37"); drag(W / 2, below, W / 2 + 10, barY); assertWon(37) }
-    func testGoBack() { open(33); snap("33"); for _ in 0..<5 { drag(4, H / 2, W * 0.4, H / 2) }; assertWon(33) }
+    func testGoBack() { open(33); snap("33"); for _ in 0..<3 { drag(4, H / 2, W * 0.4, H / 2) }; assertWon(33) }
     func testAroundTheScreen() { open(90); snap("90"); drag(W * 0.7, H * 0.9, W * 0.3, H * 0.9); assertWon(90) }
 
     /// From the edge of the screen itself, well above the level.
@@ -304,7 +304,7 @@ final class SystemTests: Player {
         XCTAssertTrue(copy.waitForExistence(timeout: 30))
         copy.tap()
         frame.tap()
-        for _ in 0..<4 where number.label != "1" {
+        for _ in 0..<2 where number.label != "1" {
             let paste = app.menuItems["Paste"]
             if !paste.waitForExistence(timeout: 1) { frame.tap() }
             if !paste.waitForExistence(timeout: 2) { frame.press(forDuration: 1.2) }
