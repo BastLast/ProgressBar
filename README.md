@@ -82,14 +82,15 @@ Every push runs all of it on GitHub ([CI](.github/workflows/ci.yml)): the tests 
 
 1. The version, the same for both games: `versionName` in `app/build.gradle` and `MARKETING_VERSION` in the Xcode project. Each has its own build number, `versionCode` and `CURRENT_PROJECT_VERSION`, which goes up every time.
 2. What is new: `CHANGELOG.md`, which TestFlight and GitHub show, `store/*/nouveautes.txt` for Google Play and `store/appstore/*/whatsnew.txt` for the App Store. `python3 scripts/release.py check` tells what is missing. Then `python3 store/fdroid/make.py` carries it over to F-Droid, which builds the game by itself from each tag `v*`.
-3. Merge into `master`. Once the CI is green, the version that has no tag yet waits for an approval on GitHub, then goes to its store, and gets its tag and [its release](https://github.com/BastLast/ProgressBar/releases) ([how](.github/workflows/release.yml)).
+3. Merge into `master`, which sends nothing by itself.
+4. Make the tag on GitHub, from `master`: that is the release. The CI runs once more, each store waits for an approval, then the game goes there and [its release](https://github.com/BastLast/ProgressBar/releases) gets its notes ([how](.github/workflows/release.yml)).
 
-| New | Goes to | Tag |
-|---|---|---|
-| Android version | Google Play, for everyone | `v2.4.0` |
-| iPhone version or build | TestFlight; the App Store is then up to App Store Connect | `ios-v2.4.0-12` |
+| Tag | Sends |
+|---|---|
+| `v2.5.0` | Android to Google Play, for everyone; the iPhone build to TestFlight as well, if it is new |
+| `ios-v2.5.0-26` | This iPhone build alone, to TestFlight; the App Store is then up to App Store Connect |
 
-No tag is made by hand. A push without a new version sends nothing. Started by hand, the workflow builds, signs and asks both stores whether they would let it in, without sending.
+A tag that is not the version in the code, or not on `master`, is refused. Started by hand, the workflow builds, signs and asks both stores whether they would let it in, without sending.
 
 The keys are secrets of the two environments of the repository, `google-play` and `app-store`, set by `scripts/set-release-secrets.sh`. They never go into the repository.
 
