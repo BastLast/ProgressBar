@@ -798,14 +798,18 @@ private final class SkipSign: UIControl {
 /// A level played by swiping, anywhere on the screen.
 class SwipeLevel: Level {
     private var from: CGPoint?
+    /// How far the finger has pulled, from where it was put down; 0 without a finger.
+    private(set) var pull: CGFloat = 0
 
     func swiped(_ toTheRight: Bool) {}
 
     override func down(_ p: CGPoint) { from = p }
+    override func move(_ p: CGPoint) { if let from { pull = p.x - from.x } }
 
     override func up(_ p: CGPoint) {
         guard let from else { return }
         self.from = nil
+        pull = 0
         let x = p.x - from.x
         if abs(x) > abs(p.y - from.y), abs(x) > 40 { swiped(x > 0) }
     }

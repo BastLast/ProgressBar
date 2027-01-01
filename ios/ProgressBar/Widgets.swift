@@ -333,22 +333,6 @@ func symbol(_ name: String, _ size: CGFloat, _ color: UIColor) -> UIImageView {
     return view
 }
 
-/// A ball resting at the left of its slide.
-func slide(_ level: Level) -> UIView {
-    let paint = level.paint, slide = UIView().sized(260, 56), ball = UIView().sized(40, 40)
-    slide.isUserInteractionEnabled = false
-    slide.layer.borderColor = paint.ink.cgColor
-    slide.layer.borderWidth = 2
-    slide.layer.cornerRadius = 28
-    slide.isAccessibilityElement = true
-    slide.accessibilityLabel = text("swipe")
-    ball.backgroundColor = paint.fill
-    ball.layer.cornerRadius = 20
-    slide.addSubview(ball)
-    level.add(slide, level.W / 2, level.below)
-    return ball.at(28, 28)
-}
-
 func length(_ vector: SIMD3<Double>) -> Double { (vector * vector).sum().squareRoot() }
 
 extension UIView {
