@@ -1,27 +1,33 @@
 package com.bastlast.progressbar.levels
 
 import android.annotation.SuppressLint
-import android.graphics.Canvas
-import android.graphics.Path
 import android.graphics.PointF
 import android.os.Bundle
 import android.util.SparseArray
 import android.view.MotionEvent
 import androidx.core.util.size
 import com.bastlast.progressbar.R
-import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.floor
 
-/** Seven piano keys to light together. They go out too fast to be pressed one by one: slide over them all. */
+/**
+ * Seven piano keys to light together. They go out too fast to be pressed one by one: slide over them all. Each lights a
+ * candle: see [CandlePiano].
+ *
+ * In the hard version the finger goes there, back and there again, without leaving the keys.
+ */
 class PianoKeys : Level() {
-    private val scene: Scene by lazy { Scene(this, R.string.scene45, step = ::step, draw = { paint() }) }
+    private val scene: Scene by lazy { Scene(this, R.string.scene45, step = ::step, behind = true, draw = { piano.draw(this) }) }
 
-    /** Seconds each key still has to shine, and how far it is pressed. */
+    private val piano by lazy { CandlePiano(scene) }
+    override val fuse = 15
+
+    /** In the hard version, how many times they were all lit. */
+    private var times = 0
+
+    /** Seconds each key still has to shine. */
     private val shining = FloatArray(KEYS)
-    private val pressed = FloatArray(KEYS)
     private val fingers = SparseArray<PointF>()
-    private var calm = 0f
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -59,40 +65,37 @@ class PianoKeys : Level() {
         val first = ceil(minOf(from.x, to.x) / PITCH + KEYS / 2f - 1).toInt()
         val last = floor(maxOf(from.x, to.x) / PITCH + KEYS / 2f).toInt()
         for (key in first.coerceAtLeast(0)..last.coerceAtMost(KEYS - 1)) {
-            shining[key] = SHINE_SECONDS
+            shining[key] = hard(SHINE_SECONDS, HARD_SHINE_SECONDS)
         }
     }
 
     private fun step(seconds: Float) {
-        calm = if (fingers.size > 0) 0f else calm + seconds
         // Counted before they fade: a slow phone does not make them shorter
-        filled = shining.count { it > 0 } * FULL / KEYS
-        for (key in 0 until KEYS) {
-            pressed[key] = pressed[key].towards(if (shining[key] > 0) 1f else 0f, 20f, seconds)
-            shining[key] = (shining[key] - seconds).coerceAtLeast(0f)
+        val lit = shining.count { it > 0 }
+        if (isHard) {
+            if (filled < FULL) count(lit)
+        } else {
+            filled = lit * FULL / KEYS
         }
+        val lasts = hard(SHINE_SECONDS, HARD_SHINE_SECONDS)
+        for (key in 0 until KEYS) {
+            // All burn on once it is won
+            if (filled < FULL) shining[key] = (shining[key] - seconds).coerceAtLeast(0f)
+            piano.flames[key] = shining[key] / lasts
+        }
+        piano.isPlayed = fingers.size > 0
+        piano.step(seconds)
     }
 
-    private fun Canvas.paint() {
-        // From time to time, a wave goes through the keys the way the finger should
-        val wave = calm % 3 * 12 - 9
-        val lifts = FloatArray(KEYS) { if (calm > 0) (1 - abs(wave - it) / 1.6f).coerceAtLeast(0f) * -12 else 0f }
-        for (key in 0 until KEYS) {
-            val x = (key - KEYS / 2) * PITCH
-            val y = lifts[key] + pressed[key] * 7
-            val shape = Path().apply {
-                addRoundRect(x - 38, TOP + y, x + 38, BOTTOM + y, floatArrayOf(4f, 4f, 4f, 4f, 14f, 14f, 14f, 14f), Path.Direction.CW)
-            }
-            drawPath(shape, scene.solid(if (shining[key] > 0) scene.fill else scene.track))
-            drawPath(shape, scene.line(if (shining[key] > 0) scene.fill else scene.shade(0.6f), 3f))
+    /** All blown out at once each time, and back to nothing for who lifts the finger. */
+    private fun count(lit: Int) {
+        if (lit == KEYS) {
+            times++
+            if (times < HARD_TIMES) shining.fill(0f)
         }
-        // The black keys are only there to say piano
-        for (key in listOf(0, 1, 3, 4, 5)) {
-            val x = (key - KEYS / 2 + 0.5f) * PITCH
-            val y = (lifts[key] + lifts[key + 1]) / 2
-            drawRoundRect(x - 21, TOP - 4 + y, x + 21, TOP + 56 + y, 7f, 7f, scene.solid(scene.ground))
-            drawRoundRect(x - 17, TOP - 2 + y, x + 17, TOP + 52 + y, 5f, 5f, scene.solid(scene.shade(0.6f)))
-        }
+        // After the last key was counted: the finger may leave with it
+        if (fingers.size == 0 && times < HARD_TIMES) times = 0
+        filled = if (times == HARD_TIMES) FULL else (times * KEYS + lit % KEYS) * FULL / (KEYS * HARD_TIMES)
     }
 
     private companion object {
@@ -101,5 +104,7 @@ class PianoKeys : Level() {
         const val TOP = 48f
         const val BOTTOM = 166f
         const val SHINE_SECONDS = 0.6f
+        const val HARD_SHINE_SECONDS = 0.55f
+        const val HARD_TIMES = 3
     }
 }

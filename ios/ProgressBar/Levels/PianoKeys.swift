@@ -1,45 +1,35 @@
 import UIKit
 
-/// Seven keys to be lit together, that go out too fast to be tapped: slide over them all.
+/// Seven keys to be lit together, that go out too fast to be tapped: slide over them all. Each lights a candle: see
+/// `CandlePiano`.
+///
+/// In the hard version the finger goes there, back and there again, without leaving the keys.
 final class PianoKeys: Level {
-    private static let glow = 0.75
-    private var notes: [UIView] = [], lights: [UIView] = [], sharps: [(view: UIView, after: Int)] = [], left = [Double](repeating: 0, count: 7)
+    private var glow: Double { hard(0.75, 0.55) }
+    private lazy var piano = CandlePiano(self, behind: true)
+    private var left = [Double](repeating: 0, count: 7)
     private var finger: CGPoint?
     private var gap: CGFloat { W / 10 }
     private var high: CGFloat { (H - barY) * 0.57 }
+    override var fuse: Double { 15 }
+    /// In the hard version, how many times they were all lit.
+    private var times = 0
+    private static let hardTimes = 3
 
     override func build() {
+        piano.pitch = gap
+        piano.keyTop = below - barY + 4 - high / 2
+        piano.keyLow = piano.keyTop + high
         for index in 0..<7 {
-            let note = UIView().sized(gap - 6, high).named("note\(index)"), light = UIView()
-            for view in [note, light] { view.isUserInteractionEnabled = false }
-            // Square above and round below, as the keys of a piano
-            note.layer.cornerRadius = 14
-            note.layer.maskedCorners = [.layerMinXMaxYCorner, .layerMaxXMaxYCorner]
-            note.clipsToBounds = true
-            note.backgroundColor = paint.track
-            note.layer.borderWidth = 3
-            note.layer.borderColor = paint.mid.cgColor
-            light.backgroundColor = paint.fill
-            note.addSubview(light)
-            notes.append(add(note, W / 2 + CGFloat(index - 3) * gap, below + 4))
-            lights.append(light)
+            let note = UIView().sized(gap - 6, high).named("note\(index)")
+            note.isUserInteractionEnabled = false
+            add(note, W / 2 + CGFloat(index - 3) * gap, below + 4)
         }
-        // The black keys are only there to say piano: the finger goes through them
-        for index in [0, 1, 3, 4, 5] {
-            let sharp = UIView().sized(gap * 0.5, high * 0.5), top = UIView(frame: sharp.bounds.insetBy(dx: 4, dy: 4))
-            sharp.isUserInteractionEnabled = false
-            sharp.backgroundColor = paint.ground
-            sharp.layer.cornerRadius = 7
-            top.backgroundColor = paint.mid
-            top.layer.cornerRadius = 5
-            sharp.addSubview(top)
-            sharps.append((add(sharp, W / 2 + (CGFloat(index) - 2.5) * gap, below + 4 - high * 0.25 - 5), index))
-        }
+        piano.step(0)
     }
 
     // Several fingers light several keys, but only the first one slides
-    override func touched(_ p: CGPoint) { light(p) }
-    override func down(_ p: CGPoint) { finger = p }
+    override func down(_ p: CGPoint) { finger = p; light(p) }
     override func up(_ p: CGPoint) { finger = nil }
 
     override func move(_ p: CGPoint) {
@@ -54,24 +44,36 @@ final class PianoKeys: Level {
     }
 
     private func light(_ p: CGPoint) {
-        guard let index = notes.firstIndex(where: { abs(p.x - $0.center.x) <= gap / 2 && abs(p.y - $0.center.y) < high / 2 + 12 }) else { return }
+        let index = Int(((p.x - W / 2) / gap + 3.5).rounded(.down))
+        guard (0..<7).contains(index), abs(p.y - below - 4) < high / 2 + 12 else { return }
         if left[index] <= 0 { tap() }
-        left[index] = PianoKeys.glow
+        left[index] = glow
     }
 
     override func tick(_ dt: Double) {
         left = left.map { max(0, $0 - dt) }
         if let finger { light(finger) }
-        // Now and then a wave runs along the keys, as a finger would
-        let wave = time.truncatingRemainder(dividingBy: 3.5) * 14 - 6
-        let rises = (0..<7).map { finger == nil ? CGFloat(max(0, 1 - abs(wave - Double($0)))) * 14 : 0 }
-        for index in 0..<7 {
-            let share = CGFloat(left[index] / PianoKeys.glow)
-            lights[index].frame = CGRect(x: 0, y: high * (1 - share), width: gap - 6, height: high * share)
-            notes[index].transform = .init(translationX: 0, y: share > 0 ? 5 : -rises[index])
-            notes[index].layer.borderColor = (share > 0 ? paint.fill : paint.mid).cgColor
+        let lit = left.filter { $0 > 0 }.count
+        if isHard { count(lit) } else { filled = Double(lit) / 7 * 100 }
+        live(dt)
+    }
+
+    /// All blown out at once each time, and back to nothing for who lifts the finger.
+    private func count(_ lit: Int) {
+        if lit == 7 {
+            times += 1
+            if times < PianoKeys.hardTimes { left = left.map { _ in 0 } }
         }
-        for sharp in sharps { sharp.view.transform = .init(translationX: 0, y: -(rises[sharp.after] + rises[sharp.after + 1]) / 2) }
-        filled = Double(left.filter { $0 > 0 }.count) / 7 * 100
+        // After the last key was counted: the finger may leave with it
+        if finger == nil && times < PianoKeys.hardTimes { times = 0 }
+        filled = times == PianoKeys.hardTimes ? 100 : Double(times * 7 + lit % 7) * 100 / Double(7 * PianoKeys.hardTimes)
+    }
+
+    override func advance(_ dt: Double) { super.advance(dt); if isEnded { live(dt) } }
+
+    private func live(_ dt: Double) {
+        for index in 0..<7 { piano.flames[index] = CGFloat(left[index] / glow) }
+        piano.isPlayed = finger != nil
+        piano.step(dt)
     }
 }
