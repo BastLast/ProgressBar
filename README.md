@@ -101,7 +101,7 @@ Every push runs all of it on GitHub ([CI](.github/workflows/ci.yml)): the tests 
 
 1. The version, the same for both games: `versionName` in `app/build.gradle` and `MARKETING_VERSION` in the Xcode project. Each has its own build number, `versionCode` and `CURRENT_PROJECT_VERSION`, which goes up every time.
 2. What is new: `CHANGELOG.md`, which TestFlight and GitHub show, `store/*/nouveautes.txt` for Google Play and `store/appstore/*/whatsnew.txt` for the App Store. `python3 scripts/release.py check` tells what is missing. Then `python3 store/fdroid/make.py` carries it over to F-Droid, which builds the game by itself from each tag `v*`.
-3. Merge into `master`. Once the CI is green, the version that has no tag yet waits for an approval on GitHub, then goes to its store, and gets its tag and [its release](https://github.com/BastLast/ProgressBar/releases), with both APKs ([how](.github/workflows/release.yml)).
+3. Merge into `master`. Once the CI is green, the version that has no tag yet waits for an approval on GitHub, then goes to its store, and gets its tag and [its release](https://github.com/BastLast/ProgressBar/releases), with both APKs, which go to [itch.io](https://bastlast.itch.io/progressbar) too ([how](.github/workflows/release.yml)).
 
 | New | Goes to | Tag |
 |---|---|---|
@@ -110,7 +110,7 @@ Every push runs all of it on GitHub ([CI](.github/workflows/ci.yml)): the tests 
 
 No tag is made by hand. A push without a new version sends nothing. Started by hand, the workflow builds, signs and asks both stores whether they would let it in, without sending.
 
-The keys are secrets of the two environments of the repository, `google-play` and `app-store`, set by `scripts/set-release-secrets.sh`. They never go into the repository.
+The keys are secrets of the two environments of the repository, `google-play` and `app-store`, set by `scripts/set-release-secrets.sh`; that of itch.io, `BUTLER_API_KEY`, by `gh secret set BUTLER_API_KEY --env google-play`. They never go into the repository.
 
 ## Add a level
 

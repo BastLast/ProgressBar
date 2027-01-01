@@ -108,6 +108,11 @@ jobs:
       - run: pip install --quiet 'google-auth==2.*' 'requests==2.*'
       - name: Google Play lets it in
         run: python3 scripts/play.py hello
+      - name: itch.io lets it in
+        if: env.SENT == 'false'
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: scripts/itch.sh hello
       - name: Send to Google Play
         if: env.SENT == 'true'
         run: python3 scripts/play.py send app/build/outputs/bundle/playRelease/app-play-release.aab production completed "ProgressBar-${TAG#v}-play.apk"
@@ -119,6 +124,12 @@ jobs:
           python3 scripts/release.py notes "$TAG" > "$RUNNER_TEMP/notes.md"
           mv foss.apk "ProgressBar-${TAG#v}-foss.apk"
           gh release create "$TAG" "ProgressBar-${TAG#v}-play.apk" "ProgressBar-${TAG#v}-foss.apk" --target "$SHA" --title "ProgressBar ${TAG#v}" --notes-file "$RUNNER_TEMP/notes.md"
+      # Last: should it fail, the version is out all the same, and scripts/itch.sh can be run by hand
+      - name: Send to itch.io
+        if: env.SENT == 'true'
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: scripts/itch.sh send "${TAG#v}" "ProgressBar-${TAG#v}-play.apk" "ProgressBar-${TAG#v}-foss.apk"
 
   iphone:
     name: iPhone
