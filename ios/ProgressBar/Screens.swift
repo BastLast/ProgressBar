@@ -392,6 +392,10 @@ final class Settings: Screen, UITextFieldDelegate {
             play(surprise)
             return
         }
+        if Post.shared != nil, let code = Post.read(field.text ?? "") {
+            receive(code) { [game] _ in game.show(Workshop(game)) }
+            return
+        }
         switch game.progress.enter(code: field.text ?? "") {
         case .wrong:
             field.shakeSideways()

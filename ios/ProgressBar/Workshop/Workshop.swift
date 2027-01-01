@@ -24,6 +24,10 @@ final class Workshop: Screen {
         scroll.delaysContentTouches = true
         addSubview(scroll)
         add(BackSign(self), 34, 34)
+        if Post.shared != nil {
+            let code = Chip(text("code"), paint, sign: "square.and.arrow.down") { [unowned self] in self.askCode() }.named("code")
+            add(code, W - max(64, margin) - code.bounds.width / 2, 30)
+        }
         refresh()
     }
 
@@ -59,12 +63,37 @@ final class Workshop: Screen {
         scroll.contentSize = CGSize(width: W, height: grid.y)
     }
 
+    private func askCode() {
+        let field = CodeField(paint)
+        func go() {
+            guard let code = Post.read(field.text ?? "") else { field.shakeSideways(); Sounds.shared.play(.fail); return }
+            receive(code) { [unowned self] item in
+                self.refresh()
+                item.isReceived ? self.play(item) : self.ask(text("w_is_yours"), [self.key("OK", "ok") { [unowned self] in self.dismissQuestion() }])
+            }
+        }
+        field.onDone = go
+        ask(text("code"), field: field, atTop: true, [key(text("back"), "close") { [unowned self] in self.dismissQuestion() }, key("OK", "ok", go)])
+        field.becomeFirstResponder()
+    }
+
     private func tile(_ item: Shelf.Item, _ size: CGSize, _ name: String, _ action: @escaping () -> Void) -> LevelTile {
         let tile = LevelTile(item, self, size).named(name)
         tile.onPress = action
         // Under a finger that stays
-        tile.menu = UIMenu(children: [
-            Choose.item(text("play"), sign: "play.fill", isOff: item.recipes.isEmpty) { [unowned self] in self.play(item) },
+        var more: [UIMenuElement] = []
+        if Post.shared != nil {
+            if item.isReceived {
+                if item.code != nil { more.append(Choose.item(text("w_report"), sign: "exclamationmark.bubble") { [unowned self] in self.report(item) }) }
+            } else {
+                let note = item.share.map { Post.write($0.code) } ?? (item.isChanged ? text("w_changed") : item.isWon ? nil : text("w_not_won"))
+                more.append(Choose.item(text("w_share"), sign: "square.and.arrow.up", subtitle: note) { [unowned self] in self.share(item) })
+                if item.shares.contains(where: { $0.key != nil }) {
+                    more.append(Choose.item(text("w_take_back"), sign: "arrow.uturn.backward") { [unowned self] in self.takeBack(item) { [unowned self] in self.refresh() } })
+                }
+            }
+        }
+        tile.menu = UIMenu(children: [Choose.item(text("play"), sign: "play.fill", isOff: item.recipes.isEmpty) { [unowned self] in self.play(item) }] + more + [
             Choose.item(text("w_delete"), sign: "trash", isBad: true) { [unowned self] in
                 self.ask(text(item.isChain ? "w_delete_chain_sure" : "w_delete_sure"), [
                     self.key(text("back"), "stay") { [unowned self] in self.dismissQuestion() },
@@ -76,6 +105,7 @@ final class Workshop: Screen {
     }
 
     private func play(_ item: Shelf.Item) {
+        let item = shelf.items.first { $0.id == item.id } ?? item
         Workshop.play(item, from: self, on: shelf) { [game] in game.show(Workshop(game)) }
     }
 
@@ -178,6 +208,12 @@ final class LevelTile: UIButton {
         addSubview(sign)
         sign.at(size.width - 15, 15)
         accessibilityValue = text(item.isWon ? "w_is_won" : "w_not_won")
+        // Out there, as it is now or as it was
+        if !item.shares.isEmpty {
+            let out = symbol(item.isChanged ? "arrow.triangle.2.circlepath" : "square.and.arrow.up", 13, paint.ink)
+            addSubview(out)
+            out.at(size.width - 36, 14)
+        }
         guard item.isChain else { return }
         badge("\(item.reached > 0 ? "\(item.reached)/" : "")\(item.recipes.count)", "link", paint)
         accessibilityLabel = "\(text("w_chain")) \(item.recipes.count)"

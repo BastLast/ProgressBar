@@ -3,7 +3,7 @@ import XCTest
 
 /// The levels of the game made again in the workshop: what it can do, and must go on doing.
 final class RemakeTests: XCTestCase {
-    private static let all: [Remake] = {
+    static let all: [Remake] = {
         let urls = Bundle(for: RemakeTests.self).urls(forResourcesWithExtension: "json", subdirectory: nil) ?? []
         return urls.compactMap { url in
             do { return try JSONDecoder().decode(Remake.self, from: Data(contentsOf: url)) } catch { XCTFail("\(url.lastPathComponent): \(error)"); return nil }

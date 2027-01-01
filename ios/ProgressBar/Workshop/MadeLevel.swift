@@ -117,6 +117,7 @@ final class MadeLevel: Screen {
     private var lastShake = -1.0, lastTouch = -1.0, turned = 0.0, falling = 0.0, darkFor = 0.0
     private var lastMotion: TimeInterval?
     private var lastMinute: Int?
+    private var leader: UITouch?, isLifted = false
     private var lastTap = (time: -1.0, place: CGPoint.zero), spread: CGFloat?
     private var lastForce = SIMD3<Double>()
     private var fingers: [UITouch: (thing: Int?, from: CGPoint, grip: CGPoint)] = [:]
@@ -241,7 +242,7 @@ final class MadeLevel: Screen {
         let before = machine.states
         machine.tick(dt)
         // A tap shorter than a frame was seen all the same
-        if fingers.isEmpty && machine.world.finger != nil { point(nil) }
+        if isLifted || fingers.isEmpty && machine.world.finger != nil { isLifted = false; point(nil) }
         sing(before)
         for effect in machine.effects { feel(effect) }
         machine.effects = []
@@ -398,7 +399,9 @@ final class MadeLevel: Screen {
             let p = touch.location(in: self), id = thing(at: p), frame = id.map(machine.frame) ?? .zero
             fingers[touch] = (id, p, CGPoint(x: p.x - frame.midX, y: p.y - frame.midY))
             press(id)
-            point(p)
+            // What follows the finger follows the first one
+            if leader == nil { leader = touch }
+            if leader === touch { point(p) }
             // Twice at the same place
             if machine.time - lastTap.time < 0.35, p.distance(to: lastTap.place) < 50 { machine.post(.doubleTap); lastTap.time = -1 } else { lastTap = (machine.time, p) }
         }
@@ -409,7 +412,7 @@ final class MadeLevel: Screen {
         for touch in touches {
             guard let one = fingers[touch] else { continue }
             drag(one.thing, to: touch.location(in: self) - one.grip)
-            point(touch.location(in: self))
+            if leader === touch { point(touch.location(in: self)) }
         }
         if let spread, let gap {
             if gap > spread * 1.4 { machine.post(.pinchOut); self.spread = gap }
@@ -425,6 +428,7 @@ final class MadeLevel: Screen {
             if (recipe.thing(one.thing)?.loose ?? .no) == .no { swipe(one.from, touch.location(in: self)) }
         }
         spread = gap
+        if let leader, touches.contains(leader) { self.leader = nil; isLifted = true }
         // `advance` lifts it, once the rules have seen it
     }
 
@@ -436,6 +440,6 @@ final class MadeLevel: Screen {
 
     override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
         for touch in touches { lift(fingers.removeValue(forKey: touch)?.thing) }
-        if fingers.isEmpty { point(nil) }
+        if let leader, touches.contains(leader) { self.leader = nil; point(nil) }
     }
 }

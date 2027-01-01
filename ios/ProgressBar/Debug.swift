@@ -12,6 +12,7 @@ import UIKit
 ///     -screen settings    opens a screen
 ///     -offer YES          lets the game propose Game Center, which would cover the rest
 ///     -heard YES          lets the noises out of the simulator, mute otherwise
+///     -recipes /a/folder  draws each made level of its .json files (see `Remake`) beside it, then stops
 ///     -shots /a/folder    draws every screen and level into this folder, then stops
 enum Debug {
     private static var options: UserDefaults { .standard }
@@ -32,6 +33,10 @@ enum Debug {
     static func start(_ game: Game) -> Bool {
         if let folder = options.string(forKey: "shots") {
             shoot(game, folder)
+            return true
+        }
+        if let folder = options.string(forKey: "recipes") {
+            shootRecipes(game, folder)
             return true
         }
         if let screen = options.string(forKey: "screen") {
@@ -65,6 +70,25 @@ enum Debug {
         guard let level = game.screen as? Level else { return }
         level.offerHelp()
         level.help()
+    }
+
+    private static func shootRecipes(_ game: Game, _ folder: String) {
+        struct One: Decodable { let recipe: Recipe? }
+        let files = ((try? FileManager.default.contentsOfDirectory(atPath: folder)) ?? []).filter { $0.hasSuffix(".json") }.sorted()
+        func next(_ index: Int) {
+            guard index < files.count else { try? Data().write(to: URL(fileURLWithPath: folder + "/finished")); return }
+            let path = folder + "/" + files[index]
+            guard let data = FileManager.default.contents(atPath: path), let recipe = (try? JSONDecoder().decode(One.self, from: data))?.recipe else { next(index + 1); return }
+            game.show(MadeLevel(game, recipe) { _ in })
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) {
+                let view = game.view!, format = UIGraphicsImageRendererFormat()
+                format.scale = 0.6
+                let picture = UIGraphicsImageRenderer(bounds: view.bounds, format: format).pngData { _ in view.drawHierarchy(in: view.bounds, afterScreenUpdates: false) }
+                try? picture.write(to: URL(fileURLWithPath: path + ".png"))
+                next(index + 1)
+            }
+        }
+        next(0)
     }
 
     /// One picture per screen and level, for each look unless one is given.

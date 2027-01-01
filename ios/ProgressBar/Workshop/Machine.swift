@@ -234,12 +234,12 @@ final class Machine {
             case .set: count(step.thing) { _ in Double(step.amount) }; forget(step.thing)
             case .copy: if let other = value(step.other) { count(step.thing) { _ in other }; forget(step.thing) }
             case .measure: measure(step.thing, step.other)
-            case .readLight: count(step.thing) { _ in world.brightness * 100 }
-            case .readTilt: count(step.thing, upTo: -90...90) { _ in -asin(world.up.x.clamped(-1, 1)) * 180 / .pi }
-            case .readNorth: if let heading = world.heading { count(step.thing) { _ in min(heading, 360 - heading) } }
-            case .readTurn: count(step.thing) { $0 + world.turned }
-            case .readSeconds: count(step.thing) { _ in Double(world.seconds) }
-            case .readAway: count(step.thing) { _ in world.away }
+            case .readLight: count(step.thing) { _ in world.brightness * 100 }; forget(step.thing)
+            case .readTilt: count(step.thing, upTo: -90...90) { _ in -asin(world.up.x.clamped(-1, 1)) * 180 / .pi }; forget(step.thing)
+            case .readNorth: if let heading = world.heading { count(step.thing) { _ in min(heading, 360 - heading) } }; forget(step.thing)
+            case .readTurn: count(step.thing) { $0 + world.turned }; forget(step.thing)
+            case .readSeconds: count(step.thing) { _ in Double(world.seconds) }; forget(step.thing)
+            case .readAway: count(step.thing) { _ in world.away }; forget(step.thing)
             case .random: if isBeat { count(step.thing) { _ in Double(Int.random(in: 1...max(1, step.amount))) } }
             case .left: shift(step.thing, -amount, 0)
             case .right: shift(step.thing, amount, 0)
@@ -252,7 +252,7 @@ final class Machine {
             case .lean: lean(step.thing, Double(step.amount))
             // A marble: it gathers speed down the slope, and keeps some at the edges
             case .slide: change(step.thing) { $0.vx -= world.up.x * amount; $0.vy += world.up.y * amount }
-            case .turnTo: if let turn = value(step.other) { change(step.thing) { $0.turn = turn } }
+            case .turnTo: if let turn = value(step.other) { let own = Double(recipe.thing(step.thing)?.turn ?? 0); change(step.thing) { $0.turn = own + turn } }
             case .toggle: if isBeat { change(step.thing) { $0.isHidden.toggle() } }
             case .follow: if let id = step.thing, let finger = world.finger { move(id, to: finger) }
             // Down the slope, as a marble would

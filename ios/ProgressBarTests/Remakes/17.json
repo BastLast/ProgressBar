@@ -1,95 +1,18 @@
 {
- "id": 17,
- "verdict": "close",
- "lost": "The bar cannot know that the volume is at its highest: a player who starts loud has to turn it down first.",
- "recipe": {
-  "format": 1,
-  "colour": 14,
-  "clue": "press up behind",
+ "id": 17, "verdict": "same",
+ "lost": "",
+ "recipe": {"format": 1, "clue": "press up behind", "colour": 14,
   "things": [
-   {
-    "id": 1,
-    "kind": "bar",
-    "w": 654,
-    "y": 428,
-    "value": 0
-   },
-   {
-    "id": 2,
-    "kind": "number",
-    "value": 14,
-    "tint": "ink",
-    "y": 216,
-    "w": 160,
-    "h": 100
-   },
-   {
-    "id": 3,
-    "kind": "sign",
-    "words": "bell",
-    "y": 714
-   }
+   {"id": 1, "kind": "bar", "w": 654, "y": 428},
+   {"id": 2, "kind": "number", "value": 14, "tint": "ink", "y": 216, "w": 160, "h": 100},
+   {"id": 3, "kind": "sign", "words": "music.note", "y": 714}
   ],
   "rules": [
-   {
-    "when": {
-     "kind": "volumeUp"
-    },
-    "then": [
-     {
-      "kind": "add",
-      "thing": 1,
-      "amount": 15
-     }
-    ]
-   },
-   {
-    "when": {
-     "kind": "volumeDown"
-    },
-    "then": [
-     {
-      "kind": "take",
-      "thing": 1,
-      "amount": 15
-     }
-    ]
-   },
-   {
-    "when": {
-     "kind": "atLeast",
-     "thing": 1,
-     "amount": 100
-    },
-    "then": [
-     {
-      "kind": "win"
-     }
-    ]
-   }
-  ]
- },
- "play": [
-  {
-   "times": 7,
-   "then": [
-    {
-     "event": "volumeUp"
-    },
-    {
-     "wait": 0.2
-    }
-   ]
-  }
- ],
- "wrong": [
-  {
-   "times": 10,
-   "then": [
-    {
-     "event": "volumeDown"
-    }
-   ]
-  }
- ]
+   {"when": {"kind": "volumeUp"}, "then": [{"kind": "add", "thing": 1, "amount": 15}]},
+   {"when": {"kind": "volumeUp"}, "ifs": [{"when": {"kind": "loudest"}}], "then": [{"kind": "set", "thing": 1, "amount": 100}]},
+   {"when": {"kind": "volumeDown"}, "then": [{"kind": "take", "thing": 1, "amount": 15}]},
+   {"when": {"kind": "atLeast", "thing": 1, "amount": 100}, "then": [{"kind": "win"}]}
+  ]},
+ "play": [{"event": "volumeUp"}, {"wait": 0.2}, {"loudest": true}, {"event": "volumeUp"}, {"wait": 0.2}],
+ "wrong": [{"loudest": true}, {"wait": 1}, {"loudest": false}, {"times": 10, "then": [{"event": "volumeDown"}]}]
 }

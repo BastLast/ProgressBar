@@ -295,8 +295,11 @@
 "w_chain_won" = "Chaîne terminée : %d niveaux à la suite !";
 "w_chains" = "Mes chaînes";
 "w_chains_later" = "Réussissez deux niveaux, à vous ou reçus, pour les jouer à la suite, en chaîne.";
+"w_changed" = "Modifié depuis le partage";
 "w_clue" = "Indice";
+"w_code_is" = "Le code à donner :";
 "w_colour" = "Couleur";
+"w_copy" = "Copier";
 "w_delete" = "Supprimer";
 "w_delete_chain_sure" = "Supprimer cette chaîne pour de bon ? Ses niveaux restent.";
 "w_delete_level" = "Supprimer ce niveau";
@@ -352,6 +355,7 @@
 "w_if_not" = "Sauf si";
 "w_in_order" = "Dans cet ordre";
 "w_is_won" = "Réussi";
+"w_is_yours" = "Ce niveau est l’un des vôtres.";
 "w_lacks" = "Il manque à cet appareil ce que demande ce niveau";
 "w_later" = "Plus tard";
 "w_level" = "Niveau";
@@ -381,8 +385,15 @@
 "w_rare_near" = "Les tablettes et certains téléphones ne sentent pas la main : tout le monde ne pourra pas gagner ce niveau.";
 "w_rare_north" = "Certains téléphones et tablettes n’ont pas de boussole : tout le monde ne pourra pas gagner ce niveau.";
 "w_received" = "Niveaux reçus";
+"w_report" = "Signaler";
+"w_report_sure" = "Signaler ce niveau comme choquant ou cassé ?";
+"w_reported" = "Merci, il sera vérifié.";
 "w_rules" = "Règles";
 "w_select" = "Touchez un objet pour le modifier. Tirez son coin pour changer sa taille.";
+"w_send" = "Envoyer";
+"w_send_words" = "J’ai fabriqué un niveau dans Progressbar ! Son code : %@ https://progressbar.bastlast.com";
+"w_share" = "Partager";
+"w_share_not_won" = "Réussissez-le d’abord : personne ne doit recevoir un niveau impossible.";
 "w_sign" = "Symbole";
 "w_sign_which" = "Lequel";
 "w_sooner" = "Plus tôt";
@@ -393,6 +404,8 @@
 "w_steps_look" = "Changer l’aspect";
 "w_steps_move" = "Déplacer";
 "w_steps_read" = "Mesurer un capteur";
+"w_take_back" = "Ne plus partager";
+"w_take_back_sure" = "Ses codes ne marcheront plus. Ceux qui l’ont déjà le gardent.";
 "w_take_out" = "Retirer";
 "w_then" = "Alors";
 "w_tint_fill" = "Couleur du niveau";
@@ -401,6 +414,11 @@
 "w_tint_line" = "Discrète";
 "w_tint_mid" = "Douce";
 "w_title" = "Atelier";
+"w_trouble_gone" = "Ce niveau n’est plus partagé.";
+"w_trouble_offline" = "Le serveur ne répond pas. Réessayez dans un instant.";
+"w_trouble_tooMany" = "Ça fait beaucoup pour aujourd’hui. Réessayez demain.";
+"w_trouble_tooNew" = "Ce niveau demande la dernière version du jeu.";
+"w_trouble_unknown" = "Aucun niveau n’a ce code.";
 "w_try" = "Essayer";
 "w_tune_click" = "Clic";
 "w_tune_drop" = "Goutte";
@@ -415,6 +433,7 @@
 "w_tune_token" = "Pièce";
 "w_twin" = "Dupliquer";
 "w_undo" = "Annuler";
+"w_wait_server" = "Un instant…";
 "w_when" = "Quand";
 "w_when_after" = "le niveau dure depuis";
 "w_when_airplane" = "le mode avion est activé";

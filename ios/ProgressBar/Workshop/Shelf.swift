@@ -2,6 +2,9 @@ import Foundation
 
 /// The levels and the chains made on this phone and those received, in one file.
 final class Shelf {
+    /// A code given to a level, and what proves that it is ours.
+    struct Share: Codable, Equatable { var code: String, key: String? }
+
     /// A level, or several to be played in a row.
     struct Item: Codable, Equatable, Identifiable {
         static let longest = 20
@@ -15,6 +18,19 @@ final class Shelf {
         var isWon = false
         /// How many of its levels are behind.
         var reached = 0
+        /// The code it was received by.
+        var code: String?
+        /// Every code it was ever shared by, the last one being that of how it is now unless `isChanged`.
+        var shares: [Share] = []
+        var isChanged = false
+
+        /// What it can be asked for by, as it is now.
+        var share: Share? { isChanged ? nil : shares.last }
+
+        mutating func shared(_ code: String, _ key: String?) {
+            shares = shares.filter { $0.code != code } + [Share(code: code, key: key ?? shares.first { $0.code == code }?.key)]
+            isChanged = false
+        }
 
         init(_ recipes: [Recipe], isChain: Bool = false, isReceived: Bool = false) {
             (self.recipes, self.isChain, self.isReceived) = (recipes, isChain, isReceived)
@@ -28,6 +44,9 @@ final class Shelf {
             isReceived = try c.decodeIfPresent(Bool.self, forKey: .isReceived) ?? false
             isWon = try c.decodeIfPresent(Bool.self, forKey: .isWon) ?? false
             reached = try c.decodeIfPresent(Int.self, forKey: .reached) ?? 0
+            code = try c.decodeIfPresent(String.self, forKey: .code)
+            shares = try c.decodeIfPresent([Share].self, forKey: .shares) ?? []
+            isChanged = try c.decodeIfPresent(Bool.self, forKey: .isChanged) ?? false
         }
 
         var isSound: Bool { recipes.count <= Item.longest && (isChain || recipes.count == 1) && reached >= 0 && recipes.allSatisfy(\.isSound) }

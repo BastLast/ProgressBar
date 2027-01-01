@@ -67,3 +67,32 @@ enum Choose {
     }
 
 }
+
+/// Where a code is typed.
+final class CodeField: UITextField, UITextFieldDelegate {
+    var onDone: (() -> Void)?
+
+    init(_ paint: Paint) {
+        super.init(frame: .zero)
+        delegate = self
+        font = Fonts.heavy(24)
+        textColor = paint.ink
+        tintColor = paint.ink
+        textAlignment = .center
+        layer.borderColor = paint.line.cgColor
+        layer.borderWidth = 2
+        layer.cornerRadius = 12
+        autocorrectionType = .no
+        spellCheckingType = .no
+        autocapitalizationType = .allCharacters
+        returnKeyType = .done
+        keyboardAppearance = .dark
+        attributedPlaceholder = NSAttributedString(string: "K7Q-M2X", attributes: [.foregroundColor: paint.line])
+        accessibilityLabel = ProgressBar.text("code")
+        named("field")
+    }
+
+    required init?(coder: NSCoder) { nil }
+
+    func textFieldShouldReturn(_ field: UITextField) -> Bool { onDone?(); return false }
+}

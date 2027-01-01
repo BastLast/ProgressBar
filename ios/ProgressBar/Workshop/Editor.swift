@@ -18,6 +18,7 @@ final class Draft {
     func change(_ how: (inout Recipe) -> Void) {
         var recipe = recipe
         how(&recipe)
+        if let now = shelf.items.first(where: { $0.id == item.id }) { item = now }
         guard recipe != self.recipe, recipe.isSound else { return }
         past = past.suffix(99) + [self.recipe]
         set(recipe)
@@ -28,12 +29,16 @@ final class Draft {
     private func set(_ recipe: Recipe) {
         // Its colour and its clue change nothing to how it is won
         if recipe.things != self.recipe.things || recipe.rules != self.recipe.rules { item.isWon = false }
+        // The code already given stays that of the level as it was
+        if !item.shares.isEmpty { item.isChanged = true }
         item.recipes = [recipe]
         if recipe.thing(selected) == nil { selected = nil }
         shelf.save(item)
     }
 
     func won() {
+        // It may have been shared meanwhile
+        item = shelf.items.first { $0.id == item.id } ?? item
         item.isWon = true
         shelf.save(item)
     }
@@ -141,7 +146,9 @@ final class Editor: Screen {
             if isWon { draft.won() }
             let editor = Editor(game, draft)
             game.show(editor)
-            if isWon { editor.ask(text("w_won"), [editor.key("OK", "ok") { [unowned editor] in editor.dismissQuestion() }]) }
+            guard isWon else { return }
+            editor.ask(text("w_won"), [editor.key("OK", "ok") { [unowned editor] in editor.dismissQuestion() }]
+                + (Post.shared == nil ? [] : [editor.key(text("w_share"), "share") { [unowned editor] in editor.dismissQuestion(); editor.share(draft.item) }]))
         })
     }
 

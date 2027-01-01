@@ -295,8 +295,11 @@
 "w_chain_won" = "Chain finished: %d levels in a row!";
 "w_chains" = "My chains";
 "w_chains_later" = "Win two levels, yours or received, to play them in a row, as a chain.";
+"w_changed" = "Changed since it was shared";
 "w_clue" = "Clue";
+"w_code_is" = "The code to give:";
 "w_colour" = "Colour";
+"w_copy" = "Copy";
 "w_delete" = "Delete";
 "w_delete_chain_sure" = "Delete this chain for good? Its levels stay.";
 "w_delete_level" = "Delete this level";
@@ -352,6 +355,7 @@
 "w_if_not" = "If not";
 "w_in_order" = "In this order";
 "w_is_won" = "Won";
+"w_is_yours" = "This level is one of yours.";
 "w_lacks" = "This device lacks what this level needs";
 "w_later" = "Later";
 "w_level" = "Level";
@@ -381,8 +385,15 @@
 "w_rare_near" = "Tablets and some phones cannot feel a hand: whoever gets this level might not be able to win it.";
 "w_rare_north" = "Some phones and tablets have no compass: whoever gets this level might not be able to win it.";
 "w_received" = "Received levels";
+"w_report" = "Report";
+"w_report_sure" = "Report this level as offensive or broken?";
+"w_reported" = "Thank you, it will be looked at.";
 "w_rules" = "Rules";
 "w_select" = "Touch something to change it. Pull its corner to resize it.";
+"w_send" = "Send";
+"w_send_words" = "I made a level in Progressbar! Its code: %@ https://progressbar.bastlast.com";
+"w_share" = "Share";
+"w_share_not_won" = "Win it first: nobody should get a level that cannot be won.";
 "w_sign" = "Symbol";
 "w_sign_which" = "Which one";
 "w_sooner" = "Sooner";
@@ -393,6 +404,8 @@
 "w_steps_look" = "Change the look";
 "w_steps_move" = "Move";
 "w_steps_read" = "Read a sensor";
+"w_take_back" = "Stop sharing";
+"w_take_back_sure" = "Its codes will stop working. Those who already have it keep it.";
 "w_take_out" = "Take out";
 "w_then" = "Then";
 "w_tint_fill" = "Colour of the level";
@@ -401,6 +414,11 @@
 "w_tint_line" = "Faint";
 "w_tint_mid" = "Soft";
 "w_title" = "Workshop";
+"w_trouble_gone" = "This level is no longer shared.";
+"w_trouble_offline" = "The server cannot be reached. Try again in a moment.";
+"w_trouble_tooMany" = "That is a lot for one day. Try again tomorrow.";
+"w_trouble_tooNew" = "This level needs the latest version of the game.";
+"w_trouble_unknown" = "No level has this code.";
 "w_try" = "Try";
 "w_tune_click" = "Click";
 "w_tune_drop" = "Drop";
@@ -415,6 +433,7 @@
 "w_tune_token" = "Coin";
 "w_twin" = "Duplicate";
 "w_undo" = "Undo";
+"w_wait_server" = "One moment…";
 "w_when" = "When";
 "w_when_after" = "the level has lasted";
 "w_when_airplane" = "airplane mode is on";

@@ -27,7 +27,9 @@ final class ChainPage: Screen {
     }
 
     private func change(_ how: (inout [Recipe]) -> Void) {
+        if let now = shelf.items.first(where: { $0.id == item.id }) { item = now }
         how(&item.recipes)
+        if !item.shares.isEmpty { item.isChanged = true }
         item.isWon = false
         item.reached = 0
         if item.recipes.isEmpty { shelf.remove(item.id) } else { shelf.save(item) }
