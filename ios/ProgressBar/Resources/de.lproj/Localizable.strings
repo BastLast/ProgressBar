@@ -298,8 +298,8 @@
 "scene61" = "Ein klingelndes Telefon";
 "scene62" = "Ein Teich unter dem Balken: Die Zahl und ein Knopf spiegeln sich darin";
 "scene63" = "Das ganze Level ist auf ein Blatt gedruckt, eine Ecke steht ab";
-"scene64" = "Ein laufendes Video: eine Pausetaste und eine Zeit, die bis 1:40 geht";
-"scene65" = "Der Pfeil einer Computermaus und ein Knopf";
+"scene64" = "Ein Fernseher: ein Samen in einem Topf, eine Pausentaste und eine Zeit, die bis 1:40 läuft; ein Marienkäfer wartet";
+"scene65" = "Ein Computer auf einem Tisch: ein Pfeil und ein Fenster mit einem Knopf auf dem Bildschirm, und eine Maus, die sich wie der Finger bewegt";
 "scene66" = "Ein in sechs Flächen aufgeklappter Würfel und ein Handy mit Würfelaugen, das sich wie deins dreht";
 "scene67" = "Ein Pflaster klebt auf dem Balken, eine Ecke löst sich";
 "scene68" = "Eine Folie mit neunzehn Blasen zum Zerdrücken und eine Zahl, deren Schlaufen wie sie glänzen";
@@ -318,14 +318,14 @@
 "scene82" = "Eine von Bäumen gesäumte Straße bis zum Horizont, ganz hinten ein winziger Balken und vorne breite Striche";
 "scene83" = "Das Symbol des Spiels und ein Finger, der lange darauf drückt";
 "scene84" = "Eine gestrandete Person auf einer winzigen Insel mit Palme pfeift, als wäre alles in Ordnung; der Balken ist der Horizont, an seinem anderen Ende ein winziges Schiff";
-"scene85" = "1 Prozent und zwei große Nullen";
+"scene85" = "Eine Leuchtreklame unter dem Balken sagt 1 Prozent; zwei Nullen sind davon auf den Gehweg gefallen und leuchten nicht";
 "scene86" = "Ein Sparschwein unter dem Balken, eine Münze ragt halb aus dem Schlitz auf seinem Rücken";
 "scene87" = "Ein voller, ganz dünner Balken, der ab und zu anschwillt";
 "scene88" = "Ein Zähler, der bis zu einer Million geht, und ein Knopf: plus 8. Die 8 neigt sich ab und zu";
 "scene89" = "Ein Tresor; seine Drehscheibe sieht aus wie ein Lenkrad, drei Riegel halten die Tür";
 "scene90" = "Eine Maus vor ihrem Loch, ein Käse am anderen Ende des Balkens, und dazwischen schläft eine dicke Katze auf dem Rücken";
 "scene91" = "Ein zur Schleife gebundener Schnürsenkel";
-"scene92" = "Der Balken füllt sich gleichmäßig und verschwindet dann hinter einer Wand, die seine zweite Hälfte verdeckt";
+"scene92" = "Jemand mit Hut rollt auf einer Straße einen Teppich aus und geht dann hinter einem Haus weiter, das am Ende eine Tür hat; der Knopf öffnet sie";
 "scene93" = "Neun Punkte auf einem nicht ganz sauberen Bildschirm";
 "scene94" = "Ein Balken aus blassem Plastik und eine Lampe mit Kette, die auf einer Schiene darüber gleitet";
 "scene94_off" = "Lampe aus, %d %% des Balkens leuchten";

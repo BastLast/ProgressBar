@@ -298,8 +298,8 @@
 "scene61" = "Telepon yang berdering";
 "scene62" = "Kolam di bawah bar: angka dan sebuah tombol terpantul di dalamnya";
 "scene63" = "Seluruh level tercetak di selembar kertas yang satu sudutnya terangkat";
-"scene64" = "Video yang sedang diputar: tombol jeda, dan waktu yang berjalan sampai 1:40";
-"scene65" = "Panah tetikus komputer, dan sebuah tombol";
+"scene64" = "Sebuah televisi: benih di dalam pot, tombol jeda, dan waktu yang berjalan sampai 1:40; seekor kepik menunggu";
+"scene65" = "Komputer di atas meja: panah dan jendela dengan tombol di layarnya, serta tetikus yang bergerak seperti jari";
 "scene66" = "Dadu yang dibuka menjadi enam sisi, dan ponsel bertitik dadu yang berputar seperti ponselmu";
 "scene67" = "Plester yang menempel di bar, satu sudutnya terlepas";
 "scene68" = "Selembar plastik dengan sembilan belas gelembung untuk dipecahkan, dan angka yang lingkarannya mengilap seperti gelembung itu";
@@ -318,14 +318,14 @@
 "scene82" = "Jalan yang diapit pepohonan sampai ke cakrawala, bar mungil di ujungnya, dan garis putus-putus lebar di latar depan";
 "scene83" = "Ikon permainan, dan jari yang menekannya lama";
 "scene84" = "Orang terdampar di pulau mungil dengan pohon kelapa bersiul seolah semua baik-baik saja; bar adalah cakrawala, dan kapal mungil ada di ujung lainnya";
-"scene85" = "1 persen, dan dua angka nol besar";
+"scene85" = "Papan neon di bawah bar bertuliskan 1 persen; dua angka nol jatuh ke trotoar, padam";
 "scene86" = "Celengan babi di bawah bilah, sekeping koin separuh keluar dari celah di punggungnya";
 "scene87" = "Bar penuh, sangat tipis, yang sesekali menggembung";
 "scene88" = "Penghitung yang naik sampai satu juta, dan sebuah tombol: tambah 8. Angka 8 sesekali miring";
 "scene89" = "Brankas; kenopnya mirip setir, dan tiga gerendel menahan pintunya";
 "scene90" = "Tikus di depan lubangnya, keju di ujung lain bar, dan di antaranya seekor kucing gemuk tidur telentang";
 "scene91" = "Tali sepatu yang diikat pita";
-"scene92" = "Bar terisi dengan laju tetap, lalu masuk ke balik dinding yang menyembunyikan paruh keduanya";
+"scene92" = "Seseorang bertopi membentangkan karpet di sepanjang jalan, lalu terus berjalan di belakang rumah yang punya pintu di ujungnya; tombol membukanya";
 "scene93" = "Sembilan titik di layar yang tidak begitu bersih";
 "scene94" = "Bar dari plastik pucat, dan lampu berantai yang bergeser pada rel di atasnya";
 "scene94_off" = "Lampu mati, %d%% bar berpendar";

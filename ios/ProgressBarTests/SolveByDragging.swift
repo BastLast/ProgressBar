@@ -65,12 +65,11 @@ extension SolveTests {
             }
         case 63: let corner = middle("corner"); drag([at(corner.x + 20, corner.y + 20), at(W * 0.3, H * 0.3)], in: 0.5); wait(1)
         case 65:
+            let mouse = l as! MouseArrow
             // The finger goes less far than the arrow
-            var tip = at(W * 0.2, l.below - 50)
-            for button in [at(W * 0.76, l.below), at(W * 0.27, l.below + 20), at(W * 0.55, l.below - 20)] {
-                let far = at((button.x - tip.x) / 1.3, (button.y - tip.y) / 1.3), start = at(far.x > 0 ? 100 : W - 100, 100)
-                drag([start, at(start.x + far.x, start.y + far.y)]); tap(at(W / 2, 60)); wait(0.2)
-                tip = button
+            for _ in 0..<3 {
+                let far = at((mouse.key.x - mouse.tip.x) / 1.3, (mouse.key.y - mouse.tip.y) / 1.3), start = at(far.x > 0 ? 100 : W - 100, 200)
+                drag([start, at(start.x + far.x, start.y + far.y)]); tap(at(W / 2, 60)); wait(0.5)
             }
         case 67: let corner = middle("corner"); drag([corner, at(corner.x - 300, corner.y - 20)]); wait(0.7)
         case 70:
@@ -88,7 +87,7 @@ extension SolveTests {
         case 81:
             func push() { drag([middle("plug"), at(W * 0.52, l.barY + 46)]); wait(0.6) }
             push(); press("plug"); push(); XCTAssertFalse(isWon); press("plug"); push()
-        case 85: for index in 0..<2 { drag([middle("zero\(index)"), at(W / 2 + 140, l.barY + 34)]); wait(0.3) }
+        case 85: for index in 0..<2 { drag([middle("zero\(index)"), at(W / 2 + 140, l.barY + 60)]); wait(0.4) }
         case 88:
             press("key")
             XCTAssertFalse(isWon)
@@ -149,7 +148,7 @@ extension SolveTests {
                 level.down(self.at(level.W - 100, level.door.y))
                 for _ in 0..<600 { if let ball = level.strays.last { level.move(self.at(ball.x + 40, ball.y)) }; self.wait(1.0 / 60) }
             },
-            65: { for _ in 0..<9 { self.tap(self.at(self.level.W * 0.76, self.level.below)); self.wait(0.3) } },
+            65: { let key = (self.level as! MouseArrow).key; for _ in 0..<9 { self.tap(self.at(self.level.W / 2 + key.x, self.level.barY + key.y)); self.wait(0.3) } },
             67: { let corner = self.middle("corner"); for _ in 0..<5 { self.drag([corner, self.at(corner.x - 300, corner.y)], in: 2); self.wait(1) } },
             70: {
                 // Lying across the column, then standing beside it

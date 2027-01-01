@@ -40,8 +40,8 @@
     <string name="scene61">Un téléphone qui sonne</string>
     <string name="scene62">Un étang sous la barre : le nombre et un bouton s\'y reflètent</string>
     <string name="scene63">Tout le niveau est imprimé sur une feuille, dont un coin rebique</string>
-    <string name="scene64">Une vidéo en lecture : un bouton pause, et un compteur qui va jusqu\'à 1:40</string>
-    <string name="scene65">Une flèche de souris d\'ordinateur, et un bouton</string>
+    <string name="scene64">Une télévision : une graine dans un pot, un bouton pause, et un compteur qui va jusqu\'à 1:40 ; une coccinelle attend</string>
+    <string name="scene65">Un ordinateur sur un bureau : une flèche et une fenêtre avec un bouton à l\'écran, et une souris qui bouge comme le doigt</string>
     <string name="scene66">Un dé déplié en six faces, et un téléphone à points de dé qui tourne comme le vôtre</string>
     <string name="scene67">Un pansement collé sur la barre, dont un coin se décolle</string>
     <string name="scene68">Une feuille de dix-neuf bulles à éclater, et un nombre dont les boucles brillent comme elles</string>
@@ -60,14 +60,14 @@
     <string name="scene82">Une route bordée d\'arbres jusqu\'à l\'horizon, une barre minuscule tout au bout, et de larges pointillés au premier plan</string>
     <string name="scene83">L\'icône du jeu, et un doigt appuyé longuement dessus</string>
     <string name="scene84">Un naufragé sur une île minuscule avec un palmier sifflote comme si tout allait bien ; la barre est l\'horizon, et un tout petit bateau est à l\'autre bout</string>
-    <string name="scene85">1 pour cent, et deux gros zéros</string>
+    <string name="scene85">Une enseigne au néon sous la barre dit 1 pour cent ; deux zéros en sont tombés sur le trottoir, éteints</string>
     <string name="scene86">Une tirelire cochon sous la barre, une pièce à moitié sortie de la fente de son dos</string>
     <string name="scene87">Une barre pleine, toute fine, qui gonfle par moments</string>
     <string name="scene88">Un compteur qui va jusqu\'à un million, et un bouton : plus 8. Le 8 penche par moments</string>
     <string name="scene89">Un coffre-fort ; son cadran ressemble à un volant, et trois verrous tiennent la porte</string>
     <string name="scene90">Une souris devant son trou, un fromage à l\'autre bout de la barre et, entre les deux, un gros chat endormi sur le dos</string>
     <string name="scene91">Un lacet noué</string>
-    <string name="scene92">La barre se remplit régulièrement, puis passe derrière un mur qui cache sa seconde moitié</string>
+    <string name="scene92">Quelqu\'un en chapeau déroule un tapis le long d\'une rue, puis continue derrière une maison qui a une porte au bout ; le bouton l\'ouvre</string>
     <string name="scene93">Neuf points sur un écran pas tout à fait propre</string>
     <string name="scene94">Une barre en plastique pâle, et une lampe à chaînette qui coulisse sur un rail au-dessus</string>
     <string name="scene94_on">Lampe allumée, à %d %% du rail</string>

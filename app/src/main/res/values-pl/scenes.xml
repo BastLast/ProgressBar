@@ -40,8 +40,8 @@
     <string name="scene61">Dzwoniący telefon</string>
     <string name="scene62">Staw pod paskiem: odbijają się w nim liczba i przycisk</string>
     <string name="scene63">Cały poziom jest wydrukowany na kartce, której róg odstaje</string>
-    <string name="scene64">Odtwarzany film: przycisk pauzy i czas, który dochodzi do 1:40</string>
-    <string name="scene65">Strzałka myszy komputerowej i przycisk</string>
+    <string name="scene64">Telewizor: nasiono w doniczce, przycisk pauzy i czas, który dochodzi do 1:40; biedronka czeka</string>
+    <string name="scene65">Komputer na biurku: na ekranie strzałka i okno z przyciskiem, a obok mysz, która rusza się jak palec</string>
     <string name="scene66">Kostka do gry rozłożona na sześć ścianek i telefon z oczkami kostki, który obraca się jak twój</string>
     <string name="scene67">Plaster naklejony na pasek, z odklejającym się rogiem</string>
     <string name="scene68">Arkusz z dziewiętnastoma bąbelkami do przebicia i liczba, której pętle błyszczą jak one</string>
@@ -60,14 +60,14 @@
     <string name="scene82">Droga wysadzana drzewami po horyzont, maleńki pasek na samym jej końcu i szerokie kreski na pierwszym planie</string>
     <string name="scene83">Ikona gry i palec, który długo ją przyciska</string>
     <string name="scene84">Rozbitek na maleńkiej wyspie z palmą pogwizduje, jakby nigdy nic; pasek to horyzont, a na jego drugim końcu widać maleńki statek</string>
-    <string name="scene85">1 procent i dwa duże zera</string>
+    <string name="scene85">Neon pod paskiem głosi 1 procent; dwa zera spadły z niego na chodnik, zgaszone</string>
     <string name="scene86">Skarbonka świnka pod paskiem, z monetą wystającą do połowy ze szczeliny na grzbiecie</string>
     <string name="scene87">Pełny, bardzo cienki pasek, który co jakiś czas pęcznieje</string>
     <string name="scene88">Licznik, który dochodzi do miliona, i przycisk: plus 8. Ósemka co jakiś czas się przechyla</string>
     <string name="scene89">Sejf; pokrętło wygląda jak kierownica, a drzwi trzymają trzy rygle</string>
     <string name="scene90">Mysz przed swoją norką, ser na drugim końcu paska, a między nimi gruby kot śpiący na grzbiecie</string>
     <string name="scene91">Sznurowadło zawiązane na kokardę</string>
-    <string name="scene92">Pasek napełnia się w równym tempie, a potem znika za ścianą, która zasłania jego drugą połowę</string>
+    <string name="scene92">Ktoś w kapeluszu rozwija dywan wzdłuż ulicy, a potem idzie dalej za domem z drzwiami na końcu; przycisk je otwiera</string>
     <string name="scene93">Dziewięć kropek na niezbyt czystym ekranie</string>
     <string name="scene94">Pasek z bladego plastiku, a nad nim lampa z łańcuszkiem, przesuwana po szynie</string>
     <string name="scene94_on">Lampa włączona, na %d%% szyny</string>

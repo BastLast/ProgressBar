@@ -263,7 +263,7 @@ class PressLevelsTest : LevelPlayer() {
 
     @Test fun videoBar_pause() {
         val level = open(64)
-        level.run { press(on(0f, 106f)) }
+        level.run { press(on(0f, 0f)) }
         rest(200)
         val before = level.filled()
         rest(2_500)

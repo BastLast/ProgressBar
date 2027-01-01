@@ -298,8 +298,8 @@
 "scene61" = "Un teléfono que suena";
 "scene62" = "Un estanque bajo la barra: el número y un botón se reflejan en él";
 "scene63" = "Todo el nivel está impreso en una hoja, con una esquina levantada";
-"scene64" = "Un vídeo en reproducción: un botón de pausa, y un tiempo que llega hasta 1:40";
-"scene65" = "Una flecha de ratón de ordenador, y un botón";
+"scene64" = "Un televisor: una semilla en una maceta, un botón de pausa y un tiempo que llega hasta 1:40; una mariquita espera";
+"scene65" = "Un ordenador sobre una mesa: una flecha y una ventana con un botón en la pantalla, y un ratón que se mueve como el dedo";
 "scene66" = "Un dado desplegado en seis caras, y un teléfono con puntos de dado que gira como el tuyo";
 "scene67" = "Una tirita pegada en la barra, con una esquina que se despega";
 "scene68" = "Una lámina de diecinueve burbujas para reventar, y un número cuyos bucles brillan como ellas";
@@ -318,14 +318,14 @@
 "scene82" = "Una carretera bordeada de árboles hasta el horizonte, una barra diminuta al fondo, y rayas anchas en primer plano";
 "scene83" = "El icono del juego, y un dedo que lo mantiene pulsado";
 "scene84" = "Un náufrago en una isla diminuta con una palmera silba como si nada; la barra es el horizonte, y en la otra punta hay un barco diminuto";
-"scene85" = "1 por ciento, y dos ceros grandes";
+"scene85" = "Un letrero de neón bajo la barra dice 1 por ciento; dos ceros se han caído a la acera, apagados";
 "scene86" = "Una hucha con forma de cerdito bajo la barra, con una moneda asomando por la ranura del lomo";
 "scene87" = "Una barra llena, muy fina, que se hincha de vez en cuando";
 "scene88" = "Un contador que llega hasta un millón, y un botón: más 8. El 8 se inclina de vez en cuando";
 "scene89" = "Una caja fuerte; su dial parece un volante, y tres cerrojos sujetan la puerta";
 "scene90" = "Un ratón delante de su agujero, un queso en la otra punta de la barra y, entre los dos, un gato gordo dormido boca arriba";
 "scene91" = "Un cordón atado con un lazo";
-"scene92" = "La barra se llena a ritmo constante, y luego pasa detrás de una pared que oculta su segunda mitad";
+"scene92" = "Alguien con sombrero desenrolla una alfombra por una calle y sigue por detrás de una casa con una puerta al final; el botón la abre";
 "scene93" = "Nueve puntos en una pantalla no del todo limpia";
 "scene94" = "Una barra de plástico pálido y una lámpara con cadenita que se desliza por un riel encima";
 "scene94_off" = "Lámpara apagada, brilla el %d %% de la barra";
