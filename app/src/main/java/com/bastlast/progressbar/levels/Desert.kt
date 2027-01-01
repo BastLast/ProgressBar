@@ -3,6 +3,7 @@ package com.bastlast.progressbar.levels
 import android.graphics.Canvas
 import android.graphics.Path
 import android.graphics.PointF
+import android.graphics.RectF
 import androidx.core.graphics.withRotation
 import androidx.core.graphics.withScale
 import androidx.core.graphics.withTranslation
@@ -17,7 +18,7 @@ internal class Desert(private val scene: Scene, private val hasMoles: Boolean) {
     private class Wave(val x: Float, val y: Float, val size: Float, val life: Float, var age: Float = 0f)
 
     private val waves = mutableListOf<Wave>()
-    private val still = Stamp(scene, { scene.edges }) { desert(scene) }
+    private val still = Stamp(scene, { scene.edges }, isGround = true) { desert(scene) }
 
     /** The middle of the plate, which glides to the finger; left alone, it goes on looking by itself. */
     private val plate = PointF(150f, 158f)
@@ -120,16 +121,21 @@ internal class Desert(private val scene: Scene, private val hasMoles: Boolean) {
         val boxX = plate.x + (endX - plate.x) * 0.42f
         val boxY = plate.y + (endY - plate.y) * 0.42f
         withTranslation(boxX, boxY) {
-            drawRoundRect(-21f, -15f, 21f, 15f, 7f, 7f, scene.solid(scene.ground))
-            drawRoundRect(-18f, -12f, 18f, 12f, 5f, 5f, scene.solid(scene.shade(0.8f)))
+            box.lay(this)
             drawCircle(9f, 0f, 5.5f, scene.solid(if (light > 0.05f) scene.fill else scene.shade(0.45f)))
             drawLine(-11f, 5f, -11 + 9 * cos(-2.4f + light * 1.6f) + 4, 5 + 11 * sin(-2.4f + light * 1.6f), scene.line(scene.ground, 2.5f))
         }
-        withTranslation(plate.x, plate.y) {
-            drawOval(-40f, -17f, 40f, 17f, scene.line(scene.ground, 15f))
-            drawOval(-40f, -17f, 40f, 17f, scene.line(scene.ink, 8f))
-            withScale(1f, 0.42f) { drawLine(-34f, 0f, 34f, 0f, scene.line(scene.ink, 7f)) }
-        }
+        withTranslation(plate.x, plate.y) { ring.lay(this) }
+    }
+
+    private val box = Stamp(scene, 22f) {
+        drawRoundRect(-21f, -15f, 21f, 15f, 7f, 7f, scene.solid(scene.ground))
+        drawRoundRect(-18f, -12f, 18f, 12f, 5f, 5f, scene.solid(scene.shade(0.8f)))
+    }
+    private val ring = Stamp(scene, { RectF(-48f, -25f, 48f, 25f) }) {
+        drawOval(-40f, -17f, 40f, 17f, scene.line(scene.ground, 15f))
+        drawOval(-40f, -17f, 40f, 17f, scene.line(scene.ink, 8f))
+        withScale(1f, 0.42f) { drawLine(-34f, 0f, 34f, 0f, scene.line(scene.ink, 7f)) }
     }
 
     private companion object {

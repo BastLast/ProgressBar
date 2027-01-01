@@ -14,7 +14,7 @@ import kotlin.math.sin
 /** Where the 8 of [InfinityEight] tries to sleep. The sheep run along the bar, and leap over the number. */
 internal class Bedroom(private val scene: Scene) {
     var score = ""
-    private val still = Stamp(scene, { scene.edges.apply { top = 20f } }) { room(scene) }
+    private val still = Stamp(scene, { scene.edges.apply { top = 20f } }, isGround = true) { room(scene) }
     private val sheep = Stamp(scene, 26f) { sheep(scene) }
 
     /** Seconds since each sheep set off. */

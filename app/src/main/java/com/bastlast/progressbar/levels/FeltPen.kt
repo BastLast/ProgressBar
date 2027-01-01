@@ -145,7 +145,7 @@ internal class FeltPen(private val scene: Scene) {
 
 /** A white board, what was wiped off it, and its tray; bare, where more is to be on it. */
 internal class Board(private val scene: Scene, private val end: Float, private val isBare: Boolean) {
-    private val still = Stamp(scene, { scene.edges }) { board(scene, end, isBare) }
+    private val still = Stamp(scene, { scene.edges }, isGround = true) { board(scene, end, isBare) }
     private val eraser = Stamp(scene, 42f) {
         drawRoundRect(-38f, -34f, 38f, -12f, 7f, 7f, scene.solid(scene.shade(0.6f)))
         drawLine(-26f, -23f, 26f, -23f, scene.line(scene.shade(0.3f), 4f))

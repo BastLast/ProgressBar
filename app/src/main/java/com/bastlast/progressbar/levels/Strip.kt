@@ -4,7 +4,7 @@ import android.graphics.Canvas
 import android.graphics.Matrix
 import android.graphics.Path
 import android.graphics.PointF
-import androidx.core.graphics.withClip
+import android.graphics.RectF
 import androidx.core.graphics.withTranslation
 import kotlin.math.atan2
 import kotlin.math.exp
@@ -71,14 +71,14 @@ internal class Strip(private val scene: Scene, private val x: Float, private val
             transform(Matrix().apply { setValues(floatArrayOf(1 - 2 * acrossX * acrossX, -2 * acrossX * acrossY, shift * acrossX, -2 * acrossX * acrossY, 1 - 2 * acrossY * acrossY, shift * acrossY, 0f, 0f, 1f)) })
         }
         drawPath(stuck, scene.line(scene.ground, 10f))
-        withClip(stuck) { cloth.lay(this) }
+        cloth.fill(this, stuck)
         drawPath(stuck, scene.line(scene.ink, 3f))
         drawPath(flap, scene.line(scene.ground, 8f))
         drawPath(flap, scene.solid(scene.shade(0.95f)))
         drawPath(flap, scene.line(scene.ink, 3f))
     }
 
-    private val cloth = Stamp(scene, { android.graphics.RectF(-half, -HIGH, half, HIGH) }) {
+    private val cloth = Stamp(scene, { RectF(-half, -HIGH, half, HIGH) }) {
         drawRect(-half, -HIGH, half, HIGH, scene.solid(scene.shade(0.7f)))
         val pad = half * 0.32f
         for (column in 0..4) {

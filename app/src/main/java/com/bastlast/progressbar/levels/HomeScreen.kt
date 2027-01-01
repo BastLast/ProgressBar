@@ -14,7 +14,7 @@ import kotlin.math.sin
 
 /** The home screen of a phone, where [AppShortcut] is played: nothing is alive on it but the icon of the game, in the middle. */
 internal class HomeScreen(private val scene: Scene, private val icon: Bitmap, private val isHard: Boolean) {
-    private val still = Stamp(scene, { scene.edges }) { home(scene) }
+    private val still = Stamp(scene, { scene.edges }, isGround = true) { home(scene) }
     private val hand = Stamp(scene, { RectF(-26f, -26f, 40f, 250f) }) { hand(scene) }
     private val round = Path().apply { addCircle(0f, 0f, SIZE / 2, Path.Direction.CW) }
 

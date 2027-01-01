@@ -13,7 +13,7 @@ private const val TOP = 192f
 /** Around the pan of [Popcorn]: the bar is the rail its tools hang from; below, the stove, and the knob of its fire. */
 internal class Kitchen(private val scene: Scene) {
     /** All that never moves. */
-    private val still = Stamp(scene, { scene.edges.apply { top = TOP - 86 } }) {
+    private val still = Stamp(scene, { scene.edges.apply { top = TOP - 86 } }, isGround = true) {
         stove(scene)
         tub(scene)
         cob(scene)

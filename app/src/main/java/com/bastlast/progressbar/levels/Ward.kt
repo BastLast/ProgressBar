@@ -26,7 +26,7 @@ internal class Ward(private val scene: Scene) {
     /** The trace on the screen, and how fast the heart goes. */
     private var beat = 0f
     private val look = PointF()
-    private val still = Stamp(scene, { scene.edges }) { ward(scene) }
+    private val still = Stamp(scene, { scene.edges }, isGround = true) { ward(scene) }
     private val trace = Path()
 
     fun show(level: Level) {

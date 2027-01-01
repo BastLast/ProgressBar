@@ -13,7 +13,7 @@ import kotlin.math.sin
  * ever needed the code. Where the padlock is really locked, the gate has its fence.
  */
 internal class Gate(private val scene: Scene, private val isFenced: Boolean) {
-    private val still = Stamp(scene, { scene.edges }) { meadow() }
+    private val still = Stamp(scene, { scene.edges }, isGround = true) { meadow() }
     private val leaf = Stamp(scene, { RectF(-half - 6, 4f, half + 6, GROUND) }) { leaf() }
     private val half get() = scene.reach - 22
 

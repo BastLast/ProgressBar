@@ -30,7 +30,7 @@ class BlindSearch : Level() {
     override val isStepFelt = false
 
     private val vibrator by lazy { getSystemService<Vibrator>() }
-    private val scene: Scene by lazy { Scene(this, R.string.scene77, step = ::step, draw = { paint() }, touch = ::touch) }
+    private val scene: Scene by lazy { Scene(this, R.string.scene77, behind = true, step = ::step, draw = { paint() }, touch = ::touch) }
     private val desert by lazy { Desert(scene, hasMoles = isHard) }
     override val fuse = 60
     private val treasures get() = hard(2, 4)

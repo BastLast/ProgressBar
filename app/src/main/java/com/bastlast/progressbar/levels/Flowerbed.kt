@@ -20,7 +20,7 @@ internal class Flowerbed(private val scene: Scene, private val count: Int) {
 
     /** The flowers are not as tall as each other. */
     private fun high(flower: Int) = 66f + listOf(6f, -6f, 10f, -2f, 4f)[flower % 5]
-    private val still = Stamp(scene, { RectF(scene.edges.left, TOP - 4, scene.edges.right, scene.edges.bottom) }) { ground() }
+    private val still = Stamp(scene, { RectF(scene.edges.left, TOP - 4, scene.edges.right, scene.edges.bottom) }, isGround = true) { ground() }
     private val petals = Stamp(scene, 40f) {
         for (petal in 0..6) withRotation(petal * 360f / 7) {
             drawOval(-11f, -36f, 11f, -8f, scene.solid(scene.ground))
