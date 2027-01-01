@@ -38,6 +38,25 @@ Started in 2019 to learn Kotlin, finished seven years later.
 > [!WARNING]
 > The code, the tests and the notes for the stores give every solution away.
 
+## Which APK
+
+Each [release](https://github.com/BastLast/ProgressBar/releases/latest) has two, with the same levels. [Obtainium](https://github.com/ImranR98/Obtainium) keeps either up to date, straight from here:
+
+| | `-play.apk` | `-foss.apk` |
+|---|---|---|
+| Google | Play Games: achievements and world ranking | Nothing of Google; achievements inside the game, no ranking |
+| Signed by | Google, as on Google Play | BastLast |
+| Obtainium | [Add the Play version](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.bastlast.progressbar%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FBastLast%2FProgressBar%22%2C%22author%22%3A%22BastLast%22%2C%22name%22%3A%22ProgressBar%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%20%5C%22%5E%28%3F%21.%2A-foss%29.%2A%5C%5C%5C%5C.apk%24%5C%22%7D%22%7D) | [Add the FOSS version](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.bastlast.progressbar%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FBastLast%2FProgressBar%22%2C%22author%22%3A%22BastLast%22%2C%22name%22%3A%22ProgressBar%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%20%5C%22-foss%5C%5C%5C%5C.apk%24%5C%22%7D%22%7D) |
+
+To check one with [AppVerifier](https://github.com/soupslurpr/AppVerifier), the package is `com.bastlast.progressbar` and the SHA-256 of its certificate:
+
+```text
+play  AC:6D:50:E1:74:86:FA:E3:BB:C6:D9:AA:FC:D0:0B:09:06:6B:84:49:AE:D8:19:A3:2E:BC:9E:6C:FB:10:1F:7C
+foss  3B:E9:20:81:D3:8F:DD:FC:B9:E9:0D:F1:1F:A8:51:8F:F1:57:5A:C0:1B:9A:BC:FE:80:44:0A:B8:F0:AB:F8:99
+```
+
+F-Droid builds the FOSS version by itself and signs it with its own key. Android does not update a game with one signed by another key: going from one version to another takes an uninstall, which erases the progress.
+
 ## What is where
 
 | Folder | What it holds |
@@ -82,7 +101,7 @@ Every push runs all of it on GitHub ([CI](.github/workflows/ci.yml)): the tests 
 
 1. The version, the same for both games: `versionName` in `app/build.gradle` and `MARKETING_VERSION` in the Xcode project. Each has its own build number, `versionCode` and `CURRENT_PROJECT_VERSION`, which goes up every time.
 2. What is new: `CHANGELOG.md`, which TestFlight and GitHub show, `store/*/nouveautes.txt` for Google Play and `store/appstore/*/whatsnew.txt` for the App Store. `python3 scripts/release.py check` tells what is missing. Then `python3 store/fdroid/make.py` carries it over to F-Droid, which builds the game by itself from each tag `v*`.
-3. Merge into `master`. Once the CI is green, the version that has no tag yet waits for an approval on GitHub, then goes to its store, and gets its tag and [its release](https://github.com/BastLast/ProgressBar/releases) ([how](.github/workflows/release.yml)).
+3. Merge into `master`. Once the CI is green, the version that has no tag yet waits for an approval on GitHub, then goes to its store, and gets its tag and [its release](https://github.com/BastLast/ProgressBar/releases), with both APKs ([how](.github/workflows/release.yml)).
 
 | New | Goes to | Tag |
 |---|---|---|
