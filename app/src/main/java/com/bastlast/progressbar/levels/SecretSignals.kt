@@ -40,7 +40,7 @@ class SecretSignals : Level(R.layout.one_button) {
 
     /** The signals to send back, true for the long ones. */
     @VisibleForTesting
-    internal var message = newMessage()
+    internal var message = emptyList<Boolean>()
         private set
 
     @VisibleForTesting
@@ -81,6 +81,8 @@ class SecretSignals : Level(R.layout.one_button) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         scene.keepScreenOn = true
+        // Not before: how long it is depends on the mode, which nobody knows until now
+        message = newMessage()
         button.setOnTouchListener { _, event ->
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> pressedAt = event.eventTime
