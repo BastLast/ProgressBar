@@ -4,6 +4,7 @@
     <string name="scene21">Kereta berhenti di atas rel yang merupakan bar; di salah satu jendela seseorang melambai, lalu menunggu</string>
     <string name="scene22">Akordeon tertutup di tengah rel sepanjang bar; lipatannya sedikit bernapas</string>
     <string name="scene27">Angkanya terbalik seperti di cermin. Di bawahnya, stempel ikut miring bersama ponsel; di sebelahnya, hasil capnya: angka yang benar dan bilah penuh</string>
+    <string name="scene28">Waterpas dilihat dari atas; di tengah kaca bundarnya ada lingkaran, dan gelembung yang berkeliaran di sekitarnya</string>
     <string name="scene30">Pesawat menunggu di ujung landasan, yaitu bar; gelombang menyebar dari ponsel</string>
     <string name="scene30_air">Pesawat berputar-putar di atas landasan, yaitu bar, tanpa mendarat</string>
     <string name="scene31">Mesin fotokopi di bawah bar: sepotong bar terletak di kacanya, dan selembar kertas kosong keluar darinya</string>
@@ -31,7 +32,7 @@
     <string name="scene57">Siput di awal bar</string>
     <string name="scene58">Jam dengan jarum</string>
     <string name="scene59">Tiga kelereng yang lari dari jari, dan kandang yang terbuka di sisi kanan</string>
-    <string name="scene60">Sebuah bola di bawah bilah, dan jaring di bawah angka nol</string>
+    <string name="scene60">Bola basket di lantai, di bawah bar, dan jaring di bawah angka nol yang tertulis di papan; penonton bersandar pada bar</string>
     <string name="scene61">Telepon yang berdering</string>
     <string name="scene62">Kolam di bawah bar: angka dan sebuah tombol terpantul di dalamnya</string>
     <string name="scene63">Seluruh level tercetak di selembar kertas yang satu sudutnya terangkat</string>
@@ -74,4 +75,8 @@
     <string name="scene100">Bar dalam sepuluh potongan, dan di bawahnya gambar kecil dari level sebelumnya</string>
     <!-- The shortcut on the icon of the game, on the home screen -->
     <string name="level83_shortcut">100%</string>
+    <string name="scene14">Steker di ujung kabel mencari stopkontak di dinding; ujung kabel satunya tersambung ke baterai, yaitu bar</string>
+    <string name="scene16">Pemandangan dengan bar sebagai cakrawala: matahari terbit dari baliknya, di atas air dan sebuah perahu kecil</string>
+    <string name="scene17">Radio tua dengan bar sebagai skalanya, dua pengeras suara, kaset, dan kenop; sebuah not melompat keluar</string>
+    <string name="scene23">Kompas di atas peta dengan bar sebagai skalanya; huruf besar di piringannya, dan tanda di bagian atas wadahnya</string>
 </resources>

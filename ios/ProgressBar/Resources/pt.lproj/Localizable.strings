@@ -245,9 +245,14 @@
 "scene100" = "Uma barra em dez pedaços e, embaixo, um pequeno desenho de um nível anterior";
 "scene101" = "Uma bola e um buraco de cada lado de um espelho";
 "scene102" = "Uma barra atrás de uma cerca, visível só entre as tábuas";
+"scene14" = "Um plugue na ponta de um cabo procura uma tomada na parede; a outra ponta do cabo segura uma bateria, que é a barra";
+"scene16" = "Uma paisagem cujo horizonte é a barra: o sol nasce atrás dela, acima da água e de um barquinho";
+"scene17" = "Um rádio antigo cujo visor é a barra, com dois alto-falantes, uma fita cassete e um botão giratório; uma nota salta para fora";
 "scene21" = "Um trem parado sobre um trilho que é a barra; em uma janela alguém acena e depois espera";
 "scene22" = "Um acordeão fechado no meio de um trilho do tamanho de uma barra; o fole respira um pouco";
+"scene23" = "Uma bússola sobre um mapa cuja escala é a barra; uma letra grande no mostrador e uma marca no alto da caixa";
 "scene27" = "O número está espelhado. Embaixo, um carimbo se inclina com o celular; ao lado, sua marca: o número do lado certo e uma barra cheia";
+"scene28" = "Um nível de bolha visto de cima; no meio do vidro redondo, um anel, e uma bolha que passeia em volta";
 "scene31" = "Uma copiadora sob a barra: sobre o vidro há um pedaço de barra, e dela sai uma folha vazia";
 "scene33" = "Um carro com a frente contra um muro, no fim de uma estrada que é a barra; em uma placa, uma seta de retorno";
 "scene35" = "Um telégrafo cujo fio é a barra: o botão é a tecla, e a fita de papel está em branco";
@@ -273,7 +278,7 @@
 "scene57" = "Um caracol no começo da barra";
 "scene58" = "Um relógio de ponteiros";
 "scene59" = "Três bolinhas que fogem do dedo, e um cercado aberto à esquerda";
-"scene60" = "Uma bola embaixo da barra, e uma rede embaixo do zero";
+"scene60" = "Uma bola de basquete no chão, embaixo da barra, e uma rede embaixo do zero, pintado em uma tabela; a torcida se apoia na barra";
 "scene61" = "Um telefone tocando";
 "scene62" = "Um lago sob a barra: o número e um botão se refletem nele";
 "scene63" = "O nível inteiro está impresso em uma folha, com um canto levantado";

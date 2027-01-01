@@ -4,6 +4,7 @@
     <string name="scene21">Un train à l\'arrêt sur un rail qui est la barre ; à une fenêtre, quelqu\'un fait signe de la main, puis attend</string>
     <string name="scene22">Un accordéon fermé, au milieu d\'un rail long comme une barre ; son soufflet respire un peu</string>
     <string name="scene27">Le nombre est en miroir. Dessous, un tampon encreur penche avec le téléphone ; à côté, son empreinte : le nombre à l\'endroit et une barre pleine</string>
+    <string name="scene28">Un niveau à bulle vu de dessus ; au milieu de son verre rond, un cercle, et une bulle qui se promène autour</string>
     <string name="scene30">Un avion attend au début d\'une piste qui est la barre ; des ondes partent du téléphone</string>
     <string name="scene30_air">Un avion tourne au-dessus d\'une piste qui est la barre, sans se poser</string>
     <string name="scene31">Une photocopieuse sous la barre : un morceau de barre est posé sur sa vitre, et une feuille vide en sort</string>
@@ -31,7 +32,7 @@
     <string name="scene57">Un escargot au début de la barre</string>
     <string name="scene58">Une horloge à aiguilles</string>
     <string name="scene59">Trois billes qui fuient le doigt, et un enclos ouvert à droite</string>
-    <string name="scene60">Un ballon sous la barre, et un filet sous le zéro</string>
+    <string name="scene60">Un ballon de basket au sol, sous la barre, et un filet sous le zéro, peint sur un panneau ; le public est accoudé à la barre</string>
     <string name="scene61">Un téléphone qui sonne</string>
     <string name="scene62">Un étang sous la barre : le nombre et un bouton s\'y reflètent</string>
     <string name="scene63">Tout le niveau est imprimé sur une feuille, dont un coin rebique</string>
@@ -74,4 +75,8 @@
     <string name="scene100">Une barre en dix morceaux et, dessous, un petit dessin repris d\'un ancien niveau</string>
     <!-- The shortcut on the icon of the game, on the home screen -->
     <string name="level83_shortcut">100 %</string>
+    <string name="scene14">Une prise au bout d\'un câble cherche une prise murale ; l\'autre bout du câble tient à une batterie, qui est la barre</string>
+    <string name="scene16">Un paysage dont l\'horizon est la barre : le soleil se lève derrière elle, au-dessus de l\'eau et d\'un petit bateau</string>
+    <string name="scene17">Un vieux poste de radio dont le cadran est la barre, avec deux haut-parleurs, une cassette et un bouton ; une note en sort d\'un bond</string>
+    <string name="scene23">Une boussole posée sur une carte dont l\'échelle est la barre ; une grande lettre sur son cadran, et un repère en haut de son boîtier</string>
 </resources>

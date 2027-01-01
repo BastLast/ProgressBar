@@ -4,6 +4,7 @@
     <string name="scene21">Ein haltender Zug auf einer Schiene, die der Balken ist; an einem Fenster winkt jemand und wartet dann</string>
     <string name="scene22">Ein geschlossenes Akkordeon in der Mitte einer Schiene, so lang wie ein Balken; sein Balg atmet ein wenig</string>
     <string name="scene27">Die Zahl ist spiegelverkehrt. Darunter neigt sich ein Stempel mit dem Handy; daneben sein Abdruck: die Zahl richtig herum und ein voller Balken</string>
+    <string name="scene28">Eine Wasserwaage von oben; in der Mitte ihres runden Glases ein Ring und eine Blase, die darum herumwandert</string>
     <string name="scene30">Ein Flugzeug wartet am Anfang einer Startbahn, die der Balken ist; vom Handy gehen Wellen aus</string>
     <string name="scene30_air">Ein Flugzeug kreist über einer Landebahn, die der Balken ist, ohne zu landen</string>
     <string name="scene31">Ein Kopierer unter dem Balken: Auf seinem Glas liegt ein Stück Balken, und ein leeres Blatt kommt heraus</string>
@@ -31,7 +32,7 @@
     <string name="scene57">Eine Schnecke am Anfang des Balkens</string>
     <string name="scene58">Eine Uhr mit Zeigern</string>
     <string name="scene59">Drei Murmeln, die vor dem Finger fliehen, und ein Gehege, das rechts offen ist</string>
-    <string name="scene60">Ein Ball unter dem Balken und ein Netz unter der Null</string>
+    <string name="scene60">Ein Basketball auf dem Boden unter dem Balken und ein Netz unter der Null, die auf einem Korbbrett steht; das Publikum lehnt am Balken</string>
     <string name="scene61">Ein klingelndes Telefon</string>
     <string name="scene62">Ein Teich unter dem Balken: Die Zahl und ein Knopf spiegeln sich darin</string>
     <string name="scene63">Das ganze Level ist auf ein Blatt gedruckt, eine Ecke steht ab</string>
@@ -74,4 +75,8 @@
     <string name="scene100">Ein Balken in zehn Stücken und darunter eine kleine Zeichnung aus einem früheren Level</string>
     <!-- The shortcut on the icon of the game, on the home screen -->
     <string name="level83_shortcut">100 %</string>
+    <string name="scene14">Ein Stecker am Ende eines Kabels sucht eine Steckdose; am anderen Ende hängt ein Akku, und der ist der Balken</string>
+    <string name="scene16">Eine Landschaft, deren Horizont der Balken ist: Dahinter geht die Sonne auf, über dem Wasser und einem kleinen Boot</string>
+    <string name="scene17">Ein altes Radio, dessen Skala der Balken ist, mit zwei Lautsprechern, einer Kassette und einem Drehknopf; eine Note springt heraus</string>
+    <string name="scene23">Ein Kompass auf einer Karte, deren Maßstab der Balken ist; ein großer Buchstabe auf der Scheibe und eine Marke oben am Gehäuse</string>
 </resources>

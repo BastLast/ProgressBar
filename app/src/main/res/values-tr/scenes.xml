@@ -4,6 +4,7 @@
     <string name="scene21">Çubuğun ray olduğu yerde duran bir tren; pencerelerden birinde biri el sallıyor, sonra bekliyor</string>
     <string name="scene22">Çubuk uzunluğunda bir rayın ortasında kapalı bir akordeon; körüğü hafifçe nefes alıyor</string>
     <string name="scene27">Sayı aynadaki gibi ters. Altında telefonla birlikte eğilen bir kaşe, yanında bıraktığı iz: düz bir sayı ve dolu bir çubuk</string>
+    <string name="scene28">Yukarıdan görülen bir su terazisi; yuvarlak camının ortasında bir halka ve çevresinde gezinen bir kabarcık</string>
     <string name="scene30">Bir uçak, pist olan çubuğun başında bekliyor; telefondan dalgalar yayılıyor</string>
     <string name="scene30_air">Bir uçak, pist olan çubuğun üzerinde inmeden dönüp duruyor</string>
     <string name="scene31">Çubuğun altında bir fotokopi makinesi: camında bir çubuk parçası duruyor, içinden boş bir kâğıt çıkıyor</string>
@@ -31,7 +32,7 @@
     <string name="scene57">Çubuğun başında bir salyangoz</string>
     <string name="scene58">Akrep ve yelkovanı olan bir saat</string>
     <string name="scene59">Parmaktan kaçan üç bilye ve sağ tarafı açık bir ağıl</string>
-    <string name="scene60">Çubuğun altında bir top, sıfırın altında bir file</string>
+    <string name="scene60">Çubuğun altında, yerde bir basketbol topu; panoya yazılmış sıfırın altında bir file; seyirciler çubuğa yaslanmış</string>
     <string name="scene61">Çalan bir telefon</string>
     <string name="scene62">Çubuğun altında bir gölet: sayı ve bir düğme suya yansıyor</string>
     <string name="scene63">Bölümün tamamı, bir köşesi kalkmış bir kâğıda basılı</string>
@@ -74,4 +75,8 @@
     <string name="scene100">On parça hâlinde bir çubuk ve altında önceki bir bölümden küçük bir çizim</string>
     <!-- The shortcut on the icon of the game, on the home screen -->
     <string name="level83_shortcut">%100</string>
+    <string name="scene14">Kablonun ucundaki fiş duvarda priz arıyor; kablonun öbür ucunda bir pil var, o da çubuğun kendisi</string>
+    <string name="scene16">Ufku çubuk olan bir manzara: güneş onun ardından, suyun ve küçük bir teknenin üzerinde doğuyor</string>
+    <string name="scene17">Kadranı çubuk olan eski bir radyo; iki hoparlörü, bir kaseti ve bir düğmesi var, içinden bir nota sıçrıyor</string>
+    <string name="scene23">Ölçeği çubuk olan bir haritanın üstünde bir pusula; kadranında büyük bir harf, kutusunun tepesinde bir işaret</string>
 </resources>

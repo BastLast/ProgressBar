@@ -245,9 +245,14 @@
 "scene100" = "Pasek w dziesięciu kawałkach, a pod nim mały rysunek z wcześniejszego poziomu";
 "scene101" = "Kulka i otwór po każdej stronie lustra";
 "scene102" = "Pasek za płotem, widoczny tylko między deskami";
+"scene14" = "Wtyczka na końcu kabla szuka gniazdka w ścianie; na drugim końcu kabla jest bateria, czyli pasek";
+"scene16" = "Krajobraz, którego horyzontem jest pasek: słońce wschodzi zza niego, nad wodą i małą łódką";
+"scene17" = "Stare radio, którego skalą jest pasek, z dwoma głośnikami, kasetą i pokrętłem; wyskakuje z niego nuta";
 "scene21" = "Pociąg stoi na szynie, którą jest pasek; w jednym z okien ktoś macha, a potem czeka";
 "scene22" = "Zamknięty akordeon pośrodku szyny długiej jak pasek; jego miech lekko oddycha";
+"scene23" = "Kompas na mapie, której podziałką jest pasek; duża litera na tarczy i znak u góry obudowy";
 "scene27" = "Liczba jest w lustrzanym odbiciu. Poniżej pieczątka przechyla się razem z telefonem; obok jej odcisk: liczba zapisana normalnie i pełny pasek";
+"scene28" = "Poziomica widziana z góry; na środku okrągłego szkła pierścień i bąbelek, który krąży wokół niego";
 "scene31" = "Kserokopiarka pod paskiem: na szybie leży kawałek paska, a z maszyny wychodzi pusta kartka";
 "scene33" = "Samochód z maską przy murze, na końcu drogi, którą jest pasek; na znaku strzałka zawracająca";
 "scene35" = "Telegraf, którego drutem jest pasek: przycisk to jego klucz, a taśma papieru jest pusta";
@@ -273,7 +278,7 @@
 "scene57" = "Ślimak na początku paska";
 "scene58" = "Zegar ze wskazówkami";
 "scene59" = "Trzy kulki, które uciekają przed palcem, i zagroda otwarta z lewej strony";
-"scene60" = "Piłka pod paskiem i siatka pod zerem";
+"scene60" = "Piłka do koszykówki na podłodze pod paskiem i siatka pod zerem namalowanym na tablicy; publiczność opiera się o pasek";
 "scene61" = "Dzwoniący telefon";
 "scene62" = "Staw pod paskiem: odbijają się w nim liczba i przycisk";
 "scene63" = "Cały poziom jest wydrukowany na kartce, której róg odstaje";

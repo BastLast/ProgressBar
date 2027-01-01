@@ -245,9 +245,14 @@
 "scene100" = "A bar in ten pieces, and under it a small drawing from an earlier level";
 "scene101" = "A ball and a hole on each side of a mirror";
 "scene102" = "A bar behind a fence, seen only through the gaps between the boards";
+"scene14" = "A plug at the end of a cable, looking for a wall socket; the other end of the cable holds a battery, which is the bar";
+"scene16" = "A landscape whose horizon is the bar: the sun comes up from behind it, above the water and a small boat";
+"scene17" = "An old radio whose dial is the bar, with two loudspeakers, a cassette and a knob; a note jumps out of it";
 "scene21" = "A train at a stop, on a rail that is the bar; at one of its windows someone waves, then waits";
 "scene22" = "An accordion, closed, in the middle of a rail as long as a bar; its bellows breathe a little";
+"scene23" = "A compass lying on a map whose scale is the bar; a large letter on its dial, and a mark at the top of its case";
 "scene27" = "The number is back to front. Below, a rubber stamp leans as the phone does; next to it, its print: the number the right way round, and a full bar";
+"scene28" = "A spirit level seen from above; in the middle of its round glass, a ring, and a bubble that wanders around it";
 "scene31" = "A photocopier under the bar: a piece of bar lies on its glass, and an empty sheet comes out of it";
 "scene33" = "A car with its nose against a wall, at the end of a road that is the bar; on a road sign, an arrow that turns back";
 "scene35" = "A telegraph whose wire is the bar: the button is its key, and its strip of paper is blank";
@@ -273,7 +278,7 @@
 "scene57" = "A snail at the start of the bar";
 "scene58" = "A clock with hands";
 "scene59" = "Three marbles that run away from the finger, and a fenced enclosure open on its left side";
-"scene60" = "A ball under the bar, and a net under the zero";
+"scene60" = "A basketball on the floor under the bar, and a net under the zero, which is painted on a backboard; the crowd leans on the bar";
 "scene61" = "A telephone ringing";
 "scene62" = "A pond under the bar: the number and a button are reflected in it";
 "scene63" = "The whole level is printed on a sheet, and a corner of it curls up";

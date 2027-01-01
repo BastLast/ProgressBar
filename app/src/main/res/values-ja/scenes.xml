@@ -4,6 +4,7 @@
     <string name="scene21">バーのレールに停まった列車。窓から誰かが手を振り、そして待っている</string>
     <string name="scene22">バーと同じ長さのレールの真ん中に、閉じたアコーディオン。蛇腹が少し息をしている</string>
     <string name="scene27">数字が裏返しになっている。下ではスタンプがスマホと一緒に傾き、横にはその印影がある。正しい向きの数字と満タンのバー</string>
+    <string name="scene28">上から見た水準器。丸いガラスの真ん中に輪があり、気泡がそのまわりをさまよう</string>
     <string name="scene30">バーが滑走路になり、その端で飛行機が待っている。スマホから電波が広がっている</string>
     <string name="scene30_air">滑走路になったバーの上を、飛行機が着陸せずに回り続けている</string>
     <string name="scene31">バーの下にコピー機。ガラスの上にバーのかけらがあり、白紙が出てくる</string>
@@ -31,7 +32,7 @@
     <string name="scene57">バーの始まりにいるカタツムリ</string>
     <string name="scene58">針のある時計</string>
     <string name="scene59">指から逃げる3つの玉と、右側が開いた囲い</string>
-    <string name="scene60">バーの下にボール、ゼロの下にネット</string>
+    <string name="scene60">バーの下の床にバスケットボール、ボードに書かれたゼロの下にネット。観客がバーにもたれている</string>
     <string name="scene61">鳴っている電話</string>
     <string name="scene62">バーの下の池に、数字とボタンが映っている</string>
     <string name="scene63">レベル全体が一枚の紙に印刷され、角がめくれている</string>
@@ -74,4 +75,8 @@
     <string name="scene100">10個に分かれたバーと、その下にある前のレベルの小さな絵</string>
     <!-- The shortcut on the icon of the game, on the home screen -->
     <string name="level83_shortcut">100%</string>
+    <string name="scene14">ケーブルの先のプラグが壁のコンセントを探している。反対の先にはバッテリーがあり、それがバー</string>
+    <string name="scene16">バーが水平線になった風景。その向こうから、水面と小さな舟の上に太陽がのぼる</string>
+    <string name="scene17">バーが目盛りになった古いラジオ。スピーカーが二つ、カセットとつまみがあり、音符が飛び出してくる</string>
+    <string name="scene23">バーが縮尺になった地図の上のコンパス。文字盤に大きな文字、ケースの上に目印がある</string>
 </resources>
