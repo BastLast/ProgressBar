@@ -200,6 +200,55 @@ final class WorkshopTests: XCTestCase {
         XCTAssertEqual([1, 2, 3, 4].map { Int(machine.states[$0]!.value.rounded()) }, [30, 30, 10, 46])
     }
 
+    func testARuleMayWaitForItsThirdTimeOrServeOnce() {
+        let press = When(kind: .press, thing: 2)
+        let machine = machine([
+            Rule(when: press, nth: 3, then: [Step(kind: .add, thing: 1, amount: 10)]),
+            Rule(when: press, isSingle: true, then: [Step(kind: .add, thing: 1, amount: 1)])
+        ])
+        for _ in 0..<7 { machine.post(.press, 2); machine.tick(1 / 60) }
+        XCTAssertEqual(machine.states[1]!.value, 21)
+    }
+
+    func testOtherwise() {
+        let isFull = Condition(when: When(kind: .atLeast, thing: 1, amount: 50))
+        let machine = machine([
+            Rule(when: When(kind: .press, thing: 2), ifs: [isFull], then: [Step(kind: .win)], orElse: [Step(kind: .add, thing: 1, amount: 30)]),
+            Rule(when: When(kind: .faceDown), ifs: [isFull], then: [Step(kind: .win)], orElse: [Step(kind: .hide, thing: 2)])
+        ])
+        machine.world.up = [0, 0, -1]
+        wait(machine, 0.2)
+        XCTAssertTrue(machine.states[2]!.isHidden)
+        machine.world.up = [0, 0, 1]
+        for _ in 0..<2 { machine.post(.press, 2); machine.tick(1 / 60) }
+        XCTAssertEqual(machine.states[1]!.value, 60)
+        XCTAssertFalse(machine.isWon)
+        machine.post(.press, 2)
+        machine.tick(1 / 60)
+        XCTAssertTrue(machine.isWon)
+    }
+
+    /// Each one is whole: whoever changes nothing already has a level.
+    func testTheTemplatesCanBeWon() {
+        let ways: [String: (Hand) -> Void] = [
+            "button": { for _ in 0..<10 { $0.play([.init(press: 2)]) } }, "shake": { for _ in 0..<13 { $0.play([.init(event: "shake")]) } },
+            "hold": { $0.play([.init(hold: 2), .init(wait: 4)]) }, "runaway": { for _ in 0..<5 { $0.play([.init(press: 2)]) } },
+            "still": { $0.pass(9) }, "marble": { $0.play([.init(wait: 0.9, up: [-0.45, -0.1, 0.9]), .init(wait: 4, up: [-0.25, -0.04, 0.95])]) },
+            "drag": { $0.play([.init(drag: 1, to: [800, 400])]) }, "flip": { $0.play([.init(wait: 3, up: [0, 0, -1])]) },
+            "count": { for _ in 0..<5 { $0.play([.init(press: 2)]) } }, "trap": { for _ in 0..<4 { $0.play([.init(press: 3)]) } },
+            "charger": { $0.play([.init(wait: 3, plugged: true)]) }
+        ]
+        for (name, recipe) in Templates.all {
+            XCTAssertTrue(recipe.isSound, name)
+            XCTAssertNotEqual(text("w_from_\(name)"), "w_from_\(name)")
+            guard let way = ways[name] else { XCTAssertEqual(name, "empty"); continue }
+            let hand = Hand(recipe, CGSize(width: 867, height: 400))
+            XCTAssertFalse(hand.machine.isWon, name)
+            way(hand)
+            XCTAssertTrue(hand.machine.isWon, "\(name) \(hand.values) \(hand.machine.states.mapValues { [Int($0.x), Int($0.y)] })")
+        }
+    }
+
     func testStartingOverPutsEverythingBack() {
         let machine = machine([
             Rule(when: When(kind: .press, thing: 2), then: [Step(kind: .add, thing: 1, amount: 40), Step(kind: .hide, thing: 2)]),
@@ -495,6 +544,7 @@ final class WorkshopTests: XCTestCase {
         WordPad.open(on: game.screen, "hello") { _ in }
         }
         game.show(Workshop(game))
+        game.show(TemplatesPage(game))
         game.show(ChainPage(game, Shelf.Item(Samples.all, isChain: true)))
     }
 }

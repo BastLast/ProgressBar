@@ -50,6 +50,8 @@ final class Machine {
 
     private var events: [(kind: When.Kind, thing: Int?)] = []
     private var was: [Bool], clocks: [Double]
+    /// Whether the trigger alone was so, for what is to be done otherwise; how many times each rule was due.
+    private var wasBare: [Bool], counts: [Int]
     private var later: [(at: Double, steps: [Step])] = []
     /// When the level opened, or was last started over.
     private var began: Double?
@@ -64,6 +66,8 @@ final class Machine {
         self.canvas = canvas
         was = recipe.rules.map { _ in false }
         clocks = recipe.rules.map { _ in 0 }
+        wasBare = was
+        counts = recipe.rules.map { _ in 0 }
         layOut()
     }
 
@@ -113,18 +117,24 @@ final class Machine {
                 let now = rule.goesOn ? holds(when) : (holds(when) || passed(when)) && allows(rule), before = was[index]
                 was[index] = now
                 if now && rule.goesOn {
-                    if allows(rule) { clocks[index] += dt; run(rule.then, dt, isBeat: beats(index)) }
+                    let steps = allows(rule) ? rule.then : rule.orElse
+                    if !steps.isEmpty { clocks[index] += dt; run(steps, dt, isBeat: beats(index)) }
                 } else if now && !before {
-                    fire(rule)
+                    fire(index)
+                }
+                if !rule.orElse.isEmpty && !rule.goesOn {
+                    let bare = holds(when) || passed(when), isNew = bare && !wasBare[index]
+                    wasBare[index] = bare
+                    if isNew && !now { run(rule.orElse, 1) }
                 }
             } else if when.kind == .every {
                 clocks[index] += dt
                 // Never more than once per tick, however short it is
-                if clocks[index] >= max(0.1, Double(when.amount) / 10) { clocks[index] = 0; if allowed[index] { fire(rule) } }
+                if clocks[index] >= max(0.1, Double(when.amount) / 10) { clocks[index] = 0; fire(index, allowed[index]) }
             } else if when.kind == .start {
-                if isStarting && allowed[index] { fire(rule) }
+                if isStarting { fire(index, allowed[index]) }
             } else {
-                for event in heard where allowed[index] && event.kind == when.kind && (when.thing == nil || event.thing == when.thing) { fire(rule) }
+                for event in heard where event.kind == when.kind && (when.thing == nil || event.thing == when.thing) { fire(index, allowed[index]) }
             }
         }
         crossing = []
@@ -152,8 +162,12 @@ final class Machine {
         return true
     }
 
-    private func fire(_ rule: Rule) {
+    private func fire(_ index: Int, _ isAllowed: Bool = true) {
+        let rule = recipe.rules[index]
         guard !isWon else { return }
+        guard isAllowed else { run(rule.orElse, 1); return }
+        counts[index] += 1
+        guard counts[index] % rule.nth == 0, !rule.isSingle || counts[index] == rule.nth else { return }
         if rule.wait > 0 {
             if later.count < 200 { later.append((time + rule.wait, rule.then)) }
         } else {
@@ -282,6 +296,7 @@ final class Machine {
         reaching = [:]
         began = nil
         clocks = clocks.map { _ in 0 }
+        counts = counts.map { _ in 0 }
         was = recipe.rules.map { !$0.goesOn && holds($0.when) && $0.when.kind != .after }
     }
 

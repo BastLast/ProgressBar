@@ -49,6 +49,13 @@ final class Draft {
         change { recipe in recipe.things.firstIndex { $0.id == id }.map { how(&recipe.things[$0]) } }
     }
 
+    /// What a new rule does before its maker says: something that shows.
+    func usualStep(for kind: When.Kind) -> Step {
+        if kind == .atLeast { return Step(kind: .win) }
+        guard let bar = recipe.things.first(where: { $0.kind == .bar }) else { return Step(kind: kind == .touching ? .win : .sound) }
+        return Step(kind: .add, thing: bar.id, amount: 10)
+    }
+
     /// "Button 2": things are told apart by their rank among those of their kind.
     func name(_ id: Int?) -> String {
         guard let thing = recipe.thing(id) else { return "?" }
@@ -136,19 +143,28 @@ final class Editor: Screen {
         game.show(Editor(game, draft))
     }
 
-    private func play() {
-        guard draft.recipe.rules.contains(where: { $0.then.contains { $0.kind == .win } }) else {
-            ask(text("w_no_win"), [key("OK", "ok") { [unowned self] in self.dismissQuestion() }])
+    private func play() { Editor.play(draft, from: self) { [game, draft] in Editor(game, draft) } }
+
+    /// Tries the level, then goes back to where it was tried from.
+    static func play(_ draft: Draft, from screen: Screen, _ back: @escaping () -> Screen) {
+        let game = screen.game
+        guard draft.recipe.rules.contains(where: { $0.steps.contains { $0.kind == .win } }) else {
+            // The rule nearly always meant, offered rather than explained
+            let bar = draft.recipe.things.first { $0.kind == .bar }
+            screen.ask(text(bar == nil ? "w_no_win" : "w_no_win_bar"), [screen.key(text(bar == nil ? "OK" : "back"), "ok") { [unowned screen] in screen.dismissQuestion() }]
+                + (bar == nil ? [] : [screen.key(text("w_add"), "add_win") {
+                    draft.change { $0.rules.append(Rule(when: When(kind: .atLeast, thing: bar?.id, amount: 100), then: [Step(kind: .win)])) }
+                    play(draft, from: screen, back)
+                }]))
             return
         }
-        let game = game, draft = draft
         game.show(MadeLevel(game, draft.recipe) { isWon in
             if isWon { draft.won() }
-            let editor = Editor(game, draft)
-            game.show(editor)
+            let next = back()
+            game.show(next)
             guard isWon else { return }
-            editor.ask(text("w_won"), [editor.key("OK", "ok") { [unowned editor] in editor.dismissQuestion() }]
-                + (Post.shared == nil ? [] : [editor.key(text("w_share"), "share") { [unowned editor] in editor.dismissQuestion(); editor.share(draft.item) }]))
+            next.ask(text("w_won"), [next.key("OK", "ok") { [unowned next] in next.dismissQuestion() }]
+                + (Post.shared == nil ? [] : [next.key(text("w_share"), "share") { [unowned next] in next.dismissQuestion(); next.share(draft.item) }]))
         })
     }
 
@@ -212,6 +228,16 @@ final class Editor: Screen {
         let bin = Chip("", paint, sign: "trash") { [unowned self] in self.draft.change { $0.remove(id) }; self.refresh() }.named("remove")
         bin.accessibilityLabel = text("w_delete")
         put(bin)
+        // What the thing does, from the thing itself
+        let kinds: [When.Kind] = (thing.counts ? [.atLeast, .atMost] : []) + [.press, .held, .release, .over, .touching]
+        put(Chip(text("w_rule"), paint, sign: "plus", isStrong: true, menu: UIMenu(title: draft.name(id), children: kinds.filter { $0 != .touching || draft.recipe.things.count > 1 }.map { kind in
+            Choose.item(text("w_when_\(kind.rawValue)"), sign: "bolt") { [unowned self] in
+                var when = When(kind: kind, thing: id, amount: kind == .atLeast ? 100 : 0)
+                if kind.takesOther { when.other = self.draft.recipe.things.first { $0.id != id }?.id }
+                self.draft.change { $0.rules.append(Rule(when: when, then: [self.draft.usualStep(for: kind)])) }
+                self.game.show(RulesPage(self.game, self.draft, atEnd: true))
+            }
+        })).named("thing_rule"))
         if thing.counts {
             let some = thing.kind == .bar ? [0, 10, 25, 50, 75, 100] : [0, 1, 5, 10, 50, 100]
             put(Chip("\(text("w_start")) \(thing.value)", paint, menu: Choose.amount(thing.value, some, on: game) { new in

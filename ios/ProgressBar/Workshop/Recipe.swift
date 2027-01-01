@@ -44,6 +44,7 @@ struct Recipe: Codable, Equatable {
             var rule = rule
             rule.ifs.removeAll { $0.when.names(id) }
             rule.then.removeAll { $0.names(id) }
+            rule.orElse.removeAll { $0.names(id) }
             return rule.then.isEmpty ? nil : rule
         }
     }
@@ -68,8 +69,9 @@ struct Recipe: Codable, Equatable {
             }
             && rules.allSatisfy { rule in
                 holds(rule.when) && rule.ifs.count <= Recipe.mostSteps && rule.ifs.allSatisfy { $0.when.kind.isState && holds($0.when) }
-                    && (1...Recipe.mostSteps).contains(rule.then.count) && (0...60).contains(rule.wait)
-                    && rule.then.allSatisfy {
+                    && (1...Recipe.mostSteps).contains(rule.then.count) && rule.orElse.count <= Recipe.mostSteps
+                    && (0...60).contains(rule.wait) && (1...100).contains(rule.nth)
+                    && rule.steps.allSatisfy {
                         knows($0.thing, $0.kind.takesThing) && knows($0.other, $0.kind.takesOther)
                             && (-9999...9999).contains($0.amount) && Words.areKnown($0.words)
                     }
@@ -77,8 +79,8 @@ struct Recipe: Codable, Equatable {
     }
 
     /// Whether something follows the way the phone is held.
-    var rolls: Bool { rules.contains { $0.then.contains { Step.ofMotion.contains($0.kind) } } }
-    func does(_ kinds: Set<Step.Kind>) -> Bool { rules.contains { $0.then.contains { kinds.contains($0.kind) } } }
+    var rolls: Bool { rules.contains { $0.steps.contains { Step.ofMotion.contains($0.kind) } } }
+    func does(_ kinds: Set<Step.Kind>) -> Bool { rules.contains { $0.steps.contains { kinds.contains($0.kind) } } }
 
     /// Whether anything in it asks for one of these.
     func uses(_ kinds: Set<When.Kind>) -> Bool {
@@ -227,10 +229,17 @@ struct Rule: Codable, Equatable {
     var when: When
     /// For what lasts: done as long as it does, rather than once when it begins.
     var goesOn = false
+    /// Done one time in so many, or the first time and never again.
+    var nth = 1
+    var isSingle = false
     var ifs: [Condition] = []
     /// In seconds.
     var wait = 0.0
     var then: [Step]
+    /// When it happens but one of the conditions says no.
+    var orElse: [Step] = []
+
+    var steps: [Step] { then + orElse }
 }
 
 // What is missing is as it is by default: a later version may add to a level without losing those already made.
@@ -287,7 +296,7 @@ extension Step {
 extension Rule {
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
-        self.init(when: try c.decode(When.self, forKey: .when), goesOn: try c.get(.goesOn, false), ifs: try c.get(.ifs, []),
-                  wait: try c.get(.wait, 0), then: try c.decode([Step].self, forKey: .then))
+        self.init(when: try c.decode(When.self, forKey: .when), goesOn: try c.get(.goesOn, false), nth: try c.get(.nth, 1), isSingle: try c.get(.isSingle, false),
+                  ifs: try c.get(.ifs, []), wait: try c.get(.wait, 0), then: try c.decode([Step].self, forKey: .then), orElse: try c.get(.orElse, []))
     }
 }

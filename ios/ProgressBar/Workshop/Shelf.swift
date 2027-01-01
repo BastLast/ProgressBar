@@ -24,6 +24,9 @@ final class Shelf {
         var shares: [Share] = []
         var isChanged = false
 
+        /// Came with the game: it can be opened to see how it is made, which that of a friend cannot.
+        var isExample: Bool { isReceived && code == nil && !isChain }
+
         /// What it can be asked for by, as it is now.
         var share: Share? { isChanged ? nil : shares.last }
 
@@ -73,6 +76,7 @@ final class Shelf {
     init(_ file: URL) {
         self.file = file
         guard FileManager.default.fileExists(atPath: file.path) else {
+            // Opened again and again, they also show how it is done
             items = Samples.all.map { Item([$0], isReceived: true) }
             return
         }

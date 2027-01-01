@@ -36,7 +36,7 @@ final class Workshop: Screen {
         let grid = TileGrid(self), wins = shelf.items.filter { $0.isWon && !$0.isChain }.count
         if Workshop.isOpen(game) {
             let new = LevelTile(sign: "plus", text("w_new"), self, grid.size).named("new_level")
-            new.onPress = { [game] in game.show(Editor(game, Draft(Shelf.Item([.first()])))) }
+            new.onPress = { [game] in game.show(TemplatesPage(game)) }
             grid.section(text("w_mine"), [new] + shelf.mine.reversed().enumerated().map { index, item in
                 tile(item, grid.size, "mine\(index + 1)") { [game] in game.show(Editor(game, Draft(item))) }
             }, on: scroll)
@@ -82,6 +82,9 @@ final class Workshop: Screen {
         tile.onPress = action
         // Under a finger that stays
         var more: [UIMenuElement] = []
+        if item.isExample, Workshop.isOpen(game) {
+            more.append(Choose.item(text("w_see_how"), sign: "wrench.and.screwdriver") { [game] in game.show(Editor(game, Draft(Shelf.Item(item.recipes)))) })
+        }
         if Post.shared != nil {
             if item.isReceived {
                 if item.code != nil { more.append(Choose.item(text("w_report"), sign: "exclamationmark.bubble") { [unowned self] in self.report(item) }) }
@@ -134,6 +137,24 @@ final class Workshop: Screen {
             guard item.isChain, let screen = game.screen else { return }
             screen.ask(String(format: text("w_chain_won"), item.recipes.count), [screen.key("OK", "ok") { [unowned screen] in screen.dismissQuestion() }])
         })
+    }
+}
+
+/// What a new level starts from.
+final class TemplatesPage: Screen {
+    override func opened() {
+        let scroll = UIScrollView(frame: bounds)
+        scroll.contentInsetAdjustmentBehavior = .never
+        scroll.showsVerticalScrollIndicator = false
+        addSubview(scroll)
+        add(BackSign(self), 34, 34).onPress = { [game] in game.show(Workshop(game)) }
+        let grid = TileGrid(self)
+        grid.section(text("w_start_from"), Templates.all.map { template in
+            let tile = LevelTile(template.recipe, self, grid.size, caption: text("w_from_\(template.name)")).named("from_\(template.name)")
+            tile.onPress = { [game] in game.show(Editor(game, Draft(Shelf.Item([template.recipe])))) }
+            return tile
+        }, on: scroll)
+        scroll.contentSize = CGSize(width: W, height: grid.y)
     }
 }
 
@@ -220,7 +241,7 @@ final class LevelTile: UIButton {
     }
 
     /// Drawn once, as a picture: a level may hold forty things.
-    convenience init(_ recipe: Recipe?, _ screen: Screen, _ size: CGSize, rank: Int? = nil) {
+    convenience init(_ recipe: Recipe?, _ screen: Screen, _ size: CGSize, rank: Int? = nil, caption: String? = nil) {
         self.init(screen, size)
         let paint = Look.colour.paint(recipe?.colour ?? 1)
         backgroundColor = paint.ground
@@ -239,11 +260,21 @@ final class LevelTile: UIButton {
                 }
             }
             let image = UIImageView(image: picture)
-            image.frame = CGRect(origin: .zero, size: size)
+            // A little higher and smaller where there is a name to read below
+            image.frame = caption == nil ? CGRect(origin: .zero, size: size) : CGRect(x: size.width * 0.12, y: 2, width: size.width * 0.76, height: size.height * 0.76)
             addSubview(image)
         }
+        if let caption {
+            let words = Text(caption, Fonts.heavy(13), paint.ink)
+            words.numberOfLines = 1
+            words.adjustsFontSizeToFitWidth = true
+            words.minimumScaleFactor = 0.6
+            words.fit(size.width - 12)
+            addSubview(words)
+            words.at(size.width / 2, size.height - 12)
+        }
         if let rank { badge("\(rank)", nil, paint) }
-        accessibilityLabel = (rank.map { "\($0). " } ?? "") + (recipe.map { $0.clue.isEmpty ? text("w_level") : Words.read($0.clue) } ?? text("w_level"))
+        accessibilityLabel = caption ?? (rank.map { "\($0). " } ?? "") + (recipe.map { $0.clue.isEmpty ? text("w_level") : Words.read($0.clue) } ?? text("w_level"))
     }
 
     private func badge(_ words: String, _ sign: String?, _ paint: Paint) {

@@ -5231,5 +5231,85 @@
     "ru": "Это один из ваших уровней.",
     "tr": "Bu bölüm seninkilerden biri.",
     "zh-Hans": "这是你自己的关卡。"
+  },
+  "w_start_from": {
+    "en": "What to start from?",
+    "fr": "Par quoi commencer ?"
+  },
+  "w_from_button": {
+    "en": "A button",
+    "fr": "Un bouton"
+  },
+  "w_from_shake": {
+    "en": "Shake it",
+    "fr": "Secouer"
+  },
+  "w_from_hold": {
+    "en": "Hold it down",
+    "fr": "Maintenir"
+  },
+  "w_from_runaway": {
+    "en": "The runaway",
+    "fr": "Le fuyard"
+  },
+  "w_from_still": {
+    "en": "Hands off",
+    "fr": "Pas touche"
+  },
+  "w_from_marble": {
+    "en": "The marble",
+    "fr": "La bille"
+  },
+  "w_from_drag": {
+    "en": "The key",
+    "fr": "La clé"
+  },
+  "w_from_flip": {
+    "en": "Face down",
+    "fr": "Face cachée"
+  },
+  "w_from_count": {
+    "en": "Five times",
+    "fr": "Cinq fois"
+  },
+  "w_from_trap": {
+    "en": "The trap",
+    "fr": "Le piège"
+  },
+  "w_from_charger": {
+    "en": "The charger",
+    "fr": "Le chargeur"
+  },
+  "w_from_empty": {
+    "en": "Nothing at all",
+    "fr": "Rien du tout"
+  },
+  "w_see_how": {
+    "en": "See how it is made",
+    "fr": "Voir comment c’est fait"
+  },
+  "w_rule": {
+    "en": "Rule",
+    "fr": "Règle"
+  },
+  "w_more": {
+    "en": "More…",
+    "fr": "Plus…"
+  },
+  "w_else": {
+    "en": "Otherwise",
+    "fr": "Sinon"
+  },
+  "w_first_only": {
+    "en": "only the first time",
+    "fr": "la première fois seulement"
+  },
+  "w_one_in": {
+    "en": "one time in %d",
+    "fr": "une fois sur %d"
+  },
+  "w_no_win_bar": {
+    "en": "Nothing wins this level yet. Win it when the bar is full?",
+    "fr": "Rien ne fait gagner ce niveau. Gagner quand la barre est pleine ?"
   }
 }

@@ -57,6 +57,7 @@ enum Debug {
         case "end": return TheEnd(game)
         case "speedrun": return Speedrun(game)
         case "workshop": return Workshop(game)
+        case "templates": return TemplatesPage(game)
         case "chain": return ChainPage(game, Shelf.Item(Samples.all, isChain: true))
         case "editor", "rules":
             let draft = Draft(Shelf.Item([Samples.all[0]]), on: Shelf(FileManager.default.temporaryDirectory.appendingPathComponent("debug.json")))

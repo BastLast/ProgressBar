@@ -6,8 +6,12 @@ final class RulesPage: Screen {
     private let scroll = UIScrollView()
     private var undo: Chip!
 
-    init(_ game: Game, _ draft: Draft) {
+    /// Opened on its last rule, when that one has just been made.
+    private let atEnd: Bool
+
+    init(_ game: Game, _ draft: Draft, atEnd: Bool = false) {
         self.draft = draft
+        self.atEnd = atEnd
         super.init(game, place: draft.recipe.colour, look: .colour)
     }
 
@@ -23,15 +27,28 @@ final class RulesPage: Screen {
         title(text("w_rules"), 24, W / 2, 28)
         undo = add(Chip(text("w_undo"), paint, sign: "arrow.uturn.backward") { [unowned self] in self.draft.undo(); self.refresh() }.named("undo"), 0, 28)
         undo.at(margin + 52 + undo.bounds.width / 2, 28)
-        let new = Chip(text("w_new_rule"), paint, sign: "plus", isStrong: true) { [unowned self] in self.addRule() }.named("new_rule")
-        add(new, W - margin - new.bounds.width / 2, 28)
+        let start = Chip(text("w_try"), paint, sign: "play.fill", isStrong: true) { [unowned self] in
+            Editor.play(self.draft, from: self) { [game = self.game, draft = self.draft] in RulesPage(game, draft) }
+        }.named("try")
+        add(start, W - margin - start.bounds.width / 2, 28)
         refresh()
+        if atEnd { showEnd(animated: false) }
     }
 
-    private func addRule() {
-        guard draft.recipe.rules.count < Recipe.mostRules else { return }
-        change { $0.rules.append(Rule(when: When(kind: .tap), then: [Step(kind: .sound)])) }
-        scroll.setContentOffset(CGPoint(x: 0, y: max(0, scroll.contentSize.height - scroll.bounds.height)), animated: true)
+    private func showEnd(animated: Bool) {
+        scroll.setContentOffset(CGPoint(x: 0, y: max(0, scroll.contentSize.height - scroll.bounds.height)), animated: animated)
+        // The one that was just made
+        if let last = scroll.subviews.last(where: { $0.accessibilityIdentifier?.hasPrefix("rule") == true }) { last.beat(1.03, 0.3) }
+    }
+
+    /// Asks first when, as a sentence begins.
+    private func newRule() -> Chip {
+        let chip = Chip(text("w_new_rule"), paint, sign: "plus", isStrong: draft.recipe.rules.isEmpty, menu: whens(nil, onlyStates: false) { [unowned self] when in
+            self.change { $0.rules.append(Rule(when: when, then: [self.draft.usualStep(for: when.kind)])) }
+            self.showEnd(animated: true)
+        }).named("new_rule")
+        chip.isEnabled = draft.recipe.rules.count < Recipe.mostRules
+        return chip
     }
 
     private func change(_ how: @escaping (inout Recipe) -> Void) {
@@ -50,6 +67,11 @@ final class RulesPage: Screen {
             card.at(W / 2, y + card.bounds.height / 2)
             y += card.bounds.height + 10
         }
+        // Where the next one goes
+        let new = newRule()
+        scroll.addSubview(new)
+        new.at(W / 2, y + 6 + Chip.high / 2)
+        y += Chip.high + 16
         scroll.contentSize = CGSize(width: W, height: y + 10)
         scroll.contentOffset = CGPoint(x: 0, y: left.y.clamped(0, max(0, scroll.contentSize.height - scroll.bounds.height)))
     }
@@ -69,12 +91,14 @@ final class RulesPage: Screen {
         var first: [UIView] = [say("w_when")] + chips(rule.when, onlyStates: false) { new in
             set { $0.when = new; if !new.kind.isState { $0.goesOn = false } }
         }
-        if rule.when.kind.isState {
-            first.append(Chip(text(rule.goesOn ? "w_as_long" : "w_once"), paint, menu: UIMenu(children: [
-                Choose.item(text("w_once"), isOn: !rule.goesOn) { set { $0.goesOn = false } },
-                Choose.item(text("w_as_long"), isOn: rule.goesOn) { set { $0.goesOn = true; $0.wait = 0 } }
-            ])))
+        // How often
+        func often(_ nth: Int, _ isSingle: Bool) -> String { isSingle ? text("w_first_only") : nth == 1 ? text("w_once") : String(format: text("w_one_in"), nth) }
+        var ways = [(1, false), (1, true)].map { nth, isSingle in
+            Choose.item(often(nth, isSingle), isOn: !rule.goesOn && rule.nth == nth && rule.isSingle == isSingle) { set { ($0.nth, $0.isSingle, $0.goesOn) = (nth, isSingle, false) } }
         }
+        if rule.when.kind.isState { ways.append(Choose.item(text("w_as_long"), isOn: rule.goesOn) { set { ($0.nth, $0.isSingle, $0.goesOn, $0.wait) = (1, false, true, 0) } }) }
+        let counted = [2, 3, 4, 5, 10].map { nth in Choose.item(often(nth, false), isOn: !rule.goesOn && rule.nth == nth) { set { ($0.nth, $0.isSingle, $0.goesOn) = (nth, false, false) } } }
+        first.append(Chip(rule.goesOn ? text("w_as_long") : often(rule.nth, rule.isSingle), paint, menu: UIMenu(children: [Choose.apart(ways), Choose.apart(counted)])).named("often"))
         if rule.ifs.count < Recipe.mostSteps {
             first.append(Chip(text("w_if"), paint, sign: "plus", menu: whens(nil, onlyStates: true) { new in set { $0.ifs.append(Condition(when: new)) } }).named("add_if"))
         }
@@ -84,7 +108,7 @@ final class RulesPage: Screen {
             let sign = Chip(text(condition.isNot ? "w_if_not" : "w_if"), paint, menu: UIMenu(children: [
                 Choose.item(text("w_if"), isOn: !condition.isNot) { set { $0.ifs[place].isNot = false } },
                 Choose.item(text("w_if_not"), isOn: condition.isNot) { set { $0.ifs[place].isNot = true } },
-                Choose.apart([Choose.item(text("w_delete"), sign: "trash", isBad: true) { set { $0.ifs.remove(at: place) } }])
+                Choose.apart([Choose.item(text("w_delete"), sign: "trash", isBad: true) { set { $0.ifs.remove(at: place); if $0.ifs.isEmpty { $0.orElse = [] } } }])
             ]))
             lines.append([sign] + chips(condition.when, onlyStates: true) { new in set { $0.ifs[place].when = new } })
         }
@@ -110,6 +134,17 @@ final class RulesPage: Screen {
         let bin = Chip("", paint, sign: "trash") { [unowned self] in self.change { $0.rules.remove(at: index) } }.named("remove_rule")
         bin.accessibilityLabel = text("w_delete")
         lines[lines.count - 1] += last
+        // Otherwise
+        if !rule.ifs.isEmpty {
+            for (place, step) in rule.orElse.enumerated() {
+                lines.append([say(place == 0 ? "w_else" : "w_and")] + chips(step, goesOn: rule.goesOn, remove: { set { $0.orElse.remove(at: place) } }) { new in set { $0.orElse[place] = new } })
+            }
+            if rule.orElse.count < Recipe.mostSteps {
+                let more = Chip(rule.orElse.isEmpty ? text("w_else") : "", paint, sign: "plus", menu: steps(nil) { new in set { $0.orElse.append(new) } }).named("add_else")
+                more.accessibilityLabel = text("w_else")
+                lines[lines.count - 1].append(more)
+            }
+        }
         // In the corner, where the sentence does not go
         for (view, x) in [(twin, width - 88), (bin, width - 36)] { card.addSubview(view); view.at(x, 10 + Chip.high / 2) }
 
@@ -126,7 +161,7 @@ final class RulesPage: Screen {
             y += Chip.high + 6
         }
         // What not every phone can feel is told at once, not to who receives the level
-        for kind in [rule.when.kind] + rule.ifs.map(\.when.kind) + (rule.then.contains { $0.kind == .readNorth } ? [.north] : []) {
+        for kind in [rule.when.kind] + rule.ifs.map(\.when.kind) + (rule.steps.contains { $0.kind == .readNorth } ? [.north] : []) {
             guard let warning = RulesPage.warning(kind) else { continue }
             let words = Text("⚠︎ " + warning, Fonts.medium(13), paint.ink).fit(width - 28)
             words.textAlignment = .left
@@ -171,24 +206,30 @@ final class RulesPage: Screen {
         }))
     }
 
+    /// What most levels are made of comes first, all the rest one step further.
+    private static let usualWhens: [When.Kind] = [.press, .held, .shake, .tiltLeft, .tiltRight, .faceDown, .still, .atLeast, .touching, .every]
+    private static let usualIfs: [When.Kind] = [.atLeast, .atMost, .visible, .held, .touching, .faceDown, .after]
+    private static let usualSteps: [Step.Kind] = [.add, .take, .set, .show, .hide, .jump, .goTo, .fail, .sound, .win]
+
     private func whens(_ now: When?, onlyStates: Bool, _ done: @escaping (When) -> Void) -> UIMenu {
-        UIMenu(children: When.groups.compactMap { group in
-            let kinds = group.kinds.filter { $0.isState || !onlyStates }
-            guard !kinds.isEmpty else { return nil }
-            return UIMenu(title: text("w_group_\(group.name)"), children: kinds.map { kind in
-                let thing = can(kind.needsCount)
-                return Choose.item(text("w_when_\(kind.rawValue)"), subtitle: When.onlyAndroid.contains(kind) ? text("w_only_android") : When.rare.contains(kind) ? text("w_not_all") : nil, isOn: kind == now?.kind, isOff: kind.takesThing && thing == nil || When.onlyAndroid.contains(kind)) { [unowned self] in
-                    var new = When(kind: kind)
-                    if kind.takesThing {
-                        let kept = now?.thing.flatMap(self.draft.recipe.thing)
-                        new.thing = kept.map { $0.counts || !kind.needsCount } == true ? kept?.id : thing
-                    }
-                    if kind.takesOther { new.other = self.other(than: new.thing, needsCount: kind.needsCount) }
-                    if kind.takesAmount { new.amount = kind.isInSeconds ? 20 : kind == .atLeast ? 100 : 0 }
-                    done(new)
+        func one(_ kind: When.Kind) -> UIAction {
+            let thing = can(kind.needsCount)
+            return Choose.item(text("w_when_\(kind.rawValue)"), subtitle: When.onlyAndroid.contains(kind) ? text("w_only_android") : When.rare.contains(kind) ? text("w_not_all") : nil, isOn: kind == now?.kind, isOff: kind.takesThing && thing == nil || When.onlyAndroid.contains(kind)) { [unowned self] in
+                var new = When(kind: kind)
+                if kind.takesThing {
+                    let kept = now?.thing.flatMap(self.draft.recipe.thing)
+                    new.thing = kept.map { $0.counts || !kind.needsCount } == true ? kept?.id : thing
                 }
-            })
-        })
+                if kind.takesOther { new.other = self.other(than: new.thing, needsCount: kind.needsCount) }
+                if kind.takesAmount { new.amount = kind.isInSeconds ? 20 : kind == .atLeast ? 100 : 0 }
+                done(new)
+            }
+        }
+        let all = When.groups.compactMap { group -> UIMenuElement? in
+            let kinds = group.kinds.filter { $0.isState || !onlyStates }
+            return kinds.isEmpty ? nil : UIMenu(title: text("w_group_\(group.name)"), children: kinds.map(one))
+        }
+        return UIMenu(children: [Choose.apart((onlyStates ? Self.usualIfs : Self.usualWhens).map(one)), UIMenu(title: text("w_more"), image: UIImage(systemName: "ellipsis"), children: all)])
     }
 
     private func chips(_ when: When, onlyStates: Bool, _ done: @escaping (When) -> Void) -> [UIView] {
@@ -217,22 +258,24 @@ final class RulesPage: Screen {
             ("feel", [.fail, .sound, .buzz]),
             ("end", [.reset, .win])
         ]
-        var all: [UIMenuElement] = groups.map { group in
-            UIMenu(title: text("w_steps_\(group.name)"), options: group.name == "end" ? .displayInline : [], children: group.kinds.map { kind in
-                let writes = kind == .write, thing = writes ? draft.recipe.things.first { $0.kind == .words || $0.kind == .button }?.id : can(kind.needsCount)
-                return Choose.item(text("w_do_\(kind.rawValue)"), isOn: kind == now?.kind, isOff: kind.takesThing && thing == nil) { [unowned self] in
-                    var new = Step(kind: kind)
-                    if kind.takesThing {
-                        let kept = now?.thing.flatMap(self.draft.recipe.thing)
-                        new.thing = !writes && kept.map { $0.counts || !kind.needsCount } == true ? kept?.id : thing
-                    }
-                    if kind.takesOther { new.other = self.other(than: new.thing, needsCount: kind.otherCounts) }
-                    if kind.takesAmount { new.amount = Self.usual(kind) }
-                    if writes { new.words = "bravo" }
-                    done(new)
+        func one(_ kind: Step.Kind) -> UIAction {
+            let writes = kind == .write, thing = writes ? draft.recipe.things.first { $0.kind == .words || $0.kind == .button }?.id : can(kind.needsCount)
+            return Choose.item(text("w_do_\(kind.rawValue)"), isOn: kind == now?.kind, isOff: kind.takesThing && thing == nil) { [unowned self] in
+                var new = Step(kind: kind)
+                if kind.takesThing {
+                    let kept = now?.thing.flatMap(self.draft.recipe.thing)
+                    new.thing = !writes && kept.map { $0.counts || !kind.needsCount } == true ? kept?.id : thing
                 }
-            })
+                if kind.takesOther { new.other = self.other(than: new.thing, needsCount: kind.otherCounts) }
+                if kind.takesAmount { new.amount = Self.usual(kind) }
+                if writes { new.words = "bravo" }
+                done(new)
+            }
         }
+        var all: [UIMenuElement] = [
+            Choose.apart(Self.usualSteps.map(one)),
+            UIMenu(title: text("w_more"), image: UIImage(systemName: "ellipsis"), children: groups.map { UIMenu(title: text("w_steps_\($0.name)"), children: $0.kinds.map(one)) })
+        ]
         if let remove { all.append(Choose.apart([Choose.item(text("w_delete"), sign: "trash", isBad: true, remove)])) }
         return UIMenu(children: all)
     }
