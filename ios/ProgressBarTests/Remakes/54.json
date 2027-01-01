@@ -1,0 +1,211 @@
+{
+ "id": 54,
+ "verdict": "close",
+ "lost": "The hole is drawn, not the real camera wherever the phone has it; the marble has no momentum and does not bounce.",
+ "recipe": {
+  "format": 1,
+  "colour": 56,
+  "clue": "tilt",
+  "things": [
+   {
+    "id": 1,
+    "kind": "bar",
+    "x": 500,
+    "y": 428,
+    "w": 680
+   },
+   {
+    "id": 2,
+    "kind": "number",
+    "x": 500,
+    "y": 214,
+    "value": 56
+   },
+   {
+    "id": 3,
+    "kind": "disc",
+    "x": 60,
+    "y": 500,
+    "w": 60,
+    "h": 60
+   },
+   {
+    "id": 4,
+    "kind": "disc",
+    "x": 60,
+    "y": 500,
+    "w": 48,
+    "h": 48,
+    "tint": "ink"
+   },
+   {
+    "id": 5,
+    "kind": "disc",
+    "x": 60,
+    "y": 500,
+    "w": 16,
+    "h": 16,
+    "tint": "line"
+   },
+   {
+    "id": 6,
+    "kind": "disc",
+    "x": 500,
+    "y": 714,
+    "w": 38,
+    "h": 38
+   },
+   {
+    "id": 7,
+    "kind": "disc",
+    "x": 750,
+    "y": 714,
+    "w": 38,
+    "h": 38,
+    "isHidden": true
+   }
+  ],
+  "rules": [
+   {
+    "when": {
+     "kind": "after"
+    },
+    "then": [
+     {
+      "kind": "roll",
+      "thing": 6,
+      "amount": 500
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "touching",
+     "thing": 6,
+     "other": 5
+    },
+    "then": [
+     {
+      "kind": "add",
+      "thing": 1,
+      "amount": 50
+     },
+     {
+      "kind": "buzz"
+     },
+     {
+      "kind": "goTo",
+      "thing": 6,
+      "other": 7
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "press",
+     "thing": 6
+    },
+    "then": [
+     {
+      "kind": "right",
+      "thing": 6,
+      "amount": 6
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "press",
+     "thing": 6
+    },
+    "then": [
+     {
+      "kind": "left",
+      "thing": 6,
+      "amount": 6
+     }
+    ],
+    "wait": 0.08
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 1,
+     "amount": 100
+    },
+    "then": [
+     {
+      "kind": "win"
+     }
+    ]
+   }
+  ]
+ },
+ "play": [
+  {
+   "up": [
+    0.6,
+    0,
+    0.8
+   ],
+   "wait": 4
+  },
+  {
+   "up": [
+    -0.1,
+    0,
+    0.99
+   ],
+   "wait": 1
+  },
+  {
+   "up": [
+    0,
+    -0.4,
+    0.9
+   ],
+   "wait": 3.5
+  },
+  {
+   "up": [
+    0.6,
+    0,
+    0.8
+   ],
+   "wait": 4
+  },
+  {
+   "up": [
+    -0.1,
+    0,
+    0.99
+   ],
+   "wait": 1
+  },
+  {
+   "up": [
+    0,
+    0.4,
+    0.9
+   ],
+   "wait": 3.5
+  }
+ ],
+ "wrong": [
+  {
+   "up": [
+    0,
+    -0.4,
+    0.9
+   ],
+   "wait": 4
+  },
+  {
+   "press": 6
+  },
+  {
+   "press": 4
+  }
+ ]
+}

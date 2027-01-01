@@ -1,0 +1,201 @@
+{
+ "id": 16,
+ "verdict": "close",
+ "lost": "The bar jumps between three steps instead of following the brightness, and a player already halfway up has less to go down.",
+ "recipe": {
+  "format": 1,
+  "colour": 18,
+  "clue": "screen too dark",
+  "things": [
+   {
+    "id": 1,
+    "kind": "bar",
+    "w": 654,
+    "y": 428,
+    "value": 0
+   },
+   {
+    "id": 2,
+    "kind": "number",
+    "value": 18,
+    "tint": "ink",
+    "y": 216,
+    "w": 160,
+    "h": 100
+   },
+   {
+    "id": 4,
+    "kind": "sign",
+    "words": "sun.max",
+    "y": 714
+   },
+   {
+    "id": 3,
+    "kind": "number",
+    "value": 0,
+    "isHidden": true,
+    "w": 40,
+    "h": 40,
+    "x": 285,
+    "y": 900
+   }
+  ],
+  "rules": [
+   {
+    "when": {
+     "kind": "after",
+     "amount": 0
+    },
+    "then": [
+     {
+      "kind": "set",
+      "thing": 3,
+      "amount": 1
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "bright"
+      },
+      "isNot": true
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "dim"
+    },
+    "then": [
+     {
+      "kind": "set",
+      "thing": 1,
+      "amount": 12
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "after",
+     "amount": 0
+    },
+    "then": [
+     {
+      "kind": "set",
+      "thing": 1,
+      "amount": 60
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "dim"
+      },
+      "isNot": true
+     },
+     {
+      "when": {
+       "kind": "bright"
+      },
+      "isNot": true
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "bright"
+    },
+    "then": [
+     {
+      "kind": "set",
+      "thing": 1,
+      "amount": 99
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 3,
+       "amount": 1
+      },
+      "isNot": true
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "bright"
+    },
+    "then": [
+     {
+      "kind": "set",
+      "thing": 1,
+      "amount": 100
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 3,
+       "amount": 1
+      }
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "after",
+     "amount": 0
+    },
+    "then": [
+     {
+      "kind": "turn",
+      "thing": 4,
+      "amount": 30
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 1,
+     "amount": 100
+    },
+    "then": [
+     {
+      "kind": "win"
+     }
+    ]
+   }
+  ]
+ },
+ "play": [
+  {
+   "brightness": 0.9
+  },
+  {
+   "wait": 0.5
+  }
+ ],
+ "wrong": [
+  {
+   "brightness": 0.1
+  },
+  {
+   "wait": 1
+  },
+  {
+   "brightness": 0.7
+  },
+  {
+   "wait": 1
+  }
+ ]
+}

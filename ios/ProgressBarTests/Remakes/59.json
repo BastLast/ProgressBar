@@ -1,0 +1,2013 @@
+{
+ "id": 59,
+ "verdict": "close",
+ "lost": "They run at one speed in eight directions, without momentum, and do not jostle each other; their eyes are lost.",
+ "recipe": {
+  "format": 1,
+  "colour": 52,
+  "clue": "finger behind",
+  "things": [
+   {
+    "id": 2,
+    "kind": "box",
+    "w": 1000,
+    "h": 560,
+    "y": 500,
+    "tint": "line"
+   },
+   {
+    "id": 99,
+    "kind": "number",
+    "value": 52,
+    "tint": "ink",
+    "y": 90,
+    "w": 160,
+    "h": 100
+   },
+   {
+    "id": 1,
+    "kind": "bar",
+    "y": 940
+   },
+   {
+    "id": 3,
+    "kind": "box",
+    "w": 12,
+    "h": 560,
+    "x": 40,
+    "y": 500,
+    "tint": "mid"
+   },
+   {
+    "id": 4,
+    "kind": "box",
+    "w": 1000,
+    "h": 8,
+    "y": 190,
+    "tint": "ink"
+   },
+   {
+    "id": 5,
+    "kind": "box",
+    "w": 1000,
+    "h": 8,
+    "y": 860,
+    "tint": "ink"
+   },
+   {
+    "id": 6,
+    "kind": "box",
+    "w": 10,
+    "h": 105,
+    "x": 760,
+    "y": 282,
+    "tint": "ink"
+   },
+   {
+    "id": 7,
+    "kind": "box",
+    "w": 10,
+    "h": 105,
+    "x": 760,
+    "y": 767,
+    "tint": "ink"
+   },
+   {
+    "id": 8,
+    "kind": "box",
+    "w": 90,
+    "h": 150,
+    "x": 890,
+    "y": 525,
+    "tint": "mid"
+   },
+   {
+    "id": 9,
+    "kind": "box",
+    "w": 10,
+    "h": 300,
+    "x": 970,
+    "y": 525,
+    "tint": "ink"
+   },
+   {
+    "id": 11,
+    "kind": "disc",
+    "w": 40,
+    "h": 40,
+    "x": 270,
+    "y": 330,
+    "tint": "ink"
+   },
+   {
+    "id": 21,
+    "kind": "disc",
+    "w": 40,
+    "h": 40,
+    "x": 890,
+    "y": 380,
+    "isHidden": true
+   },
+   {
+    "id": 31,
+    "kind": "bar",
+    "w": 200,
+    "isHidden": true
+   },
+   {
+    "id": 41,
+    "kind": "bar",
+    "w": 200,
+    "turn": 90,
+    "isHidden": true
+   },
+   {
+    "id": 12,
+    "kind": "disc",
+    "w": 40,
+    "h": 40,
+    "x": 330,
+    "y": 720,
+    "tint": "ink"
+   },
+   {
+    "id": 22,
+    "kind": "disc",
+    "w": 40,
+    "h": 40,
+    "x": 890,
+    "y": 525,
+    "isHidden": true
+   },
+   {
+    "id": 32,
+    "kind": "bar",
+    "w": 200,
+    "isHidden": true
+   },
+   {
+    "id": 42,
+    "kind": "bar",
+    "w": 200,
+    "turn": 90,
+    "isHidden": true
+   },
+   {
+    "id": 13,
+    "kind": "disc",
+    "w": 40,
+    "h": 40,
+    "x": 540,
+    "y": 490,
+    "tint": "ink"
+   },
+   {
+    "id": 23,
+    "kind": "disc",
+    "w": 40,
+    "h": 40,
+    "x": 890,
+    "y": 670,
+    "isHidden": true
+   },
+   {
+    "id": 33,
+    "kind": "bar",
+    "w": 200,
+    "isHidden": true
+   },
+   {
+    "id": 43,
+    "kind": "bar",
+    "w": 200,
+    "turn": 90,
+    "isHidden": true
+   },
+   {
+    "id": 10,
+    "kind": "disc",
+    "w": 20,
+    "h": 20,
+    "x": 0,
+    "y": 0,
+    "isHidden": true
+   }
+  ],
+  "rules": [
+   {
+    "when": {
+     "kind": "over",
+     "thing": 2
+    },
+    "then": [
+     {
+      "kind": "follow",
+      "thing": 10
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "after",
+     "amount": 0
+    },
+    "then": [
+     {
+      "kind": "goTo",
+      "thing": 31,
+      "other": 11
+     },
+     {
+      "kind": "goTo",
+      "thing": 41,
+      "other": 11
+     },
+     {
+      "kind": "measure",
+      "thing": 31,
+      "other": 10
+     },
+     {
+      "kind": "measure",
+      "thing": 41,
+      "other": 10
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "over",
+     "thing": 2
+    },
+    "then": [
+     {
+      "kind": "right",
+      "thing": 11,
+      "amount": 240
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 31,
+       "amount": 1
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 31,
+       "amount": 99
+      }
+     },
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 41,
+       "amount": 1
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 41,
+       "amount": 99
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 31,
+       "amount": 35
+      }
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "over",
+     "thing": 2
+    },
+    "then": [
+     {
+      "kind": "left",
+      "thing": 11,
+      "amount": 240
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 31,
+       "amount": 1
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 31,
+       "amount": 99
+      }
+     },
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 41,
+       "amount": 1
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 41,
+       "amount": 99
+      }
+     },
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 31,
+       "amount": 65
+      }
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "over",
+     "thing": 2
+    },
+    "then": [
+     {
+      "kind": "down",
+      "thing": 11,
+      "amount": 240
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 31,
+       "amount": 1
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 31,
+       "amount": 99
+      }
+     },
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 41,
+       "amount": 1
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 41,
+       "amount": 99
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 41,
+       "amount": 30
+      }
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "over",
+     "thing": 2
+    },
+    "then": [
+     {
+      "kind": "up",
+      "thing": 11,
+      "amount": 240
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 31,
+       "amount": 1
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 31,
+       "amount": 99
+      }
+     },
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 41,
+       "amount": 1
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 41,
+       "amount": 99
+      }
+     },
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 41,
+       "amount": 70
+      }
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "touching",
+     "thing": 11,
+     "other": 3
+    },
+    "then": [
+     {
+      "kind": "right",
+      "thing": 11,
+      "amount": 320
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "touching",
+     "thing": 11,
+     "other": 4
+    },
+    "then": [
+     {
+      "kind": "down",
+      "thing": 11,
+      "amount": 320
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "touching",
+     "thing": 11,
+     "other": 5
+    },
+    "then": [
+     {
+      "kind": "up",
+      "thing": 11,
+      "amount": 320
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "touching",
+     "thing": 11,
+     "other": 6
+    },
+    "then": [
+     {
+      "kind": "left",
+      "thing": 11,
+      "amount": 320
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "touching",
+     "thing": 11,
+     "other": 7
+    },
+    "then": [
+     {
+      "kind": "left",
+      "thing": 11,
+      "amount": 320
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "touching",
+     "thing": 11,
+     "other": 8
+    },
+    "then": [
+     {
+      "kind": "hide",
+      "thing": 11
+     },
+     {
+      "kind": "show",
+      "thing": 21
+     },
+     {
+      "kind": "add",
+      "thing": 1,
+      "amount": 34
+     },
+     {
+      "kind": "sound"
+     },
+     {
+      "kind": "buzz"
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "after",
+     "amount": 0
+    },
+    "then": [
+     {
+      "kind": "goTo",
+      "thing": 32,
+      "other": 12
+     },
+     {
+      "kind": "goTo",
+      "thing": 42,
+      "other": 12
+     },
+     {
+      "kind": "measure",
+      "thing": 32,
+      "other": 10
+     },
+     {
+      "kind": "measure",
+      "thing": 42,
+      "other": 10
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "over",
+     "thing": 2
+    },
+    "then": [
+     {
+      "kind": "right",
+      "thing": 12,
+      "amount": 240
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 32,
+       "amount": 1
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 32,
+       "amount": 99
+      }
+     },
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 42,
+       "amount": 1
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 42,
+       "amount": 99
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 32,
+       "amount": 35
+      }
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "over",
+     "thing": 2
+    },
+    "then": [
+     {
+      "kind": "left",
+      "thing": 12,
+      "amount": 240
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 32,
+       "amount": 1
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 32,
+       "amount": 99
+      }
+     },
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 42,
+       "amount": 1
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 42,
+       "amount": 99
+      }
+     },
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 32,
+       "amount": 65
+      }
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "over",
+     "thing": 2
+    },
+    "then": [
+     {
+      "kind": "down",
+      "thing": 12,
+      "amount": 240
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 32,
+       "amount": 1
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 32,
+       "amount": 99
+      }
+     },
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 42,
+       "amount": 1
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 42,
+       "amount": 99
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 42,
+       "amount": 30
+      }
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "over",
+     "thing": 2
+    },
+    "then": [
+     {
+      "kind": "up",
+      "thing": 12,
+      "amount": 240
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 32,
+       "amount": 1
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 32,
+       "amount": 99
+      }
+     },
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 42,
+       "amount": 1
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 42,
+       "amount": 99
+      }
+     },
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 42,
+       "amount": 70
+      }
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "touching",
+     "thing": 12,
+     "other": 3
+    },
+    "then": [
+     {
+      "kind": "right",
+      "thing": 12,
+      "amount": 320
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "touching",
+     "thing": 12,
+     "other": 4
+    },
+    "then": [
+     {
+      "kind": "down",
+      "thing": 12,
+      "amount": 320
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "touching",
+     "thing": 12,
+     "other": 5
+    },
+    "then": [
+     {
+      "kind": "up",
+      "thing": 12,
+      "amount": 320
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "touching",
+     "thing": 12,
+     "other": 6
+    },
+    "then": [
+     {
+      "kind": "left",
+      "thing": 12,
+      "amount": 320
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "touching",
+     "thing": 12,
+     "other": 7
+    },
+    "then": [
+     {
+      "kind": "left",
+      "thing": 12,
+      "amount": 320
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "touching",
+     "thing": 12,
+     "other": 8
+    },
+    "then": [
+     {
+      "kind": "hide",
+      "thing": 12
+     },
+     {
+      "kind": "show",
+      "thing": 22
+     },
+     {
+      "kind": "add",
+      "thing": 1,
+      "amount": 34
+     },
+     {
+      "kind": "sound"
+     },
+     {
+      "kind": "buzz"
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "after",
+     "amount": 0
+    },
+    "then": [
+     {
+      "kind": "goTo",
+      "thing": 33,
+      "other": 13
+     },
+     {
+      "kind": "goTo",
+      "thing": 43,
+      "other": 13
+     },
+     {
+      "kind": "measure",
+      "thing": 33,
+      "other": 10
+     },
+     {
+      "kind": "measure",
+      "thing": 43,
+      "other": 10
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "over",
+     "thing": 2
+    },
+    "then": [
+     {
+      "kind": "right",
+      "thing": 13,
+      "amount": 240
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 33,
+       "amount": 1
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 33,
+       "amount": 99
+      }
+     },
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 43,
+       "amount": 1
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 43,
+       "amount": 99
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 33,
+       "amount": 35
+      }
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "over",
+     "thing": 2
+    },
+    "then": [
+     {
+      "kind": "left",
+      "thing": 13,
+      "amount": 240
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 33,
+       "amount": 1
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 33,
+       "amount": 99
+      }
+     },
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 43,
+       "amount": 1
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 43,
+       "amount": 99
+      }
+     },
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 33,
+       "amount": 65
+      }
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "over",
+     "thing": 2
+    },
+    "then": [
+     {
+      "kind": "down",
+      "thing": 13,
+      "amount": 240
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 33,
+       "amount": 1
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 33,
+       "amount": 99
+      }
+     },
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 43,
+       "amount": 1
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 43,
+       "amount": 99
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 43,
+       "amount": 30
+      }
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "over",
+     "thing": 2
+    },
+    "then": [
+     {
+      "kind": "up",
+      "thing": 13,
+      "amount": 240
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 33,
+       "amount": 1
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 33,
+       "amount": 99
+      }
+     },
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 43,
+       "amount": 1
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 43,
+       "amount": 99
+      }
+     },
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 43,
+       "amount": 70
+      }
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "touching",
+     "thing": 13,
+     "other": 3
+    },
+    "then": [
+     {
+      "kind": "right",
+      "thing": 13,
+      "amount": 320
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "touching",
+     "thing": 13,
+     "other": 4
+    },
+    "then": [
+     {
+      "kind": "down",
+      "thing": 13,
+      "amount": 320
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "touching",
+     "thing": 13,
+     "other": 5
+    },
+    "then": [
+     {
+      "kind": "up",
+      "thing": 13,
+      "amount": 320
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "touching",
+     "thing": 13,
+     "other": 6
+    },
+    "then": [
+     {
+      "kind": "left",
+      "thing": 13,
+      "amount": 320
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "touching",
+     "thing": 13,
+     "other": 7
+    },
+    "then": [
+     {
+      "kind": "left",
+      "thing": 13,
+      "amount": 320
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "touching",
+     "thing": 13,
+     "other": 8
+    },
+    "then": [
+     {
+      "kind": "hide",
+      "thing": 13
+     },
+     {
+      "kind": "show",
+      "thing": 23
+     },
+     {
+      "kind": "add",
+      "thing": 1,
+      "amount": 34
+     },
+     {
+      "kind": "sound"
+     },
+     {
+      "kind": "buzz"
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 1,
+     "amount": 100
+    },
+    "then": [
+     {
+      "kind": "win"
+     }
+    ],
+    "wait": 0.35
+   }
+  ]
+ },
+ "play": [
+  {
+   "slide": [
+    [
+     500,
+     525
+    ],
+    [
+     520,
+     525
+    ],
+    [
+     540,
+     525
+    ],
+    [
+     560,
+     525
+    ],
+    [
+     580,
+     525
+    ],
+    [
+     600,
+     525
+    ],
+    [
+     620,
+     525
+    ],
+    [
+     640,
+     525
+    ],
+    [
+     660,
+     525
+    ],
+    [
+     680,
+     525
+    ],
+    [
+     700,
+     525
+    ],
+    [
+     720,
+     525
+    ],
+    [
+     740,
+     525
+    ],
+    [
+     760,
+     525
+    ],
+    [
+     780,
+     525
+    ],
+    [
+     800,
+     525
+    ],
+    [
+     820,
+     525
+    ],
+    [
+     840,
+     525
+    ],
+    [
+     860,
+     525
+    ],
+    [
+     880,
+     525
+    ],
+    [
+     900,
+     525
+    ],
+    [
+     920,
+     525
+    ],
+    [
+     940,
+     525
+    ],
+    [
+     960,
+     525
+    ],
+    [
+     980,
+     525
+    ],
+    [
+     1000,
+     525
+    ],
+    [
+     1020,
+     525
+    ],
+    [
+     1040,
+     525
+    ],
+    [
+     1060,
+     525
+    ],
+    [
+     1080,
+     525
+    ],
+    [
+     1100,
+     525
+    ],
+    [
+     1120,
+     525
+    ],
+    [
+     1140,
+     525
+    ],
+    [
+     1160,
+     525
+    ],
+    [
+     1180,
+     525
+    ],
+    [
+     1200,
+     525
+    ],
+    [
+     1220,
+     525
+    ],
+    [
+     1240,
+     525
+    ],
+    [
+     1260,
+     525
+    ],
+    [
+     1280,
+     525
+    ],
+    [
+     1300,
+     525
+    ],
+    [
+     1320,
+     525
+    ],
+    [
+     1340,
+     525
+    ],
+    [
+     1360,
+     525
+    ],
+    [
+     1380,
+     525
+    ],
+    [
+     1400,
+     525
+    ],
+    [
+     1420,
+     525
+    ],
+    [
+     1440,
+     525
+    ],
+    [
+     1460,
+     525
+    ],
+    [
+     1480,
+     525
+    ]
+   ]
+  },
+  {
+   "slide": [
+    [
+     330,
+     925.0
+    ],
+    [
+     330,
+     911.25
+    ],
+    [
+     330,
+     897.5
+    ],
+    [
+     330,
+     883.75
+    ],
+    [
+     330,
+     870.0
+    ],
+    [
+     330,
+     856.25
+    ],
+    [
+     330,
+     842.5
+    ],
+    [
+     330,
+     828.75
+    ],
+    [
+     330,
+     815.0
+    ],
+    [
+     330,
+     801.25
+    ],
+    [
+     330,
+     787.5
+    ],
+    [
+     330,
+     773.75
+    ],
+    [
+     330,
+     760
+    ],
+    [
+     330,
+     760
+    ],
+    [
+     330,
+     760
+    ],
+    [
+     330,
+     760
+    ],
+    [
+     330,
+     760
+    ]
+   ]
+  },
+  {
+   "slide": [
+    [
+     290,
+     525
+    ],
+    [
+     310,
+     525
+    ],
+    [
+     330,
+     525
+    ],
+    [
+     350,
+     525
+    ],
+    [
+     370,
+     525
+    ],
+    [
+     390,
+     525
+    ],
+    [
+     410,
+     525
+    ],
+    [
+     430,
+     525
+    ],
+    [
+     450,
+     525
+    ],
+    [
+     470,
+     525
+    ],
+    [
+     490,
+     525
+    ],
+    [
+     510,
+     525
+    ],
+    [
+     530,
+     525
+    ],
+    [
+     550,
+     525
+    ],
+    [
+     570,
+     525
+    ],
+    [
+     590,
+     525
+    ],
+    [
+     610,
+     525
+    ],
+    [
+     630,
+     525
+    ],
+    [
+     650,
+     525
+    ],
+    [
+     670,
+     525
+    ],
+    [
+     690,
+     525
+    ],
+    [
+     710,
+     525
+    ],
+    [
+     730,
+     525
+    ],
+    [
+     750,
+     525
+    ],
+    [
+     770,
+     525
+    ],
+    [
+     790,
+     525
+    ],
+    [
+     810,
+     525
+    ],
+    [
+     830,
+     525
+    ],
+    [
+     850,
+     525
+    ],
+    [
+     870,
+     525
+    ],
+    [
+     890,
+     525
+    ],
+    [
+     910,
+     525
+    ],
+    [
+     930,
+     525
+    ],
+    [
+     950,
+     525
+    ],
+    [
+     970,
+     525
+    ],
+    [
+     990,
+     525
+    ],
+    [
+     1010,
+     525
+    ],
+    [
+     1030,
+     525
+    ],
+    [
+     1050,
+     525
+    ],
+    [
+     1070,
+     525
+    ],
+    [
+     1090,
+     525
+    ],
+    [
+     1110,
+     525
+    ],
+    [
+     1130,
+     525
+    ],
+    [
+     1150,
+     525
+    ],
+    [
+     1170,
+     525
+    ],
+    [
+     1190,
+     525
+    ],
+    [
+     1210,
+     525
+    ],
+    [
+     1230,
+     525
+    ],
+    [
+     1250,
+     525
+    ],
+    [
+     1270,
+     525
+    ]
+   ]
+  },
+  {
+   "slide": [
+    [
+     270,
+     125.0
+    ],
+    [
+     270,
+     138.75
+    ],
+    [
+     270,
+     152.5
+    ],
+    [
+     270,
+     166.25
+    ],
+    [
+     270,
+     180.0
+    ],
+    [
+     270,
+     193.75
+    ],
+    [
+     270,
+     207.5
+    ],
+    [
+     270,
+     221.25
+    ],
+    [
+     270,
+     235.0
+    ],
+    [
+     270,
+     248.75
+    ],
+    [
+     270,
+     262.5
+    ],
+    [
+     270,
+     276.25
+    ],
+    [
+     270,
+     290
+    ],
+    [
+     270,
+     290
+    ],
+    [
+     270,
+     290
+    ],
+    [
+     270,
+     290
+    ],
+    [
+     270,
+     290
+    ]
+   ]
+  },
+  {
+   "slide": [
+    [
+     230,
+     525
+    ],
+    [
+     250,
+     525
+    ],
+    [
+     270,
+     525
+    ],
+    [
+     290,
+     525
+    ],
+    [
+     310,
+     525
+    ],
+    [
+     330,
+     525
+    ],
+    [
+     350,
+     525
+    ],
+    [
+     370,
+     525
+    ],
+    [
+     390,
+     525
+    ],
+    [
+     410,
+     525
+    ],
+    [
+     430,
+     525
+    ],
+    [
+     450,
+     525
+    ],
+    [
+     470,
+     525
+    ],
+    [
+     490,
+     525
+    ],
+    [
+     510,
+     525
+    ],
+    [
+     530,
+     525
+    ],
+    [
+     550,
+     525
+    ],
+    [
+     570,
+     525
+    ],
+    [
+     590,
+     525
+    ],
+    [
+     610,
+     525
+    ],
+    [
+     630,
+     525
+    ],
+    [
+     650,
+     525
+    ],
+    [
+     670,
+     525
+    ],
+    [
+     690,
+     525
+    ],
+    [
+     710,
+     525
+    ],
+    [
+     730,
+     525
+    ],
+    [
+     750,
+     525
+    ],
+    [
+     770,
+     525
+    ],
+    [
+     790,
+     525
+    ],
+    [
+     810,
+     525
+    ],
+    [
+     830,
+     525
+    ],
+    [
+     850,
+     525
+    ],
+    [
+     870,
+     525
+    ],
+    [
+     890,
+     525
+    ],
+    [
+     910,
+     525
+    ],
+    [
+     930,
+     525
+    ],
+    [
+     950,
+     525
+    ],
+    [
+     970,
+     525
+    ],
+    [
+     990,
+     525
+    ],
+    [
+     1010,
+     525
+    ],
+    [
+     1030,
+     525
+    ],
+    [
+     1050,
+     525
+    ],
+    [
+     1070,
+     525
+    ],
+    [
+     1090,
+     525
+    ],
+    [
+     1110,
+     525
+    ],
+    [
+     1130,
+     525
+    ],
+    [
+     1150,
+     525
+    ],
+    [
+     1170,
+     525
+    ],
+    [
+     1190,
+     525
+    ],
+    [
+     1210,
+     525
+    ]
+   ]
+  },
+  {
+   "wait": 1
+  }
+ ],
+ "wrong": [
+  {
+   "times": 5,
+   "then": [
+    {
+     "press": 11
+    },
+    {
+     "press": 12
+    },
+    {
+     "press": 13
+    }
+   ]
+  },
+  {
+   "wait": 3
+  }
+ ]
+}

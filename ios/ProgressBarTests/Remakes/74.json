@@ -1,0 +1,297 @@
+{
+ "id": 74,
+ "verdict": "close",
+ "lost": "The room slides at its own pace once the phone is upright, instead of following its angle from how it was first held.",
+ "recipe": {
+  "format": 1,
+  "colour": 29,
+  "clue": "lift phone \u2026 look up",
+  "things": [
+   {
+    "id": 5,
+    "kind": "box",
+    "x": 500,
+    "y": 0,
+    "w": 1000,
+    "h": 8,
+    "tint": "line"
+   },
+   {
+    "id": 6,
+    "kind": "box",
+    "x": 500,
+    "y": 428,
+    "w": 8,
+    "h": 8,
+    "isHidden": true
+   },
+   {
+    "id": 1,
+    "kind": "bar",
+    "x": 500,
+    "y": 428,
+    "w": 650,
+    "h": 16
+   },
+   {
+    "id": 2,
+    "kind": "number",
+    "x": 500,
+    "y": 214,
+    "w": 160,
+    "h": 100,
+    "value": 29,
+    "tint": "ink"
+   },
+   {
+    "id": 7,
+    "kind": "words",
+    "x": 500,
+    "y": 714,
+    "w": 160,
+    "h": 44,
+    "words": "up \u2026",
+    "tint": "ink"
+   },
+   {
+    "id": 4,
+    "kind": "number",
+    "x": 500,
+    "y": 500,
+    "w": 40,
+    "h": 40,
+    "value": 0,
+    "isHidden": true
+   },
+   {
+    "id": 3,
+    "kind": "button",
+    "x": 500,
+    "y": 0,
+    "w": 120,
+    "h": 64,
+    "isHidden": true,
+    "words": "ok"
+   }
+  ],
+  "rules": [
+   {
+    "when": {
+     "kind": "upright"
+    },
+    "goesOn": true,
+    "ifs": [
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 4,
+       "amount": 99
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 1,
+       "amount": 99
+      }
+     }
+    ],
+    "then": [
+     {
+      "kind": "add",
+      "thing": 4,
+      "amount": 300
+     },
+     {
+      "kind": "down",
+      "thing": 1,
+      "amount": 720
+     },
+     {
+      "kind": "down",
+      "thing": 2,
+      "amount": 720
+     },
+     {
+      "kind": "down",
+      "thing": 3,
+      "amount": 720
+     },
+     {
+      "kind": "heighten",
+      "thing": 5,
+      "amount": 1900
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "after",
+     "amount": 0
+    },
+    "goesOn": true,
+    "ifs": [
+     {
+      "when": {
+       "kind": "upright"
+      },
+      "isNot": true
+     },
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 4,
+       "amount": 1
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 1,
+       "amount": 99
+      }
+     }
+    ],
+    "then": [
+     {
+      "kind": "take",
+      "thing": 4,
+      "amount": 300
+     },
+     {
+      "kind": "up",
+      "thing": 1,
+      "amount": 720
+     },
+     {
+      "kind": "up",
+      "thing": 2,
+      "amount": 720
+     },
+     {
+      "kind": "up",
+      "thing": 3,
+      "amount": 720
+     },
+     {
+      "kind": "heighten",
+      "thing": 5,
+      "amount": -1900
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 4,
+     "amount": 15
+    },
+    "then": [
+     {
+      "kind": "show",
+      "thing": 3
+     },
+     {
+      "kind": "hide",
+      "thing": 7
+     },
+     {
+      "kind": "buzz"
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atMost",
+     "thing": 4,
+     "amount": 14
+    },
+    "then": [
+     {
+      "kind": "hide",
+      "thing": 3
+     },
+     {
+      "kind": "show",
+      "thing": 7
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "press",
+     "thing": 3
+    },
+    "then": [
+     {
+      "kind": "goTo",
+      "thing": 1,
+      "other": 6
+     },
+     {
+      "kind": "set",
+      "thing": 1,
+      "amount": 100
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 1,
+     "amount": 100
+    },
+    "wait": 0.3,
+    "then": [
+     {
+      "kind": "win"
+     }
+    ]
+   }
+  ]
+ },
+ "play": [
+  {
+   "wait": 0.5
+  },
+  {
+   "up": [
+    0,
+    0.98,
+    0.17
+   ],
+   "wait": 1.2
+  },
+  {
+   "press": 3
+  },
+  {
+   "wait": 0.6
+  }
+ ],
+ "wrong": [
+  {
+   "times": 6,
+   "then": [
+    {
+     "slide": [
+      [
+       400,
+       250
+      ],
+      [
+       400,
+       850
+      ]
+     ]
+    },
+    {
+     "press": 3
+    },
+    {
+     "wait": 0.3
+    }
+   ]
+  }
+ ]
+}

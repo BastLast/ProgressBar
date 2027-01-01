@@ -1,0 +1,1101 @@
+{
+ "id": 26,
+ "verdict": "same",
+ "lost": "",
+ "recipe": {
+  "format": 1,
+  "colour": 25,
+  "clue": "look then press",
+  "things": [
+   {
+    "id": 1,
+    "kind": "bar",
+    "w": 654,
+    "y": 428,
+    "value": 0
+   },
+   {
+    "id": 2,
+    "kind": "number",
+    "value": 25,
+    "tint": "ink",
+    "y": 216,
+    "w": 160,
+    "h": 100
+   },
+   {
+    "id": 3,
+    "kind": "button",
+    "words": "",
+    "x": 300,
+    "y": 714,
+    "w": 72,
+    "h": 72,
+    "tint": "line"
+   },
+   {
+    "id": 4,
+    "kind": "button",
+    "words": "",
+    "x": 433,
+    "y": 714,
+    "w": 72,
+    "h": 72,
+    "tint": "line"
+   },
+   {
+    "id": 5,
+    "kind": "button",
+    "words": "",
+    "x": 567,
+    "y": 714,
+    "w": 72,
+    "h": 72,
+    "tint": "line"
+   },
+   {
+    "id": 6,
+    "kind": "button",
+    "words": "",
+    "x": 700,
+    "y": 714,
+    "w": 72,
+    "h": 72,
+    "tint": "line"
+   },
+   {
+    "id": 7,
+    "kind": "number",
+    "value": 1,
+    "isHidden": true,
+    "w": 40,
+    "h": 40,
+    "x": 585,
+    "y": 900
+   },
+   {
+    "id": 8,
+    "kind": "number",
+    "value": 2,
+    "isHidden": true,
+    "w": 40,
+    "h": 40,
+    "x": 660,
+    "y": 900
+   },
+   {
+    "id": 9,
+    "kind": "number",
+    "value": 3,
+    "isHidden": true,
+    "w": 40,
+    "h": 40,
+    "x": 735,
+    "y": 900
+   },
+   {
+    "id": 10,
+    "kind": "number",
+    "value": 4,
+    "isHidden": true,
+    "w": 40,
+    "h": 40,
+    "x": 810,
+    "y": 900
+   },
+   {
+    "id": 11,
+    "kind": "number",
+    "value": 0,
+    "isHidden": true,
+    "w": 40,
+    "h": 40,
+    "x": 885,
+    "y": 900
+   },
+   {
+    "id": 12,
+    "kind": "number",
+    "value": 0,
+    "isHidden": true,
+    "w": 40,
+    "h": 40,
+    "x": 60,
+    "y": 900
+   },
+   {
+    "id": 13,
+    "kind": "number",
+    "value": 0,
+    "isHidden": true,
+    "w": 40,
+    "h": 40,
+    "x": 135,
+    "y": 900
+   },
+   {
+    "id": 14,
+    "kind": "number",
+    "value": 0,
+    "isHidden": true,
+    "w": 40,
+    "h": 40,
+    "x": 210,
+    "y": 900
+   },
+   {
+    "id": 15,
+    "kind": "number",
+    "value": 0,
+    "isHidden": true,
+    "w": 40,
+    "h": 40,
+    "x": 285,
+    "y": 900
+   },
+   {
+    "id": 16,
+    "kind": "number",
+    "value": 0,
+    "isHidden": true,
+    "w": 40,
+    "h": 40,
+    "x": 360,
+    "y": 900
+   },
+   {
+    "id": 17,
+    "kind": "number",
+    "value": 0,
+    "isHidden": true,
+    "w": 40,
+    "h": 40,
+    "x": 435,
+    "y": 900
+   },
+   {
+    "id": 18,
+    "kind": "number",
+    "value": 4,
+    "isHidden": true,
+    "w": 40,
+    "h": 40,
+    "x": 510,
+    "y": 900
+   },
+   {
+    "id": 19,
+    "kind": "disc",
+    "isHidden": true,
+    "x": 100,
+    "y": 100
+   },
+   {
+    "id": 20,
+    "kind": "disc",
+    "isHidden": true,
+    "x": 200,
+    "y": 100
+   },
+   {
+    "id": 21,
+    "kind": "disc",
+    "x": 40,
+    "y": 960,
+    "w": 8,
+    "h": 8,
+    "tint": "line"
+   }
+  ],
+  "rules": [
+   {
+    "when": {
+     "kind": "every",
+     "amount": 6
+    },
+    "then": [
+     {
+      "kind": "add",
+      "thing": 16,
+      "amount": 1
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 19
+      }
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 16,
+     "amount": 1
+    },
+    "then": [
+     {
+      "kind": "copy",
+      "thing": 17,
+      "other": 11
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 21
+      },
+      "isNot": true
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 16,
+     "amount": 2
+    },
+    "then": [
+     {
+      "kind": "copy",
+      "thing": 17,
+      "other": 12
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 21
+      },
+      "isNot": true
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 16,
+     "amount": 3
+    },
+    "then": [
+     {
+      "kind": "copy",
+      "thing": 17,
+      "other": 13
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 21
+      },
+      "isNot": true
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 16,
+     "amount": 4
+    },
+    "then": [
+     {
+      "kind": "copy",
+      "thing": 17,
+      "other": 14
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 21
+      },
+      "isNot": true
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 16,
+     "amount": 5
+    },
+    "then": [
+     {
+      "kind": "copy",
+      "thing": 17,
+      "other": 15
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 21
+      },
+      "isNot": true
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "same",
+     "thing": 16,
+     "other": 18
+    },
+    "then": [
+     {
+      "kind": "set",
+      "thing": 16,
+      "amount": 1
+     },
+     {
+      "kind": "show",
+      "thing": 20
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 19
+      }
+     }
+    ],
+    "wait": 0.1
+   },
+   {
+    "when": {
+     "kind": "same",
+     "thing": 16,
+     "other": 18
+    },
+    "then": [
+     {
+      "kind": "hide",
+      "thing": 19
+     },
+     {
+      "kind": "set",
+      "thing": 16,
+      "amount": 0
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 19
+      }
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "same",
+     "thing": 17,
+     "other": 7
+    },
+    "then": [
+     {
+      "kind": "paint",
+      "thing": 3,
+      "tint": "fill"
+     },
+     {
+      "kind": "sound"
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 19
+      }
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "same",
+     "thing": 17,
+     "other": 8
+    },
+    "then": [
+     {
+      "kind": "paint",
+      "thing": 4,
+      "tint": "fill"
+     },
+     {
+      "kind": "sound"
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 19
+      }
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "same",
+     "thing": 17,
+     "other": 9
+    },
+    "then": [
+     {
+      "kind": "paint",
+      "thing": 5,
+      "tint": "fill"
+     },
+     {
+      "kind": "sound"
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 19
+      }
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "same",
+     "thing": 17,
+     "other": 10
+    },
+    "then": [
+     {
+      "kind": "paint",
+      "thing": 6,
+      "tint": "fill"
+     },
+     {
+      "kind": "sound"
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 19
+      }
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 17,
+     "amount": 1
+    },
+    "then": [
+     {
+      "kind": "set",
+      "thing": 17,
+      "amount": 0
+     },
+     {
+      "kind": "paint",
+      "thing": 3,
+      "tint": "line"
+     },
+     {
+      "kind": "paint",
+      "thing": 4,
+      "tint": "line"
+     },
+     {
+      "kind": "paint",
+      "thing": 5,
+      "tint": "line"
+     },
+     {
+      "kind": "paint",
+      "thing": 6,
+      "tint": "line"
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 19
+      }
+     }
+    ],
+    "wait": 0.35
+   },
+   {
+    "when": {
+     "kind": "press",
+     "thing": 3
+    },
+    "then": [
+     {
+      "kind": "paint",
+      "thing": 3,
+      "tint": "fill"
+     },
+     {
+      "kind": "sound"
+     },
+     {
+      "kind": "add",
+      "thing": 16,
+      "amount": 1
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 20
+      }
+     },
+     {
+      "when": {
+       "kind": "same",
+       "thing": 17,
+       "other": 7
+      }
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "press",
+     "thing": 4
+    },
+    "then": [
+     {
+      "kind": "paint",
+      "thing": 4,
+      "tint": "fill"
+     },
+     {
+      "kind": "sound"
+     },
+     {
+      "kind": "add",
+      "thing": 16,
+      "amount": 1
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 20
+      }
+     },
+     {
+      "when": {
+       "kind": "same",
+       "thing": 17,
+       "other": 8
+      }
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "press",
+     "thing": 5
+    },
+    "then": [
+     {
+      "kind": "paint",
+      "thing": 5,
+      "tint": "fill"
+     },
+     {
+      "kind": "sound"
+     },
+     {
+      "kind": "add",
+      "thing": 16,
+      "amount": 1
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 20
+      }
+     },
+     {
+      "when": {
+       "kind": "same",
+       "thing": 17,
+       "other": 9
+      }
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "press",
+     "thing": 6
+    },
+    "then": [
+     {
+      "kind": "paint",
+      "thing": 6,
+      "tint": "fill"
+     },
+     {
+      "kind": "sound"
+     },
+     {
+      "kind": "add",
+      "thing": 16,
+      "amount": 1
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 20
+      }
+     },
+     {
+      "when": {
+       "kind": "same",
+       "thing": 17,
+       "other": 10
+      }
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "press",
+     "thing": 3
+    },
+    "then": [
+     {
+      "kind": "fail"
+     },
+     {
+      "kind": "hide",
+      "thing": 20
+     },
+     {
+      "kind": "show",
+      "thing": 21
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 20
+      }
+     },
+     {
+      "when": {
+       "kind": "same",
+       "thing": 17,
+       "other": 7
+      },
+      "isNot": true
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "press",
+     "thing": 4
+    },
+    "then": [
+     {
+      "kind": "fail"
+     },
+     {
+      "kind": "hide",
+      "thing": 20
+     },
+     {
+      "kind": "show",
+      "thing": 21
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 20
+      }
+     },
+     {
+      "when": {
+       "kind": "same",
+       "thing": 17,
+       "other": 8
+      },
+      "isNot": true
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "press",
+     "thing": 5
+    },
+    "then": [
+     {
+      "kind": "fail"
+     },
+     {
+      "kind": "hide",
+      "thing": 20
+     },
+     {
+      "kind": "show",
+      "thing": 21
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 20
+      }
+     },
+     {
+      "when": {
+       "kind": "same",
+       "thing": 17,
+       "other": 9
+      },
+      "isNot": true
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "press",
+     "thing": 6
+    },
+    "then": [
+     {
+      "kind": "fail"
+     },
+     {
+      "kind": "hide",
+      "thing": 20
+     },
+     {
+      "kind": "show",
+      "thing": 21
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 20
+      }
+     },
+     {
+      "when": {
+       "kind": "same",
+       "thing": 17,
+       "other": 10
+      },
+      "isNot": true
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "tap"
+    },
+    "then": [
+     {
+      "kind": "paint",
+      "thing": 3,
+      "tint": "line"
+     },
+     {
+      "kind": "paint",
+      "thing": 4,
+      "tint": "line"
+     },
+     {
+      "kind": "paint",
+      "thing": 5,
+      "tint": "line"
+     },
+     {
+      "kind": "paint",
+      "thing": 6,
+      "tint": "line"
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 20
+      }
+     }
+    ],
+    "wait": 0.35
+   },
+   {
+    "when": {
+     "kind": "same",
+     "thing": 16,
+     "other": 18
+    },
+    "then": [
+     {
+      "kind": "add",
+      "thing": 1,
+      "amount": 34
+     },
+     {
+      "kind": "add",
+      "thing": 18,
+      "amount": 1
+     },
+     {
+      "kind": "hide",
+      "thing": 20
+     },
+     {
+      "kind": "show",
+      "thing": 21
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 20
+      }
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "visible",
+     "thing": 21
+    },
+    "then": [
+     {
+      "kind": "random",
+      "thing": 11,
+      "amount": 4
+     },
+     {
+      "kind": "random",
+      "thing": 12,
+      "amount": 4
+     },
+     {
+      "kind": "random",
+      "thing": 13,
+      "amount": 4
+     },
+     {
+      "kind": "random",
+      "thing": 14,
+      "amount": 4
+     },
+     {
+      "kind": "random",
+      "thing": 15,
+      "amount": 4
+     },
+     {
+      "kind": "set",
+      "thing": 16,
+      "amount": 0
+     },
+     {
+      "kind": "set",
+      "thing": 17,
+      "amount": 9
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "visible",
+     "thing": 21
+    },
+    "then": [
+     {
+      "kind": "set",
+      "thing": 17,
+      "amount": 0
+     },
+     {
+      "kind": "hide",
+      "thing": 21
+     },
+     {
+      "kind": "show",
+      "thing": 19
+     }
+    ],
+    "wait": 0.4
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 1,
+     "amount": 100
+    },
+    "then": [
+     {
+      "kind": "win"
+     }
+    ]
+   }
+  ]
+ },
+ "play": [
+  {
+   "times": 3,
+   "then": [
+    {
+     "wait": 5.5
+    },
+    {
+     "times": 6,
+     "until": [
+      17,
+      9
+     ],
+     "then": [
+      {
+       "times": 6,
+       "until": [
+        17,
+        2
+       ],
+       "then": [
+        {
+         "press": 3
+        }
+       ]
+      },
+      {
+       "times": 6,
+       "until": [
+        17,
+        3
+       ],
+       "then": [
+        {
+         "press": 4
+        },
+        {
+         "times": 6,
+         "until": [
+          17,
+          2
+         ],
+         "then": [
+          {
+           "press": 3
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "times": 6,
+       "until": [
+        17,
+        4
+       ],
+       "then": [
+        {
+         "press": 5
+        },
+        {
+         "times": 6,
+         "until": [
+          17,
+          2
+         ],
+         "then": [
+          {
+           "press": 3
+          }
+         ]
+        },
+        {
+         "times": 6,
+         "until": [
+          17,
+          3
+         ],
+         "then": [
+          {
+           "press": 4
+          },
+          {
+           "times": 6,
+           "until": [
+            17,
+            2
+           ],
+           "then": [
+            {
+             "press": 3
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "press": 6
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "wrong": [
+  {
+   "times": 4,
+   "then": [
+    {
+     "wait": 5.5
+    },
+    {
+     "times": 5,
+     "then": [
+      {
+       "press": 3
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

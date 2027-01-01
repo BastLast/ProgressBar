@@ -1,0 +1,177 @@
+{
+ "id": 28,
+ "verdict": "close",
+ "lost": "The bubble moves ten times a second, by jerks, instead of floating.",
+ "recipe": {
+  "format": 1,
+  "colour": 26,
+  "clue": "not tilt phone",
+  "things": [
+   {
+    "id": 1,
+    "kind": "bar",
+    "w": 654,
+    "y": 428,
+    "value": 0
+   },
+   {
+    "id": 2,
+    "kind": "number",
+    "value": 26,
+    "tint": "ink",
+    "y": 216,
+    "w": 160,
+    "h": 100
+   },
+   {
+    "id": 5,
+    "kind": "disc",
+    "y": 714,
+    "w": 56,
+    "h": 56,
+    "tint": "line"
+   },
+   {
+    "id": 3,
+    "kind": "disc",
+    "y": 714,
+    "w": 40,
+    "h": 40
+   },
+   {
+    "id": 4,
+    "kind": "disc",
+    "y": 714,
+    "w": 8,
+    "h": 8,
+    "tint": "ink"
+   }
+  ],
+  "rules": [
+   {
+    "when": {
+     "kind": "every",
+     "amount": 1
+    },
+    "then": [
+     {
+      "kind": "goTo",
+      "thing": 3,
+      "other": 4
+     },
+     {
+      "kind": "roll",
+      "thing": 3,
+      "amount": -480
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "touching",
+     "thing": 3,
+     "other": 4
+    },
+    "then": [
+     {
+      "kind": "add",
+      "thing": 1,
+      "amount": 40
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "faceDown"
+      },
+      "isNot": true
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "after",
+     "amount": 0
+    },
+    "then": [
+     {
+      "kind": "take",
+      "thing": 1,
+      "amount": 100
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "touching",
+       "thing": 3,
+       "other": 4
+      },
+      "isNot": true
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "faceDown"
+    },
+    "then": [
+     {
+      "kind": "take",
+      "thing": 1,
+      "amount": 100
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 1,
+     "amount": 100
+    },
+    "then": [
+     {
+      "kind": "win"
+     }
+    ]
+   }
+  ]
+ },
+ "play": [
+  {
+   "up": [
+    0.01,
+    0.02,
+    1
+   ]
+  },
+  {
+   "wait": 3.5
+  }
+ ],
+ "wrong": [
+  {
+   "up": [
+    0.07,
+    0.03,
+    0.99
+   ]
+  },
+  {
+   "wait": 5
+  },
+  {
+   "up": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "wait": 5
+  }
+ ]
+}

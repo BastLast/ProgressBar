@@ -1,0 +1,156 @@
+{
+ "id": 24,
+ "verdict": "same",
+ "lost": "",
+ "recipe": {
+  "format": 1,
+  "colour": 24,
+  "clue": "hold together",
+  "things": [
+   {
+    "id": 1,
+    "kind": "bar",
+    "w": 654,
+    "y": 428,
+    "value": 0
+   },
+   {
+    "id": 2,
+    "kind": "number",
+    "value": 24,
+    "tint": "ink",
+    "y": 216,
+    "w": 160,
+    "h": 100
+   },
+   {
+    "id": 3,
+    "kind": "button",
+    "x": 138,
+    "y": 714,
+    "words": "more",
+    "w": 104,
+    "h": 64
+   },
+   {
+    "id": 4,
+    "kind": "button",
+    "x": 862,
+    "y": 714,
+    "words": "more",
+    "w": 104,
+    "h": 64
+   }
+  ],
+  "rules": [
+   {
+    "when": {
+     "kind": "held",
+     "thing": 3
+    },
+    "then": [
+     {
+      "kind": "add",
+      "thing": 1,
+      "amount": 66
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "held",
+       "thing": 4
+      }
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "after",
+     "amount": 0
+    },
+    "then": [
+     {
+      "kind": "take",
+      "thing": 1,
+      "amount": 130
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "held",
+       "thing": 3
+      },
+      "isNot": true
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "held",
+     "thing": 3
+    },
+    "then": [
+     {
+      "kind": "take",
+      "thing": 1,
+      "amount": 130
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "held",
+       "thing": 4
+      },
+      "isNot": true
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 1,
+     "amount": 100
+    },
+    "then": [
+     {
+      "kind": "win"
+     }
+    ]
+   }
+  ]
+ },
+ "play": [
+  {
+   "hold": 3
+  },
+  {
+   "hold": 4
+  },
+  {
+   "wait": 2
+  }
+ ],
+ "wrong": [
+  {
+   "hold": 3
+  },
+  {
+   "wait": 3
+  },
+  {
+   "release": 3
+  },
+  {
+   "hold": 4
+  },
+  {
+   "wait": 3
+  }
+ ]
+}

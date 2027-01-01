@@ -49,15 +49,15 @@ final class ChainPage: Screen {
             return tile
         }, on: scroll)
         if item.recipes.isEmpty { grid.note(text("w_chain_empty"), on: scroll) }
-        // Only what can be won may be given to somebody
-        let mine = shelf.mine.filter(\.isWon).reversed()
+        // One's own first, then those of friends; only what can be won may be given to somebody
+        let all = shelf.mine.reversed() + shelf.received.filter { !$0.isChain }, won = all.filter(\.isWon)
         if count < Shelf.Item.longest {
-            grid.section(text("w_add"), mine.enumerated().map { index, level in
+            grid.section(text("w_add"), won.enumerated().map { index, level in
                 let tile = LevelTile(level, self, grid.size).named("choice\(index + 1)")
                 tile.onPress = { [unowned self] in self.change { $0.append(level.recipes[0]) } }
                 return tile
             }, on: scroll)
-            if mine.count < shelf.mine.count { grid.note(text("w_only_won"), on: scroll) }
+            if won.count < all.count { grid.note(text("w_only_won"), on: scroll) }
         }
         scroll.contentSize = CGSize(width: W, height: grid.y)
     }

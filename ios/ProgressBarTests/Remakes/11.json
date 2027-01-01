@@ -1,0 +1,164 @@
+{
+ "id": 11,
+ "verdict": "same",
+ "lost": "",
+ "recipe": {
+  "format": 1,
+  "colour": 15,
+  "clue": "turn phone up",
+  "things": [
+   {
+    "id": 1,
+    "kind": "bar",
+    "w": 654,
+    "y": 428,
+    "value": 0
+   },
+   {
+    "id": 2,
+    "kind": "number",
+    "value": 15,
+    "tint": "ink",
+    "y": 216,
+    "w": 160,
+    "h": 100
+   },
+   {
+    "id": 3,
+    "kind": "disc",
+    "isHidden": true,
+    "w": 16,
+    "h": 16
+   }
+  ],
+  "rules": [
+   {
+    "when": {
+     "kind": "every",
+     "amount": 1
+    },
+    "then": [
+     {
+      "kind": "goTo",
+      "thing": 3,
+      "other": 1
+     },
+     {
+      "kind": "left",
+      "thing": 3,
+      "amount": 327
+     },
+     {
+      "kind": "roll",
+      "thing": 3,
+      "amount": -688
+     },
+     {
+      "kind": "measure",
+      "thing": 1,
+      "other": 3
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "tiltRight"
+      },
+      "isNot": true
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "every",
+     "amount": 1
+    },
+    "then": [
+     {
+      "kind": "goTo",
+      "thing": 3,
+      "other": 1
+     },
+     {
+      "kind": "left",
+      "thing": 3,
+      "amount": 327
+     },
+     {
+      "kind": "roll",
+      "thing": 3,
+      "amount": 688
+     },
+     {
+      "kind": "measure",
+      "thing": 1,
+      "other": 3
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "tiltRight"
+      }
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 1,
+     "amount": 100
+    },
+    "then": [
+     {
+      "kind": "win"
+     }
+    ]
+   }
+  ]
+ },
+ "play": [
+  {
+   "up": [
+    0.5,
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "wait": 1
+  },
+  {
+   "up": [
+    -0.97,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "wait": 1
+  }
+ ],
+ "wrong": [
+  {
+   "up": [
+    0.1,
+    0.97,
+    0.1
+   ]
+  },
+  {
+   "wait": 1
+  },
+  {
+   "up": [
+    0.8,
+    0.1,
+    0.55
+   ]
+  },
+  {
+   "wait": 1
+  }
+ ]
+}

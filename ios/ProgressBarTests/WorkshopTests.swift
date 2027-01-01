@@ -158,6 +158,48 @@ final class WorkshopTests: XCTestCase {
         XCTAssertEqual(machine.states[1]!.value, 25, accuracy: 0.1)
     }
 
+    /// What was just set is no longer what it was.
+    func testACountPutBackWasNotJustFull() {
+        let machine = machine([
+            Rule(when: When(kind: .press, thing: 2), then: [Step(kind: .set, thing: 1, amount: 0), Step(kind: .show, thing: 3)]),
+            Rule(when: When(kind: .atLeast, thing: 1, amount: 50), ifs: [Condition(when: When(kind: .visible, thing: 3))], then: [Step(kind: .win)]),
+            Rule(when: When(kind: .start), then: [Step(kind: .set, thing: 1, amount: 60), Step(kind: .hide, thing: 3)])
+        ], [.bar, .button, .disc])
+        machine.tick(1 / 60)
+        machine.post(.press, 2)
+        wait(machine, 0.2)
+        XCTAssertFalse(machine.isWon)
+    }
+
+    func testThingsGoTogetherChaseAndRoll() {
+        let machine = machine([
+            Rule(when: When(kind: .after), goesOn: true, then: [Step(kind: .stick, thing: 2, other: 1), Step(kind: .toward, thing: 3, other: 1, amount: 100), Step(kind: .slide, thing: 4, amount: 800)])
+        ], [.disc, .sign, .box, .disc])
+        let gap = Double(machine.recipe.things[1].x - machine.recipe.things[0].x), start = machine.states[4]!.x
+        machine.move(1, to: CGPoint(x: 200, y: 100))
+        machine.world.up = [-0.4, 0, 0.9]
+        wait(machine, 0.5)
+        XCTAssertEqual(machine.states[2]!.x, 250 + gap, accuracy: 0.1)
+        let early = machine.states[4]!.x
+        XCTAssertGreaterThan(early, start)
+        wait(machine, 9)
+        XCTAssertEqual(machine.states[3]!.x, 250, accuracy: 0.5)
+        XCTAssertLessThanOrEqual(machine.states[4]!.x, 1000)
+    }
+
+    func testSensorsAreReadAsNumbers() {
+        let machine = machine([Rule(when: When(kind: .after), goesOn: true, then: [
+            Step(kind: .readLight, thing: 1), Step(kind: .readTilt, thing: 2), Step(kind: .readNorth, thing: 3), Step(kind: .readTurn, thing: 4)
+        ])], [.bar, .number, .number, .number])
+        machine.world.brightness = 0.3
+        machine.world.up = [-0.5, 0, 0.87]
+        machine.world.heading = 350
+        machine.world.turned = 45
+        machine.tick(1 / 60)
+        machine.tick(1 / 60)
+        XCTAssertEqual([1, 2, 3, 4].map { Int(machine.states[$0]!.value.rounded()) }, [30, 30, 10, 46])
+    }
+
     func testStartingOverPutsEverythingBack() {
         let machine = machine([
             Rule(when: When(kind: .press, thing: 2), then: [Step(kind: .add, thing: 1, amount: 40), Step(kind: .hide, thing: 2)]),
@@ -215,9 +257,10 @@ final class WorkshopTests: XCTestCase {
         var keys = Words.groups.dropLast().flatMap(\.keys).map { "word_\($0)" } + Words.groups.map { "w_words_\($0.name)" }
         keys += When.Kind.allCases.map { "w_when_\($0.rawValue)" } + Step.Kind.allCases.map { "w_do_\($0.rawValue)" }
         keys += Thing.Kind.allCases.map { "w_\($0.rawValue)" } + Thing.Tint.allCases.map { "w_tint_\($0.rawValue)" } + Thing.Loose.allCases.map { "w_loose_\($0.rawValue)" } + When.groups.map { "w_group_\($0.name)" }
+        keys += Step.Tune.allCases.map { "w_tune_\($0.rawValue)" } + ["count", "read", "move", "look", "feel", "end"].map { "w_steps_\($0)" }
         keys += When.rare.map { "w_rare_\($0.rawValue)" }
         for key in keys { XCTAssertNotEqual(text(key), key) }
-        for sign in Thing.signs { XCTAssertNotNil(UIImage(systemName: sign + ".fill"), sign) }
+        for sign in Thing.signs { XCTAssertNotNil(Thing.image(sign), sign) }
         let words = Words.groups.flatMap(\.keys)
         XCTAssertEqual(Set(words).count, words.count)
         // On the iPhone, every trigger that it can feel is in a menu

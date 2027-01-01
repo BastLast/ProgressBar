@@ -13,6 +13,8 @@ final class Machine {
         var isHidden: Bool
         /// In degrees, and in points of the canvas.
         var turn: Double, w: Double, h: Double
+        /// In points per second, for what slides.
+        var vx = 0.0, vy = 0.0
     }
 
     /// How the phone is, as long as it is so.
@@ -23,13 +25,18 @@ final class Machine {
         var finger: CGPoint?
         var up = SIMD3<Double>(0, 0.5, 0.87)
         var heading: Double?
-        var isPlugged = false, isNear = false, isDark = false
+        /// Turned flat since the last tick, clockwise, in degrees.
+        var turned = 0.0
+        var isPlugged = false, isNear = false, isDark = false, isLoudest = false
+        var seconds = 0
+        /// How long the player was last away, in seconds.
+        var away = 0.0
         var brightness = 0.5
         /// Since the last touch or movement, in seconds.
         var still = 0.0
     }
 
-    enum Effect: Equatable { case fail, sound, buzz }
+    enum Effect: Hashable { case fail, sound(Step.Tune), buzz }
 
     let recipe: Recipe
     let canvas: CGSize
@@ -47,6 +54,7 @@ final class Machine {
     /// When the level opened, or was last started over.
     private var began: Double?
     private var crossing: Set<Int> = []
+    private var lastFinger: CGPoint?, pulled = CGVector.zero
     /// How high and how low each count went during this tick and the one before: a bar that is full for an instant
     /// was full, even if another rule empties it at once.
     private var reached: [Int: ClosedRange<Double>] = [:], reaching: [Int: ClosedRange<Double>] = [:]
@@ -90,6 +98,10 @@ final class Machine {
         events = []
         let due = later.filter { $0.at <= time }
         later.removeAll { $0.at <= time }
+        // How far the finger went since the last tick, as long as it is the same one
+        pulled = lastFinger.flatMap { last in world.finger.map { CGVector(dx: $0.x - last.x, dy: $0.y - last.y) } } ?? .zero
+        lastFinger = world.finger
+        defer { glide(dt); world.turned = 0 }
         for one in due { run(one.steps, 1) }
         // What just happened is weighed against how things were: a rule must not open the way to the next one, or a
         // button could never switch something on, then off
@@ -118,6 +130,12 @@ final class Machine {
         crossing = []
         reached = reaching
         reaching = [:]
+    }
+
+    private func forget(_ id: Int?) {
+        guard let id, let value = states[id]?.value else { return }
+        reached[id] = nil
+        reaching[id] = value...value
     }
 
     private func passed(_ when: When) -> Bool {
@@ -150,6 +168,9 @@ final class Machine {
         switch when.kind {
         case .held: return when.thing.map(world.held.contains) ?? false
         case .over: return when.thing.map { world.over.contains($0) || crossing.contains($0) } ?? false
+        case .finger: return world.finger != nil || !world.held.isEmpty
+        case .loudest: return world.isLoudest
+        case .more: return value(when.thing).flatMap { one in value(when.other).map { one > $0 + 0.001 } } ?? false
         case .tiltLeft: return up.x > 0.25
         case .tiltRight: return up.x < -0.25
         case .flat: return up.z > 0.97
@@ -209,15 +230,30 @@ final class Machine {
             switch step.kind {
             case .add: count(step.thing) { $0 + amount }
             case .take: count(step.thing) { $0 - amount }
-            case .set: count(step.thing) { _ in Double(step.amount) }
-            case .copy: if let other = value(step.other) { count(step.thing) { _ in other } }
+            // What it was before is forgotten: a count put back to nothing was not "just" full
+            case .set: count(step.thing) { _ in Double(step.amount) }; forget(step.thing)
+            case .copy: if let other = value(step.other) { count(step.thing) { _ in other }; forget(step.thing) }
             case .measure: measure(step.thing, step.other)
+            case .readLight: count(step.thing) { _ in world.brightness * 100 }
+            case .readTilt: count(step.thing, upTo: -90...90) { _ in -asin(world.up.x.clamped(-1, 1)) * 180 / .pi }
+            case .readNorth: if let heading = world.heading { count(step.thing) { _ in min(heading, 360 - heading) } }
+            case .readTurn: count(step.thing) { $0 + world.turned }
+            case .readSeconds: count(step.thing) { _ in Double(world.seconds) }
+            case .readAway: count(step.thing) { _ in world.away }
             case .random: if isBeat { count(step.thing) { _ in Double(Int.random(in: 1...max(1, step.amount))) } }
             case .left: shift(step.thing, -amount, 0)
             case .right: shift(step.thing, amount, 0)
             case .up: shift(step.thing, 0, -amount)
             case .down: shift(step.thing, 0, amount)
             case .goTo: if let to = step.other.flatMap({ states[$0] }) { change(step.thing) { $0.x = to.x; $0.y = to.y } }
+            case .stick: stick(step.thing, step.other)
+            case .toward: head(step.thing, step.other, amount)
+            case .drift: shift(step.thing, pulled.dx * Double(step.amount) / 100, pulled.dy * Double(step.amount) / 100)
+            case .lean: lean(step.thing, Double(step.amount))
+            // A marble: it gathers speed down the slope, and keeps some at the edges
+            case .slide: change(step.thing) { $0.vx -= world.up.x * amount; $0.vy += world.up.y * amount }
+            case .turnTo: if let turn = value(step.other) { change(step.thing) { $0.turn = turn } }
+            case .toggle: if isBeat { change(step.thing) { $0.isHidden.toggle() } }
             case .follow: if let id = step.thing, let finger = world.finger { move(id, to: finger) }
             // Down the slope, as a marble would
             case .roll: shift(step.thing, -world.up.x * amount, world.up.y * amount)
@@ -230,7 +266,7 @@ final class Machine {
             case .write: change(step.thing) { $0.words = step.words }
             case .paint: change(step.thing) { $0.tint = step.tint }
             case .fail: if isBeat { effect(.fail) }
-            case .sound: if isBeat { effect(.sound) }
+            case .sound: if isBeat { effect(.sound(step.tune)) }
             case .buzz: if isBeat { effect(.buzz) }
             case .reset: startOver()
             case .win: isWon = true
@@ -247,6 +283,43 @@ final class Machine {
         began = nil
         clocks = clocks.map { _ in 0 }
         was = recipe.rules.map { !$0.goesOn && holds($0.when) && $0.when.kind != .after }
+    }
+
+    private func glide(_ dt: Double) {
+        for (id, state) in states where state.vx != 0 || state.vy != 0 {
+            shift(id, state.vx * dt, state.vy * dt)
+            let box = frame(id)
+            change(id) {
+                let drag = pow(0.55, dt)
+                $0.vx *= drag
+                $0.vy *= drag
+                if box.minX <= 0 && $0.vx < 0 || box.maxX >= canvas.width && $0.vx > 0 { $0.vx *= -0.45 }
+                if box.minY <= 0 && $0.vy < 0 || box.maxY >= canvas.height && $0.vy > 0 { $0.vy *= -0.45 }
+                if abs($0.vx) + abs($0.vy) < 1 { $0.vx = 0; $0.vy = 0 }
+            }
+        }
+    }
+
+    /// Keeps the gap the two had when the level opened.
+    private func stick(_ id: Int?, _ other: Int?) {
+        guard let one = recipe.thing(id), let to = recipe.thing(other), let now = states[to.id] else { return }
+        change(id) { $0.x = (now.x + Double(one.x - to.x)).clamped(0, 1000); $0.y = (now.y + Double(one.y - to.y)).clamped(0, 1000) }
+    }
+
+    /// Straight to another one, or away from it, stopping on it.
+    private func head(_ id: Int?, _ other: Int?, _ amount: Double) {
+        guard let id, let other, states[id] != nil, states[other] != nil else { return }
+        let from = frame(id), to = frame(other), x = Double(to.midX - from.midX), y = Double(to.midY - from.midY), far = hypot(x, y)
+        guard far > 0.01 else { return }
+        let step = min(amount, far)
+        shift(id, x / far * step, y / far * step)
+    }
+
+    /// Where it was at first, pushed down the slope by as much as it is steep.
+    private func lean(_ id: Int?, _ amount: Double) {
+        guard let home = recipe.thing(id) else { return }
+        change(id) { $0.x = Double(home.x); $0.y = Double(home.y) }
+        shift(id, -world.up.x * amount, (world.up.y - 0.5) * amount)
     }
 
     private func resize(_ id: Int?, _ w: Double, _ h: Double) {
@@ -275,9 +348,9 @@ final class Machine {
         states[id] = state
     }
 
-    private func count(_ id: Int?, _ how: (Double) -> Double) {
+    private func count(_ id: Int?, upTo: ClosedRange<Double> = -9999...9999, _ how: (Double) -> Double) {
         let isBar = recipe.thing(id)?.kind == .bar
-        change(id) { $0.value = how($0.value).clamped(isBar ? 0 : -9999, isBar ? 100 : 9999) }
+        change(id) { $0.value = how($0.value).clamped(isBar ? 0 : upTo.lowerBound, isBar ? 100 : upTo.upperBound) }
         guard let id, let value = states[id]?.value else { return }
         let range = reaching[id] ?? value...value
         reaching[id] = min(range.lowerBound, value)...max(range.upperBound, value)

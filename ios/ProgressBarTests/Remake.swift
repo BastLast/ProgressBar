@@ -26,7 +26,9 @@ struct Remake: Decodable {
         /// How the phone is from now on.
         var up: [Double]?
         var heading: Double?, brightness: Double?, still: Double?
-        var plugged: Bool?, near: Bool?, dark: Bool?
+        var plugged: Bool?, near: Bool?, dark: Bool?, loudest: Bool?
+        /// Degrees turned flat, clockwise; the seconds of the clock; how long the player was away, just before `comeBack`.
+        var turned: Double?, seconds: Int?, away: Double?
         /// Done that many times in a row.
         var times: Int?
         var then: [Move]?
@@ -96,6 +98,7 @@ final class Hand {
         machine.post(.tap)
         machine.world.held.insert(id)
         machine.world.over.insert(id)
+        machine.world.finger = CGPoint(x: machine.frame(id).midX, y: machine.frame(id).midY)
         machine.post(.press, id)
     }
 
@@ -173,6 +176,10 @@ final class Hand {
         if let brightness = move.brightness { machine.world.brightness = brightness }
         if let plugged = move.plugged { machine.world.isPlugged = plugged }
         if let near = move.near { machine.world.isNear = near }
+        if let loudest = move.loudest { machine.world.isLoudest = loudest }
+        if let seconds = move.seconds { machine.world.seconds = seconds }
+        if let away = move.away { machine.world.away = away }
+        if let turned = move.turned { for _ in 0..<30 { touch(); machine.world.turned = turned / 30; pass(1 / 60) } }
         if let dark = move.dark { machine.world.isDark = dark }
         if let wait = move.wait { pass(wait) } else { pass(1 / 60) }
     }

@@ -29,7 +29,7 @@ final class Workshop: Screen {
 
     private func refresh() {
         scroll.subviews.forEach { $0.removeFromSuperview() }
-        let grid = TileGrid(self), wins = shelf.mine.filter(\.isWon).count
+        let grid = TileGrid(self), wins = shelf.items.filter { $0.isWon && !$0.isChain }.count
         if Workshop.isOpen(game) {
             let new = LevelTile(sign: "plus", text("w_new"), self, grid.size).named("new_level")
             new.onPress = { [game] in game.show(Editor(game, Draft(Shelf.Item([.first()])))) }

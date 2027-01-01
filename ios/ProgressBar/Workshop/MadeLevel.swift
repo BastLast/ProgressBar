@@ -1,5 +1,9 @@
 import UIKit
 
+extension Thing {
+    static func image(_ sign: String) -> UIImage? { UIImage(systemName: sign + ".fill") ?? UIImage(systemName: sign) ?? (sign == "arrowshape.right" ? UIImage(systemName: "arrow.right") : nil) }
+}
+
 extension Paint {
     func colour(_ tint: Thing.Tint) -> UIColor {
         switch tint {
@@ -7,6 +11,7 @@ extension Paint {
         case .ink: return ink
         case .mid: return mid
         case .line: return line
+        case .ground: return ground
         }
     }
 }
@@ -62,7 +67,7 @@ final class ThingView: UIView {
             if let label = content as? Text { label.font = label.font.withSize(CGFloat(state.h) * (thing.kind == .button ? 0.36 : 0.86)) }
             (content as? UIImageView)?.preferredSymbolConfiguration = .init(pointSize: CGFloat(state.h) * 0.8, weight: .bold)
         }
-        transform = CGAffineTransform(rotationAngle: CGFloat(state.turn) * .pi / 180)
+        transform = CGAffineTransform(rotationAngle: CGFloat(state.turn) * .pi / 180).scaledBy(x: thing.isMirrored ? -1 : 1, y: 1)
         at(CGFloat(state.x) / 1000 * canvas.width, CGFloat(state.y) / 1000 * canvas.height)
         isHidden = state.isHidden && !ghost
         alpha = state.isHidden ? 0.3 : 1
@@ -81,7 +86,7 @@ final class ThingView: UIView {
             if thing.kind == .button { backgroundColor = colour }
         case .sign:
             let image = content as? UIImageView
-            image?.image = UIImage(systemName: thing.words + ".fill") ?? UIImage(systemName: thing.words)
+            image?.image = Thing.image(thing.words)
             image?.tintColor = colour
             accessibilityLabel = text("w_sign")
         case .box, .disc:
@@ -112,6 +117,7 @@ final class MadeLevel: Screen {
     private var lastShake = -1.0, lastTouch = -1.0, turned = 0.0, falling = 0.0, darkFor = 0.0
     private var lastMotion: TimeInterval?
     private var lastMinute: Int?
+    private var lastTap = (time: -1.0, place: CGPoint.zero), spread: CGFloat?
     private var lastForce = SIMD3<Double>()
     private var fingers: [UITouch: (thing: Int?, from: CGPoint, grip: CGPoint)] = [:]
 
@@ -126,6 +132,18 @@ final class MadeLevel: Screen {
 
     required init?(coder: NSCoder) { nil }
 
+    private var usesVolume: Bool { recipe.uses([.volumeUp, .volumeDown, .loudest]) }
+    /// Where a finger may come from the edge of the screen, the phone waits for a second one.
+    override var edges: UIRectEdge {
+        var edges: UIRectEdge = []
+        for thing in recipe.things where thing.loose != .no || recipe.uses([.press, .held, .over]) {
+            let y = CGFloat(thing.y) / 1000 * H, x = CGFloat(thing.x) / 1000 * W
+            if y - CGFloat(thing.h) / 2 < 10 { edges.insert(.top) }
+            if y + CGFloat(thing.h) / 2 > H - 10 { edges.insert(.bottom) }
+            if x - CGFloat(thing.w) / 2 < 10 { edges.insert(.left) }
+        }
+        return edges
+    }
     override var usesMotion: Bool { recipe.uses(When.ofMotion) || recipe.rolls }
 
     /// What a level needs and this device lacks, for a word of warning.
@@ -136,7 +154,7 @@ final class MadeLevel: Screen {
             if kind == .north { return !sensors.hasCompass }
             if kind == .near { return UIDevice.current.userInterfaceIdiom == .pad }
             return kind != .still && When.ofMotion.contains(kind) && !sensors.hasMotion
-        }
+        } + (recipe.does([.readNorth]) && !sensors.hasCompass ? [.north] : []) + (recipe.rolls && !sensors.hasMotion ? [.tiltLeft] : [])
     }
 
     override func opened() {
@@ -161,15 +179,18 @@ final class MadeLevel: Screen {
             add(sign, W - 34, 34).layer.zPosition = 70
         }
         // What the speaker plays, the phone would feel as a knock; and nobody wants a win at full volume
-        let isQuiet = recipe.uses([.knock]), isLoud = recipe.uses([.volumeUp])
+        let isQuiet = recipe.uses([.knock]), isLoud = recipe.uses([.volumeUp, .loudest])
         Sounds.shared.level = { [weak self] in isQuiet && self?.isOver != true ? 0 : isLoud ? ($0 == .win ? 0.25 : 0) : 1 }
         game.sensors.onMotion = { [weak self] in self?.feel($0, $1) }
         if usesMotion {
-            game.sensors.startMotion(compass: recipe.uses([.north]))
+            game.sensors.startMotion(compass: recipe.uses([.north]) || recipe.does([.readNorth]))
             UIApplication.shared.isIdleTimerDisabled = true
         }
-        game.sensors.onVolume = { [weak self] step, _ in if self?.question == nil { self?.machine.post(step > 0 ? .volumeUp : .volumeDown) } }
-        if recipe.uses([.volumeUp, .volumeDown]) { game.sensors.watchVolume(true) }
+        game.sensors.onVolume = { [weak self] step, highest in
+            self?.machine.world.isLoudest = highest
+            if self?.question == nil { self?.machine.post(step > 0 ? .volumeUp : .volumeDown) }
+        }
+        if usesVolume { game.sensors.watchVolume(true) }
         if recipe.uses([.plugged]) { game.sensors.watchBattery(true) }
         if recipe.uses([.near]) { game.sensors.watchProximity(true) }
     }
@@ -186,7 +207,8 @@ final class MadeLevel: Screen {
     }
 
     override func woke(after nap: TimeInterval) {
-        if recipe.uses([.volumeUp, .volumeDown]) { game.sensors.watchVolume(true) }
+        if usesVolume { game.sensors.watchVolume(true) }
+        machine.world.away = nap
         machine.post(.comeBack)
     }
 
@@ -212,11 +234,14 @@ final class MadeLevel: Screen {
         let isDark = window?.traitCollection.userInterfaceStyle == .dark
         darkFor = isDark == machine.world.isDark ? 0 : darkFor + dt
         if darkFor > 0.15 || machine.time == 0 { machine.world.isDark = isDark }
+        machine.world.seconds = Calendar.current.component(.second, from: Date())
         let minute = Calendar.current.component(.minute, from: Date())
         if let last = lastMinute, last != minute { machine.post(.minute) }
         lastMinute = minute
         let before = machine.states
         machine.tick(dt)
+        // A tap shorter than a frame was seen all the same
+        if fingers.isEmpty && machine.world.finger != nil { point(nil) }
         sing(before)
         for effect in machine.effects { feel(effect) }
         machine.effects = []
@@ -227,7 +252,7 @@ final class MadeLevel: Screen {
 
     /// The bars sing as those of the game do.
     private func sing(_ before: [Int: Machine.State]) {
-        for thing in recipe.things where thing.kind == .bar {
+        for thing in recipe.things where thing.kind == .bar && machine.states[thing.id]?.isHidden == false {
             guard let old = before[thing.id]?.value, let new = machine.states[thing.id]?.value, new - old >= 5, new < 100 else { continue }
             Sounds.shared.play(.step, degree: Sounds.degree(new))
             return
@@ -240,8 +265,24 @@ final class MadeLevel: Screen {
             Sounds.shared.play(.fail)
             views.forEach { $0.shakeSideways() }
             buzz()
-        case .sound: Sounds.shared.play(.hint)
+        case .sound(let tune): play(tune)
         case .buzz: buzz()
+        }
+    }
+
+    private func play(_ tune: Step.Tune) {
+        switch tune {
+        case .hint: Sounds.shared.play(.hint)
+        case .step: Sounds.shared.play(.step)
+        case .token: Sounds.shared.play(.token)
+        case .knock: Sounds.shared.play(.knock)
+        case .ring: Sounds.shared.play(.ring)
+        case .click: Sounds.shared.play(.click)
+        case .drop: Sounds.shared.play(.drop)
+        case .slice: Sounds.shared.play(.slice)
+        case .peel: Sounds.shared.play(.peel)
+        case .net: Sounds.shared.play(.net)
+        case .purr: Sounds.shared.play(.purrActive)
         }
     }
 
@@ -287,6 +328,7 @@ final class MadeLevel: Screen {
         if wasFalling <= 0.08 && falling > 0.08 { machine.post(.drop) }
         // An eighth of a turn at a time
         turned -= motion.spin * dt
+        machine.world.turned -= motion.spin * dt * 180 / .pi
         if abs(turned) > .pi / 4 { machine.post(turned > 0 ? .turnRight : .turnLeft); turned = 0 }
         if ear.hear(motion, dt, at: time, isDeaf: time - lastTouch < 0.35) != nil { machine.post(.knock) }
     }
@@ -357,7 +399,10 @@ final class MadeLevel: Screen {
             fingers[touch] = (id, p, CGPoint(x: p.x - frame.midX, y: p.y - frame.midY))
             press(id)
             point(p)
+            // Twice at the same place
+            if machine.time - lastTap.time < 0.35, p.distance(to: lastTap.place) < 50 { machine.post(.doubleTap); lastTap.time = -1 } else { lastTap = (machine.time, p) }
         }
+        spread = gap
     }
 
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
@@ -365,6 +410,10 @@ final class MadeLevel: Screen {
             guard let one = fingers[touch] else { continue }
             drag(one.thing, to: touch.location(in: self) - one.grip)
             point(touch.location(in: self))
+        }
+        if let spread, let gap {
+            if gap > spread * 1.4 { machine.post(.pinchOut); self.spread = gap }
+            if gap < spread / 1.4 { machine.post(.pinchIn); self.spread = gap }
         }
     }
 
@@ -375,7 +424,14 @@ final class MadeLevel: Screen {
             // Dragging something is no swipe
             if (recipe.thing(one.thing)?.loose ?? .no) == .no { swipe(one.from, touch.location(in: self)) }
         }
-        if fingers.isEmpty { point(nil) }
+        spread = gap
+        // `advance` lifts it, once the rules have seen it
+    }
+
+    /// How far apart two fingers are.
+    private var gap: CGFloat? {
+        let places = fingers.keys.map { $0.location(in: self) }
+        return places.count == 2 ? max(20, places[0].distance(to: places[1])) : nil
     }
 
     override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {

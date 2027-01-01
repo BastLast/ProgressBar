@@ -4065,20 +4065,20 @@
     "zh-Hans": "新关卡链"
   },
   "w_chains_later": {
-    "en": "Win two of your levels to play them in a row, as a chain.",
-    "fr": "Réussissez deux de vos niveaux pour les jouer à la suite, en chaîne.",
-    "de": "Schaffe zwei deiner Level, um sie als Kette hintereinander zu spielen.",
-    "es": "Supera dos de tus niveles para jugarlos seguidos, en cadena.",
-    "it": "Supera due dei tuoi livelli per giocarli di fila, in catena.",
-    "nl": "Haal twee van je levels om ze achter elkaar te spelen, als reeks.",
-    "pl": "Ukończ dwa swoje poziomy, aby zagrać w nie po kolei, jako serię.",
-    "pt": "Vença dois dos seus níveis para jogá-los seguidos, em sequência.",
-    "id": "Selesaikan dua level-mu untuk memainkannya berturut-turut sebagai rangkaian.",
-    "ja": "自分のレベルを2つクリアすると、チェーンにして続けて遊べるよ。",
-    "ko": "내 레벨 두 개를 깨면 체인으로 이어서 플레이할 수 있습니다.",
-    "ru": "Пройдите два своих уровня, чтобы играть в них подряд, цепочкой.",
-    "tr": "İki bölümünü geç, sonra onları zincir olarak art arda oyna.",
-    "zh-Hans": "通过你的两个关卡，就能把它们连成关卡链连续玩。"
+    "en": "Win two levels, yours or received, to play them in a row, as a chain.",
+    "fr": "Réussissez deux niveaux, à vous ou reçus, pour les jouer à la suite, en chaîne.",
+    "de": "Schaffe zwei Level, eigene oder erhaltene, um sie hintereinander als Kette zu spielen.",
+    "es": "Supera dos niveles, tuyos o recibidos, para jugarlos seguidos, en cadena.",
+    "it": "Supera due livelli, tuoi o ricevuti, per giocarli di seguito, in catena.",
+    "nl": "Haal twee levels, van jezelf of ontvangen, om ze achter elkaar te spelen als reeks.",
+    "pl": "Ukończ dwa poziomy, własne lub otrzymane, aby zagrać w nie po kolei, jako serię.",
+    "pt": "Vença dois níveis, seus ou recebidos, para jogá-los em sequência.",
+    "id": "Menangkan dua level, buatanmu atau kiriman, untuk memainkannya berurutan sebagai rangkaian.",
+    "ja": "自作または受け取ったレベルを2つクリアすると、チェーンとして続けて遊べます。",
+    "ko": "내가 만들었거나 받은 레벨 두 개를 깨면 체인으로 이어서 할 수 있어요.",
+    "ru": "Пройдите два уровня, свои или полученные, чтобы играть в них подряд, цепочкой.",
+    "tr": "Kendi yaptığın veya aldığın iki bölümü geç, sonra onları zincir olarak art arda oyna.",
+    "zh-Hans": "通过两个关卡（自己做的或收到的），就能连成关卡链连续玩。"
   },
   "w_chain_empty": {
     "en": "Choose the levels to play in a row.",
@@ -4177,20 +4177,20 @@
     "zh-Hans": "移出"
   },
   "w_only_won": {
-    "en": "Your other levels can be added once you have won them.",
-    "fr": "Vos autres niveaux pourront être ajoutés une fois réussis.",
-    "de": "Deine anderen Level kannst du hinzufügen, sobald du sie geschafft hast.",
-    "es": "Podrás añadir tus otros niveles cuando los hayas superado.",
-    "it": "Potrai aggiungere gli altri tuoi livelli dopo averli superati.",
-    "nl": "Je andere levels kun je toevoegen zodra je ze gehaald hebt.",
-    "pl": "Pozostałe poziomy dodasz, gdy je ukończysz.",
-    "pt": "Seus outros níveis poderão ser adicionados quando você os vencer.",
-    "id": "Level-mu yang lain bisa ditambahkan setelah kamu menyelesaikannya.",
-    "ja": "ほかのレベルは、クリアすると追加できるよ。",
-    "ko": "다른 레벨은 깬 뒤에 추가할 수 있습니다.",
-    "ru": "Другие свои уровни можно добавить, когда вы их пройдёте.",
-    "tr": "Diğer bölümlerini geçtikten sonra ekleyebilirsin.",
-    "zh-Hans": "你的其他关卡通关后即可添加。"
+    "en": "The other levels can be added once you have won them.",
+    "fr": "Les autres niveaux pourront être ajoutés une fois réussis.",
+    "de": "Die anderen Level kannst du hinzufügen, sobald du sie geschafft hast.",
+    "es": "Los demás niveles se podrán añadir cuando los hayas superado.",
+    "it": "Gli altri livelli si potranno aggiungere una volta superati.",
+    "nl": "De andere levels kun je toevoegen zodra je ze hebt gehaald.",
+    "pl": "Pozostałe poziomy można dodać po ich ukończeniu.",
+    "pt": "Os outros níveis poderão ser adicionados depois de vencidos.",
+    "id": "Level lain bisa ditambahkan setelah kamu memenangkannya.",
+    "ja": "ほかのレベルは、クリアすると追加できます。",
+    "ko": "다른 레벨은 깬 뒤에 추가할 수 있어요.",
+    "ru": "Остальные уровни можно добавить после прохождения.",
+    "tr": "Diğer bölümler, onları geçtikten sonra eklenebilir.",
+    "zh-Hans": "其他关卡通过后即可添加。"
   },
   "w_locked": {
     "en": "Finish a speedrun to make your own levels.",
@@ -4239,5 +4239,177 @@
     "ru": "Удалить эту цепочку навсегда? Её уровни останутся.",
     "tr": "Bu zincir kalıcı olarak silinsin mi? Bölümleri kalır.",
     "zh-Hans": "永久删除此关卡链？其中的关卡会保留。"
+  },
+  "w_name": {
+    "en": "Name",
+    "fr": "Nom"
+  },
+  "w_mirrored": {
+    "en": "Mirrored",
+    "fr": "En miroir"
+  },
+  "w_tint_ground": {
+    "en": "Invisible (background)",
+    "fr": "Invisible (fond)"
+  },
+  "w_when_doubleTap": {
+    "en": "the screen is tapped twice",
+    "fr": "on touche deux fois"
+  },
+  "w_when_pinchIn": {
+    "en": "two fingers pinch",
+    "fr": "on pince avec deux doigts"
+  },
+  "w_when_pinchOut": {
+    "en": "two fingers spread",
+    "fr": "on écarte deux doigts"
+  },
+  "w_when_finger": {
+    "en": "a finger is on the screen",
+    "fr": "un doigt est sur l’écran"
+  },
+  "w_when_loudest": {
+    "en": "the volume is at its highest",
+    "fr": "le volume est au maximum"
+  },
+  "w_when_more": {
+    "en": "is more than",
+    "fr": "est plus grand que"
+  },
+  "w_do_readLight": {
+    "en": "Read the brightness (0 to 100) in",
+    "fr": "Mesurer la luminosité (0 à 100) dans"
+  },
+  "w_do_readTilt": {
+    "en": "Read the tilt (-90 to 90) in",
+    "fr": "Mesurer l’inclinaison (-90 à 90) dans"
+  },
+  "w_do_readNorth": {
+    "en": "Read the gap to the north (0 to 180) in",
+    "fr": "Mesurer l’écart au nord (0 à 180) dans"
+  },
+  "w_do_readTurn": {
+    "en": "Read how far the phone turns flat in",
+    "fr": "Mesurer la rotation à plat dans"
+  },
+  "w_do_readSeconds": {
+    "en": "Read the seconds of the clock in",
+    "fr": "Mesurer les secondes de l’horloge dans"
+  },
+  "w_do_readAway": {
+    "en": "Read how long the player left, in",
+    "fr": "Mesurer la durée d’absence dans"
+  },
+  "w_do_stick": {
+    "en": "stays beside",
+    "fr": "reste à côté de"
+  },
+  "w_do_toward": {
+    "en": "heads for",
+    "fr": "avance vers"
+  },
+  "w_do_drift": {
+    "en": "Follow the finger from afar (%)",
+    "fr": "Suivre le doigt à distance (%)"
+  },
+  "w_do_slide": {
+    "en": "Roll like a marble",
+    "fr": "Rouler comme une bille"
+  },
+  "w_do_lean": {
+    "en": "Lean with the phone",
+    "fr": "Pencher avec le téléphone"
+  },
+  "w_do_turnTo": {
+    "en": "turns to the angle of",
+    "fr": "prend l’angle de"
+  },
+  "w_do_toggle": {
+    "en": "Show or hide",
+    "fr": "Montrer ou cacher"
+  },
+  "w_steps_count": {
+    "en": "Count",
+    "fr": "Compter"
+  },
+  "w_steps_read": {
+    "en": "Read a sensor",
+    "fr": "Mesurer un capteur"
+  },
+  "w_steps_move": {
+    "en": "Move",
+    "fr": "Déplacer"
+  },
+  "w_steps_look": {
+    "en": "Change the look",
+    "fr": "Changer l’aspect"
+  },
+  "w_steps_feel": {
+    "en": "Sound and vibration",
+    "fr": "Son et vibration"
+  },
+  "w_steps_end": {
+    "en": "End",
+    "fr": "Fin"
+  },
+  "w_tune_hint": {
+    "en": "Chime",
+    "fr": "Carillon"
+  },
+  "w_tune_step": {
+    "en": "Note",
+    "fr": "Note"
+  },
+  "w_tune_token": {
+    "en": "Coin",
+    "fr": "Pièce"
+  },
+  "w_tune_knock": {
+    "en": "Knock",
+    "fr": "Toc toc"
+  },
+  "w_tune_ring": {
+    "en": "Ringtone",
+    "fr": "Sonnerie"
+  },
+  "w_tune_click": {
+    "en": "Click",
+    "fr": "Clic"
+  },
+  "w_tune_drop": {
+    "en": "Drop",
+    "fr": "Goutte"
+  },
+  "w_tune_slice": {
+    "en": "Slice",
+    "fr": "Coupe"
+  },
+  "w_tune_peel": {
+    "en": "Peel",
+    "fr": "Décollage"
+  },
+  "w_tune_net": {
+    "en": "Net",
+    "fr": "Filet"
+  },
+  "w_tune_purr": {
+    "en": "Purr",
+    "fr": "Ronron"
+  },
+  "word_pinch": {
+    "en": "pinch",
+    "fr": "pincer"
+  },
+  "word_pull": {
+    "en": "pull",
+    "fr": "tirer"
+  },
+  "word_flat": {
+    "en": "flat",
+    "fr": "à plat"
+  },
+  "word_help": {
+    "en": "help",
+    "fr": "aide"
   }
 }

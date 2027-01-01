@@ -1,0 +1,205 @@
+{
+ "id": 22,
+ "verdict": "close",
+ "lost": "There is no pinch: each finger has to take its own handle, instead of two fingers anywhere on the screen.",
+ "recipe": {
+  "format": 1,
+  "colour": 27,
+  "clue": "finger and finger \u2026 together",
+  "things": [
+   {
+    "id": 1,
+    "kind": "bar",
+    "x": 290,
+    "y": 428,
+    "w": 320,
+    "h": 16,
+    "turn": 180
+   },
+   {
+    "id": 2,
+    "kind": "bar",
+    "x": 710,
+    "y": 428,
+    "w": 320,
+    "h": 16
+   },
+   {
+    "id": 3,
+    "kind": "number",
+    "x": 500,
+    "y": 214,
+    "w": 160,
+    "h": 100,
+    "value": 27,
+    "tint": "ink"
+   },
+   {
+    "id": 6,
+    "kind": "disc",
+    "x": 460,
+    "y": 714,
+    "w": 56,
+    "h": 56,
+    "isHidden": true
+   },
+   {
+    "id": 7,
+    "kind": "disc",
+    "x": 540,
+    "y": 714,
+    "w": 56,
+    "h": 56,
+    "isHidden": true
+   },
+   {
+    "id": 4,
+    "kind": "disc",
+    "x": 460,
+    "y": 714,
+    "w": 56,
+    "h": 56,
+    "loose": "across"
+   },
+   {
+    "id": 5,
+    "kind": "disc",
+    "x": 540,
+    "y": 714,
+    "w": 56,
+    "h": 56,
+    "loose": "across"
+   }
+  ],
+  "rules": [
+   {
+    "when": {
+     "kind": "after",
+     "amount": 0
+    },
+    "goesOn": true,
+    "then": [
+     {
+      "kind": "measure",
+      "thing": 1,
+      "other": 4
+     },
+     {
+      "kind": "measure",
+      "thing": 2,
+      "other": 5
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "after",
+     "amount": 0
+    },
+    "goesOn": true,
+    "ifs": [
+     {
+      "when": {
+       "kind": "held",
+       "thing": 4
+      },
+      "isNot": true
+     },
+     {
+      "when": {
+       "kind": "held",
+       "thing": 5
+      },
+      "isNot": true
+     }
+    ],
+    "then": [
+     {
+      "kind": "goTo",
+      "thing": 4,
+      "other": 6
+     },
+     {
+      "kind": "goTo",
+      "thing": 5,
+      "other": 7
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 1,
+     "amount": 95
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 2,
+       "amount": 95
+      }
+     },
+     {
+      "when": {
+       "kind": "held",
+       "thing": 4
+      }
+     },
+     {
+      "when": {
+       "kind": "held",
+       "thing": 5
+      }
+     }
+    ],
+    "then": [
+     {
+      "kind": "win"
+     }
+    ]
+   }
+  ]
+ },
+ "play": [
+  {
+   "hold": 4
+  },
+  {
+   "drag": 5,
+   "to": [
+    960,
+    714
+   ]
+  },
+  {
+   "hold": 5
+  },
+  {
+   "drag": 4,
+   "to": [
+    40,
+    714
+   ]
+  }
+ ],
+ "wrong": [
+  {
+   "drag": 5,
+   "to": [
+    960,
+    714
+   ]
+  },
+  {
+   "drag": 4,
+   "to": [
+    40,
+    714
+   ]
+  },
+  {
+   "wait": 1
+  }
+ ]
+}

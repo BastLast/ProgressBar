@@ -1,0 +1,114 @@
+{
+ "id": 12,
+ "verdict": "same",
+ "lost": "",
+ "recipe": {
+  "format": 1,
+  "colour": 17,
+  "clue": "press and not release",
+  "things": [
+   {
+    "id": 1,
+    "kind": "bar",
+    "w": 654,
+    "y": 428,
+    "value": 0
+   },
+   {
+    "id": 2,
+    "kind": "number",
+    "value": 17,
+    "tint": "ink",
+    "y": 216,
+    "w": 160,
+    "h": 100
+   },
+   {
+    "id": 3,
+    "kind": "button",
+    "x": 500,
+    "y": 714,
+    "words": "more",
+    "w": 104,
+    "h": 64
+   }
+  ],
+  "rules": [
+   {
+    "when": {
+     "kind": "held",
+     "thing": 3
+    },
+    "then": [
+     {
+      "kind": "add",
+      "thing": 1,
+      "amount": 33
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "release",
+     "thing": 3
+    },
+    "then": [
+     {
+      "kind": "fail"
+     },
+     {
+      "kind": "set",
+      "thing": 1,
+      "amount": 0
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 1,
+       "amount": 1
+      }
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 1,
+     "amount": 100
+    },
+    "then": [
+     {
+      "kind": "win"
+     }
+    ]
+   }
+  ]
+ },
+ "play": [
+  {
+   "hold": 3
+  },
+  {
+   "wait": 3.3
+  }
+ ],
+ "wrong": [
+  {
+   "times": 3,
+   "then": [
+    {
+     "hold": 3
+    },
+    {
+     "wait": 2
+    },
+    {
+     "release": 3
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{"id": 55, "verdict": "close", "lost": "The pinch of two fingers, which is the true way: only the double tap, the other way of the level, is left.", 
+ "recipe": {"format": 1, "colour": 72, "clue": "too big ! press press", "things": [
+  {"id": 1, "kind": "number", "value": 72, "tint": "ink", "y": 210, "w": 160, "h": 100}, 
+  {"id": 2, "kind": "bar", "w": 654, "y": 428, "value": 100}, 
+  {"id": 3, "kind": "number", "isHidden": true, "w": 40, "h": 24, "x": 40, "y": 960, "value": 0}, 
+  {"id": 4, "kind": "number", "isHidden": true, "w": 40, "h": 24, "x": 40, "y": 960, "value": 0}, 
+  {"id": 5, "kind": "number", "isHidden": true, "w": 40, "h": 24, "x": 40, "y": 960, "value": 0}], 
+ "rules": [
+ {"when": {"kind": "after", "amount": 9}, "then": [{"kind": "add", "thing": 4, "amount": 1}]}, 
+ {"when": {"kind": "atLeast", "thing": 4, "amount": 1}, "goesOn": true, "ifs": [{"when": {"kind": "atMost", "thing": 4, "amount": 1}},
+ {"when": {"kind": "atLeast", "thing": 3, "amount": 300}, "isNot": true}], "then": [{"kind": "add", "thing": 3, "amount": 600}, {"kind": "widen", "thing": 1, "amount": 1480}, {"kind": "heighten", "thing": 1, "amount": 1000}, {"kind": "up", "thing": 1, "amount": 160}, {"kind": "widen", "thing": 2, "amount": 690}, {"kind": "heighten", "thing": 2, "amount": 160}, {"kind": "down", "thing": 2, "amount": 360}]}, 
+ {"when": {"kind": "atLeast", "thing": 3, "amount": 300}, "ifs": [{"when": {"kind": "atMost", "thing": 4, "amount": 1}}], "then": [{"kind": "set", "thing": 4, "amount": 2}]}, 
+ {"when": {"kind": "atLeast", "thing": 5, "amount": 1}, "goesOn": true, "then": [{"kind": "take", "thing": 5, "amount": 100}]}, 
+ {"when": {"kind": "tap"}, "ifs": [{"when": {"kind": "atLeast", "thing": 4, "amount": 2}},
+ {"when": {"kind": "atLeast", "thing": 5, "amount": 1}}], "then": [{"kind": "add", "thing": 4, "amount": 1}, {"kind": "set", "thing": 5, "amount": 0}, {"kind": "buzz"}]}, 
+ {"when": {"kind": "tap"}, "ifs": [{"when": {"kind": "atLeast", "thing": 4, "amount": 2}},
+ {"when": {"kind": "atLeast", "thing": 5, "amount": 1}, "isNot": true}], "then": [{"kind": "set", "thing": 5, "amount": 35}]}, 
+ {"when": {"kind": "atLeast", "thing": 3, "amount": 201}, "goesOn": true, "ifs": [{"when": {"kind": "atLeast", "thing": 4, "amount": 3}}], "then": [{"kind": "take", "thing": 3, "amount": 600}, {"kind": "widen", "thing": 1, "amount": -1480}, {"kind": "heighten", "thing": 1, "amount": -1000}, {"kind": "down", "thing": 1, "amount": 160}, {"kind": "widen", "thing": 2, "amount": -690}, {"kind": "heighten", "thing": 2, "amount": -160}, {"kind": "up", "thing": 2, "amount": 360}]}, 
+ {"when": {"kind": "atLeast", "thing": 3, "amount": 101}, "goesOn": true, "ifs": [{"when": {"kind": "atLeast", "thing": 4, "amount": 4}}], "then": [{"kind": "take", "thing": 3, "amount": 600}, {"kind": "widen", "thing": 1, "amount": -1480}, {"kind": "heighten", "thing": 1, "amount": -1000}, {"kind": "down", "thing": 1, "amount": 160}, {"kind": "widen", "thing": 2, "amount": -690}, {"kind": "heighten", "thing": 2, "amount": -160}, {"kind": "up", "thing": 2, "amount": 360}]}, 
+ {"when": {"kind": "atLeast", "thing": 3, "amount": 1}, "goesOn": true, "ifs": [{"when": {"kind": "atLeast", "thing": 4, "amount": 5}}], "then": [{"kind": "take", "thing": 3, "amount": 600}, {"kind": "widen", "thing": 1, "amount": -1480}, {"kind": "heighten", "thing": 1, "amount": -1000}, {"kind": "down", "thing": 1, "amount": 160}, {"kind": "widen", "thing": 2, "amount": -690}, {"kind": "heighten", "thing": 2, "amount": -160}, {"kind": "up", "thing": 2, "amount": 360}]}, 
+ {"when": {"kind": "atMost", "thing": 3, "amount": 0}, "ifs": [{"when": {"kind": "atLeast", "thing": 4, "amount": 5}}], "then": [{"kind": "win"}]}]}, 
+ "play": [{"wait": 1.5}, {"times": 3, "then": [{"event": "tap"}, {"wait": 0.1}, {"event": "tap"}, {"wait": 0.5}]}, {"wait": 1}], 
+ "wrong": [{"wait": 1.5}, {"times": 8, "then": [{"event": "tap"}, {"wait": 0.6}]}, {"slide": [[300, 200], [300, 800]]}, {"wait": 1}]}

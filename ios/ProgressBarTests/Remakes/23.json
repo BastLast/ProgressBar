@@ -1,0 +1,161 @@
+{
+ "id": 23,
+ "verdict": "close",
+ "lost": "The bar does not get fuller while turning closer to the north, and who starts facing north has to turn away and back instead of finding the south.",
+ "recipe": {
+  "format": 1,
+  "colour": 21,
+  "clue": "turn phone north",
+  "things": [
+   {
+    "id": 1,
+    "kind": "bar",
+    "w": 654,
+    "y": 428,
+    "value": 0
+   },
+   {
+    "id": 2,
+    "kind": "number",
+    "value": 21,
+    "tint": "ink",
+    "y": 216,
+    "w": 160,
+    "h": 100
+   },
+   {
+    "id": 3,
+    "kind": "words",
+    "words": "north",
+    "tint": "fill",
+    "y": 714,
+    "w": 240,
+    "h": 56
+   },
+   {
+    "id": 4,
+    "kind": "number",
+    "value": 0,
+    "isHidden": true,
+    "w": 40,
+    "h": 40,
+    "x": 360,
+    "y": 900
+   }
+  ],
+  "rules": [
+   {
+    "when": {
+     "kind": "after",
+     "amount": 0
+    },
+    "then": [
+     {
+      "kind": "set",
+      "thing": 4,
+      "amount": 1
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "north"
+      },
+      "isNot": true
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "north"
+    },
+    "then": [
+     {
+      "kind": "add",
+      "thing": 1,
+      "amount": 125
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 4,
+       "amount": 1
+      }
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "after",
+     "amount": 0
+    },
+    "then": [
+     {
+      "kind": "take",
+      "thing": 1,
+      "amount": 250
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "north"
+      },
+      "isNot": true
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 1,
+     "amount": 100
+    },
+    "then": [
+     {
+      "kind": "win"
+     }
+    ]
+   }
+  ]
+ },
+ "play": [
+  {
+   "heading": 150
+  },
+  {
+   "wait": 1
+  },
+  {
+   "heading": 5
+  },
+  {
+   "wait": 1.5
+  }
+ ],
+ "wrong": [
+  {
+   "heading": 0
+  },
+  {
+   "wait": 0.3
+  },
+  {
+   "heading": 90
+  },
+  {
+   "wait": 2
+  },
+  {
+   "heading": 180
+  },
+  {
+   "wait": 2
+  }
+ ]
+}

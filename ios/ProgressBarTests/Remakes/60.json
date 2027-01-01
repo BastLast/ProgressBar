@@ -1,0 +1,453 @@
+{
+ "id": 60,
+ "verdict": "close",
+ "lost": "The ball cannot be aimed nor missed: a flick upwards always scores, whatever its direction and speed.",
+ "recipe": {
+  "format": 1,
+  "colour": 80,
+  "clue": "swipe up number 0",
+  "things": [
+   {
+    "id": 1,
+    "kind": "bar",
+    "y": 428
+   },
+   {
+    "id": 2,
+    "kind": "number",
+    "value": 80,
+    "y": 214,
+    "w": 160,
+    "h": 100,
+    "tint": "ink"
+   },
+   {
+    "id": 3,
+    "kind": "disc",
+    "x": 535,
+    "y": 214,
+    "w": 12,
+    "h": 12,
+    "tint": "mid"
+   },
+   {
+    "id": 4,
+    "kind": "box",
+    "x": 535,
+    "y": 318,
+    "w": 36,
+    "h": 20,
+    "tint": "line"
+   },
+   {
+    "id": 5,
+    "kind": "disc",
+    "x": 300,
+    "y": 714,
+    "w": 38,
+    "h": 38
+   },
+   {
+    "id": 6,
+    "kind": "disc",
+    "isHidden": true,
+    "x": 300,
+    "y": 714,
+    "w": 16,
+    "h": 16
+   },
+   {
+    "id": 7,
+    "kind": "bar",
+    "isHidden": true,
+    "x": 535,
+    "y": 214,
+    "w": 400
+   },
+   {
+    "id": 8,
+    "kind": "bar",
+    "isHidden": true,
+    "x": 535,
+    "y": 214,
+    "w": 400,
+    "turn": 270
+   },
+   {
+    "id": 9,
+    "kind": "disc",
+    "isHidden": true,
+    "x": 90,
+    "y": 960,
+    "w": 16,
+    "h": 16
+   },
+   {
+    "id": 10,
+    "kind": "disc",
+    "isHidden": true,
+    "x": 90,
+    "y": 960,
+    "w": 16,
+    "h": 16
+   },
+   {
+    "id": 11,
+    "kind": "disc",
+    "isHidden": true,
+    "x": 90,
+    "y": 960,
+    "w": 16,
+    "h": 16
+   }
+  ],
+  "rules": [
+   {
+    "when": {
+     "kind": "press",
+     "thing": 5
+    },
+    "then": [
+     {
+      "kind": "show",
+      "thing": 9
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "release",
+     "thing": 5
+    },
+    "then": [
+     {
+      "kind": "hide",
+      "thing": 9
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "swipeUp"
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 9
+      }
+     },
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 10
+      },
+      "isNot": true
+     },
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 11
+      },
+      "isNot": true
+     }
+    ],
+    "then": [
+     {
+      "kind": "show",
+      "thing": 10
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "swipeLeft"
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 9
+      }
+     },
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 10
+      },
+      "isNot": true
+     },
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 11
+      },
+      "isNot": true
+     }
+    ],
+    "then": [
+     {
+      "kind": "fail"
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "swipeRight"
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 9
+      }
+     },
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 10
+      },
+      "isNot": true
+     },
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 11
+      },
+      "isNot": true
+     }
+    ],
+    "then": [
+     {
+      "kind": "fail"
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "after"
+    },
+    "goesOn": true,
+    "then": [
+     {
+      "kind": "measure",
+      "thing": 7,
+      "other": 5
+     },
+     {
+      "kind": "measure",
+      "thing": 8,
+      "other": 5
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "visible",
+     "thing": 10
+    },
+    "goesOn": true,
+    "then": [
+     {
+      "kind": "up",
+      "thing": 5,
+      "amount": 500
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "visible",
+     "thing": 10
+    },
+    "goesOn": true,
+    "ifs": [
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 8,
+       "amount": 62
+      }
+     }
+    ],
+    "then": [
+     {
+      "kind": "hide",
+      "thing": 10
+     },
+     {
+      "kind": "show",
+      "thing": 11
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "visible",
+     "thing": 11
+    },
+    "goesOn": true,
+    "then": [
+     {
+      "kind": "down",
+      "thing": 5,
+      "amount": 300
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "visible",
+     "thing": 10
+    },
+    "goesOn": true,
+    "ifs": [
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 7,
+       "amount": 50
+      },
+      "isNot": true
+     }
+    ],
+    "then": [
+     {
+      "kind": "right",
+      "thing": 5,
+      "amount": 330
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "visible",
+     "thing": 11
+    },
+    "goesOn": true,
+    "ifs": [
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 7,
+       "amount": 50
+      },
+      "isNot": true
+     }
+    ],
+    "then": [
+     {
+      "kind": "right",
+      "thing": 5,
+      "amount": 330
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "touching",
+     "thing": 5,
+     "other": 3
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 11
+      }
+     }
+    ],
+    "then": [
+     {
+      "kind": "add",
+      "thing": 1,
+      "amount": 34
+     },
+     {
+      "kind": "sound"
+     },
+     {
+      "kind": "buzz"
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "touching",
+     "thing": 5,
+     "other": 3
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 11
+      }
+     }
+    ],
+    "wait": 0.3,
+    "then": [
+     {
+      "kind": "hide",
+      "thing": 11
+     },
+     {
+      "kind": "goTo",
+      "thing": 5,
+      "other": 6
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 1,
+     "amount": 100
+    },
+    "then": [
+     {
+      "kind": "win"
+     }
+    ]
+   }
+  ]
+ },
+ "play": [
+  {
+   "times": 3,
+   "then": [
+    {
+     "hold": 5
+    },
+    {
+     "event": "swipeUp"
+    },
+    {
+     "release": 5
+    },
+    {
+     "wait": 2
+    }
+   ]
+  }
+ ],
+ "wrong": [
+  {
+   "times": 3,
+   "then": [
+    {
+     "hold": 5
+    },
+    {
+     "event": "swipeRight"
+    },
+    {
+     "release": 5
+    },
+    {
+     "wait": 2
+    }
+   ]
+  }
+ ]
+}

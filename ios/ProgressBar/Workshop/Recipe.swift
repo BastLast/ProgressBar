@@ -55,7 +55,7 @@ struct Recipe: Codable, Equatable {
         let ids = Set(things.map(\.id))
         func knows(_ id: Int?, _ isNeeded: Bool) -> Bool { id.map(ids.contains) ?? !isNeeded }
         func holds(_ when: When) -> Bool {
-            knows(when.thing, when.kind.takesThing) && knows(when.other, when.kind.takesOther) && (0...1000).contains(when.amount)
+            knows(when.thing, when.kind.takesThing) && knows(when.other, when.kind.takesOther) && (when.kind.isInSeconds ? 0...1000 : -9999...9999).contains(when.amount)
         }
         return format == Recipe.format && ids.count == things.count && things.count <= Recipe.mostThings && rules.count <= Recipe.mostRules
             && Words.areKnown(clue) && (0...1000).contains(colour)
@@ -76,8 +76,9 @@ struct Recipe: Codable, Equatable {
             }
     }
 
-    /// Whether something goes down the slope of the phone.
-    var rolls: Bool { rules.contains { $0.then.contains { $0.kind == .roll } } }
+    /// Whether something follows the way the phone is held.
+    var rolls: Bool { rules.contains { $0.then.contains { Step.ofMotion.contains($0.kind) } } }
+    func does(_ kinds: Set<Step.Kind>) -> Bool { rules.contains { $0.then.contains { kinds.contains($0.kind) } } }
 
     /// Whether anything in it asks for one of these.
     func uses(_ kinds: Set<When.Kind>) -> Bool {
@@ -89,10 +90,10 @@ struct Recipe: Codable, Equatable {
 struct Thing: Codable, Equatable {
     enum Kind: String, Codable, CaseIterable { case bar, number, words, button, box, disc, sign }
     enum Loose: String, Codable, CaseIterable { case no, free, across, upAndDown }
-    enum Tint: String, Codable, CaseIterable { case fill, ink, mid, line }
+    enum Tint: String, Codable, CaseIterable { case fill, ink, mid, line, ground }
 
     /// Drawn on both games: a sign that one lacks cannot be offered by the other.
-    static let signs = ["star", "heart", "bolt", "flame", "drop", "moon", "sun.max", "bell", "lock", "key", "eye", "leaf"]
+    static let signs = ["star", "heart", "bolt", "flame", "drop", "moon", "sun.max", "bell", "lock", "key", "eye", "leaf", "arrowshape.right", "music.note", "iphone", "plus", "pawprint", "camera"]
 
     let id: Int
     let kind: Kind
@@ -106,6 +107,8 @@ struct Thing: Codable, Equatable {
     var isHidden = false
     /// Whether the finger can take it along, and which way.
     var loose = Loose.no
+    /// Drawn back to front.
+    var isMirrored = false
 
     init(id: Int, kind: Kind) {
         self.id = id
@@ -131,39 +134,39 @@ struct Thing: Codable, Equatable {
 struct When: Codable, Equatable {
     enum Kind: String, Codable, CaseIterable {
         // The finger
-        case press, release, tap, swipeLeft, swipeRight, swipeUp, swipeDown, held, over
+        case press, release, tap, swipeLeft, swipeRight, swipeUp, swipeDown, doubleTap, pinchIn, pinchOut, held, over, finger
         // The phone in the hand
         case shake, knock, drop, turnLeft, turnRight, tiltLeft, tiltRight, flat, faceDown, upright, onEnd, upsideDown, north
         // Its sides and its settings
-        case volumeUp, volumeDown, comeBack, plugged, near, bright, dim, dark
+        case volumeUp, volumeDown, loudest, comeBack, plugged, near, bright, dim, dark
         // Only an Android game can tell
         case airplane, lamp, night
         // Time
         case start, every, after, still, minute
         // The screen
-        case atLeast, atMost, same, touching, visible
+        case atLeast, atMost, same, more, touching, visible
 
         /// Whether it lasts: only then can it be a condition, or go on and on.
         var isState: Bool {
             switch self {
-            case .press, .release, .tap, .swipeLeft, .swipeRight, .swipeUp, .swipeDown, .shake, .knock, .drop, .turnLeft, .turnRight, .volumeUp, .volumeDown, .comeBack, .start, .every, .minute: return false
+            case .press, .release, .tap, .swipeLeft, .swipeRight, .swipeUp, .swipeDown, .doubleTap, .pinchIn, .pinchOut, .shake, .knock, .drop, .turnLeft, .turnRight, .volumeUp, .volumeDown, .comeBack, .start, .every, .minute: return false
             default: return true
             }
         }
-        var takesThing: Bool { [.press, .release, .held, .over, .atLeast, .atMost, .same, .touching, .visible].contains(self) }
-        var takesOther: Bool { self == .touching || self == .same }
+        var takesThing: Bool { [.press, .release, .held, .over, .atLeast, .atMost, .same, .more, .touching, .visible].contains(self) }
+        var takesOther: Bool { self == .touching || self == .same || self == .more }
         /// Whether what it speaks of has to count something.
-        var needsCount: Bool { self == .atLeast || self == .atMost || self == .same }
+        var needsCount: Bool { self == .atLeast || self == .atMost || self == .same || self == .more }
         var takesAmount: Bool { self == .atLeast || self == .atMost || isInSeconds }
         var isInSeconds: Bool { [.every, .after, .still].contains(self) }
     }
 
     static let groups: [(name: String, kinds: [Kind])] = [
-        ("finger", [.press, .release, .held, .over, .tap, .swipeLeft, .swipeRight, .swipeUp, .swipeDown]),
+        ("finger", [.press, .release, .held, .over, .finger, .tap, .doubleTap, .swipeLeft, .swipeRight, .swipeUp, .swipeDown, .pinchOut, .pinchIn]),
         ("hand", [.shake, .knock, .drop, .turnLeft, .turnRight, .tiltLeft, .tiltRight, .flat, .faceDown, .upright, .onEnd, .upsideDown, .north]),
-        ("phone", [.volumeUp, .volumeDown, .plugged, .near, .bright, .dim, .dark, .comeBack, .airplane, .lamp, .night]),
+        ("phone", [.volumeUp, .volumeDown, .loudest, .plugged, .near, .bright, .dim, .dark, .comeBack, .airplane, .lamp, .night]),
         ("time", [.start, .every, .after, .still, .minute]),
-        ("screen", [.atLeast, .atMost, .same, .touching, .visible])
+        ("screen", [.atLeast, .atMost, .same, .more, .touching, .visible])
     ]
     /// What only one of the two games can feel: a level that needs it cannot be won on the other.
     static let onlyAndroid: Set<Kind> = [.airplane, .lamp, .night]
@@ -187,16 +190,27 @@ struct Condition: Codable, Equatable {
 
 /// What a rule does. While it goes on and on, its amount is for one second.
 struct Step: Codable, Equatable {
+    enum Tune: String, Codable, CaseIterable { case hint, step, token, knock, ring, click, drop, slice, peel, net, purr }
+
     enum Kind: String, Codable, CaseIterable {
-        case add, take, set, copy, measure, random, left, right, up, down, goTo, follow, roll, jump, turn, widen, heighten, show, hide, write, paint, fail, sound, buzz, reset, win
+        case add, take, set, copy, measure, random
+        // A sensor, as a number
+        case readLight, readTilt, readNorth, readTurn, readSeconds, readAway
+        case left, right, up, down, goTo, stick, toward, follow, drift, roll, slide, lean, jump
+        case turn, turnTo, widen, heighten, show, hide, toggle, write, paint, fail, sound, buzz, reset, win
 
         var takesThing: Bool { ![.fail, .sound, .buzz, .reset, .win].contains(self) }
-        var takesOther: Bool { self == .goTo || self == .copy || self == .measure }
+        var takesOther: Bool { [.goTo, .stick, .toward, .copy, .measure, .turnTo].contains(self) }
         /// What reads better after the thing: "the button goes onto the bar".
         var comesAfter: Bool { takesOther }
-        var needsCount: Bool { [.add, .take, .set, .copy, .measure, .random].contains(self) }
-        var takesAmount: Bool { [.add, .take, .set, .random, .left, .right, .up, .down, .roll, .turn, .widen, .heighten].contains(self) }
+        var needsCount: Bool { [.add, .take, .set, .copy, .measure, .random].contains(self) || isReading }
+        /// What the other one has to be able to say.
+        var otherCounts: Bool { self == .copy || self == .turnTo }
+        var isReading: Bool { [.readLight, .readTilt, .readNorth, .readTurn, .readSeconds, .readAway].contains(self) }
+        var takesAmount: Bool { [.add, .take, .set, .random, .left, .right, .up, .down, .toward, .drift, .roll, .slide, .lean, .turn, .widen, .heighten].contains(self) }
     }
+
+    static let ofMotion: Set<Kind> = [.roll, .slide, .lean, .readTilt, .readNorth, .readTurn]
 
     var kind: Kind
     var thing: Int?
@@ -204,6 +218,7 @@ struct Step: Codable, Equatable {
     var amount = 0
     var words = ""
     var tint = Thing.Tint.fill
+    var tune = Tune.hint
 
     func names(_ id: Int) -> Bool { thing == id || other == id }
 }
@@ -241,6 +256,7 @@ extension Thing {
         (x, y, w, h) = (try c.get(.x, x), try c.get(.y, y), try c.get(.w, w), try c.get(.h, h))
         (turn, value, words) = (try c.get(.turn, turn), try c.get(.value, value), try c.get(.words, words))
         (tint, isHidden, loose) = (try c.get(.tint, tint), try c.get(.isHidden, false), try c.get(.loose, .no))
+        isMirrored = try c.get(.isMirrored, false)
     }
 }
 
@@ -264,7 +280,7 @@ extension Step {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         self.init(kind: try c.decode(Kind.self, forKey: .kind), thing: try c.decodeIfPresent(Int.self, forKey: .thing),
                   other: try c.decodeIfPresent(Int.self, forKey: .other), amount: try c.get(.amount, 0),
-                  words: try c.get(.words, ""), tint: try c.get(.tint, .fill))
+                  words: try c.get(.words, ""), tint: try c.get(.tint, .fill), tune: try c.get(.tune, .hint))
     }
 }
 

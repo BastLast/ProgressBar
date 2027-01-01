@@ -1,0 +1,254 @@
+{
+ "id": 65,
+ "verdict": "close",
+ "lost": "The arrow is a mere dot, it goes no faster than the finger, and the pad that makes it move shows its edges.",
+ "recipe": {
+  "format": 1,
+  "colour": 65,
+  "clue": "drag then press",
+  "things": [
+   {
+    "id": 3,
+    "kind": "box",
+    "x": 200,
+    "y": 590,
+    "w": 1000,
+    "h": 1000,
+    "tint": "line",
+    "loose": "free"
+   },
+   {
+    "id": 1,
+    "kind": "bar",
+    "x": 500,
+    "y": 428,
+    "w": 680
+   },
+   {
+    "id": 2,
+    "kind": "number",
+    "x": 500,
+    "y": 214,
+    "value": 65
+   },
+   {
+    "id": 5,
+    "kind": "button",
+    "x": 760,
+    "y": 714,
+    "w": 130,
+    "h": 64,
+    "words": ""
+   },
+   {
+    "id": 6,
+    "kind": "box",
+    "x": 270,
+    "y": 770,
+    "w": 8,
+    "h": 8,
+    "isHidden": true
+   },
+   {
+    "id": 7,
+    "kind": "box",
+    "x": 550,
+    "y": 660,
+    "w": 8,
+    "h": 8,
+    "isHidden": true
+   },
+   {
+    "id": 4,
+    "kind": "disc",
+    "x": 200,
+    "y": 590,
+    "w": 18,
+    "h": 18,
+    "tint": "ink"
+   }
+  ],
+  "rules": [
+   {
+    "when": {
+     "kind": "after"
+    },
+    "then": [
+     {
+      "kind": "goTo",
+      "thing": 4,
+      "other": 3
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "tap"
+    },
+    "then": [
+     {
+      "kind": "add",
+      "thing": 1,
+      "amount": 34
+     },
+     {
+      "kind": "buzz"
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "touching",
+       "thing": 4,
+       "other": 5
+      }
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "tap"
+    },
+    "then": [
+     {
+      "kind": "sound"
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "touching",
+     "thing": 4,
+     "other": 5
+    },
+    "then": [
+     {
+      "kind": "paint",
+      "thing": 5,
+      "tint": "mid"
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "after"
+    },
+    "then": [
+     {
+      "kind": "paint",
+      "thing": 5,
+      "tint": "fill"
+     }
+    ],
+    "goesOn": true,
+    "ifs": [
+     {
+      "when": {
+       "kind": "touching",
+       "thing": 4,
+       "other": 5
+      },
+      "isNot": true
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 1,
+     "amount": 34
+    },
+    "then": [
+     {
+      "kind": "goTo",
+      "thing": 5,
+      "other": 6
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 1,
+     "amount": 68
+    },
+    "then": [
+     {
+      "kind": "goTo",
+      "thing": 5,
+      "other": 7
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 1,
+     "amount": 100
+    },
+    "then": [
+     {
+      "kind": "win"
+     }
+    ]
+   }
+  ]
+ },
+ "play": [
+  {
+   "drag": 3,
+   "to": [
+    760,
+    714
+   ]
+  },
+  {
+   "event": "tap",
+   "wait": 0.2
+  },
+  {
+   "drag": 3,
+   "to": [
+    270,
+    770
+   ]
+  },
+  {
+   "event": "tap",
+   "wait": 0.2
+  },
+  {
+   "drag": 3,
+   "to": [
+    550,
+    660
+   ]
+  },
+  {
+   "event": "tap",
+   "wait": 0.2
+  }
+ ],
+ "wrong": [
+  {
+   "times": 10,
+   "then": [
+    {
+     "press": 5
+    },
+    {
+     "wait": 0.1
+    }
+   ]
+  },
+  {
+   "times": 5,
+   "then": [
+    {
+     "event": "tap"
+    }
+   ]
+  }
+ ]
+}

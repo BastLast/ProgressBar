@@ -1,0 +1,427 @@
+{
+ "id": 88,
+ "verdict": "close",
+ "lost": "The 8 does not follow the finger around: a sideways swipe lays it at once. Numbers stop at 9999, so the count never reaches the million.",
+ "recipe": {
+  "format": 1,
+  "colour": 82,
+  "clue": "turn 8",
+  "things": [
+   {
+    "id": 1,
+    "kind": "bar",
+    "y": 428
+   },
+   {
+    "id": 2,
+    "kind": "number",
+    "value": 82,
+    "y": 214,
+    "w": 160,
+    "h": 100,
+    "tint": "ink"
+   },
+   {
+    "id": 3,
+    "kind": "number",
+    "value": 0,
+    "y": 510,
+    "w": 100,
+    "h": 26,
+    "tint": "ink",
+    "x": 400
+   },
+   {
+    "id": 4,
+    "kind": "words",
+    "words": "1 0 0 0 0 0 0",
+    "x": 600,
+    "y": 510,
+    "w": 120,
+    "h": 26
+   },
+   {
+    "id": 5,
+    "kind": "button",
+    "words": "",
+    "y": 750,
+    "w": 230,
+    "h": 112
+   },
+   {
+    "id": 6,
+    "kind": "box",
+    "x": 425,
+    "y": 750,
+    "w": 38,
+    "h": 12,
+    "tint": "ink"
+   },
+   {
+    "id": 7,
+    "kind": "box",
+    "x": 425,
+    "y": 750,
+    "w": 12,
+    "h": 38,
+    "tint": "ink"
+   },
+   {
+    "id": 8,
+    "kind": "words",
+    "words": "8",
+    "x": 545,
+    "y": 750,
+    "w": 80,
+    "h": 90,
+    "tint": "ink"
+   },
+   {
+    "id": 9,
+    "kind": "disc",
+    "isHidden": true,
+    "x": 90,
+    "y": 960,
+    "w": 16,
+    "h": 16
+   },
+   {
+    "id": 10,
+    "kind": "disc",
+    "isHidden": true,
+    "x": 90,
+    "y": 960,
+    "w": 16,
+    "h": 16
+   },
+   {
+    "id": 11,
+    "kind": "disc",
+    "isHidden": true,
+    "x": 90,
+    "y": 960,
+    "w": 16,
+    "h": 16
+   }
+  ],
+  "rules": [
+   {
+    "when": {
+     "kind": "press",
+     "thing": 8
+    },
+    "then": [
+     {
+      "kind": "show",
+      "thing": 9
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "release",
+     "thing": 8
+    },
+    "then": [
+     {
+      "kind": "hide",
+      "thing": 9
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "swipeLeft"
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 9
+      }
+     },
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 10
+      },
+      "isNot": true
+     }
+    ],
+    "then": [
+     {
+      "kind": "turn",
+      "thing": 8,
+      "amount": 90
+     },
+     {
+      "kind": "show",
+      "thing": 10
+     },
+     {
+      "kind": "buzz"
+     },
+     {
+      "kind": "sound"
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "swipeRight"
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 9
+      }
+     },
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 10
+      },
+      "isNot": true
+     }
+    ],
+    "then": [
+     {
+      "kind": "turn",
+      "thing": 8,
+      "amount": 90
+     },
+     {
+      "kind": "show",
+      "thing": 10
+     },
+     {
+      "kind": "buzz"
+     },
+     {
+      "kind": "sound"
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "press",
+     "thing": 5
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 10
+      },
+      "isNot": true
+     }
+    ],
+    "then": [
+     {
+      "kind": "add",
+      "thing": 3,
+      "amount": 8
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "press",
+     "thing": 5
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 10
+      }
+     }
+    ],
+    "then": [
+     {
+      "kind": "show",
+      "thing": 11
+     },
+     {
+      "kind": "buzz"
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "press",
+     "thing": 8
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 10
+      },
+      "isNot": true
+     }
+    ],
+    "then": [
+     {
+      "kind": "add",
+      "thing": 3,
+      "amount": 8
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "press",
+     "thing": 8
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 10
+      }
+     }
+    ],
+    "then": [
+     {
+      "kind": "show",
+      "thing": 11
+     },
+     {
+      "kind": "buzz"
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "every",
+     "amount": 40
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 10
+      },
+      "isNot": true
+     }
+    ],
+    "then": [
+     {
+      "kind": "turn",
+      "thing": 8,
+      "amount": 12
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "every",
+     "amount": 40
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 10
+      },
+      "isNot": true
+     }
+    ],
+    "wait": 0.25,
+    "then": [
+     {
+      "kind": "turn",
+      "thing": 8,
+      "amount": -24
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "every",
+     "amount": 40
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "visible",
+       "thing": 10
+      },
+      "isNot": true
+     }
+    ],
+    "wait": 0.5,
+    "then": [
+     {
+      "kind": "turn",
+      "thing": 8,
+      "amount": 12
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "visible",
+     "thing": 11
+    },
+    "goesOn": true,
+    "then": [
+     {
+      "kind": "add",
+      "thing": 1,
+      "amount": 110
+     },
+     {
+      "kind": "add",
+      "thing": 3,
+      "amount": 9999
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 1,
+     "amount": 100
+    },
+    "then": [
+     {
+      "kind": "win"
+     }
+    ]
+   }
+  ]
+ },
+ "play": [
+  {
+   "press": 5
+  },
+  {
+   "hold": 8
+  },
+  {
+   "event": "swipeRight"
+  },
+  {
+   "release": 8
+  },
+  {
+   "press": 5
+  },
+  {
+   "wait": 1.5
+  }
+ ],
+ "wrong": [
+  {
+   "times": 60,
+   "then": [
+    {
+     "press": 5
+    }
+   ]
+  }
+ ]
+}

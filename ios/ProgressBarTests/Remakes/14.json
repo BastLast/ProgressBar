@@ -1,0 +1,103 @@
+{
+ "id": 14,
+ "verdict": "same",
+ "lost": "",
+ "recipe": {
+  "format": 1,
+  "colour": 28,
+  "clue": "plug then not",
+  "things": [
+   {
+    "id": 1,
+    "kind": "bar",
+    "x": 500,
+    "y": 428,
+    "w": 650,
+    "h": 16
+   },
+   {
+    "id": 2,
+    "kind": "number",
+    "x": 500,
+    "y": 214,
+    "w": 160,
+    "h": 100,
+    "value": 28,
+    "tint": "ink"
+   },
+   {
+    "id": 3,
+    "kind": "sign",
+    "x": 500,
+    "y": 714,
+    "w": 90,
+    "h": 90,
+    "words": "bolt"
+   }
+  ],
+  "rules": [
+   {
+    "when": {
+     "kind": "plugged"
+    },
+    "then": [
+     {
+      "kind": "set",
+      "thing": 1,
+      "amount": 50
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 1,
+     "amount": 50
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "plugged"
+      },
+      "isNot": true
+     }
+    ],
+    "then": [
+     {
+      "kind": "set",
+      "thing": 1,
+      "amount": 100
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 1,
+     "amount": 100
+    },
+    "then": [
+     {
+      "kind": "win"
+     }
+    ]
+   }
+  ]
+ },
+ "play": [
+  {
+   "plugged": true,
+   "wait": 0.5
+  },
+  {
+   "plugged": false,
+   "wait": 0.5
+  }
+ ],
+ "wrong": [
+  {
+   "plugged": true,
+   "wait": 5
+  }
+ ]
+}

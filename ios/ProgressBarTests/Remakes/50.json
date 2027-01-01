@@ -1,0 +1,206 @@
+{
+ "id": 50,
+ "verdict": "same",
+ "lost": "",
+ "recipe": {
+  "format": 1,
+  "colour": 50,
+  "clue": "flip phone and wait",
+  "things": [
+   {
+    "id": 1,
+    "kind": "bar",
+    "value": 50
+   },
+   {
+    "id": 99,
+    "kind": "number",
+    "value": 50,
+    "tint": "ink",
+    "y": 220,
+    "w": 160,
+    "h": 100
+   },
+   {
+    "id": 2,
+    "kind": "bar",
+    "w": 66,
+    "h": 84,
+    "turn": 90,
+    "y": 655,
+    "value": 0
+   },
+   {
+    "id": 3,
+    "kind": "bar",
+    "w": 66,
+    "h": 84,
+    "turn": 270,
+    "y": 825,
+    "value": 100
+   },
+   {
+    "id": 4,
+    "kind": "box",
+    "w": 110,
+    "h": 8,
+    "y": 565,
+    "tint": "ink"
+   },
+   {
+    "id": 5,
+    "kind": "box",
+    "w": 110,
+    "h": 8,
+    "y": 915,
+    "tint": "ink"
+   },
+   {
+    "id": 6,
+    "kind": "box",
+    "w": 12,
+    "h": 10,
+    "y": 740
+   }
+  ],
+  "rules": [
+   {
+    "when": {
+     "kind": "upsideDown"
+    },
+    "then": [
+     {
+      "kind": "add",
+      "thing": 1,
+      "amount": 12
+     },
+     {
+      "kind": "add",
+      "thing": 2,
+      "amount": 24
+     },
+     {
+      "kind": "take",
+      "thing": 3,
+      "amount": 24
+     },
+     {
+      "kind": "turn",
+      "thing": 6,
+      "amount": 300
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "press",
+     "thing": 3
+    },
+    "then": [
+     {
+      "kind": "turn",
+      "thing": 2,
+      "amount": 40
+     },
+     {
+      "kind": "turn",
+      "thing": 3,
+      "amount": 40
+     },
+     {
+      "kind": "turn",
+      "thing": 4,
+      "amount": 40
+     },
+     {
+      "kind": "turn",
+      "thing": 5,
+      "amount": 40
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "press",
+     "thing": 3
+    },
+    "then": [
+     {
+      "kind": "turn",
+      "thing": 2,
+      "amount": -40
+     },
+     {
+      "kind": "turn",
+      "thing": 3,
+      "amount": -40
+     },
+     {
+      "kind": "turn",
+      "thing": 4,
+      "amount": -40
+     },
+     {
+      "kind": "turn",
+      "thing": 5,
+      "amount": -40
+     }
+    ],
+    "wait": 0.3
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 1,
+     "amount": 100
+    },
+    "then": [
+     {
+      "kind": "win"
+     }
+    ]
+   }
+  ]
+ },
+ "play": [
+  {
+   "wait": 1
+  },
+  {
+   "up": [
+    0,
+    -0.9,
+    0.3
+   ]
+  },
+  {
+   "wait": 5
+  }
+ ],
+ "wrong": [
+  {
+   "up": [
+    0,
+    -0.9,
+    0.3
+   ]
+  },
+  {
+   "wait": 2
+  },
+  {
+   "up": [
+    0,
+    0.5,
+    0.87
+   ]
+  },
+  {
+   "press": 3
+  },
+  {
+   "wait": 5
+  }
+ ]
+}

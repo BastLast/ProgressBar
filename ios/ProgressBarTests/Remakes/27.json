@@ -1,0 +1,164 @@
+{
+ "id": 27,
+ "verdict": "same",
+ "lost": "",
+ "recipe": {
+  "format": 1,
+  "colour": 37,
+  "clue": "flip phone \u2026 screen down",
+  "things": [
+   {
+    "id": 1,
+    "kind": "bar",
+    "x": 500,
+    "y": 428,
+    "w": 650,
+    "h": 16
+   },
+   {
+    "id": 2,
+    "kind": "number",
+    "x": 500,
+    "y": 214,
+    "w": 160,
+    "h": 100,
+    "value": 37,
+    "turn": 180
+   },
+   {
+    "id": 3,
+    "kind": "box",
+    "x": 350,
+    "y": 640,
+    "w": 108,
+    "h": 14
+   },
+   {
+    "id": 4,
+    "kind": "box",
+    "x": 350,
+    "y": 685,
+    "w": 108,
+    "h": 26,
+    "tint": "mid"
+   },
+   {
+    "id": 5,
+    "kind": "box",
+    "x": 350,
+    "y": 760,
+    "w": 24,
+    "h": 60,
+    "tint": "mid"
+   },
+   {
+    "id": 6,
+    "kind": "box",
+    "x": 650,
+    "y": 714,
+    "w": 170,
+    "h": 110,
+    "tint": "line"
+   },
+   {
+    "id": 7,
+    "kind": "number",
+    "x": 650,
+    "y": 690,
+    "w": 80,
+    "h": 54,
+    "value": 37
+   },
+   {
+    "id": 8,
+    "kind": "box",
+    "x": 650,
+    "y": 790,
+    "w": 124,
+    "h": 9
+   }
+  ],
+  "rules": [
+   {
+    "when": {
+     "kind": "faceDown"
+    },
+    "goesOn": true,
+    "then": [
+     {
+      "kind": "add",
+      "thing": 1,
+      "amount": 60
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "after",
+     "amount": 0
+    },
+    "goesOn": true,
+    "ifs": [
+     {
+      "when": {
+       "kind": "faceDown"
+      },
+      "isNot": true
+     }
+    ],
+    "then": [
+     {
+      "kind": "take",
+      "thing": 1,
+      "amount": 60
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 1,
+     "amount": 100
+    },
+    "then": [
+     {
+      "kind": "win"
+     }
+    ]
+   }
+  ]
+ },
+ "play": [
+  {
+   "up": [
+    0,
+    0,
+    -1
+   ],
+   "wait": 2.5
+  }
+ ],
+ "wrong": [
+  {
+   "times": 5,
+   "then": [
+    {
+     "up": [
+      0,
+      0,
+      -1
+     ],
+     "wait": 1
+    },
+    {
+     "up": [
+      0,
+      0,
+      1
+     ],
+     "wait": 1
+    }
+   ]
+  }
+ ]
+}

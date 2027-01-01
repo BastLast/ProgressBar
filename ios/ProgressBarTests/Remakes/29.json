@@ -1,0 +1,111 @@
+{
+ "id": 29,
+ "verdict": "close",
+ "lost": "How long it slept is not known: coming back at once wins too, and the bar cannot tell that the nap was too short.",
+ "recipe": {
+  "format": 1,
+  "colour": 51,
+  "clue": "sleep",
+  "things": [
+   {
+    "id": 1,
+    "kind": "bar"
+   },
+   {
+    "id": 99,
+    "kind": "number",
+    "value": 51,
+    "tint": "ink",
+    "y": 220,
+    "w": 160,
+    "h": 100
+   },
+   {
+    "id": 2,
+    "kind": "sign",
+    "words": "moon"
+   }
+  ],
+  "rules": [
+   {
+    "when": {
+     "kind": "every",
+     "amount": 18
+    },
+    "then": [
+     {
+      "kind": "up",
+      "thing": 2,
+      "amount": 10
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "every",
+     "amount": 18
+    },
+    "then": [
+     {
+      "kind": "down",
+      "thing": 2,
+      "amount": 10
+     }
+    ],
+    "wait": 0.9
+   },
+   {
+    "when": {
+     "kind": "comeBack"
+    },
+    "then": [
+     {
+      "kind": "set",
+      "thing": 1,
+      "amount": 100
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 1,
+     "amount": 100
+    },
+    "then": [
+     {
+      "kind": "win"
+     }
+    ],
+    "wait": 0.3
+   }
+  ]
+ },
+ "play": [
+  {
+   "event": "comeBack"
+  },
+  {
+   "wait": 1
+  }
+ ],
+ "wrong": [
+  {
+   "times": 5,
+   "then": [
+    {
+     "event": "tap"
+    },
+    {
+     "event": "shake"
+    }
+   ]
+  },
+  {
+   "still": 20
+  },
+  {
+   "wait": 5
+  }
+ ]
+}

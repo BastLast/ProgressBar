@@ -1,0 +1,352 @@
+{
+ "id": 10,
+ "verdict": "same",
+ "lost": "",
+ "recipe": {
+  "format": 1,
+  "colour": 10,
+  "clue": "right then left",
+  "things": [
+   {
+    "id": 1,
+    "kind": "bar",
+    "y": 428,
+    "w": 654
+   },
+   {
+    "id": 2,
+    "kind": "number",
+    "value": 10,
+    "y": 214,
+    "w": 160,
+    "h": 100,
+    "tint": "ink"
+   },
+   {
+    "id": 3,
+    "kind": "box",
+    "y": 714,
+    "w": 260,
+    "h": 56,
+    "tint": "line"
+   },
+   {
+    "id": 4,
+    "kind": "disc",
+    "x": 366,
+    "y": 714,
+    "w": 40,
+    "h": 40
+   },
+   {
+    "id": 5,
+    "kind": "number",
+    "value": -1,
+    "isHidden": true,
+    "x": 60,
+    "y": 940,
+    "w": 40,
+    "h": 40
+   },
+   {
+    "id": 6,
+    "kind": "number",
+    "value": 0,
+    "isHidden": true,
+    "x": 60,
+    "y": 940,
+    "w": 40,
+    "h": 40
+   }
+  ],
+  "rules": [
+   {
+    "when": {
+     "kind": "swipeRight"
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 6,
+       "amount": 0
+      }
+     }
+    ],
+    "then": [
+     {
+      "kind": "add",
+      "thing": 1,
+      "amount": 17
+     },
+     {
+      "kind": "set",
+      "thing": 6,
+      "amount": 1
+     },
+     {
+      "kind": "set",
+      "thing": 5,
+      "amount": 16
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "swipeLeft"
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 6,
+       "amount": 1
+      }
+     }
+    ],
+    "then": [
+     {
+      "kind": "add",
+      "thing": 1,
+      "amount": 17
+     },
+     {
+      "kind": "set",
+      "thing": 6,
+      "amount": 0
+     },
+     {
+      "kind": "set",
+      "thing": 5,
+      "amount": 16
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "swipeRight"
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 6,
+       "amount": 1
+      }
+     },
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 1,
+       "amount": 1
+      }
+     }
+    ],
+    "then": [
+     {
+      "kind": "fail"
+     },
+     {
+      "kind": "set",
+      "thing": 1,
+      "amount": 0
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "swipeLeft"
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 6,
+       "amount": 0
+      }
+     },
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 1,
+       "amount": 1
+      }
+     }
+    ],
+    "then": [
+     {
+      "kind": "fail"
+     },
+     {
+      "kind": "set",
+      "thing": 1,
+      "amount": 0
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 5,
+     "amount": 1
+    },
+    "goesOn": true,
+    "ifs": [
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 6,
+       "amount": 1
+      }
+     }
+    ],
+    "then": [
+     {
+      "kind": "right",
+      "thing": 4,
+      "amount": 1275
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 5,
+     "amount": 1
+    },
+    "goesOn": true,
+    "ifs": [
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 6,
+       "amount": 0
+      }
+     }
+    ],
+    "then": [
+     {
+      "kind": "left",
+      "thing": 4,
+      "amount": 1275
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 5,
+     "amount": 0
+    },
+    "goesOn": true,
+    "then": [
+     {
+      "kind": "take",
+      "thing": 5,
+      "amount": 100
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atMost",
+     "thing": 5,
+     "amount": 0
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 6,
+       "amount": 1
+      }
+     }
+    ],
+    "then": [
+     {
+      "kind": "goTo",
+      "thing": 4,
+      "other": 3
+     },
+     {
+      "kind": "right",
+      "thing": 4,
+      "amount": 102
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atMost",
+     "thing": 5,
+     "amount": 0
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 6,
+       "amount": 0
+      }
+     }
+    ],
+    "then": [
+     {
+      "kind": "goTo",
+      "thing": 4,
+      "other": 3
+     },
+     {
+      "kind": "left",
+      "thing": 4,
+      "amount": 102
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 1,
+     "amount": 100
+    },
+    "then": [
+     {
+      "kind": "win"
+     }
+    ]
+   }
+  ]
+ },
+ "play": [
+  {
+   "times": 3,
+   "then": [
+    {
+     "event": "swipeRight"
+    },
+    {
+     "wait": 0.2
+    },
+    {
+     "event": "swipeLeft"
+    },
+    {
+     "wait": 0.2
+    }
+   ]
+  }
+ ],
+ "wrong": [
+  {
+   "times": 12,
+   "then": [
+    {
+     "event": "swipeRight"
+    },
+    {
+     "wait": 0.2
+    }
+   ]
+  }
+ ]
+}

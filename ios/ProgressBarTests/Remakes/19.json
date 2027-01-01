@@ -1,0 +1,140 @@
+{
+ "id": 19,
+ "verdict": "same",
+ "lost": "",
+ "recipe": {
+  "format": 1,
+  "colour": 12,
+  "clue": "button ? maybe",
+  "things": [
+   {
+    "id": 1,
+    "kind": "bar",
+    "y": 428,
+    "w": 654
+   },
+   {
+    "id": 2,
+    "kind": "number",
+    "value": 12,
+    "y": 214,
+    "w": 160,
+    "h": 100,
+    "tint": "ink"
+   }
+  ],
+  "rules": [
+   {
+    "when": {
+     "kind": "press",
+     "thing": 2
+    },
+    "then": [
+     {
+      "kind": "add",
+      "thing": 1,
+      "amount": 20
+     },
+     {
+      "kind": "widen",
+      "thing": 2,
+      "amount": 24
+     },
+     {
+      "kind": "heighten",
+      "thing": 2,
+      "amount": 15
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "press",
+     "thing": 2
+    },
+    "wait": 0.13,
+    "then": [
+     {
+      "kind": "widen",
+      "thing": 2,
+      "amount": -24
+     },
+     {
+      "kind": "heighten",
+      "thing": 2,
+      "amount": -15
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "every",
+     "amount": 30
+    },
+    "then": [
+     {
+      "kind": "widen",
+      "thing": 2,
+      "amount": 24
+     },
+     {
+      "kind": "heighten",
+      "thing": 2,
+      "amount": 15
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "every",
+     "amount": 30
+    },
+    "wait": 0.13,
+    "then": [
+     {
+      "kind": "widen",
+      "thing": 2,
+      "amount": -24
+     },
+     {
+      "kind": "heighten",
+      "thing": 2,
+      "amount": -15
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 1,
+     "amount": 100
+    },
+    "then": [
+     {
+      "kind": "win"
+     }
+    ]
+   }
+  ]
+ },
+ "play": [
+  {
+   "times": 5,
+   "then": [
+    {
+     "press": 2
+    }
+   ]
+  }
+ ],
+ "wrong": [
+  {
+   "times": 20,
+   "then": [
+    {
+     "event": "tap"
+    }
+   ]
+  }
+ ]
+}

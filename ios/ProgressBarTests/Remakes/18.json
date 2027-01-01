@@ -1,0 +1,166 @@
+{
+ "id": 18,
+ "verdict": "same",
+ "lost": "",
+ "recipe": {
+  "format": 1,
+  "colour": 11,
+  "clue": "shake",
+  "things": [
+   {
+    "id": 1,
+    "kind": "bar",
+    "y": 428,
+    "w": 654
+   },
+   {
+    "id": 2,
+    "kind": "number",
+    "value": 11,
+    "y": 214,
+    "w": 160,
+    "h": 100,
+    "tint": "ink"
+   },
+   {
+    "id": 3,
+    "kind": "number",
+    "value": 0,
+    "isHidden": true,
+    "x": 60,
+    "y": 940,
+    "w": 40,
+    "h": 40
+   }
+  ],
+  "rules": [
+   {
+    "when": {
+     "kind": "start"
+    },
+    "then": [
+     {
+      "kind": "left",
+      "thing": 2,
+      "amount": 6
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "every",
+     "amount": 1
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 3,
+       "amount": 0
+      }
+     }
+    ],
+    "then": [
+     {
+      "kind": "right",
+      "thing": 2,
+      "amount": 12
+     },
+     {
+      "kind": "set",
+      "thing": 3,
+      "amount": 1
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "every",
+     "amount": 1
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 3,
+       "amount": 1
+      }
+     }
+    ],
+    "then": [
+     {
+      "kind": "left",
+      "thing": 2,
+      "amount": 12
+     },
+     {
+      "kind": "set",
+      "thing": 3,
+      "amount": 0
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "shake"
+    },
+    "then": [
+     {
+      "kind": "add",
+      "thing": 1,
+      "amount": 8
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "after",
+     "amount": 0
+    },
+    "goesOn": true,
+    "then": [
+     {
+      "kind": "take",
+      "thing": 1,
+      "amount": 5
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 1,
+     "amount": 100
+    },
+    "then": [
+     {
+      "kind": "win"
+     }
+    ]
+   }
+  ]
+ },
+ "play": [
+  {
+   "times": 20,
+   "then": [
+    {
+     "event": "shake"
+    },
+    {
+     "wait": 0.15
+    }
+   ]
+  }
+ ],
+ "wrong": [
+  {
+   "times": 20,
+   "then": [
+    {
+     "event": "tap"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,307 @@
+{
+ "id": 63,
+ "verdict": "close",
+ "lost": "The sheet does not fold under the finger: it goes all at once when its corner has been pulled far enough.",
+ "recipe": {
+  "format": 1,
+  "colour": 44,
+  "clue": "look behind",
+  "things": [
+   {
+    "id": 1,
+    "kind": "bar",
+    "value": 100
+   },
+   {
+    "id": 99,
+    "kind": "number",
+    "value": 44,
+    "tint": "ink",
+    "y": 220,
+    "w": 160,
+    "h": 100
+   },
+   {
+    "id": 2,
+    "kind": "box",
+    "w": 660,
+    "h": 370,
+    "y": 500,
+    "tint": "line"
+   },
+   {
+    "id": 3,
+    "kind": "bar"
+   },
+   {
+    "id": 4,
+    "kind": "number",
+    "value": 44,
+    "tint": "ink",
+    "y": 220
+   },
+   {
+    "id": 5,
+    "kind": "button",
+    "words": "more"
+   },
+   {
+    "id": 7,
+    "kind": "box",
+    "w": 60,
+    "h": 60,
+    "x": 900,
+    "y": 860,
+    "isHidden": true
+   },
+   {
+    "id": 8,
+    "kind": "bar",
+    "w": 600,
+    "x": 500,
+    "y": 950,
+    "isHidden": true
+   },
+   {
+    "id": 6,
+    "kind": "box",
+    "w": 70,
+    "h": 70,
+    "x": 900,
+    "y": 860,
+    "turn": 45,
+    "tint": "mid",
+    "loose": "free"
+   }
+  ],
+  "rules": [
+   {
+    "when": {
+     "kind": "after",
+     "amount": 0
+    },
+    "then": [
+     {
+      "kind": "measure",
+      "thing": 8,
+      "other": 6
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "press",
+     "thing": 5
+    },
+    "then": [
+     {
+      "kind": "up",
+      "thing": 2,
+      "amount": 6
+     },
+     {
+      "kind": "up",
+      "thing": 3,
+      "amount": 6
+     },
+     {
+      "kind": "up",
+      "thing": 4,
+      "amount": 6
+     },
+     {
+      "kind": "up",
+      "thing": 5,
+      "amount": 6
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "press",
+     "thing": 5
+    },
+    "then": [
+     {
+      "kind": "down",
+      "thing": 2,
+      "amount": 6
+     },
+     {
+      "kind": "down",
+      "thing": 3,
+      "amount": 6
+     },
+     {
+      "kind": "down",
+      "thing": 4,
+      "amount": 6
+     },
+     {
+      "kind": "down",
+      "thing": 5,
+      "amount": 6
+     }
+    ],
+    "wait": 0.12
+   },
+   {
+    "when": {
+     "kind": "every",
+     "amount": 12
+    },
+    "then": [
+     {
+      "kind": "widen",
+      "thing": 6,
+      "amount": 16
+     },
+     {
+      "kind": "heighten",
+      "thing": 6,
+      "amount": 16
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "every",
+     "amount": 12
+    },
+    "then": [
+     {
+      "kind": "widen",
+      "thing": 6,
+      "amount": -16
+     },
+     {
+      "kind": "heighten",
+      "thing": 6,
+      "amount": -16
+     }
+    ],
+    "wait": 0.35
+   },
+   {
+    "when": {
+     "kind": "release",
+     "thing": 6
+    },
+    "then": [
+     {
+      "kind": "goTo",
+      "thing": 6,
+      "other": 7
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 8,
+       "amount": 45
+      },
+      "isNot": true
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "release",
+     "thing": 6
+    },
+    "then": [
+     {
+      "kind": "hide",
+      "thing": 2
+     },
+     {
+      "kind": "hide",
+      "thing": 3
+     },
+     {
+      "kind": "hide",
+      "thing": 4
+     },
+     {
+      "kind": "hide",
+      "thing": 5
+     },
+     {
+      "kind": "hide",
+      "thing": 6
+     },
+     {
+      "kind": "sound"
+     },
+     {
+      "kind": "buzz"
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 8,
+       "amount": 45
+      }
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "release",
+     "thing": 6
+    },
+    "then": [
+     {
+      "kind": "win"
+     }
+    ],
+    "ifs": [
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 8,
+       "amount": 45
+      }
+     }
+    ],
+    "wait": 0.4
+   }
+  ]
+ },
+ "play": [
+  {
+   "drag": 6,
+   "to": [
+    300,
+    300
+   ]
+  },
+  {
+   "wait": 1
+  }
+ ],
+ "wrong": [
+  {
+   "times": 10,
+   "then": [
+    {
+     "press": 5
+    }
+   ]
+  },
+  {
+   "drag": 6,
+   "to": [
+    750,
+    700
+   ]
+  },
+  {
+   "wait": 1
+  }
+ ]
+}

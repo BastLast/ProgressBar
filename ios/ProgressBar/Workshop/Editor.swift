@@ -47,6 +47,8 @@ final class Draft {
     /// "Button 2": things are told apart by their rank among those of their kind.
     func name(_ id: Int?) -> String {
         guard let thing = recipe.thing(id) else { return "?" }
+        // A number may have a name, which only its maker reads
+        if thing.kind == .number, !thing.words.isEmpty { return Words.read(thing.words) }
         let alike = recipe.things.filter { $0.kind == thing.kind }, rank = (alike.firstIndex { $0.id == thing.id } ?? 0) + 1
         return text("w_\(thing.kind.rawValue)") + (alike.count > 1 ? " \(rank)" : "")
     }
@@ -191,7 +193,7 @@ final class Editor: Screen {
                 var copy = Thing(id: new, kind: thing.kind)
                 (copy.x, copy.y, copy.w, copy.h) = (min(1000, thing.x + 30), min(1000, thing.y + 50), thing.w, thing.h)
                 (copy.turn, copy.value, copy.words, copy.tint) = (thing.turn, thing.value, thing.words, thing.tint)
-                (copy.isHidden, copy.loose) = (thing.isHidden, thing.loose)
+                (copy.isHidden, copy.loose, copy.isMirrored) = (thing.isHidden, thing.loose, thing.isMirrored)
                 recipe.things[recipe.things.count - 1] = copy
                 self.draft.selected = new
             }
@@ -209,6 +211,11 @@ final class Editor: Screen {
                 change { $0.value = thing.kind == .bar ? new.clamped(0, 100) : new }
             }).named("value"))
         }
+        if thing.kind == .number {
+            put(Chip(thing.words.isEmpty ? text("w_name") : Words.read(thing.words), paint, sign: "tag") { [unowned self] in
+                WordPad.open(on: self, thing.words) { new in change { $0.words = new } }
+            }.named("name"))
+        }
         if thing.kind == .words || thing.kind == .button {
             put(Chip(thing.words.isEmpty ? text("w_write") : Words.read(thing.words), paint, sign: "textformat") { [unowned self] in
                 WordPad.open(on: self, thing.words) { new in change { $0.words = new } }
@@ -216,7 +223,7 @@ final class Editor: Screen {
         }
         if thing.kind == .sign {
             put(Chip(text("w_sign_which"), paint, menu: UIMenu(children: Thing.signs.map { sign in
-                Choose.item("", sign: sign + ".fill", isOn: sign == thing.words) { change { $0.words = sign } }
+                Choose.item("", sign: UIImage(systemName: sign + ".fill") == nil ? sign : sign + ".fill", isOn: sign == thing.words) { change { $0.words = sign } }
             })).named("sign"))
         }
         put(Chip(text("w_colour"), paint, menu: Editor.tints(thing.tint) { tint in change { $0.tint = tint } }).named("tint"))
@@ -226,6 +233,7 @@ final class Editor: Screen {
         let loose = UIMenu(children: Thing.Loose.allCases.map { way in Choose.item(text("w_loose_\(way.rawValue)"), isOn: way == thing.loose) { change { $0.loose = way } } })
         put(Chip(text("w_loose_\(thing.loose.rawValue)"), paint, sign: thing.loose == .no ? "hand.raised.slash" : "hand.draw", isStrong: thing.loose != .no, menu: loose).named("loose"))
         put(toggle(text("w_hidden"), "eye.slash", thing.isHidden) { change { $0.isHidden.toggle() } }.named("hidden"))
+        put(toggle(text("w_mirrored"), "arrow.left.and.right.righttriangle.left.righttriangle.right", thing.isMirrored) { change { $0.isMirrored.toggle() } }.named("mirrored"))
     }
 
     private func toggle(_ title: String, _ sign: String, _ isOn: Bool, _ action: @escaping () -> Void) -> Chip {
