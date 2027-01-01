@@ -108,7 +108,7 @@ class StrokeLevelsTest : LevelPlayer() {
             send(MotionEvent.ACTION_MOVE, down, down + time, place(time))
         }
         send(MotionEvent.ACTION_UP, down, down + 101, place(101))
-        rest(1_800)
+        live(1_800)
         // On a busy machine it is still in the air
         waitUntil { onScreen { !(this as ZeroBasket).isFlying } }
         rest(300)

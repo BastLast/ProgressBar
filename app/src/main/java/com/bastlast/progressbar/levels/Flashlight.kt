@@ -10,6 +10,7 @@ import android.os.Looper
 import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.annotation.VisibleForTesting
 import androidx.core.content.getSystemService
@@ -85,6 +86,7 @@ class Flashlight : Level() {
         bar.isInvisible = true
         // Written on the dark, whatever the look
         findViewById<TextView>(R.id.help).setTextColor(day)
+        findViewById<ImageView>(R.id.back).setColorFilter(day)
         findViewById<ViewGroup>(R.id.hints).descendants.filterIsInstance<TextView>().forEach { it.setTextColor(day) }
     }
 

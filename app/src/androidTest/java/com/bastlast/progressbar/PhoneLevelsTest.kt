@@ -4,16 +4,18 @@ import android.accessibilityservice.AccessibilityService
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.hardware.SensorManager
 import android.hardware.Sensor
+import android.hardware.SensorManager
 import android.hardware.camera2.CameraManager
 import android.os.SystemClock
 import android.view.KeyEvent
 import android.view.View
+import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.TextView
 import androidx.core.content.edit
 import androidx.core.content.pm.ShortcutManagerCompat
+import androidx.core.view.children
 import androidx.core.view.isVisible
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.levels.AirplaneMode
@@ -23,6 +25,7 @@ import com.bastlast.progressbar.levels.Level
 import com.bastlast.progressbar.levels.NinetyNine
 import com.bastlast.progressbar.levels.SafeCracking
 import com.bastlast.progressbar.levels.SafeLock
+import com.bastlast.progressbar.levels.Scene
 import com.bastlast.progressbar.levels.SecretSignals
 import com.bastlast.progressbar.levels.id
 import com.bastlast.progressbar.levels.isPlayableOn
@@ -362,9 +365,12 @@ class PhoneLevelsTest : LevelPlayer() {
         lay(5_000, 0f, 0f, 9.8f)
     }
 
+    /** For so long in the time of the drawing, which goes more slowly on a busy machine. */
     private fun Activity.lay(milliseconds: Long, x: Float, y: Float, z: Float) {
-        val limit = SystemClock.uptimeMillis() + milliseconds
-        while (SystemClock.uptimeMillis() < limit && !isFinishing) {
+        val scene = onScreen { findViewById<ViewGroup>(R.id.level).children.filterIsInstance<Scene>().first() }
+        val end = onScreen { scene.time } + milliseconds / 1_000f
+        val limit = SystemClock.uptimeMillis() + 60_000
+        while (onScreen { scene.time } < end && SystemClock.uptimeMillis() < limit && !isFinishing) {
             feel(x, y, z)
             rest(15)
         }
@@ -376,7 +382,7 @@ class PhoneLevelsTest : LevelPlayer() {
         onScreen { context.getSystemService(CameraManager::class.java).cameraIdList.forEach(level.lamps::onTorchModeUnavailable) }
         rest(2_000)
         assertFalse(level.isFinishing)
-        val limit = SystemClock.uptimeMillis() + 15_000
+        val limit = SystemClock.uptimeMillis() + 40_000
         while (!level.isFinishing && SystemClock.uptimeMillis() < limit) rest(100)
         assertEquals(Payment.FREE, Progress.skipped(context)[69])
         assertFalse(hasWon(69))
