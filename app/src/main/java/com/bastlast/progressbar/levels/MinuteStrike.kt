@@ -2,6 +2,7 @@ package com.bastlast.progressbar.levels
 
 import android.graphics.Canvas
 import android.os.Bundle
+import android.os.SystemClock
 import android.view.View
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.graphics.withRotation
@@ -38,6 +39,7 @@ class MinuteStrike : Level(R.layout.clock) {
 
     /** Seconds he is still dizzy, where that blow sent him, and how far he lies, from 0 to 1. */
     private var stars = 0f
+    private var starsUntil = 0L
     private var sent = 0f
     private var fallen = 0f
 
@@ -64,6 +66,7 @@ class MinuteStrike : Level(R.layout.clock) {
             return
         }
         stars = DIZZY
+        starsUntil = SystemClock.uptimeMillis() + (DIZZY * 1_000).toLong()
         sent = maxOf(-scene.reach + 16, (if (x.isNaN()) 0f else x) - 60)
         shake()
     }
@@ -79,7 +82,8 @@ class MinuteStrike : Level(R.layout.clock) {
         button.place(0f, BUTTON, 1f)
         val now = second()
         val ready = bell - 54
-        stars = (stars - seconds).coerceAtLeast(0f)
+        // By the clock, as the minute is: on a phone that lags, they would outlast the bell
+        stars = ((starsUntil - SystemClock.uptimeMillis()) / 1_000f).coerceAtLeast(0f)
         button.alpha = if (stars > 0) 0.35f else 1f
         fallen = fallen.towards(if (stars > 0.5f) 1f else 0f, 12f, seconds)
         // He gets there when it is time, and not before

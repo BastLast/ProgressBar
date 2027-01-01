@@ -8,6 +8,7 @@ import android.view.View
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.levels.GreasyPattern
 import com.bastlast.progressbar.levels.PiggyBank
+import com.bastlast.progressbar.levels.ZeroBasket
 import com.bastlast.progressbar.levels.id
 import kotlin.math.cos
 import kotlin.math.hypot
@@ -108,6 +109,9 @@ class StrokeLevelsTest : LevelPlayer() {
         }
         send(MotionEvent.ACTION_UP, down, down + 101, place(101))
         rest(1_800)
+        // On a busy machine it is still in the air
+        waitUntil { onScreen { !(this as ZeroBasket).isFlying } }
+        rest(300)
     }
 
     /** Soft, hard, too flat or in a lob, as hands throw: towards the zero, it goes in. */
