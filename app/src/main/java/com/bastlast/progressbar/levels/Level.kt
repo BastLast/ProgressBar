@@ -357,7 +357,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
 
     /** A player who has searched for a while is offered a clue, then a plainer one, and the way out. */
     open fun help(view: View) {
-        if (won || asking) {
+        if (won || asking || clues >= javaClass.hints(this).size) {
             return
         }
         // One read already is shown again at once
