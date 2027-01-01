@@ -8,9 +8,11 @@ import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import androidx.core.graphics.withRotation
 import androidx.core.graphics.withTranslation
+import androidx.annotation.VisibleForTesting
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.Sound
 import kotlin.math.abs
+import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sin
@@ -18,7 +20,10 @@ import kotlin.math.sin
 /**
  * A tube of toothpaste, its cap still on: nothing comes out until it is pulled away, or unscrewed with two taps. Then
  * the tube is to be squeezed from its very bottom up to the neck in one stroke: what is left behind the finger never
- * comes out, and all goes back in when the finger leaves.
+ * comes out, and all goes back in when the finger leaves. A tooth waits for it, and holds out its brush.
+ *
+ * HARDCORE: once the tube is empty, its cap has to be put back before all goes back in. Squeezed from its middle, or
+ * taken back, it is a fall.
  */
 class Toothpaste : Level() {
     private val scene: Scene by lazy { Scene(this, R.string.scene95, step = ::step, draw = { paint() }, touch = ::touch) }
@@ -50,6 +55,18 @@ class Toothpaste : Level() {
 
     /** How hard the paste pushes on it, from 0 to 1. */
     private var push = 0f
+    private val crayon by lazy { Crayon(scene) }
+    override val fuse = 35
+
+    /** In the HARDCORE mode, whether all is out, and only the cap is missing. */
+    @VisibleForTesting
+    internal var isEmpty = false
+        private set
+    private var sulk = 0f
+
+    /** Where the cap is, which is to be put back on the neck. */
+    @VisibleForTesting
+    internal val capAt get() = PointF(END + away.x, Y + away.y - if (cap == Cap.DOWN) CAP / 2 else 0f)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -57,6 +74,10 @@ class Toothpaste : Level() {
     }
 
     private fun touch(action: Int, finger: PointF) {
+        if (isEmpty) {
+            close(action, finger)
+            return
+        }
         val place = (finger.x - LEFT) / LENGTH
         when (action) {
             MotionEvent.ACTION_DOWN -> if (cap == Cap.ON && finger.x in END - 4..END + CAP + 40 && abs(finger.y - Y) < 72) {
@@ -70,9 +91,35 @@ class Toothpaste : Level() {
                 grip?.let { pull(finger.x - it.x, finger.y - it.y) }
             }
             MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
-                if (from != null && max(out, push) > 0.05f) shake()
+                if (isHard && cap != Cap.ON && out > 0.05f && from != 0f && from != null) fall()
+                if (from != null && max(out, push) > 0.05f) {
+                    sulk = 1f
+                    shake()
+                }
                 from = null
                 if (grip != null && cap == Cap.ON) release()
+                grip = null
+            }
+        }
+    }
+
+    /** The cap is taken from wherever it is, and goes back on once it is near enough. */
+    private fun close(action: Int, finger: PointF) {
+        when (action) {
+            MotionEvent.ACTION_DOWN -> if (hypot(finger.x - capAt.x, finger.y - capAt.y) < 80) grip = PointF(finger.x, finger.y)
+            MotionEvent.ACTION_MOVE -> if (grip != null) {
+                cap = Cap.OFF
+                fall = 0f
+                away.set(finger.x - END - CAP / 2, finger.y - Y)
+            }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                if (grip != null && hypot(away.x, away.y) < 52) {
+                    cap = Cap.ON
+                    away.set(0f, 0f)
+                    lean = 0f
+                    play(Sound.CLICK, 1.4f)
+                    filled = FULL
+                }
                 grip = null
             }
         }
@@ -103,12 +150,14 @@ class Toothpaste : Level() {
         val pressed = if (start != null) at - start else 0f
         push = push.towards(if (cap == Cap.ON) pressed else 0f, 14f, seconds)
         moveCap(seconds)
-        out = if (cap == Cap.ON) 0f else if (start != null) out.towards(at - start, 26f, seconds) else (out - seconds * 1.8f).coerceAtLeast(0f)
+        sulk = (sulk - seconds * 0.7f).coerceAtLeast(0f)
+        out = if (filled == FULL) out else if (isEmpty) out - seconds / BACK_SECONDS else if (cap == Cap.ON) 0f else if (start != null) out.towards(at - start, 26f, seconds) else (out - seconds * 1.8f).coerceAtLeast(0f)
         // Now and then the bottom swells: that is where to press
         val nudges = start == null && scene.time % 4 > 3.4f
         for (slice in slices.indices) {
             val place = (slice + 0.5f) / SLICES
             val goal = when {
+                isEmpty -> 1 - 0.86f * out
                 start == null -> if (nudges && place < 0.2f) 1.35f else 1f
                 // Under the cap, the paste comes back behind the finger, and swells what is ahead
                 cap == Cap.ON -> if (abs(place - at) < 0.07f) 0.45f else 1 + 0.4f * push
@@ -118,12 +167,25 @@ class Toothpaste : Level() {
             }
             slices[slice] = slices[slice].towards(goal, 16f, seconds)
         }
+        if (isEmpty) {
+            // All goes back in
+            if (out <= 0.02f) fall()
+            filled = (out * FULL).toInt().coerceAtMost(FULL - 1)
+            return
+        }
+        if (isHard && start == 0f && out >= SQUEEZED) {
+            isEmpty = true
+            from = null
+            scene.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+            return
+        }
         filled = if (start == 0f && out >= SQUEEZED) FULL else (out * FULL).toInt().coerceAtMost(FULL - 1)
     }
 
     /** Once off, it falls beside the tube and stands there on its open side. */
     private fun moveCap(seconds: Float) {
         turn = turn.towards(if (isLoose || cap != Cap.ON) 1f else 0f, 10f, seconds)
+        if (isEmpty && grip != null) lean = lean.towards(0f, 12f, seconds)
         if (grip != null || cap == Cap.DOWN) {
             return
         }
@@ -160,6 +222,12 @@ class Toothpaste : Level() {
     private fun sliceX(slice: Int) = LEFT + (slice + 0.5f) / SLICES * LENGTH
 
     private fun Canvas.paint() {
+        crayon.run {
+            canvas = this@paint
+            bathroom(scene.reach)
+            brush(END + 78, scene.reach, Y + 12)
+            tooth(scene.reach - 24, Y - 46, out, sulk, if (filled == FULL) 1f else 0f)
+        }
         if (out > 0.02f) {
             val paste = Path().apply {
                 moveTo(END + 26, Y)
@@ -225,5 +293,8 @@ class Toothpaste : Level() {
         /** How long the cap is, and how far to pull it for it to come off. */
         const val CAP = 62f
         const val HOLDS = 30f
+
+        /** How long the paste takes to go back in, in the HARDCORE mode. */
+        const val BACK_SECONDS = 5f
     }
 }
