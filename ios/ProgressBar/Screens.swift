@@ -41,7 +41,10 @@ final class Menu: Screen {
         // Nothing to choose from until a first level is behind: every number would be dim
         keys[1].isEnabled = !game.progress.won.isEmpty || !game.progress.skipped.isEmpty
         row(isRunOpen ? [keys[0], key("Speedrun", "speedrun") { [game] in game.show(Speedrun(game)) }] + keys[1...] : keys, gap: 16, y: y + 24)
-        let card = cards(y: y + 122)
+        let workshop = card(symbol("hammer.fill", 24, paint.ink), text("w_make"), text("w_title") + " ›", paint.ink) { [game] in game.show(Workshop(game)) }.named("workshop")
+        workshop.layer.borderWidth = 1
+        workshop.layer.borderColor = paint.line.cgColor
+        let card = cards(y: y + 122, first: [workshop])
         bar.fill(for: 0.7, to: game.progress.share * 100)
         // Only once, not each time the menu comes back
         guard !Menu.hasRisen else { return }

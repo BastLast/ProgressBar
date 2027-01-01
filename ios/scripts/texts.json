@@ -351,5 +351,865 @@
     "ru": "Мяч под полосой и сетка под нулём",
     "tr": "Çubuğun altında bir top ve sıfırın altında bir file",
     "zh-Hans": "进度条下面有一个球，零的下面有一张网"
+  },
+  "w_title": {
+    "en": "Workshop",
+    "fr": "Atelier"
+  },
+  "w_make": {
+    "en": "Make your own levels",
+    "fr": "Fabriquez vos niveaux"
+  },
+  "w_mine": {
+    "en": "My levels",
+    "fr": "Mes niveaux"
+  },
+  "w_received": {
+    "en": "Received levels",
+    "fr": "Niveaux reçus"
+  },
+  "w_new": {
+    "en": "New level",
+    "fr": "Nouveau niveau"
+  },
+  "w_is_won": {
+    "en": "Won",
+    "fr": "Réussi"
+  },
+  "w_not_won": {
+    "en": "Not won yet",
+    "fr": "Pas encore réussi"
+  },
+  "w_add": {
+    "en": "Add",
+    "fr": "Ajouter"
+  },
+  "w_rules": {
+    "en": "Rules",
+    "fr": "Règles"
+  },
+  "w_level": {
+    "en": "Level",
+    "fr": "Niveau"
+  },
+  "w_undo": {
+    "en": "Undo",
+    "fr": "Annuler"
+  },
+  "w_try": {
+    "en": "Try",
+    "fr": "Essayer"
+  },
+  "w_new_rule": {
+    "en": "New rule",
+    "fr": "Nouvelle règle"
+  },
+  "w_select": {
+    "en": "Touch something to change it. Pull its corner to resize it.",
+    "fr": "Touchez un objet pour le modifier. Tirez son coin pour changer sa taille."
+  },
+  "w_start": {
+    "en": "Starts at",
+    "fr": "Départ"
+  },
+  "w_write": {
+    "en": "Write",
+    "fr": "Écrire"
+  },
+  "w_colour": {
+    "en": "Colour",
+    "fr": "Couleur"
+  },
+  "w_clue": {
+    "en": "Clue",
+    "fr": "Indice"
+  },
+  "w_loose": {
+    "en": "Can be dragged",
+    "fr": "Déplaçable"
+  },
+  "w_hidden": {
+    "en": "Hidden",
+    "fr": "Caché"
+  },
+  "w_twin": {
+    "en": "Duplicate",
+    "fr": "Dupliquer"
+  },
+  "w_delete": {
+    "en": "Delete",
+    "fr": "Supprimer"
+  },
+  "w_delete_level": {
+    "en": "Delete this level",
+    "fr": "Supprimer ce niveau"
+  },
+  "w_delete_sure": {
+    "en": "Delete this level for good?",
+    "fr": "Supprimer ce niveau pour de bon ?"
+  },
+  "w_no_win": {
+    "en": "Nothing wins this level yet: add a rule that ends with “Win the level”.",
+    "fr": "Rien ne fait gagner ce niveau : ajoutez une règle qui finit par « Gagner le niveau »."
+  },
+  "w_won": {
+    "en": "Won! Your level can be finished.",
+    "fr": "Gagné ! Votre niveau est faisable."
+  },
+  "w_other": {
+    "en": "Other…",
+    "fr": "Autre…"
+  },
+  "w_erase": {
+    "en": "Erase the last word",
+    "fr": "Effacer le dernier mot"
+  },
+  "w_full": {
+    "en": "No more room for words",
+    "fr": "Plus de place pour des mots"
+  },
+  "w_bar": {
+    "en": "Bar",
+    "fr": "Barre"
+  },
+  "w_number": {
+    "en": "Number",
+    "fr": "Nombre"
+  },
+  "w_words": {
+    "en": "Text",
+    "fr": "Texte"
+  },
+  "w_button": {
+    "en": "Button",
+    "fr": "Bouton"
+  },
+  "w_box": {
+    "en": "Rectangle",
+    "fr": "Rectangle"
+  },
+  "w_disc": {
+    "en": "Disc",
+    "fr": "Rond"
+  },
+  "w_sign": {
+    "en": "Symbol",
+    "fr": "Symbole"
+  },
+  "w_sign_which": {
+    "en": "Which one",
+    "fr": "Lequel"
+  },
+  "w_tint_fill": {
+    "en": "Colour of the level",
+    "fr": "Couleur du niveau"
+  },
+  "w_tint_ink": {
+    "en": "Strong",
+    "fr": "Vive"
+  },
+  "w_tint_mid": {
+    "en": "Soft",
+    "fr": "Douce"
+  },
+  "w_tint_line": {
+    "en": "Faint",
+    "fr": "Discrète"
+  },
+  "w_when": {
+    "en": "When",
+    "fr": "Quand"
+  },
+  "w_if": {
+    "en": "If",
+    "fr": "Si"
+  },
+  "w_if_not": {
+    "en": "If not",
+    "fr": "Sauf si"
+  },
+  "w_then": {
+    "en": "Then",
+    "fr": "Alors"
+  },
+  "w_and": {
+    "en": "And",
+    "fr": "Et"
+  },
+  "w_once": {
+    "en": "once",
+    "fr": "une fois"
+  },
+  "w_as_long": {
+    "en": "as long as it lasts",
+    "fr": "tant que ça dure"
+  },
+  "w_at_once": {
+    "en": "At once",
+    "fr": "Tout de suite"
+  },
+  "w_wait": {
+    "en": "After",
+    "fr": "Après"
+  },
+  "w_group_finger": {
+    "en": "Fingers",
+    "fr": "Doigts"
+  },
+  "w_group_hand": {
+    "en": "Moving the phone",
+    "fr": "Bouger le téléphone"
+  },
+  "w_group_phone": {
+    "en": "Buttons and settings",
+    "fr": "Boutons et réglages"
+  },
+  "w_group_time": {
+    "en": "Time",
+    "fr": "Temps"
+  },
+  "w_group_screen": {
+    "en": "On the screen",
+    "fr": "À l’écran"
+  },
+  "w_when_press": {
+    "en": "the finger presses",
+    "fr": "on appuie sur"
+  },
+  "w_when_release": {
+    "en": "the finger lets go of",
+    "fr": "on lâche"
+  },
+  "w_when_held": {
+    "en": "the finger holds",
+    "fr": "on garde le doigt sur"
+  },
+  "w_when_tap": {
+    "en": "the screen is touched",
+    "fr": "on touche l’écran"
+  },
+  "w_when_swipeLeft": {
+    "en": "swiped to the left",
+    "fr": "on glisse à gauche"
+  },
+  "w_when_swipeRight": {
+    "en": "swiped to the right",
+    "fr": "on glisse à droite"
+  },
+  "w_when_shake": {
+    "en": "the phone is shaken",
+    "fr": "on secoue le téléphone"
+  },
+  "w_when_knock": {
+    "en": "someone knocks on the phone",
+    "fr": "on toque sur le téléphone"
+  },
+  "w_when_drop": {
+    "en": "the phone is lowered at once",
+    "fr": "on baisse le téléphone d’un coup"
+  },
+  "w_when_turnLeft": {
+    "en": "turned flat to the left (1/8)",
+    "fr": "on le tourne à plat à gauche (1/8)"
+  },
+  "w_when_turnRight": {
+    "en": "turned flat to the right (1/8)",
+    "fr": "on le tourne à plat à droite (1/8)"
+  },
+  "w_when_tiltLeft": {
+    "en": "tilted to the left",
+    "fr": "il penche à gauche"
+  },
+  "w_when_tiltRight": {
+    "en": "tilted to the right",
+    "fr": "il penche à droite"
+  },
+  "w_when_flat": {
+    "en": "lying flat",
+    "fr": "il est à plat"
+  },
+  "w_when_faceDown": {
+    "en": "lying on its face",
+    "fr": "il est face contre table"
+  },
+  "w_when_upright": {
+    "en": "held upright",
+    "fr": "il est bien redressé"
+  },
+  "w_when_onEnd": {
+    "en": "standing on its end",
+    "fr": "il est debout sur un côté"
+  },
+  "w_when_upsideDown": {
+    "en": "upside down",
+    "fr": "il est tête en bas"
+  },
+  "w_when_north": {
+    "en": "pointing north",
+    "fr": "il vise le nord"
+  },
+  "w_when_volumeUp": {
+    "en": "volume up is pressed",
+    "fr": "on appuie sur volume +"
+  },
+  "w_when_volumeDown": {
+    "en": "volume down is pressed",
+    "fr": "on appuie sur volume −"
+  },
+  "w_when_plugged": {
+    "en": "the charger is plugged in",
+    "fr": "le chargeur est branché"
+  },
+  "w_when_near": {
+    "en": "a hand covers the top of the phone",
+    "fr": "une main couvre le haut du téléphone"
+  },
+  "w_when_bright": {
+    "en": "the screen is very bright",
+    "fr": "l’écran est très lumineux"
+  },
+  "w_when_dim": {
+    "en": "the screen is very dim",
+    "fr": "l’écran est très sombre"
+  },
+  "w_when_dark": {
+    "en": "dark mode is on",
+    "fr": "le mode sombre est activé"
+  },
+  "w_when_comeBack": {
+    "en": "the player leaves and comes back",
+    "fr": "on quitte le jeu et on revient"
+  },
+  "w_when_airplane": {
+    "en": "airplane mode is on",
+    "fr": "le mode avion est activé"
+  },
+  "w_when_lamp": {
+    "en": "the torch is on",
+    "fr": "la lampe est allumée"
+  },
+  "w_when_night": {
+    "en": "it is dark around",
+    "fr": "il fait noir autour"
+  },
+  "w_when_start": {
+    "en": "the level opens",
+    "fr": "le niveau commence"
+  },
+  "w_when_every": {
+    "en": "every",
+    "fr": "toutes les"
+  },
+  "w_when_after": {
+    "en": "since the start, it has been",
+    "fr": "depuis le début, il s’est passé"
+  },
+  "w_when_still": {
+    "en": "nobody touches anything for",
+    "fr": "on ne touche à rien pendant"
+  },
+  "w_when_atLeast": {
+    "en": "reaches",
+    "fr": "atteint"
+  },
+  "w_when_atMost": {
+    "en": "is down to",
+    "fr": "descend à"
+  },
+  "w_when_touching": {
+    "en": "touches",
+    "fr": "touche"
+  },
+  "w_when_visible": {
+    "en": "can be seen",
+    "fr": "est visible"
+  },
+  "w_do_add": {
+    "en": "Add to",
+    "fr": "Ajouter à"
+  },
+  "w_do_take": {
+    "en": "Take from",
+    "fr": "Enlever à"
+  },
+  "w_do_set": {
+    "en": "Set",
+    "fr": "Régler"
+  },
+  "w_do_left": {
+    "en": "Move left",
+    "fr": "Aller à gauche"
+  },
+  "w_do_right": {
+    "en": "Move right",
+    "fr": "Aller à droite"
+  },
+  "w_do_up": {
+    "en": "Move up",
+    "fr": "Monter"
+  },
+  "w_do_down": {
+    "en": "Move down",
+    "fr": "Descendre"
+  },
+  "w_do_goTo": {
+    "en": "Send onto",
+    "fr": "Envoyer sur"
+  },
+  "w_do_jump": {
+    "en": "Jump anywhere",
+    "fr": "Sauter n’importe où"
+  },
+  "w_do_show": {
+    "en": "Show",
+    "fr": "Montrer"
+  },
+  "w_do_hide": {
+    "en": "Hide",
+    "fr": "Cacher"
+  },
+  "w_do_write": {
+    "en": "Write on",
+    "fr": "Écrire sur"
+  },
+  "w_do_paint": {
+    "en": "Paint",
+    "fr": "Colorer"
+  },
+  "w_do_fail": {
+    "en": "Shake everything",
+    "fr": "Tout secouer"
+  },
+  "w_do_sound": {
+    "en": "Play a sound",
+    "fr": "Jouer un son"
+  },
+  "w_do_buzz": {
+    "en": "Vibrate",
+    "fr": "Vibrer"
+  },
+  "w_do_reset": {
+    "en": "Start over",
+    "fr": "Tout recommencer"
+  },
+  "w_do_win": {
+    "en": "Win the level",
+    "fr": "Gagner le niveau"
+  },
+  "w_not_all": {
+    "en": "Not on every phone",
+    "fr": "Pas sur tous les téléphones"
+  },
+  "w_only_android": {
+    "en": "Only works on Android",
+    "fr": "Ne marche que sur Android"
+  },
+  "w_rare_near": {
+    "en": "Tablets and some phones cannot feel a hand: whoever gets this level might not be able to win it.",
+    "fr": "Les tablettes et certains téléphones ne sentent pas la main : tout le monde ne pourra pas gagner ce niveau."
+  },
+  "w_rare_north": {
+    "en": "Some phones and tablets have no compass: whoever gets this level might not be able to win it.",
+    "fr": "Certains téléphones et tablettes n’ont pas de boussole : tout le monde ne pourra pas gagner ce niveau."
+  },
+  "w_lacks": {
+    "en": "This device lacks what this level needs",
+    "fr": "Il manque à cet appareil ce que demande ce niveau"
+  },
+  "w_play_anyway": {
+    "en": "Play anyway",
+    "fr": "Jouer quand même"
+  },
+  "w_words_doing": {
+    "en": "Actions",
+    "fr": "Actions"
+  },
+  "w_words_things": {
+    "en": "Things",
+    "fr": "Choses"
+  },
+  "w_words_where": {
+    "en": "Where",
+    "fr": "Où"
+  },
+  "w_words_how": {
+    "en": "How",
+    "fr": "Comment"
+  },
+  "w_words_links": {
+    "en": "Little words",
+    "fr": "Petits mots"
+  },
+  "w_words_talking": {
+    "en": "Talking",
+    "fr": "Parler"
+  },
+  "w_words_signs": {
+    "en": "Signs and numbers",
+    "fr": "Signes et chiffres"
+  },
+  "word_press": {
+    "en": "press",
+    "fr": "appuyer"
+  },
+  "word_hold": {
+    "en": "hold",
+    "fr": "maintenir"
+  },
+  "word_release": {
+    "en": "let go",
+    "fr": "lâcher"
+  },
+  "word_wait": {
+    "en": "wait",
+    "fr": "attendre"
+  },
+  "word_shake": {
+    "en": "shake",
+    "fr": "secouer"
+  },
+  "word_tilt": {
+    "en": "tilt",
+    "fr": "pencher"
+  },
+  "word_turn": {
+    "en": "turn",
+    "fr": "tourner"
+  },
+  "word_flip": {
+    "en": "flip",
+    "fr": "retourner"
+  },
+  "word_knock": {
+    "en": "knock",
+    "fr": "toquer"
+  },
+  "word_swipe": {
+    "en": "swipe",
+    "fr": "glisser"
+  },
+  "word_drag": {
+    "en": "drag",
+    "fr": "déplacer"
+  },
+  "word_lift": {
+    "en": "lift",
+    "fr": "soulever"
+  },
+  "word_plug": {
+    "en": "plug in",
+    "fr": "brancher"
+  },
+  "word_hide": {
+    "en": "hide",
+    "fr": "cacher"
+  },
+  "word_look": {
+    "en": "look",
+    "fr": "regarder"
+  },
+  "word_listen": {
+    "en": "listen",
+    "fr": "écouter"
+  },
+  "word_count": {
+    "en": "count",
+    "fr": "compter"
+  },
+  "word_sleep": {
+    "en": "sleep",
+    "fr": "dormir"
+  },
+  "word_finger": {
+    "en": "finger",
+    "fr": "doigt"
+  },
+  "word_phone": {
+    "en": "phone",
+    "fr": "téléphone"
+  },
+  "word_screen": {
+    "en": "screen",
+    "fr": "écran"
+  },
+  "word_bar": {
+    "en": "bar",
+    "fr": "barre"
+  },
+  "word_button": {
+    "en": "button",
+    "fr": "bouton"
+  },
+  "word_number": {
+    "en": "number",
+    "fr": "nombre"
+  },
+  "word_light": {
+    "en": "light",
+    "fr": "lumière"
+  },
+  "word_sound": {
+    "en": "sound",
+    "fr": "son"
+  },
+  "word_charger": {
+    "en": "charger",
+    "fr": "chargeur"
+  },
+  "word_table": {
+    "en": "table",
+    "fr": "table"
+  },
+  "word_sky": {
+    "en": "sky",
+    "fr": "ciel"
+  },
+  "word_door": {
+    "en": "door",
+    "fr": "porte"
+  },
+  "word_cat": {
+    "en": "cat",
+    "fr": "chat"
+  },
+  "word_banana": {
+    "en": "banana",
+    "fr": "banane"
+  },
+  "word_nothing": {
+    "en": "nothing",
+    "fr": "rien"
+  },
+  "word_everything": {
+    "en": "everything",
+    "fr": "tout"
+  },
+  "word_left": {
+    "en": "left",
+    "fr": "gauche"
+  },
+  "word_right": {
+    "en": "right",
+    "fr": "droite"
+  },
+  "word_up": {
+    "en": "up",
+    "fr": "haut"
+  },
+  "word_down": {
+    "en": "down",
+    "fr": "bas"
+  },
+  "word_here": {
+    "en": "here",
+    "fr": "ici"
+  },
+  "word_elsewhere": {
+    "en": "elsewhere",
+    "fr": "ailleurs"
+  },
+  "word_behind": {
+    "en": "behind",
+    "fr": "derrière"
+  },
+  "word_inside": {
+    "en": "inside",
+    "fr": "dedans"
+  },
+  "word_north": {
+    "en": "north",
+    "fr": "nord"
+  },
+  "word_fast": {
+    "en": "fast",
+    "fr": "vite"
+  },
+  "word_slow": {
+    "en": "slowly",
+    "fr": "lentement"
+  },
+  "word_long": {
+    "en": "long",
+    "fr": "long"
+  },
+  "word_short": {
+    "en": "short",
+    "fr": "court"
+  },
+  "word_big": {
+    "en": "big",
+    "fr": "grand"
+  },
+  "word_small": {
+    "en": "small",
+    "fr": "petit"
+  },
+  "word_hot": {
+    "en": "hot",
+    "fr": "chaud"
+  },
+  "word_cold": {
+    "en": "cold",
+    "fr": "froid"
+  },
+  "word_dark": {
+    "en": "dark",
+    "fr": "sombre"
+  },
+  "word_bright": {
+    "en": "bright",
+    "fr": "clair"
+  },
+  "word_empty": {
+    "en": "empty",
+    "fr": "vide"
+  },
+  "word_full": {
+    "en": "full",
+    "fr": "plein"
+  },
+  "word_first": {
+    "en": "first",
+    "fr": "premier"
+  },
+  "word_last": {
+    "en": "last",
+    "fr": "dernier"
+  },
+  "word_together": {
+    "en": "together",
+    "fr": "ensemble"
+  },
+  "word_alone": {
+    "en": "alone",
+    "fr": "seul"
+  },
+  "word_not": {
+    "en": "not",
+    "fr": "pas"
+  },
+  "word_more": {
+    "en": "more",
+    "fr": "plus"
+  },
+  "word_less": {
+    "en": "less",
+    "fr": "moins"
+  },
+  "word_and": {
+    "en": "and",
+    "fr": "et"
+  },
+  "word_or": {
+    "en": "or",
+    "fr": "ou"
+  },
+  "word_then": {
+    "en": "then",
+    "fr": "puis"
+  },
+  "word_before": {
+    "en": "before",
+    "fr": "avant"
+  },
+  "word_after": {
+    "en": "after",
+    "fr": "après"
+  },
+  "word_with": {
+    "en": "with",
+    "fr": "avec"
+  },
+  "word_without": {
+    "en": "without",
+    "fr": "sans"
+  },
+  "word_too": {
+    "en": "too much",
+    "fr": "trop"
+  },
+  "word_never": {
+    "en": "never",
+    "fr": "jamais"
+  },
+  "word_always": {
+    "en": "always",
+    "fr": "toujours"
+  },
+  "word_now": {
+    "en": "now",
+    "fr": "maintenant"
+  },
+  "word_again": {
+    "en": "again",
+    "fr": "encore"
+  },
+  "word_hello": {
+    "en": "hello",
+    "fr": "bonjour"
+  },
+  "word_ok": {
+    "en": "OK",
+    "fr": "OK"
+  },
+  "word_yes": {
+    "en": "yes",
+    "fr": "oui"
+  },
+  "word_no": {
+    "en": "no",
+    "fr": "non"
+  },
+  "word_thanks": {
+    "en": "thanks",
+    "fr": "merci"
+  },
+  "word_sorry": {
+    "en": "sorry",
+    "fr": "pardon"
+  },
+  "word_bravo": {
+    "en": "well done",
+    "fr": "bravo"
+  },
+  "word_almost": {
+    "en": "almost",
+    "fr": "presque"
+  },
+  "word_lost": {
+    "en": "lost",
+    "fr": "perdu"
+  },
+  "word_patience": {
+    "en": "patience",
+    "fr": "patience"
+  },
+  "word_easy": {
+    "en": "easy",
+    "fr": "facile"
+  },
+  "word_hard": {
+    "en": "hard",
+    "fr": "difficile"
+  },
+  "word_secret": {
+    "en": "secret",
+    "fr": "secret"
+  },
+  "word_trap": {
+    "en": "trap",
+    "fr": "piège"
+  },
+  "word_lie": {
+    "en": "lie",
+    "fr": "mensonge"
+  },
+  "word_truth": {
+    "en": "truth",
+    "fr": "vérité"
+  },
+  "word_maybe": {
+    "en": "maybe",
+    "fr": "peut-être"
   }
 }

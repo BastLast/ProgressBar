@@ -51,6 +51,11 @@ enum Debug {
         case "settings": return Settings(game)
         case "end": return TheEnd(game)
         case "speedrun": return Speedrun(game)
+        case "workshop": return Workshop(game)
+        case "editor", "rules":
+            let draft = Draft(Shelf.Item(recipe: Samples.all[0]), on: Shelf(FileManager.default.temporaryDirectory.appendingPathComponent("debug.json")))
+            draft.selected = 1
+            return name == "editor" ? Editor(game, draft) : RulesPage(game, draft)
         default: return Menu(game)
         }
     }
@@ -69,7 +74,7 @@ enum Debug {
         let only = Set((options.string(forKey: "only") ?? "").split(separator: ",").compactMap { Int($0) })
         var scenes: [(String, () -> Void)] = []
         for look in looks {
-            for name in ["menu", "levels", "about", "settings", "end", "speedrun"] where only.isEmpty {
+            for name in ["menu", "levels", "about", "settings", "end", "speedrun", "workshop", "editor", "rules"] where only.isEmpty {
                 scenes.append(("\(look.rawValue)-\(name)", { game.progress.look = look; game.show(screen(name, game)) }))
             }
             for (index, id) in Levels.order.enumerated() where only.isEmpty || only.contains(id) {

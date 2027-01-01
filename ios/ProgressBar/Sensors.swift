@@ -102,6 +102,45 @@ class Sensors {
     }
 }
 
+/// A knock comes out of the blue on a phone held still, is over at once, and pushes the phone away from the finger,
+/// through its screen. A hand that moves does none of the three, and does not count.
+struct KnockEar {
+    private struct Blow {
+        let start: Double
+        var end: Double
+        let wasCalm: Bool
+        /// At its strongest, and how much of it went through the screen.
+        var strength = 0.0, push = 0.0
+    }
+
+    private var blow: Blow?
+    /// The last time the phone was not still.
+    private var stirred = 0.0
+    private var smooth = SIMD3<Double>(0, 0.5, 0.87)
+
+    /// When the knock that has just ended began. Deaf, it still follows the hand.
+    mutating func hear(_ motion: Motion, _ dt: Double, at time: Double, isDeaf: Bool) -> Double? {
+        let jolt = motion.force - smooth, strength = length(jolt), isLoud = strength > 0.18
+        // What is still follows the hand, but hardly the jolts
+        smooth += jolt * min(1, dt * (isLoud ? 1.5 : 12))
+        let calm = time - stirred
+        if strength > 0.13 { stirred = time }
+        guard !isDeaf else { blow = nil; return nil }
+        if isLoud {
+            if blow == nil { blow = Blow(start: time, end: time, wasCalm: calm > 0.06) }
+            blow?.end = time
+            if strength > blow!.strength { blow?.strength = strength; blow?.push = abs(jolt.z) }
+        } else if let one = blow, time - stirred > 0.05 {
+            blow = nil
+            if one.wasCalm && one.end - one.start < 0.1 && one.push > one.strength * 0.5 { return one.start }
+        } else if let one = blow, time - one.start > 0.3 {
+            // Still trembling: it was the hand
+            blow = nil
+        }
+        return nil
+    }
+}
+
 /// How far the device stands up, from 0 to 1: on one of its ends for a game that lies on its side, as iPhones do.
 /// An iPad may be held upright from the start: it stands once raised, or once turned if it already did.
 struct Standing {

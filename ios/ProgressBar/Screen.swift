@@ -44,6 +44,14 @@ class Screen: UIView {
     /// Called once in place.
     func opened() {}
     func closed() {}
+    /// Every touch, wherever it falls.
+    func felt(_ touches: Set<UITouch>) {}
+    func woke(after nap: TimeInterval) {}
+    func slept() {}
+    /// Whether it is played with the way the phone is held.
+    var usesMotion: Bool { false }
+    /// The edges of the screen it is played with, where the system must wait.
+    var edges: UIRectEdge { [] }
 
     @discardableResult
     func add<V: UIView>(_ view: V, _ x: CGFloat, _ y: CGFloat) -> V {
@@ -90,7 +98,7 @@ class Screen: UIView {
     }
 
     /// The two cards of the menu and of the end screen, side by side.
-    func cards(y: CGFloat) -> UIView { row([achievements(), crownicles()], gap: 16, y: y) }
+    func cards(y: CGFloat, first: [UIView] = []) -> UIView { row(first + [achievements(), crownicles()], gap: 16, y: y) }
 
     /// Painted as the keys are, not to be missed: it turns Game Center on if need be, then shows the list.
     private func achievements() -> UIView {
@@ -135,7 +143,7 @@ class Screen: UIView {
         return card.named("crownicles")
     }
 
-    private func card(_ image: UIView, _ above: String, _ below: String, _ color: UIColor, _ action: @escaping () -> Void) -> UIView {
+    func card(_ image: UIView, _ above: String, _ below: String, _ color: UIColor, _ action: @escaping () -> Void) -> UIView {
         let card = Card(), top = Text(above, Fonts.medium(12), color).fit(), bottom = Text(below, Fonts.heavy(15), color).fit()
         let width = max(top.bounds.width, bottom.bounds.width)
         [image, top, bottom].forEach(card.addSubview)
@@ -351,7 +359,7 @@ final class Game: UIViewController {
 
     override var prefersStatusBarHidden: Bool { true }
     override var prefersHomeIndicatorAutoHidden: Bool { true }
-    override var preferredScreenEdgesDeferringSystemGestures: UIRectEdge { (screen as? Level)?.edges ?? [] }
+    override var preferredScreenEdgesDeferringSystemGestures: UIRectEdge { screen?.edges ?? [] }
 
     /// Since the screen changed, or the game was found again. Asked to keep to one side too soon, an iPhone stays
     /// upright around a game that lies on its side, with its bar and its keyboard on the wrong edge.
@@ -363,7 +371,7 @@ final class Game: UIViewController {
     private func settle(_ dt: Double) { if settled <= Game.settling { settled += dt } }
 
     /// Whether the screen must not turn with the phone: only where turning it is the level.
-    private var keepsItsSide: Bool { (screen as? Level)?.usesMotion == true && settled > Game.settling }
+    private var keepsItsSide: Bool { screen?.usesMotion == true && settled > Game.settling }
 
     /// An iPad, or an iPhone unfolded: its large screen turns any way too, whatever the sides asked for.
     private var turnsAnyWay: Bool {
@@ -399,22 +407,22 @@ final class Game: UIViewController {
         settled = 0
         leftAt = Date()
         run.save()
-        (screen as? Level)?.slept()
+        screen?.slept()
     }
 
     @objc private func woke() {
         settled = 0
         last = 0
-        if let leftAt { (screen as? Level)?.woke(after: Date().timeIntervalSince(leftAt)) }
+        if let leftAt { screen?.woke(after: Date().timeIntervalSince(leftAt)) }
         leftAt = nil
     }
 }
 
-/// Tells the level of every touch, wherever it falls.
+/// Tells the screen of every touch, wherever it falls.
 final class GameWindow: UIWindow {
     override func sendEvent(_ event: UIEvent) {
-        if event.type == .touches, let level = (rootViewController as? Game)?.screen as? ProgressBar.Level, let touches = event.allTouches {
-            level.felt(touches)
+        if event.type == .touches, let screen = (rootViewController as? Game)?.screen, let touches = event.allTouches {
+            screen.felt(touches)
         }
         super.sendEvent(event)
     }

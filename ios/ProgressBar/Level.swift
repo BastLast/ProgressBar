@@ -61,13 +61,7 @@ class Level: Screen {
     /// Any finger landing anywhere on the screen, even on a key.
     func touched(_ p: CGPoint) {}
     func moved(_ motion: Motion, _ dt: Double) {}
-    func woke(after nap: TimeInterval) {}
-    func slept() {}
-    /// Whether it is played with the way the phone is held.
-    var usesMotion: Bool { false }
     var usesCompass: Bool { false }
-    /// The edges of the screen it is played with, where the system must wait.
-    var edges: UIRectEdge { [] }
     /// How loud a noise may be, from 0 to 1: none that would tell the solution, nor spoil what the phone is feeling.
     func loudness(of sound: Sounds.Name) -> Float { 1 }
     /// Which text tells the clue of this rank, from 1.
@@ -302,7 +296,7 @@ class Level: Screen {
 
     private var finger: UITouch?
 
-    func felt(_ touches: Set<UITouch>) {
+    override func felt(_ touches: Set<UITouch>) {
         still = 0
         calm = 0
         guard !isWon, question == nil else { return }

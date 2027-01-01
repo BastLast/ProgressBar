@@ -1,0 +1,79 @@
+import UIKit
+
+/// A small key of the workshop, which opens a menu of the system or does something at once.
+final class Chip: UIButton {
+    static let high: CGFloat = 40
+
+    init(_ title: String, _ paint: Paint, sign: String? = nil, isStrong: Bool = false, widest: CGFloat = 240, menu: UIMenu? = nil, _ action: (() -> Void)? = nil) {
+        super.init(frame: .zero)
+        let colour = isStrong ? paint.onFill : paint.ink
+        backgroundColor = isStrong ? paint.fill : paint.track
+        layer.cornerRadius = 12
+        setTitle(sign == nil || title.isEmpty ? title : "  " + title, for: .normal)
+        setTitleColor(colour, for: .normal)
+        titleLabel?.font = Fonts.heavy(14)
+        titleLabel?.lineBreakMode = .byTruncatingTail
+        var width = ceil((title as NSString).size(withAttributes: [.font: Fonts.heavy(14)]).width) + 24
+        if let sign {
+            setImage(UIImage(systemName: sign, withConfiguration: UIImage.SymbolConfiguration(pointSize: 14, weight: .bold)), for: .normal)
+            tintColor = colour
+            width += title.isEmpty ? 20 : 26
+        }
+        sized(min(widest, max(44, width)), Chip.high)
+        if let menu { self.menu = menu; showsMenuAsPrimaryAction = true }
+        if let action { addAction(UIAction { _ in action() }, for: .touchUpInside) }
+        addTarget(Sounds.shared, action: #selector(Sounds.touched), for: .touchDown)
+    }
+
+    required init?(coder: NSCoder) { nil }
+
+    override var isHighlighted: Bool { didSet { alpha = isHighlighted ? 0.6 : isEnabled ? 1 : 0.3 } }
+    override var isEnabled: Bool { didSet { alpha = isEnabled ? 1 : 0.3 } }
+}
+
+/// The menus of the workshop.
+enum Choose {
+    static func item(_ title: String, sign: String? = nil, subtitle: String? = nil, isOn: Bool = false, isOff: Bool = false, isBad: Bool = false, _ action: @escaping () -> Void) -> UIAction {
+        var attributes: UIMenuElement.Attributes = []
+        if isOff { attributes.insert(.disabled) }
+        if isBad { attributes.insert(.destructive) }
+        return UIAction(title: title, subtitle: subtitle, image: sign.flatMap { UIImage(systemName: $0) }, attributes: attributes, state: isOn ? .on : .off) { _ in action() }
+    }
+
+    /// Kept apart from the others by a line.
+    static func apart(_ items: [UIMenuElement]) -> UIMenu { UIMenu(options: .displayInline, children: items) }
+
+    /// A few amounts, or another one typed in.
+    static func amount(_ now: Int, _ some: [Int], unit: String = "", tenths: Bool = false, on game: Game, _ done: @escaping (Int) -> Void) -> UIMenu {
+        let items = some.map { one in item(write(one, unit, tenths), isOn: one == now) { done(one) } }
+        return UIMenu(children: items + [apart([item(text("w_other"), sign: "keyboard") { type(now, tenths, on: game, done) }])])
+    }
+
+    static func write(_ amount: Int, _ unit: String = "", _ tenths: Bool = false) -> String {
+        guard tenths else { return "\(amount)\(unit)" }
+        return (amount % 10 == 0 ? "\(amount / 10)" : String(format: "%.1f", locale: .current, Double(amount) / 10)) + unit
+    }
+
+    private static func type(_ now: Int, _ tenths: Bool, on game: Game, _ done: @escaping (Int) -> Void) {
+        let alert = UIAlertController(title: text("w_other"), message: nil, preferredStyle: .alert)
+        alert.addTextField { $0.keyboardType = tenths ? .decimalPad : .numbersAndPunctuation; $0.text = write(now, "", tenths) }
+        alert.addAction(UIAlertAction(title: text("back"), style: .cancel))
+        alert.addAction(UIAlertAction(title: "OK", style: .default) { [weak alert] _ in
+            guard let typed = alert?.textFields?.first?.text?.replacingOccurrences(of: ",", with: "."), let value = Double(typed), abs(value) < 10_000 else { return }
+            done(Int((value * (tenths ? 10 : 1)).rounded()))
+        })
+        game.present(alert, animated: true)
+    }
+
+    /// Adds words one after the other to those already there.
+    static func words(_ now: String, _ done: @escaping (String) -> Void) -> UIMenu {
+        let keys = Words.split(now), isFull = keys.count >= Words.most
+        let groups = Words.groups.map { group in
+            UIMenu(title: text("w_words_\(group.name)"), children: group.keys.map { key in
+                item(Words.one(key), isOff: isFull) { done((keys + [key]).joined(separator: " ")) }
+            })
+        }
+        let back = item(text("w_erase"), sign: "delete.left", isOff: keys.isEmpty) { done(keys.dropLast().joined(separator: " ")) }
+        return UIMenu(title: isFull ? text("w_full") : "", children: [apart([back])] + groups)
+    }
+}

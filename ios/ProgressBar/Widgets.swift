@@ -152,6 +152,8 @@ final class Bar: UIView {
         lay()
     }
 
+    func dye(_ color: UIColor) { inner.backgroundColor = color }
+
     /// From 0 to 100. Small steps are drawn at once, as they are already a movement.
     func set(_ new: Double, animated: Bool = true) {
         let far = abs(new - value) > 2.5
