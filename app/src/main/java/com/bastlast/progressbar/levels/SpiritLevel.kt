@@ -7,12 +7,14 @@ import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.os.Bundle
 import android.view.MotionEvent
+import androidx.annotation.VisibleForTesting
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.withClip
 import androidx.core.graphics.withRotation
 import androidx.core.graphics.withTranslation
 import com.bastlast.progressbar.R
 import kotlin.math.atan2
+import kotlin.math.cos
 import kotlin.math.exp
 import kotlin.math.hypot
 import kotlin.math.min
@@ -21,6 +23,8 @@ import kotlin.math.sin
 /**
  * Keep the phone perfectly flat: the bubble of a spirit level has to stay in its ring. It goes every way the phone
  * leans, and the bar fills whenever it is seen inside, never otherwise. The two small vials tell one way each.
+ *
+ * HARDCORE: the ring does not stay in the middle either: it wanders, and the phone has to lean along.
  */
 class SpiritLevel : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private val scene: Scene by lazy { Scene(this, R.string.scene28, behind = true, step = ::step, draw = { paint() }, touch = ::touch) }
@@ -38,6 +42,16 @@ class SpiritLevel : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private var ripple = 1f
     private val ripplesFrom = PointF()
 
+    /** How far the phone has to lean for the bubble to be in the ring: not at all, but in the hard version. */
+    @VisibleForTesting
+    internal fun aim(): PointF {
+        if (!isHard) return PointF()
+        val far = WANDERS * (scene.time / 2).coerceAtMost(1f)
+        return PointF(cos(scene.time * 0.5f) * far, sin(scene.time * 0.8f) * far)
+    }
+
+    override val fuse = 40
+
     private val middle get() = (scene.edges.bottom - 14 + 18) / 2
     private val round = Path()
 
@@ -45,7 +59,7 @@ class SpiritLevel : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         super.onCreate(savedInstanceState)
         scene
         every(50) {
-            filled += if (flat) 2 else -5
+            filled += if (flat) hard(2, 1) else hard(-5, -1)
             // Won: a last wave
             if (filled == FULL) ripple(0f, 0f)
         }
@@ -57,14 +71,22 @@ class SpiritLevel : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         top += (toTop / GRAVITY - top) * SMOOTHING
         val lean = hypot(right, top)
         val wasFlat = flat
-        flat = event.values[2] > 0 && lean < FLAT
+        val aim = aim()
+        flat = event.values[2] > 0 && hypot(right - aim.x, top - aim.y) < FLAT
         if (flat && !wasFlat) ripple(0f, 0f)
 
         // A bubble goes up, as far as its glass lets it
-        val away = (if (lean < FLAT) lean / FLAT * EDGE else EDGE + (lean - FLAT) * FAR).coerceAtMost(GLASS - BUBBLE - 3)
-        val far = if (lean > 0) away / lean else 0f
-        speed.set(right * far - bubble.x, -top * far - bubble.y)
+        val to = place(right, top)
+        speed.set(to.x - bubble.x, to.y - bubble.y)
         bubble.offset(speed.x, speed.y)
+    }
+
+    /** Where a slope sends the bubble. In the hard version, where the ring is never flat, all its glass goes by the same scale. */
+    private fun place(right: Float, top: Float): PointF {
+        val lean = hypot(right, top)
+        val away = (if (isHard) lean * GLASS / 0.2f else if (lean < FLAT) lean / FLAT * EDGE else EDGE + (lean - FLAT) * FAR).coerceAtMost(GLASS - BUBBLE - 3)
+        val far = if (lean > 0) away / lean else 0f
+        return PointF(right * far, -top * far)
     }
 
     private fun touch(action: Int, finger: PointF) {
@@ -146,7 +168,8 @@ class SpiritLevel : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
             bubble()
         }
         // The ring it has to stay in, and the cross of the workshop
-        drawCircle(0f, 0f, RING + calm * 1.5f * sin(scene.time * 9), scene.line(if (calm > 0.5f) scene.ink else scene.ink.faded(0.75f), 3f + calm * 1.5f))
+        val ring = aim().let { place(it.x, it.y) }
+        drawCircle(ring.x, ring.y, RING + calm * 1.5f * sin(scene.time * 9), scene.line(if (calm > 0.5f) scene.ink else scene.ink.faded(0.75f), 3f + calm * 1.5f))
         for (side in 0 until 4) withRotation(side * 90f) { drawLine(0f, -RING - 9, 0f, -GLASS + 6, scene.line(scene.ink.faded(0.3f), 2f)) }
         drawArc(-GLASS + 8, -GLASS + 8, GLASS - 8, GLASS - 8, 200f, 48f, false, scene.line(scene.ink.faded(0.45f), 5f))
         drawArc(-GLASS + 8, -GLASS + 8, GLASS - 8, GLASS - 8, 257f, 7f, false, scene.line(scene.ink.faded(0.45f), 5f))
@@ -169,6 +192,9 @@ class SpiritLevel : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         /** In g: some three degrees, which bring the bubble to the edge of its ring. Beyond, it goes away faster. */
         const val FLAT = 0.05f
         const val EDGE = 8f
+
+        /** How far the ring goes, in g: some five degrees. */
+        const val WANDERS = 0.085f
         const val FAR = 600f
 
         const val GLASS = 80f

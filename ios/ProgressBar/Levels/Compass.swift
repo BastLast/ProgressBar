@@ -2,10 +2,15 @@ import UIKit
 
 /// Point the top of the screen to the north, or to the south for who already faces north: the letter that is painted has
 /// to come under the mark. The compass lies on a map whose scale is the bar, and the way on it is walked as the bar fills.
+///
+/// HARDCORE: three courses, one after the other, that no letter tells: each is painted on the card of the compass.
 final class Compass: Level {
     private static let closeEnough = 12.0, longEnough = 0.8
     private static let edge: CGFloat = 98, dial: CGFloat = 80
-    private var target: Double?
+    private(set) var target: Double?
+    /// How many courses are behind, in the hard version, out of three; and what tells the next one.
+    private var legs = 0, flag: UIView?, dots: [UIView] = []
+    override var fuse: Double { 45 }
     private var held = 0.0
     private var heading: Double?
     override var usesMotion: Bool { true }
@@ -104,6 +109,15 @@ final class Compass: Level {
             ends.append((letter, end.facet(paint.fill, (-8.5, 0), (0, -Compass.dial + 36), (8.5, 0))))
             end.transform = CGAffineTransform(rotationAngle: CGFloat(index) * .pi)
         }
+        if isHard {
+            // A flag at the edge of the card, and as many dots as courses are left
+            let flag = rose.group(), edge = -Compass.dial
+            flag.piece(stroke: paint.ground, width: 6) { $0.chain([(-13, edge + 27), (0, edge + 3), (13, edge + 27)], closed: true) }
+            flag.facet(paint.fill, (-13, edge + 27), (0, edge + 3), (13, edge + 27))
+            dots = (0..<3).map { flag.disc(0, edge + 35 + CGFloat($0) * 9, 3, paint.fill) }
+            flag.isHidden = true
+            self.flag = flag
+        }
         rose.disc(0, 0, 6.5, paint.ground)
         rose.disc(0, 0, 3, paint.ink)
     }
@@ -120,7 +134,7 @@ final class Compass: Level {
 
     private func aim(atTheSouth isSouth: Bool) {
         for (index, end) in ends.enumerated() {
-            let isWanted = (index == 1) == isSouth
+            let isWanted = (index == 1) == isSouth && !isHard
             end.letter.textColor = isWanted ? paint.fill : scene.shade(0.55)
             end.letter.transform = isWanted ? .identity : CGAffineTransform(scaleX: 0.6, y: 0.6)
             end.needle.shape.fillColor = (isWanted ? paint.fill : scene.shade(0.65)).cgColor
@@ -137,6 +151,7 @@ final class Compass: Level {
 
     override func tick(_ dt: Double) {
         if let heading, time > 0.6 {
+            if isHard { follow(heading, dt); live(CGFloat(dt)); return }
             if target == nil {
                 target = abs((heading + 180).truncatingRemainder(dividingBy: 360) - 180) < 60 ? 180 : 0
                 aim(atTheSouth: target == 180)
@@ -149,6 +164,29 @@ final class Compass: Level {
         live(CGFloat(dt))
     }
 
+    private func follow(_ heading: Double, _ dt: Double) {
+        if target == nil { set(from: heading) }
+        let away = abs((heading - target! + 540).truncatingRemainder(dividingBy: 360) - 180)
+        held = away < Compass.closeEnough ? held + dt : 0
+        let isReached = held > Compass.longEnough, share = isReached ? 1 : min(1, (180 - away) / (180 - Compass.closeEnough)) * 0.9
+        filled = legs == 2 && isReached ? 100 : (Double(legs) + share) * 100 / 3
+        guard isReached, !isWon else { return }
+        legs += 1
+        held = 0
+        since = 0.01
+        tap(.medium)
+        Sounds.shared.play(.click)
+        set(from: heading)
+    }
+
+    /// Never where one is already, nor near.
+    private func set(from heading: Double) {
+        target = (heading + .random(in: 90...270)).truncatingRemainder(dividingBy: 360)
+        flag?.isHidden = false
+        flag?.transform = .init(rotationAngle: CGFloat(target! * .pi / 180))
+        for (index, dot) in dots.enumerated() { dot.isHidden = index >= 3 - legs }
+    }
+
     override func advance(_ dt: Double) {
         super.advance(dt)
         if isWon { since += CGFloat(dt); live(CGFloat(dt)) }
@@ -156,6 +194,7 @@ final class Compass: Level {
 
     private func live(_ dt: CGFloat) {
         age += dt
+        if since > 0 && !isWon { since = since > 0.6 ? 0 : since + dt }
         // Never quite still; and without a magnet, lost
         let goal = heading.map { -CGFloat($0) + sin(age * 7) * 1.2 } ?? -38 + sin(age * 1.3) * 16
         let away = ((goal - needle).truncatingRemainder(dividingBy: 360) + 540).truncatingRemainder(dividingBy: 360) - 180

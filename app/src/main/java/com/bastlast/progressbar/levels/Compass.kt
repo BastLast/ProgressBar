@@ -8,12 +8,15 @@ import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorManager
 import android.os.Bundle
+import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.Surface
 import androidx.annotation.StringRes
+import androidx.annotation.VisibleForTesting
 import androidx.core.graphics.withRotation
 import androidx.core.graphics.withTranslation
 import com.bastlast.progressbar.R
+import com.bastlast.progressbar.Sound
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -21,10 +24,13 @@ import kotlin.math.exp
 import kotlin.math.hypot
 import kotlin.math.min
 import kotlin.math.sin
+import kotlin.random.Random
 
 /**
  * Point the top of the screen to the north, or to the south for who already faces north: the letter that is painted has
  * to come under the mark. The compass lies on a map whose scale is the bar, and the way on it is walked as the bar fills.
+ *
+ * HARDCORE: three courses, one after the other, that no letter tells: each is painted on the card of the compass.
  */
 class Compass : SensorLevel(Sensor.TYPE_ACCELEROMETER, Sensor.TYPE_MAGNETIC_FIELD) {
     private val scene: Scene by lazy { Scene(this, R.string.scene23, behind = true, step = ::step, draw = { paint() }, touch = ::touch) }
@@ -32,6 +38,14 @@ class Compass : SensorLevel(Sensor.TYPE_ACCELEROMETER, Sensor.TYPE_MAGNETIC_FIEL
     private var magnet: FloatArray? = null
     private var target: Double? = null
     private var held = 0
+
+    /** How many courses are behind, in the hard version. */
+    private var legs = 0
+
+    @VisibleForTesting
+    internal val course get() = target
+
+    override val fuse = 45
 
     /** Where the top of the screen was last seen pointing; and the needle, which takes its time, in degrees. */
     private var heading: Double? = null
@@ -74,10 +88,25 @@ class Compass : SensorLevel(Sensor.TYPE_ACCELEROMETER, Sensor.TYPE_MAGNETIC_FIEL
 
         // It has to stay there for a moment, so that turning past it is not enough
         held = if (away < CLOSE_ENOUGH) held + 1 else 0
+        if (isHard) {
+            val share = if (held >= HELD_LONG_ENOUGH) 1f else ((180 - away) / (180 - CLOSE_ENOUGH)).toFloat().coerceAtMost(1f) * 0.9f
+            filled = ((legs + share) * FULL / LEGS).toInt()
+            if (share == 1f && filled < FULL) goOn(heading)
+            return
+        }
         filled = if (held >= HELD_LONG_ENOUGH) FULL else ((180 - away) * (FULL - 1) / (180 - CLOSE_ENOUGH)).toInt().coerceAtMost(FULL - 1)
     }
 
-    private fun choose(heading: Double): Double = if (abs((heading + 180) % 360 - 180) < 60) 180.0 else 0.0
+    private fun goOn(heading: Double) {
+        legs++
+        held = 0
+        target = choose(heading)
+        found = 0.01f
+        scene.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+        play(Sound.CLICK)
+    }
+
+    private fun choose(heading: Double): Double = if (isHard) (heading + Random.nextInt(90, 270)) % 360 else if (abs((heading + 180) % 360 - 180) < 60) 180.0 else 0.0
 
     /** Where the top of the screen points, in degrees from the north. */
     private fun heading(): Double? {
@@ -108,7 +137,8 @@ class Compass : SensorLevel(Sensor.TYPE_ACCELEROMETER, Sensor.TYPE_MAGNETIC_FIEL
         needle += swing * seconds
         walked = walked.towards(filled / FULL.toFloat(), 7f, seconds)
         near = near.towards(if (held > 0) 1f else 0f, 10f, seconds)
-        if (filled == FULL) found += seconds
+        if (filled == FULL || found > 0) found += seconds
+        if (found > 0.6f && filled < FULL) found = 0f
     }
 
     private fun Canvas.paint() {
@@ -193,8 +223,8 @@ class Compass : SensorLevel(Sensor.TYPE_ACCELEROMETER, Sensor.TYPE_MAGNETIC_FIEL
             }
         }
         val isSouth = target == 180.0
-        letter(R.string.north, 0f, !isSouth)
-        letter(R.string.south, 180f, isSouth)
+        letter(R.string.north, 0f, !isSouth && !isHard)
+        letter(R.string.south, 180f, isSouth && !isHard)
         for (side in listOf(90f, 270f)) withRotation(side) { drawCircle(0f, -DIAL + 20, 3.5f, scene.solid(scene.shade(0.5f))) }
         for (end in listOf(0f, 180f)) withRotation(end) {
             done.rewind()
@@ -202,10 +232,23 @@ class Compass : SensorLevel(Sensor.TYPE_ACCELEROMETER, Sensor.TYPE_MAGNETIC_FIEL
             done.lineTo(0f, -DIAL + 36)
             done.lineTo(8.5f, 0f)
             done.close()
-            drawPath(done, scene.solid(if ((end == 180f) == isSouth) scene.fill else scene.shade(0.65f)))
+            drawPath(done, scene.solid(if ((end == 180f) == isSouth && !isHard) scene.fill else scene.shade(0.65f)))
         }
+        if (isHard) target?.let { course(it.toFloat()) }
         drawCircle(0f, 0f, 6.5f, scene.solid(scene.ground))
         drawCircle(0f, 0f, 3f, scene.solid(scene.ink))
+    }
+
+    /** A flag at the edge of the card, and as many dots as courses are left. */
+    private fun Canvas.course(at: Float) = withRotation(at) {
+        done.rewind()
+        done.moveTo(-13f, -DIAL + 27)
+        done.lineTo(0f, -DIAL + 3)
+        done.lineTo(13f, -DIAL + 27)
+        done.close()
+        drawPath(done, scene.line(scene.ground, 6f))
+        drawPath(done, scene.solid(scene.fill))
+        for (left in legs until LEGS) drawCircle(0f, -DIAL + 35 + (left - legs) * 9, 3f, scene.solid(scene.fill))
     }
 
     private fun Canvas.letter(@StringRes name: Int, at: Float, isWanted: Boolean) = withRotation(at) {
@@ -231,6 +274,7 @@ class Compass : SensorLevel(Sensor.TYPE_ACCELEROMETER, Sensor.TYPE_MAGNETIC_FIEL
         const val SMOOTHING = 0.2f
         const val CLOSE_ENOUGH = 12.0
         const val HELD_LONG_ENOUGH = 16
+        const val LEGS = 3
 
         const val CASE = 98f
         const val DIAL = 80f

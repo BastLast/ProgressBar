@@ -27,6 +27,9 @@ class Charger : Level() {
     /** A charger, with its cable. */
     override val needsAnObject = true
 
+    /** Nothing harder there: a charger is told late, and is no toy. Only the time to fetch one. */
+    override val fuse = 120
+
     private class Spark(var x: Float, var y: Float, val speedX: Float, var speedY: Float, var age: Float = 0f)
 
     private val scene: Scene by lazy { Scene(this, R.string.scene14, behind = true, step = ::step, draw = { paint() }, touch = ::touch) }
