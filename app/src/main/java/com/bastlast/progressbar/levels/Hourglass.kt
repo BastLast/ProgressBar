@@ -102,7 +102,7 @@ class Hourglass : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     }
 
     private fun Canvas.paint() {
-        desert(scene)
+        dunes(scene)
         withTranslation(0f, centre) {
             withRotation(turn) {
                 frame(scene)

@@ -14,7 +14,7 @@ private val CANOPY = told("M -25 0 C -24 -24 24 -24 25 0 Q 17 -5 8 0 Q 0 -5 -8 0
 private val CANOPY_STRIPE = told("M -8 0 C -8 -12 -4 -18 0 -18 C 4 -18 8 -12 8 0 Q 0 -5 -8 0 Z")
 
 /** Far behind, under a sun that burns. */
-internal fun Canvas.desert(scene: Scene) {
+internal fun Canvas.dunes(scene: Scene) {
     val edges = scene.edges
     val floor = edges.bottom - 46
     withTranslation(-245f, 66f) {

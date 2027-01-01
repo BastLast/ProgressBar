@@ -1,7 +1,7 @@
 import UIKit
 
 /// Far behind the hourglass, under a sun that burns.
-final class Desert {
+final class Dunes {
     private unowned let level: Level
     private let rays = UIView()
     init(_ level: Level) { self.level = level }

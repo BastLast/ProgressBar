@@ -13,7 +13,7 @@ final class Hourglass: Level {
     private var side: CGFloat = 0
     private let glass = Grip()
     private var picture: Picture!
-    private lazy var desert = Desert(self)
+    private lazy var desert = Dunes(self)
     private(set) lazy var plug = Plug()
     override var usesMotion: Bool { true }
 
