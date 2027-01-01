@@ -262,7 +262,7 @@ class Level: Screen {
             // To the list, for who chose the level there
             back.onPress = { [unowned self] in
                 switch self.mode {
-                case .climb: self.game.show(HardPage(self.game))
+                case .climb: self.game.menu()
                 case .practice: self.game.show(LevelChoice(self.game, isPractice: true))
                 case .base: self.inRun ? self.game.menu() : self.game.back()
                 }

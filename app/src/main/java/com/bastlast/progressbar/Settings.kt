@@ -1,6 +1,5 @@
 package com.bastlast.progressbar
 
-import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
@@ -11,9 +10,8 @@ import android.widget.TextView
 import androidx.annotation.StringRes
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
-import com.bastlast.progressbar.workshop.Post
-import com.bastlast.progressbar.workshop.Workshop
 
 /** Where the player chooses how the game looks: each look is shown as a small level painted with it. */
 class Settings : Screen(R.layout.activity_settings) {
@@ -35,6 +33,8 @@ class Settings : Screen(R.layout.activity_settings) {
     override fun onResume() {
         super.onResume()
         countTokens()
+        // Where levels have codes, the one place for them all is the workshop
+        findViewById<View>(R.id.code).isVisible = !TheMail.isHere(this)
         // A new try is no longer wrong
         findViewById<EditText>(R.id.code).doAfterTextChanged { countTokens() }
         findViewById<EditText>(R.id.code).setOnEditorActionListener { field, _, _ ->
@@ -42,12 +42,6 @@ class Settings : Screen(R.layout.activity_settings) {
             if (surprise != null) {
                 answer(field, R.string.code)
                 surprise(surprise)
-                return@setOnEditorActionListener true
-            }
-            val code = Post.read(field.text.toString())
-            if (code != null && TheMail.isHere(this)) {
-                answer(field, R.string.code)
-                startActivity(Intent(this, Workshop::class.java).putExtra(Workshop.CODE, code))
                 return@setOnEditorActionListener true
             }
             when (Tokens.enter(this, field.text.toString())) {
@@ -66,18 +60,6 @@ class Settings : Screen(R.layout.activity_settings) {
                 }
             }
             true
-        }
-    }
-
-    private fun surprise(surprise: Surprise) {
-        play(Sound.TOKEN)
-        when (surprise) {
-            Surprise.BANANAS -> addContentView(BananaRain(this), ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
-            Surprise.CROWNICLES -> veil().let { box ->
-                ask(box, R.string.code_crownicles) { openCrownicles(box) }
-                box.findViewById<TextView>(R.id.yes).setText(R.string.crownicles_site)
-                box.findViewById<TextView>(R.id.no).setText(R.string.back)
-            }
         }
     }
 

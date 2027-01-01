@@ -18,6 +18,10 @@ final class Menu: Screen {
     private static var hasRisen = false
     private var time = 0.0
 
+    init(_ game: Game) { super.init(game, paint: game.hard.isShown ? Hardcore.paint(game.hard.place, game.progress.look) : nil) }
+
+    required init?(coder: NSCoder) { nil }
+
     override func advance(_ dt: Double) {
         time += dt
         guard time > 0.9, game.achievements.isToOffer else { return }
@@ -27,6 +31,8 @@ final class Menu: Screen {
     }
 
     override func opened() {
+        showSwitch()
+        if game.hard.isShown { openedHard(); return }
         let y = H / 2
         title("Progressbar", 88, W / 2, y - 118)
         let bar = add(Bar(paint).sized(420, 16), W / 2, y - 48).named("game")
@@ -40,10 +46,7 @@ final class Menu: Screen {
         // Nothing to choose from until a first level is behind: every number would be dim
         keys[1].isEnabled = !game.progress.won.isEmpty || !game.progress.skipped.isEmpty
         row(isRunOpen ? [keys[0], key("Speedrun", "speedrun") { [game] in game.show(Speedrun(game)) }] + keys[1...] : keys, gap: 16, y: y + 24)
-        let workshop = card(symbol("hammer.fill", 24, paint.ink), text("w_make"), text("w_title") + " ›", paint.ink) { [game] in game.show(Workshop(game)) }.named("workshop")
-        workshop.layer.borderWidth = 1
-        workshop.layer.borderColor = paint.line.cgColor
-        let card = cards(y: y + 122, first: game.hard.isUnlocked ? [workshop, challenges()] : [workshop])
+        let card = cards(y: y + 122, first: [workshop()])
         bar.fill(for: 0.7, to: game.progress.share * 100)
         // Only once, not each time the menu comes back
         guard !Menu.hasRisen else { return }
@@ -57,6 +60,13 @@ final class Menu: Screen {
                 view.center.y -= 36
             }
         }
+    }
+
+    func workshop() -> UIView {
+        let card = card(symbol("hammer.fill", 24, paint.ink), text("w_make"), text("w_title") + " ›", paint.ink) { [game] in game.show(Workshop(game)) }.named("workshop")
+        card.layer.borderWidth = 1
+        card.layer.borderColor = paint.line.cgColor
+        return card
     }
 }
 
@@ -178,7 +188,7 @@ final class LevelChoice: Screen {
             scroll.contentOffset.y = y.clamped(0, max(0, scroll.contentSize.height - H))
         }
         let back = add(BackSign(self), 34, 34)
-        if isPractice { back.onPress = { [game] in game.show(HardPage(game)) } }
+        if isPractice { back.onPress = { [game] in game.menu() } }
     }
 
     override func closed() {
@@ -279,11 +289,10 @@ private final class Tile: UIControl {
 
 /// Where the player chooses how the game looks, each look being shown as a small level painted with it; and
 /// where a secret code gives a token.
-final class Settings: Screen, UITextFieldDelegate {
+final class Settings: Screen {
     /// The place of the level whose colour the previews wear, which is not that of this screen.
     private static let previewed = 36
     private var count: Text!
-    private var field: UITextField!
 
     override func opened() {
         let y = H / 2
@@ -292,10 +301,7 @@ final class Settings: Screen, UITextFieldDelegate {
         row(Look.allCases.map(preview), gap: 16, y: y - 56)
         count = words("", 16, W / 2, y + 52)
         write()
-        row([
-            key(text("code"), "code") { [unowned self] in self.askCode() },
-            key(text("back"), "back") { [game] in game.menu() }
-        ], gap: 20, y: y + 112)
+        add(key(text("back"), "back") { [game] in game.menu() }, W / 2, y + 112)
     }
 
     // MARK: Sound and Game Center
@@ -385,85 +391,6 @@ final class Settings: Screen, UITextFieldDelegate {
         }
         return box
     }
-
-    private func askCode() {
-        field = UITextField()
-        field.delegate = self
-        field.font = Fonts.heavy(22)
-        field.textColor = paint.ink
-        field.tintColor = paint.ink
-        field.textAlignment = .center
-        field.layer.borderColor = paint.line.cgColor
-        field.layer.borderWidth = 2
-        field.layer.cornerRadius = 12
-        field.autocorrectionType = .no
-        field.spellCheckingType = .no
-        field.autocapitalizationType = .none
-        field.returnKeyType = .done
-        field.keyboardAppearance = .dark
-        field.accessibilityLabel = text("code")
-        // A new try is no longer wrong
-        field.addTarget(self, action: #selector(typed), for: .editingChanged)
-        field.accessibilityIdentifier = "field"
-        // Above the keyboard, which covers more than half of the screen
-        ask(text("code"), field: field, atTop: true, [
-            key(text("back"), "close") { [unowned self] in self.dismissQuestion() },
-            key("OK", "ok") { [unowned self] in self.check() }
-        ])
-        field.becomeFirstResponder()
-    }
-
-    @objc private func typed() { reword(text("code")) }
-
-    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
-        check()
-        return false
-    }
-
-    func play(_ surprise: Surprise) {
-        Sounds.shared.play(.token)
-        switch surprise {
-        case .bananas: addSubview(BananaRain(over: self))
-        case .crownicles:
-            ask(text("code_crownicles"), [
-                key(text("back"), "close") { [unowned self] in self.dismissQuestion() },
-                key("crownicles.com", "site") { [unowned self] in
-                    self.dismissQuestion()
-                    if let site = URL(string: text("crownicles_url")) { UIApplication.shared.open(site) }
-                }
-            ])
-        }
-    }
-
-    /// A wrong code is shaken, as a bar would be.
-    private func check() {
-        if let surprise = Surprise.of(field.text ?? "") {
-            dismissQuestion()
-            play(surprise)
-            return
-        }
-        if Post.shared != nil, let code = Post.read(field.text ?? "") {
-            receive(code) { [game] _ in game.show(Workshop(game)) }
-            return
-        }
-        let answer = game.progress.enter(code: field.text ?? "")
-        switch answer {
-        case .wrong:
-            field.shakeSideways()
-            reword(text("code_wrong"))
-            UIAccessibility.post(notification: .announcement, argument: text("code_wrong"))
-            Sounds.shared.play(.fail)
-            UINotificationFeedbackGenerator().notificationOccurred(.error)
-        case .used, .right:
-            let used = answer == .used
-            dismissQuestion()
-            write()
-            if !used { Sounds.shared.play(.token) }
-            game.achievements.send()
-            count.beat(1.3, 0.5)
-            ask(text(used ? "code_used" : "code_good"), [key("OK", "ok") { [unowned self] in self.dismissQuestion() }])
-        }
-    }
 }
 
 private final class LookChoice: UIControl {
@@ -503,7 +430,7 @@ final class TheEnd: Screen {
             keys.append(key(text("rate"), "rate") { UIApplication.shared.open(url) })
         }
         row(keys, gap: 28, y: y + 32)
-        _ = cards(y: y + 64 + 22 + 27, first: [challenges()])
+        _ = cards(y: y + 64 + 22 + 27, first: [hardcore()])
         add(BackSign(self), 34, 34)
         // Apple writes the question, and decides whether to ask it
         DispatchQueue.main.asyncAfter(deadline: .now() + Double(Levels.order.count) * 0.02 + 0.95) { [weak self] in

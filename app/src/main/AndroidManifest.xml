@@ -72,8 +72,6 @@
             android:configChanges="uiMode|orientation|screenLayout|screenSize|smallestScreenSize|keyboard|keyboardHidden|navigation"
             android:screenOrientation="landscape" />
         <activity android:name=".Speedrun" android:launchMode="singleTop" android:screenOrientation="landscape" />
-        <activity android:name=".Challenges" android:launchMode="singleTop" android:screenOrientation="landscape" />
-        <activity android:name=".HardPage" android:launchMode="singleTop" android:screenOrientation="landscape" />
         <activity android:name=".HardEnd" android:screenOrientation="landscape" />
         <activity android:name=".levels.OneButton" android:screenOrientation="landscape" />
         <activity android:name=".levels.TwoButtons" android:screenOrientation="landscape" />

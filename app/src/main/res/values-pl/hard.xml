@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="challenges">Wyzwania</string>
-    <string name="speedrun_short">Wszystkie poziomy, na czas</string>
     <string name="hard_short">Wszystkie poziomy, tylko gorzej</string>
     <string name="hard_rules">Te same poziomy, tylko gorzej. Jeden błąd i poziom zaczyna się od nowa. Wygrywa najmniej upadków.</string>
     <string name="hard_record">Najmniej upadków: %1$d · %2$s</string>
@@ -13,5 +11,4 @@
     <string name="hard_restart_sure">Zacząć od pierwszego poziomu? Ta wspinaczka przepadnie.</string>
     <string name="hard_practice">Trening</string>
     <string name="hard_share">Udostępnij</string>
-    <string name="challenges_open">Wyzwania ›</string>
 </resources>

@@ -1,8 +1,6 @@
 /* Written by ios/scripts/strings.py: do not edit */
 "achievements" = "実績 ›";
 "back" = "戻る";
-"challenges" = "チャレンジ";
-"challenges_open" = "チャレンジ ›";
 "code" = "コードは？";
 "code_crownicles" = "おお、あれは最高のゲーム！";
 "code_good" = "トークンを1枚獲得！";
@@ -344,7 +342,6 @@
 "slider" = "スライダー";
 "sound" = "サウンド";
 "speedrun" = "Speedrun";
-"speedrun_short" = "全レベルのタイムアタック";
 "stuck" = "もしかして、行き詰まり？";
 "swipe" = "溝の中のボール";
 "the_end" = "おめでとう、すべてのバーが満タンです！\n遊んでくれてありがとう。新しいレベルも登場します。";

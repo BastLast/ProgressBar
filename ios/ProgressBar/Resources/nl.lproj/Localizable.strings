@@ -1,8 +1,6 @@
 /* Written by ios/scripts/strings.py: do not edit */
 "achievements" = "Prestaties ›";
 "back" = "Terug";
-"challenges" = "Uitdagingen";
-"challenges_open" = "Uitdagingen ›";
 "code" = "Een code?";
 "code_crownicles" = "O ja, topspel!";
 "code_good" = "Een munt erbij!";
@@ -344,7 +342,6 @@
 "slider" = "Een schuifregelaar";
 "sound" = "Geluid";
 "speedrun" = "Speedrun";
-"speedrun_short" = "Alle levels, tegen de klok";
 "stuck" = "Hé, zit je vast?";
 "swipe" = "Een bal in zijn gleuf";
 "the_end" = "Bravo, alle balken zijn vol!\nBedankt voor het spelen. Er komen meer levels.";

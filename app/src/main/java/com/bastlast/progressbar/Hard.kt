@@ -50,6 +50,7 @@ object Hard {
     private const val BURNT = "burnt"
     private const val LEFT_AT = "leftAt"
     private const val DONE = "done"
+    private const val ON = "menu"
 
     /** Levels won since the last fall. */
     private const val ROW = "row"
@@ -71,6 +72,14 @@ object Hard {
 
     /** As the run is, once the game is finished; and at once in the builds made to be tried. */
     fun isUnlocked(context: Context) = Progress.current(context) == null || isTried(context)
+
+    /** Whether the menu is turned to this mode. */
+    fun isShown(context: Context) = kept(context).getBoolean(ON, false) && isUnlocked(context)
+
+    fun show(context: Context, isOn: Boolean) = kept(context).edit { putBoolean(ON, isOn) }
+
+    /** Where the climb has got to, from 1. */
+    fun place(context: Context): Int = (LEVELS.indexOf(next(context)) + 1).coerceAtLeast(1)
 
     // The climb under way
 

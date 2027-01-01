@@ -1,8 +1,6 @@
 /* Written by ios/scripts/strings.py: do not edit */
 "achievements" = "Başarılar ›";
 "back" = "Geri";
-"challenges" = "Meydan okumalar";
-"challenges_open" = "Meydan okumalar ›";
 "code" = "Bir kod mu?";
 "code_crownicles" = "Ah evet, harika oyun!";
 "code_good" = "Bir jeton daha!";
@@ -344,7 +342,6 @@
 "slider" = "Bir kaydırıcı";
 "sound" = "Ses";
 "speedrun" = "Speedrun";
-"speedrun_short" = "Tüm bölümler, zamana karşı";
 "stuck" = "Hey, takıldın mı?";
 "swipe" = "Yuvasında bir top";
 "the_end" = "Bravo, bütün çubuklar doldu!\nOynadığın için teşekkürler. Yeni bölümler gelecek.";

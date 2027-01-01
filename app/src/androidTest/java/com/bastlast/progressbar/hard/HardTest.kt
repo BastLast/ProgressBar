@@ -8,10 +8,8 @@ import android.widget.TextView
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.Achievement
 import com.bastlast.progressbar.Achievements
-import com.bastlast.progressbar.Challenges
 import com.bastlast.progressbar.Hard
 import com.bastlast.progressbar.HardEnd
-import com.bastlast.progressbar.HardPage
 import com.bastlast.progressbar.Hardcore
 import com.bastlast.progressbar.LevelChoice
 import com.bastlast.progressbar.LevelPlayer
@@ -66,11 +64,11 @@ class HardTest : LevelPlayer() {
     }
 
     @Test fun fromTheMenuToTheFirstLevel() {
-        open(Intent(context, MainActivity::class.java)).press(R.id.challenges_card)
-        waitFor(Challenges::class.java).press(R.id.card_hardcore)
-        waitFor(HardPage::class.java).run {
-            assertFalse(onScreen { findViewById<View>(R.id.go_on).isShown })
-            press(R.id.start)
+        val menu = open(Intent(context, MainActivity::class.java))
+        menu.press(R.id.hardcore)
+        waitFor(MainActivity::class.java, but = menu).run {
+            assertFalse("nothing to start again", onScreen { findViewById<View>(R.id.speedrun).isEnabled })
+            press(R.id.play)
         }
         assertEquals(Mode.CLIMB, waitFor(OneButton::class.java).mode)
     }
@@ -96,7 +94,8 @@ class HardTest : LevelPlayer() {
     @Test fun leavingAfterATouchIsAFall() {
         climb(FastButton::class.java)
         rest(1_500)
-        open(Intent(context, HardPage::class.java)).press(R.id.go_on)
+        Hard.show(context, true)
+        open(Intent(context, MainActivity::class.java)).press(R.id.play)
         assertEquals("untouched, it can be left", 0, Hard.total(context))
         val level = waitFor(FastButton::class.java)
         rest(1_700)
@@ -271,7 +270,8 @@ class HardTest : LevelPlayer() {
             onScreen { screen.fall() }
             rest(900)
         }
-        open(Intent(context, HardPage::class.java))
+        Hard.show(context, true)
+        open(Intent(context, MainActivity::class.java))
         rest(500)
         assertEquals(base, saved(ofHard = false))
         val hard = saved(ofHard = true)

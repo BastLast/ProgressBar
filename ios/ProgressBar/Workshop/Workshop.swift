@@ -75,7 +75,8 @@ final class Workshop: Screen {
     private func askCode() {
         let field = CodeField(paint)
         func go() {
-            guard let code = Post.read(field.text ?? "") else { field.shakeSideways(); Sounds.shared.play(.fail); return }
+            let typed = field.text ?? ""
+            guard let code = Post.read(typed) else { self.secret(typed, field); return }
             receive(code) { [unowned self] item in
                 Workshop.justWon = item.id
                 self.refresh()
@@ -85,6 +86,26 @@ final class Workshop: Screen {
         field.onDone = go
         ask(text("code"), field: field, atTop: true, [key(text("back"), "close") { [unowned self] in self.dismissQuestion() }, key("OK", "ok", go)])
         field.becomeFirstResponder()
+    }
+
+    /// What is no code of a level may be the secret one, or a word that makes one smile. Wrong, it is shaken, as a bar would be.
+    private func secret(_ typed: String, _ field: CodeField) {
+        if let surprise = Surprise.of(typed) {
+            dismissQuestion()
+            play(surprise)
+            return
+        }
+        let answer = game.progress.enter(code: typed)
+        guard answer != .wrong else {
+            field.shakeSideways()
+            UIAccessibility.post(notification: .announcement, argument: text("code_wrong"))
+            Sounds.shared.play(.fail)
+            return
+        }
+        dismissQuestion()
+        if answer == .right { Sounds.shared.play(.token) }
+        game.achievements.send()
+        ask(text(answer == .used ? "code_used" : "code_good"), [key("OK", "ok") { [unowned self] in self.dismissQuestion() }])
     }
 
     private func tile(_ item: Shelf.Item, _ size: CGSize, _ name: String, _ action: @escaping () -> Void) -> LevelTile {

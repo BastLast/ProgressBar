@@ -1,8 +1,6 @@
 /* Written by ios/scripts/strings.py: do not edit */
 "achievements" = "Erfolge ›";
 "back" = "Zurück";
-"challenges" = "Herausforderungen";
-"challenges_open" = "Herausforderungen ›";
 "code" = "Ein Code?";
 "code_crownicles" = "Oh ja, super Spiel!";
 "code_good" = "Eine Marke mehr!";
@@ -344,7 +342,6 @@
 "slider" = "Ein Schieberegler";
 "sound" = "Ton";
 "speedrun" = "Speedrun";
-"speedrun_short" = "Alle Level, gegen die Uhr";
 "stuck" = "Na, hängst du fest?";
 "swipe" = "Eine Kugel in ihrer Bahn";
 "the_end" = "Bravo, alle Balken sind voll!\nDanke fürs Spielen. Weitere Level folgen.";

@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="challenges">チャレンジ</string>
-    <string name="speedrun_short">全レベルのタイムアタック</string>
     <string name="hard_short">全レベル、もっとひどく</string>
     <string name="hard_rules">同じレベルが、もっとひどく。一度のミスで最初からやり直し。落ちた回数が少ないほど上位です。</string>
     <string name="hard_record">最少落下：%1$d · %2$s</string>
@@ -13,5 +11,4 @@
     <string name="hard_restart_sure">最初のレベルからやり直しますか？今回の挑戦は消えます。</string>
     <string name="hard_practice">練習</string>
     <string name="hard_share">共有</string>
-    <string name="challenges_open">チャレンジ ›</string>
 </resources>

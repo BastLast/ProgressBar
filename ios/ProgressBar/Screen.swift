@@ -122,12 +122,15 @@ class Screen: UIView {
     /// The two cards of the menu and of the end screen, side by side.
     func cards(y: CGFloat, first: [UIView] = []) -> UIView { row(first + [achievements(), crownicles()], gap: 16, y: y) }
 
-    /// The way to the modes for who knows all the levels.
-    func challenges() -> UIView {
-        let card = card(symbol("flame.fill", 24, Hardcore.paint(1, game.progress.look).fill), Hardcore.name, text("challenges_open"), paint.ink) { [game] in game.show(Challenges(game)) }
+    /// What comes next for who knows all the levels.
+    func hardcore() -> UIView {
+        let card = card(symbol("flame.fill", 24, Hardcore.paint(1, game.progress.look).fill), Hardcore.name, text("hard_short") + " ›", paint.ink) { [game] in
+            game.hard.isOn = true
+            game.menu()
+        }
         card.layer.borderWidth = 1
         card.layer.borderColor = paint.line.cgColor
-        return card.named("challenges")
+        return card.named("hardcore")
     }
 
     /// Painted as the keys are, not to be missed: it turns Game Center on if need be, then shows the list.

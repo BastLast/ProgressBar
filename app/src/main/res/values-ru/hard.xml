@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="challenges">Испытания</string>
-    <string name="speedrun_short">Все уровни на время</string>
     <string name="hard_short">Все уровни, только хуже</string>
     <string name="hard_rules">Те же уровни, только хуже. Одна ошибка — и уровень начинается заново. Побеждает тот, у кого меньше падений.</string>
     <string name="hard_record">Меньше всего падений: %1$d · %2$s</string>
@@ -13,5 +11,4 @@
     <string name="hard_restart_sure">Начать с первого уровня? Это восхождение будет забыто.</string>
     <string name="hard_practice">Тренировка</string>
     <string name="hard_share">Поделиться</string>
-    <string name="challenges_open">Испытания ›</string>
 </resources>

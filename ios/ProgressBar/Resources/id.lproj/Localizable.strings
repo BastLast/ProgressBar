@@ -1,8 +1,6 @@
 /* Written by ios/scripts/strings.py: do not edit */
 "achievements" = "Pencapaian ›";
 "back" = "Kembali";
-"challenges" = "Tantangan";
-"challenges_open" = "Tantangan ›";
 "code" = "Ada kode?";
 "code_crownicles" = "Oh iya, gim keren!";
 "code_good" = "Dapat satu token!";
@@ -344,7 +342,6 @@
 "slider" = "Penggeser";
 "sound" = "Suara";
 "speedrun" = "Speedrun";
-"speedrun_short" = "Semua level, melawan waktu";
 "stuck" = "Hei, buntu?";
 "swipe" = "Bola di relnya";
 "the_end" = "Hebat, semua bilah sudah penuh!\nTerima kasih sudah bermain. Akan ada level baru.";

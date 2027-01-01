@@ -1,8 +1,6 @@
 /* Written by ios/scripts/strings.py: do not edit */
 "achievements" = "Достижения ›";
 "back" = "Назад";
-"challenges" = "Испытания";
-"challenges_open" = "Испытания ›";
 "code" = "Есть код?";
 "code_crownicles" = "О да, классная игра!";
 "code_good" = "Ещё один жетон!";
@@ -344,7 +342,6 @@
 "slider" = "Ползунок";
 "sound" = "Звук";
 "speedrun" = "Speedrun";
-"speedrun_short" = "Все уровни на время";
 "stuck" = "Эй, не получается?";
 "swipe" = "Шарик в жёлобе";
 "the_end" = "Браво, все полоски заполнены!\nСпасибо за игру. Будут и новые уровни.";

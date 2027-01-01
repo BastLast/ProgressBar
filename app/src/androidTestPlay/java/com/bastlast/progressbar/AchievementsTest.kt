@@ -450,7 +450,7 @@ class AchievementsTest : Player() {
                 rest(300)
                 onScreen {
                     val looks = findViewById<ViewGroup>(R.id.looks).children.flatMap { sequenceOf(it.findViewById<View>(R.id.preview), it.findViewById(R.id.name)) }
-                    for (view in looks + listOf(R.id.play_games, R.id.achievements, R.id.tokens, R.id.code).map { findViewById(it) }) {
+                    for (view in looks + listOf(R.id.play_games, R.id.achievements, R.id.tokens).map { findViewById(it) }) {
                         val name = "${resources.getResourceEntryName(view.id)} in $look"
                         val seen = Rect().also(view::getGlobalVisibleRect)
                         assertTrue(name, view.isShown && seen.width() == view.width && seen.height() == view.height)

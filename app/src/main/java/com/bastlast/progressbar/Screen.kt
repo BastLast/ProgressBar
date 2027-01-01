@@ -147,8 +147,23 @@ abstract class Screen(@LayoutRes private val layout: Int) : AppCompatActivity() 
         box.isVisible = true
     }
 
-    /** The card that leads to the modes for who knows all the levels. */
-    fun openChallenges(view: View) = startActivity(Intent(this, Challenges::class.java))
+    internal fun surprise(surprise: Surprise) {
+        play(Sound.TOKEN)
+        when (surprise) {
+            Surprise.BANANAS -> addContentView(BananaRain(this), ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+            Surprise.CROWNICLES -> veil().let { box ->
+                ask(box, R.string.code_crownicles) { openCrownicles(box) }
+                box.findViewById<TextView>(R.id.yes).setText(R.string.crownicles_site)
+                box.findViewById<TextView>(R.id.no).setText(R.string.back)
+            }
+        }
+    }
+
+    /** The card of the end screen: the menu, turned to the HARDCORE mode. */
+    fun openHardcore(view: View) {
+        Hard.show(this, true)
+        startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
+    }
 
     /** The card of the menu and of the end screen. */
     fun openCrownicles(view: View) {

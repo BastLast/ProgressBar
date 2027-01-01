@@ -46,6 +46,7 @@ final class RunTests: XCTestCase {
     }
 
     func testItIsOnlyThereOnceTheGameIsFinished() {
+        game.hard.isOn = false
         game.menu()
         XCTAssertNotNil(find("speedrun"))
         store.set("1,2", forKey: "done")

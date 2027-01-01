@@ -1,8 +1,6 @@
 /* Written by ios/scripts/strings.py: do not edit */
 "achievements" = "Osiągnięcia ›";
 "back" = "Wróć";
-"challenges" = "Wyzwania";
-"challenges_open" = "Wyzwania ›";
 "code" = "Jakiś kod?";
 "code_crownicles" = "O tak, super gra!";
 "code_good" = "Dodatkowy żeton!";
@@ -344,7 +342,6 @@
 "slider" = "Suwak";
 "sound" = "Dźwięk";
 "speedrun" = "Speedrun";
-"speedrun_short" = "Wszystkie poziomy, na czas";
 "stuck" = "Hej, utknęło?";
 "swipe" = "Kulka w prowadnicy";
 "the_end" = "Brawo, wszystkie paski są pełne!\nDziękujemy za grę. Będzie więcej poziomów.";

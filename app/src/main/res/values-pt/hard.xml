@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="challenges">Desafios</string>
-    <string name="speedrun_short">Todos os níveis, contra o relógio</string>
     <string name="hard_short">Todos os níveis, só que pior</string>
     <string name="hard_rules">Os mesmos níveis, só que pior. Um erro e o nível recomeça. Vence quem cair menos.</string>
     <string name="hard_record">Menos quedas: %1$d · %2$s</string>
@@ -13,5 +11,4 @@
     <string name="hard_restart_sure">Recomeçar do primeiro nível? Esta subida será esquecida.</string>
     <string name="hard_practice">Treinar</string>
     <string name="hard_share">Compartilhar</string>
-    <string name="challenges_open">Desafios ›</string>
 </resources>

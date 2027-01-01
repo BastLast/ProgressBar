@@ -16,7 +16,7 @@ class TheEnd : Screen(R.layout.activity_the_end) {
         if (savedInstanceState == null) {
             play(Sound.ACHIEVEMENT)
         }
-        findViewById<View>(R.id.challenges_card).isVisible = true
+        findViewById<View>(R.id.hardcore_card).isVisible = true
         val bars = findViewById<GridLayout>(R.id.bars)
         repeat(LEVELS.size) { index ->
             look.inflater(this, index + 1).inflate(R.layout.end_bar, bars)

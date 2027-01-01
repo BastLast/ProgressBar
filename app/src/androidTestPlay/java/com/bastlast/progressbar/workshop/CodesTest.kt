@@ -1,12 +1,14 @@
 package com.bastlast.progressbar.workshop
 
 import android.content.pm.PackageManager
+import android.view.View
 import android.widget.EditText
 import com.bastlast.progressbar.Achievement
 import com.bastlast.progressbar.Achievements
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.Settings
 import com.bastlast.progressbar.TheMail
+import com.bastlast.progressbar.Tokens
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -18,11 +20,12 @@ import org.junit.Test
 class CodesTest : WorkshopPlayer() {
     private val asked = mutableListOf<Post.Request>()
     private var answer: Post.Answer? = null
+    private var takesMs = 150L
 
     @Before fun makeUpTheServer() {
         TheMail.post = Post { request ->
             asked += request
-            Thread.sleep(150)
+            Thread.sleep(takesMs)
             answer
         }
     }
@@ -92,18 +95,18 @@ class CodesTest : WorkshopPlayer() {
         assertEquals(1, asked.size)
     }
 
-    /** The code of a friend may be typed where the secret one goes. */
-    @Test fun theSettingsKnowTheseCodesToo() {
-        answer = level(instant())
-        open(Settings::class.java).run {
-            onScreen {
-                findViewById<EditText>(R.id.code).run {
-                    setText("K7Q-M2X")
-                    onEditorAction(android.view.inputmethod.EditorInfo.IME_ACTION_DONE)
-                }
-            }
+    /** The one place for all the codes: the secret one is typed there too, and the settings no longer ask. */
+    @Test fun theSecretCodeIsTypedHereToo() {
+        assertFalse(open(Settings::class.java).run { onScreen { findViewById<View>(R.id.code).isShown } })
+        context.getSharedPreferences("tokens", 0).edit().clear().commit()
+        val before = Tokens.left(context)
+        open(Workshop::class.java).run {
+            press("code")
+            type("FZBYEIFEA")
+            press("ok")
         }
-        assertTrue(waitUntil { kept().received.lastOrNull()?.isWon == true })
+        assertEquals(before + 1, Tokens.left(context))
+        assertEquals("no level was asked for", 0, asked.size)
     }
 
     @Test fun whatGoesWrongIsTold() {
@@ -123,12 +126,14 @@ class CodesTest : WorkshopPlayer() {
     /** Who does not wait is not brought back later. */
     @Test fun anAnswerThatIsNoLongerAwaitedIsLeft() {
         answer = level()
+        // Long enough for the slowest machine to give up first
+        takesMs = 4_000
         open(Workshop::class.java).run {
             press("code")
             type("K7QM2X")
             press("ok")
             press("stop")
-            rest(800)
+            rest(takesMs + 800)
             assertNull(question())
             assertTrue(shown() is Workshop)
         }

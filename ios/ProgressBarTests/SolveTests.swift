@@ -716,6 +716,7 @@ final class SolveTests: XCTestCase {
 
     func testTheChoiceIsDimUntilALevelIsBehind() {
         open(1)
+        game.hard.isOn = false
         func choice() -> Key { game.menu(); return search(game.screen, "levels") as! Key }
         XCTAssertFalse(choice().isEnabled)
         game.progress.skip(1)
