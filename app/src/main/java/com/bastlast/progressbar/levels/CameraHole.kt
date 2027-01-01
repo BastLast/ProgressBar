@@ -10,6 +10,7 @@ import android.os.Bundle
 import android.view.MotionEvent
 import android.view.Surface
 import android.view.WindowManager
+import androidx.annotation.VisibleForTesting
 import com.bastlast.progressbar.R
 import kotlin.math.asin
 import kotlin.math.atan2
@@ -44,6 +45,10 @@ class CameraHole : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
 
     /** The hole of the camera, or one drawn where it could be. */
     private var hole: RectF? = null
+
+    /** The way from the ball to the hole, for who plays it in the tests. */
+    @VisibleForTesting
+    internal val toHole get() = PointF((hole?.centerX() ?: ballX) - ballX, (hole?.centerY() ?: ballY) - ballY)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

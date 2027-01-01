@@ -7,6 +7,7 @@ import android.widget.TextView
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.levels.BubbleWrap
+import com.bastlast.progressbar.levels.CameraHole
 import com.bastlast.progressbar.levels.CeilingButton
 import com.bastlast.progressbar.levels.GoBack
 import com.bastlast.progressbar.levels.NumberPadlock
@@ -14,6 +15,7 @@ import com.bastlast.progressbar.levels.SliceBar
 import com.bastlast.progressbar.levels.SlowSnail
 import com.bastlast.progressbar.levels.TapeMeasure
 import kotlin.math.PI
+import kotlin.math.hypot
 import kotlin.math.sin
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -23,7 +25,7 @@ import org.junit.runner.RunWith
 /**
  * The great redraw, lot 4: 68 46 52 39 54 43 38, and 74 21 57 33 6. See [HardPlayer], and [Hard0Test] for examples.
  *
- * Not played here, for want of what they feel: the hole of the camera (54), knocks (38), a hand over the phone (21), the
+ * Not played here, for want of what they feel: the knocks (38), a hand over the phone (21), the
  * light of the room (6). Their twins on iPhone are, and scripts/play-sensors.sh plays the game itself.
  */
 @RunWith(AndroidJUnit4::class)
@@ -66,6 +68,7 @@ class HardLot4Test : HardPlayer() {
                 react()
             }
         },
+        54 to { steer(55_000) },
         // Where it comes back, which is where it is the slowest
         43 to {
             live(1_200)
@@ -105,6 +108,7 @@ class HardLot4Test : HardPlayer() {
 
     override val old = mapOf<Int, Activity.() -> Unit>(
         46 to { rock(7_500) },
+        54 to { steer(9_000) },
         // The place of the level: that is not what the number says any more
         52 to {
             for ((id, presses) in listOf(R.id.digit1 to 5, R.id.digit2 to 4)) repeat(presses) { if (!isOver) press(at(id)) }
@@ -128,7 +132,8 @@ class HardLot4Test : HardPlayer() {
     )
 
     override val oldStillWins = mapOf(
-        68 to "the hand of the tests taps nineteen bubbles in a second: that of a player has to slide"
+        68 to "the hand of the tests taps nineteen bubbles in a second: that of a player has to slide",
+        54 to "a ball more, which bounces more: the hand of the tests always knows the slope it takes"
     )
 
     private fun goBack() = instrumentation.uiAutomation.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)
@@ -140,6 +145,19 @@ class HardLot4Test : HardPlayer() {
             val lean = sin((SystemClock.uptimeMillis() - start) / 1_000.0 * PI).toFloat() * 3.4f
             feel(lean, 4.6f, 7.9f)
             rest(15)
+        }
+    }
+
+    /** The ball always leans towards the hole. */
+    private fun Activity.steer(milliseconds: Long) {
+        // Flat at first, as the emulator is
+        repeat(12) { feel(0f, 0f, 9.81f); rest(20) }
+        val end = SystemClock.uptimeMillis() + milliseconds
+        while (SystemClock.uptimeMillis() < end && !isOver) {
+            val way = onScreen { (this as CameraHole).toHole }
+            val far = hypot(way.x, way.y).coerceAtLeast(1f)
+            feel(-3f * way.x / far, 3f * way.y / far, 9f)
+            rest(20)
         }
     }
 
