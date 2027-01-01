@@ -82,7 +82,7 @@ class HardLot7Test : HardPlayer() {
                 waitFor(12) { castaway.isLooking }
                 tapHard(at(R.id.help))
             }
-            waitUntil(8) { isOver }
+            waitUntil(30) { isOver }
         },
         // A steady stroll, then off at once
         94 to {
@@ -143,7 +143,7 @@ class HardLot7Test : HardPlayer() {
             rest(1_000)
             react()
             pressOnIcon { it == 100 }
-            rest(1_500)
+            waitUntil(20) { hasWonHard(83) || falls > 0 }
         },
         // Slowly, and without a move as long as the watchman is near
         89 to { crackWatched() },
@@ -288,7 +288,7 @@ class HardLot7Test : HardPlayer() {
             openHard(83)
             assertEquals(3, sums().size)
             pressOnIcon { if (isMore) it > 100 else it < 100 }
-            assertTrue(waitUntil(8) { falls == 1 })
+            assertTrue(waitUntil(30) { falls == 1 })
             assertFalse(hasWonHard(83))
         }
     }

@@ -9,7 +9,6 @@ import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.drawable.IconCompat
-import com.bastlast.progressbar.Hardcore
 import com.bastlast.progressbar.MainActivity
 import com.bastlast.progressbar.Progress
 import com.bastlast.progressbar.R
@@ -65,7 +64,6 @@ class AppShortcut : Level() {
         } else if (intent.action == WRONG) {
             // It can be seen why: too little, or so much that the bar cannot hold it
             after(WIN_AFTER_MS) { filled = intent.getIntExtra(MAKES, 0).coerceAtMost(FULL - 1) }
-            after(Hardcore.GRACE_MS + WIN_AFTER_MS, ::fall)
         } else {
             addShortcut()
         }
@@ -119,6 +117,8 @@ class AppShortcut : Level() {
     }
 
     private fun step(seconds: Float) {
+        // In the time of the drawing: on a phone that lags too, it must come late enough to count
+        if (intent.action == WRONG && scene.time > WRONG_SECONDS) fall()
         pressed = if (isPressing) pressed + seconds else 0f
         if (pressed > LONG_PRESS_SECONDS) {
             isPressing = false
@@ -145,5 +145,6 @@ class AppShortcut : Level() {
         const val LONG_PRESS_SECONDS = 0.45f
         const val LEAVING_SECONDS = 1.1f
         const val WIN_AFTER_MS = 700L
+        const val WRONG_SECONDS = 2.4f
     }
 }
