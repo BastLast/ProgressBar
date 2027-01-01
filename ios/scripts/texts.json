@@ -256,22 +256,6 @@
     "tr": "Parmaktan kaçan üç bilye ve sol tarafı açık bir ağıl",
     "zh-Hans": "三颗躲避手指的弹珠，和一个左边开口的围栏"
   },
-  "scene60": {
-    "en": "A ball under the bar, and a net under the zero",
-    "fr": "Un ballon sous la barre, et un filet sous le zéro",
-    "de": "Ein Ball unter dem Balken und ein Netz unter der Null",
-    "es": "Un balón bajo la barra, y una red bajo el cero",
-    "id": "Bola di bawah bar, dan jaring di bawah angka nol",
-    "it": "Un pallone sotto la barra, e una rete sotto lo zero",
-    "ja": "バーの下のボールと、ゼロの下のネット",
-    "ko": "막대 아래의 공과 0 아래의 그물",
-    "nl": "Een bal onder de balk, en een net onder de nul",
-    "pl": "Piłka pod paskiem i siatka pod zerem",
-    "pt": "Uma bola embaixo da barra, e uma rede embaixo do zero",
-    "ru": "Мяч под полосой и сетка под нулём",
-    "tr": "Çubuğun altında bir top ve sıfırın altında bir file",
-    "zh-Hans": "进度条下面有一个球，零的下面有一张网"
-  },
   "w_title": {
     "en": "Workshop",
     "fr": "Atelier",

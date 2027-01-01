@@ -245,7 +245,12 @@
 "scene100" = "Una barra in dieci pezzi e, sotto, un piccolo disegno di un livello precedente";
 "scene101" = "Una pallina e un buco su ogni lato di uno specchio";
 "scene102" = "Una barra dietro una staccionata, visibile solo tra le assi";
+"scene14" = "Una spina all’estremità di un cavo cerca una presa a muro; l’altro capo del cavo regge una batteria, che è la barra";
+"scene16" = "Un paesaggio il cui orizzonte è la barra: il sole sorge lì dietro, sopra l’acqua e una barchetta";
+"scene17" = "Una vecchia radio la cui scala è la barra, con due altoparlanti, una cassetta e una manopola; una nota salta fuori";
+"scene23" = "Una bussola su una mappa la cui scala è la barra; una grande lettera sul quadrante e un segno in cima alla cassa";
 "scene27" = "Il numero è allo specchio. Sotto, un timbro si inclina con il telefono; accanto, la sua impronta: il numero dritto e una barra piena";
+"scene28" = "Una livella vista dall’alto; al centro del vetro rotondo un anello, e una bolla che gli gira intorno";
 "scene37" = "Una barra spessa con un buco; il pulsante sotto è grande quanto il buco";
 "scene38" = "Una porta chiusa; qualcuno bussa tre volte";
 "scene39" = "Un metro a nastro nella sua custodia, con un pulsante sopra";
@@ -268,7 +273,7 @@
 "scene57" = "Una lumaca all’inizio della barra";
 "scene58" = "Un orologio con le lancette";
 "scene59" = "Tre biglie che scappano dal dito, e un recinto aperto a sinistra";
-"scene60" = "Un pallone sotto la barra, e una rete sotto lo zero";
+"scene60" = "Un pallone da basket a terra, sotto la barra, e una rete sotto lo zero, dipinto su un tabellone; il pubblico è appoggiato alla barra";
 "scene61" = "Un telefono che squilla";
 "scene62" = "Uno stagno sotto la barra: vi si riflettono il numero e un pulsante";
 "scene63" = "Tutto il livello è stampato su un foglio, con un angolo sollevato";

@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene14">Una clavija al final de un cable busca un enchufe de pared; el otro extremo del cable sujeta una batería, que es la barra</string>
+    <string name="scene16">Un paisaje cuyo horizonte es la barra: el sol sale por detrás, sobre el agua y un barquito</string>
+    <string name="scene17">Una radio antigua cuyo dial es la barra, con dos altavoces, un casete y un mando; una nota sale de un salto</string>
+    <string name="scene23">Una brújula sobre un mapa cuya escala es la barra; una letra grande en su esfera y una marca en lo alto de la caja</string>
     <string name="scene27">El número está en espejo. Debajo, un sello de goma se inclina con el teléfono; al lado, su marca: el número al derecho y una barra llena</string>
+    <string name="scene28">Un nivel de burbuja visto desde arriba; en medio de su cristal redondo, un anillo, y una burbuja que da vueltas alrededor</string>
     <string name="scene30">Un avión espera al principio de una pista que es la barra; del teléfono salen ondas</string>
     <string name="scene30_air">Un avión da vueltas sobre una pista que es la barra, sin aterrizar</string>
     <string name="scene37">Una barra gruesa con un hueco; el botón de abajo es del tamaño del hueco</string>
@@ -26,7 +31,7 @@
     <string name="scene57">Un caracol al principio de la barra</string>
     <string name="scene58">Un reloj de agujas</string>
     <string name="scene59">Tres canicas que huyen del dedo, y un cercado abierto por la derecha</string>
-    <string name="scene60">Una pelota debajo de la barra y una red debajo del cero</string>
+    <string name="scene60">Un balón de baloncesto en el suelo, bajo la barra, y una red bajo el cero, pintado en un tablero; el público se apoya en la barra</string>
     <string name="scene61">Un teléfono que suena</string>
     <string name="scene62">Un estanque bajo la barra: el número y un botón se reflejan en él</string>
     <string name="scene63">Todo el nivel está impreso en una hoja, con una esquina levantada</string>

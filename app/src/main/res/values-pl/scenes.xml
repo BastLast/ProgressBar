@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene14">Wtyczka na końcu kabla szuka gniazdka w ścianie; na drugim końcu kabla jest bateria, czyli pasek</string>
+    <string name="scene16">Krajobraz, którego horyzontem jest pasek: słońce wschodzi zza niego, nad wodą i małą łódką</string>
+    <string name="scene17">Stare radio, którego skalą jest pasek, z dwoma głośnikami, kasetą i pokrętłem; wyskakuje z niego nuta</string>
+    <string name="scene23">Kompas na mapie, której podziałką jest pasek; duża litera na tarczy i znak u góry obudowy</string>
     <string name="scene27">Liczba jest w lustrzanym odbiciu. Poniżej pieczątka przechyla się razem z telefonem; obok jej odcisk: liczba zapisana normalnie i pełny pasek</string>
+    <string name="scene28">Poziomica widziana z góry; na środku okrągłego szkła pierścień i bąbelek, który krąży wokół niego</string>
     <string name="scene30">Samolot czeka na początku pasa startowego, którym jest pasek; z telefonu rozchodzą się fale</string>
     <string name="scene30_air">Samolot krąży nad pasem lotniska, którym jest pasek, i nie ląduje</string>
     <string name="scene37">Gruby pasek z dziurą; przycisk pod nim ma rozmiar tej dziury</string>
@@ -26,7 +31,7 @@
     <string name="scene57">Ślimak na początku paska</string>
     <string name="scene58">Zegar ze wskazówkami</string>
     <string name="scene59">Trzy kulki, które uciekają przed palcem, i zagroda otwarta z prawej strony</string>
-    <string name="scene60">Piłka pod paskiem i siatka pod zerem</string>
+    <string name="scene60">Piłka do koszykówki na podłodze pod paskiem i siatka pod zerem namalowanym na tablicy; publiczność opiera się o pasek</string>
     <string name="scene61">Dzwoniący telefon</string>
     <string name="scene62">Staw pod paskiem: odbijają się w nim liczba i przycisk</string>
     <string name="scene63">Cały poziom jest wydrukowany na kartce, której róg odstaje</string>
