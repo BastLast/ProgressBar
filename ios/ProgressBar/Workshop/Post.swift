@@ -3,13 +3,13 @@ import UIKit
 /// Swaps a level, or a chain, for a short code. The game speaks to this server and to no other, and only when the
 /// player shares, asks for, reports or takes back a level.
 final class Post {
-    /// None until the server is open: nothing is offered then.
+    /// None would take away all that is about codes.
     static var shared: Post? = address.map { Post($0) }
     private static let address: URL? = {
         #if DEBUG
         if let local = UserDefaults.standard.string(forKey: "post") { return URL(string: local) }
         #endif
-        return nil
+        return URL(string: "https://levels.bastlast.com")
     }()
 
     enum Trouble: String, Error { case unknown, gone, tooMany, tooNew, offline }

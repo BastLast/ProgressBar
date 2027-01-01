@@ -88,7 +88,8 @@
         <item>Déjalo completamente plano.</item>
     </string-array>
     <string-array name="hints_29">
-        <item>Déjalo dormir un poco: apaga la pantalla.</item>
+        <item>Tiene sueño. Pero no dejas de mirarlo…</item>
+        <item>Solo se duerme a oscuras, pantalla incluida.</item>
     </string-array>
     <string-array name="hints_30">
         <item>El avión está bloqueado por culpa del teléfono.</item>

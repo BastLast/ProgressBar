@@ -88,7 +88,8 @@
         <item>把它放得完全水平。</item>
     </string-array>
     <string-array name="hints_29">
-        <item>让它睡一会儿：关掉屏幕。</item>
+        <item>它困了。可你一直盯着它……</item>
+        <item>它只在黑暗中入睡，屏幕也要暗下来。</item>
     </string-array>
     <string-array name="hints_30">
         <item>飞机被手机困住了。</item>

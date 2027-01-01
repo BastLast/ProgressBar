@@ -88,7 +88,8 @@
         <item>Posez-le bien à plat.</item>
     </string-array>
     <string-array name="hints_29">
-        <item>Laissez-le dormir un peu : éteignez l\'écran.</item>
+        <item>Il a sommeil. Mais vous le regardez…</item>
+        <item>Il ne s\'endort que dans le noir, écran compris.</item>
     </string-array>
     <string-array name="hints_30">
         <item>L\'avion est bloqué à cause du téléphone.</item>

@@ -41,7 +41,8 @@
 "hint_27_1" = "Un timbro è scritto al contrario. Anche il tuo schermo.";
 "hint_27_2" = "Gira il telefono, con lo schermo verso il basso. Non serve un tavolo.";
 "hint_28_1" = "Mettilo perfettamente in piano.";
-"hint_29_1" = "Lascialo dormire un po’: spegni lo schermo.";
+"hint_29_1" = "Ha sonno. Ma tu continui a guardarlo…";
+"hint_29_2" = "Si addormenta solo al buio, schermo compreso.";
 "hint_2_1" = "Mai lo stesso due volte di fila.";
 "hint_31_1" = "Copia, incolla.";
 "hint_32_1" = "La barra segue i secondi. Premi quando scatta il minuto.";

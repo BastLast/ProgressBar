@@ -88,7 +88,8 @@
         <item>完全に水平に置いて。</item>
     </string-array>
     <string-array name="hints_29">
-        <item>少し眠らせて。画面を消してみよう。</item>
+        <item>眠そうです。でも、ずっと見られていると…</item>
+        <item>真っ暗でないと眠れません。画面もです。</item>
     </string-array>
     <string-array name="hints_30">
         <item>飛行機が動けないのは、このスマホのせい。</item>

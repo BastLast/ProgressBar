@@ -41,7 +41,8 @@
 "hint_27_1" = "Um carimbo é escrito ao contrário. Sua tela também.";
 "hint_27_2" = "Vire o celular, com a tela para baixo. Não precisa de mesa.";
 "hint_28_1" = "Deixe-o perfeitamente plano.";
-"hint_29_1" = "Deixe-o dormir um pouco: apague a tela.";
+"hint_29_1" = "Ele está com sono. Mas você não para de olhar…";
+"hint_29_2" = "Ele só dorme no escuro, inclusive a tela.";
 "hint_2_1" = "Nunca o mesmo duas vezes seguidas.";
 "hint_31_1" = "Copiar, colar.";
 "hint_32_1" = "A barra segue os segundos. Aperte na virada do minuto.";

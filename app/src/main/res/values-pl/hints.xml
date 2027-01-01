@@ -88,7 +88,8 @@
         <item>Połóż go idealnie płasko.</item>
     </string-array>
     <string-array name="hints_29">
-        <item>Daj mu chwilę pospać: wyłącz ekran.</item>
+        <item>Chce mu się spać. Ale ciągle na niego patrzysz…</item>
+        <item>Zasypia tylko w ciemności, ekran też musi być ciemny.</item>
     </string-array>
     <string-array name="hints_30">
         <item>Samolot utknął przez telefon.</item>

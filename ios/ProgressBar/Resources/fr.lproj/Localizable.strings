@@ -41,7 +41,8 @@
 "hint_27_1" = "Un tampon est écrit à l'envers. Votre écran aussi.";
 "hint_27_2" = "Retournez le téléphone, écran vers le bas. Pas besoin de table.";
 "hint_28_1" = "Posez-le bien à plat.";
-"hint_29_1" = "Laissez-le dormir un peu : éteignez l'écran.";
+"hint_29_1" = "Il a sommeil. Mais vous le regardez…";
+"hint_29_2" = "Il ne s'endort que dans le noir, écran compris.";
 "hint_2_1" = "Jamais deux fois de suite le même.";
 "hint_31_1" = "Copier, coller.";
 "hint_32_1" = "La barre suit les secondes. Appuyez quand la minute sonne.";

@@ -41,7 +41,8 @@
 "hint_27_1" = "Un sello de goma está escrito al revés. Tu pantalla también.";
 "hint_27_2" = "Dale la vuelta al teléfono, con la pantalla hacia abajo. No hace falta una mesa.";
 "hint_28_1" = "Déjalo completamente plano.";
-"hint_29_1" = "Déjalo dormir un poco: apaga la pantalla.";
+"hint_29_1" = "Tiene sueño. Pero no dejas de mirarlo…";
+"hint_29_2" = "Solo se duerme a oscuras, pantalla incluida.";
 "hint_2_1" = "Nunca el mismo dos veces seguidas.";
 "hint_31_1" = "Copiar, pegar.";
 "hint_32_1" = "La barra sigue los segundos. Pulsa cuando empiece el minuto.";

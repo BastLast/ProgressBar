@@ -87,7 +87,13 @@ final class Shelf {
         }
         for one in all {
             let item = (one as? [String: Any]).flatMap { try? JSONSerialization.data(withJSONObject: $0) }.flatMap { try? JSONDecoder().decode(Item.self, from: $0) }
-            if let item, item.isSound, !items.contains(where: { $0.id == item.id }) { items.append(item) } else { unread.append(one) }
+            if var item, item.isSound, !items.contains(where: { $0.id == item.id }) {
+                // An example is that of this version, wherever it was written down
+                if item.isExample, let now = Samples.all.first(where: { $0.colour == item.recipes[0].colour }), now != item.recipes[0] { item.recipes = [now]; item.isWon = false }
+                items.append(item)
+            } else {
+                unread.append(one)
+            }
         }
     }
 
@@ -122,18 +128,19 @@ final class Shelf {
 enum Samples {
     static var all: [Recipe] { [shaken, runaway, pair] }
 
-    /// Shake to fill the bar, which leaks; then lay the phone on its face.
+    /// Shake to fill the bar, which leaks; then let it sleep, as level 51 taught: with the screen off.
     private static var shaken: Recipe {
         var recipe = Recipe()
         recipe.colour = 2
         recipe.clue = "shake then sleep"
-        let bar = recipe.add(.bar), bolt = recipe.add(.sign)
+        let bar = recipe.add(.bar), bolt = recipe.add(.sign), moon = recipe.add(.sign)
         recipe.things[1].words = "bolt"
+        (recipe.things[2].words, recipe.things[2].x, recipe.things[2].y, recipe.things[2].isHidden) = ("moon", recipe.things[1].x, recipe.things[1].y, true)
         recipe.rules = [
             Rule(when: When(kind: .shake), then: [Step(kind: .add, thing: bar, amount: 8)]),
             Rule(when: When(kind: .atMost, thing: bar, amount: 89), goesOn: true, then: [Step(kind: .take, thing: bar, amount: 5)]),
-            Rule(when: When(kind: .atLeast, thing: bar, amount: 90), then: [Step(kind: .hide, thing: bolt), Step(kind: .buzz)]),
-            Rule(when: When(kind: .faceDown), ifs: [Condition(when: When(kind: .atLeast, thing: bar, amount: 90))], then: [Step(kind: .win)])
+            Rule(when: When(kind: .atLeast, thing: bar, amount: 90), then: [Step(kind: .hide, thing: bolt), Step(kind: .show, thing: moon), Step(kind: .buzz)]),
+            Rule(when: When(kind: .comeBack), ifs: [Condition(when: When(kind: .visible, thing: moon))], then: [Step(kind: .win)])
         ]
         return recipe
     }

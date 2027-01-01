@@ -88,7 +88,8 @@
         <item>Lay it perfectly flat.</item>
     </string-array>
     <string-array name="hints_29">
-        <item>Let it sleep for a while: turn the screen off.</item>
+        <item>It is sleepy. But you keep looking at it…</item>
+        <item>It only falls asleep in the dark, screen included.</item>
     </string-array>
     <string-array name="hints_30">
         <item>The plane is stuck because of the phone.</item>

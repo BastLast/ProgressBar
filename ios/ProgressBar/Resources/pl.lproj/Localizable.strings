@@ -41,7 +41,8 @@
 "hint_27_1" = "Napis na pieczątce jest odwrócony. Na tym ekranie też.";
 "hint_27_2" = "Odwróć telefon ekranem w dół. Stół nie jest potrzebny.";
 "hint_28_1" = "Połóż go idealnie płasko.";
-"hint_29_1" = "Daj mu chwilę pospać: wyłącz ekran.";
+"hint_29_1" = "Chce mu się spać. Ale ciągle na niego patrzysz…";
+"hint_29_2" = "Zasypia tylko w ciemności, ekran też musi być ciemny.";
 "hint_2_1" = "Nigdy dwa razy z rzędu ten sam.";
 "hint_31_1" = "Kopiuj, wklej.";
 "hint_32_1" = "Pasek podąża za sekundami. Naciśnij, gdy zacznie się minuta.";

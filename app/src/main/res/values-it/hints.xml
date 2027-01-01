@@ -88,7 +88,8 @@
         <item>Mettilo perfettamente in piano.</item>
     </string-array>
     <string-array name="hints_29">
-        <item>Lascialo dormire un po’: spegni lo schermo.</item>
+        <item>Ha sonno. Ma tu continui a guardarlo…</item>
+        <item>Si addormenta solo al buio, schermo compreso.</item>
     </string-array>
     <string-array name="hints_30">
         <item>L\'aereo è bloccato per colpa del telefono.</item>

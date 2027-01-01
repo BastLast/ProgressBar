@@ -547,7 +547,10 @@ final class WorkshopTests: XCTestCase {
         pass(4, level, FakeSensors.gesture("shake"))
         pass(4, level, FakeSensors.gesture("shake"))
         XCTAssertNil(ended())
-        pass(4, level, FakeSensors.gesture("face"))
+        // The screen goes off, then on again
+        level.slept()
+        level.woke(after: 3)
+        pass(1, level)
         XCTAssertEqual(ended(), true)
 
         (level, ended) = play(Samples.all[1])

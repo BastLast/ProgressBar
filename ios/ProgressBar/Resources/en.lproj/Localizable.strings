@@ -41,7 +41,8 @@
 "hint_27_1" = "A rubber stamp is written back to front. So is your screen.";
 "hint_27_2" = "Turn the phone over, screen down. No table needed.";
 "hint_28_1" = "Lay it perfectly flat.";
-"hint_29_1" = "Let it sleep for a while: turn the screen off.";
+"hint_29_1" = "It is sleepy. But you keep looking at it…";
+"hint_29_2" = "It only falls asleep in the dark, screen included.";
 "hint_2_1" = "Never the same one twice in a row.";
 "hint_31_1" = "Copy, paste.";
 "hint_32_1" = "The bar follows the seconds. Press when the minute strikes.";

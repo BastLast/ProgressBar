@@ -88,7 +88,8 @@
         <item>Deixe-o perfeitamente plano.</item>
     </string-array>
     <string-array name="hints_29">
-        <item>Deixe-o dormir um pouco: apague a tela.</item>
+        <item>Ele está com sono. Mas você não para de olhar…</item>
+        <item>Ele só dorme no escuro, inclusive a tela.</item>
     </string-array>
     <string-array name="hints_30">
         <item>O avião está preso por causa do celular.</item>

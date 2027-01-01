@@ -41,7 +41,8 @@
 "hint_27_1" = "Kaşenin yazısı terstir. Ekranınki de öyle.";
 "hint_27_2" = "Telefonu ekranı aşağı bakacak şekilde çevir. Masa gerekmez.";
 "hint_28_1" = "Tamamen düz bir yere koy.";
-"hint_29_1" = "Biraz uyusun: ekranı kapat.";
+"hint_29_1" = "Uykusu var. Ama sen ona bakıp duruyorsun…";
+"hint_29_2" = "Yalnızca karanlıkta uyur, ekran da dahil.";
 "hint_2_1" = "Asla üst üste iki kez aynısı değil.";
 "hint_31_1" = "Kopyala, yapıştır.";
 "hint_32_1" = "Çubuk saniyeleri izler. Dakika başında bas.";

@@ -41,7 +41,8 @@
 "hint_27_1" = "Ein Stempel ist spiegelverkehrt. Dein Bildschirm auch.";
 "hint_27_2" = "Dreh das Handy um, Bildschirm nach unten. Ein Tisch ist nicht nötig.";
 "hint_28_1" = "Leg es ganz flach hin.";
-"hint_29_1" = "Lass es ein wenig schlafen: Schalte den Bildschirm aus.";
+"hint_29_1" = "Es ist müde. Aber du schaust es die ganze Zeit an …";
+"hint_29_2" = "Es schläft nur im Dunkeln ein, auch der Bildschirm muss dunkel sein.";
 "hint_2_1" = "Nie zweimal denselben hintereinander.";
 "hint_31_1" = "Kopieren, einfügen.";
 "hint_32_1" = "Der Balken folgt den Sekunden. Drücke, wenn die Minute umspringt.";
