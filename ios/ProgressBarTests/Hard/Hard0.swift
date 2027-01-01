@@ -23,7 +23,7 @@ extension SolveTests {
             86: {
                 let pig = self.at(self.level.W / 2, self.level.H - 90), bank = self.level as! PiggyBank
                 self.wait(0.5)
-                for _ in 0..<8 { self.tapHard(pig); self.wait(0.2) }
+                for _ in 0..<20 { self.tapHard(pig); self.wait(0.2) }
                 self.wait(2)
                 // The button over the side, then all the rest at once
                 self.react()
@@ -37,12 +37,12 @@ extension SolveTests {
         ]
     }
 
-    /// Tipped with the button still there, or carried to the bar, it is a fall; the coins alone, one by one, are not.
+    /// Tipped with the button still there, or carried to the bar, it is a fall; the coins cannot be carried.
     func testTheTrouserButton() {
         func broken() -> PiggyBank {
             openHard(86)
             wait(0.5)
-            for _ in 0..<8 { tap(at(level.W / 2, level.H - 90)); wait(0.2) }
+            for _ in 0..<20 { tap(at(level.W / 2, level.H - 90)); wait(0.2) }
             wait(2)
             return level as! PiggyBank
         }
@@ -57,7 +57,8 @@ extension SolveTests {
         XCTAssertEqual(falls, 1, "carried")
         let pig = broken()
         for coin in pig.loose.map(\.coin) where coin.accessibilityIdentifier != PiggyBank.button { drag([coin.center, at(level.W / 2, level.barY)], in: 0.4); wait(0.3) }
-        XCTAssertTrue(isWon, "the coins one by one")
+        XCTAssertEqual(pig.loose.count, 6, "no finger takes the coins")
+        XCTAssertFalse(isWon)
         XCTAssertEqual(falls, 0)
     }
 

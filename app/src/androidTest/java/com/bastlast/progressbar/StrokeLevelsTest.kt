@@ -127,15 +127,18 @@ class StrokeLevelsTest : LevelPlayer() {
     @Test fun zeroBasket_tappingTheZero() = mistake(60) { repeat(4) { press(at(R.id.number)); press(on(30f, -85f)) } }
 
     private fun Activity.breakThePig() {
-        repeat(8) {
-            press(on(0f, 120f))
-            rest(120)
+        // A busy machine loses a blow now and then
+        repeat(30) {
+            if (onScreen { (this as PiggyBank).coinsOnTheFloor.isEmpty() }) {
+                press(on(0f, 120f))
+                rest(120)
+            }
         }
         rest(1_800)
     }
 
-    /** Who would rather break it than turn it over may, but the coins are still to be picked up. */
-    @Test fun piggyBank_broken() = play(86) {
+    /** Who would rather break it than turn it over may, but no finger takes the coins: they are still to be poured. */
+    @Test fun piggyBank_broken() = mistake(86) {
         breakThePig()
         repeat(5) {
             val coin = onScreen { (this as PiggyBank).coinsOnTheFloor.first() }
@@ -151,7 +154,7 @@ class StrokeLevelsTest : LevelPlayer() {
     }
 
     @Test fun piggyBank_crackedOnly() = mistake(86) {
-        repeat(7) { press(on(0f, 120f)) }
+        repeat(19) { press(on(0f, 120f)) }
         repeat(6) { press(on(-300f, 150f)) }
     }
 
