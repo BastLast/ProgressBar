@@ -55,11 +55,8 @@ final class Draft {
     func usualStep(for kind: When.Kind) -> Step {
         let wins = recipe.rules.contains { $0.steps.contains { $0.kind == .win } }
         if !wins && [.atLeast, .touching].contains(kind) { return Step(kind: .win) }
-        if kind == .elsewhere { return Step(kind: .fail) }
-        if let counter = recipe.things.first(where: { $0.kind == .bar }) ?? recipe.things.first(where: { $0.kind == .number }), ![.atLeast, .atMost].contains(kind) {
-            return Step(kind: .add, thing: counter.id, amount: counter.kind == .bar ? 10 : 1)
-        }
-        return Step(kind: wins ? .nothing : .win)
+        // Asked aloud rather than guessed: what is filled in by itself is believed to be meant
+        return Step(kind: .nothing)
     }
 
     /// "Button 2": things are told apart by their rank among those of their kind.
@@ -160,8 +157,15 @@ final class Editor: Screen {
     private func play() { Editor.play(draft, from: self) { [game, draft] in Editor(game, draft) } }
 
     /// Tries the level, then goes back to where it was tried from.
-    static func play(_ draft: Draft, from screen: Screen, _ back: @escaping () -> Screen) {
+    static func play(_ draft: Draft, from screen: Screen, isSure: Bool = false, _ back: @escaping () -> Screen) {
         let game = screen.game
+        if !isSure, draft.recipe.rules.contains(where: { $0.steps.contains { $0.kind == .nothing } }) {
+            screen.ask(text("w_unfinished"), [
+                screen.key(text("w_rules"), "see_rules") { game.show(RulesPage(game, draft)) },
+                screen.key(text("w_play_anyway"), "anyway") { [unowned screen] in screen.dismissQuestion(); play(draft, from: screen, isSure: true, back) }
+            ])
+            return
+        }
         guard draft.recipe.rules.contains(where: { $0.steps.contains { $0.kind == .win } }) else {
             // The rule nearly always meant, offered rather than explained
             let bar = draft.recipe.things.first { $0.kind == .bar }
@@ -256,7 +260,7 @@ final class Editor: Screen {
         bin.accessibilityLabel = text("w_delete")
         put(bin)
         // What the thing does, from the thing itself
-        let kinds: [When.Kind] = (thing.counts ? [.atLeast, .atMost] : []) + [.press, .held, .release, .elsewhere, .over, .touching]
+        let isTarget = thing.kind == .button, kinds: [When.Kind] = (thing.counts ? [.atLeast, .atMost] : []) + (isTarget ? [] : [.touching]) + [.press, .held, .release, .elsewhere, .over] + (isTarget ? [.touching] : [])
         put(Chip(text("w_rule"), paint, sign: "plus", isStrong: true, menu: UIMenu(title: draft.name(id), children: kinds.filter { $0 != .touching || draft.recipe.things.count > 1 }.map { kind -> UIMenuElement in
             // Its name in full, on the side where the sentence has it
             let words = text("w_when_\(kind.rawValue)"), name = draft.name(id)
@@ -267,6 +271,9 @@ final class Editor: Screen {
                 self.game.show(RulesPage(self.game, self.draft, atEnd: true))
             }
         })).named("thing_rule"))
+        let roams = Thing.Roam.allCases.map { way in Choose.item(text("w_roam_\(way.rawValue)"), isOn: way == thing.roam) { change { $0.roam = way } } }
+        let paces = [(100, "small"), (250, "middle"), (500, "large")].map { pace, name in Choose.item(text("w_pace_\(name)"), isOn: pace == thing.pace, isOff: thing.roam == .no) { change { $0.pace = pace } } }
+        put(Chip(text("w_roam_\(thing.roam.rawValue)"), paint, sign: "wind", isStrong: thing.roam != .no, menu: UIMenu(children: [Choose.apart(roams), Choose.apart(paces)])).named("roam"))
         if thing.counts {
             let some = thing.kind == .bar ? [0, 10, 25, 50, 75, 100] : [0, 1, 5, 10, 50, 100]
             put(Chip("\(text("w_start")) \(thing.value)", paint, menu: Choose.amount(thing.value, some, on: game) { new in
@@ -294,9 +301,6 @@ final class Editor: Screen {
         })).named("turn"))
         let loose = UIMenu(children: Thing.Loose.allCases.map { way in Choose.item(text("w_loose_\(way.rawValue)"), isOn: way == thing.loose) { change { $0.loose = way } } })
         put(Chip(text("w_loose_\(thing.loose.rawValue)"), paint, sign: thing.loose == .no ? "hand.raised.slash" : "hand.draw", isStrong: thing.loose != .no, menu: loose).named("loose"))
-        let roams = Thing.Roam.allCases.map { way in Choose.item(text("w_roam_\(way.rawValue)"), isOn: way == thing.roam) { change { $0.roam = way } } }
-        let paces = [(100, "small"), (250, "middle"), (500, "large")].map { pace, name in Choose.item(text("w_pace_\(name)"), isOn: pace == thing.pace, isOff: thing.roam == .no) { change { $0.pace = pace } } }
-        put(Chip(text("w_roam_\(thing.roam.rawValue)"), paint, sign: "wind", isStrong: thing.roam != .no, menu: UIMenu(children: [Choose.apart(roams), Choose.apart(paces)])).named("roam"))
         put(toggle(text("w_hidden"), "eye.slash", thing.isHidden) { change { $0.isHidden.toggle() } }.named("hidden"))
         put(toggle(text("w_mirrored"), "arrow.left.and.right.righttriangle.left.righttriangle.right", thing.isMirrored) { change { $0.isMirrored.toggle() } }.named("mirrored"))
     }
@@ -360,6 +364,7 @@ final class EditorStage: UIView {
         if let live, let index = recipe.things.firstIndex(where: { $0.id == live.id }) { recipe.things[index] = live }
         views = ThingView.picture(recipe, paint, canvas, ghost: true)
         views.forEach(addSubview)
+        if live == nil { views.forEach(sway) }
         for view in views {
             // Its number alone: a view that holds itself is never freed, and these are made again at each movement
             let id = view.thing.id
@@ -387,6 +392,20 @@ final class EditorStage: UIView {
         frameSign.center = selected.center
         frameSign.transform = selected.transform
         corner.center = convert(CGPoint(x: frameSign.bounds.maxX, y: frameSign.bounds.maxY), from: frameSign)
+    }
+
+    /// What goes about by itself does so here too, around its place.
+    private func sway(_ view: ThingView) {
+        let thing = view.thing, far = CGFloat(thing.pace) * 2 / .pi, turns = (0...24).map { CGFloat($0) / 24 * 2 * .pi }
+        guard thing.roam != .no else { return }
+        for (axis, values) in [("x", thing.roam == .upAndDown ? [] : turns.map { sin($0) * far }), ("y", thing.roam == .across ? [] : turns.map { thing.roam == .round ? (1 - cos($0)) * far : sin($0) * far })] where !values.isEmpty {
+            let sway = CAKeyframeAnimation(keyPath: "transform.translation.\(axis)")
+            sway.values = values
+            sway.duration = 4
+            sway.repeatCount = .infinity
+            sway.isAdditive = true
+            view.layer.add(sway, forKey: axis)
+        }
     }
 
     private func thing(at p: CGPoint) -> Int? {

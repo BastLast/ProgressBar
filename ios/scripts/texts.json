@@ -641,68 +641,20 @@
     "zh-Hans": "提示"
   },
   "w_loose_no": {
-    "en": "Fixed",
-    "fr": "Fixe",
-    "de": "Fest",
-    "es": "Fijo",
-    "it": "Fisso",
-    "nl": "Vast",
-    "pl": "Nieruchome",
-    "pt": "Fixo",
-    "id": "Tetap",
-    "ja": "固定",
-    "ko": "고정",
-    "ru": "Закреплено",
-    "tr": "Sabit",
-    "zh-Hans": "固定"
+    "en": "By finger: no",
+    "fr": "Au doigt : non"
   },
   "w_loose_free": {
-    "en": "Can be dragged",
-    "fr": "Déplaçable",
-    "de": "Verschiebbar",
-    "es": "Se puede arrastrar",
-    "it": "Trascinabile",
-    "nl": "Versleepbaar",
-    "pl": "Można przeciągać",
-    "pt": "Pode ser arrastado",
-    "id": "Bisa digeser",
-    "ja": "動かせる",
-    "ko": "끌 수 있음",
-    "ru": "Можно двигать",
-    "tr": "Sürüklenebilir",
-    "zh-Hans": "可拖动"
+    "en": "By finger: yes",
+    "fr": "Au doigt : oui"
   },
   "w_loose_across": {
-    "en": "Dragged sideways",
-    "fr": "Déplaçable en largeur",
-    "de": "Seitlich verschiebbar",
-    "es": "Se arrastra a los lados",
-    "it": "Trascinabile in orizzontale",
-    "nl": "Opzij versleepbaar",
-    "pl": "Można przeciągać na boki",
-    "pt": "Arrastado para os lados",
-    "id": "Bisa digeser ke samping",
-    "ja": "左右に動かせる",
-    "ko": "좌우로 끌 수 있음",
-    "ru": "Можно двигать вбок",
-    "tr": "Yanlara sürüklenebilir",
-    "zh-Hans": "可左右拖动"
+    "en": "By finger: sideways",
+    "fr": "Au doigt : en largeur"
   },
   "w_loose_upAndDown": {
-    "en": "Dragged up and down",
-    "fr": "Déplaçable en hauteur",
-    "de": "Nach oben und unten verschiebbar",
-    "es": "Se arrastra arriba y abajo",
-    "it": "Trascinabile in verticale",
-    "nl": "Omhoog en omlaag versleepbaar",
-    "pl": "Można przeciągać w górę i w dół",
-    "pt": "Arrastado para cima e para baixo",
-    "id": "Bisa digeser naik turun",
-    "ja": "上下に動かせる",
-    "ko": "위아래로 끌 수 있음",
-    "ru": "Можно двигать вверх и вниз",
-    "tr": "Yukarı aşağı sürüklenebilir",
-    "zh-Hans": "可上下拖动"
+    "en": "By finger: up and down",
+    "fr": "Au doigt : en hauteur"
   },
   "w_when_over": {
     "en": "the finger slides over",
@@ -913,20 +865,8 @@
     "zh-Hans": "加高"
   },
   "w_hidden": {
-    "en": "Hidden",
-    "fr": "Caché",
-    "de": "Versteckt",
-    "es": "Oculto",
-    "it": "Nascosto",
-    "nl": "Verborgen",
-    "pl": "Ukryte",
-    "pt": "Escondido",
-    "id": "Tersembunyi",
-    "ja": "非表示",
-    "ko": "숨김",
-    "ru": "Скрыто",
-    "tr": "Gizli",
-    "zh-Hans": "隐藏"
+    "en": "Hidden at first",
+    "fr": "Caché au début"
   },
   "w_twin": {
     "en": "Duplicate",
@@ -1185,20 +1125,8 @@
     "zh-Hans": "符号"
   },
   "w_sign_which": {
-    "en": "Which one",
-    "fr": "Lequel",
-    "de": "Welches",
-    "es": "Cuál",
-    "it": "Quale",
-    "nl": "Welk",
-    "pl": "Który",
-    "pt": "Qual",
-    "id": "Yang mana",
-    "ja": "どれ",
-    "ko": "어떤 것",
-    "ru": "Какой",
-    "tr": "Hangisi",
-    "zh-Hans": "哪一个"
+    "en": "Drawing",
+    "fr": "Dessin"
   },
   "w_tint_fill": {
     "en": "Colour of the level",
@@ -2193,20 +2121,8 @@
     "zh-Hans": "移到其上："
   },
   "w_do_jump": {
-    "en": "Move at random",
-    "fr": "Déplacer au hasard",
-    "de": "Zufällig versetzen",
-    "es": "Mover al azar",
-    "it": "Sposta a caso",
-    "nl": "Willekeurig verplaatsen",
-    "pl": "Przenieś losowo",
-    "pt": "Mover ao acaso",
-    "id": "Pindahkan secara acak",
-    "ja": "ランダムに動かす：",
-    "ko": "무작위로 옮기기:",
-    "ru": "Переместить случайно:",
-    "tr": "Rastgele taşı:",
-    "zh-Hans": "随机移动"
+    "en": "Make run away",
+    "fr": "Faire fuir"
   },
   "w_do_show": {
     "en": "Show",
@@ -4593,20 +4509,8 @@
     "zh-Hans": "显示或隐藏"
   },
   "w_steps_count": {
-    "en": "Count",
-    "fr": "Compter",
-    "de": "Zählen",
-    "es": "Contar",
-    "it": "Contare",
-    "nl": "Tellen",
-    "pl": "Liczenie",
-    "pt": "Contar",
-    "id": "Hitung",
-    "ja": "数える",
-    "ko": "세기",
-    "ru": "Счёт",
-    "tr": "Sayma",
-    "zh-Hans": "计数"
+    "en": "Fill, empty, count",
+    "fr": "Remplir, vider, compter"
   },
   "w_steps_read": {
     "en": "Read a sensor",
@@ -5921,20 +5825,8 @@
     "zh-Hans": "隐藏某物"
   },
   "w_pick_do_jump": {
-    "en": "Move something to a random place",
-    "fr": "Déplacer un objet n’importe où, au hasard",
-    "de": "Etwas an eine zufällige Stelle setzen",
-    "es": "Mover algo a un lugar al azar",
-    "it": "Sposta qualcosa in un punto a caso",
-    "nl": "Iets naar een willekeurige plek verplaatsen",
-    "pl": "Przenieś coś w losowe miejsce",
-    "pt": "Mover algo para um lugar ao acaso",
-    "id": "Pindahkan sesuatu ke tempat acak",
-    "ja": "何かをランダムな場所へ動かす",
-    "ko": "무언가를 무작위 위치로 옮기기",
-    "ru": "Переместить что-то в случайное место",
-    "tr": "Bir şeyi rastgele bir yere taşı",
-    "zh-Hans": "把某物移到随机位置"
+    "en": "Make something run away, anywhere",
+    "fr": "Faire fuir un objet n’importe où"
   },
   "w_pick_do_goTo": {
     "en": "Put something on another",
@@ -6641,68 +6533,20 @@
     "zh-Hans": "做什么？"
   },
   "w_roam_no": {
-    "en": "Still",
-    "fr": "Immobile",
-    "de": "Steht still",
-    "es": "Inmóvil",
-    "it": "Immobile",
-    "nl": "Staat stil",
-    "pl": "Stoi w miejscu",
-    "pt": "Parado",
-    "id": "Diam",
-    "ja": "動かない",
-    "ko": "가만히 있음",
-    "ru": "Стоит на месте",
-    "tr": "Hareketsiz",
-    "zh-Hans": "静止"
+    "en": "By itself: no",
+    "fr": "Tout seul : non"
   },
   "w_roam_across": {
-    "en": "Goes left and right",
-    "fr": "Va et vient",
-    "de": "Geht hin und her",
-    "es": "Va de lado a lado",
-    "it": "Va a destra e a sinistra",
-    "nl": "Gaat heen en weer",
-    "pl": "Porusza się na boki",
-    "pt": "Vai de um lado para o outro",
-    "id": "Bergerak kiri kanan",
-    "ja": "左右に動く",
-    "ko": "좌우로 움직임",
-    "ru": "Движется влево и вправо",
-    "tr": "Sağa sola gider",
-    "zh-Hans": "左右移动"
+    "en": "By itself: left and right",
+    "fr": "Tout seul : va et vient"
   },
   "w_roam_upAndDown": {
-    "en": "Goes up and down",
-    "fr": "Monte et descend",
-    "de": "Geht auf und ab",
-    "es": "Sube y baja",
-    "it": "Sale e scende",
-    "nl": "Gaat op en neer",
-    "pl": "Porusza się w górę i w dół",
-    "pt": "Sobe e desce",
-    "id": "Bergerak naik turun",
-    "ja": "上下に動く",
-    "ko": "위아래로 움직임",
-    "ru": "Движется вверх и вниз",
-    "tr": "Yukarı aşağı gider",
-    "zh-Hans": "上下移动"
+    "en": "By itself: up and down",
+    "fr": "Tout seul : monte et descend"
   },
   "w_roam_round": {
-    "en": "Goes round",
-    "fr": "Tourne en rond",
-    "de": "Dreht Runden",
-    "es": "Da vueltas",
-    "it": "Gira in tondo",
-    "nl": "Gaat in het rond",
-    "pl": "Krąży w kółko",
-    "pt": "Anda em círculos",
-    "id": "Berputar keliling",
-    "ja": "ぐるぐる回る",
-    "ko": "빙글빙글 돎",
-    "ru": "Движется по кругу",
-    "tr": "Daire çizer",
-    "zh-Hans": "绕圈移动"
+    "en": "By itself: round and round",
+    "fr": "Tout seul : tourne en rond"
   },
   "w_pace_small": {
     "en": "A little",
@@ -6783,5 +6627,9 @@
     "ru": "Это ваша собственная копия: пример не изменится.",
     "tr": "Bu senin kopyan: örnek değişmeyecek.",
     "zh-Hans": "这是你自己的副本：示例不会改变。"
+  },
+  "w_unfinished": {
+    "en": "A rule is still waiting: “Do what?”",
+    "fr": "Une règle attend encore : « Faire quoi ? »"
   }
 }
