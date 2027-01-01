@@ -30,7 +30,7 @@ final class PiggyBank: Level {
     /// Where the pig stood: any lower, a finger taking a coin would be at the edge of the system.
     private var floor: CGFloat { base - PiggyBank.coin * size }
     /// That many blows, no closer than that: longer than it takes to tap all the coins out.
-    private static let enough = 20, apart = 0.1
+    private static let enough = 28, apart = 0.1
     private static let cracks: [(CGPoint, CGPoint)] = [(-8, -128, -18, -108), (-18, -108, -4, -92), (-4, -92, -20, -72), (-18, -108, -40, -98), (-4, -92, 18, -84), (-20, -72, -6, -48), (-20, -72, -48, -66)]
         .map { (CGPoint(x: $0.0, y: $0.1), CGPoint(x: $0.2, y: $0.3)) }
     /// How long it has been upside down, and since it no longer is: a tap may blur that for an instant.

@@ -158,7 +158,7 @@ abstract class HardPlayer : LevelPlayer() {
     @Test fun whoeverWaitsFallsOnce() = ids.forEach { id ->
         openHard(id)
         Level.haste = HASTE
-        waitUntil(20) { falls > 0 || hasWonHard(id) }
+        waitUntil(60) { falls > 0 || hasWonHard(id) }
         Level.haste = 1f
         assertEquals("$id won by who does nothing", id == 20, hasWonHard(id))
         rest(1_200)

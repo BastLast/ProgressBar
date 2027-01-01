@@ -129,7 +129,7 @@ class StrokeLevelsTest : LevelPlayer() {
 
     private fun Activity.breakThePig() {
         // A busy machine loses a blow now and then
-        repeat(30) {
+        repeat(40) {
             if (onScreen { (this as PiggyBank).coinsOnTheFloor.isEmpty() }) {
                 press(on(0f, 120f))
                 rest(120)
@@ -155,7 +155,7 @@ class StrokeLevelsTest : LevelPlayer() {
     }
 
     @Test fun piggyBank_crackedOnly() = mistake(86) {
-        repeat(19) { press(on(0f, 120f)) }
+        repeat(27) { press(on(0f, 120f)) }
         repeat(6) { press(on(-300f, 150f)) }
     }
 
