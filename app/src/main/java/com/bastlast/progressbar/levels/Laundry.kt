@@ -13,19 +13,11 @@ private val SHIRT = told("M -14 0 L 14 0 L 30 12 L 22 24 L 15 18 L 15 52 L -15 5
 private val TROUSERS = told("M -15 0 L 15 0 L 19 58 L 5 58 L 0 20 L -5 58 L -19 58 Z")
 private val LOST_SOCK = told("M -6 0 L 7 0 L 7 24 Q 8 32 16 33 Q 24 36 18 42 L 2 42 Q -6 40 -6 30 Z")
 
-/** What dries behind, and a tiled floor. */
+/** The line, and a tiled floor. */
 internal fun Canvas.laundry(scene: Scene) {
     val edges = scene.edges
     val far = scene.shade(0.16f)
     drawPath(from(-170f, edges.top + 6) { quadTo(130f, edges.top + 52, edges.right, edges.top + 2) }, scene.line(far, 3f))
-    for ((index, hung) in listOf(Triple(SHIRT, 98f, 29f), Triple(TROUSERS, 190f, 27f), Triple(LOST_SOCK, 268f, 20f), Triple(SHIRT, 340f, 12f)).withIndex()) {
-        val (shape, x, y) = hung
-        withTranslation(x, edges.top + y) {
-            rotate(sin(scene.time * 1.3f + index) * 4)
-            drawPath(shape, scene.solid(far))
-            for (side in listOf(-1, 1)) drawLine(side * 9f, -5f, side * 9f, 5f, scene.line(scene.shade(0.3f), 4f))
-        }
-    }
     drawRect(edges.left, FLOOR, edges.right, edges.bottom, scene.solid(scene.shade(0.1f)))
     var x = edges.left
     while (x < edges.right) {
@@ -35,6 +27,20 @@ internal fun Canvas.laundry(scene: Scene) {
 }
 
 private const val FLOOR = 158f
+
+/** What moves a little on the line. */
+internal fun Canvas.drying(scene: Scene) {
+    val edges = scene.edges
+    val far = scene.shade(0.16f)
+    for ((index, hung) in listOf(Triple(SHIRT, 98f, 29f), Triple(TROUSERS, 190f, 27f), Triple(LOST_SOCK, 268f, 20f), Triple(SHIRT, 340f, 12f)).withIndex()) {
+        val (shape, x, y) = hung
+        withTranslation(x, edges.top + y) {
+            rotate(sin(scene.time * 1.3f + index) * 4)
+            drawPath(shape, scene.solid(far))
+            for (side in listOf(-1, 1)) drawLine(side * 9f, -5f, side * 9f, 5f, scene.line(scene.shade(0.3f), 4f))
+        }
+    }
+}
 
 /** Open on the right, where its door hangs; one of its lamps is lit for each sock that is in. */
 internal fun Canvas.machine(scene: Scene, box: RectF, gateTop: Float, gateBottom: Float, x: Float, y: Float, washing: Float, home: Int, count: Int) {

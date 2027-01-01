@@ -34,7 +34,7 @@ class MarbleHerding : Level() {
     }
 
     @VisibleForTesting
-    internal val scene: Scene by lazy { Scene(this, R.string.scene59, step = ::step, draw = { paint() }, touch = ::touch) }
+    internal val scene: Scene by lazy { Scene(this, R.string.scene59, behind = true, step = ::step, draw = { paint() }, touch = ::touch) }
 
     @VisibleForTesting
     internal val marbles by lazy {
@@ -149,13 +149,22 @@ class MarbleHerding : Level() {
         marble.isHome = marble.x < right - RADIUS - 6
     }
 
+    /** All that stands still, until one more is in; then the machine shakes. */
+    private val room by lazy { Still(scene) { laundry(scene); if (washing == 0f) machine(marbles.count { it.isHome }) } }
+
+    private fun Canvas.machine(home: Int) {
+        val box = RectF(-scene.reach + 4, PEN_TOP - 16, -scene.reach + PEN_WIDTH, PEN_BOTTOM + 8)
+        machine(scene, box, GATE_TOP, GATE_BOTTOM, drum, MIDDLE, washing, home, washed.size)
+    }
+
     private fun Canvas.paint() {
-        laundry(scene)
-        val left = -scene.reach + 4
-        val right = -scene.reach + PEN_WIDTH
+        val home = marbles.count { it.isHome }
+        if (washing == 0f) room.run { show(home) }
+        drying(scene)
         val shake = if (washing > 0) sin(scene.time * 60) * 2 else 0f
+        if (washing > 0) room.run { show(-1) }
         withTranslation(shake, 0f) {
-            machine(scene, RectF(left, PEN_TOP - 16, right, PEN_BOTTOM + 8), GATE_TOP, GATE_BOTTOM, drum, MIDDLE, washing, marbles.count { it.isHome }, washed.size)
+            if (washing > 0) machine(home)
             marbles.filter { it.isHome }.forEach { marble(it) }
             if (washing > 0) water(scene, drum, MIDDLE, washing)
         }
