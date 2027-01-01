@@ -17,7 +17,7 @@
     <string name="scene38">一扇关着的门，有人敲了三下</string>
     <string name="scene39">一把装在盒子里的卷尺，上面有一个按钮</string>
     <string name="scene40">上下两根进度条，各有一个按钮，下面那根是灰色的</string>
-    <string name="scene41">进度条自己在填满，却从一个洞里漏出来</string>
+    <string name="scene41">进度条是一根自己灌满的水管，水流到薄弱处就会爆开；下面的水洼里漂着一只鸭子</string>
     <string name="scene42">进度条的位置是虚线，还有一个屏幕，箭头从上边缘向下</string>
     <string name="scene43">一根不再填满的粗进度条，和一把剪刀</string>
     <string name="scene44">数字站在进度条左端，进度条像跷跷板一样倾斜</string>
@@ -28,7 +28,7 @@
     <string name="scene49">一把挂锁，和一个输入密码的框</string>
     <string name="scene50">沙子全在下面的沙漏</string>
     <string name="scene51">没有进度条，只有两个点，在它本该开始和结束的地方，第一个点在跳动</string>
-    <string name="scene53">下着雨，一把撑开的伞遮住进度条</string>
+    <string name="scene53">下着雨，一个气鼓鼓的小人撑着大伞，不让进度条淋湿，风把伞边掀了起来</string>
     <string name="scene54">一颗滚动的弹珠，屏幕边缘的洞周围有一个跳动的圆环</string>
     <string name="scene55">关卡看起来离得太近了：数字的下半部分和一段进度条，非常巨大</string>
     <string name="scene56">一个平底锅，里面有九粒玉米</string>

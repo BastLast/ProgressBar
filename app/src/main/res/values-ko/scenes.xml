@@ -17,7 +17,7 @@
     <string name="scene38">닫힌 문. 누군가 세 번 노크함</string>
     <string name="scene39">케이스에 든 줄자. 위에 버튼이 있음</string>
     <string name="scene40">위아래로 놓인 막대 두 개와 각각의 버튼. 아래 막대는 회색임</string>
-    <string name="scene41">막대가 저절로 차오르지만 구멍으로 새고 있음</string>
+    <string name="scene41">막대는 저절로 차오르는 관이고, 물이 약한 곳에 닿으면 터짐. 아래 웅덩이에는 오리가 떠 있음</string>
     <string name="scene42">막대 자리에 점선, 그리고 위쪽 끝에서 화살표가 내려오는 화면</string>
     <string name="scene43">더 이상 차지 않는 두꺼운 막대와 가위</string>
     <string name="scene44">숫자가 막대 왼쪽 끝에 서 있고, 막대는 시소처럼 기울어 있음</string>
@@ -28,7 +28,7 @@
     <string name="scene49">자물쇠와 비밀번호 입력란</string>
     <string name="scene50">모래가 모두 아래에 있는 모래시계</string>
     <string name="scene51">막대는 없고, 시작과 끝이 있어야 할 곳에 점 두 개만 있음. 첫 번째 점이 뛰고 있음</string>
-    <string name="scene53">비가 내리고, 펼친 우산이 막대를 가리고 있음</string>
+    <string name="scene53">비가 내리고, 뾰로통한 꼬마가 커다란 우산으로 막대를 젖지 않게 지키고 있음. 바람에 우산 가장자리가 들림</string>
     <string name="scene54">굴러가는 구슬과 화면 가장자리 구멍 둘레에서 뛰는 고리</string>
     <string name="scene55">너무 가까이에서 본 레벨. 숫자 아랫부분과 막대 일부가 아주 크게 보임</string>
     <string name="scene56">옥수수 알 아홉 개가 든 프라이팬</string>
