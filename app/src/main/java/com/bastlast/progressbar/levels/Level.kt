@@ -766,7 +766,8 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     private fun drain() {
         val share = bar.progress / FULL.toFloat()
         bar.progress = 0
-        if (share == 0f || bar.width == 0) return
+        // Where the level draws its own, there is nothing to run out of this one
+        if (share == 0f || bar.width == 0 || !bar.isVisible) return
         val drop = View(this).apply {
             background = GradientDrawable().apply { setColor(paint(R.attr.fill)); cornerRadius = bar.height / 2f }
             x = bar.x
