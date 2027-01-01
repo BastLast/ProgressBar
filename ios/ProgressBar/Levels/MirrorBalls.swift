@@ -58,7 +58,7 @@ final class MirrorBalls: Level {
         near = balls.map { $0.at.distance(to: hole) < hard(15, 9) }
         filled = near.contains(true) ? 50 : 0
         guard near == [true, true] else { return }
-        dived = 0 // they are drawn diving, hard-check: 1.35
+        dived = 0
         tap(.medium)
         after(0.45) { [unowned self] in self.filled = 100 }
     }

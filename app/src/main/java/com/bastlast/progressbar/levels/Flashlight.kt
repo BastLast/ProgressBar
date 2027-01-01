@@ -162,7 +162,6 @@ class Flashlight : Level() {
     private fun Canvas.paint() {
         // In the hard version, each answer gives a glimpse of the cave
         val seen = max(light, max(0.3f * glimpse, if (isHard) 0.45f * surprise else 0f))
-        // The veil of before gave way to a night drawn in full, hard-check: 0.35, 0.88, 0.94, 1
         drawRect(scene.edges, scene.solid(night))
         cave(scene, night, day, seen)
         if (isHard) lighthouse(scene, night, day, if (isFlashing) sin(PI.toFloat() * sinceFlash / FLASH_SECONDS) else 0f)
