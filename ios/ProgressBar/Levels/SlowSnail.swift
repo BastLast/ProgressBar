@@ -5,7 +5,9 @@ import UIKit
 final class SlowSnail: Level {
     private lazy var snail = Snail(paint)
     private var x: CGFloat = 0, finger: CGFloat = 0, before: CGFloat = 0, owed: CGFloat = 0
-    private var speed: CGFloat = 0, shy = 0.0
+    private var speed: CGFloat = 0, shy = 0.0, held = 0.0
+    /// Seconds a finger has to settle once it has taken the snail: it always jumps a little.
+    private static let settles = 0.35
     override var fuse: Double { 50 }
     /// The bird: how often, for how long it stays, comes and leaves.
     private static let cycle = 4.6, stays = 1.4, comes = 1.0, leaves = 0.35
@@ -27,6 +29,7 @@ final class SlowSnail: Level {
             self.before = p.x
             self.owed = 0
             self.speed = 0
+            self.held = 0
         }
         snail.onMove = { [unowned self] _, p in self.finger = p.x }
     }
@@ -77,10 +80,11 @@ final class SlowSnail: Level {
     override func tick(_ dt: Double) {
         guard dt > 0 else { return }
         // Shares of the bar, so that it is as slow on every screen
-        let fastest = barWidth * hard(0.3, 0.2), crawl = barWidth * hard(0.29, 0.19), // hard-check: 0.29
+        let fastest = barWidth * hard(0.36, 0.27), crawl = barWidth * hard(0.29, 0.15),
             went = snail.isHeld ? finger - before : 0
         before = finger
-        speed += (went / CGFloat(dt) - speed) * CGFloat(1 - exp(-dt * 17))
+        held += dt
+        speed = held < SlowSnail.settles ? 0 : speed + (went / CGFloat(dt) - speed) * CGFloat(1 - exp(-dt * 12))
         if snail.isHeld && speed > fastest {
             if isHard { fall() }
             if shy <= 0 {

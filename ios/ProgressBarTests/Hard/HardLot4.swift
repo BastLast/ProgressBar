@@ -108,6 +108,18 @@ extension SolveTests {
 
     private func slide(_ from: String, _ to: String) { dragHard([middle(from), middle(to)], in: 0.7) }
 
+    /// A finger jumps as it takes the snail: that is not hurrying it. Later, it is.
+    func testTheSnailIsTaken() {
+        openHard(57)
+        wait(0.3)
+        let level = level as! SlowSnail, p = middle("snail"), jump = level.barWidth * 0.06
+        level.down(p)
+        drag([p, at(p.x + jump, p.y)], in: 0.06, up: false)
+        wait(0.6)
+        XCTAssertEqual(falls, 0, "only taken")
+        XCTAssertGreaterThan(level.filled, 1, "and it has come along")
+    }
+
     func testHardLot4() { check(hardLot4, old: SolveTests.oldStillWinsLot4) }
 
     /// Tapped one by one, at the pace of a hand, the first ones are back before the last one is flat.

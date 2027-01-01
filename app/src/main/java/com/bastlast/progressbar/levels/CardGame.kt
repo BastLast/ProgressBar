@@ -26,14 +26,17 @@ import kotlin.math.sqrt
  * he will not play as long as he sees it. It is to be laid face down, as his. He then pushes his card forward as the bar
  * fills; turned up again, both are shown, and that of the player is worth one more.
  *
- * HARDCORE: three hands in a row against him, of any length. The phone buzzes at the end of each, and the card is to be
- * shown at once, or he has had a look at it. See CardHands.
+ * HARDCORE: he plays when he pleases. The phone buzzes as he does, and the card is to be shown at once, or he has had a
+ * look at it. See CardBuzz.
  */
 class CardGame : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private val back: Scene by lazy { Scene(this, R.string.scene27, behind = true, step = ::step, draw = { fox.run { body() } }) }
     private val front: Scene by lazy { Scene(this, R.string.scene27, draw = { paint() }, touch = ::touch) }
     private val fox by lazy { CardFox(back) }
-    private val hands by lazy { CardHands() }
+    private val buzz by lazy { CardBuzz() }
+
+    /** It would burn where nobody can see it. */
+    override val hasFuse = false
     private var faceDown = false
 
     /** How far the screen is from facing the floor, in degrees, and how far the card has turned over, from 0 to 180. */
@@ -44,8 +47,6 @@ class CardGame : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private var won = 0f
     private var waited = 0f
 
-    /** Seconds his card is still seen, between two hands. */
-    private var shown = 0f
     private val camera = Camera()
     private val slant = Matrix()
     private val mine by lazy { CardBack(front, WIDE, HIGH) }
@@ -76,33 +77,27 @@ class CardGame : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         val before = turned
         turned = turned.towards(((RISES - lean) / (RISES - LIES)).coerceIn(0f, 1f) * 180, 10f, seconds)
         if (before < 90 && turned >= 90) moan()
-        shown = (shown - seconds).coerceAtLeast(0f)
-        if (isHard && filled < FULL) playHands(seconds)
+        if (isHard && filled < FULL) waitForTheBuzz(seconds)
         if (filled == FULL) {
             if (won > 0 || lean > SEEN) won += seconds else waited += seconds
         }
-        val played = if (isHard) filled * CardHands.COUNT / FULL.toFloat() % 1 else filled / FULL.toFloat()
-        fox.step(seconds, seen = (1 - turned / 90).coerceIn(0f, 1f), pushes = if (won > 0) 1f else played, isShowing = won > 0.25f || shown > 0, creeps = if (isHard) hands.haste else 0f)
+        fox.step(seconds, seen = (1 - turned / 90).coerceIn(0f, 1f), pushes = if (won > 0) 1f else filled / FULL.toFloat(), isShowing = won > 0.25f, creeps = if (isHard && filled < FULL) buzz.haste else 0f)
     }
 
-    private fun playHands(seconds: Float) {
-        val event = hands.step(seconds, faceDown, isUp = lean > SEEN)
-        filled = (hands.share * FULL).toInt()
+    private fun waitForTheBuzz(seconds: Float) {
+        val event = buzz.step(seconds, faceDown, isUp = lean > SEEN)
+        filled = if (event == CardBuzz.Event.SHOWN) FULL else (buzz.share * (FULL - 1)).toInt()
         when (event) {
-            CardHands.Event.BUZZ -> {
-                front.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+            CardBuzz.Event.BUZZ -> {
                 play(Sound.HINT)
+                // Three times, to be felt through a table
+                for (beat in 0L..2L) after(beat * 110) { front.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS) }
             }
-            CardHands.Event.TICK -> {
-                front.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
-                play(Sound.KNOCK, 1.6f, 0.4f)
-            }
-            CardHands.Event.SHOWN -> shown = SHOWN_S
-            CardHands.Event.PEEKED -> {
+            CardBuzz.Event.PEEKED -> {
                 fox.hasThrown = true
                 fall()
             }
-            null -> Unit
+            else -> Unit
         }
     }
 
@@ -127,9 +122,7 @@ class CardGame : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
 
     private fun Canvas.paint() {
         drawRect(front.edges.left, front.toY(bar.bottom.toFloat()), front.edges.right, front.edges.bottom, front.solid(front.shade(0.09f)))
-        // One less than the player has; in the hard version, one less again for each hand that is left
-        val left = if (!isHard || filled == FULL) 0 else CardHands.COUNT - 1 - hands.won + if (shown > 0) 1 else 0
-        val worth = (number.text.toString().toInt() - 1 - left).toString()
+        val worth = (number.text.toString().toInt() - 1).toString()
         fox.run { paws { card(HIS_WIDE, HIS_HIGH, fox.cardTurned, worth) } }
         // Higher over the table while it turns over, and a hop once it has won
         val lift = sin(turned * PI.toFloat() / 180) * 30 + sin((won / 0.35f).coerceAtMost(1f) * PI.toFloat()) * 14
@@ -171,7 +164,6 @@ class CardGame : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         const val HIGH = 118f
         const val HIS_WIDE = 122f
         const val HIS_HIGH = 70f
-        const val SHOWN_S = 1f
         const val SCENE_S = 1.6f
         const val PATIENCE_S = 4f
     }

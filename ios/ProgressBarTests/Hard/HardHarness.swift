@@ -92,10 +92,12 @@ extension SolveTests {
                 let lasts = level.fuse
                 wait(Hardcore.grace + lasts - 0.5)
                 let isWaitingEnough = id == 20
+                // Where there is no fuse, nothing happens to who does nothing
+                let isFree = isWaitingEnough || !level.hasFuse
                 XCTAssertEqual(falls, 0, "\(id): a fall before the end of the fuse, for who does nothing")
                 XCTAssertEqual(isWon, isWaitingEnough, "\(id): won by who does nothing")
                 wait(Hardcore.rest + 0.6)
-                XCTAssertEqual(falls, isWaitingEnough ? 0 : 1, "\(id): what the fuse costs")
+                XCTAssertEqual(falls, isFree ? 0 : 1, "\(id): what the fuse costs")
             }
             // Whatever goes wrong in the same instant, one fall
             openHard(id)

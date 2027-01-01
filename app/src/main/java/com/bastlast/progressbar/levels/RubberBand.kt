@@ -20,15 +20,15 @@ import kotlin.math.sqrt
  * The bar is the rope of a circus, and it is a rubber band: pull it far, and let go. Not far enough, it fills a little
  * and empties at once. The acrobat who stands on it goes wherever it sends him.
  *
- * HARDCORE: three trapezes, one after the other, to be caught: each at its height, which the band tells on its poles.
- * See RubberBandHard.kt.
+ * HARDCORE: a trapeze swings over him, and he is to be let go at the right moment to catch it, three times. See
+ * RubberBandHard.kt.
  */
 class RubberBand : Level() {
     private val scene: Scene by lazy { Scene(this, R.string.scene79, step = ::step, draw = { paint() }, touch = ::touch) }
     private val acrobat by lazy { Acrobat(scene) }
 
     @VisibleForTesting
-    internal val trapezes by lazy { Trapezes() }
+    internal val trapezes by lazy { Trapezes(scene) }
 
     /** Where the band is held along the bar, how far it is pulled, and how fast it comes back. */
     private var along = PERCH
@@ -45,8 +45,8 @@ class RubberBand : Level() {
     private var rise: Float? = null
     private var flown = 0f
 
-    /** As high as he is to go: told once and for all when he is let go, however slow the phone is. */
-    private var aim = 0f
+    /** Shot as high as he can be: less, and he only hops. */
+    private var isHigh = false
 
     override val fuse = 30
 
@@ -77,7 +77,7 @@ class RubberBand : Level() {
                 acrobat.fright = 1f
             }
             MotionEvent.ACTION_MOVE -> grip?.let {
-                pulled = (finger.y - it).coerceIn(if (isHard) 0f else scene.edges.top, scene.edges.bottom)
+                pulled = (finger.y - it).coerceIn(scene.edges.top, scene.edges.bottom)
                 hold(finger)
             }
             MotionEvent.ACTION_UP -> if (grip != null) letGo()
@@ -86,9 +86,10 @@ class RubberBand : Level() {
     }
 
     private fun hold(finger: PointF) {
-        along = finger.x.coerceIn(-scene.reach + 60, scene.reach - 60)
+        // Right under the trapeze, in the hard version: only the moment counts
+        along = if (isHard) PERCH else finger.x.coerceIn(-scene.reach + 60, scene.reach - 60)
         val isFar = strength() == 1f
-        if (isFar && !wasFar && !isHard) bar.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+        if (isFar && !wasFar) bar.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
         wasFar = isFar
     }
 
@@ -100,10 +101,8 @@ class RubberBand : Level() {
         flown = 0f
         play(Sound.DROP, 1.4f)
         if (isHard) {
-            trapezes.waitForHim()
-            // As high as it was pulled low
-            aim = Trapezes.height(pulled)
-            rise = sqrt(2 * GRAVITY * aim)
+            isHigh = strength == 1f
+            rise = sqrt(2 * GRAVITY * Trapezes.JUMP) * strength
             return
         }
         rise = if (strength == 1f) SHOT else sqrt(2 * GRAVITY * strength * 75)
@@ -150,8 +149,8 @@ class RubberBand : Level() {
         }
         above += before * seconds
         rise = before - if (filled == FULL) 0f else GRAVITY * seconds
-        if (isHard && before >= 0 && before - GRAVITY * seconds < 0) {
-            if (trapezes.isCaught(along, aim)) {
+        if (isHard && isHigh && before >= 0 && before - GRAVITY * seconds < 0) {
+            if (trapezes.isCaught()) {
                 bar.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
                 play(Sound.CLICK)
                 filled = trapezes.caught * FULL / Trapezes.COUNT
@@ -175,10 +174,10 @@ class RubberBand : Level() {
         circus(scene, acrobat.life, isCheering = filled == FULL)
         val end = scene.reach - 8
         val isHeld = isHard && trapezes.holds
-        val feetX = if (isHeld) trapezes.home else along
+        val feetX = if (isHeld) PERCH else along
         val feetY = if (isHeld) trapezes.feet else pulled - above - scene.dp(7)
         spotlight(scene, feetX, feetY)
-        if (isHard) trapezes.run { trapeze(scene) }
+        if (isHard) trapezes.run { trapeze() }
         val band = Path().apply {
             moveTo(-end, 0f)
             cubicTo((along - end) / 2, pulled * 0.5f, along - (along + end) * 0.3f, pulled, along, pulled)
@@ -195,7 +194,6 @@ class RubberBand : Level() {
             drawPath(part, scene.line(scene.fill, thickness))
         }
         for (side in listOf(-1, 1)) pole(scene, side * end)
-        if (isHard) trapezes.run { marks(scene, pulled) }
         val pose = if (isHeld) Acrobat.Pose.HANG else if (rise != null) Acrobat.Pose.FLY else Acrobat.Pose.BALANCE
         withRotation(if (isHeld) trapezes.lean else 0f, feetX, scene.edges.top - Trapezes.HUNG) {
             acrobat.run { stand(feetX, feetY, pose, if (grip != null) strength() else 0f, if (filled == FULL && !isHard) flown * 540 else 0f) }

@@ -15,7 +15,7 @@ class HardDTest : HardPlayer() {
         27 to {
             held(600, 0f, 5f, 8.4f)
             while (!isOver) {
-                face(5_000) { filling == 33 || filling == 66 }
+                face(9_000) { filling == 99 }
                 // Rounded down, the bar may say so an instant before the buzz
                 face(120)
                 react()
@@ -40,15 +40,11 @@ class HardDTest : HardPlayer() {
         }
     }
 
-    @Test fun aHandShownTooSoonIsToBePlayedAgain() = openHard(27).run {
+    @Test fun aCardShownTooSoonIsToBeLaidDownAgain() = openHard(27).run {
         held(1_600, 0f, 5f, 8.4f)
-        face(600)
+        face(1_500)
         held(1_500, 0f, 5f, 8.4f)
         assertEquals(0, onScreen { filling })
-        face(10_000) { filling == 33 }
-        face(120)
-        held(3_000, 0f, 5f, 8.4f)
-        assertEquals("a hand won is won", 33, onScreen { filling })
         assertEquals(0, falls)
         face(40_000)
         assertEquals("stolen", 1, falls)

@@ -3,16 +3,15 @@ import UIKit
 /// The bar is the rope of a circus, and it is a rubber band: pull it far, and let go. Not far enough, it fills a little
 /// and empties at once. The acrobat who stands on it goes wherever it sends him.
 ///
-/// HARDCORE: three trapezes, one after the other, to be caught: each at its height, which the band tells on its poles.
-/// See Trapezes.
+/// HARDCORE: a trapeze swings over him, and he is to be let go at the right moment to catch it, three times. See Trapezes.
 final class RubberBand: Level {
     private let back = Shape(), front = Shape()
     private lazy var circus = Circus(self)
-    private(set) lazy var trapezes = Trapezes(self)
+    private(set) lazy var trapezes = Trapezes(self, at: perch - W / 2)
     private var pull: CGFloat = 0, speed: CGFloat = 0, x: CGFloat = 0, held: CGPoint?
     private var isShot = false, since = 2.5
     /// How high the acrobat is over the band, and how fast he goes up; not while he is on it.
-    private var above: CGFloat = 0, rise: CGFloat?, aim: CGFloat = 0
+    private var above: CGFloat = 0, rise: CGFloat?, isHigh = false
     private var flown = 0.0
     /// How far it has to be pulled.
     private static let far: CGFloat = 115
@@ -43,8 +42,9 @@ final class RubberBand: Level {
 
     override func move(_ p: CGPoint) {
         guard let held else { return }
-        pull = (p.y - held.y).clamped(isHard ? 0 : -140, 170)
-        x = p.x.clamped(barLeft + 90, barLeft + barWidth - 90)
+        pull = (p.y - held.y).clamped(-140, 170)
+        // Right under the trapeze, in the hard version: only the moment counts
+        x = isHard ? perch : p.x.clamped(barLeft + 90, barLeft + barWidth - 90)
         speed = 0
     }
 
@@ -56,12 +56,13 @@ final class RubberBand: Level {
         guard share > 0.15 else { return }
         flown = 0
         Sounds.shared.play(.drop, degree: 3)
-        // As high as it was pulled low
-        aim = Trapezes.height(pull)
-        rise = isHard ? (2 * RubberBand.gravity * aim).squareRoot() : share >= 1 ? 620 : (2 * RubberBand.gravity * share * 75).squareRoot()
+        // Not pulled enough, he only hops
+        isHigh = share >= 1
+        let height = isHard ? share * share * Trapezes.jump : share * 75
+        rise = isHigh && !isHard ? 620 : (2 * RubberBand.gravity * height).squareRoot()
         speed = -pull * 30
         tap(share >= 1 ? .heavy : .light)
-        if isHard { trapezes.wait(); return }
+        if isHard { return }
         filled = 0
         if share >= 1 { isShot = true } else { filled = Double(share) * 70 }
     }
@@ -104,8 +105,8 @@ final class RubberBand: Level {
         above += before * CGFloat(dt)
         let after = before - (isShot ? 0 : RubberBand.gravity * CGFloat(dt))
         rise = after
-        if isHard && before >= 0 && after < 0 {
-            guard trapezes.isCaught(x - W / 2, aim) else { fall(); return }
+        if isHard && isHigh && before >= 0 && after < 0 {
+            guard trapezes.isCaught() else { fall(); return }
             tap(.medium)
             Sounds.shared.play(.click)
             filled = Double(trapezes.caught) * 100 / Double(Trapezes.count)
@@ -129,7 +130,7 @@ final class RubberBand: Level {
         front.isHidden = filled <= 0
         let isHeld = isHard && trapezes.holds
         let feet = isHeld ? trapezes.feet : CGPoint(x: x - W / 2, y: pull - above - 7)
-        if isHard { trapezes.show(pull) }
+        if isHard { trapezes.show() }
         circus.show(dt, feet, isHeld ? .hang : rise != nil ? .fly : .balance, squeezed: held == nil ? 0 : min(1, abs(pull) / RubberBand.far),
                     turn: isHeld ? trapezes.lean : isShot ? CGFloat(flown) * 540 : 0, isCheering: isShot || isWon)
     }

@@ -16,6 +16,7 @@ import com.bastlast.progressbar.levels.RubberBand
 import com.bastlast.progressbar.levels.Seesaw
 import com.bastlast.progressbar.levels.Sticker
 import com.bastlast.progressbar.levels.SpiritLevel
+import com.bastlast.progressbar.levels.Trapezes
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -31,11 +32,10 @@ class HardLot3Test : HardPlayer() {
     /** On a busy machine the drawings live several times more slowly than the clock the fuse goes by: it waits for them. */
     override val ways = mapOf<Int, Activity.() -> Unit>(
         79 to {
-            val band = this as RubberBand
             live(800)
             while (!isOver) {
                 react()
-                pull { band.trapezes.depth }
+                pull(140f) { abs(it.beside(Trapezes.FLIGHT_S + 0.03f)) < 14 }
                 live(1_800)
             }
         },
@@ -165,20 +165,19 @@ class HardLot3Test : HardPlayer() {
     )
 
     /** Draws the band down under the trapeze, and lets go. */
-    private fun Activity.pull(depth: () -> Float) {
-        val x = onScreen { (this as RubberBand).trapezes.home }
-        val start = near(on(x, 0f))
-        val shift = start.second - on(x, 0f).second
+    /** Pulled that far, in dp, and let go as soon as the trapeze is where it should. */
+    private fun Activity.pull(depth: Float, isThere: (Trapezes) -> Boolean) {
+        val start = near(on(RubberBand.PERCH, 0f))
+        val far = depth * resources.displayMetrics.density
         val down = SystemClock.uptimeMillis()
         send(MotionEvent.ACTION_DOWN, down, start)
-        for (step in 1..20) {
-            send(MotionEvent.ACTION_MOVE, down, start.first to on(x, onScreen { depth() } * step / 20).second + shift)
+        for (step in 1..12) {
+            send(MotionEvent.ACTION_MOVE, down, start.first to start.second + far * step / 12)
             rest(15)
         }
-        val end = start.first to near(on(x, onScreen { depth() })).second + shift
-        send(MotionEvent.ACTION_MOVE, down, end)
-        rest(30)
-        send(MotionEvent.ACTION_UP, down, end)
+        val limit = SystemClock.uptimeMillis() + 10_000
+        while (!isOver && SystemClock.uptimeMillis() < limit && !onScreen { isThere((this as RubberBand).trapezes) }) rest(5)
+        send(MotionEvent.ACTION_UP, down, start.first to start.second + far)
     }
 
     /** One corner of the poster, as far as the middle. */
@@ -277,13 +276,13 @@ class HardLot3Test : HardPlayer() {
     }
 
     @Test fun theTrapezeIsMissed() {
-        for (share in listOf(0.45f, 1.6f)) {
+        for ((depth, falling) in listOf(60f to 0, 140f to 1)) {
             openHard(79).run {
                 live(1_700)
-                pull { (this as RubberBand).trapezes.depth * share }
-                live(600)
+                pull(depth) { abs(it.beside(Trapezes.FLIGHT_S)) > 90 }
+                live(800)
             }
-            assertEquals(if (share < 1) "too weak" else "too strong", 1, falls)
+            assertEquals(if (falling == 0) "a hop is nothing" else "nothing to catch", falling, falls)
         }
     }
 

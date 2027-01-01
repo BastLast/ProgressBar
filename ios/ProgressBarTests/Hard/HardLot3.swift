@@ -12,21 +12,21 @@ extension SolveTests {
     var hard3: [Int: () -> Void] {
         [
             79: {
-                let trapezes = (self.level as! RubberBand).trapezes, W = self.level.W, y = self.level.barY
+                let trapezes = (self.level as! RubberBand).trapezes, y = self.level.barY
                 self.wait(1)
                 while !self.isOver {
-                    let from = self.near(self.at(W / 2 + trapezes.home, y))
+                    let from = self.near(self.at(self.level.W / 2 - 175, y))
                     self.react()
                     self.level.down(from)
-                    // Follows the ring, a little late, then lets go
-                    for step in 1...40 where !self.isOver {
-                        self.level.move(self.at(from.x, from.y + trapezes.depth * CGFloat(step) / 40))
+                    for step in 1...12 where !self.isOver {
+                        self.level.move(self.at(from.x, from.y + 140 * CGFloat(step) / 12))
                         self.wait(0.02)
                     }
-                    self.level.move(self.at(from.x, from.y + trapezes.depth + self.near(.zero).y))
-                    self.wait(0.05)
+                    // Let go before it is there, and not quite when it should be
+                    self.waitForTrapeze { abs(trapezes.beside(in: Trapezes.flight + 0.02)) < 12 }
+                    self.wait(0.01 + Double(abs(self.near(.zero).x)) / 400)
                     self.level.up(from)
-                    self.wait(2)
+                    self.wait(1.8)
                 }
             },
             62: {
@@ -148,18 +148,24 @@ extension SolveTests {
 
     func testHardLot3() { check(hard3, old: SolveTests.oldStillWins3) }
 
-    func testTheTrapezes() {
-        for depth in [0.45, 1.6] as [CGFloat] {
-            openHard(79)
-            let trapezes = (level as! RubberBand).trapezes, from = at(level.W / 2 + trapezes.home, level.barY)
-            wait(2)
+    func testTheTrapeze() {
+        openHard(79)
+        let trapezes = (level as! RubberBand).trapezes, from = at(level.W / 2 - 175, level.barY)
+        wait(2)
+        for (pull, falling) in [(60, 0), (140, 1)] as [(CGFloat, Int)] {
             level.down(from)
-            level.move(at(from.x, from.y + trapezes.depth * depth))
-            wait(0.2)
+            level.move(at(from.x, from.y + pull))
+            waitForTrapeze { abs(trapezes.beside(in: Trapezes.flight)) > 90 }
             level.up(from)
-            wait(0.6)
-            XCTAssertEqual(falls, 1, depth < 1 ? "too weak" : "too strong")
+            wait(0.8)
+            XCTAssertEqual(falls, falling, falling == 0 ? "a hop is nothing" : "nothing to catch")
+            XCTAssertEqual(trapezes.caught, 0)
         }
+    }
+
+    /// As it comes, without the delay of who would only follow it.
+    private func waitForTrapeze(_ isThere: () -> Bool) {
+        for _ in 0..<600 where !isOver && !isThere() { wait(1 / 60) }
     }
 
     func testAGhostIsNotToBeMissed() {

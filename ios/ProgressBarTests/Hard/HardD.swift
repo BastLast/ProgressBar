@@ -13,7 +13,7 @@ extension SolveTests {
                 self.wait(0.6)
                 while !self.isOver {
                     self.hold = self.held(0, 0, -1)
-                    self.waitFor(5) { card.hands.late != nil }
+                    self.waitFor(8) { card.buzz.late != nil }
                     // The time to turn it, and to look
                     self.wait(0.4)
                     self.hold = Motion()
@@ -24,31 +24,24 @@ extension SolveTests {
         ]
     }
 
-    /// Shown before the buzz, a hand is only to be played again; left after it, the card is stolen, but not without warning.
-    func testTheThreeHands() {
+    /// Shown before the buzz, the card is only to be laid down again; left after it, it is stolen.
+    func testTheBuzz() {
         openHard(27)
         let card = level as! CardGame
         wait(1.6)
-        for _ in 0..<4 {
+        for _ in 0..<3 {
             hold = held(0, 0, -1)
-            wait(0.7)
-            XCTAssertNil(card.hands.late, "no hand is that short")
+            wait(2.3)
+            XCTAssertNil(card.buzz.late, "he never plays that soon")
             hold = Motion()
-            wait(0.7)
+            wait(1.2)
             XCTAssertEqual(level.filled, 0, accuracy: 0.1)
         }
-        hold = held(0, 0, -1)
-        waitFor(3) { card.hands.late != nil }
-        XCTAssertEqual(level.filled, 100 / 3, accuracy: 0.1)
-        wait(1.5)
         XCTAssertEqual(falls, 0)
-        hold = Motion()
-        wait(3)
-        XCTAssertEqual(level.filled, 100 / 3, accuracy: 0.1, "a hand won is won")
         hold = held(0, 0, -1)
-        waitFor(3) { card.hands.late != nil }
-        wait(1.8)
+        waitFor(8) { card.buzz.late != nil }
+        XCTAssertFalse(isWon, "the card is still to be shown")
+        wait(1.3)
         XCTAssertEqual(falls, 1, "stolen")
-        XCTAssertFalse(isWon)
     }
 }

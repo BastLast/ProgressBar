@@ -4,23 +4,25 @@ import UIKit
 /// he will not play as long as he sees it. It is to be laid face down, as his. He then pushes his card forward as the bar
 /// fills; turned up again, both are shown, and that of the player is worth one more.
 ///
-/// HARDCORE: three hands in a row against him, of any length. The phone buzzes at the end of each, and the card is to be
-/// shown at once, or he has had a look at it. See CardHands.
+/// HARDCORE: he plays when he pleases. The phone buzzes as he does, and the card is to be shown at once, or he has had a
+/// look at it. See CardBuzz.
 final class CardGame: Level {
     private lazy var fox = CardFox(self)
-    private(set) lazy var hands = CardHands()
+    private(set) lazy var buzz = CardBuzz()
     private var card: PlayingCard!
     private var isFaceDown = false
     /// How far the screen is from facing the floor, and how far the card has turned over: from 0 to 180 degrees.
     private var lean = 180.0
     private(set) var turned = 0.0
-    /// Seconds since the win can be seen, and those spent waiting for it; and those his card is still seen, between two hands.
-    private var won = 0.0, waited = 0.0, shown = 0.0
+    /// Seconds since the win can be seen, and those spent waiting for it.
+    private var won = 0.0, waited = 0.0
     private var middle: CGFloat { min(H - barY - 64, 170) }
-    /// Between which slopes of the phone the card turns over, and from which one it is shown again, between two hands.
+    /// Between which slopes of the phone the card turns over, and from which one it is shown again.
     private static let rises = 105.0, lies = 30.0, seen = 75.0
     private static let scene = 1.6, patience = 4.0
     override var usesMotion: Bool { true }
+    /// It would burn where nobody can see it.
+    override var hasFuse: Bool { false }
 
     override func build() {
         fox.build()
@@ -36,20 +38,20 @@ final class CardGame: Level {
     }
 
     override func tick(_ dt: Double) {
-        if isHard { playHands(dt) } else { filled += dt * (isFaceDown ? 60 : -60) }
+        if isHard { waitForTheBuzz(dt) } else { filled += dt * (isFaceDown ? 60 : -60) }
         live(dt)
     }
 
-    private func playHands(_ dt: Double) {
-        shown = max(0, shown - dt)
-        let event = hands.step(dt, isFaceDown, isUp: lean > CardGame.seen)
-        filled = hands.share * 100
+    private func waitForTheBuzz(_ dt: Double) {
+        let event = buzz.step(dt, isFaceDown, isUp: lean > CardGame.seen)
+        filled = event == .shown ? 100 : buzz.share * 99
         switch event {
-        case .buzz: tap(.heavy); Sounds.shared.play(.hint)
-        case .tick: tap(.light); Sounds.shared.play(.knock, share: 0.4, degree: 6)
-        case .shown: shown = 1
+        case .buzz:
+            Sounds.shared.play(.hint)
+            // Three times, to be felt through a table
+            for beat in 0..<3 { after(Double(beat) * 0.11) { [weak self] in self?.tap(.heavy) } }
         case .peeked: fox.hasThrown = true; fall()
-        case nil: break
+        default: break
         }
     }
 
@@ -68,10 +70,8 @@ final class CardGame: Level {
         let before = turned
         turned += (((CardGame.rises - lean) / (CardGame.rises - CardGame.lies)).clamped(0, 1) * 180 - turned) * min(1, 10 * dt)
         if before < 90 && turned >= 90 { moan() }
-        // One less than the player has; in the hard version, one less again for each hand that is left
-        let left = !isHard || isWon ? 0 : 2 - hands.won + (shown > 0 ? 1 : 0), share = isHard ? (filled * 3 / 100).truncatingRemainder(dividingBy: 1) : filled / 100
-        fox.worth = place - 1 - left
-        fox.step(CGFloat(dt), seen: CGFloat(1 - turned / 90).clamped(0, 1), pushes: won > 0 ? 1 : CGFloat(share), isShowing: won > 0.25 || shown > 0, creeps: isHard ? CGFloat(hands.haste) : 0)
+        fox.worth = place - 1
+        fox.step(CGFloat(dt), seen: CGFloat(1 - turned / 90).clamped(0, 1), pushes: won > 0 ? 1 : CGFloat(filled / 100), isShowing: won > 0.25, creeps: isHard && !isWon ? CGFloat(buzz.haste) : 0)
         // Higher over the table while it turns over, and a hop once it has won
         let lift = CGFloat(sin(turned * .pi / 180) * 30 + sin(min(1, won / 0.35) * .pi) * 14)
         card.center = CGPoint(x: 0, y: middle - lift)

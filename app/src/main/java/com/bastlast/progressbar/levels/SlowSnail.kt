@@ -41,6 +41,9 @@ class SlowSnail : Level() {
     private var speed = 0f
     private var measured = 0L
 
+    /** When the finger took the snail: it always jumps a little, and has a moment to settle. */
+    private var heldAt = 0L
+
     /** The speed of the finger by its own clock, for the hard version: a phone that hiccups must not cost a fall. */
     private var ownSpeed = 0f
     private var moved = 0f
@@ -71,6 +74,7 @@ class SlowSnail : Level() {
                 grip = at - way
                 speed = 0f
                 ownSpeed = 0f
+                heldAt = SystemClock.uptimeMillis()
                 moved = at
                 movedAt = scene.touchedAt
             }
@@ -96,6 +100,7 @@ class SlowSnail : Level() {
         speed = speed.towards(if (finger == null) 0f else abs(finger - last) / elapsed, 9f, elapsed)
         last = finger ?: last
         if (isHard) speed = if (finger == null || now - movedAt > 3 * MEASURED_MS) 0f else ownSpeed
+        if (now - heldAt < SETTLES_MS) speed = 0f
         if (speed > tooFast) {
             if (isHard) fall()
             afraid = FEAR_SECONDS
@@ -254,6 +259,7 @@ class SlowSnail : Level() {
         const val LEAVES = 0.35f
         const val STILL = 0.05f
         const val MEASURED_MS = 70L
+        const val SETTLES_MS = 350L
         const val FEAR_SECONDS = 0.7f
 
         val SHELL = Path().apply {
