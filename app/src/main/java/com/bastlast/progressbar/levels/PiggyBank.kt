@@ -231,7 +231,9 @@ class PiggyBank : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         if (coins.any { it.way >= 1 && it.isButton }) fall()
         landed += coins.count { it.way >= 1 && !it.isButton }
         coins.removeAll { it.way >= 1 }
-        filled = landed * FULL / TAPS
+        // The last coin does not save who tips the button along: it is on its way too
+        val isButtonComing = upsideDown > SETTLED_SECONDS && loose.any { it.isButton }
+        if (landed < TAPS || !isButtonComing) filled = landed * FULL / TAPS
     }
 
     private fun Canvas.paint() {

@@ -291,7 +291,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
 
     /** On the left, but where a level has its number up there: then it is on the right of all, beyond a bar cut short. */
     private fun placeClock() {
-        if (number.left < bar.left + bar.width / 4 && number.top < bar.height) {
+        if (isNumberInTheCorner()) {
             findViewById<View>(R.id.clock).updateLayoutParams<ConstraintLayout.LayoutParams> {
                 startToStart = ConstraintLayout.LayoutParams.UNSET
                 endToEnd = ConstraintLayout.LayoutParams.PARENT_ID
@@ -299,6 +299,8 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
             }
         }
     }
+
+    private fun isNumberInTheCorner() = number.left < bar.left + bar.width / 4 && number.top < bar.height
 
     private fun showClock() {
         findViewById<TextView>(R.id.clock).text = Run.write(Run.elapsed(this))
@@ -346,6 +348,8 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         handler.removeCallbacksAndMessages(null)
         if (mode == Mode.CLIMB && !won) Hard.stopClock(this)
         if (!isHard) patience.save()
+        // The screen under this one is shown before this one is stopped
+        if (isFinishing) goAway()
         if (inRun && !won) {
             Run.stopClock(this)
         }
@@ -613,6 +617,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
 
     /** Whether it was touched, or moved: until then it can be left for nothing. */
     private var isBegun = false
+    private var isAway = false
 
     /** Whether what it takes is not at hand, rather than too hard. */
     private val isMissing get() = needsAnObject && Hard.fallsOn(this, javaClass.id) < Hardcore.CAP
@@ -640,21 +645,23 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
 
     override fun onStart() {
         super.onStart()
+        isAway = false
         if (mode == Mode.CLIMB && whenLeft != WhenLeft.FALLS) {
             Hard.takeBurnt(this, javaClass.id, whenLeft == WhenLeft.BURNS)?.let { burnt = it.toFloat() }
         }
     }
 
-    /** Away from the level: that is a fall, once it was touched. */
     override fun onStop() {
         super.onStop()
-        if (!isHard || won || isFallen) {
+        if (isHard && isChangingConfigurations) isChangingScreens = true else goAway()
+    }
+
+    /** Away from the level: that is a fall, once it was touched. */
+    private fun goAway() {
+        if (!isHard || won || isFallen || isAway) {
             return
         }
-        if (isChangingConfigurations) {
-            isChangingScreens = true
-            return
-        }
+        isAway = true
         if (whenLeft != WhenLeft.FALLS) {
             if (mode == Mode.CLIMB) Hard.keep(this, javaClass.id, burnt.toLong())
         } else if (isBegun) {
@@ -667,6 +674,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         if (mode == Mode.CLIMB) {
             Hard.startClock()
             handler.post(::showHardWayOut)
+            findViewById<View>(R.id.level).doOnLayout { signs.isOnTheRight = isNumberInTheCorner() }
         }
         tickedAt = SystemClock.uptimeMillis()
         handler.post(::burn)

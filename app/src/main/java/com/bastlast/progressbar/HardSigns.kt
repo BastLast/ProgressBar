@@ -42,6 +42,13 @@ class HardSigns(context: Context) : View(context) {
             invalidate()
         }
 
+    /** Where the left is taken by the number of the level. */
+    var isOnTheRight = false
+        set(value) {
+            field = value
+            invalidate()
+        }
+
     init {
         // Over the drawings of the level, under the way back, which is where a finger goes
         elevation = 2 * dp
@@ -66,7 +73,7 @@ class HardSigns(context: Context) : View(context) {
         canvas.drawLine(from, TOP, to, TOP, paint.of(line, 1f))
         if (left > 0) canvas.drawLine(from + 1.5f, TOP, end.coerceAtLeast(from + 1.5f), TOP, paint.of(fill, 3 + swell))
         if (left > 0 && left < 1) spark(canvas, end)
-        if (falls >= 0) count(canvas, from)
+        if (falls >= 0) count(canvas, from, to)
     }
 
     private fun spark(canvas: Canvas, x: Float) {
@@ -79,9 +86,10 @@ class HardSigns(context: Context) : View(context) {
     }
 
     /** A bar in two pieces, and how many times one fell. */
-    private fun count(canvas: Canvas, x: Float) {
+    private fun count(canvas: Canvas, from: Float, to: Float) {
         val words = paint.of(ink, 0f).apply { style = Paint.Style.FILL; textSize = 14 * resources.configuration.fontScale.coerceAtMost(1.3f); typeface = android.graphics.Typeface.create("sans-serif-black", android.graphics.Typeface.NORMAL) }
         val wide = words.measureText(falls.toString())
+        val x = if (isOnTheRight) to - 33 - wide else from
         canvas.drawRect(x - 2, 11f, x + 36 + wide, 29f, paint.of(ground, 0f).apply { style = Paint.Style.FILL })
         canvas.drawText(falls.toString(), x + 31, 25f, paint.of(ink, 0f).apply { style = Paint.Style.FILL })
         canvas.drawLine(x + 4, 18f, x + 11, 20f, paint.of(fill, 5f))

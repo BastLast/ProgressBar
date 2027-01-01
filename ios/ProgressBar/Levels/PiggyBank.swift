@@ -17,7 +17,7 @@ final class PiggyBank: Level {
     private var coins: [(view: UIView, way: Double)] = []
     /// Which of the things inside is the trouser button, if there is one: never the first to come.
     private lazy var odd: Int? = hard(nil, .random(in: 1...4))
-    private lazy var inside = hard(5, 6) // once for all, hard-check: 5 5 5
+    private lazy var inside = hard(5, 6) // once for all, hard-check: 5
     override var fuse: Double { 40 }
     private let crack = Shape()
     private var blows = 0
@@ -195,7 +195,7 @@ final class PiggyBank: Level {
             Sounds.shared.play(.drop)
         }
         // Poured or carried, one that reaches the bar is in it
-        for (coin, _) in loose where coin.center.y < barY + near && (coin.isHeld || isPouring) && abs(coin.center.x - W / 2) < barWidth / 2 + 20 {
+        for (coin, _) in loose.sorted(by: { a, _ in a.coin.accessibilityIdentifier == PiggyBank.button }) where coin.center.y < barY + near && (coin.isHeld || isPouring) && abs(coin.center.x - W / 2) < barWidth / 2 + 20 {
             loose.removeAll { $0.coin === coin }
             coin.removeFromSuperview()
             land(isButton: coin.accessibilityIdentifier == PiggyBank.button)
@@ -206,7 +206,13 @@ final class PiggyBank: Level {
         if isButton { fall(); return }
         tap(.medium)
         landed += 1
-        filled = Double(landed) * 20
+        count()
+    }
+
+    /// The last coin does not save who tips the button along: it is on its way too.
+    private func count() {
+        let isButtonComing = over > 0.5 && loose.contains { $0.coin.accessibilityIdentifier == PiggyBank.button }
+        if landed < 5 || !isButtonComing { filled = Double(landed) * 20 }
     }
 
     private func fly(_ dt: Double) {
@@ -239,6 +245,8 @@ final class PiggyBank: Level {
         jolt = max(0, jolt - dt * 2.5)
         fly(dt)
         roll(dt)
+        // The phone turned back in time, the button fell again
+        if isHard && landed == 5 { count() }
         // From the slot to the bar, faster and faster, spinning
         let from = base - (PiggyBank.slot + PiggyBank.coin) * size
         for index in coins.indices {

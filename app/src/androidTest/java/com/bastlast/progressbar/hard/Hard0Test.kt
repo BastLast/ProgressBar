@@ -34,6 +34,7 @@ class Hard0Test : HardPlayer() {
             rest(1_500)
             for ((digit, presses) in listOf(2 to 9, 3 to 1)) repeat(presses) {
                 tapHard(on((digit - 1.5f) * 76, 186f))
+                rest(80)
                 react()
             }
             rest(1_000)
