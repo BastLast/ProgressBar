@@ -133,8 +133,8 @@
 "hint_54_2" = "Elle suit la pente. Et le trou vous regarde.";
 "hint_55_1" = "Prenez du recul.";
 "hint_55_2" = "Comme sur une carte, pour voir plus large.";
-"hint_56_1" = "Attendez que ça se calme.";
-"hint_56_2" = "Gardez-le sur le feu tant que ça éclate.";
+"hint_56_1" = "Ce feu est bien bas. Il ne demande qu'un coup de main.";
+"hint_56_2" = "Gardez-la sur le feu tant que ça éclate. Pas plus.";
 "hint_57_1" = "Il n'aime pas qu'on le presse.";
 "hint_57_2" = "Accompagnez-le. Moins vite. Encore moins vite.";
 "hint_58_1" = "Cette horloge n'est pas à l'heure.";
@@ -291,7 +291,7 @@
 "scene53" = "Il pleut, et un parapluie ouvert couvre la barre";
 "scene54" = "Une bille qui roule, et un anneau qui bat autour d'un trou au bord de l'écran";
 "scene55" = "Le niveau est vu de beaucoup trop près : le bas des chiffres et un bout de la barre, énormes";
-"scene56" = "Une poêle avec neuf grains de maïs";
+"scene56" = "Une poêle sous un couvercle en verre, avec vingt-six grains de maïs, sur un feu tout bas ; son bouton tressaille de temps en temps";
 "scene57" = "Un escargot au début de la barre";
 "scene58" = "Une horloge à aiguilles";
 "scene59" = "Trois billes qui fuient le doigt, et un enclos ouvert à gauche";

@@ -133,8 +133,8 @@
 "hint_54_2" = "It follows the slope. And the hole is looking at you.";
 "hint_55_1" = "Take a step back.";
 "hint_55_2" = "As on a map, when you want to see more of it.";
-"hint_56_1" = "Wait for it to calm down.";
-"hint_56_2" = "Keep it on the heat for as long as it pops.";
+"hint_56_1" = "That fire is very low. It only needs a hand.";
+"hint_56_2" = "Keep it on the heat for as long as it pops. No longer.";
 "hint_57_1" = "It does not like to be rushed.";
 "hint_57_2" = "Go along with it. Slower. Slower still.";
 "hint_58_1" = "This clock is wrong.";
@@ -291,7 +291,7 @@
 "scene53" = "It is raining, and an open umbrella covers the bar";
 "scene54" = "A ball that rolls, and a ring pulsing around a hole at the edge of the screen";
 "scene55" = "The level is seen from much too near: the bottom of the digits and a piece of the bar, huge";
-"scene56" = "A frying pan with nine grains of corn";
+"scene56" = "A pan under a glass lid, with twenty-six grains of corn, on a fire turned down low; its knob gives a start now and then";
 "scene57" = "A snail at the start of the bar";
 "scene58" = "A clock with hands";
 "scene59" = "Three marbles that run away from the finger, and a fenced enclosure open on its left side";

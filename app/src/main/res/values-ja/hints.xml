@@ -223,8 +223,8 @@
         <item>地図で、もっと広く見たいときのように。</item>
     </string-array>
     <string-array name="hints_56">
-        <item>落ち着くまで待って。</item>
-        <item>はじけているうちは、火にかけておいて。</item>
+        <item>火がとても弱い。手を貸してあげて。</item>
+        <item>はじけているうちは、火にかけておいて。それ以上はだめ。</item>
     </string-array>
     <string-array name="hints_57">
         <item>せかされるのが苦手です。</item>

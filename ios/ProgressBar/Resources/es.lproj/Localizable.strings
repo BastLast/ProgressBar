@@ -133,8 +133,8 @@
 "hint_54_2" = "Sigue la pendiente. Y el agujero te está mirando.";
 "hint_55_1" = "Aléjate un poco.";
 "hint_55_2" = "Como en un mapa, cuando quieres ver más.";
-"hint_56_1" = "Espera a que se calme.";
-"hint_56_2" = "No lo quites del fuego mientras siga estallando.";
+"hint_56_1" = "Ese fuego está muy bajo. Solo le falta que le echen una mano.";
+"hint_56_2" = "No lo quites del fuego mientras siga estallando. Ni un momento más.";
 "hint_57_1" = "No le gustan las prisas.";
 "hint_57_2" = "Acompáñalo. Más despacio. Más despacio todavía.";
 "hint_58_1" = "Este reloj no va en hora.";
@@ -291,7 +291,7 @@
 "scene53" = "Llueve, y un paraguas abierto cubre la barra";
 "scene54" = "Una canica que rueda, y un anillo que late alrededor de un agujero en el borde de la pantalla";
 "scene55" = "El nivel se ve desde demasiado cerca: la parte baja de las cifras y un trozo de la barra, enormes";
-"scene56" = "Una sartén con nueve granos de maíz";
+"scene56" = "Una sartén bajo una tapa de cristal, con veintiséis granos de maíz, a fuego muy bajo; el mando da un respingo de vez en cuando";
 "scene57" = "Un caracol al principio de la barra";
 "scene58" = "Un reloj de agujas";
 "scene59" = "Tres canicas que huyen del dedo, y un cercado abierto por la izquierda";

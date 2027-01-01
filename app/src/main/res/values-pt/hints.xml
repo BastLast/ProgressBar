@@ -223,8 +223,8 @@
         <item>Como num mapa, quando você quer ver mais.</item>
     </string-array>
     <string-array name="hints_56">
-        <item>Espere acalmar.</item>
-        <item>Deixe no fogo enquanto estiver estourando.</item>
+        <item>Esse fogo está muito baixo. Só precisa de uma mão.</item>
+        <item>Deixe no fogo enquanto estiver estourando. Nem um pouco mais.</item>
     </string-array>
     <string-array name="hints_57">
         <item>Ele não gosta de pressa.</item>

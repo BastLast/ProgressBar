@@ -609,7 +609,7 @@
      {
       "kind": "set",
       "thing": 10,
-      "amount": 50
+      "amount": 0
      },
      {
       "kind": "set",
@@ -626,7 +626,7 @@
       "thing": 4
      }
     ],
-    "wait": 1.1
+    "wait": 1.2
    },
    {
     "when": {

@@ -133,8 +133,8 @@
 "hint_54_2" = "Ia mengikuti kemiringan. Dan lubangnya sedang menatapmu.";
 "hint_55_1" = "Coba mundur sedikit.";
 "hint_55_2" = "Seperti di peta, saat ingin melihat lebih luas.";
-"hint_56_1" = "Tunggu sampai tenang.";
-"hint_56_2" = "Biarkan di atas api selama masih meletup.";
+"hint_56_1" = "Apinya kecil sekali. Ia cuma butuh uluran tangan.";
+"hint_56_2" = "Biarkan di atas api selama masih meletup. Jangan lebih lama.";
 "hint_57_1" = "Ia tidak suka diburu-buru.";
 "hint_57_2" = "Temani ia jalan. Lebih pelan. Lebih pelan lagi.";
 "hint_58_1" = "Jam ini salah.";
@@ -291,7 +291,7 @@
 "scene53" = "Hujan turun, dan payung terbuka menutupi bar";
 "scene54" = "Kelereng yang menggelinding, dan cincin berdenyut mengelilingi lubang di tepi layar";
 "scene55" = "Level terlihat dari jarak yang terlalu dekat: bagian bawah angka dan sepotong bar, sangat besar";
-"scene56" = "Wajan dengan sembilan butir jagung";
+"scene56" = "Wajan bertutup kaca dengan dua puluh enam butir jagung, di atas api yang sangat kecil; kenopnya sesekali tersentak";
 "scene57" = "Siput di awal bar";
 "scene58" = "Jam dengan jarum";
 "scene59" = "Tiga kelereng yang lari dari jari, dan kandang yang terbuka di sisi kiri";

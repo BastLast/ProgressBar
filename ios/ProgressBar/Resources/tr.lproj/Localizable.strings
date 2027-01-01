@@ -133,8 +133,8 @@
 "hint_54_2" = "Eğime uyuyor. Delik de sana bakıyor.";
 "hint_55_1" = "Biraz geri çekil.";
 "hint_55_2" = "Haritada daha geniş bir alan görmek ister gibi.";
-"hint_56_1" = "Sakinleşmesini bekle.";
-"hint_56_2" = "Patladığı sürece ateşte tut.";
+"hint_56_1" = "Ateş çok kısık. Tek gereken bir el atmak.";
+"hint_56_2" = "Patladığı sürece ateşte tut. Daha fazla değil.";
 "hint_57_1" = "Aceleye getirilmeyi sevmez.";
 "hint_57_2" = "Ona eşlik et. Daha yavaş. Daha da yavaş.";
 "hint_58_1" = "Bu saat yanlış.";
@@ -291,7 +291,7 @@
 "scene53" = "Yağmur yağıyor ve açık bir şemsiye çubuğu örtüyor";
 "scene54" = "Yuvarlanan bir bilye ve ekranın kenarındaki deliğin çevresinde atan bir halka";
 "scene55" = "Bölüm çok fazla yakından görünüyor: rakamların altı ve çubuğun bir parçası, kocaman";
-"scene56" = "İçinde dokuz mısır tanesi olan bir tava";
+"scene56" = "Cam kapaklı bir tava, içinde yirmi altı mısır tanesi, çok kısık ateşte; ocağın düğmesi ara sıra irkiliyor";
 "scene57" = "Çubuğun başında bir salyangoz";
 "scene58" = "Akrep ve yelkovanı olan bir saat";
 "scene59" = "Parmaktan kaçan üç bilye ve sol tarafı açık bir ağıl";

@@ -223,8 +223,8 @@
         <item>Comme sur une carte, pour voir plus large.</item>
     </string-array>
     <string-array name="hints_56">
-        <item>Attendez que ça se calme.</item>
-        <item>Gardez-le sur le feu tant que ça éclate.</item>
+        <item>Ce feu est bien bas. Il ne demande qu\'un coup de main.</item>
+        <item>Gardez-la sur le feu tant que ça éclate. Pas plus.</item>
     </string-array>
     <string-array name="hints_57">
         <item>Il n\'aime pas qu\'on le presse.</item>

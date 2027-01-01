@@ -223,8 +223,8 @@
         <item>Wie bei einer Karte, wenn du mehr davon sehen willst.</item>
     </string-array>
     <string-array name="hints_56">
-        <item>Warte, bis es sich beruhigt.</item>
-        <item>Lass es auf dem Feuer, solange es ploppt.</item>
+        <item>Die Flamme ist sehr klein. Ihr fehlt nur eine helfende Hand.</item>
+        <item>Lass es auf dem Feuer, solange es ploppt. Nicht länger.</item>
     </string-array>
     <string-array name="hints_57">
         <item>Sie mag keine Eile.</item>

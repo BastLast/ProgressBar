@@ -133,8 +133,8 @@
 "hint_54_2" = "Hij volgt de helling. En het gat kijkt je aan.";
 "hint_55_1" = "Neem wat afstand.";
 "hint_55_2" = "Zoals op een kaart, als je er meer van wilt zien.";
-"hint_56_1" = "Wacht tot het rustig wordt.";
-"hint_56_2" = "Houd het op het vuur zolang het ploft.";
+"hint_56_1" = "Dat vuur staat wel erg laag. Het heeft alleen een hand nodig.";
+"hint_56_2" = "Houd het op het vuur zolang het ploft. Niet langer.";
 "hint_57_1" = "Hij houdt niet van haast.";
 "hint_57_2" = "Loop met hem mee. Langzamer. Nog langzamer.";
 "hint_58_1" = "Deze klok loopt niet gelijk.";
@@ -291,7 +291,7 @@
 "scene53" = "Het regent, en een open paraplu bedekt de balk";
 "scene54" = "Een rollende knikker, en een kloppende ring rond een gat aan de rand van het scherm";
 "scene55" = "Het level is van veel te dichtbij te zien: de onderkant van de cijfers en een stuk van de balk, enorm groot";
-"scene56" = "Een koekenpan met negen maïskorrels";
+"scene56" = "Een pan onder een glazen deksel, met zesentwintig maïskorrels, op een heel laag vuur; de knop schokt af en toe";
 "scene57" = "Een slak aan het begin van de balk";
 "scene58" = "Een klok met wijzers";
 "scene59" = "Drie knikkers die voor de vinger vluchten, en een hok dat links open is";
