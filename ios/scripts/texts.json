@@ -642,19 +642,67 @@
   },
   "w_loose_no": {
     "en": "Draggable: no",
-    "fr": "Déplaçable : non"
+    "fr": "Déplaçable : non",
+    "de": "Verschiebbar: nein",
+    "es": "Arrastrable: no",
+    "it": "Trascinabile: no",
+    "nl": "Versleepbaar: nee",
+    "pl": "Przeciąganie: nie",
+    "pt": "Arrastável: não",
+    "id": "Bisa digeser: tidak",
+    "ja": "指で動かす：不可",
+    "ko": "손가락으로 끌기: 불가",
+    "ru": "Двигать пальцем: нет",
+    "tr": "Sürüklenebilir: hayır",
+    "zh-Hans": "可拖动：否"
   },
   "w_loose_free": {
     "en": "Draggable: yes",
-    "fr": "Déplaçable : oui"
+    "fr": "Déplaçable : oui",
+    "de": "Verschiebbar: ja",
+    "es": "Arrastrable: sí",
+    "it": "Trascinabile: sì",
+    "nl": "Versleepbaar: ja",
+    "pl": "Przeciąganie: tak",
+    "pt": "Arrastável: sim",
+    "id": "Bisa digeser: ya",
+    "ja": "指で動かす：自由",
+    "ko": "손가락으로 끌기: 가능",
+    "ru": "Двигать пальцем: да",
+    "tr": "Sürüklenebilir: evet",
+    "zh-Hans": "可拖动：是"
   },
   "w_loose_across": {
     "en": "Draggable: sideways",
-    "fr": "Déplaçable : en largeur"
+    "fr": "Déplaçable : en largeur",
+    "de": "Verschiebbar: seitwärts",
+    "es": "Arrastrable: a lo ancho",
+    "it": "Trascinabile: in orizzontale",
+    "nl": "Versleepbaar: zijwaarts",
+    "pl": "Przeciąganie: w poziomie",
+    "pt": "Arrastável: na horizontal",
+    "id": "Bisa digeser: ke samping",
+    "ja": "指で動かす：左右だけ",
+    "ko": "손가락으로 끌기: 좌우로만",
+    "ru": "Двигать пальцем: вбок",
+    "tr": "Sürüklenebilir: yana",
+    "zh-Hans": "可拖动：仅左右"
   },
   "w_loose_upAndDown": {
     "en": "Draggable: up and down",
-    "fr": "Déplaçable : en hauteur"
+    "fr": "Déplaçable : en hauteur",
+    "de": "Verschiebbar: hoch und runter",
+    "es": "Arrastrable: a lo alto",
+    "it": "Trascinabile: in verticale",
+    "nl": "Versleepbaar: op en neer",
+    "pl": "Przeciąganie: w pionie",
+    "pt": "Arrastável: na vertical",
+    "id": "Bisa digeser: naik turun",
+    "ja": "指で動かす：上下だけ",
+    "ko": "손가락으로 끌기: 위아래로만",
+    "ru": "Двигать пальцем: вверх и вниз",
+    "tr": "Sürüklenebilir: yukarı aşağı",
+    "zh-Hans": "可拖动：仅上下"
   },
   "w_when_over": {
     "en": "the finger slides over",
@@ -5266,7 +5314,19 @@
   },
   "w_from_still": {
     "en": "Touch nothing",
-    "fr": "Ne rien toucher"
+    "fr": "Ne rien toucher",
+    "de": "Nichts berühren",
+    "es": "No tocar nada",
+    "it": "Non toccare niente",
+    "nl": "Niets aanraken",
+    "pl": "Niczego nie dotykaj",
+    "pt": "Não tocar em nada",
+    "id": "Jangan sentuh apa pun",
+    "ja": "何も触らない",
+    "ko": "아무것도 안 만지기",
+    "ru": "Ничего не трогать",
+    "tr": "Hiçbir şeye dokunma",
+    "zh-Hans": "什么都别碰"
   },
   "w_from_marble": {
     "en": "The marble",
@@ -5318,7 +5378,19 @@
   },
   "w_from_count": {
     "en": "The counter",
-    "fr": "Le compteur"
+    "fr": "Le compteur",
+    "de": "Der Zähler",
+    "es": "El contador",
+    "it": "Il contatore",
+    "nl": "De teller",
+    "pl": "Licznik",
+    "pt": "O contador",
+    "id": "Penghitung",
+    "ja": "カウンター",
+    "ko": "카운터",
+    "ru": "Счётчик",
+    "tr": "Sayaç",
+    "zh-Hans": "计数器"
   },
   "w_from_trap": {
     "en": "The trap",
@@ -5722,11 +5794,35 @@
   },
   "w_pick_every": {
     "en": "every few seconds, over and over",
-    "fr": "toutes les … secondes, en boucle"
+    "fr": "toutes les … secondes, en boucle",
+    "de": "alle paar Sekunden, immer wieder",
+    "es": "cada pocos segundos, una y otra vez",
+    "it": "ogni tot secondi, di continuo",
+    "nl": "om de paar seconden, steeds weer",
+    "pl": "co kilka sekund, w kółko",
+    "pt": "a cada poucos segundos, sem parar",
+    "id": "setiap beberapa detik, berulang-ulang",
+    "ja": "数秒ごとに、くり返し",
+    "ko": "몇 초마다, 계속 반복",
+    "ru": "каждые несколько секунд, снова и снова",
+    "tr": "birkaç saniyede bir, tekrar tekrar",
+    "zh-Hans": "每隔几秒，不断重复"
   },
   "w_pick_after": {
     "en": "once the level has lasted a while",
-    "fr": "au bout d’un moment, une fois"
+    "fr": "au bout d’un moment, une fois",
+    "de": "das Level schon eine Weile läuft, einmal",
+    "es": "el nivel dura ya un rato, una vez",
+    "it": "il livello dura da un po’, una volta",
+    "nl": "het level al een tijdje duurt, één keer",
+    "pl": "poziom trwa już chwilę, raz",
+    "pt": "o nível já dura um tempo, uma vez",
+    "id": "level sudah berjalan beberapa saat, sekali",
+    "ja": "レベル開始からしばらくたつ、1回だけ",
+    "ko": "레벨이 시작되고 얼마 뒤, 한 번",
+    "ru": "уровень длится уже какое-то время, один раз",
+    "tr": "bölüm başlayalı biraz olmuş, bir kez",
+    "zh-Hans": "关卡持续一段时间后，一次"
   },
   "w_pick_still": {
     "en": "nothing is touched for a while",
@@ -6546,19 +6642,67 @@
   },
   "w_roam_no": {
     "en": "Moves alone: no",
-    "fr": "Bouge seul : non"
+    "fr": "Bouge seul : non",
+    "de": "Bewegt sich allein: nein",
+    "es": "Se mueve solo: no",
+    "it": "Si muove da solo: no",
+    "nl": "Beweegt vanzelf: nee",
+    "pl": "Rusza się samo: nie",
+    "pt": "Move-se sozinho: não",
+    "id": "Bergerak sendiri: tidak",
+    "ja": "ひとりでに動く：なし",
+    "ko": "저절로 움직임: 없음",
+    "ru": "Движется сам: нет",
+    "tr": "Kendi hareket eder: hayır",
+    "zh-Hans": "自行移动：否"
   },
   "w_roam_across": {
     "en": "Moves alone: left and right",
-    "fr": "Bouge seul : va et vient"
+    "fr": "Bouge seul : va et vient",
+    "de": "Bewegt sich allein: hin und her",
+    "es": "Se mueve solo: de lado a lado",
+    "it": "Si muove da solo: a destra e a sinistra",
+    "nl": "Beweegt vanzelf: heen en weer",
+    "pl": "Rusza się samo: w lewo i w prawo",
+    "pt": "Move-se sozinho: de um lado para o outro",
+    "id": "Bergerak sendiri: kiri kanan",
+    "ja": "ひとりでに動く：左右",
+    "ko": "저절로 움직임: 좌우로",
+    "ru": "Движется сам: влево и вправо",
+    "tr": "Kendi hareket eder: sağa sola",
+    "zh-Hans": "自行移动：左右来回"
   },
   "w_roam_upAndDown": {
     "en": "Moves alone: up and down",
-    "fr": "Bouge seul : monte et descend"
+    "fr": "Bouge seul : monte et descend",
+    "de": "Bewegt sich allein: auf und ab",
+    "es": "Se mueve solo: sube y baja",
+    "it": "Si muove da solo: su e giù",
+    "nl": "Beweegt vanzelf: op en neer",
+    "pl": "Rusza się samo: w górę i w dół",
+    "pt": "Move-se sozinho: sobe e desce",
+    "id": "Bergerak sendiri: naik turun",
+    "ja": "ひとりでに動く：上下",
+    "ko": "저절로 움직임: 위아래로",
+    "ru": "Движется сам: вверх и вниз",
+    "tr": "Kendi hareket eder: yukarı aşağı",
+    "zh-Hans": "自行移动：上下来回"
   },
   "w_roam_round": {
     "en": "Moves alone: in circles",
-    "fr": "Bouge seul : tourne en rond"
+    "fr": "Bouge seul : tourne en rond",
+    "de": "Bewegt sich allein: im Kreis",
+    "es": "Se mueve solo: en círculos",
+    "it": "Si muove da solo: in tondo",
+    "nl": "Beweegt vanzelf: in rondjes",
+    "pl": "Rusza się samo: w kółko",
+    "pt": "Move-se sozinho: em círculos",
+    "id": "Bergerak sendiri: berputar-putar",
+    "ja": "ひとりでに動く：ぐるぐる",
+    "ko": "저절로 움직임: 빙글빙글",
+    "ru": "Движется сам: по кругу",
+    "tr": "Kendi hareket eder: daire çizer",
+    "zh-Hans": "自行移动：绕圈"
   },
   "w_pace_small": {
     "en": "A little",
@@ -6658,34 +6802,130 @@
   },
   "w_add_first": {
     "en": "Add something to begin with.",
-    "fr": "Ajoutez un objet pour commencer."
+    "fr": "Ajoutez un objet pour commencer.",
+    "de": "Füge zuerst etwas hinzu.",
+    "es": "Añade algo para empezar.",
+    "it": "Aggiungi qualcosa per iniziare.",
+    "nl": "Voeg eerst iets toe.",
+    "pl": "Na początek coś dodaj.",
+    "pt": "Adicione algo para começar.",
+    "id": "Tambahkan sesuatu dulu.",
+    "ja": "まず何かを追加してね。",
+    "ko": "먼저 무언가를 추가하세요.",
+    "ru": "Для начала добавьте что-нибудь.",
+    "tr": "Başlamak için bir şey ekle.",
+    "zh-Hans": "先添加一个物体吧。"
   },
   "w_edit": {
     "en": "Change",
-    "fr": "Modifier"
+    "fr": "Modifier",
+    "de": "Ändern",
+    "es": "Modificar",
+    "it": "Modifica",
+    "nl": "Wijzigen",
+    "pl": "Zmień",
+    "pt": "Editar",
+    "id": "Ubah",
+    "ja": "編集",
+    "ko": "수정",
+    "ru": "Изменить",
+    "tr": "Düzenle",
+    "zh-Hans": "修改"
   },
   "w_sign_ladybug": {
     "en": "Ladybird",
-    "fr": "Coccinelle"
+    "fr": "Coccinelle",
+    "de": "Marienkäfer",
+    "es": "Mariquita",
+    "it": "Coccinella",
+    "nl": "Lieveheersbeestje",
+    "pl": "Biedronka",
+    "pt": "Joaninha",
+    "id": "Kepik",
+    "ja": "テントウムシ",
+    "ko": "무당벌레",
+    "ru": "Божья коровка",
+    "tr": "Uğur böceği",
+    "zh-Hans": "瓢虫"
   },
   "w_sign_hare": {
     "en": "Rabbit",
-    "fr": "Lapin"
+    "fr": "Lapin",
+    "de": "Hase",
+    "es": "Conejo",
+    "it": "Coniglio",
+    "nl": "Konijn",
+    "pl": "Królik",
+    "pt": "Coelho",
+    "id": "Kelinci",
+    "ja": "ウサギ",
+    "ko": "토끼",
+    "ru": "Кролик",
+    "tr": "Tavşan",
+    "zh-Hans": "兔子"
   },
   "w_sign_tortoise": {
     "en": "Tortoise",
-    "fr": "Tortue"
+    "fr": "Tortue",
+    "de": "Schildkröte",
+    "es": "Tortuga",
+    "it": "Tartaruga",
+    "nl": "Schildpad",
+    "pl": "Żółw",
+    "pt": "Tartaruga",
+    "id": "Kura-kura",
+    "ja": "カメ",
+    "ko": "거북이",
+    "ru": "Черепаха",
+    "tr": "Kaplumbağa",
+    "zh-Hans": "乌龟"
   },
   "w_sign_ant": {
     "en": "Ant",
-    "fr": "Fourmi"
+    "fr": "Fourmi",
+    "de": "Ameise",
+    "es": "Hormiga",
+    "it": "Formica",
+    "nl": "Mier",
+    "pl": "Mrówka",
+    "pt": "Formiga",
+    "id": "Semut",
+    "ja": "アリ",
+    "ko": "개미",
+    "ru": "Муравей",
+    "tr": "Karınca",
+    "zh-Hans": "蚂蚁"
   },
   "w_sign_face.smiling": {
     "en": "Face",
-    "fr": "Visage"
+    "fr": "Visage",
+    "de": "Gesicht",
+    "es": "Cara",
+    "it": "Faccina",
+    "nl": "Gezicht",
+    "pl": "Buźka",
+    "pt": "Rosto",
+    "id": "Wajah",
+    "ja": "顔",
+    "ko": "얼굴",
+    "ru": "Лицо",
+    "tr": "Yüz",
+    "zh-Hans": "笑脸"
   },
   "w_sign_crown": {
     "en": "Crown",
-    "fr": "Couronne"
+    "fr": "Couronne",
+    "de": "Krone",
+    "es": "Corona",
+    "it": "Corona",
+    "nl": "Kroon",
+    "pl": "Korona",
+    "pt": "Coroa",
+    "id": "Mahkota",
+    "ja": "王冠",
+    "ko": "왕관",
+    "ru": "Корона",
+    "tr": "Taç",
+    "zh-Hans": "皇冠"
   }
 }
