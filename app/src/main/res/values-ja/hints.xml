@@ -340,11 +340,11 @@
     </string-array>
     <string-array name="hints_85">
         <item>ゼロに価値はありません。場所によりますが。</item>
-        <item>1の前にあっても、ゼロは数のうちに入りません。</item>
+        <item>1の前でも、小数点のあとでも、ゼロは数のうちに入りません。</item>
     </string-array>
     <string-array name="hints_86">
         <item>中にまだ入っています。</item>
-        <item>コインは、入れた口から出てきます。少し手伝って。</item>
+        <item>割れても割れなくても、コインは下に落ちます。下はどちら？</item>
     </string-array>
     <string-array name="hints_87">
         <item>満タン。でも、とても細い。</item>

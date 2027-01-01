@@ -340,11 +340,11 @@
     </string-array>
     <string-array name="hints_85">
         <item>Nol tidak bernilai. Yah, tergantung di mana.</item>
-        <item>Di depan angka 1, mereka tidak dihitung.</item>
+        <item>Di depan angka 1, atau di belakang koma, mereka tak bernilai.</item>
     </string-array>
     <string-array name="hints_86">
         <item>Di dalam masih ada.</item>
-        <item>Koin keluar lewat tempat masuknya. Bantu sedikit.</item>
+        <item>Pecah atau tidak, koinnya jatuh ke bawah. Di mana bawah itu?</item>
     </string-array>
     <string-array name="hints_87">
         <item>Penuh, tapi tipis sekali.</item>

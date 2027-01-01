@@ -183,9 +183,9 @@
 "hint_84_1" = "Pedir ajuda não é vergonha nenhuma.";
 "hint_84_2" = "De novo! Aperte o “?” de novo.";
 "hint_85_1" = "Um zero não vale nada. Bem, depende de onde.";
-"hint_85_2" = "Na frente do 1, eles não contam.";
+"hint_85_2" = "Antes do 1, ou depois de uma vírgula, não contam nada.";
 "hint_86_1" = "Ainda tem mais lá dentro.";
-"hint_86_2" = "As moedas saem por onde entraram. Dê uma ajudinha.";
+"hint_86_2" = "Quebrado ou não, as moedas caem para baixo. Onde fica embaixo?";
 "hint_87_1" = "Cheia, mas bem fininha.";
 "hint_87_2" = "Falta altura nela. Muita altura.";
 "hint_88_1" = "Nesse ritmo, você chega lá amanhã.";

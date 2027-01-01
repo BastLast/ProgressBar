@@ -340,11 +340,11 @@
     </string-array>
     <string-array name="hints_85">
         <item>Eine Null ist nichts wert. Kommt drauf an, wo.</item>
-        <item>Vor der 1 zählen sie nichts.</item>
+        <item>Vor der 1 oder nach einem Komma zählen sie nichts.</item>
     </string-array>
     <string-array name="hints_86">
         <item>Da ist noch was drin.</item>
-        <item>Die Münzen kommen da raus, wo sie reingingen. Hilf etwas nach.</item>
+        <item>Zerbrochen oder nicht: Die Münzen fallen nach unten. Wo ist unten?</item>
     </string-array>
     <string-array name="hints_87">
         <item>Voll, aber hauchdünn.</item>

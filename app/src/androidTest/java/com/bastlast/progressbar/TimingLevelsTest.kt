@@ -62,7 +62,7 @@ class TimingLevelsTest : LevelPlayer() {
         val limit = SystemClock.uptimeMillis() + 90_000
         var guess = 0
         while (!hasWon(26) && SystemClock.uptimeMillis() < limit) {
-            val length = 3 + filled() / 34
+            val length = if (filled() == 0) 3 else 5
             val heard = listen(length).filter { it >= 0 }
             rest(700)
             if (heard.size == length) heard.forEach { tap(at(squares[it])) } else tap(at(squares[guess++ % 4]))

@@ -242,7 +242,13 @@ extension SolveTests {
         wait(0.5)
         let pig = at(level.W / 2, level.H - 90)
         for _ in 0..<8 { tap(pig); wait(0.12) }
+        wait(6)
+        XCTAssertEqual(level.filled, 0, "the coins lie on the floor")
+        for index in 0..<2 { drag([middle("coin\(index)"), at(level.W / 2, level.barY)], in: 0.4); wait(0.3) }
+        XCTAssertEqual(level.filled, 40)
         XCTAssertFalse(isWon)
+        // Or all at once
+        hold = held(0, -0.95, 0.2)
         wait(2.5)
         XCTAssertTrue(isWon)
     }

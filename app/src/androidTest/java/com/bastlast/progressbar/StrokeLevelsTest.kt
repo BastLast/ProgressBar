@@ -7,6 +7,7 @@ import android.view.MotionEvent
 import android.view.View
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.levels.GreasyPattern
+import com.bastlast.progressbar.levels.PiggyBank
 import com.bastlast.progressbar.levels.id
 import kotlin.math.cos
 import kotlin.math.hypot
@@ -125,13 +126,28 @@ class StrokeLevelsTest : LevelPlayer() {
 
     @Test fun zeroBasket_tappingTheZero() = mistake(60) { repeat(4) { press(at(R.id.number)); press(on(30f, -85f)) } }
 
-    /** Who would rather break it than turn it over may. */
-    @Test fun piggyBank_broken() = play(86) {
+    private fun Activity.breakThePig() {
         repeat(8) {
             press(on(0f, 120f))
             rest(120)
         }
-        rest(2_500)
+        rest(1_800)
+    }
+
+    /** Who would rather break it than turn it over may, but the coins are still to be picked up. */
+    @Test fun piggyBank_broken() = play(86) {
+        breakThePig()
+        repeat(5) {
+            val coin = onScreen { (this as PiggyBank).coinsOnTheFloor.first() }
+            drag(coin, 0f to 5f)
+            rest(200)
+        }
+    }
+
+    @Test fun piggyBank_brokenThenLeft() = mistake(86) {
+        breakThePig()
+        repeat(4) { press(onScreen { (this as PiggyBank).coinsOnTheFloor.first() }.let { on(it.first, it.second) }) }
+        rest(1_500)
     }
 
     @Test fun piggyBank_crackedOnly() = mistake(86) {
@@ -209,7 +225,16 @@ class StrokeLevelsTest : LevelPlayer() {
 
     @Test fun stepBack_tappingTwice() = play(55) {
         rest(FALL_MS)
-        repeat(6) { press(on(0f, 60f)) }
+        repeat(3) {
+            repeat(2) { press(on(0f, 60f)) }
+            rest(800)
+        }
+    }
+
+    @Test fun stepBack_banging() = mistake(55) {
+        rest(FALL_MS)
+        repeat(12) { press(on(0f, 60f)) }
+        rest(1_000)
     }
 
     @Test fun stepBack_spreading() = mistake(55) {

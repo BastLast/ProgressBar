@@ -183,9 +183,9 @@
 "hint_84_1" = "Minta bantuan itu tidak memalukan.";
 "hint_84_2" = "Lagi! Tekan “?” sekali lagi.";
 "hint_85_1" = "Nol tidak bernilai. Yah, tergantung di mana.";
-"hint_85_2" = "Di depan angka 1, mereka tidak dihitung.";
+"hint_85_2" = "Di depan angka 1, atau di belakang koma, mereka tak bernilai.";
 "hint_86_1" = "Di dalam masih ada.";
-"hint_86_2" = "Koin keluar lewat tempat masuknya. Bantu sedikit.";
+"hint_86_2" = "Pecah atau tidak, koinnya jatuh ke bawah. Di mana bawah itu?";
 "hint_87_1" = "Penuh, tapi tipis sekali.";
 "hint_87_2" = "Ia kurang tinggi. Kurang tinggi sekali.";
 "hint_88_1" = "Kalau begini terus, besok baru sampai.";

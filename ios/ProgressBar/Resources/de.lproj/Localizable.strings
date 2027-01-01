@@ -183,9 +183,9 @@
 "hint_84_1" = "Um Hilfe zu bitten ist keine Schande.";
 "hint_84_2" = "Noch mal! Drück noch mal auf das „?“.";
 "hint_85_1" = "Eine Null ist nichts wert. Kommt drauf an, wo.";
-"hint_85_2" = "Vor der 1 zählen sie nichts.";
+"hint_85_2" = "Vor der 1 oder nach einem Komma zählen sie nichts.";
 "hint_86_1" = "Da ist noch was drin.";
-"hint_86_2" = "Die Münzen kommen da raus, wo sie reingingen. Hilf etwas nach.";
+"hint_86_2" = "Zerbrochen oder nicht: Die Münzen fallen nach unten. Wo ist unten?";
 "hint_87_1" = "Voll, aber hauchdünn.";
 "hint_87_2" = "Ihm fehlt Höhe. Viel Höhe.";
 "hint_88_1" = "In dem Tempo bist du morgen da.";

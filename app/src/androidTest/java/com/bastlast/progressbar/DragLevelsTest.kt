@@ -217,6 +217,20 @@ class DragLevelsTest : LevelPlayer() {
         rest(500)
         assertEquals(10, filled())
         drag(285f to 112f, 120f to 78f)
+        rest(1_200)
+        assertEquals("1,00 is 1", 1, filled())
+        press(on(-17f, 78f))
+        rest(600)
+    }
+
+    @Test fun twoZeros_leavingTheComma() = mistake(85) {
+        drag(-285f to 112f, 60f to 78f)
+        rest(500)
+        drag(285f to 112f, 120f to 78f)
+        rest(1_200)
+        // The zeros hold
+        drag(100f to 78f, 100f to 150f)
+        rest(400)
     }
 
     @Test fun twoZeros_onTheLeft() = mistake(85, highest = 1) {

@@ -340,11 +340,11 @@
     </string-array>
     <string-array name="hints_85">
         <item>0은 아무 가치가 없어요. 뭐, 자리에 따라 다르지만요.</item>
-        <item>1 앞에 있으면 있으나 마나예요.</item>
+        <item>1 앞이나 소수점 뒤에서는 아무 가치가 없어요.</item>
     </string-array>
     <string-array name="hints_86">
         <item>안에 더 들어 있어요.</item>
-        <item>동전은 들어간 구멍으로 나와요. 조금 도와주세요.</item>
+        <item>깨졌든 아니든 동전은 아래로 떨어져요. 아래는 어디일까요?</item>
     </string-array>
     <string-array name="hints_87">
         <item>가득 찼지만 아주 얇아요.</item>

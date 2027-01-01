@@ -340,11 +340,11 @@
     </string-array>
     <string-array name="hints_85">
         <item>Un cero no vale nada. Bueno, depende de dónde.</item>
-        <item>Delante del 1, no cuentan.</item>
+        <item>Delante del 1, o detrás de una coma, no cuentan.</item>
     </string-array>
     <string-array name="hints_86">
         <item>Dentro queda más.</item>
-        <item>Las monedas salen por donde entraron. Échales una mano.</item>
+        <item>Rota o no, las monedas caen hacia abajo. ¿Dónde está abajo?</item>
     </string-array>
     <string-array name="hints_87">
         <item>Llena, pero muy finita.</item>

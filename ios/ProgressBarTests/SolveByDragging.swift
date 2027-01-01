@@ -88,7 +88,7 @@ extension SolveTests {
         case 81:
             func push() { drag([middle("plug"), at(W * 0.52, l.barY + 46)]); wait(0.6) }
             push(); press("plug"); push(); XCTAssertFalse(isWon); press("plug"); push()
-        case 85: for index in 0..<2 { drag([middle("zero\(index)"), at(W / 2 + 140, l.barY + 34)]); wait(0.3) }
+        case 85: for index in 0..<2 { drag([middle("zero\(index)"), at(W / 2 + 140, l.barY + 34)]); wait(0.3) }; wait(1); XCTAssertEqual(l.filled, 1, "1,00 is 1"); drag([middle("comma"), at(W / 2, 60)]); wait(1)
         case 88:
             press("key")
             XCTAssertFalse(isWon)

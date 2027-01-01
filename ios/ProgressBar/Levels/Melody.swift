@@ -1,7 +1,7 @@
 import CoreHaptics
 import UIKit
 
-/// Repeat what the squares play: three of them, then four, then five. A mistake only costs the current one.
+/// Repeat what the squares play: three of them, then five. A mistake only costs the current one.
 final class Melody: Level {
     /// The squares are the notes here.
     override func loudness(of sound: Sounds.Name) -> Float { sound == .press ? 0 : 1 }
@@ -23,7 +23,7 @@ final class Melody: Level {
         forget()
         isListening = false
         played = 0
-        melody = (0..<3 + Int(filled) / 34).map { _ in Int.random(in: 0..<4) }
+        melody = (0..<(filled == 0 ? 3 : 5)).map { _ in Int.random(in: 0..<4) }
         squares.forEach { $0.alpha = 0.3 }
         for (position, square) in melody.enumerated() { after(0.9 + Double(position) * 0.6) { [unowned self] in self.flash(square) } }
         after(0.9 + Double(melody.count) * 0.6) { [unowned self] in self.isListening = true }
@@ -41,7 +41,7 @@ final class Melody: Level {
         flash(square)
         played += 1
         if played == melody.count {
-            filled += 34
+            filled += 50
             if !isWon { play() }
         }
     }

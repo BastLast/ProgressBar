@@ -19,7 +19,8 @@ class AskForHelp : Level() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         help.isVisible = true
-        idle(help, View.ALPHA, 1_600, 1f, 0.45f, 1f)
+        // Nobody wants to touch it: it only insists after a while
+        help.postDelayed({ idle(help, View.ALPHA, 1_600, 1f, 0.45f, 1f) }, QUIET_MS)
     }
 
     /** Pressing the "?" is the gesture of the level; the link to the plainer clue asks for help as anywhere else. */
@@ -55,12 +56,18 @@ class AskForHelp : Level() {
     override fun onTouchEvent(event: MotionEvent): Boolean {
         if (event.actionMasked == MotionEvent.ACTION_DOWN) {
             ObjectAnimator.ofFloat(help, View.ROTATION, 0f, -24f, 24f, -14f, 14f, 0f).setDuration(WAGGING_MS).start()
+            // It was the button of another level: not this time
+            val place = IntArray(2).also(number::getLocationOnScreen)
+            if (event.rawX - place[0] in 0f..number.width.toFloat() && event.rawY - place[1] in 0f..number.height.toFloat()) {
+                ObjectAnimator.ofFloat(number, View.TRANSLATION_X, 0f, -24f, 24f, -14f, 14f, 0f).setDuration(WAGGING_MS).start()
+            }
         }
         return super.onTouchEvent(event)
     }
 
     private companion object {
         const val PRESSES = 5
+        const val QUIET_MS = 12_000L
         const val SMALLEST = 1.3f
         const val GROWTH = 0.4f
         const val GROWING_MS = 320L

@@ -19,6 +19,7 @@ class StepBack : Level() {
     private var zoomThen = 1f
     private var touching = false
     private var lastTap = -1f
+    private var lastTouch = -1f
 
     private val hasFallen get() = scene.time > SEEN_SECONDS + FALL_SECONDS
 
@@ -39,12 +40,14 @@ class StepBack : Level() {
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
                 touching = true
-                // Two taps take a step back too
+                // Two taps take a step back too, but not banging on the glass: they come after a rest
+                val isRested = scene.time - lastTouch > REST_SECONDS
+                lastTouch = scene.time
                 if (hasFallen && scene.time - lastTap < DOUBLE_SECONDS) {
                     zoom = (zoom / 2).coerceAtLeast(1f)
                     lastTap = -1f
                 } else {
-                    lastTap = scene.time
+                    lastTap = if (isRested) scene.time else -1f
                 }
             }
             MotionEvent.ACTION_POINTER_DOWN -> {
@@ -92,5 +95,6 @@ class StepBack : Level() {
         const val SEEN_SECONDS = 0.9f
         const val FALL_SECONDS = 0.5f
         const val DOUBLE_SECONDS = 0.35f
+        const val REST_SECONDS = 0.6f
     }
 }

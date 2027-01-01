@@ -183,9 +183,9 @@
 "hint_84_1" = "Yardım istemek ayıp değil.";
 "hint_84_2" = "Bir daha! “?” düğmesine bir daha bas.";
 "hint_85_1" = "Sıfırın değeri yoktur. Yani, yerine bağlı.";
-"hint_85_2" = "1’in önünde hiçbir değerleri yok.";
+"hint_85_2" = "1'in önünde ya da virgülden sonra hiçbir değerleri yok.";
 "hint_86_1" = "İçinde daha var.";
-"hint_86_2" = "Paralar girdikleri yerden çıkar. Onlara biraz yardım et.";
+"hint_86_2" = "Kırık ya da değil, paralar aşağı düşer. Aşağısı neresi?";
 "hint_87_1" = "Dolu ama incecik.";
 "hint_87_2" = "Boyu kısa kalıyor. Hem de çok.";
 "hint_88_1" = "Bu hızla ancak yarın varırsın.";

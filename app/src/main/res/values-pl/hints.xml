@@ -340,11 +340,11 @@
     </string-array>
     <string-array name="hints_85">
         <item>Zero nic nie jest warte. No, zależy gdzie.</item>
-        <item>Przed jedynką się nie liczą.</item>
+        <item>Przed jedynką albo po przecinku nic nie znaczą.</item>
     </string-array>
     <string-array name="hints_86">
         <item>W środku jest więcej.</item>
-        <item>Monety wychodzą tamtędy, którędy weszły. Pomóż im trochę.</item>
+        <item>Rozbita czy nie, monety spadają w dół. Gdzie jest dół?</item>
     </string-array>
     <string-array name="hints_87">
         <item>Pełny, ale cieniutki.</item>

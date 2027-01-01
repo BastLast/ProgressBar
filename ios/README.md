@@ -66,7 +66,7 @@ Même ordre et mêmes identifiants que `Levels.kt`, sauf deux niveaux remplacés
 |---|---|---|
 | 46 | 30 Décollage | **remplacé par le 102, La palissade** : rien ne permet de lire le mode avion |
 | 76 | 69 La lampe | **remplacé par le 101, Les billes en miroir** : lire la lampe passe par l'appareil photo, donc par une autorisation |
-| 6 | 91 Le lacet | échange de place avec le 6 : un joueur a trouvé le mode sombre bien trop obscur à cet endroit |
+| 7 | 91 Le lacet | échange de place avec le 6 : un joueur a trouvé le mode sombre bien trop obscur à cet endroit |
 | 41 | 6 Le noir | le capteur de lumière est interdit aux jeux : il faut passer le téléphone en **mode sombre** (ou en sortir) |
 | 14 | 17 Volume | arriver au volume maximum gagne : au-delà, iOS ne signale plus les appuis |
 | 31 | 42 La barre cachée | la barre d'état n'existe pas en paysage : c'est **celle du jeu** qui descend du bord supérieur |

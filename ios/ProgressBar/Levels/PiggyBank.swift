@@ -2,7 +2,8 @@ import simd
 import UIKit
 
 /// What fills the bar is in a piggy bank: turn it upside down, then tap it, for the coins to fall out. Or break it, as
-/// most would rather do: each blow of the finger cracks it a little more, until it bursts.
+/// most would rather do: each blow of the finger cracks it a little more, until it bursts. But then its coins lie on the
+/// floor: they are still to be poured, upside down, or carried up one by one.
 final class PiggyBank: Level {
     override var isStepFelt: Bool { false }
 
@@ -16,6 +17,9 @@ final class PiggyBank: Level {
     /// The pieces of the pig once it has burst, each with its speed and its spin.
     private var shards: [(view: Shape, speed: CGPoint, spin: CGFloat)] = []
     private var burst: Double?
+    /// The coins it leaves on the floor, and how fast each goes.
+    private var loose: [(coin: Grip, speed: CGPoint)] = []
+    private var floor: CGFloat { H - 20 - PiggyBank.coin * size }
     private static let enough = 8
     private static let cracks: [(CGPoint, CGPoint)] = [(-8, -128, -18, -108), (-18, -108, -4, -92), (-4, -92, -20, -72), (-18, -108, -40, -98), (-4, -92, 18, -84), (-20, -72, -6, -48), (-20, -72, -48, -66)]
         .map { (CGPoint(x: $0.0, y: $0.1), CGPoint(x: $0.2, y: $0.3)) }
@@ -87,7 +91,7 @@ final class PiggyBank: Level {
             if lost > 0.35 { over = 0 }
         }
         // The buzz that answers a tap would be felt as another one
-        if time - last > 0.35 && length(motion.force - motion.up) > 0.2 { knock() }
+        if time - last > 0.35 && length(motion.force - motion.up) > 0.2 { knock(); if over == 0 { toss() } }
     }
 
     /// On the glass or on the back, a tap is a tap.
@@ -123,11 +127,51 @@ final class PiggyBank: Level {
             add(piece, W / 2, base - 78 * size)
             shards.append((piece, CGPoint(x: cos(angle) * speed * 1.5, y: sin(angle) * speed), .random(in: -8...8)))
         }
-        // All at once, or nearly
         for index in 0..<5 {
-            let view = coin(UIView())
-            add(view, W / 2 + (CGFloat(index) - 2) * 46 * size, base - (PiggyBank.slot + PiggyBank.coin) * size)
-            coins.append((view, -0.22 * Double(index)))
+            let loose = Grip().sized(76, 76).named("coin\(index)"), side = CGFloat(index) - 2
+            loose.addSubview(coin(UIView()).at(38, 38))
+            loose.isAccessibilityElement = true
+            loose.accessibilityLabel = "🪙"
+            add(loose, W / 2 + side * 22 * size, base - 70 * size)
+            loose.onEnd = { [unowned self] _, _, moved in self.letGo(loose, moved) }
+            self.loose.append((loose, CGPoint(x: side * 105, y: -230 - .random(in: 0...90))))
+        }
+    }
+
+    private func letGo(_ coin: Grip, _ moved: Bool) {
+        guard let index = loose.firstIndex(where: { $0.coin === coin }) else { return }
+        loose[index].speed = CGPoint(x: 0, y: moved ? 0 : -190)
+    }
+
+    /// Shaken, they jump, and fall back.
+    private func toss() {
+        for index in loose.indices where loose[index].coin.center.y > floor - 4 { loose[index].speed.y = -.random(in: 140...230) }
+    }
+
+    /// Down is where the ground is: on the floor, or on the bar once the phone is upside down.
+    private func roll(_ dt: Double) {
+        let isPouring = over > 0.5, pull: CGFloat = isPouring ? -1100 : 1100, step = CGFloat(dt), near = PiggyBank.coin * size + 8
+        for index in loose.indices {
+            let coin = loose[index].coin
+            guard !coin.isHeld else { continue }
+            loose[index].speed.y += pull * step
+            coin.center.x = (coin.center.x + loose[index].speed.x * step).clamped(barLeft + 20, barLeft + barWidth - 20)
+            coin.center.y += loose[index].speed.y * step
+            if coin.center.y > floor {
+                coin.center.y = floor
+                let isLoud = loose[index].speed.y > 120
+                if isLoud { Sounds.shared.play(.knock, share: 0.3) }
+                loose[index].speed = CGPoint(x: loose[index].speed.x * 0.6, y: isLoud ? -loose[index].speed.y * 0.35 : 0)
+            }
+            coin.subviews[0].transform = .init(rotationAngle: coin.center.x / 20)
+        }
+        // Poured or carried, one that reaches the bar is in it
+        for (coin, _) in loose where coin.center.y < barY + near && (coin.isHeld || isPouring) && abs(coin.center.x - W / 2) < barWidth / 2 + 20 {
+            loose.removeAll { $0.coin === coin }
+            coin.removeFromSuperview()
+            tap(.medium)
+            landed += 1
+            filled = Double(landed) * 20
         }
     }
 
@@ -159,6 +203,7 @@ final class PiggyBank: Level {
         out += ((over > 0.5 ? 1 : 0.35) - out) * CGFloat(min(1, dt * 5))
         jolt = max(0, jolt - dt * 2.5)
         fly(dt)
+        roll(dt)
         // From the slot to the bar, faster and faster, spinning
         let from = base - (PiggyBank.slot + PiggyBank.coin) * size
         for index in coins.indices {

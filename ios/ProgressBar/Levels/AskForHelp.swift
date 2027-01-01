@@ -9,7 +9,9 @@ final class AskForHelp: Level {
     override func build() {
         offerHelp()
         guard let helpSign else { return }
-        idle(helpSign) { t in
+        // Nobody wants to touch it: it only insists after a while
+        idle(helpSign) { [unowned self] t in
+            guard self.time > 12 || self.asked > 0 else { return .identity }
             let size = 1 + CGFloat(max(0, sin(t * 2 * .pi / 1.1))) * 0.16
             return .init(scaleX: size, y: size)
         }
@@ -40,5 +42,9 @@ final class AskForHelp: Level {
     }
 
     /// Everywhere else, it calls: here!
-    override func down(_ p: CGPoint) { helpSign?.hop(20, 0.5) }
+    override func down(_ p: CGPoint) {
+        helpSign?.hop(20, 0.5)
+        // It was the button of another level: not this time
+        if p.distance(to: number.center) < 60 { number.shakeSideways(8) }
+    }
 }

@@ -340,11 +340,11 @@
     </string-array>
     <string-array name="hints_85">
         <item>零不值钱。不过，要看放在哪儿。</item>
-        <item>放在 1 的前面，它们什么都不算。</item>
+        <item>在1前面，或在小数点后面，它们都不算数。</item>
     </string-array>
     <string-array name="hints_86">
         <item>里面还有呢。</item>
-        <item>硬币从哪儿进，就从哪儿出。帮它们一把。</item>
+        <item>不管碎没碎，硬币都往下掉。哪边是下？</item>
     </string-array>
     <string-array name="hints_87">
         <item>满是满了，就是太细。</item>

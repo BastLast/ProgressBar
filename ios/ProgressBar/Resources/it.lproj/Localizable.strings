@@ -183,9 +183,9 @@
 "hint_84_1" = "Chiedere aiuto non è una vergogna.";
 "hint_84_2" = "Ancora! Premi ancora il «?».";
 "hint_85_1" = "Uno zero non vale niente. Beh, dipende da dove.";
-"hint_85_2" = "Davanti all’1, non contano niente.";
+"hint_85_2" = "Davanti all'1, o dopo una virgola, non contano nulla.";
 "hint_86_1" = "Dentro ce n’è ancora.";
-"hint_86_2" = "Le monete escono da dove sono entrate. Aiutale un po’.";
+"hint_86_2" = "Rotto o no, le monete cadono verso il basso. Dov'è il basso?";
 "hint_87_1" = "Piena, ma sottile sottile.";
 "hint_87_2" = "Le manca altezza. Tanta altezza.";
 "hint_88_1" = "Di questo passo, arriverai domani.";
