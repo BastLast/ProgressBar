@@ -1,7 +1,7 @@
 {
  "id": 20,
- "verdict": "same",
- "lost": "",
+ "verdict": "close",
+ "lost": "The bar starts at full speed, and a touch does not give it its second of calm back.",
  "recipe": {
   "format": 1,
   "colour": 19,
@@ -37,7 +37,7 @@
    {
     "when": {
      "kind": "after",
-     "amount": 0
+     "amount": 1
     },
     "then": [
      {
