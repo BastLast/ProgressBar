@@ -31,8 +31,8 @@
 "help" = "Un indizio";
 "hint_100_1" = "Sai già tutto.";
 "hint_100_2" = "Rifai il gesto di allora.";
-"hint_101_1" = "Una segue l’altra, come allo specchio.";
-"hint_101_2" = "Un muro può fermare una e non l’altra.";
+"hint_101_1" = "Uno segue l’altro, come allo specchio.";
+"hint_101_2" = "Un muro può fermare uno e non l’altro.";
 "hint_102_1" = "Questa staccionata nasconde quasi tutto. Quasi.";
 "hint_102_2" = "Falla scorrere piano: tutto dipende da ciò che si vede tra le assi.";
 "hint_10_1" = "Stavolta la pallina non torna da sola.";
@@ -256,7 +256,7 @@
 "same_author" = "Dallo stesso autore";
 "scene10" = "Due birilli giocano a ping-pong sulla barra; la pallina rimbalza sulla racchetta di quello a sinistra";
 "scene100" = "Una barra in dieci pezzi e, sotto, un piccolo disegno di un livello precedente";
-"scene101" = "Una pallina e un buco su ogni lato di uno specchio";
+"scene101" = "Due lastre di ghiaccio ai lati di una crepa, con un pinguino e un buco da pesca su ognuna";
 "scene102" = "Una barra dietro una staccionata, visibile solo tra le assi";
 "scene11" = "Un'intera scena coricata su un fianco: un razzo sulla rampa di lancio e una torre che è la barra";
 "scene12" = "Un pulsante trema nella neve, sotto una barra piena di ghiaccioli";
@@ -322,7 +322,7 @@
 "scene78" = "Una valigia troppo piena con la cerniera aperta: la barra. Lungo la strada spuntano un calzino e una cravatta";
 "scene79" = "Un acrobata sta in equilibrio sulla barra, tesa come una fune tra i due pali di un circo. Cede sotto i suoi piedi";
 "scene8" = "Un trombone sotto la barra; la sua coulisse si può tirare, e dalla campana escono onde";
-"scene80" = "Sei pezzi di barra che galleggiano a profondità diverse";
+"scene80" = "In un museo, sei pezzi di barra sono appesi a profondità diverse; un visitatore si inclina con te e non capisce";
 "scene81" = "Una chiavetta USB davanti alla sua porta, nel fianco di un robot. Il robot dorme: la barra è la sua batteria, ed è scarica";
 "scene82" = "Una strada fiancheggiata da alberi fino all’orizzonte, una barra minuscola in fondo, e larghi trattini in primo piano";
 "scene83" = "La schermata iniziale di un telefono. Un dito tiene premuta l’icona del gioco e accanto si apre un fumetto";

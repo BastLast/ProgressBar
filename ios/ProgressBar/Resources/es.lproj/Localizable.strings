@@ -31,8 +31,8 @@
 "help" = "Una pista";
 "hint_100_1" = "Ya lo sabes todo.";
 "hint_100_2" = "Repite el gesto de entonces.";
-"hint_101_1" = "Una sigue a la otra, como en un espejo.";
-"hint_101_2" = "Una pared puede parar a una y no a la otra.";
+"hint_101_1" = "Uno sigue al otro, como en un espejo.";
+"hint_101_2" = "Una pared puede parar a uno y no al otro.";
 "hint_102_1" = "Esta valla lo tapa casi todo. Casi.";
 "hint_102_2" = "Deslízala despacio: todo depende de lo que se ve entre las tablas.";
 "hint_10_1" = "Esta vez, la bola no vuelve sola.";
@@ -256,7 +256,7 @@
 "same_author" = "Del mismo creador";
 "scene10" = "Dos bolos juegan al ping-pong sobre la barra; la pelota bota en la pala del de la izquierda";
 "scene100" = "Una barra en diez trozos y, debajo, un pequeño dibujo de un nivel anterior";
-"scene101" = "Una bola y un agujero a cada lado de un espejo";
+"scene101" = "Dos placas de hielo a cada lado de una grieta, con un pingüino y un agujero de pesca en cada una";
 "scene102" = "Una barra detrás de una valla, visible solo entre las tablas";
 "scene11" = "Toda una escena tumbada de lado: un cohete en su plataforma de lanzamiento y una torre que es la barra";
 "scene12" = "Un botón tiembla en la nieve, bajo una barra llena de carámbanos";
@@ -322,7 +322,7 @@
 "scene78" = "Una maleta demasiado llena con la cremallera abierta: la barra. Por el camino asoman un calcetín y una corbata";
 "scene79" = "Un acróbata hace equilibrio sobre la barra, tendida como una cuerda entre dos postes de circo. Cede bajo sus pies";
 "scene8" = "Un trombón bajo la barra; su vara se puede deslizar, y de su campana salen ondas";
-"scene80" = "Seis trozos de barra que flotan a distintas profundidades";
+"scene80" = "En un museo cuelgan seis trozos de una barra a distintas profundidades; un visitante se inclina contigo y no entiende nada";
 "scene81" = "Una memoria USB frente a su puerto, que está en el costado de un robot. El robot duerme: la barra es su batería, y está descargada";
 "scene82" = "Una carretera bordeada de árboles hasta el horizonte, una barra diminuta al fondo, y rayas anchas en primer plano";
 "scene83" = "La pantalla de inicio de un teléfono. Un dedo mantiene pulsado el icono del juego y se abre un globo al lado";

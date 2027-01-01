@@ -31,8 +31,8 @@
 "help" = "Uma dica";
 "hint_100_1" = "Você já sabe tudo.";
 "hint_100_2" = "Repita o gesto de antes.";
-"hint_101_1" = "Uma segue a outra, como num espelho.";
-"hint_101_2" = "Uma parede pode parar uma e não a outra.";
+"hint_101_1" = "Um segue o outro, como num espelho.";
+"hint_101_2" = "Uma parede pode parar um e não o outro.";
 "hint_102_1" = "Esta cerca esconde quase tudo. Quase.";
 "hint_102_2" = "Deslize-a devagar: tudo depende do que aparece entre as tábuas.";
 "hint_10_1" = "Desta vez, a bola não volta sozinha.";
@@ -256,7 +256,7 @@
 "same_author" = "Do mesmo criador";
 "scene10" = "Dois pinos jogam pingue-pongue na barra; a bola quica na raquete do que está à esquerda";
 "scene100" = "Uma barra em dez pedaços e, embaixo, um pequeno desenho de um nível anterior";
-"scene101" = "Uma bola e um buraco de cada lado de um espelho";
+"scene101" = "Duas placas de gelo de cada lado de uma rachadura, com um pinguim e um buraco de pesca em cada uma";
 "scene102" = "Uma barra atrás de uma cerca, visível só entre as tábuas";
 "scene11" = "Uma cena inteira deitada de lado: um foguete na plataforma de lançamento e uma torre que é a barra";
 "scene12" = "Um botão treme na neve, sob uma barra cheia de pingentes de gelo";
@@ -322,7 +322,7 @@
 "scene78" = "Uma mala cheia demais com o zíper aberto: a barra. No caminho, uma meia e uma gravata estão para fora";
 "scene79" = "Um acrobata se equilibra na barra, esticada como uma corda entre os dois mastros de um circo. Ela cede sob os pés dele";
 "scene8" = "Um trombone sob a barra; sua vara pode ser puxada, e ondas saem da campana";
-"scene80" = "Seis pedaços de barra flutuando em profundidades diferentes";
+"scene80" = "Num museu, seis pedaços de uma barra pendem em profundidades diferentes; um visitante se inclina com você e não entende nada";
 "scene81" = "Um pen drive em frente à entrada USB, que fica na lateral de um robô. O robô está dormindo: a barra é a bateria dele, e está descarregada";
 "scene82" = "Uma estrada ladeada de árvores até o horizonte, uma barra minúscula lá no fim, e faixas largas em primeiro plano";
 "scene83" = "A tela inicial de um telefone. Um dedo pressiona o ícone do jogo por um bom tempo, e um balão se abre ao lado";

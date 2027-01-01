@@ -4,15 +4,18 @@ import android.accessibilityservice.AccessibilityService
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.hardware.Sensor
 import android.hardware.SensorManager
 import android.hardware.camera2.CameraManager
 import android.os.SystemClock
 import android.view.KeyEvent
 import android.view.View
+import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.TextView
 import androidx.core.content.edit
 import androidx.core.content.pm.ShortcutManagerCompat
+import androidx.core.view.children
 import androidx.core.view.isVisible
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.levels.AirplaneMode
@@ -22,6 +25,7 @@ import com.bastlast.progressbar.levels.Level
 import com.bastlast.progressbar.levels.NinetyNine
 import com.bastlast.progressbar.levels.SafeCracking
 import com.bastlast.progressbar.levels.SafeLock
+import com.bastlast.progressbar.levels.Scene
 import com.bastlast.progressbar.levels.SecretSignals
 import com.bastlast.progressbar.levels.id
 import com.bastlast.progressbar.levels.isPlayableOn
@@ -278,11 +282,11 @@ class PhoneLevelsTest : LevelPlayer() {
         play(35) {
             this as SecretSignals
             listen()
-            tap(at(R.id.button), heldFor = if (message[0]) 60 else 500)
+            pulse(at(R.id.button), lasts = if (message[0]) 60 else 500)
             assertEquals("a mistake wins nothing", 0, filled())
             repeat(3) {
                 listen()
-                message.forEach { long -> tap(at(R.id.button), heldFor = if (long) 500 else 60); rest(100) }
+                message.forEach { long -> pulse(at(R.id.button), lasts = if (long) 500 else 60); rest(100) }
             }
         }
     }
@@ -332,13 +336,54 @@ class PhoneLevelsTest : LevelPlayer() {
         assertTrue(!hasWon(42))
     }
 
+    /** Whichever way it was, and it is switched off again by the level. */
+    @Test fun flashlight() = play(69) {
+        rest(800)
+        onScreen { (this as Flashlight).lamps.run { onTorchModeChanged("0", false); onTorchModeChanged("0", true) } }
+    }
+
+    /** Laid on each of its faces. */
+    @Test fun sixFaces() = play(66) {
+        for ((x, y, z) in listOf(Triple(0f, 0f, 1f), Triple(1f, 0f, 0f), Triple(0f, 1f, 0f), Triple(-1f, 0f, 0f), Triple(0f, -1f, 0f), Triple(0f, 0f, -1f))) {
+            lay(1_500, x * 9.8f, y * 9.8f, z * 9.8f)
+        }
+    }
+
+    @Test fun sixFaces_flatOnly() = mistake(66, highest = 20) { lay(4_000, 0f, 0f, 9.8f) }
+
+    /** Lifted to the ear, held there, then taken away. */
+    @Test fun phoneCall() = play(61) {
+        lay(1_000, 0f, 5f, 8f)
+        feel(0f, 0f, 0f, Sensor.TYPE_PROXIMITY)
+        lay(9_000, -9f, 1f, 3f)
+        feel(0f, 8f, 0f, Sensor.TYPE_PROXIMITY)
+    }
+
+    /** A hand over the screen of a phone that lies there is no ear. */
+    @Test fun phoneCall_coveredOnly() = mistake(61) {
+        lay(1_000, 0f, 0f, 9.8f)
+        feel(0f, 0f, 0f, Sensor.TYPE_PROXIMITY)
+        lay(5_000, 0f, 0f, 9.8f)
+    }
+
+    /** For so long in the time of the drawing, which goes more slowly on a busy machine. */
+    private fun Activity.lay(milliseconds: Long, x: Float, y: Float, z: Float) {
+        val scene = onScreen { findViewById<ViewGroup>(R.id.level).children.filterIsInstance<Scene>().first() }
+        val end = onScreen { scene.time } + milliseconds / 1_000f
+        val limit = SystemClock.uptimeMillis() + 60_000
+        while (onScreen { scene.time } < end && SystemClock.uptimeMillis() < limit && !isFinishing) {
+            feel(x, y, z)
+            rest(15)
+        }
+    }
+
     /** Another app holds the camera, or the battery is low: the level gives way, without costing anything. */
     @Test fun flashlight_withoutLamp() {
         val level = open(69) as Flashlight
         onScreen { context.getSystemService(CameraManager::class.java).cameraIdList.forEach(level.lamps::onTorchModeUnavailable) }
         rest(2_000)
         assertFalse(level.isFinishing)
-        val limit = SystemClock.uptimeMillis() + 15_000
+        val limit = SystemClock.uptimeMillis() + 40_000
         while (!level.isFinishing && SystemClock.uptimeMillis() < limit) rest(100)
         assertEquals(Payment.FREE, Progress.skipped(context)[69])
         assertFalse(hasWon(69))

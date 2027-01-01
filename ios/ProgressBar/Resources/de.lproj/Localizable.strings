@@ -31,8 +31,8 @@
 "help" = "Ein Tipp";
 "hint_100_1" = "Du kannst schon alles.";
 "hint_100_2" = "Mach dieselbe Bewegung wie damals.";
-"hint_101_1" = "Eine folgt der anderen, wie im Spiegel.";
-"hint_101_2" = "Eine Wand kann die eine aufhalten und die andere nicht.";
+"hint_101_1" = "Einer folgt dem anderen, wie im Spiegel.";
+"hint_101_2" = "Eine Wand kann den einen aufhalten und den anderen nicht.";
 "hint_102_1" = "Dieser Zaun verdeckt fast alles. Fast.";
 "hint_102_2" = "Schieb ihn sacht: Es zählt, was zwischen den Brettern zu sehen ist.";
 "hint_10_1" = "Diesmal kommt die Kugel nicht von allein zurück.";
@@ -256,7 +256,7 @@
 "same_author" = "Vom selben Entwickler";
 "scene10" = "Zwei Kegel spielen auf dem Balken Tischtennis; der Ball hüpft auf dem Schläger des linken";
 "scene100" = "Ein Balken in zehn Stücken und darunter eine kleine Zeichnung aus einem früheren Level";
-"scene101" = "Eine Kugel und ein Loch auf jeder Seite eines Spiegels";
+"scene101" = "Zwei Eisflächen beiderseits eines Risses, auf jeder ein Pinguin und ein Angelloch";
 "scene102" = "Ein Balken hinter einem Zaun, nur zwischen den Brettern zu sehen";
 "scene11" = "Eine ganze Szene, die auf der Seite liegt: eine Rakete auf ihrer Startrampe und ein Turm, der der Balken ist";
 "scene12" = "Ein Knopf zittert im Schnee, unter einem Balken voller Eiszapfen";
@@ -322,7 +322,7 @@
 "scene78" = "Ein viel zu voller Koffer mit offenem Reißverschluss: dem Balken. Unterwegs hängen eine Socke und eine Krawatte heraus";
 "scene79" = "Ein Akrobat balanciert auf dem Balken, der wie ein Seil zwischen zwei Zirkusmasten gespannt ist. Er federt unter seinen Füßen";
 "scene8" = "Eine Posaune unter dem Balken; ihr Zug lässt sich ziehen, und aus dem Trichter kommen Wellen";
-"scene80" = "Sechs Balkenstücke, die in unterschiedlicher Tiefe schweben";
+"scene80" = "In einem Museum hängen sechs Stücke eines Balkens verschieden weit vorn; ein Besucher neigt sich mit dir und versteht nichts";
 "scene81" = "Ein USB-Stick vor seiner Buchse, und die sitzt in der Seite eines Roboters. Der Roboter schläft: Der Balken ist sein Akku, und der ist leer";
 "scene82" = "Eine von Bäumen gesäumte Straße bis zum Horizont, ganz hinten ein winziger Balken und vorne breite Striche";
 "scene83" = "Der Startbildschirm eines Handys. Ein Finger drückt lange auf das Symbol des Spiels, und daneben öffnet sich eine Blase";

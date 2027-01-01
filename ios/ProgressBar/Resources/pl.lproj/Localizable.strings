@@ -31,8 +31,8 @@
 "help" = "Wskazówka";
 "hint_100_1" = "Wszystko już umiesz.";
 "hint_100_2" = "Powtórz dawny ruch.";
-"hint_101_1" = "Jedna naśladuje drugą, jak w lustrze.";
-"hint_101_2" = "Ściana może zatrzymać jedną, a drugiej nie.";
+"hint_101_1" = "Jeden naśladuje drugiego, jak w lustrze.";
+"hint_101_2" = "Ściana może zatrzymać jednego, a drugiego nie.";
 "hint_102_1" = "Ten płot zasłania prawie wszystko. Prawie.";
 "hint_102_2" = "Przesuwaj go delikatnie: liczy się to, co widać między deskami.";
 "hint_10_1" = "Tym razem kulka sama nie wróci.";
@@ -256,7 +256,7 @@
 "same_author" = "Od tego samego twórcy";
 "scene10" = "Dwa kręgle grają w ping-ponga na pasku; piłka odbija się na rakietce lewego";
 "scene100" = "Pasek w dziesięciu kawałkach, a pod nim mały rysunek z wcześniejszego poziomu";
-"scene101" = "Kulka i otwór po każdej stronie lustra";
+"scene101" = "Dwie tafle lodu po obu stronach szczeliny, na każdej pingwin i przerębel";
 "scene102" = "Pasek za płotem, widoczny tylko między deskami";
 "scene11" = "Cała scena leżąca na boku: rakieta na wyrzutni i wieża, która jest paskiem";
 "scene12" = "Przycisk drży w śniegu pod paskiem pełnym sopli";
@@ -322,7 +322,7 @@
 "scene78" = "Zbyt pełna walizka z otwartym zamkiem: to pasek. Po drodze wystają skarpetka i krawat";
 "scene79" = "Akrobata balansuje na pasku rozpiętym jak lina między dwoma masztami cyrku. Pasek ugina się pod jego stopami";
 "scene8" = "Puzon pod paskiem; jego suwak można wysuwać, a z czary wychodzą fale";
-"scene80" = "Sześć kawałków paska unoszących się na różnych głębokościach";
+"scene80" = "W muzeum sześć kawałków paska wisi na różnej głębokości; zwiedzający przechyla się razem z tobą i nic nie rozumie";
 "scene81" = "Pendrive przed gniazdem USB, które jest w boku robota. Robot śpi: pasek to jego bateria, całkiem rozładowana";
 "scene82" = "Droga wysadzana drzewami po horyzont, maleńki pasek na samym jej końcu i szerokie kreski na pierwszym planie";
 "scene83" = "Ekran główny telefonu. Palec długo naciska ikonę gry, a obok otwiera się dymek";

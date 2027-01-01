@@ -8,8 +8,14 @@ import androidx.core.graphics.withScale
 import androidx.core.view.isInvisible
 import com.bastlast.progressbar.R
 import kotlin.math.hypot
+import kotlin.math.min
+import kotlin.math.pow
 
-/** The bar is full, but seen from much too near: two fingers pinched take a step back. */
+/**
+ * The bar is full, but seen from much too near: two fingers pinched take a step back.
+ *
+ * HARDCORE: one is drawn in again all the time.
+ */
 class StepBack : Level() {
     private val scene: Scene by lazy { Scene(this, R.string.scene55, step = ::step, draw = { paint() }) }
     private var zoom = 1f
@@ -41,7 +47,7 @@ class StepBack : Level() {
             MotionEvent.ACTION_DOWN -> {
                 touching = true
                 // Two taps take a step back too, but not banging on the glass: they come after a rest
-                val isRested = scene.time - lastTouch > REST_SECONDS
+                val isRested = scene.time - lastTouch > hard(REST_SECONDS, REST_HARD_SECONDS)
                 lastTouch = scene.time
                 if (hasFallen && scene.time - lastTap < DOUBLE_SECONDS) {
                     zoom = (zoom / 2).coerceAtLeast(1f)
@@ -67,6 +73,7 @@ class StepBack : Level() {
     }
 
     private fun step(seconds: Float) {
+        if (isHard && hasFallen && !touching && zoom in 1.03f..NEAR) zoom = min(NEAR, zoom * DRAWN_IN.pow(seconds))
         when {
             // The level is seen for a moment, then one falls into it
             !hasFallen -> zoom = 1 + (NEAR - 1) * ((scene.time - SEEN_SECONDS) / FALL_SECONDS).coerceIn(0f, 1f).let { it * it }
@@ -96,5 +103,9 @@ class StepBack : Level() {
         const val FALL_SECONDS = 0.5f
         const val DOUBLE_SECONDS = 0.35f
         const val REST_SECONDS = 0.6f
+
+        /** In the hard version: the same, and how much nearer it comes each second. */
+        const val REST_HARD_SECONDS = 0.3f
+        const val DRAWN_IN = 1.4f
     }
 }

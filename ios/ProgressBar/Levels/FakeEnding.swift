@@ -2,14 +2,22 @@ import CoreText
 import UIKit
 
 /// The end of the game, as `TheEnd` draws it. But one bar is not full: that of this very level.
+///
+/// HARDCORE: it is nearly full, another one takes its place every now and then, and a full one touched is a fall.
 final class FakeEnding: Level {
     override var patience: Double { 10 }
 
     private let field = UIView()
     private var bars: [Bar] = []
     private var began = 0.0, isFound = false
-    private var stuck: Int { place - 1 }
-    private static let columns = 10, wide: CGFloat = 56, high: CGFloat = 11, stop = 55.0, pace = 0.02
+    private lazy var stuck = place - 1
+    /// Seconds before another one takes its place, in the hard version.
+    private static let stays = 4.0
+    private var moves = 1
+    override var fuse: Double { 25 }
+    private static let columns = 10, wide: CGFloat = 56, high: CGFloat = 11, pace = 0.02
+
+    private var stop: Double { hard(55, 80) }
 
     override var overflow: CGRect { field.convert(bars[stuck].frame, to: self) }
 
@@ -57,9 +65,10 @@ final class FakeEnding: Level {
     private func pour() {
         guard !isFound else { return }
         began = time
+        moves = 1
         for (index, small) in bars.enumerated() {
             small.set(0, animated: false)
-            small.fill(for: 0.35, delay: Double(index) * FakeEnding.pace, to: index == stuck ? FakeEnding.stop : 100)
+            small.fill(for: 0.35, delay: Double(index) * FakeEnding.pace, to: index == stuck ? stop : 100)
         }
     }
 
@@ -78,12 +87,27 @@ final class FakeEnding: Level {
                   let near = bars.filter({ $0 !== aim }).min(by: { $0.center.distance(to: at) < $1.center.distance(to: at) }) {
             near.hop(7, 0.3)
             tap(.light)
+            if hasPoured { fall() }
         }
+    }
+
+    private var sincePoured: Double { time - began - Double(bars.count) * FakeEnding.pace - 0.4 }
+    private var hasPoured: Bool { sincePoured > 0 }
+
+    /// It fills up, and one of the others comes down.
+    private func move() {
+        moves += 1
+        bars[stuck].set(100)
+        bars[stuck].accessibilityIdentifier = nil
+        stuck = Array(bars.indices).filter { $0 != stuck }.randomElement() ?? stuck
+        bars[stuck].set(stop)
+        bars[stuck].named("stuck")
     }
 
     /// Now and then it tries again, and falls back.
     override func tick(_ dt: Double) {
-        let since = time - began - Double(bars.count) * FakeEnding.pace - 0.4
-        if since > 0 && !isFound { bars[stuck].set(FakeEnding.stop + 12 * pow(max(0, sin(since * 3)), 3)) }
+        let since = sincePoured
+        if isHard && since > Double(moves) * FakeEnding.stays && !isFound { move() }
+        if since > 0 && !isFound { bars[stuck].set(stop + 12 * pow(max(0, sin(since * 3)), 3)) }
     }
 }

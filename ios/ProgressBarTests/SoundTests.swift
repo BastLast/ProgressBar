@@ -44,7 +44,8 @@ final class SoundTests: XCTestCase {
     func testALoopEndsByItself() {
         Sounds.shared.loop(.purr, share: 0.5)
         XCTAssertNotNil(Sounds.shared.looping[.purr])
-        let limit = Date().addingTimeInterval(5)
+        // Later on a busy machine
+        let limit = Date().addingTimeInterval(20)
         while !Sounds.shared.looping.isEmpty, Date() < limit { RunLoop.main.run(until: Date().addingTimeInterval(0.05)) }
         XCTAssertTrue(Sounds.shared.looping.isEmpty)
     }

@@ -3,6 +3,9 @@ import UIKit
 /// The zero of the number is a basket: throw the ball into it, three times. The level is to think of it, not to aim: a
 /// throw that goes roughly that way goes in, however a hand throws, straight at the hoop or over it. The crowd leans on
 /// the bar, follows the ball with its eyes, and has feelings.
+///
+/// HARDCORE: the basket goes from side to side. A throw meant for where it is, or for where it will be, goes in; another one
+/// is a fall.
 final class ZeroBasket: Level {
     override func step(_ degree: Int, _ share: Float) { Sounds.shared.play(.net) }
 
@@ -16,7 +19,12 @@ final class ZeroBasket: Level {
     private let ball = Grip()
     private var state = State.waiting
     private var speed = CGPoint.zero
-    private var home = CGPoint.zero, hoop = CGPoint.zero
+    private var home = CGPoint.zero, still = CGPoint.zero
+    /// The hoop, which goes as far as that in the hard version, and as fast.
+    private var hoop: CGPoint { CGPoint(x: still.x + drift(age), y: still.y) }
+    private static let goes: CGFloat = 105, pace: CGFloat = 0.55
+    private func drift(_ age: CGFloat) -> CGFloat { isHard ? sin(age * ZeroBasket.pace) * ZeroBasket.goes : 0 }
+    override var fuse: Double { 40 }
     /// How many degrees beside the hoop a throw may go and still be meant for it, more and more after each miss.
     private var forgiven: CGFloat = 32
     private var from = CGPoint.zero
@@ -33,7 +41,7 @@ final class ZeroBasket: Level {
 
     override func build() {
         let wide = Text("0", Fonts.heavy(100), paint.ink).fit().bounds.width
-        hoop = CGPoint(x: number.frame.maxX - wide / 2, y: number.center.y)
+        still = CGPoint(x: number.frame.maxX - wide / 2, y: number.center.y)
         home = CGPoint(x: W * 0.265, y: floor - ZeroBasket.radius)
         back = Scenery(self)
         drawCrowd()
@@ -129,8 +137,10 @@ final class ZeroBasket: Level {
         let rise = ball.center.y - hoop.y, across = hoop.x - ball.center.x, needed = sqrt(2 * 900 * (rise + 46))
         let up = (-hand.y * 0.8).clamped(needed, needed * 1.2)
         let flight = (up + sqrt(up * up - 2 * 900 * rise)) / 900
-        let askew = abs(atan2(hand.x, -hand.y) - atan2(across, rise)) * 180 / .pi
-        let aim = askew < forgiven ? across : hand.x / -hand.y * rise
+        // Where it will be by then
+        let meets = across + drift(age + flight) - drift(age)
+        let askew = [across, meets].map { abs(atan2(hand.x, -hand.y) - atan2($0, rise)) * 180 / .pi }.min() ?? 0
+        let aim = askew < forgiven ? meets : hand.x / -hand.y * rise
         speed = CGPoint(x: aim.clamped(-3 * abs(across), 3 * abs(across)) / flight, y: -up)
         state = .flying
         ball.isUserInteractionEnabled = false
@@ -161,6 +171,7 @@ final class ZeroBasket: Level {
             forgiven += 14
             gloom = 1
             drop(speed)
+            fall()
         }
     }
 
@@ -230,6 +241,7 @@ final class ZeroBasket: Level {
             case .inTheNet:
                 speed.y += 900 * dt
                 ball.center.y += speed.y * dt
+                ball.center.x = hoop.x
                 if ball.center.y > hoop.y + netTop + ZeroBasket.netLength { drop(speed) }
             case .loose: roll(dt)
             }
@@ -250,9 +262,10 @@ final class ZeroBasket: Level {
         // Smaller when the ball is high, and farther when it is thrown
         let low = 1.05 - 0.6 * ((home.y - ball.center.y) / 300).clamped(0, 1)
         shadow.at(at.x, back.toStage(home).y + radius - far * ZeroBasket.deep * 0.7).transform = CGAffineTransform(scaleX: low, y: low)
-        let shaken = CGAffineTransform(translationX: sin(age * 30) * sway * sway * 3, y: 0)
+        let shaken = CGAffineTransform(translationX: drift(age) + sin(age * 30) * sway * sway * 3, y: 0)
         board.transform = shaken
         number.transform = shaken
+        rim.transform = CGAffineTransform(translationX: drift(age), y: 0)
         // Through the net, the ball is behind it
         if state == .inTheNet { bringSubviewToFront(front) } else if state == .flying || state == .loose { bringSubviewToFront(ball) }
         showNet(at.y)
