@@ -270,6 +270,7 @@
 "scene23" = "Una bussola su una mappa la cui scala è la barra; una grande lettera sul quadrante e un segno in cima alla cassa";
 "scene24" = "La barra è la navicella di un lavavetri, appesa a una corda per estremità; ogni corda scende fino al suo pulsante";
 "scene25" = "Un disco che gira, con una freccia sull'etichetta; il braccio del giradischi è la barra";
+"scene26" = "Quattro cantanti, uno accanto all’altro, sotto un sipario appeso alla barra, dalla voce più grave alla più acuta";
 "scene27" = "Un duello a carte, una a testa. La volpe di fronte tiene entrambe le zampe sulla sua, coperta; la tua, il 37, è scoperta, e lei si sporge a guardarla. Si gira insieme al telefono";
 "scene28" = "Una livella vista dall’alto; al centro del vetro rotondo un anello, e una bolla che gli gira intorno";
 "scene29" = "Qualcuno a letto con il berretto da notte, la barra per trapunta, tiene un occhio aperto; accanto una lampada è accesa";
@@ -287,7 +288,7 @@
 "scene42" = "Tre gelati si sciolgono al sole; una linea tratteggiata al posto della barra, e la frangia di una tenda in cima allo schermo";
 "scene43" = "Una barra spessa che smette di riempirsi, con la punta vuota; sotto, un granchio taglia l'aria con la sua chela";
 "scene44" = "Un'altalena a bilico in un parco giochi: è la barra. Il numero sta all'estremità sinistra e la fa pendere; all'altra, un bambino è rimasto per aria";
-"scene45" = "Sette tasti di pianoforte; un’onda li percorre da sinistra a destra";
+"scene45" = "Un vecchio pianoforte a sette tasti, con una candela per ognuno in cima, sulla barra; un’onda percorre i tasti da sinistra a destra";
 "scene46" = "Un bradipo che non riesce a dormire in un'amaca, che è la barra; sopra dondola piano una lanterna";
 "scene47" = "Cinque fiori in una fioriera di cinque pezzi, con le radici unite sotto terra. I tre al centro sono aperti e i loro pezzi pieni, i due alle estremità dormono e i loro sono vuoti";
 "scene48" = "Uno strato da grattare copre tutto; un angolo grattato lascia vedere l’estremità di una barra vuota, aperta in alto";
@@ -314,7 +315,7 @@
 "scene67" = "Un letto d’ospedale dove giace la barra, piena, con un termometro in bocca e un grande cerotto, di cui si stacca un’estremità";
 "scene68" = "Qualcosa di molto lungo avvolto in un foglio con diciannove bolle da scoppiare, e un numero i cui anelli brillano come loro";
 "scene7" = "Un ascensore appeso alla barra, con scritto 100 sopra le porte; sul pianerottolo un ippopotamo, una giraffa e un pinguino, ognuno con il suo peso addosso";
-"scene70" = "Quattro file di mattoni con una colonna vuota, e un pezzo lungo sdraiato sopra";
+"scene70" = "Una casa di quattro piani al buio con una colonna vuota; sopra, un lungo ascensore coricato pende da una gru, che è la barra";
 "scene71" = "Un numero di due cifre e una barra piena altrettanto";
 "scene72" = "Un ladro dietro una pianta all'inizio della barra, una gemma in fondo; in mezzo, un mostro il cui unico occhio si apre e si chiude";
 "scene74" = "Una stanza che si muove con il telefono; un orsacchiotto su una mensola guarda uno spago di cui non si vede la fine";

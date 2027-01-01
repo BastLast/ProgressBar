@@ -13,6 +13,7 @@
     <string name="scene21">Pociąg stoi na szynie, którą jest pasek; w jednym z okien ktoś macha, a potem czeka</string>
     <string name="scene22">Zamknięty akordeon pośrodku szyny długiej jak pasek; jego miech lekko oddycha</string>
     <string name="scene24">Pasek to kosz czyściciela okien, zawieszony na linie z każdej strony; każda lina schodzi do swojego przycisku</string>
+    <string name="scene26">Czworo śpiewaków stoi obok siebie pod kurtyną zawieszoną na pasku, od najniższego głosu do najwyższego</string>
     <string name="scene27">Pojedynek na karty, każdy ma jedną. Lis naprzeciwko trzyma obie łapy na swojej, zakrytej; twoja, 37, jest odkryta, a on pochyla się, żeby ją zobaczyć. Odwraca się razem z telefonem</string>
     <string name="scene29">Ktoś w łóżku, w szlafmycy i z paskiem zamiast kołdry, ma otwarte jedno oko; obok świeci się lampa</string>
     <string name="scene28">Poziomica widziana z góry; na środku okrągłego szkła pierścień i bąbelek, który krąży wokół niego</string>
@@ -31,7 +32,7 @@
     <string name="scene42">Trzy lody topią się w słońcu; kreski w miejscu paska i frędzle markizy na samej górze ekranu</string>
     <string name="scene43">Gruby pasek, który przestaje się napełniać, z pustym końcem; pod nim krab tnie powietrze szczypcami</string>
     <string name="scene44">Huśtawka równoważna na placu zabaw: to pasek. Liczba stoi na lewym końcu i go przeważa; na drugim końcu dziecko zostało w powietrzu</string>
-    <string name="scene45">Siedem klawiszy pianina; fala przebiega po nich od lewej do prawej</string>
+    <string name="scene45">Stare pianino z siedmioma klawiszami, a na wierzchu, na pasku, świeca dla każdego; przez klawisze biegnie fala od lewej do prawej</string>
     <string name="scene46">Leniwiec, który nie może zasnąć w hamaku będącym paskiem; nad nim powoli kołysze się latarnia</string>
     <string name="scene47">Pięć kwiatów w skrzynce z pięciu części, z korzeniami połączonymi pod ziemią. Trzy środkowe są otwarte, a ich części pełne; dwa na końcach śpią, a ich części są puste</string>
     <string name="scene48">Warstwa do zdrapania zakrywa wszystko; w zdrapanym rogu widać koniec pustego paska, otwartego od góry</string>
@@ -56,7 +57,7 @@
     <string name="scene67">Szpitalne łóżko, na którym leży pełny pasek, z termometrem w ustach i dużym plastrem, którego jeden koniec się odkleja</string>
     <string name="scene68">Coś bardzo długiego owinięte folią z dziewiętnastoma bąbelkami do pęknięcia i liczba, której pętle lśnią tak jak one</string>
     <string name="scene69">Ciemna jaskinia pełna oczu: nietoperze wiszą na pasku, widać też zarys latarki</string>
-    <string name="scene70">Cztery rzędy klocków z jedną pustą kolumną i długi klocek leżący nad nimi</string>
+    <string name="scene70">Dom o czterech ciemnych piętrach z jedną pustą kolumną; nad nim długa winda wisi poziomo na dźwigu, czyli pasku</string>
     <string name="scene71">Liczba dwucyfrowa i pasek wypełniony w takim samym stopniu</string>
     <string name="scene72">Złodziej za rośliną na początku paska, klejnot na końcu; między nimi potwór, którego jedyne oko otwiera się i zamyka</string>
     <string name="scene74">Pokój, który porusza się razem z telefonem; miś na półce patrzy na sznurek, którego końca nie widać</string>

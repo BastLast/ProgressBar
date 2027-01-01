@@ -270,6 +270,7 @@
 "scene23" = "Kompas na mapie, której podziałką jest pasek; duża litera na tarczy i znak u góry obudowy";
 "scene24" = "Pasek to kosz czyściciela okien, zawieszony na linie z każdej strony; każda lina schodzi do swojego przycisku";
 "scene25" = "Obracająca się płyta ze strzałką na etykiecie; ramię gramofonu jest paskiem";
+"scene26" = "Czworo śpiewaków stoi obok siebie pod kurtyną zawieszoną na pasku, od najniższego głosu do najwyższego";
 "scene27" = "Pojedynek na karty, każdy ma jedną. Lis naprzeciwko trzyma obie łapy na swojej, zakrytej; twoja, 37, jest odkryta, a on pochyla się, żeby ją zobaczyć. Odwraca się razem z telefonem";
 "scene28" = "Poziomica widziana z góry; na środku okrągłego szkła pierścień i bąbelek, który krąży wokół niego";
 "scene29" = "Ktoś w łóżku, w szlafmycy i z paskiem zamiast kołdry, ma otwarte jedno oko; obok świeci się lampa";
@@ -287,7 +288,7 @@
 "scene42" = "Trzy lody topią się w słońcu; kreski w miejscu paska i frędzle markizy na samej górze ekranu";
 "scene43" = "Gruby pasek, który przestaje się napełniać, z pustym końcem; pod nim krab tnie powietrze szczypcami";
 "scene44" = "Huśtawka równoważna na placu zabaw: to pasek. Liczba stoi na lewym końcu i go przeważa; na drugim końcu dziecko zostało w powietrzu";
-"scene45" = "Siedem klawiszy pianina; fala przebiega po nich od lewej do prawej";
+"scene45" = "Stare pianino z siedmioma klawiszami, a na wierzchu, na pasku, świeca dla każdego; przez klawisze biegnie fala od lewej do prawej";
 "scene46" = "Leniwiec, który nie może zasnąć w hamaku będącym paskiem; nad nim powoli kołysze się latarnia";
 "scene47" = "Pięć kwiatów w skrzynce z pięciu części, z korzeniami połączonymi pod ziemią. Trzy środkowe są otwarte, a ich części pełne; dwa na końcach śpią, a ich części są puste";
 "scene48" = "Warstwa do zdrapania zakrywa wszystko; w zdrapanym rogu widać koniec pustego paska, otwartego od góry";
@@ -314,7 +315,7 @@
 "scene67" = "Szpitalne łóżko, na którym leży pełny pasek, z termometrem w ustach i dużym plastrem, którego jeden koniec się odkleja";
 "scene68" = "Coś bardzo długiego owinięte folią z dziewiętnastoma bąbelkami do pęknięcia i liczba, której pętle lśnią tak jak one";
 "scene7" = "Winda zawieszona na pasku, nad drzwiami napis 100; przed nią czekają hipopotam, żyrafa i pingwin, każde z wypisaną wagą";
-"scene70" = "Cztery rzędy klocków z jedną pustą kolumną i długi klocek leżący nad nimi";
+"scene70" = "Dom o czterech ciemnych piętrach z jedną pustą kolumną; nad nim długa winda wisi poziomo na dźwigu, czyli pasku";
 "scene71" = "Liczba dwucyfrowa i pasek wypełniony w takim samym stopniu";
 "scene72" = "Złodziej za rośliną na początku paska, klejnot na końcu; między nimi potwór, którego jedyne oko otwiera się i zamyka";
 "scene74" = "Pokój, który porusza się razem z telefonem; miś na półce patrzy na sznurek, którego końca nie widać";

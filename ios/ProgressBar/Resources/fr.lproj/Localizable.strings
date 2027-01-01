@@ -270,6 +270,7 @@
 "scene23" = "Une boussole posée sur une carte dont l'échelle est la barre ; une grande lettre sur son cadran, et un repère en haut de son boîtier";
 "scene24" = "La barre est la nacelle d’un laveur de vitres, pendue par une corde à chaque bout ; chaque corde descend jusqu’à son bouton";
 "scene25" = "Un disque qui tourne, une flèche sur son étiquette ; le bras de la platine est la barre";
+"scene26" = "Quatre chanteurs côte à côte sous un rideau pendu à la barre, de la voix la plus grave à la plus aiguë";
 "scene27" = "Un duel de cartes, une chacun. Le renard d'en face garde les deux pattes sur la sienne, face cachée ; la vôtre, le 37, est face visible, et il se penche pour la regarder. Elle se retourne avec le téléphone";
 "scene28" = "Un niveau à bulle vu de dessus ; au milieu de son verre rond, un cercle, et une bulle qui se promène autour";
 "scene29" = "Quelqu'un au lit, en bonnet de nuit, avec la barre pour couette, garde un œil ouvert ; une lampe est allumée à côté";
@@ -287,7 +288,7 @@
 "scene42" = "Trois glaces fondent au soleil ; des pointillés à la place de la barre, et la frange d’un store tout en haut de l’écran";
 "scene43" = "Une barre épaisse qui cesse de se remplir, son bout vide ; dessous, un crabe coupe l'air avec sa pince";
 "scene44" = "Une balançoire à bascule dans un jardin d'enfants : c'est la barre. Le nombre est au bout gauche et le fait pencher ; à l'autre bout, un enfant est resté en l'air";
-"scene45" = "Sept touches de piano ; une vague les parcourt de gauche à droite";
+"scene45" = "Un vieux piano à sept touches, avec une bougie pour chacune posée dessus, sur la barre ; une vague parcourt les touches de gauche à droite";
 "scene46" = "Un paresseux qui n'arrive pas à dormir dans un hamac, qui est la barre ; une lanterne se balance lentement au-dessus";
 "scene47" = "Cinq fleurs dans une jardinière en cinq morceaux, leurs racines reliées par-dessous. Les trois du milieu sont ouvertes et leurs morceaux pleins, les deux des bouts dorment et les leurs sont vides";
 "scene48" = "Une couche à gratter recouvre tout ; un coin gratté laisse voir le bout d'une barre vide, ouverte sur le dessus";
@@ -314,7 +315,7 @@
 "scene67" = "Un lit d'hôpital où est couchée la barre, pleine, un thermomètre dans la bouche et un grand pansement dessus, dont un bout se décolle";
 "scene68" = "Quelque chose de très long emballé dans dix-neuf bulles à éclater, et un nombre dont les boucles brillent comme elles";
 "scene7" = "Un ascenseur suspendu à la barre, 100 écrit au-dessus de ses portes ; sur le palier, un hippopotame, une girafe et un pingouin, chacun avec son poids écrit dessus";
-"scene70" = "Quatre lignes de briques avec une colonne vide, et une longue pièce couchée au-dessus";
+"scene70" = "Une maison de quatre étages éteints avec une colonne vide ; au-dessus, un long ascenseur couché pend à une grue, qui est la barre";
 "scene71" = "Un nombre à deux chiffres, et une barre remplie d'autant";
 "scene72" = "Un voleur derrière une plante au début de la barre, un diamant au bout ; entre les deux, un monstre dont l'œil unique s'ouvre et se ferme";
 "scene74" = "Une pièce qui bouge avec le téléphone ; un ours en peluche, sur une étagère, regarde une ficelle dont on ne voit pas le bout";

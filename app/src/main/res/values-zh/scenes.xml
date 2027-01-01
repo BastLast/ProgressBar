@@ -13,6 +13,7 @@
     <string name="scene21">一列火车停在进度条做的铁轨上，窗边有人挥手，然后等待</string>
     <string name="scene22">一架合拢的手风琴，在和进度条一样长的轨道中间，风箱微微起伏</string>
     <string name="scene24">进度条是擦窗工人的吊篮，两端各挂着一根绳子；每根绳子都通到自己的按钮</string>
+    <string name="scene26">进度条上挂着幕布，下面并排站着四位歌手，从最低的声音到最高的声音</string>
     <string name="scene27">一人一张牌的对决。对面的狐狸用两只爪子按着自己扣着的牌；你的牌是37，正面朝上，它正探过身来看。这张牌会随手机一起翻面</string>
     <string name="scene29">有人戴着睡帽躺在床上，盖着进度条做的被子，睁着一只眼；旁边亮着一盏灯</string>
     <string name="scene28">从上方看的水平仪；圆玻璃中间有一个圈，一个气泡在它周围游荡</string>
@@ -31,7 +32,7 @@
     <string name="scene42">三个冰淇淋在阳光下融化；进度条的位置只有虚线，屏幕最顶端露出遮阳篷的花边</string>
     <string name="scene43">一根粗粗的进度条不再填满，末端空着，下面一只螃蟹用钳子剪着空气</string>
     <string name="scene44">游乐场里的跷跷板，它就是进度条。数字站在左端，把它压了下去；另一端有个孩子被翘在半空中</string>
-    <string name="scene45">七个琴键，一道波浪从左到右经过</string>
+    <string name="scene45">一架有七个琴键的旧钢琴，顶上的进度条上为每个琴键放着一支蜡烛；一道波浪从左到右掠过琴键</string>
     <string name="scene46">一只树懒躺在进度条做的吊床里睡不着，上方一盏灯笼慢慢摇晃</string>
     <string name="scene47">五格花箱里有五朵花，根在地下相连。中间三朵开着，它们的格子是满的；两头的两朵睡着，它们的格子是空的</string>
     <string name="scene48">一层可以刮掉的涂层盖住了一切，刮开的一角露出一根空进度条的一端，它的上方是敞开的</string>
@@ -56,7 +57,7 @@
     <string name="scene67">病床上躺着满满的进度条，嘴里含着体温计，身上贴着一大块创可贴，一头已经翘起来了</string>
     <string name="scene68">一件很长的东西裹在有十九个待捏气泡的薄膜里，数字上的圆圈也像气泡一样发亮</string>
     <string name="scene69">漆黑的山洞里满是眼睛：蝙蝠倒挂在进度条上，还能看出一支手电筒的轮廓</string>
-    <string name="scene70">四行砖块，有一列是空的，上方横着一根长条</string>
+    <string name="scene70">一栋四层楼的房子没有亮灯，中间空着一列；上方，进度条做成的吊车横吊着一部长长的电梯</string>
     <string name="scene71">一个两位数，和一条填充得同样多的进度条</string>
     <string name="scene72">进度条起点有个躲在盆栽后的小偷，终点有颗宝石；中间是一只怪物，独眼时开时闭</string>
     <string name="scene74">一个随手机移动的房间，架子上的玩具熊望着一根看不到尽头的细绳</string>

@@ -114,17 +114,23 @@ final class DrumStand: Chalk {
         mallet(x + 46, axis - 44, hit, 1)
     }
 
+    /// Small and bright beside the drum, and seen from its side.
     private func cymbal(_ x: CGFloat, _ hit: CGFloat) {
         limb(start(x, axis) { $0.to(x, axis + 78) }, shade(0.4), 7, 0)
         limb(start(x - 26, axis + 82) { $0.to(x, axis + 62); $0.to(x + 26, axis + 82) }, shade(0.4), 7, 0)
-        at(x, axis, sin(hit * 30) * hit * 9, 1, 1 - abs(sin(hit * 24)) * hit * 0.16) {
-            circle(0, 0, 54, fill)
-            ring(0, 0, 46, faded(onFill, 0.25), 2.4)
-            ring(0, 0, 38, faded(onFill, 0.25), 2.4)
-            ring(0, 0, 30, faded(onFill, 0.25), 2.4)
-            marks(0, 0, 1)
+        at(x, axis, -13 + sin(hit * 30) * hit * 15) {
+            oval(0, 5, 53, 19, shade(0.55))
+            oval(0, 0, 53, 19, ink)
+            trace(disc(0, 0, 42, 13.5), shade(0.7), 2.2)
+            oval(0, -11, 15, 9, ink)
+            line(-9, 4, 9, 4, ground, 7)
         }
-        mallet(x + 46, axis - 44, hit, 1)
+        if hit > 0.3 {
+            for ray in 0..<5 {
+                at(x, axis - 12, f(ray - 2) * 32) { line(0, -34 - (1 - hit) * 20, 0, -44 - (1 - hit) * 20, ink, 4) }
+            }
+        }
+        mallet(x + 42, axis - 30, hit, 1)
     }
 
     /// Three strokes, for the hard version: a small drum with its snares.

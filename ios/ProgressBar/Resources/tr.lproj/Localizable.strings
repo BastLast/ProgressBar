@@ -270,6 +270,7 @@
 "scene23" = "Ölçeği çubuk olan bir haritanın üstünde bir pusula; kadranında büyük bir harf, kutusunun tepesinde bir işaret";
 "scene24" = "Çubuk bir cam silicinin iskelesi, iki ucundan birer halatla asılı; her halat kendi düğmesine iniyor";
 "scene25" = "Dönen bir plak, etiketinde bir ok; pikabın kolu çubuk";
+"scene26" = "Çubuğa asılı perdenin altında, en kalın sesten en inceye, yan yana dört şarkıcı";
 "scene27" = "Birer kartla düello. Karşıdaki tilki iki patisini kapalı duran kartının üstünde tutuyor; seninki, 37, açık duruyor ve tilki bakmak için eğiliyor. Kart telefonla birlikte dönüyor";
 "scene28" = "Yukarıdan görülen bir su terazisi; yuvarlak camının ortasında bir halka ve çevresinde gezinen bir kabarcık";
 "scene29" = "Gece başlığıyla yatakta, yorganı çubuk olan biri tek gözünü açık tutuyor; yanında bir lamba yanıyor";
@@ -287,7 +288,7 @@
 "scene42" = "Üç dondurma güneşte eriyor; çubuğun yerinde kesik çizgiler, ekranın en üstünde bir tentenin saçağı var";
 "scene43" = "Dolmayı bırakan, ucu boş kalan kalın bir çubuk; altında bir yengeç kıskacıyla havayı kesiyor";
 "scene44" = "Oyun parkında bir tahterevalli: çubuk işte bu. Sayı sol ucunda duruyor ve onu aşağı çekiyor; öbür uçta bir çocuk havada kalmış";
-"scene45" = "Yedi piyano tuşu; üzerlerinden soldan sağa bir dalga geçiyor";
+"scene45" = "Yedi tuşlu eski bir piyano ve üstünde, çubukta, her tuş için bir mum; tuşlardan soldan sağa bir dalga geçiyor";
 "scene46" = "Çubuğun hamak olduğu yerde uyuyamayan bir tembel hayvan; üstünde bir fener yavaşça sallanıyor";
 "scene47" = "Beş parçalı bir saksıda beş çiçek, kökleri aşağıda birbirine bağlı. Ortadaki üçü açık ve parçaları dolu, uçtaki ikisi uyuyor ve onlarınki boş";
 "scene48" = "Kazınacak bir katman her şeyi kaplıyor; kazınmış bir köşeden, üstü açık boş bir çubuğun ucu görünüyor";
@@ -314,7 +315,7 @@
 "scene67" = "Bir hastane yatağı; ağzında termometreyle dolu çubuk yatıyor, üstünde bir ucu kalkmış büyük bir yara bandı var";
 "scene68" = "Patlatılacak on dokuz baloncuklu naylona sarılı çok uzun bir şey ve halkaları onlar gibi parlayan bir sayı";
 "scene7" = "Çubuğa asılı bir asansör, kapılarının üstünde 100 yazıyor; önünde bir su aygırı, bir zürafa ve bir penguen bekliyor, her birinin üstünde ağırlığı yazılı";
-"scene70" = "Bir sütunu boş dört sıra tuğla ve üstlerinde yatan uzun bir parça";
+"scene70" = "Dört karanlık katlı, bir sütunu boş bir ev; üstünde, çubuk olan vinçten uzun bir asansör yatık olarak sarkıyor";
 "scene71" = "İki basamaklı bir sayı ve o kadar dolu bir çubuk";
 "scene72" = "Çubuğun başında bir bitkinin arkasında bir hırsız, sonunda bir mücevher; aralarında tek gözünü açıp kapayan bir canavar";
 "scene74" = "Telefonla birlikte hareket eden bir oda; raftaki oyuncak ayı, ucu görünmeyen bir ipe bakıyor";
