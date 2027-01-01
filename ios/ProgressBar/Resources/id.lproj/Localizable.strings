@@ -181,8 +181,8 @@
 "hint_78_2" = "Kalau macet, jangan dipaksa. Kendurkan sedikit.";
 "hint_79_1" = "Ia elastis.";
 "hint_79_2" = "Tarik, lalu lepaskan. Lebih kuat dari itu.";
-"hint_7_1" = "Hitung dulu, baru tekan.";
-"hint_7_2" = "Tepat 100, tidak lebih satu pun. Dua tombol cukup.";
+"hint_7_1" = "Lift hanya berangkat kalau tepat 100. Masih muat satu lagi, yang ringan.";
+"hint_7_2" = "Siapa yang belum masuk?";
 "hint_80_1" = "Lihat dari sudut lain.";
 "hint_80_2" = "Miringkan pelan-pelan: jarak tiap potongan tidak sama.";
 "hint_81_1" = "Yakin sudah benar sisinya?";
@@ -303,6 +303,7 @@
 "scene66" = "Dadu yang dibuka menjadi enam sisi, dan ponsel bertitik dadu yang berputar seperti ponselmu";
 "scene67" = "Plester yang menempel di bar, satu sudutnya terlepas";
 "scene68" = "Selembar plastik dengan sembilan belas gelembung untuk dipecahkan, dan angka yang lingkarannya mengilap seperti gelembung itu";
+"scene7" = "Lift yang tergantung pada bar, dengan tulisan 100 di atas pintunya; di depannya menunggu kuda nil, jerapah, dan penguin, masing-masing dengan beratnya";
 "scene70" = "Empat baris bata dengan satu kolom kosong, dan sebuah balok panjang tergeletak di atasnya";
 "scene71" = "Angka dua digit, dan bar yang terisi sebanyak itu";
 "scene72" = "Kelereng di awal bar, dan mata yang mengawasinya";

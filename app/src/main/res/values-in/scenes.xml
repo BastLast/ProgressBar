@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene7">Lift yang tergantung pada bar, dengan tulisan 100 di atas pintunya; di depannya menunggu kuda nil, jerapah, dan penguin, masing-masing dengan beratnya</string>
     <string name="scene21">Kereta berhenti di atas rel yang merupakan bar; di salah satu jendela seseorang melambai, lalu menunggu</string>
     <string name="scene22">Akordeon tertutup di tengah rel sepanjang bar; lipatannya sedikit bernapas</string>
     <string name="scene27">Angkanya terbalik seperti di cermin. Di bawahnya, stempel ikut miring bersama ponsel; di sebelahnya, hasil capnya: angka yang benar dan bilah penuh</string>

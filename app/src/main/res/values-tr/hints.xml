@@ -27,8 +27,8 @@
         <item>Telefon etrafındaki ışığı hisseder. Onu ışıksız bırak.</item>
     </string-array>
     <string-array name="hints_7">
-        <item>Basmadan önce hesabını yap.</item>
-        <item>Tam 100, bir fazlası bile olmaz. İki düğme yeter.</item>
+        <item>Yalnızca tam 100 ile kalkar. Bir kişilik daha yer var, hafif biri için.</item>
+        <item>Kim henüz binmedi?</item>
     </string-array>
     <string-array name="hints_8">
         <item>Kaydır, ama gözün üstteki çubukta olsun.</item>

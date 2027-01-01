@@ -27,8 +27,8 @@
         <item>휴대폰은 주변의 빛을 느껴요. 빛을 주지 마세요.</item>
     </string-array>
     <string-array name="hints_7">
-        <item>누르기 전에 계산부터 하세요.</item>
-        <item>딱 100, 하나도 넘치면 안 돼요. 버튼 두 개면 충분해요.</item>
+        <item>딱 100이어야 출발해요. 가벼운 한 명이 더 탈 수 있어요.</item>
+        <item>아직 안 탄 건 누구일까요?</item>
     </string-array>
     <string-array name="hints_8">
         <item>밀면서 위쪽 바를 잘 지켜보세요.</item>

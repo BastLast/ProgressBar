@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene7">バーからつり下がったエレベーター。ドアの上に100の文字。前で待っているのは、体重が書かれたカバとキリンとペンギン</string>
     <string name="scene21">バーのレールに停まった列車。窓から誰かが手を振り、そして待っている</string>
     <string name="scene22">バーと同じ長さのレールの真ん中に、閉じたアコーディオン。蛇腹が少し息をしている</string>
     <string name="scene27">数字が裏返しになっている。下ではスタンプがスマホと一緒に傾き、横にはその印影がある。正しい向きの数字と満タンのバー</string>

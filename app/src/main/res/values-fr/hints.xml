@@ -27,8 +27,8 @@
         <item>Le téléphone sent la lumière autour de lui. Privez-l\'en.</item>
     </string-array>
     <string-array name="hints_7">
-        <item>Comptez avant d\'appuyer.</item>
-        <item>Pile 100, pas un de plus. Deux boutons suffisent.</item>
+        <item>Il ne part qu\'avec 100 tout rond. Il reste une petite place, pour un poids plume.</item>
+        <item>Qui n\'est pas encore monté ?</item>
     </string-array>
     <string-array name="hints_8">
         <item>Glissez, et gardez un œil sur la barre du haut.</item>

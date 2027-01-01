@@ -27,8 +27,8 @@
         <item>Il telefono sente la luce che ha intorno. Togligliela.</item>
     </string-array>
     <string-array name="hints_7">
-        <item>Fai due conti prima di premere.</item>
-        <item>100 esatti, non uno di più. Bastano due pulsanti.</item>
+        <item>Parte solo con 100 esatti. C’è posto per un altro, uno leggero.</item>
+        <item>Chi non è ancora salito?</item>
     </string-array>
     <string-array name="hints_8">
         <item>Scorri, e tieni d’occhio la barra in alto.</item>

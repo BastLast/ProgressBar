@@ -181,8 +181,8 @@
 "hint_78_2" = "When it sticks, do not force it. Give it some slack.";
 "hint_79_1" = "It is stretchy.";
 "hint_79_2" = "Pull it, then let go. Harder than that.";
-"hint_7_1" = "Do the sums before you press.";
-"hint_7_2" = "Exactly 100, not one more. Two buttons will do.";
+"hint_7_1" = "It only leaves with exactly 100. There is room for one more, a light one.";
+"hint_7_2" = "Who has not got in yet?";
 "hint_80_1" = "Look at it from another angle.";
 "hint_80_2" = "Tilt gently: the pieces are not all at the same distance.";
 "hint_81_1" = "Sure you had it the right way up?";
@@ -303,6 +303,7 @@
 "scene66" = "A die unfolded into six faces, and a phone with a die's dots that turns like yours";
 "scene67" = "A plaster stuck on the bar, with a corner coming loose";
 "scene68" = "A sheet of nineteen bubbles to burst, and a number whose loops shine like them";
+"scene7" = "A lift that hangs from the bar, 100 written above its doors; on the landing, a hippo, a giraffe and a penguin, each with its weight on it";
 "scene70" = "Four rows of bricks with one empty column, and a long piece lying above them";
 "scene71" = "A number of two digits, and a bar as full as it says";
 "scene72" = "A ball at the start of the bar, and an eye watching it";

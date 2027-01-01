@@ -2,6 +2,7 @@
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it.
      scene27 is for the level whose id is 27 in Levels.kt, not for the one that shows 27 -->
 <resources>
+    <string name="scene7">A lift that hangs from the bar, 100 written above its doors; on the landing, a hippo, a giraffe and a penguin, each with its weight on it</string>
     <string name="scene21">A train at a stop, on a rail that is the bar; at one of its windows someone waves, then waits</string>
     <string name="scene22">An accordion, closed, in the middle of a rail as long as a bar; its bellows breathe a little</string>
     <string name="scene27">The number is back to front. Below, a rubber stamp leans as the phone does; next to it, its print: the number the right way round, and a full bar</string>

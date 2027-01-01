@@ -181,8 +181,8 @@
 "hint_78_2" = "Si se atasca, no la fuerces. Dale un poco de holgura.";
 "hint_79_1" = "Es elástica.";
 "hint_79_2" = "Tira de ella y suelta. Más fuerte que eso.";
-"hint_7_1" = "Echa cuentas antes de pulsar.";
-"hint_7_2" = "100 exactos, ni uno más. Con dos botones basta.";
+"hint_7_1" = "Solo sale con 100 exactos. Queda sitio para uno más, uno ligero.";
+"hint_7_2" = "¿Quién no ha subido todavía?";
 "hint_80_1" = "Míralo desde otro ángulo.";
 "hint_80_2" = "Inclina despacio: las piezas no están todas a la misma distancia.";
 "hint_81_1" = "¿Seguro que la has puesto bien?";
@@ -303,6 +303,7 @@
 "scene66" = "Un dado desplegado en seis caras, y un teléfono con puntos de dado que gira como el tuyo";
 "scene67" = "Una tirita pegada en la barra, con una esquina que se despega";
 "scene68" = "Una lámina de diecinueve burbujas para reventar, y un número cuyos bucles brillan como ellas";
+"scene7" = "Un ascensor colgado de la barra, con un 100 sobre las puertas; en el rellano, un hipopótamo, una jirafa y un pingüino, cada uno con su peso escrito";
 "scene70" = "Cuatro filas de ladrillos con una columna vacía, y una pieza larga tumbada encima";
 "scene71" = "Un número de dos cifras y una barra igual de llena";
 "scene72" = "Una canica al principio de la barra, y un ojo que la mira";

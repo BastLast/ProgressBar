@@ -6,6 +6,8 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.children
+import com.bastlast.progressbar.levels.ExactSum
+import com.bastlast.progressbar.levels.Kind
 import com.bastlast.progressbar.levels.Scene
 import kotlin.math.min
 import org.junit.Assert.assertFalse
@@ -28,6 +30,11 @@ abstract class LevelPlayer : Player() {
         val (middleX, middleY) = at(R.id.bar)
         return middleX - onScreen { bar.translationX } + x * unit to middleY - onScreen { bar.translationY } + y * unit
     }
+
+    /** One of those who wait for the lift of ExactSum, wherever they are. */
+    internal fun Activity.rider(kind: Kind) = onScreen { (this as ExactSum).riders.first { it.kind == kind }.let { it.x to it.y - 30 } }.let { on(it.first, it.second) }
+
+    internal fun Activity.call(kind: Kind) = press(rider(kind))
 
     protected class Box(val left: Float, val top: Float, val right: Float, val bottom: Float) {
         val width = right - left

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene7">Een lift die aan de balk hangt, met 100 boven de deuren; ervoor wachten een nijlpaard, een giraf en een pinguïn, elk met zijn gewicht erop</string>
     <string name="scene21">Een stilstaande trein op een rail die de balk is; achter een raam zwaait iemand en wacht dan</string>
     <string name="scene22">Een dichte accordeon midden op een rail zo lang als een balk; de balg ademt een beetje</string>
     <string name="scene27">Het getal staat in spiegelbeeld. Eronder helt een stempel mee met de telefoon; ernaast de afdruk: het getal goed om en een volle balk</string>

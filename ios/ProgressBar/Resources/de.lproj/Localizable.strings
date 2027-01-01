@@ -181,8 +181,8 @@
 "hint_78_2" = "Wenn er hakt, keine Gewalt. Gib ihm etwas Spiel.";
 "hint_79_1" = "Er ist dehnbar.";
 "hint_79_2" = "Zieh dran, dann lass los. Da geht noch mehr.";
-"hint_7_1" = "Erst rechnen, dann drücken.";
-"hint_7_2" = "Genau 100, und nicht eins mehr. Zwei Knöpfe reichen.";
+"hint_7_1" = "Er fährt nur mit genau 100 los. Einer passt noch rein, ein leichter.";
+"hint_7_2" = "Wer ist noch nicht eingestiegen?";
 "hint_80_1" = "Sieh es aus einem anderen Blickwinkel.";
 "hint_80_2" = "Neige sanft: Die Teile sind nicht alle gleich weit weg.";
 "hint_81_1" = "Sicher, dass er richtig herum ist?";
@@ -303,6 +303,7 @@
 "scene66" = "Ein in sechs Flächen aufgeklappter Würfel und ein Handy mit Würfelaugen, das sich wie deins dreht";
 "scene67" = "Ein Pflaster klebt auf dem Balken, eine Ecke löst sich";
 "scene68" = "Eine Folie mit neunzehn Blasen zum Zerdrücken und eine Zahl, deren Schlaufen wie sie glänzen";
+"scene7" = "Ein Aufzug, der am Balken hängt, über den Türen steht 100; davor warten ein Nilpferd, eine Giraffe und ein Pinguin, jeder mit seinem Gewicht beschriftet";
 "scene70" = "Vier Reihen Steine mit einer leeren Spalte und darüber ein langes, liegendes Teil";
 "scene71" = "Eine zweistellige Zahl und ein Balken, der genau so voll ist";
 "scene72" = "Eine Murmel am Anfang des Balkens und ein Auge, das sie beobachtet";

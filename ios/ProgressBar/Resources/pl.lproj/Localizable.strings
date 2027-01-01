@@ -181,8 +181,8 @@
 "hint_78_2" = "Gdy się zatnie, nic na siłę. Daj mu trochę luzu.";
 "hint_79_1" = "Jest rozciągliwy.";
 "hint_79_2" = "Pociągnij i puść. Stać cię na więcej.";
-"hint_7_1" = "Najpierw policz, potem naciskaj.";
-"hint_7_2" = "Równo 100, ani jednego więcej. Wystarczą dwa przyciski.";
+"hint_7_1" = "Rusza tylko przy równo 100. Zmieści się jeszcze ktoś, ktoś lekki.";
+"hint_7_2" = "Kto jeszcze nie wsiadł?";
 "hint_80_1" = "Spójrz pod innym kątem.";
 "hint_80_2" = "Przechylaj delikatnie: kawałki nie są w tej samej odległości.";
 "hint_81_1" = "Na pewno dobrą stroną?";
@@ -303,6 +303,7 @@
 "scene66" = "Kostka do gry rozłożona na sześć ścianek i telefon z oczkami kostki, który obraca się jak twój";
 "scene67" = "Plaster naklejony na pasek, z odklejającym się rogiem";
 "scene68" = "Arkusz z dziewiętnastoma bąbelkami do przebicia i liczba, której pętle błyszczą jak one";
+"scene7" = "Winda zawieszona na pasku, nad drzwiami napis 100; przed nią czekają hipopotam, żyrafa i pingwin, każde z wypisaną wagą";
 "scene70" = "Cztery rzędy klocków z jedną pustą kolumną i długi klocek leżący nad nimi";
 "scene71" = "Liczba dwucyfrowa i pasek wypełniony w takim samym stopniu";
 "scene72" = "Kulka na początku paska i oko, które na nią patrzy";

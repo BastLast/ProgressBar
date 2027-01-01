@@ -181,8 +181,8 @@
 "hint_78_2" = "Quando emperrar, não force. Dê uma folga a ele.";
 "hint_79_1" = "Ela é elástica.";
 "hint_79_2" = "Puxe e solte. Mais forte que isso.";
-"hint_7_1" = "Faça as contas antes de apertar.";
-"hint_7_2" = "100 exatos, nem um a mais. Dois botões bastam.";
+"hint_7_1" = "Ele só sai com 100 exatos. Ainda cabe mais um, bem leve.";
+"hint_7_2" = "Quem ainda não entrou?";
 "hint_80_1" = "Olhe de outro ângulo.";
 "hint_80_2" = "Incline devagar: as peças não estão todas à mesma distância.";
 "hint_81_1" = "Tem certeza de que está do lado certo?";
@@ -303,6 +303,7 @@
 "scene66" = "Um dado desdobrado em seis faces, e um celular com pontos de dado que gira como o seu";
 "scene67" = "Um curativo colado na barra, com um canto se soltando";
 "scene68" = "Uma folha de dezenove bolhas para estourar, e um número cujas voltas brilham como elas";
+"scene7" = "Um elevador pendurado na barra, com 100 escrito acima das portas; no corredor, um hipopótamo, uma girafa e um pinguim, cada um com seu peso escrito";
 "scene70" = "Quatro fileiras de tijolos com uma coluna vazia, e uma peça comprida deitada acima delas";
 "scene71" = "Um número de dois algarismos e uma barra cheia na mesma medida";
 "scene72" = "Uma bolinha no começo da barra, e um olho que a observa";

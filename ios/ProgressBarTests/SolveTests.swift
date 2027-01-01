@@ -331,6 +331,45 @@ final class SolveTests: XCTestCase {
         }
     }
 
+    /// One set only weighs 100, and the number is in it: wherever the level is, and however the weights are dealt.
+    func testTheLiftLeavesInOneWayOnly() {
+        for place in 1...30 {
+            let weights = Load.inTheGame(place).map(\.1)
+            XCTAssertEqual(Load.exact(weights, place), [[weights[0], weights[1], place]], "\(place)")
+        }
+        for seed in 0..<200 {
+            var dice = Dice(UInt64(seed))
+            let weights = Load.dealt(8, using: &dice).map(\.1), right = Load.exact(weights, 8)
+            XCTAssertEqual(right.count, 1)
+            XCTAssertEqual(right[0].last, 8)
+            XCTAssertFalse(weights.contains(8))
+        }
+    }
+
+    /// The number may get in first, and anybody may get out again; too many are thrown out, and may come back.
+    func testWhoTakesTheLift() {
+        open(7)
+        press("eight"); wait(1)
+        XCTAssertEqual(level.filled, 8)
+        press("eight"); wait(1.2)
+        XCTAssertEqual(level.filled, 0)
+        XCTAssertEqual(level.number.center.y, level.barY / 2 + 2, accuracy: 1, "back in its place")
+        for name in ["penguin", "hippo"] { press(name); wait(0.8) }
+        XCTAssertEqual(level.filled, 87)
+        press("eight"); wait(1)
+        XCTAssertEqual(level.filled, 95)
+        press("giraffe"); wait(0.6)
+        XCTAssertEqual(level.filled, 0)
+        XCTAssertTrue(find("hippo").accessibilityTraits.contains(.selected))
+        wait(1.5)
+        XCTAssertFalse(find("hippo").accessibilityTraits.contains(.selected))
+        for name in ["hippo", "giraffe"] { press(name); wait(0.8) }
+        wait(8)
+        XCTAssertEqual(level.filled, 92, "the best two are not enough")
+        press("eight"); wait(2.5)
+        XCTAssertTrue(isWon)
+    }
+
     /// A wrong code says nothing; the number only nods at the sixth stop.
     func testTheNumberNodsAfterSixWrongCodes() {
         open(52)
@@ -538,7 +577,7 @@ final class SolveTests: XCTestCase {
     func testWhatIsHeardInALevel() {
         XCTAssertEqual(heard(5) { wait(3) }, [])
         XCTAssertEqual(heard(1) { wait(0.1); press("key") }, ["press", "step"])
-        XCTAssertEqual(heard(7) { wait(0.1); press("key58"); press("key58") }.last, "fail")
+        XCTAssertEqual(heard(7) { wait(0.1); for name in ["hippo", "giraffe", "penguin"] { press(name) }; wait(0.8) }.last, "fail")
         XCTAssertEqual(heard(13) {}, [])
         // Little by little: one note after the other, never the same twice
         XCTAssertLessThanOrEqual(heard(12) { solve(12) }.filter { $0 == "step" }.count, 6)

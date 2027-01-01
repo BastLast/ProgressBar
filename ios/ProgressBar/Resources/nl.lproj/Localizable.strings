@@ -181,8 +181,8 @@
 "hint_78_2" = "Als hij vastzit, forceer niets. Geef hem wat speling.";
 "hint_79_1" = "Hij is rekbaar.";
 "hint_79_2" = "Trek eraan en laat los. Het mag wel wat harder.";
-"hint_7_1" = "Eerst rekenen, dan drukken.";
-"hint_7_2" = "Precies 100, en niet één meer. Twee knoppen zijn genoeg.";
+"hint_7_1" = "Hij vertrekt alleen met precies 100. Er kan nog iemand bij, een lichte.";
+"hint_7_2" = "Wie is er nog niet ingestapt?";
 "hint_80_1" = "Bekijk het eens van een andere kant.";
 "hint_80_2" = "Kantel rustig: de stukken zijn niet allemaal even ver weg.";
 "hint_81_1" = "Weet je zeker dat hij goed zit?";
@@ -303,6 +303,7 @@
 "scene66" = "Een dobbelsteen uitgevouwen in zes vlakken, en een telefoon met dobbelsteenogen die meedraait met de jouwe";
 "scene67" = "Een pleister op de balk, waarvan een hoek loslaat";
 "scene68" = "Een vel met negentien bubbels om te laten knappen, en een getal waarvan de lussen net zo glanzen";
+"scene7" = "Een lift die aan de balk hangt, met 100 boven de deuren; ervoor wachten een nijlpaard, een giraf en een pinguïn, elk met zijn gewicht erop";
 "scene70" = "Vier rijen blokken met één lege kolom, en een lang stuk dat er plat boven ligt";
 "scene71" = "Een getal van twee cijfers en een balk die even vol is";
 "scene72" = "Een knikker aan het begin van de balk, en een oog dat ernaar kijkt";

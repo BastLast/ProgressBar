@@ -27,8 +27,8 @@
         <item>The phone feels the light around it. Keep it away.</item>
     </string-array>
     <string-array name="hints_7">
-        <item>Do the sums before you press.</item>
-        <item>Exactly 100, not one more. Two buttons will do.</item>
+        <item>It only leaves with exactly 100. There is room for one more, a light one.</item>
+        <item>Who has not got in yet?</item>
     </string-array>
     <string-array name="hints_8">
         <item>Slide, and keep an eye on the top bar.</item>
