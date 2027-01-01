@@ -32,7 +32,7 @@ class OneButton : Level(R.layout.one_button) {
         button.text = if (plus) getString(R.string.plus) else MINUS
         button.alpha = if (plus) 1f else 0.45f
         val turn = ++turns
-        after(Random.nextLong(700, 1_300)) { if (turn == turns) turnOver(!plus) }
+        after(if (plus) Random.nextLong(900, 1_600) else Random.nextLong(600, 1_300)) { if (turn == turns) turnOver(!plus) }
     }
 
     override fun press(view: View) {
