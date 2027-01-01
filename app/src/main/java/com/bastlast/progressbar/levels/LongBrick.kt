@@ -30,7 +30,9 @@ class LongBrick : Level() {
     private var since = 0f
 
     private var isUp = false
-    private var x = 0f
+    @VisibleForTesting
+    internal var x = 0f
+        private set
     private var y = HOVER
     private var speed = 0f
 
@@ -51,6 +53,7 @@ class LongBrick : Level() {
     /** From the piece to the finger that holds it, and whether that finger has moved. */
     private var grip: PointF? = null
     private var hasMoved = false
+    private val hand = PointF()
 
     /** The column under the middle of the piece, or on the right of it when it lies. */
     private val column get() = ((x - LEFT) / SIDE - if (isUp) 0.5f else 0f).roundToInt()
@@ -74,6 +77,7 @@ class LongBrick : Level() {
         if (state != State.WAITING) {
             return
         }
+        hand.set(finger)
         when (action) {
             MotionEvent.ACTION_DOWN -> {
                 val halfWidth = if (isUp) SIDE / 2 else 2 * SIDE
@@ -104,10 +108,9 @@ class LongBrick : Level() {
     private fun turn() {
         isUp = !isUp
         play(touchSound)
-        // The finger that holds it goes on holding it where it is
-        val held = grip?.let { PointF(x + it.x, y + it.y) }
-        moveTo(x, if (held == null) HOVER else y)
-        held?.let { grip = PointF(it.x - x, it.y - y) }
+        // Held, it stays under the finger, and not on the column beside it
+        val held = grip
+        if (held == null || !hasMoved) moveTo(x, if (held == null) HOVER else y) else moveTo(hand.x - held.x, hand.y - held.y)
     }
 
     private fun next(state: State) {

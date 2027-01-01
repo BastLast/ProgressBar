@@ -132,7 +132,7 @@ extension SolveTests {
             waitFor { level.isListening }
             press("square\((level.melody[0] + 1) % 4)")
         }
-        lose(70, "let go lying") { let piece = middle("piece"); drag([piece, at(piece.x - 90, piece.y)]); wait(1) }
+        lose(70, "let go lying") { wait(0.7); let piece = middle("piece"); drag([piece, at(piece.x - 90, piece.y)]); wait(1) }
         lose(18, "shaken while it is calm") {
             let level = level as! ShakePhone
             waitFor { !level.isTrembling }

@@ -159,10 +159,12 @@ class HardLot2Test : HardPlayer() {
 
     private fun Activity.carry() {
         val x = onScreen { LongBrick.LEFT + ((this as LongBrick).gap + 0.5f) * LongBrick.SIDE }
+        // By its middle, which is not the same as it lies and as it stands
+        val from = onScreen { (this as LongBrick).x }
         val down = SystemClock.uptimeMillis()
-        send(MotionEvent.ACTION_DOWN, down, near(on(0f, LongBrick.HOVER)))
+        send(MotionEvent.ACTION_DOWN, down, near(on(from, LongBrick.HOVER)))
         for (step in 1..8) {
-            send(MotionEvent.ACTION_MOVE, down, on(x * step / 8, LongBrick.HOVER))
+            send(MotionEvent.ACTION_MOVE, down, on(from + (x - from) * step / 8, LongBrick.HOVER))
             rest(20)
         }
         waitFor { (this as LongBrick).isReady }

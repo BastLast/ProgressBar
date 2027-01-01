@@ -46,7 +46,7 @@ final class LongBrick: Level {
         x = goal.x
         y = goal.y
         add(piece, x, y)
-        piece.onStart = { [unowned self] _ in self.start = self.goal }
+        piece.onStart = { [unowned self] _ in self.start = self.goal; self.hand = nil }
         piece.onMove = { [unowned self] centre, _ in self.carry(to: centre) }
         piece.onEnd = { [unowned self] centre, _, moved in
             guard self.state == .hovering else { return }
@@ -61,16 +61,25 @@ final class LongBrick: Level {
         return left + (((x - left) / side - half).rounded().clamped(0, isUp ? 9 : 6) + half) * side
     }
 
+    /// Where the finger carries it, before any column is chosen.
+    private var hand: CGPoint?
+
     private func turn() {
         isUp.toggle()
         // Between two columns, always the one on the right
-        goal = CGPoint(x: column(goal.x + 1), y: piece.isHeld ? min(goal.y, above + 12) : above)
+        // Held, it stays under the finger, and not on the column beside it
+        if let hand, piece.isHeld {
+            goal = CGPoint(x: column(hand.x), y: min(hand.y, above + 12))
+        } else {
+            goal = CGPoint(x: column(goal.x + 1), y: above)
+        }
         Sounds.shared.play(.press)
         tap(.medium)
     }
 
     private func carry(to centre: CGPoint) {
         guard state == .hovering else { return }
+        hand = centre
         // Once its foot is under the roof it stays there, until it is lifted out
         let isIn = isUp && goal.x == well && goal.y > top - side * 2
         let new = isIn ? well : column(centre.x), deepest = isUp && new == well ? ground - side * 2 : isUp ? above + 12 : top - side / 2
