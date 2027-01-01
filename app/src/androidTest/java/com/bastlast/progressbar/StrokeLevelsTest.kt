@@ -313,12 +313,33 @@ class StrokeLevelsTest : LevelPlayer() {
         rest(1_000)
     }
 
-    @Test fun aroundTheScreen() = winInItsTime(90) { drag(100f to 30f, -100f to 30f) }
+    /** To the cheese and back, twice: always away from the cat. */
+    @Test fun aroundTheScreen() = winInItsTime(90) {
+        for ((runs, side) in listOf(-1, 1, -1, 1).withIndex()) {
+            drag(-side * 100f to -50f, side * 100f to -50f)
+            live(1_800)
+            if (runs < 3) assertEquals(25 * (runs + 1), filled())
+        }
+    }
 
-    @Test fun aroundTheScreen_intoTheWall() = mistakeInItsTime(90) {
+    @Test fun aroundTheScreen_towardsTheCat() = mistakeInItsTime(90) {
         repeat(3) {
-            drag(-100f to 30f, 100f to 30f)
-            live(1_500)
+            drag(-100f to -50f, 100f to -50f)
+            live(3_400)
+        }
+    }
+
+    /** The cat, the cheese, the hole: something happens, and nothing more. */
+    @Test fun aroundTheScreen_touching() = mistakeInItsTime(90) {
+        for (x in listOf(0f, reach - 84, 50 - reach)) repeat(2) { press(on(x, 110f)) }
+        live(1_000)
+    }
+
+    /** Beside the cheese, the cat is on the other side. */
+    @Test fun aroundTheScreen_theSameWayAgain() = mistakeInItsTime(90, highest = 25) {
+        repeat(2) {
+            drag(100f to -50f, -100f to -50f)
+            live(3_400)
         }
     }
 
