@@ -163,7 +163,18 @@ class HardLot3Test : HardPlayer() {
         44 to { carry(-span, span); live(3_000) },
         81 to { repeat(3) { plug(); live(600); tapHard(on(-250f, 45f)); live(300) } },
         50 to { held(7_000, 0f, -9f, 3f) },
-        59 to { },
+        59 to {
+            // All of them, as in the game, the one that is not white too
+            val room = this as MarbleHerding
+            val gate = -reach + MarbleHerding.PEN_WIDTH
+            while (!isOver) {
+                val (x, y) = onScreen { room.marbles.filter { !it.isHome }.minByOrNull { it.x }?.let { it.x to it.y } } ?: break
+                val awayX = x - (gate - 40)
+                val awayY = y - 23
+                val distance = hypot(awayX, awayY)
+                press(on(x + awayX / distance * 75, y + awayY / distance * 75), heldFor = 50)
+            }
+        },
         22 to { pinch { move -> for (step in 1..30) { move(150f + step * 9); rest(15) } } },
         23 to { repeat(60) { point((it * 6f) % 360); rest(20) } },
         28 to { held(4_000, 0f, 0f, 9.8f) },
