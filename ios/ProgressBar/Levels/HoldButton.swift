@@ -45,7 +45,7 @@ final class HoldButton: Level {
             if let finger {
                 held += CGFloat(dt)
                 // Slowly at first, to one side then the other
-                x = HoldButton.slide * sin(held * 0.42) * min(1, held)
+                x = HoldButton.slide * sin(held * 0.28) * min(1, held)
                 if !isOn(finger) { lose() } else { filled += dt * 14 }
             }
         } else if button.isHighlighted {

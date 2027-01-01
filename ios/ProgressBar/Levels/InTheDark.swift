@@ -42,7 +42,9 @@ final class InTheDark: Level {
         sky = Picture(self, CGRect(x: -reach - 10, y: -barY, width: barWidth + 20, height: barY + 130), behind: true) { [unowned self] in self.sky($0) }
         moon = Picture(self, CGRect(x: moonX - 60, y: InTheDark.moonY - 60, width: 120, height: 120), behind: true) { [unowned self] in self.moon($0) }
         _ = Picture(self, CGRect(x: trunk - 116, y: -barY - 2, width: 330, height: H + 4), behind: true) { [unowned self] in self.tree($0) }
-        owl = Picture(self, CGRect(x: trunk - 240, y: -110, width: 430, height: 240), behind: true) { [unowned self] in self.owl($0) }
+        // In the HARDCORE mode it is seen flying all the way out
+        let sight = hard(CGRect(x: trunk - 240, y: -110, width: 430, height: 240), CGRect(x: -W / 2, y: -barY, width: W / 2 + trunk + 190, height: barY + 130))
+        owl = Picture(self, sight, behind: true) { [unowned self] in self.owl($0) }
         leafage = Picture(self, CGRect(x: -reach - 30, y: 0, width: barWidth + 60, height: H - barY), behind: true) { [unowned self] in self.leafage($0) }
     }
 

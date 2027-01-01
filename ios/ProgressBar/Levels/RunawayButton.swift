@@ -23,7 +23,7 @@ final class RunawayButton: Level {
     private lazy var leak = hard(6.7, 9.0)
 
     override func build() {
-        picture = Picture(self, CGRect(x: -barWidth / 2 - 40, y: -10, width: barWidth + 80, height: 210), behind: true) { [unowned self] in self.paint(Crayon(on: $0, time: self.age)) }
+        picture = Picture(self, CGRect(x: -barWidth / 2 - 40, y: -10, width: barWidth + 80, height: 220), behind: true) { [unowned self] in self.paint(Crayon(on: $0, time: self.age)) }
         add(button.sized(104 * size, 64 * size), W / 2, below)
         place()
     }

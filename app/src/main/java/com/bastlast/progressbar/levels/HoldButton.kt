@@ -66,7 +66,7 @@ class HoldButton : Level(R.layout.one_button) {
         if (place != null && filled < FULL) {
             held += seconds
             // Slowly at first, to one side then the other
-            x = SLIDE * sin(held * 0.42f) * min(1f, held)
+            x = SLIDE * sin(held * 0.28f) * min(1f, held)
             if (abs(place.x - x) > HALF_WIDTH || abs(place.y - BUTTON) > HALF_HEIGHT) lose()
         }
         warm = warm.towards(filled / 100f, if (filled == 0) 5f else 12f, seconds)

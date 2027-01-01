@@ -137,7 +137,7 @@ class HardLot1Test : HardPlayer() {
         1 to { repeat(5) { if (!isOver) press(at(R.id.button)) } },
         2 to { repeat(4) { if (!isOver) { press(at(R.id.left)); press(at(R.id.right)) } } },
         4 to { repeat(8) { if (!isOver) swipeTo(1f); rest(200) } },
-        12 to { hold(at(R.id.button)) { isOver || onScreen { filled() } >= 40 } },
+        12 to { hold(at(R.id.button)) { isOver || filled() >= 40 } },
         13 to {
             for (id in listOf(R.id.digit1, R.id.digit2, R.id.digit3)) {
                 val best = (0..9).map { turned -> if (turned > 0 && !isOver) press(at(id)); if (isOver) 0 else filled() }
