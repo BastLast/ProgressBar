@@ -10,6 +10,7 @@ import androidx.core.graphics.withTranslation
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.Sound
 import kotlin.math.abs
+import kotlin.math.atan2
 import kotlin.math.exp
 import kotlin.math.hypot
 import kotlin.math.min
@@ -17,8 +18,9 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 /**
- * The zero of the number is a basket: throw the ball into it, three times. The hand gives the direction, and its strength
- * only has to be enough, as on iPhone: nobody aims beside what they look at. Each miss makes the next throw easier.
+ * The zero of the number is a basket: throw the ball into it, three times. The level is to think of it, not to aim: a
+ * throw that goes roughly that way goes in, however a hand throws, straight at the hoop or over it. Each miss makes the
+ * next throw easier. As on iPhone.
  */
 class ZeroBasket : Level() {
     private enum class Ball { WAITING, HELD, FLYING, IN_THE_NET }
@@ -38,7 +40,7 @@ class ZeroBasket : Level() {
     private var speedY = 0f
     private var turned = 0f
     private var thrown = false
-    private var pull = PULL
+    private var misses = 0
     private var sway = 0f
     private val trail = ArrayDeque<Sample>()
 
@@ -87,15 +89,16 @@ class ZeroBasket : Level() {
         if (upwards < A_THROW) ball = Ball.WAITING else fly((finger.x - start.x) / seconds, upwards)
     }
 
-    /** Thrown straight at the hoop, the ball goes through it, although it curves on its way. */
+    /** Thrown towards the hoop, the ball goes through it, although it curves on its way; elsewhere, it goes as it is thrown. */
     private fun fly(sideways: Float, upwards: Float) {
         val rise = y - zero.centerY()
         val across = zero.centerX() - x
         val needed = sqrt(2 * GRAVITY * (rise + ABOVE))
         val up = (upwards * STRENGTH).coerceIn(needed, needed * 1.2f)
         val flight = (up + sqrt(up * up - 2 * GRAVITY * rise)) / GRAVITY
-        val aim = (sideways / upwards) / (across / rise)
-        speedX = across / flight * aim.coerceIn(-3f, 3f)
+        val askew = abs(atan2(sideways, upwards) - atan2(across, rise)) * DEGREES
+        val aim = if (askew < FORGIVEN + misses * FORGIVEN_MORE) across else sideways / upwards * rise
+        speedX = aim.coerceIn(-3 * abs(across), 3 * abs(across)) / flight
         speedY = -up
         ball = Ball.FLYING
         thrown = true
@@ -128,7 +131,7 @@ class ZeroBasket : Level() {
         speedY += GRAVITY * seconds
         x += speedX * seconds
         y += speedY * seconds
-        if (hypot(x - zero.centerX(), y - zero.centerY()) < pull) {
+        if (hypot(x - zero.centerX(), y - zero.centerY()) < PULL) {
             score()
             return
         }
@@ -138,7 +141,7 @@ class ZeroBasket : Level() {
             speedX *= -BOUNCE
         }
         if (y > scene.edges.bottom + 2 * RADIUS) {
-            pull += HELP
+            misses++
             x = home.x
             comeBack()
         }
@@ -217,8 +220,11 @@ class ZeroBasket : Level() {
         const val SLICES = 4
         const val DEGREES = 57.3f
 
-        /** How near the middle of the zero the ball is caught, and what a miss adds to it. */
+        /** How near the middle of the zero the ball is caught. */
         const val PULL = 32f
-        const val HELP = 10f
+
+        /** How many degrees beside the hoop a throw may go and still be meant for it, and what a miss adds to them. */
+        const val FORGIVEN = 32f
+        const val FORGIVEN_MORE = 14f
     }
 }

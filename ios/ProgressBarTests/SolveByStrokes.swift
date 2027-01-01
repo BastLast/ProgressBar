@@ -39,9 +39,10 @@ extension SolveTests {
                 drag((0...30).map { at(from.x + l.barWidth * share * CGFloat($0) / 30, from.y) }, in: 6)
                 wait(0.5)
             }
-        case 60: for _ in 0..<3 {
-            let ball = middle("ball"), hoop = at(l.number.frame.maxX - 34, l.number.center.y)
-            drag([ball, at(ball.x + (hoop.x - ball.x) * 0.3, ball.y + (hoop.y - ball.y) * 0.3)], in: 0.09); wait(2.5)
+        // Straight, in a lob and too flat: no hand aims better than that
+        case 60: for askew in [0, 0.55, 1.5] as [CGFloat] {
+            let ball = middle("ball"), hoop = at(l.number.frame.maxX - 34, l.number.center.y), wide = askew == 0 ? 1 : askew
+            drag([ball, at(ball.x + (hoop.x - ball.x) * 0.3 * wide, ball.y + (hoop.y - ball.y) * 0.3)], in: 0.09); wait(2.5)
         }
         case 79: wait(0.5); drag([at(W / 2, l.barY), at(W / 2 + 20, l.barY + 140)]); wait(1)
         case 82:

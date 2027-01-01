@@ -1,14 +1,15 @@
 import UIKit
 
-/// The zero of the number is a basket: throw the ball into it, three times.
+/// The zero of the number is a basket: throw the ball into it, three times. The level is to think of it, not to aim: a
+/// throw that goes roughly that way goes in, however a hand throws, straight at the hoop or over it.
 final class ZeroBasket: Level {
     override func step(_ degree: Int, _ share: Float) { Sounds.shared.play(.net) }
 
     private let ball = Grip()
     private var speed: CGPoint?
     private var home = CGPoint.zero, hoop = CGPoint.zero
-    /// How far from the middle still counts, more and more after each miss.
-    private var help: CGFloat = 32
+    /// How many degrees beside the hoop a throw may go and still be meant for it, more and more after each miss.
+    private var forgiven: CGFloat = 32
     private var from = CGPoint.zero
 
     override func build() {
@@ -56,14 +57,15 @@ final class ZeroBasket: Level {
         }
     }
 
-    /// The hand gives the direction, the strength is only asked to be enough. Thrown straight at the hoop, the
-    /// ball goes through it, although it curves on its way: nobody aims beside what they look at.
+    /// The strength is only asked to be enough. Thrown towards the hoop, the ball goes through it, although it curves
+    /// on its way; elsewhere, it goes as it is thrown.
     private func throwBall(_ hand: CGPoint) {
         let rise = ball.center.y - hoop.y, across = hoop.x - ball.center.x, needed = sqrt(2 * 900 * (rise + 46))
         let up = (-hand.y * 0.8).clamped(needed, needed * 1.2)
         let flight = (up + sqrt(up * up - 2 * 900 * rise)) / 900
-        let aim = (hand.x / -hand.y) / (across / rise)
-        speed = CGPoint(x: across / flight * aim.clamped(-3, 3), y: -up)
+        let askew = abs(atan2(hand.x, -hand.y) - atan2(across, rise)) * 180 / .pi
+        let aim = askew < forgiven ? across : hand.x / -hand.y * rise
+        speed = CGPoint(x: aim.clamped(-3 * abs(across), 3 * abs(across)) / flight, y: -up)
         ball.isUserInteractionEnabled = false
     }
 
@@ -82,7 +84,7 @@ final class ZeroBasket: Level {
             speed.y += 900 * step
             ball.center = ball.center + CGPoint(x: speed.x * step, y: speed.y * step)
             if ball.center.x < 20 || ball.center.x > W - 20 { speed.x *= -0.7 }
-            if ball.center.distance(to: hoop) < help {
+            if ball.center.distance(to: hoop) < 32 {
                 self.speed = nil
                 score()
                 return
@@ -90,7 +92,7 @@ final class ZeroBasket: Level {
         }
         self.speed = speed
         if ball.center.y > H + 40 {
-            help += 10
+            forgiven += 14
             ball.center = CGPoint(x: home.x, y: H + 40)
             reset()
         }

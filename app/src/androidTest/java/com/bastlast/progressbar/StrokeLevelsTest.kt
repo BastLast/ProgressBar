@@ -108,15 +108,16 @@ class StrokeLevelsTest : LevelPlayer() {
         rest(1_800)
     }
 
-    /** Soft, hard or a little askew: aimed at the zero, it goes in. */
+    /** Soft, hard, too flat or in a lob, as hands throw: towards the zero, it goes in. */
     @Test fun zeroBasket() = play(60) {
-        for ((fast, beside) in listOf(500f to 0f, 1_800f to 0.08f, 900f to -0.08f)) throwBall(fast, beside)
+        for ((fast, beside) in listOf(500f to 0.5f, 1_800f to 0.08f, 900f to -0.55f)) throwBall(fast, beside)
     }
 
     @Test fun zeroBasket_missedThenHelped() = play(60) {
-        repeat(3) { throwBall(900f, -0.6f) }
-        assertEquals("thrown beside it, it does not go in", 0, filled())
-        repeat(3) { throwBall(900f, 0.15f) }
+        // Away from it, then straight up: the first is never meant for it, the second is once a throw was missed
+        repeat(2) { throwBall(900f, -2.5f) }
+        assertEquals("thrown the other way, it does not go in", 0, filled())
+        repeat(3) { throwBall(900f, -1f) }
     }
 
     /** Let go softly, it only comes back to its place. */
