@@ -31,8 +31,8 @@
 "help" = "Uma dica";
 "hint_100_1" = "Você já sabe tudo.";
 "hint_100_2" = "Repita o gesto de antes.";
-"hint_101_1" = "Uma segue a outra, como num espelho.";
-"hint_101_2" = "Uma parede pode parar uma e não a outra.";
+"hint_101_1" = "Um segue o outro, como num espelho.";
+"hint_101_2" = "Uma parede pode parar um e não o outro.";
 "hint_102_1" = "Esta cerca esconde quase tudo. Quase.";
 "hint_102_2" = "Deslize-a devagar: tudo depende do que aparece entre as tábuas.";
 "hint_10_1" = "Desta vez, a bola não volta sozinha.";
@@ -255,7 +255,7 @@
 "run_skip" = "Pular este nível?\nSoma %1$@ ao seu tempo.";
 "same_author" = "Do mesmo criador";
 "scene100" = "Uma barra em dez pedaços e, embaixo, um pequeno desenho de um nível anterior";
-"scene101" = "Uma bola e um buraco de cada lado de um espelho";
+"scene101" = "Duas placas de gelo de cada lado de uma rachadura, com um pinguim e um buraco de pesca em cada uma";
 "scene102" = "Uma barra atrás de uma cerca, visível só entre as tábuas";
 "scene11" = "Uma cena inteira deitada de lado: um foguete na plataforma de lançamento e uma torre que é a barra";
 "scene14" = "Um plugue na ponta de um cabo procura uma tomada na parede; a outra ponta do cabo segura uma bateria, que é a barra";
@@ -315,7 +315,7 @@
 "scene77" = "Nada embaixo da barra, que bate uma vez como um coração";
 "scene78" = "Uma mala cheia demais com o zíper aberto: a barra. No caminho, uma meia e uma gravata estão para fora";
 "scene79" = "Uma barra que vibra como uma corda";
-"scene80" = "Seis pedaços de barra flutuando em profundidades diferentes";
+"scene80" = "Num museu, seis pedaços de uma barra pendem em profundidades diferentes; um visitante se inclina com você e não entende nada";
 "scene81" = "Um pen drive diante da entrada";
 "scene82" = "Uma estrada ladeada de árvores até o horizonte, uma barra minúscula lá no fim, e faixas largas em primeiro plano";
 "scene83" = "O ícone do jogo, e um dedo que o mantém pressionado";

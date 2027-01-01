@@ -4,12 +4,100 @@ import XCTest
 /// Places 64, 70 to 81 in the HARDCORE mode. See HardHarness, and Hard0 for examples.
 extension SolveTests {
     /// The way of the game still wins these, and why.
-    static let oldStillWinsLot6: [Int: String] = [:]
+    static let oldStillWinsLot6: [Int: String] = [
+        35: "one signal more and shorter ones, which are for the hand to tell apart: a robot is told what they are",
+        75: "a robot is told which bar is short; the eye has to look for it again",
+        60: "a good throw stays one: the basket only has to be followed, and a miss costs"
+    ]
 
     func testHardLot6() { check(hardLot6, old: SolveTests.oldStillWinsLot6) }
 
     var hardLot6: [Int: () -> Void] {
         [
+            101: {
+                // Both into the lower outer corners, then to the holes, until the eye is pleased
+                let rink = self.level as! MirrorBalls, a = self.near(self.at(self.level.W * 0.25, self.level.barY + 60))
+                self.wait(0.4)
+                self.react()
+                self.drag([a, self.at(a.x - 400, a.y + 400)], in: 0.5)
+                for _ in 0..<12 where !self.isOver {
+                    self.react()
+                    let ball = self.middle("ball0"), goal = self.near(rink.place(rink.hole, 0))
+                    self.drag([ball, goal], in: 0.5)
+                }
+            },
+            80: {
+                // A finger that follows what it sees, a little late
+                let work = self.level as! FloatingPieces, middle = self.near(self.at(self.level.W / 2, self.level.below))
+                var finger = middle
+                self.wait(0.5)
+                self.react()
+                self.level.down(middle)
+                while !self.isOver {
+                    let way = work.left * FloatingPieces.reach * 0.25
+                    finger = self.at(finger.x - CGFloat(way.x), finger.y - CGFloat(way.y))
+                    self.level.move(finger)
+                    self.wait(0.05)
+                }
+            },
+            35: {
+                let telegraph = self.level as! SecretSignals, key = self.find("key") as! Key
+                while !self.isOver {
+                    self.waitFor { telegraph.isListening }
+                    for long in telegraph.message where !self.isOver {
+                        key.sendActions(for: .touchDown)
+                        self.wait(long ? 0.38 : 0.1)
+                        key.sendActions(for: .touchUpInside)
+                        self.wait(0.15)
+                    }
+                }
+            },
+            75: {
+                self.wait(2.8)
+                while !self.isOver { let short = self.middle("stuck"); self.react(); self.tapHard(short); self.wait(0.6) }
+            },
+            55: {
+                self.wait(1.5)
+                while !self.isOver {
+                    let middle = self.at(self.level.W / 2, self.level.H / 2)
+                    self.react()
+                    self.tapHard(middle)
+                    self.wait(0.12)
+                    self.tapHard(middle)
+                    self.wait(0.4)
+                }
+            },
+            97: {
+                // Away from the bar, and never still
+                let far = self.at(self.level.W * 0.78, 90)
+                self.wait(1)
+                self.level.down(self.near(far))
+                var way: CGFloat = 1
+                while !self.isOver {
+                    way = -way
+                    for step in 0..<8 where !self.isOver {
+                        self.level.move(self.near(self.at(far.x + way * (CGFloat(step) * 14 - 50), far.y + way * 12)))
+                        self.wait(0.02)
+                    }
+                }
+            },
+            73: {
+                while !self.isOver {
+                    self.waitFor { self.find("left").alpha == 1 }
+                    let minus = (self.find("left") as! Key).title == "+" ? "right" : "left"
+                    self.react()
+                    self.pressHard(minus)
+                    self.wait(0.1)
+                }
+            },
+            60: {
+                while !self.isOver {
+                    let ball = self.near(self.middle("ball")), number = self.level.number.frame
+                    let hoop = self.near(self.at(number.maxX - 34, number.midY))
+                    self.drag([ball, self.at(ball.x + (hoop.x - ball.x) * 0.3, ball.y + (hoop.y - ball.y) * 0.3)], in: 0.09)
+                    self.wait(2.6)
+                }
+            },
             78: {
                 let zip = self.level as! ZipFastener
                 var from = self.near(zip.slider)

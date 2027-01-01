@@ -31,8 +31,8 @@
 "help" = "Ein Tipp";
 "hint_100_1" = "Du kannst schon alles.";
 "hint_100_2" = "Mach dieselbe Bewegung wie damals.";
-"hint_101_1" = "Eine folgt der anderen, wie im Spiegel.";
-"hint_101_2" = "Eine Wand kann die eine aufhalten und die andere nicht.";
+"hint_101_1" = "Einer folgt dem anderen, wie im Spiegel.";
+"hint_101_2" = "Eine Wand kann den einen aufhalten und den anderen nicht.";
 "hint_102_1" = "Dieser Zaun verdeckt fast alles. Fast.";
 "hint_102_2" = "Schieb ihn sacht: Es zählt, was zwischen den Brettern zu sehen ist.";
 "hint_10_1" = "Diesmal kommt die Kugel nicht von allein zurück.";
@@ -255,7 +255,7 @@
 "run_skip" = "Dieses Level überspringen?\nDas kostet dich %1$@ extra.";
 "same_author" = "Vom selben Entwickler";
 "scene100" = "Ein Balken in zehn Stücken und darunter eine kleine Zeichnung aus einem früheren Level";
-"scene101" = "Eine Kugel und ein Loch auf jeder Seite eines Spiegels";
+"scene101" = "Zwei Eisflächen beiderseits eines Risses, auf jeder ein Pinguin und ein Angelloch";
 "scene102" = "Ein Balken hinter einem Zaun, nur zwischen den Brettern zu sehen";
 "scene11" = "Eine ganze Szene, die auf der Seite liegt: eine Rakete auf ihrer Startrampe und ein Turm, der der Balken ist";
 "scene14" = "Ein Stecker am Ende eines Kabels sucht eine Steckdose; am anderen Ende hängt ein Akku, und der ist der Balken";
@@ -315,7 +315,7 @@
 "scene77" = "Nichts unter dem Balken, der einmal schlägt wie ein Herz";
 "scene78" = "Ein viel zu voller Koffer mit offenem Reißverschluss: dem Balken. Unterwegs hängen eine Socke und eine Krawatte heraus";
 "scene79" = "Ein Balken, der wie eine Saite schwingt";
-"scene80" = "Sechs Balkenstücke, die in unterschiedlicher Tiefe schweben";
+"scene80" = "In einem Museum hängen sechs Stücke eines Balkens verschieden weit vorn; ein Besucher neigt sich mit dir und versteht nichts";
 "scene81" = "Ein USB-Stecker vor seiner Buchse";
 "scene82" = "Eine von Bäumen gesäumte Straße bis zum Horizont, ganz hinten ein winziger Balken und vorne breite Striche";
 "scene83" = "Das Symbol des Spiels und ein Finger, der lange darauf drückt";

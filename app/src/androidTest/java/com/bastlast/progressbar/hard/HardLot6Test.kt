@@ -5,12 +5,20 @@ import android.hardware.Sensor
 import android.os.SystemClock
 import android.view.MotionEvent
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.bastlast.progressbar.R
+import com.bastlast.progressbar.levels.FakeEnding
+import com.bastlast.progressbar.levels.Flashlight
+import com.bastlast.progressbar.levels.FloatingPieces
 import com.bastlast.progressbar.levels.PhoneCall
+import com.bastlast.progressbar.levels.SecretSignals
 import com.bastlast.progressbar.levels.ShutEye
 import com.bastlast.progressbar.levels.SixFaces
 import com.bastlast.progressbar.levels.StuckButton
+import com.bastlast.progressbar.levels.WrongOnPurpose
+import com.bastlast.progressbar.levels.ZeroBasket
 import com.bastlast.progressbar.levels.ZipFastener
 import kotlin.math.PI
+import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.sin
 import org.junit.runner.RunWith
@@ -19,6 +27,82 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class HardLot6Test : HardPlayer() {
     override val ways = mapOf<Int, Activity.() -> Unit>(
+        69 to {
+            // Once after each flash of the lighthouse
+            val cave = this as Flashlight
+            var isLit = false
+            onScreen { cave.lamps.onTorchModeChanged("0", false) }
+            while (!isOver) {
+                waitFor { cave.isWaiting }
+                isLit = !isLit
+                if (!isOver) onScreen { cave.lamps.onTorchModeChanged("0", isLit) }
+            }
+        },
+        80 to {
+            // Level at first, then towards where it looks right, in small steps
+            val work = this as FloatingPieces
+            held(900, 0f, 5f, 8.4f)
+            react()
+            var (side, front) = 0.0 to Math.toDegrees(atan2(5.0, 8.4))
+            while (!isOver) {
+                val left = onScreen { work.left }
+                side -= left.x * 0.3
+                front -= left.y * 0.3
+                val (x, flat) = sin(Math.toRadians(side)) to cos(Math.toRadians(side))
+                repeat(3) { if (!isOver) feel((9.8 * x).toFloat(), (9.8 * flat * sin(Math.toRadians(front))).toFloat(), (9.8 * flat * cos(Math.toRadians(front))).toFloat()) }
+                rest(40)
+            }
+        },
+        35 to {
+            val telegraph = this as SecretSignals
+            while (!isOver) {
+                waitFor { telegraph.listening }
+                for (long in onScreen { telegraph.message }) if (!isOver) {
+                    press(at(R.id.button), heldFor = if (long) 400 else 60)
+                    rest(60)
+                }
+            }
+        },
+        75 to {
+            rest(4_600)
+            while (!isOver) {
+                val short = shortBar()
+                react()
+                tapHard(short)
+                rest(700)
+            }
+        },
+        55 to {
+            live(1_500)
+            while (!isOver) {
+                react()
+                tapHard(on(0f, 60f))
+                rest(40)
+                tapHard(on(0f, 60f))
+                rest(400)
+            }
+        },
+        97 to { wriggle(20_000) },
+        73 to {
+            while (!isOver) {
+                waitFor { (this as WrongOnPurpose).right.alpha == 1f }
+                val minus = onScreen { (this as WrongOnPurpose).right.id }
+                react()
+                tapHard(at(minus))
+            }
+        },
+        60 to {
+            val basket = this as ZeroBasket
+            while (!isOver) {
+                waitFor { basket.isWaiting }
+                val (from, to) = onScreen { basket.rest to basket.hoop }
+                if (isOver) break
+                val start = near(from)
+                val goal = near(to)
+                glide(start, start.first + (goal.first - start.first) * 0.3f to start.second + (goal.second - start.second) * 0.3f, during = 90)
+                live(1_200)
+            }
+        },
         78 to {
             val level = this as ZipFastener
             zip(onScreen { level.threads }.flatMap { listOf(it + 0.02f, it - 0.11f) } + 1.03f)
@@ -36,7 +120,7 @@ class HardLot6Test : HardPlayer() {
             val phone = this as PhoneCall
             held(800, 0f, 5f, 8f)
             waitFor { phone.isCalling }
-            answer { phone.isOver }
+            answer(atMost = 25_000) { phone.isOver }
             react()
             // Back in front of the eyes
             feel(0f, 8f, 0f, Sensor.TYPE_PROXIMITY)
@@ -58,6 +142,25 @@ class HardLot6Test : HardPlayer() {
     )
 
     override val old = mapOf<Int, Activity.() -> Unit>(
+        69 to {
+            onScreen { (this as Flashlight).lamps.run { onTorchModeChanged("0", false); onTorchModeChanged("0", true) } }
+        },
+        80 to {
+            held(900, 0f, 5f, 8.4f)
+            val left = onScreen { (this as FloatingPieces).left.let { it.x to it.y } }
+            val side = Math.toRadians(-left.first.toDouble())
+            val front = atan2(5.0, 8.4) - Math.toRadians(left.second.toDouble())
+            held(5_000, (9.8 * sin(side)).toFloat(), (9.8 * cos(side) * sin(front)).toFloat(), (9.8 * cos(side) * cos(front)).toFloat())
+        },
+        55 to {
+            live(1_600)
+            repeat(3) {
+                repeat(2) { if (!isOver) press(on(0f, 60f)) }
+                rest(700)
+            }
+        },
+        97 to { wriggle(5_000) },
+        73 to { repeat(5) { if (!isOver) tap(at(onScreen { (this as WrongOnPurpose).right.id })) } },
         78 to { zip(listOf(0.6f, 0.35f, 0.9f, 0.68f, 1.05f)) },
         66 to {
             for ((x, y, z) in listOf(Triple(0f, 0f, 1f), Triple(1f, 0f, 0f), Triple(0f, 1f, 0f), Triple(-1f, 0f, 0f), Triple(0f, -1f, 0f), Triple(0f, 0f, -1f))) held(1_000, x * 9.8f, y * 9.8f, z * 9.8f)
@@ -77,10 +180,35 @@ class HardLot6Test : HardPlayer() {
         72 to { sneak(pace = 420f) }
     )
 
-    /** Held at the ear, for as long as there is something to hear, and six seconds at most. */
-    private fun Activity.answer(isOverThere: () -> Boolean) {
+    override val oldStillWins = mapOf(
+        35 to "one signal more and shorter ones, which are for the hand to tell apart: a robot is told what they are",
+        75 to "a robot is told which bar is short; the eye has to look for it again",
+        60 to "a good throw stays one: the basket only has to be followed, and a miss costs"
+    )
+
+    private fun Activity.shortBar(): Pair<Float, Float> = onScreen {
+        val bar = (this as FakeEnding).short
+        val place = IntArray(2).also(bar::getLocationOnScreen)
+        place[0] + bar.width / 2f to place[1] + bar.height / 2f
+    }
+
+    /** Away from the cat and from its bar, for so long. */
+    private fun Activity.wriggle(milliseconds: Long) {
+        val down = SystemClock.uptimeMillis()
+        val far = near(on(230f, -60f))
+        var turn = 0
+        send(MotionEvent.ACTION_DOWN, down, far)
+        while (!isOver && SystemClock.uptimeMillis() < down + milliseconds) {
+            send(MotionEvent.ACTION_MOVE, down, far.first + (if (turn++ % 2 == 0) 24 else -24) * unit to far.second)
+            rest(25)
+        }
+        send(MotionEvent.ACTION_UP, down, far)
+    }
+
+    /** Held at the ear, for as long as there is something to hear, and that long at most. */
+    private fun Activity.answer(atMost: Long = 6_000, isOverThere: () -> Boolean) {
         feel(0f, 0f, 0f, Sensor.TYPE_PROXIMITY)
-        val limit = SystemClock.uptimeMillis() + 6_000
+        val limit = SystemClock.uptimeMillis() + atMost
         while (!isOver && !onScreen(isOverThere) && SystemClock.uptimeMillis() < limit) held(50, -9f, 1f, 3f)
     }
 

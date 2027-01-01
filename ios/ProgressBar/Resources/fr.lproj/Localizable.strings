@@ -31,8 +31,8 @@
 "help" = "Un indice";
 "hint_100_1" = "Vous savez déjà tout.";
 "hint_100_2" = "Refaites le geste d'autrefois.";
-"hint_101_1" = "L’une suit l’autre, comme dans un miroir.";
-"hint_101_2" = "Un mur peut arrêter l’une, et pas l’autre.";
+"hint_101_1" = "L’un suit l’autre, comme dans un miroir.";
+"hint_101_2" = "Un mur peut arrêter l’un, et pas l’autre.";
 "hint_102_1" = "Cette palissade cache presque tout. Presque.";
 "hint_102_2" = "Glissez-la doucement : tout dépend de ce qui se voit entre les planches.";
 "hint_10_1" = "Cette fois, la bille ne revient pas toute seule.";
@@ -255,7 +255,7 @@
 "run_skip" = "Passer ce niveau ?\nVotre temps prendra %1$@ de plus.";
 "same_author" = "Du même créateur";
 "scene100" = "Une barre en dix morceaux et, dessous, un petit dessin repris d'un ancien niveau";
-"scene101" = "Une bille et un trou de chaque côté d’un miroir";
+"scene101" = "Deux plaques de glace de chaque côté d’une fissure, avec un pingouin et un trou de pêche sur chacune";
 "scene102" = "Une barre derrière une palissade, visible seulement entre les planches";
 "scene11" = "Tout un décor couché sur le côté : une fusée sur son pas de tir, et une tour qui est la barre";
 "scene14" = "Une prise au bout d'un câble cherche une prise murale ; l'autre bout du câble tient à une batterie, qui est la barre";
@@ -315,7 +315,7 @@
 "scene77" = "Rien sous la barre, qui bat une fois comme un cœur";
 "scene78" = "Une valise bien trop pleine, sa fermeture éclair ouverte : la barre. Une chaussette et une cravate dépassent en chemin";
 "scene79" = "Une barre qui vibre comme une corde";
-"scene80" = "Six morceaux de barre qui flottent à des profondeurs différentes";
+"scene80" = "Dans un musée, six morceaux de barre sont suspendus à des profondeurs différentes ; un visiteur se penche avec vous et n'y comprend rien";
 "scene81" = "Une clé USB devant sa prise";
 "scene82" = "Une route bordée d'arbres jusqu'à l'horizon, une barre minuscule tout au bout, et de larges pointillés au premier plan";
 "scene83" = "L'icône du jeu, et un doigt appuyé longuement dessus";

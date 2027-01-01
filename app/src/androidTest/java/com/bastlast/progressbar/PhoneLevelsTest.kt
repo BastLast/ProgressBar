@@ -5,6 +5,7 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.hardware.SensorManager
+import android.hardware.Sensor
 import android.hardware.camera2.CameraManager
 import android.os.SystemClock
 import android.view.KeyEvent
@@ -330,6 +331,43 @@ class PhoneLevelsTest : LevelPlayer() {
             rest(1_500)
         }
         assertTrue(!hasWon(42))
+    }
+
+    /** Whichever way it was, and it is switched off again by the level. */
+    @Test fun flashlight() = play(69) {
+        rest(800)
+        onScreen { (this as Flashlight).lamps.run { onTorchModeChanged("0", false); onTorchModeChanged("0", true) } }
+    }
+
+    /** Laid on each of its faces. */
+    @Test fun sixFaces() = play(66) {
+        for ((x, y, z) in listOf(Triple(0f, 0f, 1f), Triple(1f, 0f, 0f), Triple(0f, 1f, 0f), Triple(-1f, 0f, 0f), Triple(0f, -1f, 0f), Triple(0f, 0f, -1f))) {
+            lay(1_500, x * 9.8f, y * 9.8f, z * 9.8f)
+        }
+    }
+
+    @Test fun sixFaces_flatOnly() = mistake(66, highest = 20) { lay(4_000, 0f, 0f, 9.8f) }
+
+    /** Lifted to the ear, and held there. */
+    @Test fun phoneCall() = play(61) {
+        lay(1_000, 0f, 5f, 8f)
+        feel(0f, 0f, 0f, Sensor.TYPE_PROXIMITY)
+        lay(9_000, -9f, 1f, 3f)
+    }
+
+    /** A hand over the screen of a phone that lies there is no ear. */
+    @Test fun phoneCall_coveredOnly() = mistake(61) {
+        lay(1_000, 0f, 0f, 9.8f)
+        feel(0f, 0f, 0f, Sensor.TYPE_PROXIMITY)
+        lay(5_000, 0f, 0f, 9.8f)
+    }
+
+    private fun Activity.lay(milliseconds: Long, x: Float, y: Float, z: Float) {
+        val limit = SystemClock.uptimeMillis() + milliseconds
+        while (SystemClock.uptimeMillis() < limit && !isFinishing) {
+            feel(x, y, z)
+            rest(15)
+        }
     }
 
     /** Another app holds the camera, or the battery is low: the level gives way, without costing anything. */

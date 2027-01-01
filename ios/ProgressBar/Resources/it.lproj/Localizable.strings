@@ -31,8 +31,8 @@
 "help" = "Un indizio";
 "hint_100_1" = "Sai già tutto.";
 "hint_100_2" = "Rifai il gesto di allora.";
-"hint_101_1" = "Una segue l’altra, come allo specchio.";
-"hint_101_2" = "Un muro può fermare una e non l’altra.";
+"hint_101_1" = "Uno segue l’altro, come allo specchio.";
+"hint_101_2" = "Un muro può fermare uno e non l’altro.";
 "hint_102_1" = "Questa staccionata nasconde quasi tutto. Quasi.";
 "hint_102_2" = "Falla scorrere piano: tutto dipende da ciò che si vede tra le assi.";
 "hint_10_1" = "Stavolta la pallina non torna da sola.";
@@ -255,7 +255,7 @@
 "run_skip" = "Saltare questo livello?\nAggiunge %1$@ al tuo tempo.";
 "same_author" = "Dallo stesso autore";
 "scene100" = "Una barra in dieci pezzi e, sotto, un piccolo disegno di un livello precedente";
-"scene101" = "Una pallina e un buco su ogni lato di uno specchio";
+"scene101" = "Due lastre di ghiaccio ai lati di una crepa, con un pinguino e un buco da pesca su ognuna";
 "scene102" = "Una barra dietro una staccionata, visibile solo tra le assi";
 "scene11" = "Un'intera scena coricata su un fianco: un razzo sulla rampa di lancio e una torre che è la barra";
 "scene14" = "Una spina all’estremità di un cavo cerca una presa a muro; l’altro capo del cavo regge una batteria, che è la barra";
@@ -315,7 +315,7 @@
 "scene77" = "Niente sotto la barra, che batte una volta come un cuore";
 "scene78" = "Una valigia troppo piena con la cerniera aperta: la barra. Lungo la strada spuntano un calzino e una cravatta";
 "scene79" = "Una barra che vibra come una corda";
-"scene80" = "Sei pezzi di barra che galleggiano a profondità diverse";
+"scene80" = "In un museo, sei pezzi di barra sono appesi a profondità diverse; un visitatore si inclina con te e non capisce";
 "scene81" = "Una chiavetta USB davanti alla sua presa";
 "scene82" = "Una strada fiancheggiata da alberi fino all’orizzonte, una barra minuscola in fondo, e larghi trattini in primo piano";
 "scene83" = "L’icona del gioco, e un dito che la tiene premuta a lungo";
