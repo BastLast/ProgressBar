@@ -1,9 +1,9 @@
 package com.bastlast.progressbar.levels
 
 import android.graphics.Canvas
+import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.PointF
-import androidx.core.graphics.withClip
 import androidx.core.graphics.withRotation
 import androidx.core.graphics.withScale
 import androidx.core.graphics.withTranslation
@@ -140,18 +140,26 @@ internal class CardFox(private val scene: Scene) {
     }
 }
 
-/** The same lattice on both. */
-internal fun Canvas.cardBack(scene: Scene, wide: Float, high: Float) {
-    val right = wide / 2 - high * 0.11f
-    val low = high / 2 - high * 0.11f
-    drawRoundRect(-right, -low, right, low, 3f, 3f, scene.solid(scene.fill))
-    withClip(-right, -low, right, low) {
-        var x = -right - 2 * low
+/** The back of a card: the same lattice on both, each of its size. */
+internal class CardBack(private val scene: Scene, wide: Float, high: Float) {
+    private val right = wide / 2 - high * 0.11f
+    private val low = high / 2 - high * 0.11f
+    private val lattice = Path().apply {
+        var x = -right - 2 * low + 10
         while (x < right) {
-            drawLine(x, -low, x + 2 * low, low, scene.line(scene.ground, 2.5f))
-            drawLine(x, low, x + 2 * low, -low, scene.line(scene.ground, 2.5f))
+            val from = maxOf(x, -right)
+            val to = minOf(x + 2 * low, right)
+            for (way in listOf(-1f, 1f)) {
+                moveTo(from, way * (from - x - low))
+                lineTo(to, way * (to - x - low))
+            }
             x += 20
         }
     }
-    drawRoundRect(-right, -low, right, low, 3f, 3f, scene.line(scene.ground, 2f))
+
+    fun Canvas.paint() {
+        drawRoundRect(-right, -low, right, low, 3f, 3f, scene.solid(scene.fill))
+        drawPath(lattice, scene.line(scene.ground, 2.5f).apply { strokeCap = Paint.Cap.BUTT })
+        drawRoundRect(-right, -low, right, low, 3f, 3f, scene.line(scene.ground, 2f).apply { strokeCap = Paint.Cap.ROUND })
+    }
 }

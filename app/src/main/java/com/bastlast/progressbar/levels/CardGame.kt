@@ -48,6 +48,8 @@ class CardGame : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private var shown = 0f
     private val camera = Camera()
     private val slant = Matrix()
+    private val mine by lazy { CardBack(front, WIDE, HIGH) }
+    private val his by lazy { CardBack(front, HIS_WIDE, HIS_HIGH) }
     private val middle get() = minOf(front.edges.bottom - 64, 170f)
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -145,7 +147,7 @@ class CardGame : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
             val round = high * 0.1f
             drawRoundRect(-wide / 2, -high / 2, wide / 2, high / 2, round, round, front.line(front.ground, 6f))
             drawRoundRect(-wide / 2, -high / 2, wide / 2, high / 2, round, round, front.solid(front.ink))
-            if (turn < 90) face(wide, high, worth) else cardBack(front, wide, high)
+            if (turn < 90) face(wide, high, worth) else (if (wide == WIDE) mine else his).run { paint() }
         }
     }
 

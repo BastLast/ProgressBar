@@ -38,7 +38,7 @@ class MarbleHerding : Level() {
 
     @VisibleForTesting
     internal val marbles by lazy {
-        listOf(Marble(-60f, 60f), Marble(110f, 10f), Marble(210f, 100f)) + if (isHard) listOf(Marble(30f, -70f), Marble(140f, 70f, isDyed = true)) else emptyList()
+        listOf(Marble(-60f, 60f), Marble(110f, 10f), Marble(210f, 100f)) + if (isHard) listOf(Marble(50f, 112f), Marble(140f, 70f, isDyed = true)) else emptyList()
     }
     private var finger: PointF? = null
 
