@@ -182,7 +182,7 @@ final class PhoneTests: Player {
     func testShakePhone() { play(18, "shake") }
     func testCompass() { play(23, "north") }
     func testSpinPhone() { play(25, "spin") }
-    func testRubberStamp() { play(27, "face") }
+    func testCardGame() { play(27, "face") }
     func testSpiritLevel() { play(28, "flat") }
     func testWeightless() { play(36, "drop") }
     func testKnockKnock() { play(38, "knock") }

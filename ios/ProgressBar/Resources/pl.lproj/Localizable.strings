@@ -71,8 +71,8 @@
 "hint_25_2" = "Sam telefon, na płasko, w tę samą stronę co strzałka.";
 "hint_26_1" = "Kwadraty coś ci mówią.";
 "hint_26_2" = "Powtórz im to, w tej samej kolejności.";
-"hint_27_1" = "Napis na pieczątce jest odwrócony. Na tym ekranie też.";
-"hint_27_2" = "Pieczątkę przybija się napisem w dół. Stół nie jest potrzebny.";
+"hint_27_1" = "Wszyscy widzą twoją kartę. Ich kart nie widzi nikt.";
+"hint_27_2" = "Twoja karta to ta, którą masz w ręce. Zagraj nią tak, jak oni grają swoimi.";
 "hint_28_1" = "Ten bąbelek nie chce siedzieć w swoim kółku.";
 "hint_28_2" = "Stół byłby w tym świetny.";
 "hint_29_1" = "Chce mu się spać. Ale ciągle na niego patrzysz…";
@@ -265,7 +265,7 @@
 "scene22" = "Zamknięty akordeon pośrodku szyny długiej jak pasek; jego miech lekko oddycha";
 "scene23" = "Kompas na mapie, której podziałką jest pasek; duża litera na tarczy i znak u góry obudowy";
 "scene25" = "Obracająca się płyta ze strzałką na etykiecie; ramię gramofonu jest paskiem";
-"scene27" = "Liczba jest w lustrzanym odbiciu. Poniżej pieczątka przechyla się razem z telefonem; obok jej odcisk: liczba zapisana normalnie i pełny pasek";
+"scene27" = "Gra w karty o ciastka. Lis, gęś i sowa trzymają swoje karty zakryte i pochylają się nad twoją, odkrytą, chichocząc. Odwraca się razem z telefonem";
 "scene28" = "Poziomica widziana z góry; na środku okrągłego szkła pierścień i bąbelek, który krąży wokół niego";
 "scene29" = "Ktoś w łóżku, w szlafmycy i z paskiem zamiast kołdry, ma otwarte jedno oko; obok świeci się lampa";
 "scene31" = "Kserokopiarka pod paskiem: na szybie leży kawałek paska, a z maszyny wychodzi pusta kartka";

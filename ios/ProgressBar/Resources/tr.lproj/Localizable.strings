@@ -71,8 +71,8 @@
 "hint_25_2" = "Telefonun kendisi, yatay halde, okla aynı yöne.";
 "hint_26_1" = "Kareler sana bir şey söylüyor.";
 "hint_26_2" = "Aynısını onlara söyle, aynı sırayla.";
-"hint_27_1" = "Kaşenin yazısı terstir. Ekranınki de öyle.";
-"hint_27_2" = "Kaşe yüzüstü basılır. Masa gerekmez.";
+"hint_27_1" = "Herkes senin kartını görüyor. Onlarınkini gören yok.";
+"hint_27_2" = "Senin kartın, elinde tuttuğun. Onu, onların oynadığı gibi oyna.";
 "hint_28_1" = "Bu kabarcık dairesinde durmuyor.";
 "hint_28_2" = "Bir masa bu işi çok iyi yapardı.";
 "hint_29_1" = "Uykusu var. Ama sen ona bakıp duruyorsun…";
@@ -265,7 +265,7 @@
 "scene22" = "Çubuk uzunluğunda bir rayın ortasında kapalı bir akordeon; körüğü hafifçe nefes alıyor";
 "scene23" = "Ölçeği çubuk olan bir haritanın üstünde bir pusula; kadranında büyük bir harf, kutusunun tepesinde bir işaret";
 "scene25" = "Dönen bir plak, etiketinde bir ok; pikabın kolu çubuk";
-"scene27" = "Sayı aynadaki gibi ters. Altında telefonla birlikte eğilen bir kaşe, yanında bıraktığı iz: düz bir sayı ve dolu bir çubuk";
+"scene27" = "Bisküvisine bir kart oyunu. Tilki, kaz ve baykuş kartlarını kapalı tutuyor, seninki ise açık: üstüne eğilip kıkırdıyorlar. Kart telefonla birlikte dönüyor";
 "scene28" = "Yukarıdan görülen bir su terazisi; yuvarlak camının ortasında bir halka ve çevresinde gezinen bir kabarcık";
 "scene29" = "Gece başlığıyla yatakta, yorganı çubuk olan biri tek gözünü açık tutuyor; yanında bir lamba yanıyor";
 "scene31" = "Çubuğun altında bir fotokopi makinesi: camında bir çubuk parçası duruyor, içinden boş bir kâğıt çıkıyor";

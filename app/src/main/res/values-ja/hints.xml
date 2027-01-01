@@ -107,8 +107,8 @@
         <item>同じ順番で、言い返してあげて。</item>
     </string-array>
     <string-array name="hints_27">
-        <item>スタンプの文字は裏返しです。この画面も同じです。</item>
-        <item>スタンプは、面を下にして使うもの。机はいりません。</item>
+        <item>あなたのカードは、みんなに丸見え。みんなのカードは、誰にも見えません。</item>
+        <item>あなたのカードは、いま手に持っているもの。みんなと同じように出しましょう。</item>
     </string-array>
     <string-array name="hints_28">
         <item>この気泡、円の中でじっとしてくれません。</item>

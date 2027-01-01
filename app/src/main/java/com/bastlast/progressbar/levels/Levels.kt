@@ -62,7 +62,7 @@ private val ENTRIES = listOf(
     Entry(53, Umbrella::class.java, R.array.hints_53), // 34
     Entry(79, RubberBand::class.java, R.array.hints_79), // 35
     Entry(62, PondReflection::class.java, R.array.hints_62), // 36
-    Entry(27, RubberStamp::class.java, R.array.hints_27), // 37
+    Entry(27, CardGame::class.java, R.array.hints_27), // 37
     Entry(57, SlowSnail::class.java, R.array.hints_57), // 38
     Entry(33, GoBack::class.java, R.array.hints_33), // 39
     Entry(41, LeakyBar::class.java, R.array.hints_41), // 40
@@ -146,7 +146,7 @@ private val NEEDED_SENSORS: Map<Class<out Level>, List<Int>> = mapOf(
     WavingHand::class.java to listOf(Sensor.TYPE_PROXIMITY),
     Compass::class.java to listOf(Sensor.TYPE_ACCELEROMETER, Sensor.TYPE_MAGNETIC_FIELD),
     SpinPhone::class.java to listOf(Sensor.TYPE_GYROSCOPE),
-    RubberStamp::class.java to listOf(Sensor.TYPE_ACCELEROMETER),
+    CardGame::class.java to listOf(Sensor.TYPE_ACCELEROMETER),
     SpiritLevel::class.java to listOf(Sensor.TYPE_ACCELEROMETER),
     Weightless::class.java to listOf(Sensor.TYPE_ACCELEROMETER),
     KnockKnock::class.java to listOf(Sensor.TYPE_ACCELEROMETER),

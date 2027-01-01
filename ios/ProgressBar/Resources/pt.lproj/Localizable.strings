@@ -71,8 +71,8 @@
 "hint_25_2" = "O próprio celular, deitado, no sentido da seta.";
 "hint_26_1" = "Os quadrados estão dizendo alguma coisa.";
 "hint_26_2" = "Diga de volta para eles, na mesma ordem.";
-"hint_27_1" = "Um carimbo é escrito ao contrário. Sua tela também.";
-"hint_27_2" = "Um carimbo se usa virado para baixo. Não precisa de mesa.";
+"hint_27_1" = "Todo mundo vê a sua carta. Ninguém vê as deles.";
+"hint_27_2" = "A sua carta é a que está na sua mão. Jogue-a como eles jogam as deles.";
 "hint_28_1" = "Esta bolha não para dentro do círculo.";
 "hint_28_2" = "Uma mesa faria isso muito bem.";
 "hint_29_1" = "Ele está com sono. Mas você não para de olhar…";
@@ -265,7 +265,7 @@
 "scene22" = "Um acordeão fechado no meio de um trilho do tamanho de uma barra; o fole respira um pouco";
 "scene23" = "Uma bússola sobre um mapa cuja escala é a barra; uma letra grande no mostrador e uma marca no alto da caixa";
 "scene25" = "Um disco girando, com uma seta no rótulo; o braço do toca-discos é a barra";
-"scene27" = "O número está espelhado. Embaixo, um carimbo se inclina com o celular; ao lado, sua marca: o número do lado certo e uma barra cheia";
+"scene27" = "Um jogo de cartas valendo biscoitos. Uma raposa, uma gansa e uma coruja mantêm as cartas viradas para baixo e se debruçam sobre a sua, que está virada para cima, dando risadinhas. Ela vira junto com o celular";
 "scene28" = "Um nível de bolha visto de cima; no meio do vidro redondo, um anel, e uma bolha que passeia em volta";
 "scene29" = "Alguém na cama de touca, com a barra como edredom, mantém um olho aberto; ao lado há um abajur aceso";
 "scene31" = "Uma copiadora sob a barra: sobre o vidro há um pedaço de barra, e dela sai uma folha vazia";

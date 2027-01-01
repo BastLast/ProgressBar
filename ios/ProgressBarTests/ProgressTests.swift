@@ -192,7 +192,7 @@ final class OrderTests: XCTestCase {
             31, 36, 40, 35, 65, 85, 92, 49, 64, 66, 75, 55, 80, 78, 97, 101, 61, 73, 98, 60,
             72, 88, 48, 83, 67, 84, 89, 47, 94, 77, 76, 86, 96, 82, 71, 95, 93, 87, 99, 100
         ])
-        XCTAssertTrue(Levels.type(27) == RubberStamp.self)
+        XCTAssertTrue(Levels.type(27) == CardGame.self)
         XCTAssertTrue(Levels.type(102) == PicketFence.self)
         XCTAssertEqual(Set(Levels.order.map { ObjectIdentifier(Levels.type($0)!) }).count, 100)
     }

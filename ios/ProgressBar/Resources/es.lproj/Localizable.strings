@@ -71,8 +71,8 @@
 "hint_25_2" = "El propio teléfono, tumbado, en el sentido de la flecha.";
 "hint_26_1" = "Los cuadrados te están diciendo algo.";
 "hint_26_2" = "Repíteselo, en el mismo orden.";
-"hint_27_1" = "Un sello de goma está escrito al revés. Tu pantalla también.";
-"hint_27_2" = "Un sello se usa boca abajo. No hace falta una mesa.";
+"hint_27_1" = "Todos ven tu carta. Nadie ve las suyas.";
+"hint_27_2" = "Tu carta es la que tienes en la mano. Juégala como ellos juegan las suyas.";
 "hint_28_1" = "Esta burbuja no se queda en su círculo.";
 "hint_28_2" = "A una mesa se le daría de maravilla.";
 "hint_29_1" = "Tiene sueño. Pero no dejas de mirarlo…";
@@ -265,7 +265,7 @@
 "scene22" = "Un acordeón cerrado en medio de un raíl tan largo como una barra; su fuelle respira un poco";
 "scene23" = "Una brújula sobre un mapa cuya escala es la barra; una letra grande en su esfera y una marca en lo alto de la caja";
 "scene25" = "Un disco que gira, con una flecha en la etiqueta; el brazo del tocadiscos es la barra";
-"scene27" = "El número está en espejo. Debajo, un sello de goma se inclina con el teléfono; al lado, su marca: el número al derecho y una barra llena";
+"scene27" = "Una partida de cartas en la que se juegan galletas. Un zorro, una oca y un búho tienen sus cartas boca abajo y se asoman a la tuya, que está boca arriba, para reírse. Se da la vuelta con el teléfono";
 "scene28" = "Un nivel de burbuja visto desde arriba; en medio de su cristal redondo, un anillo, y una burbuja que da vueltas alrededor";
 "scene29" = "Alguien en la cama con gorro de dormir y la barra por edredón mantiene un ojo abierto; al lado hay una lámpara encendida";
 "scene31" = "Una fotocopiadora bajo la barra: sobre su cristal hay un trozo de barra, y de ella sale una hoja vacía";

@@ -5,7 +5,7 @@
  "recipe": {
   "format": 1,
   "colour": 37,
-  "clue": "flip phone \u2026 screen down",
+  "clue": "hide number ? flip phone",
   "things": [
    {
     "id": 1,
@@ -17,65 +17,163 @@
    },
    {
     "id": 2,
-    "kind": "number",
-    "x": 500,
-    "y": 214,
-    "w": 160,
-    "h": 100,
-    "value": 37,
-    "turn": 180
+    "kind": "sign",
+    "words": "eye",
+    "x": 210,
+    "y": 300,
+    "w": 90,
+    "h": 90,
+    "tint": "fill"
    },
    {
     "id": 3,
-    "kind": "box",
-    "x": 350,
-    "y": 640,
-    "w": 108,
-    "h": 14
+    "kind": "sign",
+    "words": "eye",
+    "x": 530,
+    "y": 300,
+    "w": 90,
+    "h": 90,
+    "tint": "ink"
    },
    {
     "id": 4,
-    "kind": "box",
-    "x": 350,
-    "y": 685,
-    "w": 108,
-    "h": 26,
+    "kind": "sign",
+    "words": "eye",
+    "x": 810,
+    "y": 300,
+    "w": 90,
+    "h": 90,
     "tint": "mid"
    },
    {
     "id": 5,
-    "kind": "box",
-    "x": 350,
-    "y": 760,
-    "w": 24,
-    "h": 60,
-    "tint": "mid"
+    "kind": "disc",
+    "x": 215,
+    "y": 390,
+    "w": 20,
+    "h": 16,
+    "tint": "ink"
    },
    {
     "id": 6,
-    "kind": "box",
-    "x": 650,
-    "y": 714,
-    "w": 170,
-    "h": 110,
-    "tint": "line"
+    "kind": "disc",
+    "x": 490,
+    "y": 390,
+    "w": 40,
+    "h": 16,
+    "tint": "fill"
    },
    {
     "id": 7,
-    "kind": "number",
-    "x": 650,
-    "y": 690,
-    "w": 80,
-    "h": 54,
-    "value": 37
+    "kind": "disc",
+    "x": 805,
+    "y": 390,
+    "w": 20,
+    "h": 16,
+    "tint": "fill"
    },
    {
     "id": 8,
     "kind": "box",
-    "x": 650,
-    "y": 790,
-    "w": 124,
-    "h": 9
+    "x": 170,
+    "y": 590,
+    "w": 92,
+    "h": 46,
+    "tint": "ink"
+   },
+   {
+    "id": 9,
+    "kind": "box",
+    "x": 170,
+    "y": 590,
+    "w": 78,
+    "h": 34,
+    "tint": "fill"
+   },
+   {
+    "id": 10,
+    "kind": "box",
+    "x": 700,
+    "y": 550,
+    "w": 92,
+    "h": 46,
+    "tint": "ink"
+   },
+   {
+    "id": 11,
+    "kind": "box",
+    "x": 700,
+    "y": 550,
+    "w": 78,
+    "h": 34,
+    "tint": "fill"
+   },
+   {
+    "id": 12,
+    "kind": "box",
+    "x": 850,
+    "y": 620,
+    "w": 92,
+    "h": 46,
+    "tint": "ink"
+   },
+   {
+    "id": 13,
+    "kind": "box",
+    "x": 850,
+    "y": 620,
+    "w": 78,
+    "h": 34,
+    "tint": "fill"
+   },
+   {
+    "id": 14,
+    "kind": "box",
+    "x": 500,
+    "y": 780,
+    "w": 212,
+    "h": 138,
+    "tint": "ink"
+   },
+   {
+    "id": 15,
+    "kind": "number",
+    "value": 37,
+    "x": 500,
+    "y": 780,
+    "w": 160,
+    "h": 92,
+    "tint": "ground"
+   },
+   {
+    "id": 16,
+    "kind": "box",
+    "x": 500,
+    "y": 760,
+    "w": 224,
+    "h": 34,
+    "tint": "ink",
+    "isHidden": true
+   },
+   {
+    "id": 17,
+    "kind": "box",
+    "x": 500,
+    "y": 780,
+    "w": 212,
+    "h": 138,
+    "tint": "ink",
+    "isHidden": true
+   },
+   {
+    "id": 18,
+    "kind": "box",
+    "x": 500,
+    "y": 780,
+    "w": 182,
+    "h": 108,
+    "tint": "fill",
+    "isHidden": true
    }
   ],
   "rules": [
@@ -111,6 +209,147 @@
       "kind": "take",
       "thing": 1,
       "amount": 60
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "faceDown"
+    },
+    "then": [
+     {
+      "kind": "show",
+      "thing": 17
+     },
+     {
+      "kind": "show",
+      "thing": 18
+     },
+     {
+      "kind": "hide",
+      "thing": 14
+     },
+     {
+      "kind": "hide",
+      "thing": 15
+     },
+     {
+      "kind": "hide",
+      "thing": 16
+     },
+     {
+      "kind": "hide",
+      "thing": 2
+     },
+     {
+      "kind": "hide",
+      "thing": 3
+     },
+     {
+      "kind": "hide",
+      "thing": 4
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "upright"
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "faceDown"
+      },
+      "isNot": true
+     }
+    ],
+    "then": [
+     {
+      "kind": "show",
+      "thing": 16
+     },
+     {
+      "kind": "show",
+      "thing": 2
+     },
+     {
+      "kind": "show",
+      "thing": 3
+     },
+     {
+      "kind": "show",
+      "thing": 4
+     },
+     {
+      "kind": "hide",
+      "thing": 14
+     },
+     {
+      "kind": "hide",
+      "thing": 15
+     },
+     {
+      "kind": "hide",
+      "thing": 17
+     },
+     {
+      "kind": "hide",
+      "thing": 18
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "after",
+     "amount": 0
+    },
+    "goesOn": true,
+    "ifs": [
+     {
+      "when": {
+       "kind": "faceDown"
+      },
+      "isNot": true
+     },
+     {
+      "when": {
+       "kind": "upright"
+      },
+      "isNot": true
+     }
+    ],
+    "then": [
+     {
+      "kind": "show",
+      "thing": 14
+     },
+     {
+      "kind": "show",
+      "thing": 15
+     },
+     {
+      "kind": "show",
+      "thing": 2
+     },
+     {
+      "kind": "show",
+      "thing": 3
+     },
+     {
+      "kind": "show",
+      "thing": 4
+     },
+     {
+      "kind": "hide",
+      "thing": 16
+     },
+     {
+      "kind": "hide",
+      "thing": 17
+     },
+     {
+      "kind": "hide",
+      "thing": 18
      }
     ]
    },

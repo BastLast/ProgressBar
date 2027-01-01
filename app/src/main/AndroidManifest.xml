@@ -101,7 +101,7 @@
         <activity android:name=".levels.BothButtons" android:screenOrientation="landscape" />
         <activity android:name=".levels.SpinPhone" android:screenOrientation="landscape" />
         <activity android:name=".levels.Melody" android:screenOrientation="landscape" />
-        <activity android:name=".levels.RubberStamp" android:screenOrientation="landscape" />
+        <activity android:name=".levels.CardGame" android:screenOrientation="landscape" />
         <activity android:name=".levels.SpiritLevel" android:screenOrientation="landscape" />
         <activity android:name=".levels.GameAsleep" android:screenOrientation="landscape" />
         <activity android:name=".levels.AirplaneMode" android:screenOrientation="landscape" />

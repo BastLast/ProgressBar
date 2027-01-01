@@ -71,8 +71,8 @@
 "hint_25_2" = "De telefoon zelf, plat neergelegd, met de pijl mee.";
 "hint_26_1" = "De vierkantjes vertellen je iets.";
 "hint_26_2" = "Zeg het ze na, in dezelfde volgorde.";
-"hint_27_1" = "Een stempel staat in spiegelbeeld. Je scherm ook.";
-"hint_27_2" = "Stempelen doe je met het gezicht naar beneden. Een tafel is niet nodig.";
+"hint_27_1" = "Iedereen ziet jouw kaart. Die van hen ziet niemand.";
+"hint_27_2" = "Jouw kaart is die in je hand. Speel hem zoals zij die van hen spelen.";
 "hint_28_1" = "Deze luchtbel blijft maar niet in zijn cirkel.";
 "hint_28_2" = "Een tafel zou hier heel goed in zijn.";
 "hint_29_1" = "Hij heeft slaap. Maar je blijft naar hem kijken…";
@@ -265,7 +265,7 @@
 "scene22" = "Een dichte accordeon midden op een rail zo lang als een balk; de balg ademt een beetje";
 "scene23" = "Een kompas op een kaart met de balk als schaal; een grote letter op de wijzerplaat en een streepje boven aan de kast";
 "scene25" = "Een plaat die draait, met een pijl op het etiket; de arm van de platenspeler is de balk";
-"scene27" = "Het getal staat in spiegelbeeld. Eronder helt een stempel mee met de telefoon; ernaast de afdruk: het getal goed om en een volle balk";
+"scene27" = "Een kaartspel om koekjes. Een vos, een gans en een uil houden hun kaarten gedekt en buigen zich grinnikend over die van jou, die open ligt. Hij draait om met de telefoon";
 "scene28" = "Een waterpas van boven gezien; midden in het ronde glas een ring, en een luchtbel die eromheen zwerft";
 "scene29" = "Iemand in bed met een slaapmuts, de balk als dekbed, houdt één oog open; ernaast brandt een lamp";
 "scene31" = "Een kopieerapparaat onder de balk: op het glas ligt een stuk balk, en er komt een leeg vel uit";

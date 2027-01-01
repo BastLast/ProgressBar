@@ -534,16 +534,18 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         isNew = javaClass.id !in Progress.won(this)
         Progress.win(this, javaClass.id)
         val isTokenBack = Tokens.giveBack(this, javaClass.id)
-        leave(Sound.WIN, if (isTokenBack) TOKEN_SHOWN_MS else 0)
-        if (isTokenBack) {
-            after(TOKEN_AFTER_MS) {
-                play(Sound.TOKEN)
-                appear(findViewById(R.id.token_back))
+        leave(Sound.WIN, if (isTokenBack) TOKEN_SHOWN_MS else 0) {
+            if (isTokenBack) {
+                after(TOKEN_AFTER_MS) {
+                    play(Sound.TOKEN)
+                    appear(findViewById(R.id.token_back))
+                }
             }
         }
     }
 
-    private fun leave(sound: Sound, longer: Long = 0) {
+    /** What comes over the win, [meanwhile], takes that much [longer]. */
+    private fun leave(sound: Sound, longer: Long = 0, meanwhile: () -> Unit = {}) {
         won = true
         play(sound)
         bar.setProgress(FULL, true)
@@ -556,6 +558,18 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         centreCurtainOnBar()
         curtain.scaleX = bar.width.toFloat() / curtain.width.coerceAtLeast(1)
         curtain.scaleY = bar.height.toFloat() / curtain.height.coerceAtLeast(1)
+        overflow(longer, meanwhile)
+    }
+
+    /** Whether the win may leave the screen: a level whose screen nobody can see at that moment makes it wait. */
+    protected open val isWinSeen = true
+
+    private fun overflow(longer: Long, meanwhile: () -> Unit) {
+        if (!isWinSeen) {
+            after(FRAME_MS) { overflow(longer, meanwhile) }
+            return
+        }
+        meanwhile()
         after(FILLING_MS) {
             curtain.isVisible = true
             curtain.animate().scaleX(1f).scaleY(1f).setDuration(CURTAIN_MS).setInterpolator(AccelerateInterpolator())
@@ -787,8 +801,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     private fun winHard() {
         if (mode == Mode.CLIMB) Hard.win(this, javaClass.id, (fuseLasts - burnt).toLong())
         signs.isVisible = false
-        leave(Sound.WIN, if (isHeatNew) HEAT_MS else 0)
-        if (isHeatNew) after(FILLING_MS + CURTAIN_MS, ::showNextHeat)
+        leave(Sound.WIN, if (isHeatNew) HEAT_MS else 0) { if (isHeatNew) after(FILLING_MS + CURTAIN_MS, ::showNextHeat) }
     }
 
     /** Whether the next level of the climb burns hotter. */

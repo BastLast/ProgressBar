@@ -107,8 +107,8 @@
         <item>按同样的顺序，把话说回给它们。</item>
     </string-array>
     <string-array name="hints_27">
-        <item>印章上的字是反的。你的屏幕也是。</item>
-        <item>盖章的时候，字是朝下的。不需要桌子。</item>
+        <item>大家都能看到你的牌，却没人能看到他们的。</item>
+        <item>你的牌，就是你手里拿着的那张。像他们那样出牌吧。</item>
     </string-array>
     <string-array name="hints_28">
         <item>这个气泡就是不肯待在圈里。</item>
