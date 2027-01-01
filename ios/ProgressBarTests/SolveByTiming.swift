@@ -17,8 +17,11 @@ extension SolveTests {
             let level = l as! MinuteStrike
             level.now = { Date(timeIntervalSince1970: 1_800_000_030) }
             wait(0.2); press("key"); XCTAssertFalse(isWon)
-            level.now = { Date(timeIntervalSince1970: 1_800_000_060) }
-            wait(0.2); press("key")
+            level.now = { Date(timeIntervalSince1970: 1_800_000_058) }
+            wait(0.2); press("key"); XCTAssertFalse(isWon)
+            // From one second before to one after
+            level.now = { Date(timeIntervalSince1970: 1_800_000_059) }
+            wait(0.2); XCTAssertEqual(l.bar.value, 100); press("key")
         case 56:
             let level = l as! Popcorn, p = at(W / 2, H - 60)
             level.down(p); wait(3); level.up(p); wait(0.5)
