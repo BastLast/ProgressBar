@@ -3,6 +3,7 @@ package com.bastlast.progressbar.levels
 import android.graphics.Canvas
 import android.graphics.Path
 import android.graphics.PointF
+import android.graphics.RectF
 import android.os.Bundle
 import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
@@ -207,13 +208,10 @@ class Popcorn : Level() {
     }
 
     private fun Canvas.pan() {
-        drawPath(HANDLE, scene.line(scene.ground, 20f))
-        drawPath(HANDLE, scene.line(scene.shade(0.5f), 12f))
-        drawPath(PAN, scene.solid(scene.ground))
-        drawPath(PAN, scene.solid(scene.shade(0.12f)))
+        inside.lay(this)
         grains.forEach { if (it.isPopped && served == 0f) popped(it) }
         grains.forEachIndexed { index, grain -> if (!grain.isPopped) seed(index, grain) }
-        drawPath(PAN, scene.line(scene.shade(0.5f), 6f))
+        wall.lay(this)
         lid()
         grains.forEach { if (it.isPopped && served > 0) popped(it) }
     }
@@ -250,6 +248,36 @@ class Popcorn : Level() {
     }
 
     private val kitchen by lazy { Kitchen(scene) }
+    private val inside by lazy {
+        Stamp(scene, { RectF(-154f, RIM - 20, 280f, FLOOR + 2) }) {
+            drawPath(HANDLE, scene.line(scene.ground, 20f))
+            drawPath(HANDLE, scene.line(scene.shade(0.5f), 12f))
+            drawPath(PAN, scene.solid(scene.ground))
+            drawPath(PAN, scene.solid(scene.shade(0.12f)))
+        }
+    }
+    private val wall by lazy { Stamp(scene, { RectF(-155f, RIM - 5, 155f, FLOOR + 5) }) { drawPath(PAN, scene.line(scene.shade(0.5f), 6f)) } }
+    private val glass by lazy {
+        Stamp(scene, { RectF(-154f, RIM - LID_HIGH - 20, 154f, RIM) }) {
+            drawPath(LID, scene.solid(scene.ink.faded(0.1f)))
+            drawPath(LID, scene.line(scene.shade(0.62f), 5f))
+            drawPath(SHINE, scene.line(scene.ink.faded(0.55f), 4f))
+            drawLine(0f, RIM - LID_HIGH - 4, 0f, RIM - LID_HIGH - 7, scene.line(scene.shade(0.62f), 5f))
+            drawLine(-9f, RIM - LID_HIGH - 11, 9f, RIM - LID_HIGH - 11, scene.line(scene.shade(0.62f), 9f))
+        }
+    }
+
+    /** As large as the pan is high: each flame is one of these, pulled up and aside. */
+    private val tongue by lazy {
+        Stamp(scene, { RectF(-22f, -61f, 22f, 1f) }) {
+            for ((size, colour) in listOf(1f to scene.fill, 0.45f to scene.ground.faded(0.55f))) {
+                drawPath(from(0f, 0f) {
+                    cubicTo(-18.2f * size, 0f, -14f * size, -30f * size, 0f, -60f * size)
+                    cubicTo(14f * size, -30f * size, 18.2f * size, 0f, 0f, 0f)
+                }, scene.solid(colour))
+            }
+        }
+    }
     private val seed by lazy {
         Stamp(scene, 14f) {
             drawPath(SEED, scene.line(scene.ground, 4f))
@@ -273,37 +301,26 @@ class Popcorn : Level() {
         val away = served * served * 900 + served * 420
         withTranslation(served * 420, lid - away) {
             withRotation(served * 330 + lid * sin(scene.time * 9) * 0.12f, 0f, RIM - 20) {
-                drawPath(LID, scene.solid(scene.ink.faded(0.1f)))
-                drawPath(LID, scene.line(scene.shade(0.62f), 5f))
-                drawPath(SHINE, scene.line(scene.ink.faded(0.55f), 4f))
-                drawLine(0f, RIM - LID_HIGH - 4, 0f, RIM - LID_HIGH - 7, scene.line(scene.shade(0.62f), 5f))
-                drawLine(-9f, RIM - LID_HIGH - 11, 9f, RIM - LID_HIGH - 11, scene.line(scene.shade(0.62f), 9f))
+                glass.lay(this)
             }
         }
     }
 
     private fun Canvas.flames() {
         val high = fire.coerceIn(0f, 1.1f)
-        for ((size, isCore) in TONGUES) {
-            flame.rewind()
-            for (index in 0 until FLAMES) {
-                val place = index - (FLAMES - 1) / 2f
-                val outer = abs(place) / ((FLAMES - 1) / 2f)
-                val dance = sin(scene.time * 13 + index * 1.7f) * 0.13f + sin(scene.time * 21 + index * 2.9f) * 0.08f
-                // Those of the sides go round the pan when it roars
-                flame.tongue(place * 27, (9 + 30 * high + 26 * outer * outer * high * high) * (1 + dance) * size, place * outer * 7 * high, (6 + 8 * high) * size, size)
+        for (index in 0 until FLAMES) {
+            val place = index - (FLAMES - 1) / 2f
+            val outer = abs(place) / ((FLAMES - 1) / 2f)
+            val dance = sin(scene.time * 13 + index * 1.7f) * 0.13f + sin(scene.time * 21 + index * 2.9f) * 0.08f
+            // Those of the sides go round the pan when it roars
+            val tall = (9 + 30 * high + 26 * outer * outer * high * high) * (1 + dance)
+            withTranslation(place * 27, FIRE) {
+                skew(-place * outer * 7 * high / tall, 0f)
+                scale((6 + 8 * high) / 14, tall / 60)
+                tongue.lay(this)
             }
-            drawPath(flame, scene.solid(if (isCore) scene.ground.faded(0.55f) else scene.fill))
         }
     }
-
-    private fun Path.tongue(x: Float, high: Float, lean: Float, wide: Float, size: Float) {
-        moveTo(x, FIRE)
-        cubicTo(x - wide * 1.3f, FIRE, x - wide + lean * 0.3f, FIRE - high * 0.5f, x + lean * size, FIRE - high)
-        cubicTo(x + wide + lean * 0.3f, FIRE - high * 0.5f, x + wide * 1.3f, FIRE, x, FIRE)
-    }
-
-    private val flame = Path()
 
     /** White steam while it pops; then smoke, darker and thicker, well before it burns. */
     private fun Canvas.steam() {
@@ -366,7 +383,6 @@ class Popcorn : Level() {
         const val CALL_SECONDS = 2.2f
         const val CALL_LASTS = 0.5f
         const val FLAMES = 9
-        val TONGUES = listOf(1f to false, 0.45f to true)
 
         const val RIM = 92f
         const val FLOOR = 154f
