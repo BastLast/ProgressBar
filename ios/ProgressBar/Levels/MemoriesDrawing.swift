@@ -29,21 +29,9 @@ extension Crayon {
         }
     }
 
-    /// 17: the button in the snow, under which it melts as it is held.
-    func coldButton(_ x: CGFloat, _ y: CGFloat, _ warm: CGFloat, _ held: CGFloat) {
-        fill(from(-190, y + 52) {
-            $0.bend(-90, y + 30, 0, y + 42)
-            $0.bend(90, y + 30, 190, y + 52)
-            $0.bend(0, y + 68, -190, y + 52)
-            $0.close()
-        }, shade(0.82))
-        if warm > 0.03 { oval(x - 90 * warm, y + 40, x + 90 * warm, y + 40 + 16 * warm, shade(0.24)) }
-        coldOrWarm(x, y, warm, held)
-        buddy(x, y, 1, 0, either(held > 0.5, 0, 0.5), held, 0, 0, 0)
-        each(12) { flake in
-            let fall = mod(time * 0.3 + flake * 0.37, 1)
-            disc(-180 + mod(flake * 97, 360) + 8 * sin(time + flake), y - 62 + fall * 110, 2.4, ink.faded(0.7 * (1 - warm)))
-        }
+    /// 17: the pick-up at the pump.
+    func petrolButton(_ x: CGFloat, _ y: CGFloat, _ tank: CGFloat, _ held: CGFloat) {
+        at(x, y, wide: 0.7, high: 0.7) { refuel(0, 0, 196, tank, held, 0) }
     }
 
     /// 27: the accordion, pulled open.

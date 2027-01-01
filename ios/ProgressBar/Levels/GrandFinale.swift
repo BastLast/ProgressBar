@@ -104,7 +104,7 @@ final class GrandFinale: Level {
         let y = HardFinale.y, t = CGFloat(time - since), beat = max(0, sin(age * 5)) * (0.3 + 0.7 * ((t - 3) / 4).clamped(0, 1))
         switch move {
         case .swipe: crayon.smallLane(0, y, -1, rolled + (rolled > 0 ? 0 : beat * 0.08), 0)
-        case .hold: crayon.coldButton(0, y, min(1, CGFloat(held) / 1.2), button?.isHighlighted == true ? 1 : 0)
+        case .hold: crayon.petrolButton(0, y, min(1, CGFloat(held) / 1.2), button?.isHighlighted == true ? 1 : 0)
         case .stretch:
             let half = 34 + 100 * spread + beat * 10
             crayon.smallAccordion(0, y, half)

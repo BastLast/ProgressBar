@@ -36,22 +36,9 @@ internal fun Crayon.smallLane(x: Float, y: Float, side: Float, way: Float, hit: 
     }
 }
 
-/** 17: the button in the snow, under which it melts as it is held. */
-internal fun Crayon.coldButton(x: Float, y: Float, warm: Float, held: Float) {
-    fill(from(-190f, y + 52) {
-        bend(-90f, y + 30, 0f, y + 42)
-        bend(90f, y + 30, 190f, y + 52)
-        bend(0f, y + 68, -190f, y + 52)
-        close()
-    }, shade(0.82f))
-    if (warm > 0.03f) oval(x - 90 * warm, y + 40, x + 90 * warm, y + 40 + 16 * warm, shade(0.24f))
-    coldOrWarm(x, y, warm, held)
-    buddy(x, y, 1f, 0f, either(held > 0.5f, 0f, 0.5f), held, 0f, 0f, 0f)
-    each(12) { flake ->
-        val fall = mod(time * 0.3f + flake * 0.37f, 1f)
-        disc(-180 + mod(flake * 97, 360f) + 8 * sin(time + flake), y - 62 + fall * 110, 2.4f, ink.faded(0.7f * (1 - warm)))
-    }
-}
+/** 17: the pick-up at the pump. */
+internal fun Crayon.petrolButton(x: Float, y: Float, tank: Float, held: Float) =
+    at(x, y, wide = 0.7f, high = 0.7f) { refuel(0f, 0f, 196f, tank, held, 0f) }
 
 /** 27: the accordion, pulled open. */
 internal fun Crayon.smallAccordion(x: Float, y: Float, half: Float) {

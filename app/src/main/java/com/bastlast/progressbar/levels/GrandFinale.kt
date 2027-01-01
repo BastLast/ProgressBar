@@ -324,7 +324,7 @@ class GrandFinale : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
                 Move.PRESS -> key(scene.fill)
                 Move.SWIPE -> crayon.smallLane(0f, 0f, -1f, ball + if (rolled) 0f else beat * 0.08f, 0f)
                 Move.HOLD -> {
-                    crayon.coldButton(0f, 0f, done, if (holds) 1f else 0f)
+                    crayon.petrolButton(0f, 0f, done, if (holds) 1f else 0f)
                     key(scene.fill)
                 }
                 Move.STRETCH -> {

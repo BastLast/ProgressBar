@@ -232,7 +232,7 @@ final class HardFinale {
             on.threeNumbers(y, all[0], all[1], all[2], beat)
         case .lane: on.smallLane(0, y, side, min(1, way), hit)
         case .snow:
-            on.coldButton(x, y, done, held > 0 ? 1 : 0)
+            on.petrolButton(x, y, done, held > 0 ? 1 : 0)
             on.plainKey(x, y, "+", on.fill, 1)
         case .tennis: tennis(on)
         case .ledges:

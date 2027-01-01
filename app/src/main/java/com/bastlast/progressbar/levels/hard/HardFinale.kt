@@ -277,7 +277,7 @@ internal class HardFinale(private val fall: () -> Unit, private val tap: () -> U
             }
             Memory.LANE -> smallLane(0f, Y, side, min(1f, way), hit)
             Memory.SNOW -> {
-                coldButton(x, Y, done, either(held > 0, 1f, 0f))
+                petrolButton(x, Y, done, either(held > 0, 1f, 0f))
                 plainKey(x, Y, "+", fill, 1f)
             }
             Memory.TENNIS -> tennis(this)
