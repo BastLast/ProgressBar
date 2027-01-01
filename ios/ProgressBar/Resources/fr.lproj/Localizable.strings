@@ -183,8 +183,8 @@
 "hint_78_2" = "Quand ça coince, ne forcez pas. Donnez-lui du mou.";
 "hint_79_1" = "Elle est souple.";
 "hint_79_2" = "Tirez dessus, puis lâchez. Plus fort que ça.";
-"hint_7_1" = "Comptez avant d'appuyer.";
-"hint_7_2" = "Pile 100, pas un de plus. Deux boutons suffisent.";
+"hint_7_1" = "Il ne part qu'avec 100 tout rond. Il reste une petite place, pour un poids plume.";
+"hint_7_2" = "Qui n'est pas encore monté ?";
 "hint_80_1" = "Changez de point de vue.";
 "hint_80_2" = "Penchez doucement : les morceaux ne sont pas tous à la même distance.";
 "hint_81_1" = "Vous êtes sûr de l'avoir bien mise ?";
@@ -305,6 +305,7 @@
 "scene66" = "Un dé déplié en six faces, et un téléphone à points de dé qui tourne comme le vôtre";
 "scene67" = "Un pansement collé sur la barre, dont un coin se décolle";
 "scene68" = "Une feuille de dix-neuf bulles à éclater, et un nombre dont les boucles brillent comme elles";
+"scene7" = "Un ascenseur suspendu à la barre, 100 écrit au-dessus de ses portes ; sur le palier, un hippopotame, une girafe et un pingouin, chacun avec son poids écrit dessus";
 "scene70" = "Quatre lignes de briques avec une colonne vide, et une longue pièce couchée au-dessus";
 "scene71" = "Un nombre à deux chiffres, et une barre remplie d'autant";
 "scene72" = "Une bille au début de la barre, et un œil qui la regarde";

@@ -183,8 +183,8 @@
 "hint_78_2" = "Quando si inceppa, non forzarla. Dalle un po’ di gioco.";
 "hint_79_1" = "È elastica.";
 "hint_79_2" = "Tirala, poi lascia. Più forte di così.";
-"hint_7_1" = "Fai due conti prima di premere.";
-"hint_7_2" = "100 esatti, non uno di più. Bastano due pulsanti.";
+"hint_7_1" = "Parte solo con 100 esatti. C’è posto per un altro, uno leggero.";
+"hint_7_2" = "Chi non è ancora salito?";
 "hint_80_1" = "Cambia punto di vista.";
 "hint_80_2" = "Inclina piano: i pezzi non sono tutti alla stessa distanza.";
 "hint_81_1" = "Sicuro che sia dal lato giusto?";
@@ -305,6 +305,7 @@
 "scene66" = "Un dado aperto in sei facce, e un telefono con i punti di un dado che gira come il tuo";
 "scene67" = "Un cerotto attaccato alla barra, con un angolo che si stacca";
 "scene68" = "Un foglio di diciannove bolle da scoppiare, e un numero i cui anelli brillano come loro";
+"scene7" = "Un ascensore appeso alla barra, con scritto 100 sopra le porte; sul pianerottolo un ippopotamo, una giraffa e un pinguino, ognuno con il suo peso addosso";
 "scene70" = "Quattro file di mattoni con una colonna vuota, e un pezzo lungo sdraiato sopra";
 "scene71" = "Un numero di due cifre e una barra piena altrettanto";
 "scene72" = "Una biglia all’inizio della barra, e un occhio che la guarda";

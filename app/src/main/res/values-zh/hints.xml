@@ -27,8 +27,8 @@
         <item>手机能感觉到周围的光。别让它见光。</item>
     </string-array>
     <string-array name="hints_7">
-        <item>先算好，再按。</item>
-        <item>正好 100，多一点都不行。两个按钮就够了。</item>
+        <item>正好 100 才会开。还能再上一个，轻一点的。</item>
+        <item>谁还没上来？</item>
     </string-array>
     <string-array name="hints_8">
         <item>边滑边盯着上面的进度条。</item>

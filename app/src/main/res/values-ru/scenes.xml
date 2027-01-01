@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene7">Лифт, подвешенный к полосе, над дверями написано 100; на площадке ждут бегемот, жираф и пингвин, на каждом написан его вес</string>
     <string name="scene21">Поезд стоит на рельсе, которым служит полоса; в одном из окон кто-то машет рукой и ждёт</string>
     <string name="scene22">Закрытый аккордеон посередине рельса длиной с полосу; его мехи чуть дышат</string>
     <string name="scene27">Число отражено, как в зеркале. Ниже штамп наклоняется вместе с телефоном; рядом его оттиск: обычное число и полная полоса</string>

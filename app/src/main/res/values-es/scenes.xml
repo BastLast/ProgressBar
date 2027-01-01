@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene7">Un ascensor colgado de la barra, con un 100 sobre las puertas; en el rellano, un hipopótamo, una jirafa y un pingüino, cada uno con su peso escrito</string>
     <string name="scene21">Un tren parado sobre un raíl que es la barra; en una ventana alguien saluda con la mano y espera</string>
     <string name="scene22">Un acordeón cerrado en medio de un raíl tan largo como una barra; su fuelle respira un poco</string>
     <string name="scene27">El número está en espejo. Debajo, un sello de goma se inclina con el teléfono; al lado, su marca: el número al derecho y una barra llena</string>

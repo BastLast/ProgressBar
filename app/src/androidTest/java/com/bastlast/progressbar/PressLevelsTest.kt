@@ -18,6 +18,8 @@ import com.bastlast.progressbar.levels.Level
 import com.bastlast.progressbar.levels.PondReflection
 import com.bastlast.progressbar.levels.hints
 import com.bastlast.progressbar.levels.id
+import com.bastlast.progressbar.levels.Kind
+import com.bastlast.progressbar.levels.Load
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -62,7 +64,42 @@ class PressLevelsTest : LevelPlayer() {
 
     @Test fun fastButton() = play(5) { at(R.id.button).let { button -> repeat(60) { if (!isFinishing) tap(button) } } }
 
-    @Test fun exactSum() = play(7) { tap(at(R.id.number42)); tap(at(R.id.number29)); tap(at(R.id.number29)) }
+    /** The best two, then the number itself, in any order. */
+    @Test fun exactSum() = play(7) { for (kind in listOf(Kind.HIPPO, Kind.GIRAFFE, Kind.NUMBER)) { call(kind); rest(1_300) }; rest(1_500) }
+
+    @Test fun exactSum_theNumberFirst() = play(7) { for (kind in listOf(Kind.NUMBER, Kind.GIRAFFE, Kind.HIPPO)) { call(kind); rest(150) }; rest(2_500) }
+
+    /** One too many throws everybody out; they can be called again. */
+    @Test fun exactSum_overload() = play(7) {
+        for (kind in listOf(Kind.PENGUIN, Kind.HIPPO)) { call(kind); rest(900) }
+        assertEquals(87, filled())
+        call(Kind.GIRAFFE)
+        rest(2_600)
+        assertEquals(0, filled())
+        assertFalse(hasWon(7))
+        call(Kind.PENGUIN); rest(900)
+        assertEquals(29, filled())
+        call(Kind.PENGUIN); rest(900)
+        assertEquals("out again", 0, filled())
+        for (kind in listOf(Kind.HIPPO, Kind.GIRAFFE)) { call(kind); rest(900) }
+        assertEquals("the best two are not enough", 92, filled())
+        assertFalse(hasWon(7))
+        call(Kind.NUMBER)
+        rest(2_500)
+    }
+
+    /** One set only weighs 100, and the number is in it: wherever the level is, and however the weights are dealt. */
+    @Test fun exactSum_oneWayOnly() {
+        for (place in 1..30) {
+            val weights = Load.inTheGame(place)
+            assertEquals("$place", listOf(listOf(weights[Kind.HIPPO], weights[Kind.GIRAFFE], place)), Load.exact(weights.values.toList(), place))
+        }
+        repeat(200) { seed ->
+            val weights = Load.dealt(8, kotlin.random.Random(seed)).values.toList()
+            assertEquals(1, Load.exact(weights, 8).size)
+            assertTrue(Load.exact(weights, 8)[0].last() == 8 && 8 !in weights)
+        }
+    }
 
     @Test fun runawayButton() = play(9) { repeat(25) { if (!isFinishing) tap(at(R.id.button)) } }
 

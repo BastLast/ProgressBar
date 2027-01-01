@@ -12,7 +12,11 @@ extension SolveTests {
         case 2: for turn in 0..<8 { press(turn % 2 == 0 ? "left" : "right") }
         case 3: for _ in 0..<5 { press("key"); wait(1) }
         case 5: for _ in 0..<16 { press("key"); wait(0.1) }
-        case 7: press("key58"); press("key42")
+        // The best two, then the number itself
+        case 7:
+            for name in ["hippo", "giraffe", "eight"] { press(name); wait(1) }
+            XCTAssertFalse(isWon, "the lift is on its way")
+            wait(1.5)
         case 9: for _ in 0..<12 { press("key"); wait(0.2) }
         case 12: (find("key") as! Key).isHighlighted = true; wait(4)
         case 13:
@@ -59,6 +63,18 @@ extension SolveTests {
     var pressingMistakes: [Int: () -> Void] {
         [
             2: { for _ in 0..<9 { self.press("left") } },
+            // Every set of the three animals, and everybody at once; the last one leaves the right two waiting
+            7: {
+                let animals = ["hippo", "giraffe", "penguin"]
+                for set in [[0], [1], [2], [0, 2], [1, 2], [0, 1, 2], [0, 1]] {
+                    for name in set { self.press(animals[name]); self.wait(0.7) }
+                    self.wait(2)
+                    if set.count < 3 && set != [0, 1] { for name in set { self.press(animals[name]) }; self.wait(0.8) }
+                }
+                self.wait(6)
+                self.tap(self.at(self.level.W - 120, self.level.H - 120))
+                XCTAssertEqual(self.level.filled, 92)
+            },
             40: {
                 for _ in 0..<15 { self.press("top"); self.wait(0.3) }
                 for turn in 0..<14 { self.press(turn % 2 == 0 ? "bottom" : "top"); self.wait(0.15) }

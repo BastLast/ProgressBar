@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene7">一部挂在进度条下面的电梯，门上写着 100；门口等着河马、长颈鹿和企鹅，身上都写着自己的体重</string>
     <string name="scene21">一列火车停在进度条做的铁轨上，窗边有人挥手，然后等待</string>
     <string name="scene22">一架合拢的手风琴，在和进度条一样长的轨道中间，风箱微微起伏</string>
     <string name="scene27">数字是反的。下方的印章随手机一起倾斜；旁边是它印出的图案：正着的数字和满满的进度条</string>

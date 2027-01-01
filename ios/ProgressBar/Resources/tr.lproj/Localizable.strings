@@ -183,8 +183,8 @@
 "hint_78_2" = "Takılınca zorlama. Biraz gevşet.";
 "hint_79_1" = "Esnek bir şey bu.";
 "hint_79_2" = "Çek, sonra bırak. Daha kuvvetli ama.";
-"hint_7_1" = "Basmadan önce hesabını yap.";
-"hint_7_2" = "Tam 100, bir fazlası bile olmaz. İki düğme yeter.";
+"hint_7_1" = "Yalnızca tam 100 ile kalkar. Bir kişilik daha yer var, hafif biri için.";
+"hint_7_2" = "Kim henüz binmedi?";
 "hint_80_1" = "Başka bir açıdan bak.";
 "hint_80_2" = "Yavaşça eğ: parçaların hepsi aynı uzaklıkta değil.";
 "hint_81_1" = "Doğru taktığına emin misin?";
@@ -305,6 +305,7 @@
 "scene66" = "Altı yüzüne açılmış bir zar ve seninki gibi dönen, üstünde zar noktaları olan bir telefon";
 "scene67" = "Çubuğa yapıştırılmış, bir köşesi kalkan bir yara bandı";
 "scene68" = "Patlatılacak on dokuz baloncuklu bir yaprak ve halkaları onlar gibi parlayan bir sayı";
+"scene7" = "Çubuğa asılı bir asansör, kapılarının üstünde 100 yazıyor; önünde bir su aygırı, bir zürafa ve bir penguen bekliyor, her birinin üstünde ağırlığı yazılı";
 "scene70" = "Bir sütunu boş dört sıra tuğla ve üstlerinde yatan uzun bir parça";
 "scene71" = "İki basamaklı bir sayı ve o kadar dolu bir çubuk";
 "scene72" = "Çubuğun başında bir bilye ve onu izleyen bir göz";
