@@ -50,7 +50,7 @@ extension SolveTests {
                 l.down(self.at(W / 2, H - 60)); wait(0.3); l.move(spot); wait(1); l.up(spot)
                 wait(0.5)
             }
-        case 84: for _ in 0..<5 { wait(0.4); press("help") }
+        case 84: for _ in 0..<5 { wait(0.4); press("help") }; XCTAssertFalse(isWon, "the ship is on its way"); wait(3)
         default: return false
         }
         return true
@@ -79,7 +79,13 @@ extension SolveTests {
             },
             75: { self.wait(5); self.press("again"); self.wait(5); for x in 3..<9 { self.tap(self.at(self.level.W / 2 - 200 + CGFloat(x) * 50, 100)); self.wait(0.2) } },
             77: { for _ in 0..<3 { for x in stride(from: 60, to: self.level.W - 40, by: 60) { for y in [240, 290, 340] as [CGFloat] { self.tap(self.at(x, y)); self.wait(0.05) } } } },
-            84: { for _ in 0..<12 { self.tap(self.at(200, 300)); self.wait(0.2) } }
+            84: {
+                // The castaway, the palm tree, the ship, the sea, the number: a joke each
+                let l = self.level, right = l.barLeft + l.barWidth
+                for (x, y) in [(right - 84, l.barY + 20), (right - 18, l.barY - 30), (l.barLeft + 44, l.barY - 14), (l.W / 2, l.below), (l.W / 2, l.barY / 2), (200, 300)] {
+                    for _ in 0..<5 { self.tap(self.at(x, y)); self.wait(0.3) }
+                }
+            }
         ]
     }
 }

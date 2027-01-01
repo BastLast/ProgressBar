@@ -66,7 +66,7 @@
 "hint_29_2" = "Solo se duerme a oscuras, pantalla incluida.";
 "hint_2_1" = "Con un solo botón no basta.";
 "hint_2_2" = "Nunca el mismo dos veces seguidas.";
-"hint_31_1" = "Solo hay un trozo. Harían falta varios.";
+"hint_31_1" = "Solo hay un trozo. Harían falta dos.";
 "hint_31_2" = "Deja el dedo encima: tu teléfono sabe hacer copias.";
 "hint_32_1" = "Mira la hora antes de pulsar.";
 "hint_32_2" = "La barra sigue los segundos. ¿Cuándo estará llena?";
@@ -306,6 +306,7 @@
 "scene81" = "Una llave USB delante de su puerto";
 "scene82" = "Una carretera bordeada de árboles hasta el horizonte, una barra diminuta al fondo, y rayas anchas en primer plano";
 "scene83" = "El icono del juego, y un dedo que lo mantiene pulsado";
+"scene84" = "Un náufrago en una isla diminuta con una palmera silba como si nada; la barra es el horizonte, y en la otra punta hay un barco diminuto";
 "scene85" = "1 por ciento, y dos ceros grandes";
 "scene86" = "Una hucha con forma de cerdito bajo la barra, con una moneda asomando por la ranura del lomo";
 "scene87" = "Una barra llena, muy fina, que se hincha de vez en cuando";

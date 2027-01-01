@@ -397,7 +397,9 @@ final class LaterTests: Player {
     func testRubberBand() { open(79); sleep(1); drag(W / 2, barY, W / 2 + 20, barY + 150, hold: 0.2); assertWon(79) }
     func testAskForHelp() {
         open(84)
-        for _ in 0..<5 { app.buttons["help"].firstMatch.tap() }
+        // The castaway, the palm tree and the sea answer with a joke
+        for (x, y) in [(W * 0.93 - 84, barY + 20), (W * 0.93 - 18, barY - 30), (W / 2, below)] as [(CGFloat, CGFloat)] { at(x, y).tap(); usleep(900_000) }
+        for _ in 0..<5 { app.buttons["help"].firstMatch.tap(); usleep(500_000) }
         assertWon(84)
     }
     func testOverflowingBar() { open(87); sleep(1); drag(W / 2, barY, W / 2, H - 20); assertWon(87) }

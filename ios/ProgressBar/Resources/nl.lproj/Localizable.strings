@@ -66,7 +66,7 @@
 "hint_29_2" = "Hij valt alleen in het donker in slaap, ook het scherm moet donker zijn.";
 "hint_2_1" = "Eén knop alleen is niet genoeg.";
 "hint_2_2" = "Nooit twee keer achter elkaar dezelfde.";
-"hint_31_1" = "Er is maar één stuk. Je hebt er meer nodig.";
+"hint_31_1" = "Er is maar één stuk. Je hebt er twee nodig.";
 "hint_31_2" = "Houd je vinger erop: je telefoon weet hoe je kopieën maakt.";
 "hint_32_1" = "Kijk op de klok voor je drukt.";
 "hint_32_2" = "De balk volgt de seconden. Wanneer is hij vol?";
@@ -306,6 +306,7 @@
 "scene81" = "Een USB-stick voor zijn poort";
 "scene82" = "Een weg met bomen erlangs tot aan de horizon, een piepkleine balk helemaal achteraan, en brede strepen op de voorgrond";
 "scene83" = "Het icoon van het spel, en een vinger die er lang op drukt";
+"scene84" = "Een schipbreukeling op een piepklein eiland met een palmboom fluit alsof er niets aan de hand is; de balk is de horizon, met aan het andere eind een piepklein schip";
 "scene85" = "1 procent, en twee grote nullen";
 "scene86" = "Een spaarvarken onder de balk, met een munt half uit de gleuf op zijn rug";
 "scene87" = "Een volle, heel dunne balk, die af en toe opzwelt";

@@ -66,7 +66,7 @@
 "hint_29_2" = "Si addormenta solo al buio, schermo compreso.";
 "hint_2_1" = "Un pulsante solo non basta.";
 "hint_2_2" = "Mai lo stesso due volte di fila.";
-"hint_31_1" = "C’è un pezzo solo. Ne servirebbero di più.";
+"hint_31_1" = "C’è un pezzo solo. Ne servirebbero due.";
 "hint_31_2" = "Tienici sopra il dito: il tuo telefono sa fare le copie.";
 "hint_32_1" = "Guarda l’ora prima di premere.";
 "hint_32_2" = "La barra segue i secondi. Quando sarà piena?";
@@ -306,6 +306,7 @@
 "scene81" = "Una chiavetta USB davanti alla sua presa";
 "scene82" = "Una strada fiancheggiata da alberi fino all’orizzonte, una barra minuscola in fondo, e larghi trattini in primo piano";
 "scene83" = "L’icona del gioco, e un dito che la tiene premuta a lungo";
+"scene84" = "Un naufrago su un'isoletta con una palma fischietta come se niente fosse; la barra è l'orizzonte, e all'altro capo c'è una minuscola nave";
 "scene85" = "1 per cento, e due grandi zeri";
 "scene86" = "Un salvadanaio a forma di maialino sotto la barra, con una moneta che sporge dalla fessura sul dorso";
 "scene87" = "Una barra piena, sottilissima, che ogni tanto si gonfia";

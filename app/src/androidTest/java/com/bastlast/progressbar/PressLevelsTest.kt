@@ -337,9 +337,18 @@ class PressLevelsTest : LevelPlayer() {
             press(at(R.id.help))
             rest(500)
         }
+        // Until the ship is there
+        waitUntil(6) { isFinishing }
     }
 
-    @Test fun askForHelp_pressingElsewhere() = mistake(84) { repeat(6) { press(on(-200f + it * 80, 100f)) } }
+    /** The castaway, the palm tree, the ship, the sea, the number: a joke each, and nothing more. */
+    @Test fun askForHelp_pressingElsewhere() = mistake(84) {
+        val end = onScreen { findViewById<View>(R.id.bar).width } / 2 / (on(1f, 0f).first - on(0f, 0f).first)
+        for ((x, y) in listOf(end - 84 to 20f, end - 18 to -30f, 44 - end to -14f, 0f to 110f, 0f to -85f)) repeat(3) {
+            press(on(x, y))
+            rest(200)
+        }
+    }
 
     @Test fun askForHelp_theCluesAndTheWayOutStay() = mistake(84, highest = 20) {
         val hint = findViewById<TextView>(R.id.hint)

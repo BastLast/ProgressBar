@@ -66,7 +66,7 @@
 "hint_29_2" = "Zasypia tylko w ciemności, ekran też musi być ciemny.";
 "hint_2_1" = "Jeden przycisk nie wystarczy.";
 "hint_2_2" = "Nigdy dwa razy z rzędu ten sam.";
-"hint_31_1" = "Jest tylko jeden kawałek. Trzeba kilku.";
+"hint_31_1" = "Jest tylko jeden kawałek. Trzeba dwóch.";
 "hint_31_2" = "Przytrzymaj na nim palec: twój telefon umie robić kopie.";
 "hint_32_1" = "Spójrz na zegar, zanim naciśniesz.";
 "hint_32_2" = "Pasek podąża za sekundami. Kiedy będzie pełny?";
@@ -306,6 +306,7 @@
 "scene81" = "Wtyczka USB przed gniazdem";
 "scene82" = "Droga wysadzana drzewami po horyzont, maleńki pasek na samym jej końcu i szerokie kreski na pierwszym planie";
 "scene83" = "Ikona gry i palec, który długo ją przyciska";
+"scene84" = "Rozbitek na maleńkiej wyspie z palmą pogwizduje, jakby nigdy nic; pasek to horyzont, a na jego drugim końcu widać maleńki statek";
 "scene85" = "1 procent i dwa duże zera";
 "scene86" = "Skarbonka świnka pod paskiem, z monetą wystającą do połowy ze szczeliny na grzbiecie";
 "scene87" = "Pełny, bardzo cienki pasek, który co jakiś czas pęcznieje";

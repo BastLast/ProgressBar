@@ -66,7 +66,7 @@
 "hint_29_2" = "It only falls asleep in the dark, screen included.";
 "hint_2_1" = "One button alone is not enough.";
 "hint_2_2" = "Never the same one twice in a row.";
-"hint_31_1" = "There is only one piece. You need several.";
+"hint_31_1" = "There is only one piece. You need two.";
 "hint_31_2" = "Hold your finger on it: your phone knows how to make copies.";
 "hint_32_1" = "Check the time before you press.";
 "hint_32_2" = "The bar follows the seconds. When will it be full?";
@@ -306,6 +306,7 @@
 "scene81" = "A USB key in front of its socket";
 "scene82" = "A road lined with trees, to the horizon, a tiny bar at the far end of it, and wide dashes in the foreground";
 "scene83" = "The icon of the game, and a finger pressing it for a long time";
+"scene84" = "A castaway on a tiny island with a palm tree, whistling as if all were well; the bar is the horizon, and a tiny ship is at its other end";
 "scene85" = "1 percent, and two large zeros";
 "scene86" = "A piggy bank standing under the bar, a coin half out of the slot on its back";
 "scene87" = "A full bar, very thin, that swells now and then";
