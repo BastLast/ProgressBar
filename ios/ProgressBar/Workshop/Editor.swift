@@ -198,7 +198,7 @@ final class Editor: Screen {
             return
         }
         game.show(MadeLevel(game, draft.recipe) { isWon in
-            if isWon { draft.won() }
+            if isWon { draft.won(); game.achievements.wonOwn(draft.item) } else { game.achievements.lostOwn() }
             let next = back()
             game.show(next)
             guard isWon else { return }

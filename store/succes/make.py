@@ -22,6 +22,12 @@ ACHIEVEMENTS = [
     ('rematch', 0, False, 25), ('practice-makes-perfect', 100, False, 20), ('just-for-fun', 10, False, 15),
     ('cool-head', 0, True, 15), ('steady-hand', 0, True, 20), ('purr', 0, True, 10), ('in-good-company', 0, True, 10),
 ]
+# Those of the workshop, which only the iPhone game has: drawn here, and out of the file for Google until Android has it
+WORKSHOP = [
+    ('home-made', 0, False, 10), ('foreman', 5, False, 25), ('not-a-bar-in-sight', 0, False, 20), ('mad-scientist', 0, False, 30),
+    ('own-trap', 0, True, 15), ('chain-reaction', 0, False, 25), ('your-turn', 0, False, 15), ('one-after-another', 0, False, 20),
+    ('you-have-mail', 0, False, 10), ('special-delivery', 0, False, 15), ('good-audience', 10, False, 40),
+]
 
 # The drawings, on a square of 512 whose corners Android hides under a circle
 LINE = f'fill="none" stroke="{INK}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"'
@@ -49,20 +55,39 @@ DRAWINGS = {
     'steady-hand': (GREEN, f'<rect x="86" y="222" width="206" height="68" rx="34" fill="{INK}"/><rect x="250" y="222" width="42" height="68" fill="{INK}"/><path d="M340 254h92" stroke="{INK}" stroke-width="68" opacity=".25" transform="rotate(18 340 254)"/><path d="M316 116V396" {LINE} stroke-dasharray="34 40"/>'),
     'purr': (CORAL, f'<path d="M136 340C122 270 122 180 140 126c4-12 16-12 24-4l52 48q40-8 80 0l52-48c8-8 20-8 24 4 18 54 18 144 4 214-14 62-226 62-240 0Z" fill="{INK}"/><path d="M178 266q22 24 44 0M290 266q22 24 44 0" fill="none" stroke="{CORAL}" stroke-width="14" stroke-linecap="round"/><path d="M242 306h28l-14 16z" fill="{CORAL}"/><path d="M228 338q16 14 28-6 12 20 28 6" fill="none" stroke="{CORAL}" stroke-width="10" stroke-linecap="round"/>'),
     'in-good-company': (VIOLET, f'<path d="M124 350V178l72 62 60-104 60 104 72-62V350Z" fill="{INK}" stroke="{INK}" stroke-width="22" stroke-linejoin="round"/><path d="M130 402H382" {LINE}/>'),
+    'home-made': (GREEN, f'<path d="M112 262L256 132l144 130" {LINE}/><path d="M152 240V384H360V240" {LINE}/>' + bar(.6, 318, 190, 132, 40)),
+    'foreman': (YELLOW, f'<path d="M116 322a140 140 0 0 1 280 0Z" fill="{INK}"/><rect x="84" y="312" width="344" height="46" rx="23" fill="{INK}"/><path d="M222 190v72M290 190v72" stroke="{YELLOW}" stroke-width="18" stroke-linecap="round"/>'),
+    'not-a-bar-in-sight': (VIOLET, f'<rect x="86" y="224" width="340" height="64" rx="32" {LINE} stroke-dasharray="4 40"/><path d="M220 168a36 36 0 1 1 54 32c-14 8-18 14-18 24" {LINE} transform="translate(0 -36)"/><path d="M190 364q66 40 132 0" {LINE}/>'),
+    'mad-scientist': (BLUE, f'<path d="M216 112V216L130 364a24 24 0 0 0 21 36H361a24 24 0 0 0 21-36L296 216V112M196 112H316" {LINE}/><path d="M176 318H336L372 384H140Z" fill="{INK}"/><circle cx="246" cy="272" r="14" fill="{INK}"/><circle cx="278" cy="238" r="10" fill="{INK}"/>'),
+    'own-trap': (CORAL, f'<circle cx="256" cy="190" r="52" fill="{INK}"/><path d="M96 300l40 60 40-60 40 60 40-60 40 60 40-60 40 60 40-60" {LINE}/><path d="M96 384H416" {LINE}/>'),
+    'chain-reaction': (ORANGE, ''.join(f'<rect x="{x}" y="206" width="136" height="100" rx="50" {LINE}/>' for x in (82, 188, 294))),
+    'your-turn': (PINK, f'<path d="M256 312V120M186 184l70-68 70 68" {LINE}/><path d="M150 262H126V396H386V262H362" {LINE}/>'),
+    'one-after-another': (GREEN, ''.join(bar(f, y, 110, 210, 48) for f, y in ((1, 156), (.7, 256), (.35, 356))) + f'<path d="M372 156V356M340 322l32 36 32-36" {LINE}/>'),
+    'you-have-mail': (BLUE, f'<rect x="100" y="156" width="312" height="208" rx="24" {LINE}/><path d="M108 174L256 284 404 174" {LINE}/>'),
+    'special-delivery': (YELLOW, f'<path d="M256 110L396 180V336L256 406 116 336V180Z" {LINE}/><path d="M116 180L256 250 396 180M256 250V406" {LINE}/><path d="M186 145L326 215V262" {LINE}/>'),
+    'good-audience': (VIOLET, ''.join(f'<circle cx="{x}" cy="{y}" r="{s}" fill="{INK}"/><path d="M{x - 1.6 * s} {y + 3 * s}a{1.6 * s} {1.6 * s} 0 0 1 {3.2 * s} 0Z" fill="{INK}"/>' for x, y, s in ((150, 216, 36), (362, 216, 36), (256, 250, 48)))),
 }
+
+def workshop():
+    """The same for the workshop, for who sets them up in App Store Connect."""
+    return {file.removesuffix('.txt'): read(f'{HERE}/atelier/{file}', WORKSHOP) for file in sorted(os.listdir(f'{HERE}/atelier'))}
+
+def read(file, achievements):
+    with open(file, encoding='utf8') as lines:
+        rows = [line.rstrip('\n').split(' | ') for line in lines if line.strip()]
+    assert len(rows) == len(achievements) and all(len(row) == 2 for row in rows), file
+    assert len({name for name, _ in rows}) == len(rows), f'{file}: a name is there twice'
+    for name, description in rows:
+        assert ',' not in name + description and '"' not in name + description, (file, name)
+        assert 0 < len(name) <= 100 and 0 < len(description) <= 500, (file, name)
+    return rows
 
 def texts():
     """Name and description of each achievement, in each language: one file per language, one line per achievement."""
     found = {}
     for file in sorted(os.listdir(f'{HERE}/textes')):
-        with open(f'{HERE}/textes/{file}', encoding='utf8') as lines:
-            rows = [line.rstrip('\n').split(' | ') for line in lines if line.strip()]
         locale = file.removesuffix('.txt')
-        assert len(rows) == len(ACHIEVEMENTS) and all(len(row) == 2 for row in rows), locale
-        assert len({name for name, _ in rows}) == len(rows), f'{locale}: a name is there twice'
-        for name, description in rows:
-            assert ',' not in name + description and '"' not in name + description, (locale, name)
-            assert 0 < len(name) <= 100 and 0 < len(description) <= 500, (locale, name)
+        rows = read(f'{HERE}/textes/{file}', ACHIEVEMENTS)
         found[locale] = rows
     assert set(found) == {folder for folder in os.listdir(f'{HERE}/..') if os.path.exists(f'{HERE}/../{folder}/fiche.txt')}, 'the languages of the store'
     return found
@@ -82,11 +107,13 @@ def write(name, rows):
 if __name__ == '__main__':
     languages = texts()
     english = languages[DEFAULT]
-    assert all(points % 5 == 0 and 5 <= points <= 200 for *_, points in ACHIEVEMENTS)
+    assert all(points % 5 == 0 and 5 <= points <= 200 for *_, points in ACHIEVEMENTS + WORKSHOP)
+    made = workshop()
+    assert set(made) == set(languages), 'the workshop in every language'
     if '--csv' not in sys.argv:
         os.makedirs(f'{HERE}/icones', exist_ok=True)
         with ThreadPoolExecutor(4) as pool:
-            list(pool.map(draw, [icon for icon, *_ in ACHIEVEMENTS]))
+            list(pool.map(draw, [icon for icon, *_ in ACHIEVEMENTS + WORKSHOP]))
     write('AchievementsMetadata.csv', [(name, description, bool(steps), steps or '', 'Hidden' if hidden else 'Revealed', points, order)
           for order, ((name, description), (_, steps, hidden, points)) in enumerate(zip(english, ACHIEVEMENTS), 1)])
     write('AchievementsLocalizations.csv', [(name, *rows[index], locale) for index, (name, _) in enumerate(english) for locale, rows in languages.items() if locale != DEFAULT])

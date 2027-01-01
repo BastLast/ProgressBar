@@ -38,6 +38,90 @@ final class AchievementTests: XCTestCase {
 
     private func has(_ achievement: Achievement) -> Bool { achievements.steps(achievement) == achievement.steps }
 
+    // MARK: The workshop
+
+    private func own(_ how: (inout Recipe) -> Void = { $0.colour = 3; $0.rules[0].then[0].amount = 50 }) -> Shelf.Item {
+        var recipe = Recipe.first()
+        how(&recipe)
+        return Shelf.Item([recipe])
+    }
+
+    func testMakingLevels() {
+        // A template as it came, whatever its colour, is nobody's work
+        for template in Templates.all { achievements.wonOwn(Shelf.Item([template.recipe])) }
+        achievements.wonOwn(own { $0.colour = 6 })
+        XCTAssertFalse(has(.homeMade))
+        let item = own()
+        for _ in 0..<5 { achievements.wonOwn(item) }
+        XCTAssertTrue(has(.homeMade))
+        XCTAssertEqual(achievements.steps(.foreman), 1)
+        XCTAssertFalse(has(.noBar))
+        for _ in 0..<4 { achievements.wonOwn(own()) }
+        XCTAssertTrue(has(.foreman))
+    }
+
+    func testALevelWithoutABarAndOneFullOfSensors() {
+        achievements.wonOwn(own { $0.remove(1); $0.rules = [Rule(when: When(kind: .shake), then: [Step(kind: .win)]), Rule(when: When(kind: .knock), then: [Step(kind: .buzz)])] })
+        XCTAssertTrue(has(.noBar))
+        // Two movements are felt by one sensor
+        XCTAssertFalse(has(.scientist))
+        achievements.wonOwn(own { $0.rules += [.shake, .plugged, .volumeUp].map { Rule(when: When(kind: $0), then: [Step(kind: .buzz)]) } })
+        XCTAssertTrue(has(.scientist))
+    }
+
+    func testBeingCaughtInOnesOwnTrap() {
+        for _ in 0..<9 { achievements.lostOwn() }
+        XCTAssertFalse(has(.ownTrap))
+        achievements.lostOwn()
+        XCTAssertTrue(has(.ownTrap))
+    }
+
+    func testGivingAndReceiving() {
+        let one = own(), chain = Shelf.Item([.first(), .first(), .first()], isChain: true)
+        achievements.shared(one)
+        XCTAssertTrue(has(.yourTurn))
+        XCTAssertFalse(has(.oneAfterAnother))
+        achievements.shared(chain)
+        XCTAssertTrue(has(.oneAfterAnother))
+        achievements.received(one)
+        XCTAssertTrue(has(.mail))
+        XCTAssertFalse(has(.parcel))
+        achievements.received(chain)
+        XCTAssertTrue(has(.parcel))
+        achievements.finishedChain(of: 2)
+        XCTAssertFalse(has(.chainReaction))
+        achievements.finishedChain(of: 3)
+        XCTAssertTrue(has(.chainReaction))
+        // The same one over and over is one
+        for _ in 0..<12 { achievements.wonReceived("K7QM2X", 0) }
+        XCTAssertEqual(achievements.steps(.audience), 1)
+        for rank in 1...9 { achievements.wonReceived("AAAAAA", rank) }
+        XCTAssertTrue(has(.audience))
+    }
+
+    /// Played for real, from the workshop, the example that came with the game being nobody's.
+    func testThePlaysOfTheWorkshopAreCounted() {
+        func instant() -> Recipe { var recipe = Recipe(); recipe.rules = [Rule(when: When(kind: .start), then: [Step(kind: .win)])]; return recipe }
+        let screen = show(nil), game = screen.game, file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString), shelf = Shelf(file)
+        defer { try? FileManager.default.removeItem(at: file) }
+        func play(_ item: Shelf.Item) {
+            shelf.save(item)
+            Workshop.play(item, from: game.screen, on: shelf) { game.show(Workshop(game)) }
+            (game.sensors as? FakeSensors)?.stopMotion()
+            for _ in 0..<600 where game.screen is MadeLevel { game.screen.advance(1 / 60) }
+        }
+        play(Shelf.Item([instant()], isReceived: true))
+        XCTAssertEqual(achievements.steps(.audience), 0)
+        var chain = Shelf.Item([instant(), instant(), instant()], isChain: true, isReceived: true)
+        chain.code = "K7QM2X"
+        play(chain)
+        XCTAssertEqual(achievements.steps(.audience), 3)
+        XCTAssertTrue(has(.chainReaction))
+        XCTAssertFalse(has(.homeMade))
+        play(Shelf.Item([instant()]))
+        XCTAssertTrue(has(.homeMade))
+    }
+
     func testNothingIsAskedOfAppleUntilTurnedOn() {
         win(1)
         achievements.send()

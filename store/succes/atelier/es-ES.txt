@@ -1,0 +1,11 @@
+Hecho en casa | Crea un nivel y gánalo.
+Jefe de taller | Gana cinco niveles creados por ti.
+¿Y la barra? | Crea y gana un nivel sin ninguna barra.
+Científico loco | Usa tres sensores distintos en uno de tus niveles y gánalo.
+Caer en tu propia trampa | Falla diez veces en tus propios niveles.
+Reacción en cadena | Termina una cadena de al menos tres niveles.
+Te toca | Comparte un nivel.
+Uno tras otro | Comparte una cadena.
+Tienes un mensaje | Recibe un nivel gracias a un código.
+Entrega especial | Recibe una cadena gracias a un código.
+Público agradecido | Gana diez niveles recibidos.

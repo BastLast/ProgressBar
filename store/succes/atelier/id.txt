@@ -1,0 +1,11 @@
+Buatan Sendiri | Buat satu level lalu menangkan.
+Kepala Bengkel | Menangkan lima level buatanmu sendiri.
+Mana Barnya? | Buat dan menangkan level yang tidak punya bar sama sekali.
+Ilmuwan Gila | Gunakan tiga sensor berbeda di salah satu levelmu lalu menangkan.
+Senjata Makan Tuan | Gagal sepuluh kali di level buatanmu sendiri.
+Reaksi Berantai | Selesaikan rangkaian berisi setidaknya tiga level.
+Giliranmu | Bagikan satu level.
+Satu demi Satu | Bagikan satu rangkaian.
+Ada Kiriman Untukmu | Terima satu level lewat kode.
+Paket Istimewa | Terima satu rangkaian lewat kode.
+Penonton Setia | Menangkan sepuluh level yang kamu terima.

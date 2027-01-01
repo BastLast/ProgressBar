@@ -87,6 +87,16 @@ struct Recipe: Codable, Equatable {
     var rolls: Bool { rules.contains { $0.steps.contains { Step.ofMotion.contains($0.kind) } } }
     func does(_ kinds: Set<Step.Kind>) -> Bool { rules.contains { $0.steps.contains { kinds.contains($0.kind) } } }
 
+    /// What it feels the phone with, by sort.
+    var sensors: Set<String> {
+        let sorts: [(String, Set<When.Kind>, Set<Step.Kind>)] = [
+            ("motion", When.ofMotion.subtracting([.still, .north]), Step.ofMotion.subtracting([.readNorth])), ("compass", [.north], [.readNorth]),
+            ("volume", [.volumeUp, .volumeDown, .loudest], []), ("charger", [.plugged], []), ("proximity", [.near], []),
+            ("brightness", [.bright, .dim], [.readLight]), ("dark", [.dark], []), ("android", When.onlyAndroid, [])
+        ]
+        return Set(sorts.filter { uses($0.1) || does($0.2) }.map(\.0))
+    }
+
     /// Whether anything in it asks for one of these.
     func uses(_ kinds: Set<When.Kind>) -> Bool {
         rules.contains { kinds.contains($0.when.kind) || $0.ifs.contains { kinds.contains($0.when.kind) } }

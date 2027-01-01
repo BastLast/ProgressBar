@@ -1,0 +1,11 @@
+Ev yapımı | Bir bölüm yap ve kazan.
+Atölye şefi | Kendi yaptığın beş bölümü kazan.
+Çubuk nerede? | Hiç çubuğu olmayan bir bölüm yap ve kazan.
+Çılgın bilim insanı | Bölümlerinden birinde üç farklı sensör kullan ve o bölümü kazan.
+Kendi kazdığın kuyu | Kendi bölümlerinde on kez başarısız ol.
+Zincirleme reaksiyon | En az üç bölümlük bir zinciri bitir.
+Sıra sende | Bir bölüm paylaş.
+Çorap söküğü gibi | Bir zincir paylaş.
+Mektubun var | Kod sayesinde bir bölüm al.
+Özel teslimat | Kod sayesinde bir zincir al.
+İyi seyirci | Aldığın on bölümü kazan.
