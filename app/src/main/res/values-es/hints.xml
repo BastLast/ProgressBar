@@ -107,8 +107,8 @@
         <item>Repíteselo, en el mismo orden.</item>
     </string-array>
     <string-array name="hints_27">
-        <item>Todos ven tu carta. Nadie ve las suyas.</item>
-        <item>Tu carta es la que tienes en la mano. Juégala como ellos juegan las suyas.</item>
+        <item>Él ve tu carta. Tú no ves la suya.</item>
+        <item>Tu carta es la que tienes en la mano. Juégala como él juega la suya.</item>
     </string-array>
     <string-array name="hints_28">
         <item>Esta burbuja no se queda en su círculo.</item>
@@ -247,8 +247,8 @@
         <item>Contesta como antiguamente, sin altavoz.</item>
     </string-array>
     <string-array name="hints_62">
-        <item>El botón está en el agua. ¿De verdad?</item>
-        <item>Eso es solo su reflejo. ¿Dónde estaría el de verdad?</item>
+        <item>Está en el agua. ¿Seguro?</item>
+        <item>Eso solo es su reflejo. ¿Dónde estaría el de verdad?</item>
     </string-array>
     <string-array name="hints_63">
         <item>Mira en las esquinas.</item>

@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.graphics.Canvas
 import android.graphics.Path
 import android.os.Bundle
+import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.ScaleGestureDetector
 import androidx.core.graphics.withRotation
@@ -20,6 +21,8 @@ import kotlin.math.sin
 /**
  * The bar is the bellows of an accordion, closed: two fingers that move apart open it from one end of its rail to
  * the other. Left alone it breathes a little, and a note comes out.
+ *
+ * HARDCORE: it is to be played: open, shut, open, shut, open, without lifting a finger.
  */
 class StretchBar : Level() {
     private class Note(val x: Float, val isHigh: Boolean, var age: Float = 0f)
@@ -27,6 +30,11 @@ class StretchBar : Level() {
     private val scene: Scene by lazy { Scene(this, R.string.scene22, step = ::step, draw = { paint() }) }
     private var stretch = 1f
     private lateinit var detector: ScaleGestureDetector
+
+    /** How many of the moves of the tune are done, in the hard version. */
+    private var played = 0
+
+    override val fuse = 25
 
     /** How far it is open, from 0 to 1, and how fast that changes. */
     private var open = 0f
@@ -51,7 +59,7 @@ class StretchBar : Level() {
         detector = ScaleGestureDetector(this, object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
             override fun onScale(gesture: ScaleGestureDetector): Boolean {
                 stretch *= gesture.scaleFactor
-                filled = ((stretch - 1) * FULL / NEEDED).toInt()
+                stretched((stretch - 1) * FULL / NEEDED)
                 return true
             }
         })
@@ -69,21 +77,38 @@ class StretchBar : Level() {
             MotionEvent.ACTION_UP -> {
                 from = null
                 stretch = 1f
-                filled = 0
+                wanted = 0f
+                if (isHard && played > 0) fall() else filled = 0
             }
         }
         return true
     }
 
+    /** How far the fingers want it open, in hundredths. */
+    private var wanted = 0f
+
+    private fun stretched(far: Float) {
+        wanted = far.coerceIn(0f, FULL.toFloat())
+        if (!isHard) {
+            filled = far.toInt()
+            return
+        }
+        if (played < TUNE && if (played % 2 == 0) wanted >= FULL - 5 else wanted <= SHUT) {
+            played++
+            scene.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+            filled = played * FULL / TUNE
+        }
+    }
+
     private fun step(seconds: Float) {
-        val breath = if (filled == 0) BREATH * (1 - cos(scene.time * 2 * PI.toFloat() / BREATH_SECONDS)) / 2 else 0f
-        val goal = max(filled / FULL.toFloat(), breath)
+        val breath = if (wanted == 0f) BREATH * (1 - cos(scene.time * 2 * PI.toFloat() / BREATH_SECONDS)) / 2 else 0f
+        val goal = max(wanted / FULL, breath)
         speed += ((goal - open) * 260 - speed * 22) * seconds
         open += speed * seconds
         if (from == null) dragged = dragged.towards(0f, 9f, seconds)
         nextNote -= seconds
         if (nextNote < 0 && speed > 0.03f) {
-            nextNote = if (filled == 0) BREATH_SECONDS * 0.7f else 0.09f
+            nextNote = if (wanted == 0f) BREATH_SECONDS * 0.7f else 0.09f
             val side = if (notes.size % 2 == 0) 1 else -1
             notes += Note(side * (half * (0.35f + 0.6f * abs(sin(scene.time * 37)))).coerceAtLeast(84f), notes.size % 3 != 1)
         }
@@ -95,12 +120,27 @@ class StretchBar : Level() {
         val reach = scene.reach
         drawRoundRect(-reach, -8f, reach, 8f, 8f, 8f, scene.solid(scene.track))
         notes.forEach { note(it) }
+        if (isHard) tune()
         withTranslation(dragged, 0f) {
             bellows()
             for (side in listOf(-1f, 1f)) {
                 withTranslation(side * half, 0f) {
                     withRotation(side * lean * 180 / PI.toFloat()) { if (side < 0) basses() else keyboard() }
                 }
+            }
+        }
+    }
+
+    /** What is to be played, over the bellows: out, in, and so on, each lit once it is done. */
+    private fun Canvas.tune() {
+        for (move in 0 until TUNE) {
+            val x = (move - (TUNE - 1) / 2f) * 62
+            val colour = if (move < played) scene.fill else if (move == played) scene.ink else scene.shade(0.35f)
+            val beat = if (move == played) abs(sin(scene.time * 4)) * 4 else 0f
+            for (side in listOf(-1, 1)) {
+                val near = if (move % 2 == 0) 6f + beat else 20f - beat
+                val tip = if (move % 2 == 0) 20f + beat else 6f - beat
+                drawPath(through(x + side * near, -TUNE_Y - 8, x + side * tip, -TUNE_Y, x + side * near, -TUNE_Y + 8, isClosed = false), scene.line(colour, 5f))
             }
         }
     }
@@ -175,6 +215,11 @@ class StretchBar : Level() {
         /** How much further apart the fingers end up: from a thumb's width to most of the screen. */
         const val NEEDED = 1.5f
         const val GIVING = 0.16f
+
+        /** Five moves, and how little open it has to be to be shut, in hundredths. */
+        const val TUNE = 5
+        const val SHUT = 35
+        const val TUNE_Y = 120f
 
         /** How low the accordion is, half the length of its closed bellows, and how long and high its ends are. */
         const val MIDDLE = 116f

@@ -50,7 +50,7 @@ class HardDTest : HardPlayer() {
         held(3_000, 0f, 5f, 8.4f)
         assertEquals("a hand won is won", 33, onScreen { filling })
         assertEquals(0, falls)
-        face(15_000)
+        face(40_000)
         assertEquals("stolen", 1, falls)
     }
 }

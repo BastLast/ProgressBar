@@ -6,6 +6,8 @@ final class Charger: Level {
     override var whenLeft: WhenLeft { .burns }
     /// A charger, with its cable.
     override var needsAnObject: Bool { true }
+    /// Nothing harder there: a charger is told late, and is no toy. Only the time to fetch one.
+    override var fuse: Double { 120 }
 
     private struct Spark { let view: Shape; var at: CGPoint, speed: CGPoint, age: CGFloat = 0 }
 

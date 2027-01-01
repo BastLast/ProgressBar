@@ -107,8 +107,8 @@
         <item>Zeg het ze na, in dezelfde volgorde.</item>
     </string-array>
     <string-array name="hints_27">
-        <item>Iedereen ziet jouw kaart. Die van hen ziet niemand.</item>
-        <item>Jouw kaart is die in je hand. Speel hem zoals zij die van hen spelen.</item>
+        <item>Hij ziet jouw kaart. Jij ziet de zijne niet.</item>
+        <item>Jouw kaart is die in je hand. Speel hem zoals hij de zijne speelt.</item>
     </string-array>
     <string-array name="hints_28">
         <item>Deze luchtbel blijft maar niet in zijn cirkel.</item>
@@ -247,8 +247,8 @@
         <item>Neem op zoals vroeger, zonder luidspreker.</item>
     </string-array>
     <string-array name="hints_62">
-        <item>De knop ligt in het water. Echt?</item>
-        <item>Dat is alleen zijn spiegelbeeld. Waar zou de echte zijn?</item>
+        <item>Het zit in het water. Echt waar?</item>
+        <item>Dat is alleen zijn spiegelbeeld. Waar zou het echte zijn?</item>
     </string-array>
     <string-array name="hints_63">
         <item>Kijk in de hoeken.</item>

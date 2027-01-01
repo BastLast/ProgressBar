@@ -107,8 +107,8 @@
         <item>Say it back to them, in the same order.</item>
     </string-array>
     <string-array name="hints_27">
-        <item>Everybody can see your card. Nobody can see theirs.</item>
-        <item>The card that is yours is the one in your hand. Play it as they play theirs.</item>
+        <item>He can see your card. You cannot see his.</item>
+        <item>The card that is yours is the one in your hand. Play it as he plays his.</item>
     </string-array>
     <string-array name="hints_28">
         <item>This bubble will not stay in its circle.</item>
@@ -247,7 +247,7 @@
         <item>Answer as people used to, without the loudspeaker.</item>
     </string-array>
     <string-array name="hints_62">
-        <item>The button is in the water. Is it really?</item>
+        <item>It is in the water. Is it really?</item>
         <item>That is only its reflection. Where would the real one be?</item>
     </string-array>
     <string-array name="hints_63">

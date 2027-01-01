@@ -2,7 +2,18 @@ import UIKit
 
 /// Keep the phone perfectly flat: the bubble of a spirit level has to stay in its ring. It goes every way the phone leans,
 /// and the two small vials tell one way each.
+///
+/// HARDCORE: the ring does not stay in the middle either: it wanders, and the phone has to lean along.
 final class SpiritLevel: Level {
+    /// How far the phone has to lean for the bubble to be in the ring, in g: not at all, but in the hard version.
+    var aim: CGPoint {
+        guard isHard else { return .zero }
+        // Some five degrees
+        let far = 0.085 * min(1, age / 2)
+        return CGPoint(x: cos(age * 0.5) * far, y: sin(age * 0.8) * far)
+    }
+    override var fuse: Double { 40 }
+
     private static let glass: CGFloat = 80, bubble: CGFloat = 20, ring: CGFloat = 28
     private var isFlat = false
     override var usesMotion: Bool { true }
@@ -85,20 +96,25 @@ final class SpiritLevel: Level {
 
     override func moved(_ motion: Motion, _ dt: Double) {
         // Some three degrees, which bring the bubble to the edge of its ring. Beyond, it goes away faster, as far as its glass lets it
-        let flat = 0.05, edge = 8.0, lean = hypot(motion.up.x, motion.up.y), room = Double(SpiritLevel.glass - SpiritLevel.bubble - 3)
-        let far = lean > 0 ? min(room, lean < flat ? lean / flat * edge : edge + (lean - flat) * 600) / lean : 0
+        let flat = 0.05, edge = 8.0, room = Double(SpiritLevel.glass - SpiritLevel.bubble - 3), aim = aim
+        // In the hard version, where the ring is never flat, all its glass goes by the same scale
+        func place(_ x: Double, _ y: Double) -> CGPoint {
+            let lean = hypot(x, y), far = lean > 0 ? min(room, isHard ? lean * 400 : lean < flat ? lean / flat * edge : edge + (lean - flat) * 600) / lean : 0
+            return CGPoint(x: x * far, y: -y * far)
+        }
+        if isHard { ring.center = place(aim.x, aim.y) }
         let wasFlat = isFlat
-        isFlat = motion.up.z > 0 && lean < flat
+        isFlat = motion.up.z > 0 && hypot(motion.up.x - aim.x, motion.up.y - aim.y) < flat
         if isFlat && !wasFlat { (ripple, rippled) = (0, .zero) }
         // A bubble goes up
-        let to = CGPoint(x: motion.up.x * far, y: -motion.up.y * far)
+        let to = place(motion.up.x, motion.up.y)
         speed = CGPoint(x: speed.x.towards((to.x - spot.x) / CGFloat(max(dt, 0.005)), 12, CGFloat(dt)), y: speed.y.towards((to.y - spot.y) / CGFloat(max(dt, 0.005)), 12, CGFloat(dt)))
         spot = to
         for (vial, lean) in zip(vials, [motion.up.x, -motion.up.y]) { vial.center.x = (CGFloat(lean) * SpiritLevel.glass / 0.18).clamped(-26, 26) }
     }
 
     override func tick(_ dt: Double) {
-        filled += dt * (isFlat ? 40 : -100)
+        filled += dt * (isFlat ? hard(40, 20) : hard(-100, -25))
         live(CGFloat(dt))
         // Won: a last wave, wider than the others
         if isWon { (ripple, rippled, calm) = (0, .zero, 2) }

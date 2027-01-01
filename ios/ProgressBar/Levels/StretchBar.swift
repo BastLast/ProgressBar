@@ -2,6 +2,8 @@ import UIKit
 
 /// The bar is the bellows of an accordion, closed: two fingers that move apart open it from one end of its rail to
 /// the other. Left alone it breathes a little, and a note comes out.
+///
+/// HARDCORE: it is to be played: open, shut, open, shut, open, without lifting a finger.
 final class StretchBar: Level {
     private let stage = UIView(), body = UIView(), basses = UIView(), keyboard = UIView()
     private let lit = Shape(), dark = Shape(), edging = Shape()
@@ -9,6 +11,13 @@ final class StretchBar: Level {
     private var clock = 0.0, silent = 1.0, sung = 0
     /// How far it is open, from 0 to 1, and how fast that changes; how far a single finger drags it.
     private var open: CGFloat = 0, speed: CGFloat = 0, dragged: CGFloat = 0, from: CGFloat?
+
+    /// How many of the moves of the tune are done, in the hard version, out of five; and how far the fingers want it open.
+    private(set) var played = 0
+    private var wanted = 0.0
+    private static let tune = 5
+    private var moves: [Shape] = []
+    override var fuse: Double { 25 }
 
     private static let closed: CGFloat = 44, long: CGFloat = 78, high: CGFloat = 74, folds = 9, breath = 2.6
     /// From its middle to where the bellows end.
@@ -49,6 +58,7 @@ final class StretchBar: Level {
         keyboard.piece(fill: paint.ground) { path in
             for joint in joints where joint.key != 3 { path.box(36, joint.y - 5.5, 57, joint.y + 5.5) }
         }
+        if isHard { writeTune() }
         lay()
         addGestureRecognizer(UIPinchGestureRecognizer(target: self, action: #selector(stretch)))
     }
@@ -57,8 +67,43 @@ final class StretchBar: Level {
         from = nil
         switch pinch.state {
         // How much further apart the fingers end up: from a thumb's width to most of the screen
-        case .began, .changed: if question == nil { filled = Double(pinch.scale - 1) / 1.5 * 100 }
-        default: filled = 0
+        case .began, .changed: if question == nil { stretched(Double(pinch.scale - 1) / 1.5 * 100) }
+        default: released()
+        }
+    }
+
+    /// In hundredths of its rail.
+    func stretched(_ far: Double) {
+        wanted = far.clamped(0, 100)
+        guard isHard else { filled = far; return }
+        if played < StretchBar.tune, played % 2 == 0 ? wanted >= 95 : wanted <= 35 {
+            played += 1
+            tap(.medium)
+            filled = Double(played * 100 / StretchBar.tune)
+        }
+    }
+
+    func released() {
+        wanted = 0
+        if isHard && played > 0 { fall() } else { filled = 0 }
+    }
+
+    /// What is to be played, over the bellows: out, in, and so on, each lit once it is done.
+    private func writeTune() {
+        for move in 0..<StretchBar.tune {
+            let group = stage.group((CGFloat(move) - 2) * 62, -120), isOut = move % 2 == 0
+            moves.append(group.piece(stroke: paint.ink, width: 5) { path in
+                for side in [-1, 1] as [CGFloat] { path.chain([(side * (isOut ? 6 : 20), -8), (side * (isOut ? 20 : 6), 0), (side * (isOut ? 6 : 20), 8)]) }
+            })
+            moves[move].shape.fillColor = nil
+        }
+    }
+
+    private func showTune() {
+        for (index, move) in moves.enumerated() {
+            move.shape.strokeColor = (index < played ? paint.fill : index == played ? paint.ink : paint.ink.over(paint.ground, 0.35)).cgColor
+            let beat = index == played ? 1 + CGFloat(abs(sin(clock * 4))) * 0.25 : 1
+            move.transform = .init(scaleX: beat, y: beat)
         }
     }
 
@@ -72,8 +117,9 @@ final class StretchBar: Level {
 
     private func live(_ dt: Double) {
         clock += dt
-        let breath = filled == 0 ? 0.035 * (1 - cos(clock * 2 * .pi / StretchBar.breath)) : 0, step = CGFloat(min(dt, 0.03))
-        speed += ((CGFloat(max(filled / 100, breath)) - open) * 260 - speed * 22) * step
+        showTune()
+        let breath = wanted == 0 ? 0.035 * (1 - cos(clock * 2 * .pi / StretchBar.breath)) : 0, step = CGFloat(min(dt, 0.03))
+        speed += ((CGFloat(max(wanted / 100, breath)) - open) * 260 - speed * 22) * step
         open += speed * step
         if from == nil { dragged = dragged.towards(0, 9, dt) }
         silent -= dt
@@ -90,7 +136,7 @@ final class StretchBar: Level {
     }
 
     private func sing() {
-        silent = filled == 0 ? StretchBar.breath * 0.7 : 0.09
+        silent = wanted == 0 ? StretchBar.breath * 0.7 : 0.09
         sung += 1
         let note = UIView(), x = max(84, half * (0.35 + 0.6 * abs(CGFloat(sin(clock * 37)))))
         stage.insertSubview(note, belowSubview: body)

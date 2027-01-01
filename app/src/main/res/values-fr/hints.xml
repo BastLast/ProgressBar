@@ -107,8 +107,8 @@
         <item>Redites-le-leur, dans le même ordre.</item>
     </string-array>
     <string-array name="hints_27">
-        <item>Tout le monde voit votre carte. Personne ne voit les leurs.</item>
-        <item>Votre carte, c\'est celle que vous avez en main. Jouez-la comme ils jouent les leurs.</item>
+        <item>Il voit votre carte. Vous ne voyez pas la sienne.</item>
+        <item>Votre carte, c\'est celle que vous avez en main. Jouez-la comme il joue la sienne.</item>
     </string-array>
     <string-array name="hints_28">
         <item>Cette bulle ne reste pas dans son cercle.</item>
@@ -247,7 +247,7 @@
         <item>Répondez comme autrefois, sans haut-parleur.</item>
     </string-array>
     <string-array name="hints_62">
-        <item>Le bouton est dans l\'eau. Vraiment ?</item>
+        <item>Il est dans l\'eau. Vraiment ?</item>
         <item>Ce n\'est que son reflet. Où serait le vrai ?</item>
     </string-array>
     <string-array name="hints_63">

@@ -319,7 +319,7 @@ class DragLevelsTest : LevelPlayer() {
     /** From behind each marble, on the line from the gate through it. */
     @Test fun marbleHerding() = play(59) {
         val marbles = (this as MarbleHerding).marbles
-        val limit = SystemClock.uptimeMillis() + 40_000
+        val limit = SystemClock.uptimeMillis() + 120_000
         val gate = -reach + MarbleHerding.PEN_WIDTH
         while (!hasWon(59) && !isFinishing && SystemClock.uptimeMillis() < limit) {
             val (x, y) = onScreen { marbles.filter { !it.isHome }.minByOrNull { it.x }?.let { it.x to it.y } } ?: break

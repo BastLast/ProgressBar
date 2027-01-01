@@ -107,8 +107,8 @@
         <item>按同样的顺序，把话说回给它们。</item>
     </string-array>
     <string-array name="hints_27">
-        <item>大家都能看到你的牌，却没人能看到他们的。</item>
-        <item>你的牌，就是你手里拿着的那张。像他们那样出牌吧。</item>
+        <item>它能看到你的牌，你却看不到它的。</item>
+        <item>你的牌，就是你手里拿着的那张。像它那样出牌吧。</item>
     </string-array>
     <string-array name="hints_28">
         <item>这个气泡就是不肯待在圈里。</item>
@@ -247,8 +247,8 @@
         <item>像从前那样接电话，别开免提。</item>
     </string-array>
     <string-array name="hints_62">
-        <item>按钮在水里。真的吗？</item>
-        <item>那只是倒影。真的会在哪儿呢？</item>
+        <item>它在水里。真的吗？</item>
+        <item>那只是倒影。真正的它会在哪里？</item>
     </string-array>
     <string-array name="hints_63">
         <item>看看角落。</item>
