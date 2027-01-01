@@ -714,7 +714,7 @@ class Level: Screen {
 
     /// Since a touch or a movement, since a touch, and what is not saved yet.
     private var still = 0.0, calm = 0.0, unsaved = 0.0
-    private var faceDown = false
+    private(set) var faceDown = false
 
     /// Counts the time spent searching, a phone forgotten on a table apart, and asks who is stuck.
     private func watchSearch(_ dt: Double) -> Bool {

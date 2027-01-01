@@ -8,6 +8,8 @@
 "code_wrong" = "Deze code doet niets";
 "crownicles" = "Crownicles, een middeleeuws avonturenspel";
 "crownicles_url" = "https://crownicles.com/en/";
+"discord" = "Discord";
+"discord_url" = "https://discord.gg/UTjWH8NRvH";
 "frame" = "Een kader om te vullen";
 "game_center_no" = "Nee, bedankt";
 "game_center_offer" = "Eerste prestatie!\nDie van jou bewaren in Game Center?\nAnders verlaat niets je apparaat.";
@@ -69,8 +71,8 @@
 "hint_25_2" = "De telefoon zelf, plat neergelegd, met de pijl mee.";
 "hint_26_1" = "De vierkantjes vertellen je iets.";
 "hint_26_2" = "Zeg het ze na, in dezelfde volgorde.";
-"hint_27_1" = "Een stempel staat in spiegelbeeld. Je scherm ook.";
-"hint_27_2" = "Stempelen doe je met het gezicht naar beneden. Een tafel is niet nodig.";
+"hint_27_1" = "Iedereen ziet jouw kaart. Die van hen ziet niemand.";
+"hint_27_2" = "Jouw kaart is die in je hand. Speel hem zoals zij die van hen spelen.";
 "hint_28_1" = "Deze luchtbel blijft maar niet in zijn cirkel.";
 "hint_28_2" = "Een tafel zou hier heel goed in zijn.";
 "hint_29_1" = "Hij heeft slaap. Maar je blijft naar hem kijken…";
@@ -263,7 +265,7 @@
 "scene22" = "Een dichte accordeon midden op een rail zo lang als een balk; de balg ademt een beetje";
 "scene23" = "Een kompas op een kaart met de balk als schaal; een grote letter op de wijzerplaat en een streepje boven aan de kast";
 "scene25" = "Een plaat die draait, met een pijl op het etiket; de arm van de platenspeler is de balk";
-"scene27" = "Het getal staat in spiegelbeeld. Eronder helt een stempel mee met de telefoon; ernaast de afdruk: het getal goed om en een volle balk";
+"scene27" = "Een kaartspel om koekjes. Een vos, een gans en een uil houden hun kaarten gedekt en buigen zich grinnikend over die van jou, die open ligt. Hij draait om met de telefoon";
 "scene28" = "Een waterpas van boven gezien; midden in het ronde glas een ring, en een luchtbel die eromheen zwerft";
 "scene29" = "Iemand in bed met een slaapmuts, de balk als dekbed, houdt één oog open; ernaast brandt een lamp";
 "scene31" = "Een kopieerapparaat onder de balk: op het glas ligt een stuk balk, en er komt een leeg vel uit";
@@ -275,7 +277,7 @@
 "scene38" = "Een gesloten deur; iemand klopt drie keer";
 "scene39" = "Een rolmaat in zijn behuizing, met een knop erop";
 "scene40" = "Twee balken onder elkaar, elk met een eigen knop; de onderste is grijs";
-"scene41" = "De balk vult zichzelf, maar lekt door een gat";
+"scene41" = "De balk is een buis die zichzelf vult en barst als het water een zwakke plek bereikt; op de plas eronder drijft een eend";
 "scene42" = "Streepjes in plaats van de balk, en een scherm met een pijl die van de bovenrand komt";
 "scene43" = "Een dikke balk die niet verder vult, en een schaar";
 "scene44" = "Het getal staat op het linkereind van de balk, die als een wip overhelt";
@@ -286,7 +288,7 @@
 "scene49" = "Een hangslot, en een veld om een wachtwoord in te typen";
 "scene50" = "Een zandloper met al het zand onderin";
 "scene51" = "Geen balk, alleen twee stippen waar hij zou moeten beginnen en eindigen; de eerste klopt";
-"scene53" = "Het regent, en een open paraplu bedekt de balk";
+"scene53" = "Het regent; iemand klein en nors houdt de balk droog onder een grote paraplu, en de wind tilt de randen op";
 "scene54" = "Een rollende knikker, en een kloppende ring rond een gat aan de rand van het scherm";
 "scene55" = "Het level is van veel te dichtbij te zien: de onderkant van de cijfers en een stuk van de balk, enorm groot";
 "scene56" = "Een koekenpan met negen maïskorrels";

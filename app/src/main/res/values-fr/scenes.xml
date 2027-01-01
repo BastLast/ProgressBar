@@ -4,7 +4,7 @@
     <string name="scene7">Un ascenseur suspendu à la barre, 100 écrit au-dessus de ses portes ; sur le palier, un hippopotame, une girafe et un pingouin, chacun avec son poids écrit dessus</string>
     <string name="scene21">Un train à l\'arrêt sur un rail qui est la barre ; à une fenêtre, quelqu\'un fait signe de la main, puis attend</string>
     <string name="scene22">Un accordéon fermé, au milieu d\'un rail long comme une barre ; son soufflet respire un peu</string>
-    <string name="scene27">Le nombre est en miroir. Dessous, un tampon encreur penche avec le téléphone ; à côté, son empreinte : le nombre à l\'endroit et une barre pleine</string>
+    <string name="scene27">Une partie de cartes dont l\'enjeu est des biscuits. Un renard, une oie et un hibou gardent leurs cartes face cachée et se penchent sur la vôtre, face visible, en ricanant. Elle se retourne avec le téléphone</string>
     <string name="scene29">Quelqu\'un au lit, en bonnet de nuit, avec la barre pour couette, garde un œil ouvert ; une lampe est allumée à côté</string>
     <string name="scene28">Un niveau à bulle vu de dessus ; au milieu de son verre rond, un cercle, et une bulle qui se promène autour</string>
     <string name="scene30">Un avion attend au début d\'une piste qui est la barre ; des ondes partent du téléphone</string>
@@ -18,7 +18,7 @@
     <string name="scene38">Une porte fermée ; on y frappe trois coups</string>
     <string name="scene39">Un mètre ruban dans son boîtier, avec un bouton dessus</string>
     <string name="scene40">Deux barres l\'une sous l\'autre, chacune avec son bouton ; celle du bas est grise</string>
-    <string name="scene41">La barre se remplit toute seule, mais fuit par un trou</string>
+    <string name="scene41">La barre est un tuyau qui se remplit tout seul, et éclate quand l\'eau arrive à un point faible ; un canard flotte sur la flaque en dessous</string>
     <string name="scene42">Des pointillés à la place de la barre, et un écran avec une flèche qui descend de son bord haut</string>
     <string name="scene43">Une barre épaisse qui ne se remplit plus, et une paire de ciseaux</string>
     <string name="scene44">Le nombre est posé au bout gauche de la barre, qui penche comme une bascule</string>
@@ -29,7 +29,7 @@
     <string name="scene49">Un cadenas, et un champ où écrire un mot de passe</string>
     <string name="scene50">Un sablier dont tout le sable est en bas</string>
     <string name="scene51">Pas de barre, seulement deux points là où elle commence et finit ; le premier bat</string>
-    <string name="scene53">Il pleut, et un parapluie ouvert couvre la barre</string>
+    <string name="scene53">Il pleut ; un petit personnage grognon garde la barre au sec sous un grand parapluie, dont le vent soulève les bords</string>
     <string name="scene54">Une bille qui roule, et un anneau qui bat autour d\'un trou au bord de l\'écran</string>
     <string name="scene55">Le niveau est vu de beaucoup trop près : le bas des chiffres et un bout de la barre, énormes</string>
     <string name="scene56">Une poêle avec neuf grains de maïs</string>

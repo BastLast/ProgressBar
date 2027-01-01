@@ -8,6 +8,8 @@
 "code_wrong" = "Ce code ne donne rien";
 "crownicles" = "Crownicles, un jeu d'aventure médiéval";
 "crownicles_url" = "https://crownicles.com/";
+"discord" = "Discord";
+"discord_url" = "https://discord.gg/UTjWH8NRvH";
 "frame" = "Un cadre à remplir";
 "game_center_no" = "Non merci";
 "game_center_offer" = "Premier succès !\nGarder les vôtres sur Game Center ?\nSinon, rien ne quitte votre appareil.";
@@ -69,8 +71,8 @@
 "hint_25_2" = "Le téléphone lui-même, à plat, dans le sens de la flèche.";
 "hint_26_1" = "Les carrés vous disent quelque chose.";
 "hint_26_2" = "Redites-le-leur, dans le même ordre.";
-"hint_27_1" = "Un tampon est écrit à l'envers. Votre écran aussi.";
-"hint_27_2" = "Un tampon s'utilise face contre le papier. Pas besoin de table.";
+"hint_27_1" = "Tout le monde voit votre carte. Personne ne voit les leurs.";
+"hint_27_2" = "Votre carte, c'est celle que vous avez en main. Jouez-la comme ils jouent les leurs.";
 "hint_28_1" = "Cette bulle ne reste pas dans son cercle.";
 "hint_28_2" = "Une table ferait ça très bien.";
 "hint_29_1" = "Il a sommeil. Mais vous le regardez…";
@@ -263,7 +265,7 @@
 "scene22" = "Un accordéon fermé, au milieu d'un rail long comme une barre ; son soufflet respire un peu";
 "scene23" = "Une boussole posée sur une carte dont l'échelle est la barre ; une grande lettre sur son cadran, et un repère en haut de son boîtier";
 "scene25" = "Un disque qui tourne, une flèche sur son étiquette ; le bras de la platine est la barre";
-"scene27" = "Le nombre est en miroir. Dessous, un tampon encreur penche avec le téléphone ; à côté, son empreinte : le nombre à l'endroit et une barre pleine";
+"scene27" = "Une partie de cartes dont l'enjeu est des biscuits. Un renard, une oie et un hibou gardent leurs cartes face cachée et se penchent sur la vôtre, face visible, en ricanant. Elle se retourne avec le téléphone";
 "scene28" = "Un niveau à bulle vu de dessus ; au milieu de son verre rond, un cercle, et une bulle qui se promène autour";
 "scene29" = "Quelqu'un au lit, en bonnet de nuit, avec la barre pour couette, garde un œil ouvert ; une lampe est allumée à côté";
 "scene31" = "Une photocopieuse sous la barre : un morceau de barre est posé sur sa vitre, et une feuille vide en sort";
@@ -275,7 +277,7 @@
 "scene38" = "Une porte fermée ; on y frappe trois coups";
 "scene39" = "Un mètre ruban dans son boîtier, avec un bouton dessus";
 "scene40" = "Deux barres l'une sous l'autre, chacune avec son bouton ; celle du bas est grise";
-"scene41" = "La barre se remplit toute seule, mais fuit par un trou";
+"scene41" = "La barre est un tuyau qui se remplit tout seul, et éclate quand l'eau arrive à un point faible ; un canard flotte sur la flaque en dessous";
 "scene42" = "Des pointillés à la place de la barre, et un écran avec une flèche qui descend de son bord haut";
 "scene43" = "Une barre épaisse qui ne se remplit plus, et une paire de ciseaux";
 "scene44" = "Le nombre est posé au bout gauche de la barre, qui penche comme une bascule";
@@ -286,7 +288,7 @@
 "scene49" = "Un cadenas, et un champ où écrire un mot de passe";
 "scene50" = "Un sablier dont tout le sable est en bas";
 "scene51" = "Pas de barre, seulement deux points là où elle commence et finit ; le premier bat";
-"scene53" = "Il pleut, et un parapluie ouvert couvre la barre";
+"scene53" = "Il pleut ; un petit personnage grognon garde la barre au sec sous un grand parapluie, dont le vent soulève les bords";
 "scene54" = "Une bille qui roule, et un anneau qui bat autour d'un trou au bord de l'écran";
 "scene55" = "Le niveau est vu de beaucoup trop près : le bas des chiffres et un bout de la barre, énormes";
 "scene56" = "Une poêle avec neuf grains de maïs";

@@ -8,6 +8,8 @@
 "code_wrong" = "Ten kod nic nie daje";
 "crownicles" = "Crownicles, średniowieczna gra przygodowa";
 "crownicles_url" = "https://crownicles.com/en/";
+"discord" = "Discord";
+"discord_url" = "https://discord.gg/UTjWH8NRvH";
 "frame" = "Ramka do wypełnienia";
 "game_center_no" = "Nie, dziękuję";
 "game_center_offer" = "Pierwsze osiągnięcie!\nZapisywać Twoje w Game Center?\nJeśli nie, nic nie opuści Twojego urządzenia.";
@@ -69,8 +71,8 @@
 "hint_25_2" = "Sam telefon, na płasko, w tę samą stronę co strzałka.";
 "hint_26_1" = "Kwadraty coś ci mówią.";
 "hint_26_2" = "Powtórz im to, w tej samej kolejności.";
-"hint_27_1" = "Napis na pieczątce jest odwrócony. Na tym ekranie też.";
-"hint_27_2" = "Pieczątkę przybija się napisem w dół. Stół nie jest potrzebny.";
+"hint_27_1" = "Wszyscy widzą twoją kartę. Ich kart nie widzi nikt.";
+"hint_27_2" = "Twoja karta to ta, którą masz w ręce. Zagraj nią tak, jak oni grają swoimi.";
 "hint_28_1" = "Ten bąbelek nie chce siedzieć w swoim kółku.";
 "hint_28_2" = "Stół byłby w tym świetny.";
 "hint_29_1" = "Chce mu się spać. Ale ciągle na niego patrzysz…";
@@ -263,7 +265,7 @@
 "scene22" = "Zamknięty akordeon pośrodku szyny długiej jak pasek; jego miech lekko oddycha";
 "scene23" = "Kompas na mapie, której podziałką jest pasek; duża litera na tarczy i znak u góry obudowy";
 "scene25" = "Obracająca się płyta ze strzałką na etykiecie; ramię gramofonu jest paskiem";
-"scene27" = "Liczba jest w lustrzanym odbiciu. Poniżej pieczątka przechyla się razem z telefonem; obok jej odcisk: liczba zapisana normalnie i pełny pasek";
+"scene27" = "Gra w karty o ciastka. Lis, gęś i sowa trzymają swoje karty zakryte i pochylają się nad twoją, odkrytą, chichocząc. Odwraca się razem z telefonem";
 "scene28" = "Poziomica widziana z góry; na środku okrągłego szkła pierścień i bąbelek, który krąży wokół niego";
 "scene29" = "Ktoś w łóżku, w szlafmycy i z paskiem zamiast kołdry, ma otwarte jedno oko; obok świeci się lampa";
 "scene31" = "Kserokopiarka pod paskiem: na szybie leży kawałek paska, a z maszyny wychodzi pusta kartka";
@@ -275,7 +277,7 @@
 "scene38" = "Zamknięte drzwi; ktoś puka trzy razy";
 "scene39" = "Miarka zwijana w obudowie, z przyciskiem na górze";
 "scene40" = "Dwa paski, jeden pod drugim, każdy ze swoim przyciskiem; dolny jest szary";
-"scene41" = "Pasek napełnia się sam, ale przecieka przez dziurę";
+"scene41" = "Pasek to rura, która napełnia się sama i pęka, gdy woda dojdzie do słabego miejsca; na kałuży poniżej pływa kaczka";
 "scene42" = "Kreski zamiast paska i ekran ze strzałką schodzącą z górnej krawędzi";
 "scene43" = "Gruby pasek, który przestał się napełniać, i nożyczki";
 "scene44" = "Liczba stoi na lewym końcu paska, który przechyla się jak huśtawka";
@@ -286,7 +288,7 @@
 "scene49" = "Kłódka i pole do wpisania hasła";
 "scene50" = "Klepsydra z całym piaskiem na dole";
 "scene51" = "Nie ma paska, tylko dwie kropki tam, gdzie powinien się zaczynać i kończyć; pierwsza pulsuje";
-"scene53" = "Pada deszcz, a otwarty parasol zasłania pasek";
+"scene53" = "Pada; ktoś mały i nadąsany osłania pasek dużym parasolem, a wiatr unosi jego brzegi";
 "scene54" = "Tocząca się kulka i pulsujący pierścień wokół dziury przy krawędzi ekranu";
 "scene55" = "Poziom widać ze zbyt bliska: dół cyfr i kawałek paska, ogromne";
 "scene56" = "Patelnia z dziewięcioma ziarnami kukurydzy";

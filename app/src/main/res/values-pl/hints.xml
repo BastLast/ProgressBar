@@ -107,8 +107,8 @@
         <item>Powtórz im to, w tej samej kolejności.</item>
     </string-array>
     <string-array name="hints_27">
-        <item>Napis na pieczątce jest odwrócony. Na tym ekranie też.</item>
-        <item>Pieczątkę przybija się napisem w dół. Stół nie jest potrzebny.</item>
+        <item>Wszyscy widzą twoją kartę. Ich kart nie widzi nikt.</item>
+        <item>Twoja karta to ta, którą masz w ręce. Zagraj nią tak, jak oni grają swoimi.</item>
     </string-array>
     <string-array name="hints_28">
         <item>Ten bąbelek nie chce siedzieć w swoim kółku.</item>

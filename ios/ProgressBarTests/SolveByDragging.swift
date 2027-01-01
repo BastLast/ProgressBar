@@ -34,7 +34,14 @@ extension SolveTests {
         case 37: drag([middle("piece"), at(W / 2 + 12, l.barY - 8)]); wait(0.6)
         case 39: press("brake"); pullTape(); wait(0.6)
         case 44: drag([middle("weight"), at(W - 90, 100)], in: 0.8); wait(4)
-        case 53: let p = middle("umbrella"); drag([p, at(p.x, p.y - 90)]); wait(6)
+        case 53:
+            let p = at(W / 2, l.barY + 40)
+            // A flick stretches it, and no more
+            drag([p, at(p.x, p.y - 60)]); wait(0.5); XCTAssertFalse((l as! Umbrella).isBowl); XCTAssertEqual(l.filled, 0)
+            drag([p, at(p.x, p.y - 150)], in: 0.5); XCTAssertTrue((l as! Umbrella).isBowl)
+            // It takes the time the rain does
+            wait(3); XCTAssertFalse(isWon)
+            wait(8)
         case 58:
             let level = l as! WrongClock
             level.now = { Date(timeIntervalSince1970: 1_800_000_000) }
@@ -141,7 +148,13 @@ extension SolveTests {
     var draggingMistakes: [Int: () -> Void] {
         [
             39: { for _ in 0..<4 { self.pullTape(); self.wait(1) } },
-            53: { let p = self.middle("umbrella"); self.drag([p, self.at(p.x + 150, p.y)]); self.wait(10) },
+            // Pulled aside, held there, and again
+            53: {
+                let p = self.at(self.level.W / 2, self.level.barY)
+                self.wait(3); XCTAssertEqual(self.level.filled, 0, "it is dry under there")
+                for side in [150, -150] as [CGFloat] { self.level.down(p); self.level.move(self.at(p.x + side, p.y)); self.wait(3); self.level.up(p); self.wait(1) }
+                XCTAssertLessThan(self.level.filled, 25, "a few drops")
+            },
             // Running after them, from the side of the pen
             59: {
                 let level = self.level as! MarbleHerding

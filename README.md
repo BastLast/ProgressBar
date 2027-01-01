@@ -90,7 +90,7 @@ Every push runs all of it on GitHub ([CI](.github/workflows/ci.yml)): the tests 
 | `v2.5.0` | Android to Google Play, for everyone; the iPhone build to TestFlight as well, if it is new |
 | `ios-v2.5.0-26` | This iPhone build alone, to TestFlight; the App Store is then up to App Store Connect |
 
-A tag that is not the version in the code, or not on `master`, is refused. Started by hand, the workflow builds, signs and asks both stores whether they would let it in, without sending.
+A tag that is not the version in the code, or not on `master`, is refused, and the keys of the stores open to these tags only. Started by hand on one of them, the workflow builds, signs and asks both stores whether they would let it in, without sending.
 
 The keys are secrets of the two environments of the repository, `google-play` and `app-store`, set by `scripts/set-release-secrets.sh`. They never go into the repository.
 

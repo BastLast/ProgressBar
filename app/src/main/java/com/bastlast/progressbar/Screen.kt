@@ -166,9 +166,13 @@ abstract class Screen(@LayoutRes private val layout: Int) : AppCompatActivity() 
     }
 
     /** The card of the menu and of the end screen. */
-    fun openCrownicles(view: View) {
+    fun openCrownicles(view: View) = browse(R.string.crownicles_url)
+
+    fun openDiscord(view: View) = browse(R.string.discord_url)
+
+    private fun browse(@StringRes address: Int) {
         try {
-            startActivity(Intent(Intent.ACTION_VIEW, getString(R.string.crownicles_url).toUri()))
+            startActivity(Intent(Intent.ACTION_VIEW, getString(address).toUri()))
         } catch (_: ActivityNotFoundException) {
             // A phone without any browser: there is nowhere to go
         }
