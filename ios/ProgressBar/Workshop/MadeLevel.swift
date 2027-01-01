@@ -114,6 +114,7 @@ final class MadeLevel: Screen {
     let recipe: Recipe
     let machine: Machine
     private let onEnd: (Bool) -> Void
+    private let colourWon: UIColor?
     private var views: [ThingView] = []
     private var isOver = false, wonFor = 0.0, waited = 0.0
     private var ear = KnockEar()
@@ -127,7 +128,8 @@ final class MadeLevel: Screen {
     private var fingers: [UITouch: (thing: Int?, from: CGPoint, grip: CGPoint)] = [:]
 
     /// `onEnd` is told whether it was won.
-    init(_ game: Game, _ recipe: Recipe, onEnd: @escaping (Bool) -> Void) {
+    init(_ game: Game, _ recipe: Recipe, from colour: UIColor? = nil, onEnd: @escaping (Bool) -> Void) {
+        colourWon = colour
         self.recipe = recipe
         self.onEnd = onEnd
         machine = Machine(recipe, canvas: Screen.canvas(for: game.size))
@@ -173,6 +175,7 @@ final class MadeLevel: Screen {
                 if self.machine.world.held.contains(id) { self.release(id) } else { self.press(id); if !holds { self.release(id) } }
             }
         }
+        if let colourWon { reveal(from: colourWon, at: views.first { $0.thing.kind == .bar }?.center.y) }
         let back = add(BackSign(self), 28, 32)
         back.layer.zPosition = 70
         back.onPress = { [unowned self] in self.onEnd(self.isOver) }
@@ -224,7 +227,7 @@ final class MadeLevel: Screen {
             let before = wonFor
             wonFor += dt
             if before < 0.26 && wonFor >= 0.26 { overflow() }
-            if before < 0.7 && wonFor >= 0.7 { onEnd(true) }
+            if before < 0.58 && wonFor >= 0.58 { onEnd(true) }
             return
         }
         guard question == nil else { return }
@@ -306,6 +309,9 @@ final class MadeLevel: Screen {
         dismissQuestion()
         Sounds.shared.play(.win)
         buzz(.heavy)
+        // As the game does: the bar swells, or all there is when there is none
+        let bars = views.filter { $0.thing.kind == .bar && !$0.isHidden }
+        for view in bars.isEmpty ? views.filter({ !$0.isHidden }) : bars { view.beat(1.12, 0.26) }
     }
 
     /// The colour of the level covers the screen, from its bar if it has one.

@@ -61,7 +61,15 @@ final class Workshop: Screen {
             }, on: scroll)
         }
         scroll.contentSize = CGSize(width: W, height: grid.y)
+        guard let won = Workshop.justWon, let tile = scroll.subviews.compactMap({ $0 as? LevelTile }).first(where: { $0.id == won }) else { return }
+        Workshop.justWon = nil
+        // Wherever it is in the list, it is seen getting its tick
+        scroll.scrollRectToVisible(tile.frame.insetBy(dx: 0, dy: -20), animated: false)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.34) { tile.cheer() }
     }
+
+    /// The level that was won just before this screen came back.
+    private static var justWon: UUID?
 
     private func askCode() {
         let field = CodeField(paint)
@@ -143,15 +151,19 @@ final class Workshop: Screen {
         ])
     }
 
-    private static func start(_ item: Shelf.Item, _ game: Game, _ shelf: Shelf, _ back: @escaping () -> Void) {
+    private static func start(_ item: Shelf.Item, _ game: Game, _ shelf: Shelf, from colour: UIColor? = nil, _ back: @escaping () -> Void) {
         guard let recipe = item.next else { return }
-        game.show(MadeLevel(game, recipe) { isWon in
+        let own = Look.colour.paint(recipe.colour).fill
+        game.show(MadeLevel(game, recipe, from: colour) { isWon in
             guard isWon else { back(); return }
             var item = item
             let isOver = item.win()
             shelf.save(item)
-            guard isOver else { start(item, game, shelf, back); return }
+            // The colour goes on into the next one, as from a level of the game to the next
+            guard isOver else { start(item, game, shelf, from: own, back); return }
+            justWon = item.id
             back()
+            game.screen?.reveal(from: own)
             guard item.isChain, let screen = game.screen else { return }
             screen.ask(String(format: text("w_chain_won"), item.recipes.count), [screen.key("OK", "ok") { [unowned screen] in screen.dismissQuestion() }])
         })
@@ -214,6 +226,15 @@ final class TileGrid {
 /// A level in small, with whether it is won; or a key as large.
 final class LevelTile: UIButton {
     var onPress: (() -> Void)?
+    private(set) var id: UUID?
+    private var tick: UIView?
+
+    /// Jumps, and its tick with it.
+    func cheer() {
+        hop(12, 0.45)
+        tick?.beat(2.2, 0.45)
+    }
+
 
     private init(_ screen: Screen, _ size: CGSize) {
         super.init(frame: .zero)
@@ -242,10 +263,12 @@ final class LevelTile: UIButton {
 
     convenience init(_ item: Shelf.Item, _ screen: Screen, _ size: CGSize) {
         self.init(item.next, screen, size)
+        id = item.id
         let paint = Look.colour.paint(item.next?.colour ?? 1)
         let sign = symbol(item.isWon ? "checkmark.circle.fill" : "circle", 16, item.isWon ? paint.fill : paint.mid)
         // An empty ring on one's own would look like a box to tick
         sign.isHidden = !item.isWon && !item.isReceived
+        tick = sign
         addSubview(sign)
         sign.at(size.width - 15, 15)
         accessibilityValue = text(item.isWon ? "w_is_won" : "w_not_won")

@@ -181,6 +181,7 @@ final class Editor: Screen {
             let next = back()
             game.show(next)
             guard isWon else { return }
+            next.reveal(from: Look.colour.paint(draft.recipe.colour).fill)
             next.ask(text("w_won"), [next.key("OK", "ok") { [unowned next] in next.dismissQuestion() }]
                 + (Post.shared == nil ? [] : [next.key(text("w_share"), "share") { [unowned next] in next.dismissQuestion(); next.share(draft.item) }]))
         })

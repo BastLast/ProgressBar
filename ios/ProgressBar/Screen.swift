@@ -47,6 +47,22 @@ class Screen: UIView {
 
     /// Called at each frame while the screen is shown.
     func advance(_ dt: Double) {}
+    /// The colour of a level just won, which covers everything, closes into a line and lets this screen be seen.
+    func reveal(from colour: UIColor, at y: CGFloat? = nil) {
+        let curtain = UIView(frame: whole)
+        curtain.backgroundColor = colour
+        curtain.isUserInteractionEnabled = false
+        curtain.layer.zPosition = 95
+        addSubview(curtain)
+        clipsToBounds = false
+        UIView.animate(withDuration: 0.32, delay: 0, options: .curveEaseOut, animations: {
+            curtain.frame = CGRect(x: self.W * 0.07, y: y ?? self.H / 2, width: self.W * 0.86, height: 0)
+        }, completion: { [weak self] _ in
+            curtain.removeFromSuperview()
+            self?.clipsToBounds = true
+        })
+    }
+
     /// Called once in place.
     func opened() {}
     func closed() {}
