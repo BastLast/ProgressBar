@@ -44,7 +44,12 @@ class SleepingCat : Level() {
     internal var y = ON_THE_BAR
         private set
 
-    private var facing = 1f
+    @VisibleForTesting
+    internal var facing = 1f
+        private set
+
+    // Which way it is to face: it always ends its turn, even with nothing left to run after, or it would stay flat.
+    private var side = 1f
 
     /** Seconds before it falls asleep again; how far it is up, from 0 lying to 1 standing. */
     private var awake = 0f
@@ -136,7 +141,7 @@ class SleepingCat : Level() {
             val toY = (target.y + 34).coerceIn(edges.top + 140, edges.bottom - 14) - y
             val distance = hypot(toX, toY)
             if (abs(target.x - x) > 24) {
-                facing = facing.towards(if (target.x > x) 1f else -1f, 14f, seconds)
+                side = if (target.x > x) 1f else -1f
             }
             if (distance > CAUGHT) {
                 speed = min(FASTEST, 110 + distance * 1.6f)
@@ -146,6 +151,7 @@ class SleepingCat : Level() {
                 leap += seconds * 2.2f * abs(toY) / distance
             }
         }
+        facing = facing.towards(side, 14f, seconds)
         if (speed == 0f || leap % 1 > 0.94f) {
             leap = if (leap % 1 > 0.06f && leap % 1 < 0.94f) leap + seconds * 3 else 0f
         }
