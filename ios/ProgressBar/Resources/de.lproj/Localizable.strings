@@ -259,6 +259,8 @@
 "scene101" = "Eine Kugel und ein Loch auf jeder Seite eines Spiegels";
 "scene102" = "Ein Balken hinter einem Zaun, nur zwischen den Brettern zu sehen";
 "scene11" = "Eine ganze Szene, die auf der Seite liegt: eine Rakete auf ihrer Startrampe und ein Turm, der der Balken ist";
+"scene12" = "Ein Knopf zittert im Schnee, unter einem Balken voller Eiszapfen";
+"scene13" = "Ein zu voll gepackter Koffer auf einem Laufband, das der Balken ist; drei Ziffern verschließen ihn";
 "scene14" = "Ein Stecker am Ende eines Kabels sucht eine Steckdose; am anderen Ende hängt ein Akku, und der ist der Balken";
 "scene16" = "Eine Landschaft, deren Horizont der Balken ist: Dahinter geht die Sonne auf, über dem Wasser und einem kleinen Boot";
 "scene17" = "Ein altes Radio, dessen Skala der Balken ist, mit zwei Lautsprechern, einer Kassette und einem Drehknopf; eine Note springt heraus";
@@ -330,6 +332,7 @@
 "scene87" = "Ein voller, ganz dünner Balken, der ab und zu anschwillt";
 "scene88" = "Ein Zähler, der bis zu einer Million geht, und ein Knopf: plus 8. Die 8 neigt sich ab und zu";
 "scene89" = "Ein Tresor; seine Drehscheibe sieht aus wie ein Lenkrad, drei Riegel halten die Tür";
+"scene9" = "Ein Knopf mit zwei Augen und zwei Beinen auf einem von fünf Simsen unter dem Balken; berührt, springt er auf ein anderes";
 "scene90" = "Eine Maus vor ihrem Loch, ein Käse am anderen Ende des Balkens, und dazwischen schläft eine dicke Katze auf dem Rücken";
 "scene91" = "Ein zur Schleife gebundener Schnürsenkel";
 "scene92" = "Jemand mit Hut rollt auf einer Straße einen Teppich aus und geht dann hinter einem Haus weiter, das am Ende eine Tür hat; der Knopf öffnet sie";

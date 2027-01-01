@@ -259,6 +259,8 @@
 "scene101" = "Una bola y un agujero a cada lado de un espejo";
 "scene102" = "Una barra detrás de una valla, visible solo entre las tablas";
 "scene11" = "Toda una escena tumbada de lado: un cohete en su plataforma de lanzamiento y una torre que es la barra";
+"scene12" = "Un botón tiembla en la nieve, bajo una barra llena de carámbanos";
+"scene13" = "Una maleta demasiado llena, sobre una cinta que es la barra; tres cifras la cierran";
 "scene14" = "Una clavija al final de un cable busca un enchufe de pared; el otro extremo del cable sujeta una batería, que es la barra";
 "scene16" = "Un paisaje cuyo horizonte es la barra: el sol sale por detrás, sobre el agua y un barquito";
 "scene17" = "Una radio antigua cuyo dial es la barra, con dos altavoces, un casete y un mando; una nota sale de un salto";
@@ -330,6 +332,7 @@
 "scene87" = "Una barra llena, muy fina, que se hincha de vez en cuando";
 "scene88" = "Un contador que llega hasta un millón, y un botón: más 8. El 8 se inclina de vez en cuando";
 "scene89" = "Una caja fuerte; su dial parece un volante, y tres cerrojos sujetan la puerta";
+"scene9" = "Un botón con dos ojos y dos piernas, en una de las cinco repisas bajo la barra; salta a otra cuando lo tocan";
 "scene90" = "Un ratón delante de su agujero, un queso en la otra punta de la barra y, entre los dos, un gato gordo dormido boca arriba";
 "scene91" = "Un cordón atado con un lazo";
 "scene92" = "Alguien con sombrero desenrolla una alfombra por una calle y sigue por detrás de una casa con una puerta al final; el botón la abre";

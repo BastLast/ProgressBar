@@ -259,6 +259,8 @@
 "scene101" = "Una pallina e un buco su ogni lato di uno specchio";
 "scene102" = "Una barra dietro una staccionata, visibile solo tra le assi";
 "scene11" = "Un'intera scena coricata su un fianco: un razzo sulla rampa di lancio e una torre che è la barra";
+"scene12" = "Un pulsante trema nella neve, sotto una barra piena di ghiaccioli";
+"scene13" = "Una valigia troppo piena, su un nastro che è la barra; tre cifre la chiudono";
 "scene14" = "Una spina all’estremità di un cavo cerca una presa a muro; l’altro capo del cavo regge una batteria, che è la barra";
 "scene16" = "Un paesaggio il cui orizzonte è la barra: il sole sorge lì dietro, sopra l’acqua e una barchetta";
 "scene17" = "Una vecchia radio la cui scala è la barra, con due altoparlanti, una cassetta e una manopola; una nota salta fuori";
@@ -330,6 +332,7 @@
 "scene87" = "Una barra piena, sottilissima, che ogni tanto si gonfia";
 "scene88" = "Un contatore che arriva a un milione, e un pulsante: più 8. L’8 ogni tanto si inclina";
 "scene89" = "Una cassaforte; la manopola sembra un volante, e tre chiavistelli tengono la porta";
+"scene9" = "Un pulsante con due occhi e due gambe, su una delle cinque mensole sotto la barra; salta su un’altra quando lo si tocca";
 "scene90" = "Un topo davanti alla sua tana, un formaggio all'altro capo della barra e, in mezzo, un grosso gatto che dorme sulla schiena";
 "scene91" = "Un laccio annodato a fiocco";
 "scene92" = "Qualcuno con il cappello srotola un tappeto lungo una strada, poi prosegue dietro una casa con una porta in fondo; il pulsante la apre";

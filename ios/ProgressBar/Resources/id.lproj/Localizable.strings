@@ -259,6 +259,8 @@
 "scene101" = "Satu bola dan satu lubang di tiap sisi cermin";
 "scene102" = "Batang di balik pagar, hanya terlihat di sela-sela papan";
 "scene11" = "Seluruh pemandangan rebah ke samping: roket di landasannya, dan menara yang merupakan bilahnya";
+"scene12" = "Sebuah tombol menggigil di salju, di bawah bar yang penuh es gantung";
+"scene13" = "Koper yang terlalu penuh, di atas ban berjalan yaitu bar; tiga angka menguncinya";
 "scene14" = "Steker di ujung kabel mencari stopkontak di dinding; ujung kabel satunya tersambung ke baterai, yaitu bar";
 "scene16" = "Pemandangan dengan bar sebagai cakrawala: matahari terbit dari baliknya, di atas air dan sebuah perahu kecil";
 "scene17" = "Radio tua dengan bar sebagai skalanya, dua pengeras suara, kaset, dan kenop; sebuah not melompat keluar";
@@ -330,6 +332,7 @@
 "scene87" = "Bar penuh, sangat tipis, yang sesekali menggembung";
 "scene88" = "Penghitung yang naik sampai satu juta, dan sebuah tombol: tambah 8. Angka 8 sesekali miring";
 "scene89" = "Brankas; kenopnya mirip setir, dan tiga gerendel menahan pintunya";
+"scene9" = "Tombol bermata dua dan berkaki dua, di salah satu dari lima papan di bawah bar; ia melompat ke papan lain saat disentuh";
 "scene90" = "Tikus di depan lubangnya, keju di ujung lain bar, dan di antaranya seekor kucing gemuk tidur telentang";
 "scene91" = "Tali sepatu yang diikat pita";
 "scene92" = "Seseorang bertopi membentangkan karpet di sepanjang jalan, lalu terus berjalan di belakang rumah yang punya pintu di ujungnya; tombol membukanya";

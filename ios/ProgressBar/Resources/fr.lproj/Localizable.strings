@@ -259,6 +259,8 @@
 "scene101" = "Une bille et un trou de chaque côté d’un miroir";
 "scene102" = "Une barre derrière une palissade, visible seulement entre les planches";
 "scene11" = "Tout un décor couché sur le côté : une fusée sur son pas de tir, et une tour qui est la barre";
+"scene12" = "Un bouton tout tremblant dans la neige, sous une barre couverte de stalactites de glace";
+"scene13" = "Une valise trop pleine, sur un tapis roulant qui est la barre ; trois chiffres la ferment";
 "scene14" = "Une prise au bout d'un câble cherche une prise murale ; l'autre bout du câble tient à une batterie, qui est la barre";
 "scene16" = "Un paysage dont l'horizon est la barre : le soleil se lève derrière elle, au-dessus de l'eau et d'un petit bateau";
 "scene17" = "Un vieux poste de radio dont le cadran est la barre, avec deux haut-parleurs, une cassette et un bouton ; une note en sort d'un bond";
@@ -330,6 +332,7 @@
 "scene87" = "Une barre pleine, toute fine, qui gonfle par moments";
 "scene88" = "Un compteur qui va jusqu'à un million, et un bouton : plus 8. Le 8 penche par moments";
 "scene89" = "Un coffre-fort ; son cadran ressemble à un volant, et trois verrous tiennent la porte";
+"scene9" = "Un bouton avec deux yeux et deux jambes, sur l’un des cinq rebords sous la barre ; il saute sur un autre quand on le touche";
 "scene90" = "Une souris devant son trou, un fromage à l'autre bout de la barre et, entre les deux, un gros chat endormi sur le dos";
 "scene91" = "Un lacet noué";
 "scene92" = "Quelqu'un en chapeau déroule un tapis le long d'une rue, puis continue derrière une maison qui a une porte au bout ; le bouton l'ouvre";

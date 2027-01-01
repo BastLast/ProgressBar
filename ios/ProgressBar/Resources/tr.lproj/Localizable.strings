@@ -259,6 +259,8 @@
 "scene101" = "Aynanın her iki yanında bir top ve bir delik";
 "scene102" = "Çitin arkasında bir çubuk, yalnızca tahtaların arasından görünüyor";
 "scene11" = "Yan yatmış koca bir sahne: fırlatma rampasında bir roket ve çubuktan bir kule";
+"scene12" = "Buz sarkıtlarıyla kaplı bir çubuğun altında, karda titreyen bir düğme";
+"scene13" = "Çubuğun kendisi olan bir bandın üzerinde tıka basa dolu bir bavul; üç rakam onu kilitliyor";
 "scene14" = "Kablonun ucundaki fiş duvarda priz arıyor; kablonun öbür ucunda bir pil var, o da çubuğun kendisi";
 "scene16" = "Ufku çubuk olan bir manzara: güneş onun ardından, suyun ve küçük bir teknenin üzerinde doğuyor";
 "scene17" = "Kadranı çubuk olan eski bir radyo; iki hoparlörü, bir kaseti ve bir düğmesi var, içinden bir nota sıçrıyor";
@@ -330,6 +332,7 @@
 "scene87" = "Ara sıra şişen, dolu ve incecik bir çubuk";
 "scene88" = "Bir milyona kadar giden bir sayaç ve bir düğme: artı 8. 8 ara sıra eğiliyor";
 "scene89" = "Bir kasa; kadranı direksiyona benziyor, kapıyı üç sürgü tutuyor";
+"scene9" = "İki gözü ve iki bacağı olan bir düğme, çubuğun altındaki beş çıkıntıdan birinde; dokununca başka birine atlıyor";
 "scene90" = "Deliğinin önünde bir fare, çubuğun öbür ucunda bir peynir ve aralarında sırtüstü uyuyan şişman bir kedi";
 "scene91" = "Fiyonk yapılmış bir bağcık";
 "scene92" = "Şapkalı biri sokak boyunca bir halı açıyor, sonra ucunda kapı olan bir evin arkasından devam ediyor; düğme kapıyı açıyor";
