@@ -28,6 +28,9 @@ abstract class Screen(@LayoutRes private val layout: Int) : AppCompatActivity() 
     protected lateinit var look: Look
         private set
 
+    /** The look this screen has to be painted with: that of the player, but where the colours matter to what it shows. */
+    protected open fun lookNow(): Look = Look.of(this)
+
     /** The level whose colour this screen wears; 0 is the menu. */
     protected open val palette = 0
 
@@ -35,7 +38,7 @@ abstract class Screen(@LayoutRes private val layout: Int) : AppCompatActivity() 
     internal val visit = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {}
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        look = Look.of(this)
+        look = lookNow()
         look.dress(theme, palette)
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
@@ -101,7 +104,7 @@ abstract class Screen(@LayoutRes private val layout: Int) : AppCompatActivity() 
     override fun onResume() {
         super.onResume()
         isLeft = false
-        if (look != Look.of(this)) {
+        if (look != lookNow()) {
             recreate()
         }
         TheShop.show(this)

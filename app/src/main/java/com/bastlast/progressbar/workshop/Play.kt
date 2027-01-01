@@ -120,6 +120,7 @@ class Play(val recipe: Recipe, val width: Double, val height: Double, random: Ra
 
     /** One more instant; tells what is to be heard and felt. */
     fun advance(dt: Double): List<Machine.Effect> {
+        sung = null
         if (isOver || isAsking) return emptyList()
         world.still += dt
         val bars = recipe.things.filter { it.kind == Thing.Kind.BAR }

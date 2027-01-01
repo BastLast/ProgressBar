@@ -22,6 +22,19 @@
     <string name="achievement_rematch" translatable="false">CgkI14yi64wTEAIQDA</string>
     <string name="achievement_practice_makes_perfect" translatable="false">CgkI14yi64wTEAIQBw</string>
     <string name="achievement_just_for_fun" translatable="false">CgkI14yi64wTEAIQDQ</string>
+    <!-- Those of the workshop, still to be created in the console: nothing is sent of them until then -->
+    <string name="achievement_home_made" translatable="false" />
+    <string name="achievement_foreman" translatable="false" />
+    <string name="achievement_not_a_bar_in_sight" translatable="false" />
+    <string name="achievement_mad_scientist" translatable="false" />
+    <string name="achievement_own_trap" translatable="false" />
+    <string name="achievement_chain_reaction" translatable="false" />
+    <string name="achievement_your_turn" translatable="false" />
+    <string name="achievement_one_after_another" translatable="false" />
+    <string name="achievement_you_have_mail" translatable="false" />
+    <string name="achievement_special_delivery" translatable="false" />
+    <string name="achievement_good_audience" translatable="false" />
+
     <string name="achievement_cool_head" translatable="false">CgkI14yi64wTEAIQDw</string>
     <string name="achievement_steady_hand" translatable="false">CgkI14yi64wTEAIQCA</string>
     <string name="achievement_purr" translatable="false">CgkI14yi64wTEAIQAg</string>

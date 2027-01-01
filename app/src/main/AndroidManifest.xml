@@ -52,6 +52,16 @@
         <activity android:name=".StartOver" android:screenOrientation="landscape" />
         <activity android:name=".LevelChoice" android:screenOrientation="landscape" />
         <activity android:name=".TheEnd" android:screenOrientation="landscape" />
+        <activity android:name=".workshop.Workshop" android:launchMode="singleTop" android:screenOrientation="landscape" android:windowSoftInputMode="adjustNothing" />
+        <activity android:name=".workshop.TemplatesPage" android:screenOrientation="landscape" />
+        <activity android:name=".workshop.ChainPage" android:screenOrientation="landscape" />
+        <activity android:name=".workshop.Editor" android:screenOrientation="landscape" android:windowSoftInputMode="adjustNothing" />
+        <activity android:name=".workshop.RulesPage" android:screenOrientation="landscape" android:windowSoftInputMode="adjustNothing" />
+        <!-- Goes on when the phone is switched to the dark mode, unfolded or plugged to a keyboard: it may be how it is won -->
+        <activity
+            android:name=".workshop.MadeLevel"
+            android:configChanges="uiMode|orientation|screenLayout|screenSize|smallestScreenSize|keyboard|keyboardHidden|navigation"
+            android:screenOrientation="landscape" />
         <activity android:name=".Speedrun" android:launchMode="singleTop" android:screenOrientation="landscape" />
         <activity android:name=".levels.OneButton" android:screenOrientation="landscape" />
         <activity android:name=".levels.TwoButtons" android:screenOrientation="landscape" />

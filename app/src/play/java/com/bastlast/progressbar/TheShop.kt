@@ -40,7 +40,7 @@ object TheShop : Shop {
             isVisible = true
         }
         screen.findViewById<TextView>(R.id.achievements_count)?.text =
-            screen.getString(R.string.achievements_count, Achievements.countEarned(screen), Achievement.entries.size)
+            screen.getString(R.string.achievements_count, Achievements.countEarned(screen), Achievements.all(screen).size)
     }
 
     /** In the settings. While Google is being asked, which its tag tells, the switch waits where the player put it. */

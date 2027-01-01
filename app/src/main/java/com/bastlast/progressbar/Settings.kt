@@ -1,5 +1,6 @@
 package com.bastlast.progressbar
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
@@ -11,6 +12,8 @@ import androidx.annotation.StringRes
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.doAfterTextChanged
+import com.bastlast.progressbar.workshop.Post
+import com.bastlast.progressbar.workshop.Workshop
 
 /** Where the player chooses how the game looks: each look is shown as a small level painted with it. */
 class Settings : Screen(R.layout.activity_settings) {
@@ -39,6 +42,12 @@ class Settings : Screen(R.layout.activity_settings) {
             if (surprise != null) {
                 answer(field, R.string.code)
                 surprise(surprise)
+                return@setOnEditorActionListener true
+            }
+            val code = Post.read(field.text.toString())
+            if (code != null && TheMail.isHere(this)) {
+                answer(field, R.string.code)
+                startActivity(Intent(this, Workshop::class.java).putExtra(Workshop.CODE, code))
                 return@setOnEditorActionListener true
             }
             when (Tokens.enter(this, field.text.toString())) {

@@ -224,7 +224,10 @@ class Draft(item: Shelf.Item, private val shelf: Shelf) {
         return ranked(kind, alike)
     }
 
-    private companion object {
-        const val MOST_BACK = 100
+    companion object {
+        private const val MOST_BACK = 100
+
+        /** The one being made, which the editor and the rules share; lost when Android closes the game, but for what is on the shelf. */
+        var now: Draft? = null
     }
 }
