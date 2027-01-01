@@ -122,6 +122,7 @@ class CardGame : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     }
 
     private fun Canvas.paint() {
+        if (isHard) hands(front)
         players.run { table(front.toY(bar.bottom.toFloat())) }
         val angle = turned * PI.toFloat() / 180
         // Higher over the table while it turns over, and a hop once it has won
@@ -136,10 +137,7 @@ class CardGame : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         withTranslation(0f, middle - lift) {
             withMatrix(slant) { if (turned < 90) face() else players.run { cardBack(WIDE, HIGH) } }
         }
-        if (isHard) {
-            hands(front)
-            thief(front, WIDE / 2 + 46, front.edges.bottom, WIDE / 2 - 6, if (won > 0) 0f else thief)
-        }
+        if (isHard) thief(front, WIDE / 2 + 46, front.edges.bottom, WIDE / 2 - 6, if (won > 0) 0f else thief)
         players.run { biscuits(middle) }
     }
 

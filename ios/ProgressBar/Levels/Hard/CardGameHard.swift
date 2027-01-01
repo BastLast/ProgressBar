@@ -42,7 +42,8 @@ struct CardHands {
     static func cut(_ scene: Scenery, _ paint: Paint) {
         for cut in 1..<count {
             let x = scene.reach * (2 * CGFloat(cut) / CGFloat(count) - 1)
-            scene.line(x, -7, x, 7, paint.ground, 5)
+            // Under the paws
+            scene.sendSubviewToBack(scene.line(x, -7, x, 7, paint.ground, 5))
         }
     }
 }
