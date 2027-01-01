@@ -11,6 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 DEFAULT = 'en-US'
+WHITE_HOT = '#FFF0CF'
 YELLOW, CORAL, BLUE, GREEN, VIOLET, ORANGE, PINK = '#FFD23F', '#FF6B5E', '#4CC9F0', '#7AE582', '#C49BFF', '#FF9F45', '#FF8FC7'
 INK = '#0B0B0C'
 
@@ -28,10 +29,15 @@ WORKSHOP = [
     ('own-trap', 0, True, 15), ('chain-reaction', 0, False, 25), ('your-turn', 0, False, 15), ('one-after-another', 0, False, 20),
     ('you-have-mail', 0, False, 10), ('special-delivery', 0, False, 15), ('good-audience', 10, False, 40),
 ]
-# In the order of both games: the secret ones come last
+# Those of the HARDCORE mode, whose texts are in hardcore/
+HARDCORE = [
+    ('ouch', 0, False, 5), ('warming-up', 0, False, 20), ('white-hot', 0, False, 40), ('unbreakable', 0, False, 80),
+    ('not-a-scratch', 0, False, 25), ('tenth-round', 0, False, 15), ('masterstroke', 0, False, 50), ('close-call', 0, True, 15),
+]
+# In the order of both games: the secret ones of the game itself come last
 SECRETS = 4
-def ordered(game, workshop): return game[:-SECRETS] + workshop + game[-SECRETS:]
-ACHIEVEMENTS = ordered(GAME, WORKSHOP)
+def ordered(game, workshop, hardcore): return game[:-SECRETS] + workshop + hardcore + game[-SECRETS:]
+ACHIEVEMENTS = ordered(GAME, WORKSHOP, HARDCORE)
 
 # The drawings, on a square of 512 whose corners Android hides under a circle
 LINE = f'fill="none" stroke="{INK}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"'
@@ -70,6 +76,14 @@ DRAWINGS = {
     'you-have-mail': (BLUE, f'<rect x="100" y="156" width="312" height="208" rx="24" {LINE}/><path d="M108 174L256 284 404 174" {LINE}/>'),
     'special-delivery': (YELLOW, f'<path d="M256 110L396 180V336L256 406 116 336V180Z" {LINE}/><path d="M116 180L256 250 396 180M256 250V406" {LINE}/><path d="M186 145L326 215V262" {LINE}/>'),
     'good-audience': (VIOLET, ''.join(f'<circle cx="{x}" cy="{y}" r="{s}" fill="{INK}"/><path d="M{x - 1.6 * s} {y + 3 * s}a{1.6 * s} {1.6 * s} 0 0 1 {3.2 * s} 0Z" fill="{INK}"/>' for x, y, s in ((150, 216, 36), (362, 216, 36), (256, 250, 48)))),
+    'ouch': (CORAL, f'<path d="M86 288a32 32 0 0 1 32-32H232l-26 32 22 32H118a32 32 0 0 1-32-32Z" fill="{INK}" transform="rotate(10 160 288)"/><path d="M426 288a32 32 0 0 0-32-32H284l-24 32 20 32H394a32 32 0 0 0 32-32Z" fill="{INK}" transform="rotate(-10 350 288)"/><path d="M256 206V120M194 216l-44-60M318 216l44-60" {LINE}/>'),
+    'warming-up': (ORANGE, f'<path d="M268 92c8 58 92 100 92 190a104 104 0 0 1-208 4c0-50 26-80 44-110 10 24 18 36 34 44 2-50 8-92 38-128Z" fill="{INK}"/><path d="M262 262c-6 36-44 46-44 78a40 36 0 0 0 80 0c0-32-28-42-36-78Z" fill="{ORANGE}"/>'),
+    'white-hot': (WHITE_HOT, bar(1, 330, h=84) + ''.join(f'<path d="M{x} 242q-26-30 0-60t0-60" {LINE}/>' for x in (166, 256, 346))),
+    'unbreakable': (YELLOW, f'<path d="M84 388L226 176l60 86 34-44L428 388Z" fill="{INK}" stroke="{INK}" stroke-width="22" stroke-linejoin="round"/><path d="M226 176V92" {LINE}/><path d="M226 92l76 26-76 26Z" fill="{INK}"/>'),
+    'not-a-scratch': (GREEN, f'<path d="M256 104l126 42v98c0 82-54 132-126 166-72-34-126-84-126-166v-98Z" {LINE}/><path d="M198 250l42 42 76-82" {LINE}/>'),
+    'tenth-round': (PINK, f'<path d="M132 330c0-130 40-196 124-196s124 66 124 196Z" fill="{INK}"/><path d="M104 340H408M256 134v-34" {LINE}/><circle cx="256" cy="386" r="28" fill="{INK}"/><path d="M86 214q-22 34-20 74M426 214q22 34 20 74" {LINE}/>'),
+    'masterstroke': (VIOLET, f'<path d="M196 90l60 104 60-104" {LINE}/><circle cx="256" cy="300" r="104" {LINE}/><path d="M256 240l18 38 42 5-31 29 8 42-37-21-37 21 8-42-31-29 42-5Z" fill="{INK}"/>'),
+    'close-call': (BLUE, f'<circle cx="232" cy="300" r="112" fill="{INK}"/><rect x="290" y="176" width="64" height="52" rx="12" fill="{INK}" transform="rotate(45 322 202)"/><path d="M338 186l18-18" {LINE}/><path d="M384 140l26-26M374 112v-32M412 152h32" {LINE}/>'),
 }
 
 def read(file, achievements):
@@ -87,7 +101,7 @@ def texts():
     found = {}
     for file in sorted(os.listdir(f'{HERE}/textes')):
         locale = file.removesuffix('.txt')
-        found[locale] = ordered(read(f'{HERE}/textes/{file}', GAME), read(f'{HERE}/atelier/{file}', WORKSHOP))
+        found[locale] = ordered(read(f'{HERE}/textes/{file}', GAME), read(f'{HERE}/atelier/{file}', WORKSHOP), read(f'{HERE}/hardcore/{file}', HARDCORE))
     assert set(found) == {folder for folder in os.listdir(f'{HERE}/..') if os.path.exists(f'{HERE}/../{folder}/fiche.txt')}, 'the languages of the store'
     return found
 
@@ -107,6 +121,7 @@ if __name__ == '__main__':
     languages = texts()
     english = languages[DEFAULT]
     assert all(points % 5 == 0 and 5 <= points <= 200 for *_, points in ACHIEVEMENTS)
+    assert sum(points for *_, points in ACHIEVEMENTS) <= 1000, 'neither store takes more'
     if '--csv' not in sys.argv:
         os.makedirs(f'{HERE}/icones', exist_ok=True)
         with ThreadPoolExecutor(4) as pool:

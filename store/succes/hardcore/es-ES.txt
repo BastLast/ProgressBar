@@ -1,0 +1,8 @@
+Ay | Cae por primera vez en una subida HARDCORE.
+Esto se calienta | Supera los 25 primeros niveles de una subida HARDCORE.
+Al rojo blanco | Supera los 75 primeros niveles de una subida HARDCORE.
+Irrompible | Llega al final de una subida HARDCORE.
+Sin un rasguño | Gana diez niveles seguidos sin caer en una subida HARDCORE.
+Décimo asalto | En una subida HARDCORE gana un nivel que te haya hecho caer nueve veces o más.
+Mano maestra | Termina una subida HARDCORE con menos de 50 caídas.
+Por los pelos | Apenas quedaba una chispa.

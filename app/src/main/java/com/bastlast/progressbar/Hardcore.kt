@@ -46,6 +46,24 @@ object Hardcore {
     /** No climb is shorter than that, whoever plays: it is not sent. */
     const val SOONEST_MS = 20 * 60_000L
 
+    // The achievements: what their texts say of them is in store/succes/hardcore
+
+    /** How many of the first levels have to be behind, once then twice. */
+    const val WARM = 25
+    const val WHITE_HOT = 75
+
+    /** Levels won in a row without a fall. */
+    const val SPOTLESS = 10
+
+    /** Falls on a level, then won all the same. */
+    const val TENTH_ROUND = 9
+
+    /** A whole climb with fewer falls than that. */
+    const val MASTERLY = 50
+
+    /** What is left of the fuse when a level is won, at most. */
+    const val CLOSE_MS = 1_000L
+
     // What it sounds like
 
     /** The notes of the bar, a fifth lower than in the game, in semitones. */

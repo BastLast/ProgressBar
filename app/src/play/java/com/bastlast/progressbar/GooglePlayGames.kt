@@ -74,6 +74,14 @@ object GooglePlayGames : Games {
         Achievement.MAIL -> R.string.achievement_you_have_mail
         Achievement.PARCEL -> R.string.achievement_special_delivery
         Achievement.AUDIENCE -> R.string.achievement_good_audience
+        Achievement.OUCH -> R.string.achievement_ouch
+        Achievement.WARMING_UP -> R.string.achievement_warming_up
+        Achievement.WHITE_HOT -> R.string.achievement_white_hot
+        Achievement.UNBREAKABLE -> R.string.achievement_unbreakable
+        Achievement.NOT_A_SCRATCH -> R.string.achievement_not_a_scratch
+        Achievement.TENTH_ROUND -> R.string.achievement_tenth_round
+        Achievement.MASTERSTROKE -> R.string.achievement_masterstroke
+        Achievement.CLOSE_CALL -> R.string.achievement_close_call
         Achievement.COOL_HEAD -> R.string.achievement_cool_head
         Achievement.STEADY_HAND -> R.string.achievement_steady_hand
         Achievement.PURR -> R.string.achievement_purr

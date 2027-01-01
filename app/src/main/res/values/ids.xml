@@ -9,4 +9,6 @@
     <item name="make_narrower" type="id" />
     <!-- The menu a key opens -->
     <item name="choices" type="id" />
+    <!-- The fuse and the falls of the HARDCORE mode, over the top of a level -->
+    <item name="hard_signs" type="id" />
 </resources>

@@ -6,6 +6,8 @@ import android.os.SystemClock
 import android.view.View
 import android.widget.TextView
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.bastlast.progressbar.Achievement
+import com.bastlast.progressbar.Achievements
 import com.bastlast.progressbar.Challenges
 import com.bastlast.progressbar.Hard
 import com.bastlast.progressbar.HardEnd
@@ -40,6 +42,7 @@ class HardTest : LevelPlayer() {
     private val kept get() = context.getSharedPreferences(Hard.FILE, 0)
 
     @Before fun forgetTheClimb() {
+        context.getSharedPreferences("achievements", 0).edit().clear().putBoolean("offered", true).commit()
         kept.edit().clear().commit()
         reach(null)
     }
@@ -161,12 +164,96 @@ class HardTest : LevelPlayer() {
         assertEquals(Mode.PRACTICE, waitFor(SlowButton::class.java, but = level).mode)
         assertEquals(0, Hard.total(context))
         assertNull(Hard.next(context))
+        assertEquals(emptyList<Achievement>(), earned)
+    }
+
+    // The achievements
+
+    private val earned get() = OWN.filter { Achievements.steps(context, it) == 1 }
+
+    /** Wins the levels of the climb, out of reach of the screen. */
+    private fun win(count: Int = 1) = repeat(count) { Hard.win(context, Hard.next(context)!!.id) }
+
+    private fun fall(times: Int = 1) = repeat(times) { Hard.fall(context, Hard.next(context)!!.id) }
+
+    private fun place() = LEVELS.indexOf(Hard.next(context)) + 1
+
+    @Test fun theFirstFallIsRewarded() {
+        assertEquals(emptyList<Achievement>(), earned)
+        Hard.start(context)
+        win(3)
+        assertEquals(emptyList<Achievement>(), earned)
+        fall()
+        assertEquals(listOf(Achievement.OUCH), earned)
+    }
+
+    @Test fun tenInARowWithoutAFall() {
+        Hard.start(context)
+        win(9)
+        fall()
+        win(10)
+        assertFalse("the level one fell on breaks the row", Achievement.NOT_A_SCRATCH in earned)
+        Hard.passOver(context, Hard.next(context)!!.id, isMissing = false)
+        win(9)
+        assertFalse("so does one passed over", Achievement.NOT_A_SCRATCH in earned)
+        win()
+        assertTrue(Achievement.NOT_A_SCRATCH in earned)
+    }
+
+    /** Levels passed over, or that this phone cannot play, prevent nothing. */
+    @Test fun higherAndHotter() {
+        Hard.start(context)
+        win(10)
+        Hard.passOver(context, Hard.next(context)!!.id, isMissing = true)
+        while (place() <= 25) {
+            assertFalse(Achievement.WARMING_UP in earned)
+            win()
+        }
+        assertTrue(Achievement.WARMING_UP in earned)
+        while (place() <= 75) {
+            assertFalse(Achievement.WHITE_HOT in earned)
+            win()
+        }
+        assertTrue(Achievement.WHITE_HOT in earned)
+        while (Hard.next(context) != null) {
+            assertFalse(Achievement.UNBREAKABLE in earned || Achievement.MASTERSTROKE in earned)
+            win()
+        }
+        assertTrue(Achievement.UNBREAKABLE in earned && Achievement.MASTERSTROKE in earned)
+    }
+
+    @Test fun fiftyFallsAreNoMasterstroke() {
+        Hard.start(context)
+        repeat(5) { fall(10); win() }
+        while (Hard.next(context) != null) win()
+        assertTrue(Achievement.UNBREAKABLE in earned)
+        assertFalse(Achievement.MASTERSTROKE in earned)
+    }
+
+    @Test fun theTenthRound() {
+        Hard.start(context)
+        fall(8)
+        win()
+        fall(9)
+        Hard.passOver(context, Hard.next(context)!!.id, isMissing = false)
+        assertFalse("neither eight falls, nor a level passed over", Achievement.TENTH_ROUND in earned)
+        fall(9)
+        win()
+        assertTrue(Achievement.TENTH_ROUND in earned)
+    }
+
+    @Test fun theLastSpark() {
+        Hard.start(context)
+        Hard.win(context, 1, left = 1_200)
+        assertFalse(Achievement.CLOSE_CALL in earned)
+        Hard.win(context, 2, left = 800)
+        assertTrue(Achievement.CLOSE_CALL in earned)
     }
 
     /** All that the game wrote down, but for what belongs to the mode, or the reverse. */
     private fun saved(ofHard: Boolean): Map<String, String> {
         val prefs = File(context.dataDir, "shared_prefs").listFiles().orEmpty().filter { it.name.startsWith(Hard.FILE) == ofHard && it.extension == "xml" }
-            .associate { it.name to context.getSharedPreferences(it.nameWithoutExtension, 0).all.toSortedMap().toString() }.filterValues { it != "{}" && it != "{on=false}" }
+            .associate { file -> file.name to context.getSharedPreferences(file.nameWithoutExtension, 0).all.filterKeys { it != "earned" }.toSortedMap().toString() }.filterValues { it != "{}" && it != "{on=false}" }
         return if (ofHard) prefs else prefs + listOf("done", "skipped").associateWith { file -> runCatching { context.openFileInput(file).bufferedReader().use { it.readText() } }.getOrDefault("") }
     }
 
@@ -198,5 +285,12 @@ class HardTest : LevelPlayer() {
         open(Intent(context, MainActivity::class.java))
         rest(500)
         assertEquals(hard, saved(ofHard = true))
+    }
+
+    private companion object {
+        val OWN = listOf(
+            Achievement.OUCH, Achievement.WARMING_UP, Achievement.WHITE_HOT, Achievement.UNBREAKABLE,
+            Achievement.NOT_A_SCRATCH, Achievement.TENTH_ROUND, Achievement.MASTERSTROKE, Achievement.CLOSE_CALL
+        )
     }
 }

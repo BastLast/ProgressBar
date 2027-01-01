@@ -28,6 +28,14 @@
         <item>@drawable/trophy_you_have_mail</item>
         <item>@drawable/trophy_special_delivery</item>
         <item>@drawable/trophy_good_audience</item>
+        <item>@drawable/trophy_ouch</item>
+        <item>@drawable/trophy_warming_up</item>
+        <item>@drawable/trophy_white_hot</item>
+        <item>@drawable/trophy_unbreakable</item>
+        <item>@drawable/trophy_not_a_scratch</item>
+        <item>@drawable/trophy_tenth_round</item>
+        <item>@drawable/trophy_masterstroke</item>
+        <item>@drawable/trophy_close_call</item>
         <item>@drawable/trophy_cool_head</item>
         <item>@drawable/trophy_steady_hand</item>
         <item>@drawable/trophy_purr</item>
@@ -60,6 +68,14 @@
         <item>0</item>
         <item>0</item>
         <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>1</item>
         <item>1</item>
         <item>1</item>
         <item>1</item>

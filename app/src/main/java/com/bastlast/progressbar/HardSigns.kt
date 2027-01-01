@@ -50,6 +50,7 @@ class HardSigns(context: Context) : View(context) {
         }
 
     init {
+        id = R.id.hard_signs
         // Over the drawings of the level, under the way back, which is where a finger goes
         elevation = 2 * dp
         outlineProvider = null

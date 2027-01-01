@@ -17,6 +17,8 @@ enum Mode {
 final class Hard {
     private let store: UserDefaults
     private let base: Progress
+    /// What is achieved on the way.
+    var earn: (Achievement) -> Void = { _ in }
     /// The levels already behind in this mode, over all the climbs: those that can be practised. What a level writes
     /// down for itself goes there as well.
     let progress: Progress
@@ -64,8 +66,15 @@ final class Hard {
     func tick(_ dt: TimeInterval) { elapsed += dt }
     func save() { store.set(elapsed, forKey: "climb.elapsed") }
 
+    /// Levels won since the last fall.
+    private var row: Int {
+        get { store.integer(forKey: "climb.row") }
+        set { store.set(newValue, forKey: "climb.row") }
+    }
+
     func start() -> Int? {
         falls = [:]
+        row = 0
         passed = []
         elapsed = 0
         forgetAttempt()
@@ -89,12 +98,19 @@ final class Hard {
 
     func fall(_ id: Int) {
         falls[id] = min(Hardcore.cap, falls[id, default: 0] + 1)
+        row = 0
+        earn(.ouch)
         forgetAttempt()
         save()
     }
 
-    func win(_ id: Int) {
+    /// Won with so many seconds left to burn.
+    func win(_ id: Int, left: Double = .infinity) {
         progress.win(id)
+        row = falls[id, default: 0] == 0 ? row + 1 : 0
+        if row >= Hardcore.spotless { earn(.notAScratch) }
+        if falls[id, default: 0] >= Hardcore.tenthRound { earn(.tenthRound) }
+        if left < Hardcore.close { earn(.closeCall) }
         leave(id)
     }
 
@@ -103,6 +119,7 @@ final class Hard {
 
     func passOver(_ id: Int, isMissing: Bool) {
         falls[id] = cost(id, isMissing: isMissing)
+        row = 0
         passed.insert(id)
         progress.skip(id, isFree: true)
         leave(id)
@@ -114,7 +131,13 @@ final class Hard {
         let place = levels.firstIndex(of: id) ?? levels.count
         next = place + 1 < levels.count ? levels[place + 1] : nil
         save()
+        // By the places: those left to go on, or that this device cannot play, are behind too
+        let behind = next.flatMap { Levels.order.firstIndex(of: $0) } ?? Levels.order.count
+        if behind >= Hardcore.warm { earn(.warmingUp) }
+        if behind >= Hardcore.whiteHot { earn(.whiteHot) }
         guard next == nil else { return }
+        earn(.unbreakable)
+        if total < Hardcore.masterly { earn(.masterstroke) }
         isRecord = best.map { (total, elapsed) < ($0.falls, $0.time) } ?? true
         guard isRecord else { return }
         store.set(total, forKey: "best.falls")

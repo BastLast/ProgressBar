@@ -20,7 +20,7 @@ object Banner {
     private const val EDGE = 0.03f
 
     /** What it must not hide, the most important first. */
-    private val AVOIDED = listOf(R.id.bar, R.id.number, R.id.clock, R.id.help, R.id.hints, R.id.controls)
+    private val AVOIDED = listOf(R.id.bar, R.id.number, R.id.clock, R.id.help, R.id.hints, R.id.controls, R.id.hard_signs)
 
     /** One after the other; those there is no time for wait for the next screen. */
     fun announce(screen: Screen) {

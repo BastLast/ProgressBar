@@ -275,6 +275,7 @@ final class Game: UIViewController {
         run = Run(store: progress.store, progress: progress)
         self.hard = hard ?? Hard(base: progress)
         self.achievements.rankedTime = { [run] in run.rankedTime }
+        self.hard.earn = { [achievements = self.achievements] in achievements.earn($0) }
         self.achievements.rankedClimb = { [hard = self.hard] in hard.ranked }
         super.init(nibName: nil, bundle: nil)
     }

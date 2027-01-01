@@ -240,8 +240,107 @@ final class HardTests: XCTestCase {
         XCTAssertTrue(game.hard.progress.won.isEmpty)
     }
 
+    // MARK: The achievements
+
+    private static let own: [Achievement] = [.ouch, .warmingUp, .whiteHot, .unbreakable, .notAScratch, .tenthRound, .masterstroke, .closeCall]
+    private var earned: [Achievement] { HardTests.own.filter { game.achievements.steps($0) == 1 } }
+
+    /// Wins the level of the climb, out of reach of the screen.
+    private func win(_ count: Int = 1) { for _ in 0..<count { game.hard.win(game.hard.next!) } }
+
+    func testTheFirstFallIsRewarded() {
+        climb(to: 3)
+        pass(1)
+        level.fall()
+        XCTAssertEqual(earned, [], "nothing counts so soon")
+        pass(0.7)
+        pass(2)
+        level.fall()
+        XCTAssertEqual(earned, [.ouch])
+    }
+
+    func testTenInARowWithoutAFall() {
+        _ = game.hard.start()
+        win(9)
+        game.hard.fall(game.hard.next!)
+        win(10)
+        XCTAssertEqual(earned, [.ouch], "the level one fell on breaks the row")
+        game.hard.passOver(game.hard.next!, isMissing: false)
+        XCTAssertFalse(earned.contains(.notAScratch))
+        win(9)
+        XCTAssertFalse(earned.contains(.notAScratch), "so does one passed over")
+        win()
+        XCTAssertTrue(earned.contains(.notAScratch))
+    }
+
+    func testHigherAndHotter() {
+        // A level this device cannot play, and one passed over, prevent nothing
+        start(missing: [23])
+        _ = game.hard.start()
+        for _ in 0..<2 { game.hard.fall(1) }
+        win(10)
+        game.hard.passOver(game.hard.next!, isMissing: true)
+        while Levels.order.firstIndex(of: game.hard.next!)! < 24 { win() }
+        XCTAssertFalse(earned.contains(.warmingUp))
+        win()
+        XCTAssertTrue(earned.contains(.warmingUp))
+        while Levels.order.firstIndex(of: game.hard.next!)! < 74 { win() }
+        XCTAssertFalse(earned.contains(.whiteHot))
+        win()
+        XCTAssertTrue(earned.contains(.whiteHot))
+        while game.hard.next != 100 { win() }
+        XCTAssertFalse(earned.contains(.unbreakable))
+        XCTAssertFalse(earned.contains(.masterstroke))
+        win()
+        XCTAssertTrue(earned.contains(.unbreakable))
+        XCTAssertTrue(earned.contains(.masterstroke))
+    }
+
+    func testFiftyFallsAreNoMasterstroke() {
+        _ = game.hard.start()
+        for id in Levels.order.prefix(5) { for _ in 0..<10 { game.hard.fall(id) } }
+        win(100)
+        XCTAssertEqual(game.hard.total, 50)
+        XCTAssertTrue(earned.contains(.unbreakable))
+        XCTAssertFalse(earned.contains(.masterstroke))
+    }
+
+    func testTheTenthRound() {
+        climb(to: 3)
+        for _ in 0..<8 { game.hard.fall(3) }
+        win()
+        XCTAssertFalse(earned.contains(.tenthRound))
+        for _ in 0..<9 { game.hard.fall(4) }
+        game.hard.passOver(4, isMissing: false)
+        XCTAssertFalse(earned.contains(.tenthRound), "passed over is not won")
+        for _ in 0..<9 { game.hard.fall(19) }
+        win()
+        XCTAssertTrue(earned.contains(.tenthRound))
+    }
+
+    func testTheLastSparkAndNothingInPractice() {
+        for mode in [Mode.practice, .climb] {
+            for left in [2.0, 0.5] {
+                if mode == .climb { climb(to: 36) } else { game.play(36, mode: .practice) }
+                pass(Hardcore.grace + level.fuse - left)
+                level.filled = 100
+                XCTAssertTrue(level.isWon)
+                XCTAssertEqual(earned.contains(.closeCall), mode == .climb && left == 0.5)
+            }
+        }
+        game.play(3, mode: .practice)
+        pass(2)
+        level.fall()
+        XCTAssertFalse(earned.contains(.ouch), "a fall for nothing")
+    }
+
     /// All that is written down, apart from what the system adds to it.
-    private func saved(_ suite: String) -> NSDictionary { (UserDefaults().persistentDomain(forName: suite) ?? [:]) as NSDictionary }
+    /// The achievements of the mode are kept with the others.
+    private func saved(_ suite: String) -> NSDictionary {
+        var all = UserDefaults().persistentDomain(forName: suite) ?? [:]
+        all["achievements.earned"] = Set(all["achievements.earned"] as? [String] ?? []).subtracting(HardTests.own.map(\.rawValue)).sorted()
+        return all as NSDictionary
+    }
 
     /// Each level in one mode leaves the save of the other as it was, full as it is.
     func testNothingCrossesFromOneModeToTheOther() {

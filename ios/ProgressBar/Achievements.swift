@@ -12,6 +12,9 @@ enum Achievement: String, CaseIterable {
     case homeMade = "home_made", foreman, noBar = "not_a_bar_in_sight", scientist = "mad_scientist", ownTrap = "own_trap"
     case chainReaction = "chain_reaction", yourTurn = "your_turn", oneAfterAnother = "one_after_another"
     case mail = "you_have_mail", parcel = "special_delivery", audience = "good_audience"
+    // Those of the HARDCORE mode, told of by Hard
+    case ouch, warmingUp = "warming_up", whiteHot = "white_hot", unbreakable
+    case notAScratch = "not_a_scratch", tenthRound = "tenth_round", masterstroke, closeCall = "close_call"
     case coolHead = "cool_head", steadyHand = "steady_hand", purr, goodCompany = "in_good_company"
 
     var id: String { "com.bastlast.progressbar.\(rawValue)" }

@@ -50,6 +50,9 @@ object Hard {
     private const val BURNT = "burnt"
     private const val LEFT_AT = "leftAt"
     private const val DONE = "done"
+
+    /** Levels won since the last fall. */
+    private const val ROW = "row"
     private const val BEST_FALLS = "bestFalls"
     private const val BEST_TIME = "bestTime"
     private const val BEST_LEVELS = "bestLevels"
@@ -95,7 +98,7 @@ object Hard {
         startedAt = 0
         kept(context).edit {
             putInt(NEXT, levels(context).first().id)
-            listOf(FALLS, PASSED, ELAPSED, ATTEMPT, LEFT, BURNT, LEFT_AT).forEach(::remove)
+            listOf(FALLS, PASSED, ROW, ELAPSED, ATTEMPT, LEFT, BURNT, LEFT_AT).forEach(::remove)
         }
         return goOn(context)
     }
@@ -129,6 +132,8 @@ object Hard {
 
     fun fall(context: Context, id: Int) {
         setFalls(context, id, (fallsOn(context, id) + 1).coerceAtMost(Hardcore.CAP))
+        breakRow(context)
+        Achievements.earn(context, Achievement.OUCH)
         forgetAttempt(context)
     }
 
@@ -137,13 +142,25 @@ object Hard {
         kept(context).edit { putString(FALLS, falls.map { "${it.key}:${it.value}" }.joinToString(",")) }
     }
 
-    fun win(context: Context, id: Int) = leave(context, id)
+    private fun breakRow(context: Context) = kept(context).edit { remove(ROW) }
+
+    /** Won with so many milliseconds [left] to burn. */
+    fun win(context: Context, id: Int, left: Long = Long.MAX_VALUE) {
+        val falls = fallsOn(context, id)
+        val row = if (falls == 0) kept(context).getInt(ROW, 0) + 1 else 0
+        kept(context).edit { putInt(ROW, row) }
+        if (row >= Hardcore.SPOTLESS) Achievements.earn(context, Achievement.NOT_A_SCRATCH)
+        if (falls >= Hardcore.TENTH_ROUND) Achievements.earn(context, Achievement.TENTH_ROUND)
+        if (left < Hardcore.CLOSE_MS) Achievements.earn(context, Achievement.CLOSE_CALL)
+        leave(context, id)
+    }
 
     /** What passing over this level costs in all. */
     fun cost(context: Context, id: Int, isMissing: Boolean) = maxOf(fallsOn(context, id), if (isMissing) Hardcore.MISSING else Hardcore.CAP)
 
     fun passOver(context: Context, id: Int, isMissing: Boolean) {
         setFalls(context, id, cost(context, id, isMissing))
+        breakRow(context)
         kept(context).edit { putStringSet(PASSED, (passed(context) + id).map(Int::toString).toSet()) }
         leave(context, id)
     }
@@ -158,8 +175,14 @@ object Hard {
             putInt(NEXT, next?.id ?: 0)
             putStringSet(DONE, (ids(context, DONE) + id).map(Int::toString).toSet())
         }
+        // By the places: those left to go on, or that this phone cannot play, are behind too
+        val behind = if (next == null) LEVELS.size else LEVELS.indexOf(next)
+        if (behind >= Hardcore.WARM) Achievements.earn(context, Achievement.WARMING_UP)
+        if (behind >= Hardcore.WHITE_HOT) Achievements.earn(context, Achievement.WHITE_HOT)
         if (next != null) return
         val falls = total(context)
+        Achievements.earn(context, Achievement.UNBREAKABLE)
+        if (falls < Hardcore.MASTERLY) Achievements.earn(context, Achievement.MASTERSTROKE)
         val time = elapsed(context)
         isRecord = best(context).let { it == null || falls < it.first || falls == it.first && time < it.second }
         if (isRecord) {
