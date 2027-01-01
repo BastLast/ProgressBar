@@ -17,6 +17,8 @@
 
 Selon les réglages de votre profil, d'autres joueurs peuvent voir vos succès. Éteignez l'interrupteur dans les Réglages du jeu et plus rien n'est envoyé ; ce qui l'a déjà été se gère dans votre profil Google Play Games ou Game Center.
 
+**Les niveaux que vous partagez.** Rien ne part tant que vous ne partagez pas un niveau ou ne tapez pas un code. Le jeu parle alors à `levels.bastlast.com`, hébergé par Cloudflare. Il y envoie le niveau (ses objets et ses règles, aucun texte libre), ou le code demandé ou signalé, sans nom ni identifiant. Pour limiter les abus, le serveur garde jusqu'à la fin de la journée (UTC) une empreinte de votre adresse IP, jamais l'adresse elle-même. Un niveau partagé reste en ligne jusqu'à ce que vous touchiez « Ne plus partager » ; ceux qui l'ont déjà reçu le gardent, et les sauvegardes de Cloudflare peuvent le contenir encore 7 jours.
+
 **La version de F-Droid** ne contient rien de Google : ses succès restent sur l'appareil, dans un écran du jeu, et rien n'est jamais envoyé.
 
 **Les magasins et les liens.** Google Play et l'App Store fournissent au développeur des statistiques globales et des rapports de plantage, selon les réglages de votre appareil. Les liens du jeu (Crownicles, noter le jeu) ouvrent un site ou un magasin, qui a ses propres règles.
@@ -37,6 +39,8 @@ Selon les réglages de votre profil, d'autres joueurs peuvent voir vos succès. 
 - **Game Center** (iPhone and iPad): Apple receives your achievements and how far along they are, linked to your Apple Account, along with your activity in Game Center. See [Game Center & Privacy](https://www.apple.com/legal/privacy/data/en/game-center/).
 
 Depending on the settings of your profile, other players may see your achievements. Turn the switch off in the Settings of the game and nothing more is sent; what already was is managed in your Google Play Games or Game Center profile.
+
+**The levels you share.** Nothing is sent until you share a level or type a code. The game then speaks to `levels.bastlast.com`, hosted by Cloudflare. It sends the level (its things and its rules, no free text), or the code asked for or reported, with no name and no identifier. To limit abuse, the server keeps a fingerprint of your IP address until the end of the day (UTC), never the address itself. A shared level stays online until you press “Stop sharing”; those who already received it keep it, and Cloudflare's backups may hold it for 7 more days.
 
 **The version of F-Droid** holds nothing of Google: its achievements stay on the device, in a screen of the game, and nothing is ever sent.
 
