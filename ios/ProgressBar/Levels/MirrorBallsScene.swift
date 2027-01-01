@@ -68,11 +68,13 @@ extension MirrorBalls {
             guard let since = dived.map({ CGFloat($0) }) else {
                 let fast = ball.speed.x * side
                 on.oval(x - 19, y + 11, x + 19, y + 20, paint.ground.withAlphaComponent(0.5))
-                on.at(x, y + 15 + CGFloat(sin(life * 3 + Double(index) * 2)) * 0.8, turn: (fast * 0.16).clamped(-64, 64)) { self.penguin(on, looks: ball.looks, hurry: min(1, abs(fast) / 260), isIn: false) }
+                on.at(x, y - 4, turn: (fast * 0.16).clamped(-64, 64)) {
+                    on.at(0, 19 + CGFloat(sin(self.life * 3 + Double(index) * 2)) * 0.8) { self.penguin(on, looks: ball.looks, hurry: min(1, abs(fast) / 260), isIn: false) }
+                }
                 continue
             }
             // In it goes, and out comes its head, with a fish
-            let sink = min(1, since / 0.22), rise = ((since - 0.3) / 0.25).clamped(0, 1), up = 1 - sink + rise * 0.72
+            let sink = min(1, since / 0.22), rise = ((since - 0.3) / 0.25).clamped(0, 1), up = 1 - sink + rise * 1.05
             on.clip(.box(x - 60, y - 130, x + 60, y + 9, 8)) {
                 on.at(x, y + 15 + (1 - up) * 56) { self.penguin(on, looks: -side, hurry: rise < 1 ? 1 : 0, isIn: rise > 0) }
             }

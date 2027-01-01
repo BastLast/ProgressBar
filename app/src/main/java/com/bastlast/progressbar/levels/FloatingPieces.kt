@@ -155,7 +155,7 @@ class FloatingPieces : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
                 piece(index, piece)
             }
         }
-        withTranslation(-scene.reach * 0.74f, GALLERY_FLOOR + 22) { visitor(scene, lean, hope, filled == FULL) }
+        withTranslation(-scene.reach * 0.87f, GALLERY_FLOOR + 22) { visitor(scene, lean, hope, filled == FULL) }
     }
 
     /** What is far is dimmer; the ends of the bar are round, its other pieces are cut straight. */

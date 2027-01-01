@@ -55,7 +55,7 @@ final class FloatingPieces: Level {
         }
         // In front of the work, as the visitor is
         rope = Picture(self, CGRect(x: -150, y: 150, width: 430, height: 64)) { [unowned self] in self.rope($0) }
-        visitor = Picture(self, CGRect(x: -barWidth * 0.37 - 62, y: 30, width: 150, height: 180)) { [unowned self] on in on.at(-self.barWidth * 0.37, 198) { self.visitor(on) } }
+        visitor = Picture(self, CGRect(x: -barWidth * 0.44 - 62, y: 30, width: 150, height: 180)) { [unowned self] on in on.at(-self.barWidth * 0.44, 198) { self.visitor(on) } }
         for front in [rope, visitor] { front?.layer.zPosition = 3 }
         lay()
     }

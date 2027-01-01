@@ -13,7 +13,7 @@ extension FloatingPieces {
                 on.fill(.through(x - 9, top + 22, x + 9, top + 22, side * 60 + 150, place + 44, side * 60 - 150, place + 44), self.paint.fill.withAlphaComponent(0.14))
             }
         }
-        _ = Picture(self, CGRect(x: -W / 2, y: top, width: W, height: H), behind: true) { [unowned self] on in
+        let room = Picture(self, CGRect(x: -W / 2, y: top, width: W, height: H), behind: true) { [unowned self] on in
             let metal = on.shade(0.45), edge = self.W / 2 + 4, low = self.H - self.barY + 4, work = self.barWidth * 0.36
             on.box(-edge, floor, edge, low, 0, on.shade(0.13))
             on.stroke(-edge, floor, edge, floor, on.shade(0.3), 4)
@@ -29,6 +29,8 @@ extension FloatingPieces {
                 for (y, x) in [(-7, 15), (0, 15), (7, 2)] as [(CGFloat, CGFloat)] { on.stroke(-15, y, x, y, self.paint.ground, 2.4) }
             }
         }
+        // Some pieces hang further than others, but none behind the wall
+        for (depth, back) in [light!, room].enumerated() { back.layer.zPosition = CGFloat(depth) - 9 }
     }
 
     /// Nobody is to touch the work.
