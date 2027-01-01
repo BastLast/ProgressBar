@@ -4,12 +4,19 @@ import UIKit
 /// films: lay yours on it, the screen is the pane. Each time somebody else comes to a window, and then the train goes.
 /// On Android a hand passed over the screen answers; here iOS keeps that sensor asleep while a game lies on its side,
 /// but it still counts should it wake.
+///
+/// In the hard version they take their hand away, and come back: nobody must leave theirs on an empty pane.
 final class WavingHand: Level {
     private var covered = false
     private var finger: CGPoint?
     /// How long the two hands have been on each side of the pane.
     private var held = 0.0
     private var last = -1.0
+    override var fuse: Double { 40 }
+    /// How long a hand has been on a pane with nobody's behind it.
+    private var alone = 0.0
+    /// Whether there is one to meet.
+    var isAwaited: Bool { passengers[turn].palm > 0.7 }
 
     /// Where the rail is, under the middle of the bar.
     private static let rail: CGFloat = 176, windows = 6
@@ -60,6 +67,7 @@ final class WavingHand: Level {
             hole.piece(fill: shade(0.1)) { $0.box(-wide, 8, wide, 98, 12) }
             if isLit {
                 let passenger = Passenger(window, paint, wide)
+                passenger.isShy = isHard
                 hole.addSubview(passenger.at(0, 53))
                 passengers.append(passenger)
             }
@@ -110,6 +118,10 @@ final class WavingHand: Level {
         } else {
             held = max(0, held - dt * 2)
         }
+        if isHard {
+            alone = finger.map(isOnThePane) == true && one.palm < 0.3 ? alone + dt : 0
+            if alone > 0.4 { fall() }
+        }
         one.warmth = CGFloat(min(1, held / 0.7))
         guard held >= 0.7 else { return }
         held = 0
@@ -142,6 +154,10 @@ private final class Passenger: UIView {
     private(set) var palm: CGFloat = 0
     var warmth: CGFloat = 0
     private var waited = 0.0
+    /// In the hard version: they make one wait for it, keep their hand there for a while, take it away, and so on.
+    var isShy = false
+    private lazy var late = isShy ? Double.random(in: 1.1...3.2) : 1
+    private static let stays = 1.6, goes = 1.0
     private let print = UIView(), halo: Shape
     private let light = UIView(), person = UIView(), head = UIView(), face = UIView()
     private let arm: Shape, hand: Shape, smile: Shape, oh: Shape
@@ -202,9 +218,14 @@ private final class Passenger: UIView {
     /// Once they have waved for a while, the hand goes to the pane, if it is their turn.
     func wait(_ isTheirTurn: Bool, _ dt: Double) {
         waited = isTheirTurn ? waited + dt : 0
-        palm = palm.towards(isTheirTurn && waited > 1 ? 1 : 0, 10, dt)
+        let since = (waited - late).truncatingRemainder(dividingBy: Passenger.stays + Passenger.goes)
+        palm = palm.towards(isTheirTurn && waited > late && (!isShy || since < Passenger.stays) ? 1 : 0, 10, dt)
+        // It trembles before it leaves
+        isLeaving = isShy && palm > 0.5 && since > Passenger.stays - 0.5
         if !isTheirTurn { warmth = warmth.towards(0, 6, dt) }
     }
+
+    private var isLeaving = false
 
     required init?(coder: NSCoder) { nil }
 
@@ -227,7 +248,7 @@ private final class Passenger: UIView {
         hand.isHidden = palm > 0.3
         // It presses a little, again and again, as if to say: here
         let press = 1 + 0.05 * CGFloat(max(0, sin(time * 5))) * (1 - warmth)
-        print.center = CGPoint(x: bounds.midX + 22, y: bounds.midY + 5 + (1 - palm) * 50)
+        print.center = CGPoint(x: bounds.midX + 22 + (isLeaving ? CGFloat(sin(time * 50)) * 2.5 : 0), y: bounds.midY + 5 + (1 - palm) * 50)
         print.transform = .init(scaleX: 1.05 * press, y: 1.05 * press)
         print.alpha = palm
         halo.center = print.center

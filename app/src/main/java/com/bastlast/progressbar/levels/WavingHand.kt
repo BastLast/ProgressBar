@@ -7,6 +7,7 @@ import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.os.Bundle
 import android.view.MotionEvent
+import androidx.annotation.VisibleForTesting
 import androidx.core.graphics.withClip
 import androidx.core.graphics.withTranslation
 import androidx.core.view.doOnLayout
@@ -20,10 +21,18 @@ import kotlin.math.sin
  * A train about to leave, on a rail that is the bar: someone waves from its window, and waits for an answer. Pass a
  * hand over the top of the phone, several times: its proximity sensor counts them, and each one brings somebody
  * else to a window. Once they have all been waved at, the train goes.
+ *
+ * In the hard version they all stop now and then: nobody must wave at who does not.
  */
 class WavingHand : SensorLevel(Sensor.TYPE_PROXIMITY) {
     private val scene: Scene by lazy { Scene(this, R.string.scene21, behind = true, step = ::step, draw = { paint() }, touch = ::touch) }
     private var covered = false
+    override val fuse = 40
+
+    /** Whether they wave, in the hard version; a hand on its way when they stop is forgiven. */
+    @VisibleForTesting
+    internal val isWaving get() = scene.time % HARD_CYCLE < HARD_WAVES
+    private val isForgiven get() = scene.time % HARD_CYCLE < HARD_WAVES + FORGIVEN
 
     /** How far up each passenger has come to the window, from 0 to 1. */
     private val up = FloatArray(WINDOWS)
@@ -49,6 +58,7 @@ class WavingHand : SensorLevel(Sensor.TYPE_PROXIMITY) {
     override fun onSensorChanged(event: SensorEvent) {
         val now = event.values[0] < minOf(event.sensor.maximumRange, NEAR_CM)
         if (now && !covered) {
+            if (isHard && !isForgiven) fall()
             filled += 20
             joy = JOY_SECONDS
         }
@@ -119,7 +129,7 @@ class WavingHand : SensorLevel(Sensor.TYPE_PROXIMITY) {
     /** Each has a head of their own; who waves first does it again and again, with a pause to see whether one waves back. */
     private fun Canvas.passenger(index: Int) {
         val time = scene.time + index * 0.37f
-        val isWaving = joy > 0 || time % 3.4f < 2f
+        val isWaving = if (isHard) this@WavingHand.isWaving else joy > 0 || time % 3.4f < 2f
         val swing = if (isWaving) sin(time * if (joy > 0) 19 else 9) * 0.42f else 0f
         val turned = sin(no * 26) * 5 * (no / NO_SECONDS) + if (isWaving) 0f else 2f
         val hop = if (joy > 0) -abs(sin(time * 11)) * 5 else 0f
@@ -161,6 +171,11 @@ class WavingHand : SensorLevel(Sensor.TYPE_PROXIMITY) {
 
     private companion object {
         const val NEAR_CM = 5f
+
+        /** In the hard version, all together: how long they wave, out of how long. */
+        const val HARD_WAVES = 1.7f
+        const val HARD_CYCLE = 3.3f
+        const val FORGIVEN = 0.3f
         const val WINDOWS = 6
         const val RAIL = 176f
         const val ROOF = -12f

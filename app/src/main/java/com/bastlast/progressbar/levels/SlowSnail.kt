@@ -6,6 +6,7 @@ import android.graphics.PointF
 import android.os.Bundle
 import android.os.SystemClock
 import android.view.MotionEvent
+import androidx.annotation.VisibleForTesting
 import androidx.core.graphics.withRotation
 import androidx.core.graphics.withScale
 import androidx.core.graphics.withTranslation
@@ -17,9 +18,20 @@ import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.sin
 
-/** A snail crosses the bar, if it is not rushed: pulled too fast, it hides in its shell until left in peace. */
+/**
+ * A snail crosses the bar, if it is not rushed: pulled too fast, it hides in its shell until left in peace. In the hard
+ * version it is slower still, and must never have to hide: a bird comes now and then, and nothing may move then.
+ */
 class SlowSnail : Level() {
     private val scene: Scene by lazy { Scene(this, R.string.scene57, step = ::step, draw = { paint() }, touch = ::touch) }
+
+    override val fuse = 50
+
+    /** Seconds before the bird is over it again; less than 0, it is. */
+    @VisibleForTesting
+    internal val safeFor get() = CYCLE - STAYS - scene.time % CYCLE
+    private val tooFast get() = hard(TOO_FAST, HARD_TOO_FAST)
+    private val fastest get() = hard(FASTEST, HARD_FASTEST)
 
     /** How far it is, from 0 to 1, as is the finger, whose speed is in bars per second. */
     private var way = 0f
@@ -28,6 +40,11 @@ class SlowSnail : Level() {
     private var grip = 0f
     private var speed = 0f
     private var measured = 0L
+
+    /** The speed of the finger by its own clock, for the hard version: a phone that hiccups must not cost a fall. */
+    private var ownSpeed = 0f
+    private var moved = 0f
+    private var movedAt = 0L
 
     /** Seconds before it dares to come out; how far it is out of its shell, and its horns out of its head. */
     private var afraid = 0f
@@ -53,8 +70,19 @@ class SlowSnail : Level() {
                 last = at
                 grip = at - way
                 speed = 0f
+                ownSpeed = 0f
+                moved = at
+                movedAt = scene.touchedAt
             }
-            MotionEvent.ACTION_MOVE -> if (this.finger != null) this.finger = at
+            MotionEvent.ACTION_MOVE -> if (this.finger != null) {
+                this.finger = at
+                val lasted = scene.touchedAt - movedAt
+                if (lasted >= MEASURED_MS) {
+                    ownSpeed = abs(at - moved) * 1_000 / lasted
+                    moved = at
+                    movedAt = scene.touchedAt
+                }
+            }
             MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> this.finger = null
         }
     }
@@ -67,12 +95,18 @@ class SlowSnail : Level() {
         measured = now
         speed = speed.towards(if (finger == null) 0f else abs(finger - last) / elapsed, 9f, elapsed)
         last = finger ?: last
-        if (speed > TOO_FAST) {
+        if (isHard) speed = if (finger == null || now - movedAt > 3 * MEASURED_MS) 0f else ownSpeed
+        if (speed > tooFast) {
+            if (isHard) fall()
             afraid = FEAR_SECONDS
+        }
+        if (isHard && safeFor < 0 && speed > STILL) {
+            afraid = FEAR_SECONDS
+            fall()
         }
         afraid = (afraid - seconds).coerceAtLeast(0f)
         out = out.towards(if (afraid > 0) 0f else 1f, if (afraid > 0) 22f else 5f, seconds)
-        horns = horns.towards(if (finger == null) 0.6f else 1.15f - speed / TOO_FAST, 10f, seconds)
+        horns = horns.towards(if (finger == null) 0.6f else 1.15f - speed / tooFast, 10f, seconds)
 
         var step = 0f
         if (finger != null) {
@@ -81,15 +115,44 @@ class SlowSnail : Level() {
             if (afraid > 0 || out < 0.8f) {
                 grip = finger - way
             } else {
-                step = min(finger - grip - way, FASTEST * seconds)
+                step = min(finger - grip - way, fastest * seconds)
             }
         }
         way = (way + step).coerceIn(0f, 1f)
-        pace = pace.towards(step / seconds.coerceAtLeast(0.001f) / FASTEST, 8f, seconds)
+        pace = pace.towards(step / seconds.coerceAtLeast(0.001f) / fastest, 8f, seconds)
         filled = if (way > 0.995f) FULL else (way * FULL).toInt().coerceAtMost(FULL - 1)
     }
 
-    private fun Canvas.paint() = withTranslation(x, BAR_Y - scene.dp(8) + 1) {
+    private fun Canvas.paint() {
+        if (isHard) bird()
+        snail()
+    }
+
+    /** It comes from the right, stays over the snail, and goes on. */
+    private fun Canvas.bird() {
+        val near = (1 - safeFor / COMES).coerceIn(0f, 1f)
+        val gone = ((-safeFor - STAYS + LEAVES) / LEAVES).coerceIn(0f, 1f)
+        if (near == 0f || gone == 1f) return
+        val far = (1 - near) * 420 - gone * 420
+        drawOval(x + far - 62, BAR_Y - scene.dp(8) - 4, x + far + 62, BAR_Y - scene.dp(8) + 9, scene.solid(scene.ink.faded(0.3f * (1 - abs(far) / 420))))
+        withTranslation(x + far, -22 - abs(far) * 0.16f) {
+            val flap = sin(scene.time * if (safeFor < 0) 7f else 13f) * 16
+            for (side in listOf(-1, 1)) part(Path().apply {
+                moveTo(side * 6f, -4f)
+                quadTo(side * 34f, -26f + flap, side * 74f, -6f + flap)
+                quadTo(side * 40f, flap * 0.5f, side * 8f, 9f)
+                close()
+            }, scene.shade(0.4f))
+            part(Path().apply { addOval(-13f, -12f, 13f, 20f, Path.Direction.CW) }, scene.shade(0.55f))
+            for (side in listOf(-1, 1)) {
+                drawCircle(side * 6f, 6f, 5f, scene.solid(scene.ink))
+                drawCircle(side * 6f, 8f, 2.4f, scene.solid(scene.ground))
+            }
+            part(Path().apply { moveTo(-5f, 13f); lineTo(5f, 13f); lineTo(0f, 24f); close() }, scene.fill)
+        }
+    }
+
+    private fun Canvas.snail() = withTranslation(x, BAR_Y - scene.dp(8) + 1) {
         withScale(SIZE, SIZE) {
             // A wave goes through its foot as it crawls
             val crawl = sin(way * 130) * pace
@@ -181,6 +244,16 @@ class SlowSnail : Level() {
         /** Bars per second, for a tablet to be crossed in the same time as a phone. */
         const val FASTEST = 0.19f
         const val TOO_FAST = 0.36f
+        const val HARD_FASTEST = 0.15f
+        const val HARD_TOO_FAST = 0.27f
+
+        /** The bird: how often, for how long it stays, comes and leaves, and how fast is still not too fast for it. */
+        const val CYCLE = 4.6f
+        const val STAYS = 1.4f
+        const val COMES = 1f
+        const val LEAVES = 0.35f
+        const val STILL = 0.05f
+        const val MEASURED_MS = 70L
         const val FEAR_SECONDS = 0.7f
 
         val SHELL = Path().apply {

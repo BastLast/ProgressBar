@@ -7,6 +7,8 @@ import UIKit
 /// itself gives to its dark mode.
 final class InTheDark: Level {
     override var whenLeft: WhenLeft { .burns }
+    /// Nothing harder: twice into the settings of the phone would be a chore.
+    override var fuse: Double { 90 }
     private struct Leaf { var x: CGFloat, y: CGFloat, age = 0.0 }
 
     /// From the place of a bar, down to the branch, the middle of the hole, and the moon above it.

@@ -28,6 +28,9 @@ import kotlin.math.sin
 class InTheDark : SensorLevel(Sensor.TYPE_LIGHT) {
     override val whenLeft = WhenLeft.BURNS
 
+    /** Nothing harder: no two phones measure light alike. */
+    override val fuse = 90
+
     private class Leaf(var x: Float, var y: Float, var age: Float = 0f)
 
     private val scene: Scene by lazy { Scene(this, R.string.scene6, behind = true, step = ::step, draw = { paint() }, touch = ::touch) }

@@ -8,6 +8,7 @@ import android.hardware.SensorEvent
 import android.os.Bundle
 import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
+import androidx.annotation.VisibleForTesting
 import androidx.core.graphics.withRotation
 import androidx.core.graphics.withScale
 import androidx.core.graphics.withTranslation
@@ -23,6 +24,8 @@ import kotlin.math.sqrt
  * The screen is a window on a room, where a teddy bear has let go of its balloon: only the end of the string still
  * hangs in sight. The button is the balloon, against the ceiling: raise the phone to see it, then press it. Who
  * already looks up when the level opens finds it on the floor.
+ *
+ * In the hard version there are three, on one side then on the other.
  */
 class CeilingButton : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private val scene: Scene by lazy { Scene(this, R.string.scene74, behind = true, step = ::step, draw = { paint() }, touch = ::touch) }
@@ -46,9 +49,12 @@ class CeilingButton : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private var swing = 0f
     private var swinging = 0f
     private var burst = -1f
+    private var popped = 0
+    override val fuse = 40
     private val path = Path()
 
-    private val buttonY get() = slid + dragged - way * BUTTON_DEGREES * PER_DEGREE
+    @VisibleForTesting
+    internal val buttonY get() = slid + dragged - way * BUTTON_DEGREES * PER_DEGREE
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -70,8 +76,7 @@ class CeilingButton : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private fun touch(action: Int, finger: PointF) {
         when (action) {
             MotionEvent.ACTION_DOWN -> if (atFirst != null && abs(finger.x - BALLOON_X) < KEY_WIDTH / 2 + 16 && abs(finger.y - buttonY) < KEY_HEIGHT / 2 + 16) {
-                burst = 0f
-                filled = FULL
+                pop()
             } else {
                 from = finger.y
                 // The string slips through the fingers
@@ -83,7 +88,21 @@ class CeilingButton : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         }
     }
 
+    private fun pop() {
+        if (burst >= 0) return
+        burst = 0f
+        popped++
+        filled = if (isHard) popped * FULL / HARD_BALLOONS else FULL
+    }
+
     private fun step(seconds: Float) {
+        // The next one is on the other side
+        if (isHard && popped < HARD_BALLOONS && burst > NEXT_SECONDS) {
+            burst = -1f
+            // From how the phone is held now: looking down again is enough
+            atFirst = height
+            way = -way
+        }
         val before = atFirst ?: return
         val wasAt = slid
         slid = slid.towards((height - before) * PER_DEGREE, 14f, seconds)
@@ -255,6 +274,8 @@ class CeilingButton : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         const val BUTTON_DEGREES = 50
         private const val PER_DEGREE = 9f
         private const val TOO_HIGH = 30f
+        private const val HARD_BALLOONS = 3
+        private const val NEXT_SECONDS = 0.5f
         private const val SMOOTHING = 0.85f
         private const val SETTLED = 10
         private const val GIVING = 0.18f

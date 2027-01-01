@@ -7,6 +7,8 @@ import android.os.Bundle
 import android.view.MotionEvent
 import android.view.View
 import androidx.activity.addCallback
+import androidx.annotation.VisibleForTesting
+import androidx.core.graphics.withRotation
 import androidx.core.graphics.withTranslation
 import androidx.core.view.doOnLayout
 import androidx.core.view.isVisible
@@ -20,6 +22,8 @@ import kotlin.math.sin
 /**
  * Go back, which nobody dares to do for fear of leaving: the bar is a road that ends at a wall, and a car has its
  * nose against it. Forwards it only bumps; each time one goes back, so does the car.
+ *
+ * In the hard version there is a level crossing right behind it, each time: only go back while its barrier is up.
  */
 class GoBack : Level() {
     private class Puff(val x: Float, var age: Float = 0f)
@@ -45,8 +49,18 @@ class GoBack : Level() {
         // Finding the way back is the level
         findViewById<View>(R.id.back).isVisible = false
         scene.doOnLayout { bar.translationY = ROAD * scene.unit }
-        onBackPressedDispatcher.addCallback(this) { filled += STEP }
+        onBackPressedDispatcher.addCallback(this) { goBack() }
     }
+
+    private fun goBack() {
+        if (isHard && !isUp) fall()
+        filled += STEP
+    }
+
+    /** Whether the barrier is up, and whether it is about to come down. */
+    @VisibleForTesting
+    internal val isUp get() = scene.time % CYCLE > CLOSED
+    private val isWarning get() = scene.time % CYCLE > CYCLE - WARNING
 
     private fun touch(action: Int, @Suppress("UNUSED_PARAMETER") finger: PointF) {
         if (action == MotionEvent.ACTION_DOWN) {
@@ -90,6 +104,7 @@ class GoBack : Level() {
             drawCircle(it.x + gone * 26, ROAD - 21 - gone * 16, 4 + gone * 8, scene.solid(scene.ink.faded(0.4f * (1 - gone))))
         }
         withTranslation(wall + place + 7 + lunge, ROAD - 8) { car() }
+        if (isHard && filled < FULL) withTranslation(wall + room * filled / FULL + LONG + 42, ROAD - 8) { crossing(scene.time % CYCLE) }
     }
 
     private fun Canvas.hills() {
@@ -201,6 +216,22 @@ class GoBack : Level() {
         }
     }
 
+    /** Its lamp blinks as soon as the barrier is to come down. */
+    private fun Canvas.crossing(time: Float) {
+        val up = (((time - CLOSED) / 0.3f).coerceIn(0f, 1f) * ((CYCLE - time) / 0.18f).coerceIn(0f, 1f))
+        drawLine(0f, 0f, 0f, -74f, scene.line(scene.ground, 15f))
+        drawLine(0f, 0f, 0f, -74f, scene.line(scene.shade(0.55f), 7f))
+        val isLit = (!isUp || isWarning) && scene.time % 0.3f < 0.16f
+        drawCircle(0f, -86f, 14f, scene.solid(scene.ground))
+        drawCircle(0f, -86f, 11f, scene.solid(if (isLit) scene.fill else scene.shade(0.3f)))
+        withRotation(-82 * up, 0f, -46f) {
+            drawLine(0f, -46f, 92f, -46f, scene.line(scene.ground, 15f))
+            drawLine(0f, -46f, 92f, -46f, scene.line(scene.ink, 9f))
+            for (stripe in 0..3) drawLine(12f + stripe * 24, -46f, 20f + stripe * 24, -46f, scene.line(scene.fill, 9f))
+        }
+        drawCircle(0f, -46f, 7f, scene.solid(scene.shade(0.55f)))
+    }
+
     private fun Canvas.wheel(x: Float) {
         drawCircle(x, -15f, 19f, scene.solid(scene.ground))
         drawCircle(x, -15f, 15f, scene.solid(scene.shade(0.5f)))
@@ -217,6 +248,11 @@ class GoBack : Level() {
         const val TOP = -20f
         const val LONG = 154f
         const val SIGN = 0.52f
+
+        /** The barrier: how long it is down, then up, and how long before it comes down again one is told. */
+        const val CLOSED = 1.7f
+        const val CYCLE = 3.7f
+        const val WARNING = 0.6f
 
         /** Three times: once to find out, twice to be sure. */
         const val STEP = 34
