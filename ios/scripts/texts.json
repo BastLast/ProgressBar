@@ -642,19 +642,67 @@
   },
   "w_loose_no": {
     "en": "By finger: no",
-    "fr": "Au doigt : non"
+    "fr": "Au doigt : non",
+    "de": "Mit dem Finger: nein",
+    "es": "Con el dedo: no",
+    "it": "Col dito: no",
+    "nl": "Met de vinger: nee",
+    "pl": "Palcem: nie",
+    "pt": "Com o dedo: não",
+    "id": "Dengan jari: tidak",
+    "ja": "指で：動かせない",
+    "ko": "손가락으로: 안 됨",
+    "ru": "Пальцем: нет",
+    "tr": "Parmakla: hayır",
+    "zh-Hans": "用手指：不可"
   },
   "w_loose_free": {
     "en": "By finger: yes",
-    "fr": "Au doigt : oui"
+    "fr": "Au doigt : oui",
+    "de": "Mit dem Finger: ja",
+    "es": "Con el dedo: sí",
+    "it": "Col dito: sì",
+    "nl": "Met de vinger: ja",
+    "pl": "Palcem: tak",
+    "pt": "Com o dedo: sim",
+    "id": "Dengan jari: ya",
+    "ja": "指で：動かせる",
+    "ko": "손가락으로: 됨",
+    "ru": "Пальцем: да",
+    "tr": "Parmakla: evet",
+    "zh-Hans": "用手指：可以"
   },
   "w_loose_across": {
     "en": "By finger: sideways",
-    "fr": "Au doigt : en largeur"
+    "fr": "Au doigt : en largeur",
+    "de": "Mit dem Finger: seitwärts",
+    "es": "Con el dedo: a los lados",
+    "it": "Col dito: in orizzontale",
+    "nl": "Met de vinger: opzij",
+    "pl": "Palcem: na boki",
+    "pt": "Com o dedo: para os lados",
+    "id": "Dengan jari: ke samping",
+    "ja": "指で：横だけ",
+    "ko": "손가락으로: 좌우만",
+    "ru": "Пальцем: вбок",
+    "tr": "Parmakla: yanlara",
+    "zh-Hans": "用手指：仅左右"
   },
   "w_loose_upAndDown": {
     "en": "By finger: up and down",
-    "fr": "Au doigt : en hauteur"
+    "fr": "Au doigt : en hauteur",
+    "de": "Mit dem Finger: hoch und runter",
+    "es": "Con el dedo: arriba y abajo",
+    "it": "Col dito: in verticale",
+    "nl": "Met de vinger: op en neer",
+    "pl": "Palcem: w górę i w dół",
+    "pt": "Com o dedo: para cima e para baixo",
+    "id": "Dengan jari: naik turun",
+    "ja": "指で：縦だけ",
+    "ko": "손가락으로: 위아래만",
+    "ru": "Пальцем: вверх и вниз",
+    "tr": "Parmakla: yukarı aşağı",
+    "zh-Hans": "用手指：仅上下"
   },
   "w_when_over": {
     "en": "the finger slides over",
@@ -866,7 +914,19 @@
   },
   "w_hidden": {
     "en": "Hidden at first",
-    "fr": "Caché au début"
+    "fr": "Caché au début",
+    "de": "Anfangs versteckt",
+    "es": "Oculto al principio",
+    "it": "Nascosto all’inizio",
+    "nl": "Eerst verborgen",
+    "pl": "Ukryte na początku",
+    "pt": "Escondido no início",
+    "id": "Tersembunyi di awal",
+    "ja": "最初は隠れている",
+    "ko": "처음에 숨김",
+    "ru": "Сначала скрыто",
+    "tr": "Başta gizli",
+    "zh-Hans": "开始时隐藏"
   },
   "w_twin": {
     "en": "Duplicate",
@@ -1126,7 +1186,19 @@
   },
   "w_sign_which": {
     "en": "Drawing",
-    "fr": "Dessin"
+    "fr": "Dessin",
+    "de": "Zeichnung",
+    "es": "Dibujo",
+    "it": "Disegno",
+    "nl": "Tekening",
+    "pl": "Rysunek",
+    "pt": "Desenho",
+    "id": "Gambar",
+    "ja": "絵",
+    "ko": "그림",
+    "ru": "Рисунок",
+    "tr": "Çizim",
+    "zh-Hans": "图案"
   },
   "w_tint_fill": {
     "en": "Colour of the level",
@@ -2122,7 +2194,19 @@
   },
   "w_do_jump": {
     "en": "Make run away",
-    "fr": "Faire fuir"
+    "fr": "Faire fuir",
+    "de": "Weglaufen lassen",
+    "es": "Hacer huir",
+    "it": "Fai scappare",
+    "nl": "Laten vluchten",
+    "pl": "Zmuś do ucieczki",
+    "pt": "Fazer fugir",
+    "id": "Buat kabur",
+    "ja": "逃がす：",
+    "ko": "도망가게 하기:",
+    "ru": "Заставить убежать:",
+    "tr": "Kaçır:",
+    "zh-Hans": "使其逃跑"
   },
   "w_do_show": {
     "en": "Show",
@@ -4510,7 +4594,19 @@
   },
   "w_steps_count": {
     "en": "Fill, empty, count",
-    "fr": "Remplir, vider, compter"
+    "fr": "Remplir, vider, compter",
+    "de": "Füllen, leeren, zählen",
+    "es": "Llenar, vaciar, contar",
+    "it": "Riempire, svuotare, contare",
+    "nl": "Vullen, legen, tellen",
+    "pl": "Napełnij, opróżnij, policz",
+    "pt": "Encher, esvaziar, contar",
+    "id": "Isi, kosongkan, hitung",
+    "ja": "満たす・空にする・数える",
+    "ko": "채우기, 비우기, 세기",
+    "ru": "Заполнить, опустошить, сосчитать",
+    "tr": "Doldur, boşalt, say",
+    "zh-Hans": "填满、清空、计数"
   },
   "w_steps_read": {
     "en": "Read a sensor",
@@ -5826,7 +5922,19 @@
   },
   "w_pick_do_jump": {
     "en": "Make something run away, anywhere",
-    "fr": "Faire fuir un objet n’importe où"
+    "fr": "Faire fuir un objet n’importe où",
+    "de": "Etwas irgendwohin weglaufen lassen",
+    "es": "Hacer huir algo a cualquier sitio",
+    "it": "Fai scappare qualcosa ovunque",
+    "nl": "Iets ergens heen laten vluchten",
+    "pl": "Zmuś coś do ucieczki gdziekolwiek",
+    "pt": "Fazer algo fugir para qualquer lugar",
+    "id": "Buat sesuatu kabur ke mana saja",
+    "ja": "何かをどこかへ逃がす",
+    "ko": "무언가를 아무 데로나 도망가게 하기",
+    "ru": "Заставить что-то убежать куда угодно",
+    "tr": "Bir şeyi rastgele bir yere kaçır",
+    "zh-Hans": "让某物逃到任意位置"
   },
   "w_pick_do_goTo": {
     "en": "Put something on another",
@@ -6534,19 +6642,67 @@
   },
   "w_roam_no": {
     "en": "By itself: no",
-    "fr": "Tout seul : non"
+    "fr": "Tout seul : non",
+    "de": "Von selbst: nein",
+    "es": "Por sí solo: no",
+    "it": "Da solo: no",
+    "nl": "Vanzelf: nee",
+    "pl": "Samo: nie",
+    "pt": "Sozinho: não",
+    "id": "Bergerak sendiri: tidak",
+    "ja": "ひとりでに：動かない",
+    "ko": "저절로: 안 움직임",
+    "ru": "Само: нет",
+    "tr": "Kendi kendine: hayır",
+    "zh-Hans": "自动：不动"
   },
   "w_roam_across": {
     "en": "By itself: left and right",
-    "fr": "Tout seul : va et vient"
+    "fr": "Tout seul : va et vient",
+    "de": "Von selbst: hin und her",
+    "es": "Por sí solo: va y viene",
+    "it": "Da solo: avanti e indietro",
+    "nl": "Vanzelf: heen en weer",
+    "pl": "Samo: w lewo i w prawo",
+    "pt": "Sozinho: vai e vem",
+    "id": "Bergerak sendiri: kiri kanan",
+    "ja": "ひとりでに：左右に動く",
+    "ko": "저절로: 좌우로",
+    "ru": "Само: влево и вправо",
+    "tr": "Kendi kendine: sağa sola",
+    "zh-Hans": "自动：左右移动"
   },
   "w_roam_upAndDown": {
     "en": "By itself: up and down",
-    "fr": "Tout seul : monte et descend"
+    "fr": "Tout seul : monte et descend",
+    "de": "Von selbst: auf und ab",
+    "es": "Por sí solo: sube y baja",
+    "it": "Da solo: su e giù",
+    "nl": "Vanzelf: op en neer",
+    "pl": "Samo: w górę i w dół",
+    "pt": "Sozinho: sobe e desce",
+    "id": "Bergerak sendiri: naik turun",
+    "ja": "ひとりでに：上下に動く",
+    "ko": "저절로: 위아래로",
+    "ru": "Само: вверх и вниз",
+    "tr": "Kendi kendine: yukarı aşağı",
+    "zh-Hans": "自动：上下移动"
   },
   "w_roam_round": {
     "en": "By itself: round and round",
-    "fr": "Tout seul : tourne en rond"
+    "fr": "Tout seul : tourne en rond",
+    "de": "Von selbst: im Kreis",
+    "es": "Por sí solo: en círculos",
+    "it": "Da solo: in tondo",
+    "nl": "Vanzelf: rondjes",
+    "pl": "Samo: w kółko",
+    "pt": "Sozinho: em círculos",
+    "id": "Bergerak sendiri: berputar-putar",
+    "ja": "ひとりでに：ぐるぐる回る",
+    "ko": "저절로: 빙글빙글",
+    "ru": "Само: по кругу",
+    "tr": "Kendi kendine: daire çizerek",
+    "zh-Hans": "自动：绕圈"
   },
   "w_pace_small": {
     "en": "A little",
@@ -6630,6 +6786,18 @@
   },
   "w_unfinished": {
     "en": "A rule is still waiting: “Do what?”",
-    "fr": "Une règle attend encore : « Faire quoi ? »"
+    "fr": "Une règle attend encore : « Faire quoi ? »",
+    "de": "Eine Regel wartet noch: „Was tun?“",
+    "es": "Una regla sigue esperando: «¿Hacer qué?»",
+    "it": "Una regola aspetta ancora: «Fare cosa?»",
+    "nl": "Er wacht nog een regel: ‘Wat doen?’",
+    "pl": "Jedna reguła wciąż czeka: „Co zrobić?”",
+    "pt": "Uma regra ainda está esperando: “Fazer o quê?”",
+    "id": "Satu aturan masih menunggu: “Lakukan apa?”",
+    "ja": "まだ決まっていないルールがあるよ：「何をする？」",
+    "ko": "아직 기다리는 규칙이 있습니다: “무엇을 할까요?”",
+    "ru": "Одно правило ещё ждёт: «Что сделать?»",
+    "tr": "Bir kural hâlâ bekliyor: “Ne yapsın?”",
+    "zh-Hans": "还有一条规则待完成：“做什么？”"
   }
 }
