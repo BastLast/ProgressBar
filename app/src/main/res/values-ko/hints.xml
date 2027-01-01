@@ -187,8 +187,8 @@
         <item>아기를 재우듯 살살 흔들어 주세요.</item>
     </string-array>
     <string-array name="hints_47">
-        <item>칸마다 이웃 칸을 함께 끌고 가요.</item>
-        <item>두근거리는 칸을 누르세요.</item>
+        <item>꽃마다 이웃 꽃을 함께 데려가요.</item>
+        <item>두근거리는 꽃을 만져 보세요.</item>
     </string-array>
     <string-array name="hints_48">
         <item>부스러기가 어디로 떨어지는지 보세요.</item>
@@ -307,8 +307,8 @@
         <item>잠겨 있다고 누가 그래요?</item>
     </string-array>
     <string-array name="hints_77">
-        <item>버튼이 있어요. 보이지 않을 뿐이에요.</item>
-        <item>손가락을 움직여 보세요. 빨리 두근거릴수록 가까워요.</item>
+        <item>모래 밑에 뭔가 있어요. 보이지는 않지만 느껴져요.</item>
+        <item>탐지기를 움직여 보세요. 빨리 뛸수록 가까워요. 그리고 거기 머무르세요.</item>
     </string-array>
     <string-array name="hints_78">
         <item>걸렸어요. 지퍼는 다 그렇죠.</item>

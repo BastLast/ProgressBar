@@ -187,8 +187,8 @@
         <item>Embale-a, como um bebê.</item>
     </string-array>
     <string-array name="hints_47">
-        <item>Cada casa leva as vizinhas junto.</item>
-        <item>Toque na casa que está pulsando.</item>
+        <item>Cada flor leva as vizinhas junto.</item>
+        <item>Toque na flor que pulsa.</item>
     </string-array>
     <string-array name="hints_48">
         <item>Veja onde caem as migalhas.</item>
@@ -307,8 +307,8 @@
         <item>Quem disse que ele estava trancado?</item>
     </string-array>
     <string-array name="hints_77">
-        <item>Há um botão. Você não o vê.</item>
-        <item>Passeie com o dedo: quanto mais rápido pulsa, mais perto está.</item>
+        <item>Há algo debaixo da areia. Não dá para ver, dá para sentir.</item>
+        <item>Mova o detector: quanto mais rápido bate, mais perto está. E fique ali.</item>
     </string-array>
     <string-array name="hints_78">
         <item>Emperrou. Como todos os outros.</item>

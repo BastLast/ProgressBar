@@ -187,8 +187,8 @@
         <item>Mécela, como a un bebé.</item>
     </string-array>
     <string-array name="hints_47">
-        <item>Cada casilla arrastra a sus vecinas.</item>
-        <item>Toca la casilla que late.</item>
+        <item>Cada flor arrastra a sus vecinas.</item>
+        <item>Toca la flor que late.</item>
     </string-array>
     <string-array name="hints_48">
         <item>Fíjate en dónde caen las migas.</item>
@@ -307,8 +307,8 @@
         <item>¿Quién te ha dicho que estaba cerrado?</item>
     </string-array>
     <string-array name="hints_77">
-        <item>Hay un botón. No lo ves.</item>
-        <item>Pasea el dedo: cuanto más rápido late, más cerca está.</item>
+        <item>Hay algo bajo la arena. No se ve, se siente.</item>
+        <item>Mueve el detector: cuanto más rápido late, más cerca está. Y quédate ahí.</item>
     </string-array>
     <string-array name="hints_78">
         <item>Se atasca. Como todas.</item>

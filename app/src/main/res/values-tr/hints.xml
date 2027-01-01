@@ -187,8 +187,8 @@
         <item>Onu salla, bebek uyutur gibi.</item>
     </string-array>
     <string-array name="hints_47">
-        <item>Her kare komşularını da peşinden sürükler.</item>
-        <item>Atan kareye dokun.</item>
+        <item>Her çiçek komşularını da peşinden sürükler.</item>
+        <item>Atan çiçeğe dokun.</item>
     </string-array>
     <string-array name="hints_48">
         <item>Kırıntıların nereye düştüğüne bak.</item>
@@ -307,8 +307,8 @@
         <item>Kilitli olduğunu kim söyledi?</item>
     </string-array>
     <string-array name="hints_77">
-        <item>Bir düğme var. Onu göremiyorsun.</item>
-        <item>Parmağını gezdir: ne kadar hızlı atarsa o kadar yakındır.</item>
+        <item>Kumun altında bir şey var. Görünmüyor ama hissediliyor.</item>
+        <item>Dedektörü gezdir: ne kadar hızlı atarsa o kadar yakın. Sonra orada kal.</item>
     </string-array>
     <string-array name="hints_78">
         <item>Takılıyor. Hepsi takılır.</item>

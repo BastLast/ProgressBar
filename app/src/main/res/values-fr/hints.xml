@@ -187,8 +187,8 @@
         <item>Bercez-la, comme un bébé.</item>
     </string-array>
     <string-array name="hints_47">
-        <item>Chaque case entraîne ses voisines.</item>
-        <item>Touchez la case qui bat.</item>
+        <item>Chaque fleur entraîne ses voisines.</item>
+        <item>Touchez la fleur qui bat.</item>
     </string-array>
     <string-array name="hints_48">
         <item>Regardez où tombent les miettes.</item>
@@ -307,8 +307,8 @@
         <item>Qui vous a dit qu\'il était fermé ?</item>
     </string-array>
     <string-array name="hints_77">
-        <item>Il y a un bouton. Vous ne le voyez pas.</item>
-        <item>Promenez le doigt : plus ça bat vite, plus il est près.</item>
+        <item>Il y a quelque chose sous le sable. Ça ne se voit pas, ça se sent.</item>
+        <item>Promenez le détecteur : plus ça bat vite, plus c\'est près. Puis restez là.</item>
     </string-array>
     <string-array name="hints_78">
         <item>Elle coince. Comme toutes les autres.</item>

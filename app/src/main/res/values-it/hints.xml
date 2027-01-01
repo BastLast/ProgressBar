@@ -187,8 +187,8 @@
         <item>Cullala, come faresti con un bimbo.</item>
     </string-array>
     <string-array name="hints_47">
-        <item>Ogni casella si porta dietro le vicine.</item>
-        <item>Tocca la casella che pulsa.</item>
+        <item>Ogni fiore trascina i suoi vicini.</item>
+        <item>Tocca il fiore che pulsa.</item>
     </string-array>
     <string-array name="hints_48">
         <item>Guarda dove cadono le briciole.</item>
@@ -307,8 +307,8 @@
         <item>Chi ti ha detto che era chiuso?</item>
     </string-array>
     <string-array name="hints_77">
-        <item>C’è un pulsante. Non lo vedi.</item>
-        <item>Muovi il dito in giro: più batte veloce, più è vicino.</item>
+        <item>C’è qualcosa sotto la sabbia. Non si vede, si sente.</item>
+        <item>Sposta il metal detector: più batte veloce, più è vicino. Poi resta lì.</item>
     </string-array>
     <string-array name="hints_78">
         <item>Si inceppa. Come tutte le altre.</item>

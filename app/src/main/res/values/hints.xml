@@ -187,8 +187,8 @@
         <item>Rock it, as you would a baby.</item>
     </string-array>
     <string-array name="hints_47">
-        <item>Each square takes its neighbours along.</item>
-        <item>Touch the square that is beating.</item>
+        <item>Each flower takes its neighbours along.</item>
+        <item>Touch the flower that is beating.</item>
     </string-array>
     <string-array name="hints_48">
         <item>Watch where the crumbs fall.</item>
@@ -307,8 +307,8 @@
         <item>Who told you it was locked?</item>
     </string-array>
     <string-array name="hints_77">
-        <item>There is a button. You cannot see it.</item>
-        <item>Move your finger around: the faster it beats, the closer it is.</item>
+        <item>Something lies under the sand. It cannot be seen, it can be felt.</item>
+        <item>Move the detector around: the faster it beats, the closer it is. Then stay there.</item>
     </string-array>
     <string-array name="hints_78">
         <item>It bites. They all do.</item>
