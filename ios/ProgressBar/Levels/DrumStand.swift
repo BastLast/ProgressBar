@@ -70,7 +70,7 @@ final class DrumStand: Chalk {
         // Lower under the number
         let room = pick(abs(x) < 74, 0.3, 1)
         let jump = (beat * beat * 15 * up + abs(wave(0.35, f(fan) * 1.7)) * 2) * room
-        let y = -16 - 9 * up * room - jump + hush * 5 + f(fan % 3) * 3 * room
+        let y = -20 - 9 * up * room - jump + hush * 5 + f(fan % 3) * 3 * room
         let skin = tint(up > 0.5, ink, shade(0.36))
         let coat = tint(up > 0.5, fill, shade(0.24))
         if up > 0.05 && room > 0.5 {

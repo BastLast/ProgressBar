@@ -76,7 +76,7 @@ internal class DrumStand(scene: Scene) : Chalk(scene) {
         // Lower under the number
         val room = pick(abs(x) < 74f, 0.3f, 1f)
         val jump = (beat * beat * 15f * up + abs(wave(0.35f, f(fan) * 1.7f)) * 2f) * room
-        val y = -16f - 9f * up * room - jump + hush * 5f + f(fan % 3) * 3f * room
+        val y = -20f - 9f * up * room - jump + hush * 5f + f(fan % 3) * 3f * room
         val skin = tint(up > 0.5f, ink, shade(0.36f))
         val coat = tint(up > 0.5f, fill, shade(0.24f))
         if (up > 0.05f && room > 0.5f) {
