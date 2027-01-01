@@ -69,7 +69,7 @@ final class FirstTouchTests: Player {
     func testSliderStop() { open(8); drag(W / 2 - 160, below, W / 2 - 160 + 256, below, hold: 0.3); assertWon(8) }
     func testHoldButton() { open(12); app.buttons["key"].press(forDuration: 15); assertWon(12) }
     func testNumberButton() { open(19); for _ in 0..<5 { at(W / 2, barY / 2).tap() }; assertWon(19) }
-    func testWavingHand() { open(21); for _ in 0..<5 { drag(W * 0.2, H * 0.7, W * 0.8, H * 0.7) }; assertWon(21) }
+    func testWavingHand() { open(21); for window in 0..<5 { sleep(2); at(W / 2 + barWidth * (CGFloat(window) - 2.5) / 6, barY + 53).press(forDuration: 1.2) }; assertWon(21) }
     func testStretchBar() { open(22); app.windows.firstMatch.pinch(withScale: 4, velocity: 3); assertWon(22) }
     func testGoBack() { open(33); for _ in 0..<3 { drag(4, H / 2, W * 0.4, H / 2) }; assertWon(33) }
     func testLyingBar() { open(34); drag(barLeft + barWidth - 2, barY, barLeft - 10, barY, hold: 0.2); assertWon(34) }

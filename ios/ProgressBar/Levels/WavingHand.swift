@@ -1,14 +1,14 @@
 import UIKit
 
-/// A train about to leave, on a rail that is the bar: someone waves from its window, and waits for an answer. Wave back
-/// with a hand on the screen, from side to side: each pass brings somebody else to a window, and then the train goes.
-/// The proximity sensor, which counts the hand on Android, is kept asleep by iOS while a game lies on its side; it
-/// still counts should it wake.
+/// A train about to leave, on a rail that is the bar. Someone waves from its window, then lays a hand on the pane, as in
+/// films: lay yours on it, the screen is the pane. Each time somebody else comes to a window, and then the train goes.
+/// On Android a hand passed over the screen answers; here iOS keeps that sensor asleep while a game lies on its side,
+/// but it still counts should it wake.
 final class WavingHand: Level {
     private var covered = false
-    private var from: CGPoint?
-    /// Which way the hand last went, 1 to the right: there and back are two passes.
-    private var way: CGFloat = 0
+    private var finger: CGPoint?
+    /// How long the two hands have been on each side of the pane.
+    private var held = 0.0
     private var last = -1.0
 
     /// Where the rail is, under the middle of the bar.
@@ -40,7 +40,7 @@ final class WavingHand: Level {
     }
 
     private func build(_ carriage: UIView, isLit: Bool) {
-        let half = barWidth / 2, pitch = (barWidth - 16) / CGFloat(WavingHand.windows)
+        let half = barWidth / 2
         func shade(_ share: CGFloat) -> UIColor { paint.ink.over(paint.ground, share) }
         carriage.piece(fill: shade(0.16)) { $0.box(half - 4, 20, half + 18, 130) }
         for bogie in [110 - half, half - 110] {
@@ -73,6 +73,7 @@ final class WavingHand: Level {
         let now = game.sensors.isNear
         if now && !covered { pass() }
         covered = now
+        touchHands(dt)
         live(dt)
     }
 
@@ -85,22 +86,34 @@ final class WavingHand: Level {
         filled += 20
         joy = 1.1
         no = 0
-        tap()
+        tap(.medium)
     }
 
-    override func down(_ p: CGPoint) { from = p; way = 0; no = 0.6 }
+    override func down(_ p: CGPoint) { finger = p; if !isOnThePane(p) { no = 0.6 } }
+    override func move(_ p: CGPoint) { finger = p }
+    override func up(_ p: CGPoint) { finger = nil }
 
-    override func move(_ p: CGPoint) {
-        guard let from else { return }
-        let side: CGFloat = p.x > from.x ? 1 : -1
-        if side == way {
-            // Further the same way: it is from there that it will come back
-            self.from = p
-        } else if abs(p.x - from.x) > W * 0.18 {
-            way = side
-            self.from = p
-            pass()
+    /// The window where one waits for a hand.
+    private var turn: Int { min(WavingHand.windows - 1, Int(filled / 20)) }
+    private var pitch: CGFloat { (barWidth - 16) / CGFloat(WavingHand.windows) }
+
+    func pane(_ window: Int) -> CGPoint { CGPoint(x: W / 2 + 8 - barWidth / 2 + (CGFloat(window) + 0.5) * pitch, y: barY + 53) }
+
+    private func isOnThePane(_ p: CGPoint) -> Bool { abs(p.x - pane(turn).x) < pitch / 2 && abs(p.y - pane(turn).y) < 62 }
+
+    /// A hand is laid and stays for a moment: a mere tap is no goodbye.
+    private func touchHands(_ dt: Double) {
+        let one = passengers[turn]
+        if let finger, isOnThePane(finger), one.palm > 0.7 {
+            if held == 0 { tap() }
+            held += dt
+        } else {
+            held = max(0, held - dt * 2)
         }
+        one.warmth = CGFloat(min(1, held / 0.7))
+        guard held >= 0.7 else { return }
+        held = 0
+        pass()
     }
 
     private func live(_ dt: Double) {
@@ -115,15 +128,21 @@ final class WavingHand: Level {
         shadow.alpha = shadow.alpha.towards(covered ? 0.5 : 0, 14, dt)
         for (window, one) in passengers.enumerated() {
             one.up = one.up.towards(Double(window) <= filled / 20 ? 1 : 0, 9, dt)
+            one.wait(window == turn && !isWon, dt)
             one.lay(clock + Double(window) * 0.37, joy: joy, no: no)
         }
     }
 }
 
-/// Each has a head of their own; they wave again and again, with a pause to see whether one waves back.
+/// Each has a head of their own; they wave, then lay a hand on the pane and wait for another.
 private final class Passenger: UIView {
     /// How far up they have come to the window, from 0 to 1.
     var up: CGFloat = 0
+    /// How much their hand is on the pane, and how warm another one has made it, from 0 to 1.
+    private(set) var palm: CGFloat = 0
+    var warmth: CGFloat = 0
+    private var waited = 0.0
+    private let print = UIView(), halo: Shape
     private let light = UIView(), person = UIView(), head = UIView(), face = UIView()
     private let arm: Shape, hand: Shape, smile: Shape, oh: Shape
 
@@ -133,6 +152,7 @@ private final class Passenger: UIView {
         hand = Shape(fill: paint.ink)
         smile = Shape(stroke: paint.ground, width: 2.4)
         oh = Shape(fill: paint.ground)
+        halo = Shape(fill: paint.fill)
         super.init(frame: CGRect(x: 0, y: 0, width: wide * 2, height: 90))
         isUserInteractionEnabled = false
         clipsToBounds = true
@@ -140,6 +160,8 @@ private final class Passenger: UIView {
         light.backgroundColor = paint.fill.over(paint.ground, 0.28)
         light.frame = bounds
         addSubview(light)
+        halo.draw { $0.disc(0, -2, 34) }
+        addSubview(halo)
         addSubview(person)
         // Long hair falls behind the shoulders
         if look == 3 { person.piece(fill: hair) { $0.box(-21, 32, 21, 84, 18) } }
@@ -163,7 +185,25 @@ private final class Passenger: UIView {
         oh.draw { $0.disc(0, 63, 2.6) }
         face.addSubview(smile)
         face.addSubview(oh)
+        // In front of them, on the pane
+        addSubview(print)
+        func fingers(_ path: UIBezierPath) {
+            for (x, top) in [(-7.5, -19), (-2.5, -24), (2.7, -23), (7.8, -16)] as [(CGFloat, CGFloat)] { path.line(x * 0.9, 2, x * 1.25, top) }
+            path.line(-7, 9, -17, -2)
+            path.line(-4, 6, 4, 6)
+        }
+        print.piece(stroke: cloth, width: 11) { $0.line(0, 16, -2, 44) }
+        print.piece(stroke: paint.ground, width: 10.5, fingers)
+        print.piece(stroke: paint.ink, width: 6.2, fingers)
+        print.piece(fill: paint.ink) { $0.box(-10, -4, 10, 15, 8) }
         isHidden = true
+    }
+
+    /// Once they have waved for a while, the hand goes to the pane, if it is their turn.
+    func wait(_ isTheirTurn: Bool, _ dt: Double) {
+        waited = isTheirTurn ? waited + dt : 0
+        palm = palm.towards(isTheirTurn && waited > 1 ? 1 : 0, 10, dt)
+        if !isTheirTurn { warmth = warmth.towards(0, 6, dt) }
     }
 
     required init?(coder: NSCoder) { nil }
@@ -172,18 +212,28 @@ private final class Passenger: UIView {
         isHidden = up < 0.01
         guard !isHidden else { return }
         light.alpha = up
-        let isWaving = joy > 0 || time.truncatingRemainder(dividingBy: 3.4) < 2
+        let isWaving = joy > 0 || palm < 0.1 && time.truncatingRemainder(dividingBy: 3.4) < 2
         let swing = isWaving ? CGFloat(sin(time * (joy > 0 ? 19 : 9))) * 0.42 : 0
         let turned = CGFloat(sin(no * 26) * 5 * no / 0.6) + (isWaving ? 0 : 2)
         let hop = joy > 0 ? -CGFloat(abs(sin(time * 11))) * 5 : 0
         // They are drawn from the origin of the train, which is above the window
-        person.center = CGPoint(x: bounds.midX - 6, y: -8 + (1 - up) * 90 + hop)
+        person.center = CGPoint(x: bounds.midX - 6 - 13 * palm, y: -8 + (1 - up) * 90 + hop)
         let elbow: CGFloat = isWaving ? 72 : 86, far = isWaving ? CGPoint(x: 33 + sin(swing) * 36, y: elbow - cos(swing) * 36) : CGPoint(x: 24, y: 104)
         arm.draw { $0.chain([(12, 88), (33, elbow), (far.x, far.y)]) }
         hand.center = CGPoint(x: far.x, y: far.y - 3)
         head.transform = .init(translationX: turned * 0.6, y: 0)
         face.transform = .init(translationX: turned * 1.5, y: 0)
-        smile.isHidden = !isWaving
-        oh.isHidden = isWaving
+        arm.isHidden = palm > 0.3
+        hand.isHidden = palm > 0.3
+        // It presses a little, again and again, as if to say: here
+        let press = 1 + 0.05 * CGFloat(max(0, sin(time * 5))) * (1 - warmth)
+        print.center = CGPoint(x: bounds.midX + 22, y: bounds.midY + 5 + (1 - palm) * 50)
+        print.transform = .init(scaleX: 1.05 * press, y: 1.05 * press)
+        print.alpha = palm
+        halo.center = print.center
+        halo.alpha = warmth * 0.9
+        halo.transform = .init(scaleX: 0.3 + warmth * 0.9, y: 0.3 + warmth * 0.9)
+        smile.isHidden = !isWaving && warmth < 0.2
+        oh.isHidden = !smile.isHidden
     }
 }

@@ -60,9 +60,14 @@ extension SolveTests {
         case 18: wait(4) { t in Motion(up: [0, 0.5, 0.87], force: SIMD3(0, 0.5, 0.87) * (Int(t * 6) % 2 == 0 ? 2.4 : 0.8)) }
         case 21:
             sensors.near = true; wait(0.4); XCTAssertEqual(l.filled, 20); sensors.near = false; wait(0.4)
-            // There and back, without lifting the hand, then once more
-            drag([at(W * 0.3, 300), at(W * 0.7, 300), at(W * 0.3, 300), at(W * 0.7, 300)], in: 1.2); XCTAssertEqual(l.filled, 80)
-            wait(0.3); swipe(400)
+            let train = l as! WavingHand
+            for window in 1..<5 {
+                wait(1.6)
+                let pane = train.pane(window)
+                // A tap is no goodbye
+                tap(pane); wait(0.3); XCTAssertEqual(l.filled, Double(window) * 20)
+                l.down(pane); wait(0.9); l.up(pane)
+            }
         case 23: wait(4) { t in Motion(heading: max(0, 150 - t * 80)) }
         case 25: hold.spin = -3; wait(3)
         case 27: hold = held(0, 0, -1); wait(2.5)
@@ -147,6 +152,7 @@ extension SolveTests {
 
     var phoneMistakes: [Int: () -> Void] {
         [
+            21: { self.wait(2); for turn in 0..<9 { self.swipe(turn % 2 == 0 ? 400 : -400); self.tap(self.at(self.level.W / 2 - 100 + CGFloat(turn) * 20, 250)); self.wait(0.3) } },
             38: { for _ in 0..<4 { self.wait(2) { _ in Motion() }; for _ in 0..<3 { self.tap(self.at(200, 300)) } } },
             46: { self.wait(12) { t in self.held(sin(t * 20) * 0.5, 0.5, 0.7) } },
             49: { self.write("123456"); self.wait(1); self.write("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"); self.wait(1) },
