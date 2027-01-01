@@ -109,10 +109,10 @@ final class GameAsleep: Level {
             on.box(-44, 118, 44, 126, 4, wood)
             on.box(-36, 130, 36, 168, 4, wood)
             on.circle(0, 149, 3.5, paint.ground)
-            on.line(-30, 166, -30, GameAsleep.floor - 3, wood, 6)
-            on.line(30, 166, 30, GameAsleep.floor - 3, wood, 6)
-            on.line(0, 84, 0, 112, metal, 5)
-            on.line(-13, 114, 13, 114, metal, 6)
+            on.stroke(-30, 166, -30, GameAsleep.floor - 3, wood, 6)
+            on.stroke(30, 166, 30, GameAsleep.floor - 3, wood, 6)
+            on.stroke(0, 84, 0, 112, metal, 5)
+            on.stroke(-13, 114, 13, 114, metal, 6)
             on.part(.through(-22, 46, 22, 46, 34, 82, -34, 82), light > 0.5 ? paint.fill : on.shade(0.4))
         }
     }
@@ -151,7 +151,7 @@ final class GameAsleep: Level {
     /// Its lid comes down over it, and leaves a line once shut.
     private func eye(_ on: Picture, _ x: CGFloat, _ open: CGFloat) {
         guard open >= 0.12 else {
-            on.line(.from(x - 8, 3) { $0.bend(x, 9, x + 8, 3) }, paint.ground, 3.2)
+            on.stroke(.from(x - 8, 3) { $0.bend(x, 9, x + 8, 3) }, paint.ground, 3.2)
             return
         }
         let top = -7 + 14 * (1 - open)
@@ -159,7 +159,7 @@ final class GameAsleep: Level {
             on.circle(x, 3, 9.5, paint.ground)
             on.circle(x + gaze.x * 3.5, 3 + gaze.y * 3.5, 3.6, paint.ink)
         }
-        on.line(x - 9, top, x + 9, top, paint.ground, 3.2)
+        on.stroke(x - 9, top, x + 9, top, paint.ground, 3.2)
     }
 
     private func cap(_ on: Picture, _ jump: CGFloat) {
@@ -171,8 +171,8 @@ final class GameAsleep: Level {
                 $0.bend(42, -44, 33, -18)
                 $0.close()
             }, paint.fill)
-            on.line(-35, -16, 35, -18, paint.ground, 19)
-            on.line(-35, -16, 35, -18, on.shade(0.75), 12)
+            on.stroke(-35, -16, 35, -18, paint.ground, 19)
+            on.stroke(-35, -16, 35, -18, on.shade(0.75), 12)
             on.circle(63 + sway, -28, 13, paint.ground)
             on.circle(63 + sway, -28, 9, on.shade(0.75))
         }
@@ -199,9 +199,9 @@ final class GameAsleep: Level {
             let seam = paint.ground.withAlphaComponent(0.55)
             for column in 1...10 {
                 let x = start + wide * CGFloat(column) / 10
-                on.line(.from(x, 60) { $0.bend(x + 5, 120, x - 2, 170) }, seam, 2.4)
+                on.stroke(.from(x, 60) { $0.bend(x + 5, 120, x - 2, 170) }, seam, 2.4)
             }
-            on.line(.from(start, 134 - swell * 0.3) { $0.bend(start + wide * 0.3, 120 - swell, end, 134) }, seam, 2.4)
+            on.stroke(.from(start, 134 - swell * 0.3) { $0.bend(start + wide * 0.3, 120 - swell, end, 134) }, seam, 2.4)
         }
         // The sheet, turned down over it
         on.part(.from(start - 8, 100) {

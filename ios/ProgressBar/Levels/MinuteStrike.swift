@@ -88,7 +88,7 @@ final class MinuteStrike: Level {
             on.part(.through(-66, 18, 66, 18, 66, 62, -66, 62), stone)
             on.part(.through(-52, -62, 52, -62, 52, 14, -52, 14), stone)
             on.part(.through(-62, -66, 62, -66, 0, -112), paint.fill)
-            on.line(0, -114, 0, -130, on.shade(0.6), 3.5)
+            on.stroke(0, -114, 0, -130, on.shade(0.6), 3.5)
             on.circle(0, -133, 5, on.shade(0.6))
             on.box(-60, panel - 15, 60, panel + 15, 5, paint.ground)
             // Its door
@@ -107,7 +107,7 @@ final class MinuteStrike: Level {
             on.circle(0, 0, 29, paint.ink)
             for hour in 0..<12 {
                 let at = CGFloat(hour) * .pi / 6
-                on.line(25 * sin(at), 25 * cos(at), 22 * sin(at), 22 * cos(at), paint.ground, hour % 3 == 0 ? 3.4 : 1.8)
+                on.stroke(25 * sin(at), 25 * cos(at), 22 * sin(at), 22 * cos(at), paint.ground, hour % 3 == 0 ? 3.4 : 1.8)
             }
             let date = now(), time = (Int(date.timeIntervalSince1970) + TimeZone.current.secondsFromGMT(for: date)) % 43_200
             hand(on, CGFloat(time) / 43_200, 13, 4.4, paint.ground)
@@ -118,13 +118,13 @@ final class MinuteStrike: Level {
     }
 
     private func hand(_ on: Picture, _ turn: CGFloat, _ long: CGFloat, _ width: CGFloat, _ color: UIColor) {
-        on.at(0, 0, turn: turn * 360) { on.line(0, 0, 0, -long, color, width) }
+        on.at(0, 0, turn: turn * 360) { on.stroke(0, 0, 0, -long, color, width) }
     }
 
     /// It hangs from the tower, and quivers when it is time.
     private func bell(_ on: Picture) {
-        on.line(towerX - 60, 46, bell, 46, on.shade(0.3), 7)
-        on.line(towerX - 60, 76, towerX - 84, 48, on.shade(0.3), 5)
+        on.stroke(towerX - 60, 46, bell, 46, on.shade(0.3), 7)
+        on.stroke(towerX - 60, 76, towerX - 84, 48, on.shade(0.3), 5)
         let since = (isRung ? struck : nil).map { $0 - MinuteStrike.swing }
         var turn = sin(life * 1.4)
         if let since, since > 0 { turn = 16 * sin(since * 24) } else if strikes { turn = 2.5 * sin(life * 46) }
@@ -152,8 +152,8 @@ final class MinuteStrike: Level {
             let blow = struck == nil ? 0 : since < swing ? CGFloat(since / swing) : isRung ? 1 : max(0, 1 - CGFloat(since - swing) * 2.4)
             for side in [-1, 1] as [CGFloat] {
                 let foot = side * (4 + stride)
-                on.line(side * 4, -20, foot, -3, legs, 7)
-                on.line(foot, -3, foot + 5, -3, legs, 6)
+                on.stroke(side * 4, -20, foot, -3, legs, 7)
+                on.stroke(foot, -3, foot + 5, -3, legs, 6)
             }
             on.at(0, -hop) {
                 let trembling = lift > 0.85 && struck == nil ? CGFloat(sin(life * 30)) * 2 : 0
@@ -162,16 +162,16 @@ final class MinuteStrike: Level {
                 on.circle(0, -53, 15, paint.ground)
                 on.circle(0, -53, 12, paint.ink)
                 on.circle(6, -54, 2, paint.ground)
-                on.line(.from(3, -47.5) { $0.bend(6, -46, 9, -48) }, paint.ground, 1.8)
+                on.stroke(.from(3, -47.5) { $0.bend(6, -46, 9, -48) }, paint.ground, 1.8)
                 // His hat jumps when he hits nothing
                 let jump = struck != nil && !isRung ? 14 * CGFloat(sin(min(1, since * 2) * .pi)) : 0, hat = on.shade(0.45)
-                on.line(-13, -61 - jump, 14, -61 - jump, hat, 4.5)
+                on.stroke(-13, -61 - jump, 14, -61 - jump, hat, 4.5)
                 on.box(-8, -76 - jump, 9, -60 - jump, 3, hat)
                 // Lifted behind his head, so as to be seen from in front
                 let up = lift * (1 - blow)
                 on.at(2 - 16 * up, -36 - 16 * up, turn: arm) {
-                    on.line(0, 0, 0, -44, paint.ground, 9)
-                    on.line(0, 0, 0, -44, legs, 4.5)
+                    on.stroke(0, 0, 0, -44, paint.ground, 9)
+                    on.stroke(0, 0, 0, -44, legs, 4.5)
                     on.part(.through(-10, -52, 10, -52, 10, -40, -10, -40), on.shade(0.75), round: 4, gap: 3)
                     on.circle(0, -8, 4.5, paint.ink)
                 }

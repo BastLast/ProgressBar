@@ -53,7 +53,7 @@ final class Picture: UIView {
         path.fill()
     }
 
-    func line(_ path: UIBezierPath, _ color: UIColor, _ width: CGFloat) {
+    func stroke(_ path: UIBezierPath, _ color: UIColor, _ width: CGFloat) {
         path.lineWidth = width
         path.lineCapStyle = .round
         path.lineJoinStyle = .round
@@ -61,13 +61,13 @@ final class Picture: UIView {
         path.stroke()
     }
 
-    func line(_ x: CGFloat, _ y: CGFloat, _ toX: CGFloat, _ toY: CGFloat, _ color: UIColor, _ width: CGFloat) {
-        line(.through(x, y, toX, toY, isClosed: false), color, width)
+    func stroke(_ x: CGFloat, _ y: CGFloat, _ toX: CGFloat, _ toY: CGFloat, _ color: UIColor, _ width: CGFloat) {
+        stroke(.through(x, y, toX, toY, isClosed: false), color, width)
     }
 
     func circle(_ x: CGFloat, _ y: CGFloat, _ radius: CGFloat, _ color: UIColor, line width: CGFloat = 0) {
         let path = UIBezierPath(ovalIn: CGRect(x: x - radius, y: y - radius, width: radius * 2, height: radius * 2))
-        if width > 0 { line(path, color, width) } else { fill(path, color) }
+        if width > 0 { stroke(path, color, width) } else { fill(path, color) }
     }
 
     /// From one corner to the other.
@@ -81,9 +81,9 @@ final class Picture: UIView {
 
     /// A flat part, its corners rounded, cut out from what is behind it.
     func part(_ path: UIBezierPath, _ color: UIColor, round: CGFloat = 3, gap: CGFloat = 4) {
-        if gap > 0 { line(path, paint.ground, round + 2 * gap) }
+        if gap > 0 { stroke(path, paint.ground, round + 2 * gap) }
         fill(path, color)
-        if round > 0 { line(path, color, round) }
+        if round > 0 { stroke(path, color, round) }
     }
 
     /// Drawn from there, turned by some degrees.
@@ -142,9 +142,4 @@ extension UIBezierPath {
     func curve(_ x1: CGFloat, _ y1: CGFloat, _ x2: CGFloat, _ y2: CGFloat, _ x: CGFloat, _ y: CGFloat) {
         addCurve(to: CGPoint(x: x, y: y), controlPoint1: CGPoint(x: x1, y: y1), controlPoint2: CGPoint(x: x2, y: y2))
     }
-}
-
-extension CGFloat {
-    /// Goes towards a goal, faster when it is far.
-    func towards(_ goal: CGFloat, _ speed: CGFloat, _ seconds: Double) -> CGFloat { self + (goal - self) * Swift.min(1, speed * CGFloat(seconds)) }
 }

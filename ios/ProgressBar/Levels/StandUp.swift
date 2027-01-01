@@ -118,7 +118,7 @@ final class StandUp: Level {
         for tree in StandUp.trees {
             let turn = -sag * (13 + 2 * CGFloat(sin(life * 2 + Double(tree.y))))
             on.at(floor, tree.y, turn: turn, scale: CGSize(width: tree.size, height: tree.size)) {
-                on.line(2, 0, -24, 0, green, 6)
+                on.stroke(2, 0, -24, 0, green, 6)
                 on.part(.through(-14, -19, -42, 0, -14, 19), green, round: 5, gap: 0)
                 on.part(.through(-34, -15, -60, 0, -34, 15), green, round: 5, gap: 2)
             }
@@ -131,13 +131,13 @@ final class StandUp: Level {
     private func tower(_ on: Picture) {
         on.at(0, StandUp.towerY) {
             let end = floor - 2, iron = on.shade(0.3), parts = Int((end + reach - 20) / 34), wide = (end + reach - 20) / CGFloat(parts)
-            on.line(14 - reach, 30, end, 30, iron, 4)
+            on.stroke(14 - reach, 30, end, 30, iron, 4)
             for part in 0..<parts {
                 let x = 20 - reach + CGFloat(part) * wide
-                on.line(x, part % 2 == 0 ? 8 : 30, x + wide, part % 2 == 0 ? 30 : 8, iron, 4)
+                on.stroke(x, part % 2 == 0 ? 8 : 30, x + wide, part % 2 == 0 ? 30 : 8, iron, 4)
             }
             for arm in 0...1 {
-                on.at(tail - 74 - CGFloat(arm) * 110, -6, turn: -75 * min(1, gone * 9) - 8 * cough) { on.line(0, 0, 0, -36, on.shade(0.45), 7) }
+                on.at(tail - 74 - CGFloat(arm) * 110, -6, turn: -75 * min(1, gone * 9) - 8 * cough) { on.stroke(0, 0, 0, -36, on.shade(0.45), 7) }
             }
             let outline = UIBezierPath.box(-reach, -8, end, 8, 8)
             on.fill(outline, paint.track)
@@ -184,8 +184,8 @@ final class StandUp: Level {
                 $0.bend(nose + 14, 14, -202, 26)
                 $0.close()
             }, paint.fill)
-            on.line(-52, 0, -14, 0, paint.ground, 11)
-            on.line(-52, 0, -14, 0, paint.fill, 5)
+            on.stroke(-52, 0, -14, 0, paint.ground, 11)
+            on.stroke(-52, 0, -14, 0, paint.fill, 5)
             passenger(on)
         }
     }
@@ -209,7 +209,7 @@ final class StandUp: Level {
                     on.circle(0, 1, 11, paint.ink)
                     let blink = life.truncatingRemainder(dividingBy: 2.9) < 0.12
                     for side in [-4, 4] as [CGFloat] { on.oval(side - 1.8, blink ? 0 : -2, side + 1.8, blink ? 1 : 3, paint.ground) }
-                    on.line(.from(-3.5, 7) { $0.bend(0, 7 + 6 * (stood - 0.5), 3.5, 7) }, paint.ground, 1.8)
+                    on.stroke(.from(-3.5, 7) { $0.bend(0, 7 + 6 * (stood - 0.5), 3.5, 7) }, paint.ground, 1.8)
                 }
             }
         }

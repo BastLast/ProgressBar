@@ -124,7 +124,7 @@ final class SpinPhone: Level {
                 on.circle(radius * cos(at), radius * sin(at), 1.9, paint.ink)
             }
             let arrow = on.isInkDark ? paint.ink : paint.onFill
-            on.line(UIBezierPath(arcCenter: .zero, radius: 27, startAngle: -.pi / 3, endAngle: 225 * .pi / 180, clockwise: true), arrow, 7)
+            on.stroke(UIBezierPath(arcCenter: .zero, radius: 27, startAngle: -.pi / 3, endAngle: 225 * .pi / 180, clockwise: true), arrow, 7)
             // Its head, at the end of the arc
             on.at(0, 0, turn: 228) { on.at(27, 0) { on.part(.through(-12, -1, 12, -1, 0, 16), arrow, gap: 0) } }
             on.circle(0, 0, 5, paint.ground)
@@ -146,12 +146,12 @@ final class SpinPhone: Level {
             on.box(12, -6, 50, 6, 5, on.shade(0.6))
             on.box(26, -19, 46, 19, 6, paint.ink)
             let start = 30 - long, end: CGFloat = 14, outline = UIBezierPath.box(start, -8, end, 8, 8)
-            on.line(outline, paint.ground, 9)
+            on.stroke(outline, paint.ground, 9)
             on.fill(outline, paint.track)
             if filled > 0 { on.clip(outline) { on.box(start, -8, start + (end - start) * CGFloat(filled) / 100, 8, 0, paint.fill) } }
             on.at(start + 4, 0, turn: -24) {
                 on.part(.through(4, -8, -38, -11, -44, -6, -44, 9, -38, 13, 4, 8), paint.ink)
-                on.line(-34, 1, -18, 1, paint.ground, 3.4)
+                on.stroke(-34, 1, -18, 1, paint.ground, 3.4)
             }
             on.circle(0, 0, 9, paint.ink)
             on.circle(0, 0, 3.4, paint.ground)
@@ -162,7 +162,7 @@ final class SpinPhone: Level {
         let seen = paint.ink.withAlphaComponent(CGFloat(min(1, note.age * 8) * max(0, min(1, (SpinPhone.noteSeconds - note.age) * 2))))
         on.at(note.x, note.y, turn: note.lean) {
             on.at(0, 0, turn: -20) { on.oval(-9, -6.5, 9, 6.5, seen) }
-            on.line(.from(7.5, -3) {
+            on.stroke(.from(7.5, -3) {
                 $0.to(7.5, -36)
                 $0.bend(10, -26, 19, -22)
             }, seen, 4)

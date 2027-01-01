@@ -117,8 +117,8 @@ final class InTheDark: Level {
         on.at(trunk, 0) {
             let top = -barY - 6, low = H - barY + 6, branch = InTheDark.branch, hole = InTheDark.hole, bark = on.shade(0.22)
             // Another branch, out of reach
-            on.line(.from(44, -66) { $0.bend(110, -84, 190, -130) }, bark, 15)
-            on.line(.from(112, -88) { $0.bend(134, -116, 138, -150) }, bark, 8)
+            on.stroke(.from(44, -66) { $0.bend(110, -84, 190, -130) }, bark, 15)
+            on.stroke(.from(112, -88) { $0.bend(134, -116, 138, -150) }, bark, 8)
             on.fill(.from(-46, top) {
                 $0.curve(-58, -60, -74, 20, -66, branch - 40)
                 $0.bend(-62, branch + 30, -112, low)
@@ -127,7 +127,7 @@ final class InTheDark: Level {
                 $0.curve(70, 20, 54, -60, 48, top)
                 $0.close()
             }, bark)
-            for line in InTheDark.bark { on.line(.from(line.x, line.from) { $0.bend(line.x + 7, (line.from + line.to) / 2, line.x - 2, line.to) }, on.shade(0.38), 3.5) }
+            for line in InTheDark.bark { on.stroke(.from(line.x, line.from) { $0.bend(line.x + 7, (line.from + line.to) / 2, line.x - 2, line.to) }, on.shade(0.38), 3.5) }
             on.oval(-54, hole - 60, 54, hole + 60, on.shade(0.38))
             on.oval(-46, hole - 52, 46, hole + 52, paint.ground)
         }
@@ -173,7 +173,7 @@ final class InTheDark: Level {
         on.oval(-22, 8, 22, 60, on.shade(0.85))
         for feather in 0..<5 {
             let x = CGFloat(feather % 3 - 1) * 12 + (feather > 2 ? 6 : 0), y = 24 + CGFloat(feather / 3) * 11
-            on.line(.from(x - 4, y) { $0.bend(x, y + 6, x + 4, y) }, on.shade(0.45), 2.6)
+            on.stroke(.from(x - 4, y) { $0.bend(x, y + 6, x + 4, y) }, on.shade(0.45), 2.6)
         }
         // By day it opens one eye now and then, hardly
         let peek: CGFloat = sulking <= 0 && life.truncatingRemainder(dividingBy: 5.2) > 4.4 ? 0.22 : 0
@@ -187,7 +187,7 @@ final class InTheDark: Level {
             on.circle(0, 0, 18, paint.ground)
             on.circle(0, 0, 15.5, open > 0.1 ? paint.ink : on.shade(0.75))
             guard open > 0.1 else {
-                on.line(.from(-9, 2) { $0.bend(0, 9, 9, 2) }, paint.ground, 3.2)
+                on.stroke(.from(-9, 2) { $0.bend(0, 9, 9, 2) }, paint.ground, 3.2)
                 return
             }
             let lid = -15.5 + 31 * (1 - open)
@@ -198,7 +198,7 @@ final class InTheDark: Level {
             }
             if open < 0.97 {
                 on.clip(.box(-16, -16, 16, lid, 0)) { on.circle(0, 0, 15.5, on.shade(0.75)) }
-                on.line(-14, lid, 14, lid, paint.ground, 3)
+                on.stroke(-14, lid, 14, lid, paint.ground, 3)
             }
         }
     }
@@ -209,7 +209,7 @@ final class InTheDark: Level {
             let turn = CGFloat(sin(life * 1.3 + Double(index) * 1.7)) * 3 + CGFloat(sin(life * 40)) * 7 * shiver
             on.at(twig.place * reach, InTheDark.branch + twig.side * 5, turn: turn) {
                 let long = twig.side * twig.long
-                on.line(.from(0, 0) { $0.bend(4, long * 0.5, 14, long) }, paint.track, 6)
+                on.stroke(.from(0, 0) { $0.bend(4, long * 0.5, 14, long) }, paint.track, 6)
                 for (along, lean) in [(0.5, 60), (0.75, -70), (1, 8)] as [(CGFloat, CGFloat)] {
                     on.at(14 * along * along, long * along, turn: lean + (twig.side > 0 ? 180 : 0)) { leaf(on, 1) }
                 }

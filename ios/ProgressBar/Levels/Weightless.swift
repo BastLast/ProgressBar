@@ -117,10 +117,10 @@ final class Weightless: Level {
                 arc.apply(.init(scaleX: 1, y: 0.25))
                 return arc
             }
-            on.line(half(.pi), ring, 5)
+            on.stroke(half(.pi), ring, 5)
             on.circle(0, 0, 29, on.shade(0.3))
-            on.line(half(0), paint.ground, 11)
-            on.line(half(0), ring, 5)
+            on.stroke(half(0), paint.ground, 11)
+            on.stroke(half(0), ring, 5)
         }
     }
 
@@ -141,28 +141,28 @@ final class Weightless: Level {
         let x = home + spot.x + 16, y = Weightless.feet - spot.y - 52, end = lander - 34
         if isWon {
             // Let go of at last
-            on.line(.from(x, y) { $0.curve(x + 50, y + 40, x - 6, y + 90, x + 34, y + 140) }, paint.fill, 4)
+            on.stroke(.from(x, y) { $0.curve(x + 50, y + 40, x - 6, y + 90, x + 34, y + 140) }, paint.fill, 4)
             return
         }
         let low = min(Weightless.feet - 2, (y + 84) / 2 + 150 * (1 - share) + 20), wave = CGFloat(sin(life * 2.1)) * (4 + 22 * share)
-        on.line(.from(x, y) { $0.curve(x + (end - x) * 0.3, low + wave, x + (end - x) * 0.66, low - wave, end, 84) }, paint.fill, 4)
+        on.stroke(.from(x, y) { $0.curve(x + (end - x) * 0.3, low + wave, x + (end - x) * 0.66, low - wave, end, 84) }, paint.fill, 4)
     }
 
     private func lander(_ on: Picture) {
         on.at(lander, Weightless.feet) {
             let leg = on.shade(0.45)
             for side in [-1, 1] as [CGFloat] {
-                on.line(side * 30, -44, side * 58, -5, leg, 6)
-                on.line(side * 14, -36, side * 50, -16, leg, 4)
-                on.line(side * 48, -3, side * 68, -3, leg, 6)
+                on.stroke(side * 30, -44, side * 58, -5, leg, 6)
+                on.stroke(side * 14, -36, side * 50, -16, leg, 4)
+                on.stroke(side * 48, -3, side * 68, -3, leg, 6)
             }
             on.part(.through(-11, -34, 11, -34, 18, -16, -18, -16), on.shade(0.3))
             on.part(.through(-42, -72, 42, -72, 42, -40, 30, -32, -30, -32, -42, -40), paint.fill)
             on.part(.through(-24, -124, 20, -124, 38, -104, 34, -78, -34, -78, -38, -104), paint.ink)
             on.circle(-10, -101, 11, paint.ground)
-            on.line(-16, -106, -9, -109, on.shade(0.6), 3)
-            on.line(14, -106, 22, -94, on.shade(0.45), 5)
-            on.line(8, -126, 8, -146, on.shade(0.6), 3.5)
+            on.stroke(-16, -106, -9, -109, on.shade(0.6), 3)
+            on.stroke(14, -106, 22, -94, on.shade(0.45), 5)
+            on.stroke(8, -126, 8, -146, on.shade(0.6), 3.5)
             on.circle(8, -149, 4.5, life.truncatingRemainder(dividingBy: 1.6) < 0.8 ? paint.fill : on.shade(0.3))
         }
     }
@@ -170,7 +170,7 @@ final class Weightless: Level {
     /// Nothing blows here: a bar holds it up, and it only trembles.
     private func flag(_ on: Picture) {
         on.at(-reach * 0.86, Weightless.feet) {
-            on.line(0, -2, 0, -84, on.shade(0.6), 4)
+            on.stroke(0, -2, 0, -84, on.shade(0.6), 4)
             let wave = CGFloat(sin(life * 1.3)) * 3
             on.part(.from(4, -82) {
                 $0.to(52, -82)
@@ -195,14 +195,14 @@ final class Weightless: Level {
         on.circle(0, -80, 25, paint.ink)
         let visor = UIBezierPath.box(-18, -94, 20, -66, 14)
         on.fill(visor, paint.ground)
-        on.clip(visor) { on.line(-10, -84, 0, -96, on.shade(0.45), 5) }
+        on.clip(visor) { on.stroke(-10, -84, 0, -96, on.shade(0.45), 5) }
         // Two eyes that look up, where they would like to be
         let blink = life.truncatingRemainder(dividingBy: 3.3) < 0.12
         for eye in [-4, 8] as [CGFloat] { on.oval(eye - 2.4, blink ? -80 : -84, eye + 2.4, blink ? -79 : -77, paint.ink) }
     }
 
     private func limb(_ on: Picture, _ path: UIBezierPath, _ width: CGFloat) {
-        on.line(path, paint.ground, width + 8)
-        on.line(path, paint.ink, width)
+        on.stroke(path, paint.ground, width + 8)
+        on.stroke(path, paint.ink, width)
     }
 }
