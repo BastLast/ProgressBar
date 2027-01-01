@@ -38,6 +38,9 @@ class InTheDark : SensorLevel(Sensor.TYPE_LIGHT) {
     private var night = 0
     private var nightFor = 0f
 
+    /** How long it has been rather dark, for the sensors that see the glow of the screen whatever one does. */
+    private var darkFor = 0f
+
     @VisibleForTesting
     internal var isOut = false
         private set
@@ -72,8 +75,13 @@ class InTheDark : SensorLevel(Sensor.TYPE_LIGHT) {
         brightest = maxOf(brightest, (now * 1.2).toInt())
 
         // Someone already in the dark has to see the light first
-        night = if (brightest < SOME_LIGHT) 0 else FULL - FULL * now / brightest
+        night = if (brightest < SOME_LIGHT) 0 else ((1 - now / brightest.toFloat()) / DARK_ENOUGH * FULL).toInt().coerceIn(0, FULL)
+        show()
+    }
+
+    private fun show() {
         filled = when {
+            !isHard && darkFor > PATIENCE_SECONDS -> FULL
             !isHard -> night
             !isOut -> night / 2
             night <= DAY -> FULL
@@ -112,6 +120,8 @@ class InTheDark : SensorLevel(Sensor.TYPE_LIGHT) {
         shiver = shiver.towards(0f, 4f, seconds)
         nudge = nudge.towards(0f, 2.4f, seconds)
         nightFor = if (night >= NIGHT) nightFor + seconds else 0f
+        darkFor = if (night >= RATHER_DARK) darkFor + seconds else 0f
+        if (!isHard && darkFor > PATIENCE_SECONDS && filled < FULL) show()
         if (isHard && nightFor > 1) isOut = true
         // Gone when the night has come, and home again with the day
         flown = if (if (isHard) isOut && filled < FULL else filled == FULL) flown + seconds else 0f
@@ -277,8 +287,14 @@ class InTheDark : SensorLevel(Sensor.TYPE_LIGHT) {
 
     private companion object {
         /** From how dark it is night, and under what it is day again, in the HARDCORE mode. */
-        const val NIGHT = 95
+        const val NIGHT = 75
         const val DAY = 30
+/** Many sensors never come down to nothing: that much of the light gone is the dark. */
+        const val DARK_ENOUGH = 0.85f
+
+        /** In percent: a hand that stays there has done what it could. */
+        const val RATHER_DARK = 75
+        const val PATIENCE_SECONDS = 1.5f
         const val SOME_LIGHT = 4
 
         /** From the place of a bar, down to the branch, the middle of the hole, and the moon above it. */
