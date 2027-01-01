@@ -88,7 +88,7 @@ class HardLot4Test : HardPlayer() {
             while (!isOver) {
                 waitFor { (this as SlowSnail).safeFor > 2.4f }
                 val way = filled() / 100f
-                if (!isOver) glide(62 - reach + way * (2 * reach - 124) to 60f, 62 - reach + (way + 0.2f) * (2 * reach - 124) to 60f, during = 1_700)
+                if (!isOver) glide(62 - reach + way * (2 * reach - 124) to 60f, 62 - reach + (way + 0.17f) * (2 * reach - 124) to 60f, during = 1_600)
             }
         },
         33 to {

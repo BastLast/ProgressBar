@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.MotionEvent
 import androidx.annotation.VisibleForTesting
 import androidx.core.view.isInvisible
+import androidx.core.view.isVisible
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.Sound
 import kotlin.math.abs
@@ -41,6 +42,7 @@ class TapeMeasure : Level() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         bar.isInvisible = true
+        scene.isVisible = true
         if (isHard) snake.marks = marks
     }
 
