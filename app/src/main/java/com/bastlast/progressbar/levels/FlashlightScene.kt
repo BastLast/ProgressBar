@@ -125,7 +125,7 @@ private fun Canvas.bat(scene: Scene, night: Int, day: Int, light: Float, surpris
 /** Far away, beyond the mouth of the cave. Its light is seen as well from the corner of an eye. */
 internal fun Canvas.lighthouse(scene: Scene, night: Int, day: Int, shine: Float) {
     val sky = night.towards(day, 0.2f + 0.12f * shine)
-    withTranslation(scene.edges.left * 0.66f, -98f) {
+    withTranslation(scene.edges.left * 0.6f, -90f) {
         val mouth = from(-62f, 46f) { cubicTo(-76f, -8f, -44f, -52f, -4f, -48f); cubicTo(44f, -52f, 72f, -6f, 60f, 46f); quadTo(0f, 56f, -62f, 46f); close() }
         drawPath(mouth, scene.solid(sky))
         save()
