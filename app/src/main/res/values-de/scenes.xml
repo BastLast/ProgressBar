@@ -6,7 +6,7 @@
     <string name="scene8">Eine Posaune unter dem Balken; ihr Zug lässt sich ziehen, und aus dem Trichter kommen Wellen</string>
     <string name="scene9">Ein Knopf mit zwei Augen und zwei Beinen auf einem von fünf Simsen unter dem Balken; berührt, springt er auf ein anderes</string>
     <string name="scene12">Ein Knopf zittert im Schnee, unter einem Balken voller Eiszapfen</string>
-    <string name="scene13">Ein zu voll gepackter Koffer auf einem Laufband, das der Balken ist; drei Ziffern verschließen ihn</string>
+    <string name="scene13">Ein Wasserkocher auf seinem Sockel mit drei Reglern, jeder mit einer Ziffer; der Balken ist sein Thermometer</string>
     <string name="scene10">Zwei Kegel spielen auf dem Balken Tischtennis; der Ball hüpft auf dem Schläger des linken</string>
     <string name="scene7">Ein Aufzug, der am Balken hängt, über den Türen steht 100; davor warten ein Nilpferd, eine Giraffe und ein Pinguin, jeder mit seinem Gewicht beschriftet</string>
     <string name="scene15">Hinter dem Balken wartet eine Menge auf ihren Rhythmus; darunter eine Trommel mit zwei Strichen und ein Becken mit einem</string>
@@ -79,12 +79,12 @@
     <string name="scene90">Eine Maus vor ihrem Loch, ein Käse am anderen Ende des Balkens, und dazwischen schläft eine dicke Katze auf dem Rücken</string>
     <string name="scene91">Ein zur Schleife gebundener Schnürsenkel</string>
     <string name="scene92">Jemand mit Hut rollt auf einer Straße einen Teppich aus und geht dann hinter einem Haus weiter, das am Ende eine Tür hat; der Knopf öffnet sie</string>
-    <string name="scene93">Neun Punkte auf einem nicht ganz sauberen Bildschirm</string>
+    <string name="scene93">Ein Telefon lehnt am Tisch, gesperrt mit neun Punkten in drei Reihen; daneben eine Tüte Pommes</string>
     <string name="scene94">Ein Balken aus blassem Plastik und eine Lampe mit Kette, die auf einer Schiene darüber gleitet</string>
     <string name="scene94_on">Lampe an, bei %d %% der Schiene</string>
     <string name="scene94_off">Lampe aus, %d %% des Balkens leuchten</string>
-    <string name="scene95">Eine volle Zahnpastatube, liegend, mit Deckel</string>
-    <string name="scene96">Ein Balken mit fünf Teilen, ein Glas mit fünf und ein Glas mit drei</string>
+    <string name="scene95">Ein Badezimmer; unter dem Regal, das der Balken ist, eine Zahnpastatube mit Deckel und ein Zahn, der seine Bürste hinhält</string>
+    <string name="scene96">Ein zu drei Fünfteln voller Balken, ein großes leeres und ein kleines volles Glas; dazwischen passt ein Barmann mit Schnurrbart auf</string>
     <string name="scene97">Eine Katze schläft auf dem Balken</string>
     <string name="scene98">Ein Roboter hält den Balken über seinen Kopf; ein schon gedrückter Knopf steckt in seinem Mund fest und lässt ihn husten</string>
     <string name="scene99">99 Prozent und ein Rad, das sich endlos dreht</string>

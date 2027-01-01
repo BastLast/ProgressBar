@@ -6,7 +6,7 @@
     <string name="scene8">Een trombone onder de balk; de schuif kan worden uitgetrokken, en uit de beker komen golven</string>
     <string name="scene9">Een knop met twee ogen en twee benen, op een van de vijf richels onder de balk; aangeraakt springt hij naar een andere</string>
     <string name="scene12">Een knop staat te rillen in de sneeuw, onder een balk vol ijspegels</string>
-    <string name="scene13">Een te volle koffer op een lopende band, die de balk is; drie cijfers houden hem dicht</string>
+    <string name="scene13">Een waterkoker op zijn voet, met drie knoppen met elk een cijfer; de balk is zijn thermometer</string>
     <string name="scene10">Twee kegels spelen tafeltennis op de balk; de bal stuitert op het batje van de linker</string>
     <string name="scene7">Een lift die aan de balk hangt, met 100 boven de deuren; ervoor wachten een nijlpaard, een giraf en een pinguïn, elk met zijn gewicht erop</string>
     <string name="scene15">Achter de balk wacht een menigte op haar ritme; eronder een trommel met twee streepjes en een bekken met één</string>
@@ -79,12 +79,12 @@
     <string name="scene90">Een muis voor haar holletje, een kaas aan het andere eind van de balk, en ertussen een dikke kat die op zijn rug slaapt</string>
     <string name="scene91">Een veter in een strik</string>
     <string name="scene92">Iemand met een hoed rolt een tapijt uit langs een straat en loopt dan door achter een huis met aan het eind een deur; de knop opent die</string>
-    <string name="scene93">Negen stippen op een scherm dat niet helemaal schoon is</string>
+    <string name="scene93">Een telefoon tegen de tafel, vergrendeld met negen stippen in drie rijen; ernaast een bakje friet</string>
     <string name="scene94">Een balk van bleek plastic, en een lamp met een kettinkje die erboven over een rail schuift</string>
     <string name="scene94_on">Lamp aan, op %d%% van de rail</string>
     <string name="scene94_off">Lamp uit, %d%% van de balk gloeit</string>
-    <string name="scene95">Een volle tube tandpasta die plat ligt, met de dop erop</string>
-    <string name="scene96">Een balk van vijf delen, een glas van vijf en een glas van drie</string>
+    <string name="scene95">Een badkamer; onder de plank, die de balk is, een tube tandpasta met de dop erop en een tand die zijn borstel uitsteekt</string>
+    <string name="scene96">Een balk die voor drie vijfde vol is, een groot leeg glas en een klein vol glas; ertussen houdt een barman met een snor je in de gaten</string>
     <string name="scene97">Een kat die op de balk slaapt</string>
     <string name="scene98">Een robot houdt de balk boven zijn hoofd; een al ingedrukte knop zit vast in zijn mond en doet hem hoesten</string>
     <string name="scene99">99 procent, en een wieltje dat blijft draaien</string>

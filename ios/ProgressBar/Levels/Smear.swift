@@ -7,6 +7,8 @@ final class Smear: UIView {
     private let paint: Paint, points: [CGPoint]
     /// How far the phone is tilted, in degrees.
     var tilt = 0.0 { didSet { if gleam > 0 || isSeen { isSeen = gleam > 0; setNeedsDisplay() } } }
+    /// How much of it is gone for good, from 0 to 1.
+    var wiped = 0.0
     private var isSeen = false
 
     init(_ paint: Paint, _ points: [CGPoint]) {
@@ -25,7 +27,7 @@ final class Smear: UIView {
     private func smooth(_ share: Double) -> Double { let x = share.clamped(0, 1); return x * x * (3 - 2 * x) }
 
     /// How much of the light the mark sends back, from 0 to 1.
-    var gleam: Double { smooth((tilt - Smear.dark) / (Smear.bright - Smear.dark)) * smooth((Smear.tooFar - tilt) / (Smear.tooFar - Smear.dazzled)) }
+    var gleam: Double { (1 - wiped) * smooth((tilt - Smear.dark) / (Smear.bright - Smear.dark)) * smooth((Smear.tooFar - tilt) / (Smear.tooFar - Smear.dazzled)) }
 
     /// The reflection slides along the mark with the tilt, and is halfway when the light is at its best.
     private var shine: CGPoint {

@@ -260,7 +260,7 @@
 "scene102" = "Ein Balken hinter einem Zaun, nur zwischen den Brettern zu sehen";
 "scene11" = "Eine ganze Szene, die auf der Seite liegt: eine Rakete auf ihrer Startrampe und ein Turm, der der Balken ist";
 "scene12" = "Ein Knopf zittert im Schnee, unter einem Balken voller Eiszapfen";
-"scene13" = "Ein zu voll gepackter Koffer auf einem Laufband, das der Balken ist; drei Ziffern verschließen ihn";
+"scene13" = "Ein Wasserkocher auf seinem Sockel mit drei Reglern, jeder mit einer Ziffer; der Balken ist sein Thermometer";
 "scene14" = "Ein Stecker am Ende eines Kabels sucht eine Steckdose; am anderen Ende hängt ein Akku, und der ist der Balken";
 "scene15" = "Hinter dem Balken wartet eine Menge auf ihren Rhythmus; darunter eine Trommel mit zwei Strichen und ein Becken mit einem";
 "scene16" = "Eine Landschaft, deren Horizont der Balken ist: Dahinter geht die Sonne auf, über dem Wasser und einem kleinen Boot";
@@ -339,12 +339,12 @@
 "scene90" = "Eine Maus vor ihrem Loch, ein Käse am anderen Ende des Balkens, und dazwischen schläft eine dicke Katze auf dem Rücken";
 "scene91" = "Ein zur Schleife gebundener Schnürsenkel";
 "scene92" = "Jemand mit Hut rollt auf einer Straße einen Teppich aus und geht dann hinter einem Haus weiter, das am Ende eine Tür hat; der Knopf öffnet sie";
-"scene93" = "Neun Punkte auf einem nicht ganz sauberen Bildschirm";
+"scene93" = "Ein Telefon lehnt am Tisch, gesperrt mit neun Punkten in drei Reihen; daneben eine Tüte Pommes";
 "scene94" = "Ein Balken aus blassem Plastik und eine Lampe mit Kette, die auf einer Schiene darüber gleitet";
 "scene94_off" = "Lampe aus, %d %% des Balkens leuchten";
 "scene94_on" = "Lampe an, bei %d %% der Schiene";
-"scene95" = "Eine volle Zahnpastatube, liegend, mit Deckel";
-"scene96" = "Ein Balken mit fünf Teilen, ein Glas mit fünf und ein Glas mit drei";
+"scene95" = "Ein Badezimmer; unter dem Regal, das der Balken ist, eine Zahnpastatube mit Deckel und ein Zahn, der seine Bürste hinhält";
+"scene96" = "Ein zu drei Fünfteln voller Balken, ein großes leeres und ein kleines volles Glas; dazwischen passt ein Barmann mit Schnurrbart auf";
 "scene97" = "Eine Katze schläft auf dem Balken";
 "scene98" = "Ein Roboter hält den Balken über seinen Kopf; ein schon gedrückter Knopf steckt in seinem Mund fest und lässt ihn husten";
 "scene99" = "99 Prozent und ein Rad, das sich endlos dreht";

@@ -25,6 +25,8 @@ extension SolveTests {
                 for turn in 0..<10 { if l.filled > best.0 { best = (l.filled, turn) }; press("digit\(index)") }
                 for _ in 0..<best.1 { press("digit\(index)") }
             }
+            // It whistles first
+            wait(1.2)
         case 19: for _ in 0..<5 { press("number") }
         case 20: wait(4); tap(at(W / 2, H - 20)); XCTAssertEqual(l.filled, 0); wait(0.9); XCTAssertEqual(l.filled, 0, "a second of calm first"); wait(10)
         case 24: (find("left") as! Key).isHighlighted = true; (find("right") as! Key).isHighlighted = true; wait(3)

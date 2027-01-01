@@ -6,7 +6,7 @@
     <string name="scene8">Trombon di bawah bar; pipa gesernya bisa ditarik, dan gelombang keluar dari corongnya</string>
     <string name="scene9">Tombol bermata dua dan berkaki dua, di salah satu dari lima papan di bawah bar; ia melompat ke papan lain saat disentuh</string>
     <string name="scene12">Sebuah tombol menggigil di salju, di bawah bar yang penuh es gantung</string>
-    <string name="scene13">Koper yang terlalu penuh, di atas ban berjalan yaitu bar; tiga angka menguncinya</string>
+    <string name="scene13">Ketel di atas dudukannya, yang punya tiga pengatur, masing-masing dengan satu angka; bar adalah termometernya</string>
     <string name="scene10">Dua pin bermain tenis meja di atas bar; bolanya memantul di bet yang kiri</string>
     <string name="scene7">Lift yang tergantung pada bar, dengan tulisan 100 di atas pintunya; di depannya menunggu kuda nil, jerapah, dan penguin, masing-masing dengan beratnya</string>
     <string name="scene15">Di balik bilah, kerumunan menunggu iramanya; di bawahnya ada drum bergaris dua dan simbal bergaris satu</string>
@@ -79,12 +79,12 @@
     <string name="scene90">Tikus di depan lubangnya, keju di ujung lain bar, dan di antaranya seekor kucing gemuk tidur telentang</string>
     <string name="scene91">Tali sepatu yang diikat pita</string>
     <string name="scene92">Seseorang bertopi membentangkan karpet di sepanjang jalan, lalu terus berjalan di belakang rumah yang punya pintu di ujungnya; tombol membukanya</string>
-    <string name="scene93">Sembilan titik di layar yang tidak begitu bersih</string>
+    <string name="scene93">Ponsel yang bersandar di meja, terkunci dengan sembilan titik dalam tiga baris; di sampingnya, sekotak kentang goreng</string>
     <string name="scene94">Bar dari plastik pucat, dan lampu berantai yang bergeser pada rel di atasnya</string>
     <string name="scene94_on">Lampu menyala, di %d%% rel</string>
     <string name="scene94_off">Lampu mati, %d%% bar berpendar</string>
-    <string name="scene95">Tabung pasta gigi penuh yang tergeletak, dengan tutup terpasang</string>
-    <string name="scene96">Bar untuk lima bagian, gelas untuk lima bagian, dan gelas untuk tiga bagian</string>
+    <string name="scene95">Kamar mandi; di bawah rak, yaitu bar, ada tube pasta gigi bertutup dan sebuah gigi yang menyodorkan sikatnya</string>
+    <string name="scene96">Bar yang terisi tiga perlima, gelas besar kosong dan gelas kecil penuh; di antaranya, bartender berkumis mengawasimu</string>
     <string name="scene97">Kucing yang tidur di atas bar</string>
     <string name="scene98">Robot mengangkat bar di atas kepalanya; tombol yang sudah tertekan tersangkut di mulutnya dan membuatnya batuk</string>
     <string name="scene99">99 persen, dan roda yang terus berputar</string>

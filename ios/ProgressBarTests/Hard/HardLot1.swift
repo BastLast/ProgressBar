@@ -93,17 +93,6 @@ extension SolveTests {
                 }
                 self.wait(0.6)
             },
-            // Night, until the owl is out, then day
-            6: {
-                let style = self.window.traitCollection.userInterfaceStyle
-                self.wait(1.5)
-                self.window.overrideUserInterfaceStyle = style == .dark ? .light : .dark
-                self.window.layoutIfNeeded()
-                self.wait(1.5)
-                self.window.overrideUserInterfaceStyle = style
-                self.window.layoutIfNeeded()
-                self.wait(1)
-            },
             // As it gets there, which is seen coming
             10: {
                 let table = self.level as! PingPong

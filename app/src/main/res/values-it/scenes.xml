@@ -6,7 +6,7 @@
     <string name="scene8">Un trombone sotto la barra; la sua coulisse si può tirare, e dalla campana escono onde</string>
     <string name="scene9">Un pulsante con due occhi e due gambe, su una delle cinque mensole sotto la barra; salta su un’altra quando lo si tocca</string>
     <string name="scene12">Un pulsante trema nella neve, sotto una barra piena di ghiaccioli</string>
-    <string name="scene13">Una valigia troppo piena, su un nastro che è la barra; tre cifre la chiudono</string>
+    <string name="scene13">Un bollitore sulla sua base, che ha tre manopole con una cifra ciascuna; la barra è il suo termometro</string>
     <string name="scene10">Due birilli giocano a ping-pong sulla barra; la pallina rimbalza sulla racchetta di quello a sinistra</string>
     <string name="scene7">Un ascensore appeso alla barra, con scritto 100 sopra le porte; sul pianerottolo un ippopotamo, una giraffa e un pinguino, ognuno con il suo peso addosso</string>
     <string name="scene15">Dietro la barra una folla aspetta il suo ritmo; sotto, un tamburo con due trattini e un piatto con uno solo</string>
@@ -79,12 +79,12 @@
     <string name="scene90">Un topo davanti alla sua tana, un formaggio all\'altro capo della barra e, in mezzo, un grosso gatto che dorme sulla schiena</string>
     <string name="scene91">Un laccio annodato a fiocco</string>
     <string name="scene92">Qualcuno con il cappello srotola un tappeto lungo una strada, poi prosegue dietro una casa con una porta in fondo; il pulsante la apre</string>
-    <string name="scene93">Nove punti su uno schermo non proprio pulito</string>
+    <string name="scene93">Un telefono appoggiato sul tavolo, bloccato da nove punti su tre file; accanto, una scatola di patatine fritte</string>
     <string name="scene94">Una barra di plastica pallida e una lampada con catenella che scorre su un binario sopra di essa</string>
     <string name="scene94_on">Lampada accesa, al %d%% del binario</string>
     <string name="scene94_off">Lampada spenta, brilla il %d%% della barra</string>
-    <string name="scene95">Un tubetto di dentifricio pieno, sdraiato, con il suo tappo</string>
-    <string name="scene96">Una barra da cinque parti, un bicchiere da cinque e un bicchiere da tre</string>
+    <string name="scene95">Un bagno; sotto la mensola, che è la barra, un tubetto di dentifricio con il tappo e un dente che porge lo spazzolino</string>
+    <string name="scene96">Una barra piena per tre quinti, un bicchiere grande vuoto e uno piccolo pieno; in mezzo, un barista con i baffi ti tiene d’occhio</string>
     <string name="scene97">Un gatto che dorme sulla barra</string>
     <string name="scene98">Un robot tiene la barra sopra la testa; un pulsante già premuto è incastrato nella sua bocca e lo fa tossire</string>
     <string name="scene99">99 per cento, e una rotella che gira senza fine</string>

@@ -24,10 +24,19 @@ import kotlin.random.Random
 /**
  * Someone unlocked this level with greasy fingers: draw the pattern again, along the mark they left. As on a real
  * screen, it is only seen when the light catches it: the phone has to be tilted a little, any way, from how it was
- * held when the level opened. Where nothing can be felt, the light passes by itself.
+ * held when the level opened. Where nothing can be felt, the light passes by itself. Their fries are still there.
+ *
+ * HARDCORE: eight dots, and the mark is wiped off for good once it has been seen for four seconds. A wrong pattern is a
+ * fall.
  */
 class GreasyPattern : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private val scene: Scene by lazy { Scene(this, R.string.scene93, step = ::step, draw = { paint() }, touch = ::touch) }
+    private val crayon by lazy { Crayon(scene) }
+    override val fuse = 50
+    private val patterns by lazy { hard(PATTERNS, LONGER) }
+
+    /** How long the mark has been seen, in the HARDCORE mode. */
+    private var seen = 0f
     private var pattern = 0
 
     /** The dots gone through, and the finger that draws. */
@@ -47,14 +56,14 @@ class GreasyPattern : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
 
     /** How much of the light the mark sends back, from 0 to 1. */
     @VisibleForTesting
-    internal val gleam get() = smooth((tilt - DARK) / (BRIGHT - DARK)) * smooth((TOO_FAR - tilt) / (TOO_FAR - DAZZLED))
+    internal val gleam get() = hard(1f, smooth((MEMORY - seen) * 1.5f)) * smooth((tilt - DARK) / (BRIGHT - DARK)) * smooth((TOO_FAR - tilt) / (TOO_FAR - DAZZLED))
 
     @VisibleForTesting
-    internal val path get() = PATTERNS[pattern].map(Char::digitToInt)
+    internal val path get() = patterns[pattern].map(Char::digitToInt)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        pattern = savedInstanceState?.getInt(PATTERN) ?: Random.nextInt(PATTERNS.size)
+        pattern = savedInstanceState?.getInt(PATTERN) ?: Random.nextInt(hard(PATTERNS, LONGER).size)
         scene.doOnLayout {
             bar.translationY = BAR_Y * scene.unit
             number.translationX = bar.left.toFloat() - number.left
@@ -125,7 +134,7 @@ class GreasyPattern : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         }
         if (drawn.size > 1) {
             trembling = 1f
-            shake()
+            if (isHard) fall() else shake()
         }
         drawn.clear()
     }
@@ -133,6 +142,7 @@ class GreasyPattern : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private fun step(seconds: Float) {
         trembling = (trembling - seconds * 2.5f).coerceAtLeast(0f)
         awake += seconds
+        if (gleam > 0.05f || seen > MEMORY - 1) seen += seconds
         val up = up
         if (up == null) {
             tilt = (awake % SWEEP_SECONDS - SWEEP_AFTER) * SWEEP_SPEED
@@ -150,6 +160,13 @@ class GreasyPattern : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     }
 
     private fun Canvas.paint() {
+        crayon.run {
+            canvas = this@paint
+            val isOpen = if (filled == FULL) 1f else 0f
+            crumbs(FRIES, TABLE)
+            fries(FRIES, TABLE, trembling, isOpen)
+            lockedPhone(dotX(4), dotY(4), 150f, 150f, isOpen)
+        }
         smear()
         val shaken = sin(trembling * 40) * trembling * 7
         for (dot in 0..8) {
@@ -202,7 +219,15 @@ class GreasyPattern : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     internal companion object {
         /** Six dots each, every one next to the one before. */
         val PATTERNS = listOf("012467", "210345", "048763", "630148", "134576", "254367", "852146", "034125", "741036", "678540")
+
+        /** Eight dots each, for the HARDCORE mode, and how long their mark lasts under the light, in seconds. */
+        val LONGER = listOf("21034587", "63012587", "04125876", "25874103", "85214763", "01254367")
+        private const val MEMORY = 4f
         private const val PATTERN = "pattern"
+
+        /** Where the fries are, and the table they are on. */
+        private const val FRIES = 242f
+        private const val TABLE = 160f
         private const val BAR_Y = 178f
 
         /** In degrees: from where the light catches the mark, where it is at its best, and where it is lost again. */

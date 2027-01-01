@@ -2,12 +2,12 @@ package com.bastlast.progressbar.levels
 
 import android.graphics.Canvas
 import android.graphics.Path
-import android.graphics.PathMeasure
 import android.graphics.PointF
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorManager
 import android.os.Bundle
+import android.view.HapticFeedbackConstants
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
@@ -34,12 +34,12 @@ import kotlin.math.sqrt
 /**
  * The last level: ten moves learnt on the way, each filling a piece of the bar, then the bar is pulled over the
  * whole screen, in the colours of the hundred levels. The phone does not have to feel anything: what is played
- * with it can be played on its picture too.
+ * with it can be played on its picture too. Each move is shown as the level it was learnt in, in small.
+ *
+ * HARDCORE: ten memories of that mode, by its rules: see [HardFinale]. One fuse for all.
  */
 class GrandFinale : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     internal enum class Move { PRESS, SWIPE, HOLD, NUMBER, STRETCH, VOLUME, TILT, NOTHING, LEAK, PULL }
-
-    private class Drop(val x: Float, var y: Float, var speed: Float)
 
     private val scene: Scene by lazy { Scene(this, R.string.scene100, step = ::step, draw = { paint() }, touch = ::touch) }
 
@@ -48,6 +48,11 @@ class GrandFinale : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         Move.entries.filter { it != Move.TILT || feels }
     }
     private var index = 0
+    private val crayon by lazy { Crayon(scene) }
+    override val fuse = 110
+
+    @VisibleForTesting
+    internal val memories by lazy { HardFinale(::fall) { scene.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY) } }
 
     @VisibleForTesting
     internal val move get() = moves[index]
@@ -69,8 +74,6 @@ class GrandFinale : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private var rolled = false
     private var ball = 0f
     private var spread = 0f
-    private val drops = mutableListOf<Drop>()
-    private var sinceDrop = 0f
 
     /** What the phone weighs on each axis, now and when it was asked to tilt. */
     private val gravity = FloatArray(3)
@@ -118,7 +121,7 @@ class GrandFinale : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     // What the player does
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
-        if (keyCode != KeyEvent.KEYCODE_VOLUME_UP || move != Move.VOLUME) {
+        if (isHard || keyCode != KeyEvent.KEYCODE_VOLUME_UP || move != Move.VOLUME) {
             return super.onKeyDown(keyCode, event)
         }
         turnUp()
@@ -148,7 +151,7 @@ class GrandFinale : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
 
     /** The drawing only follows one finger: two are measured here. */
     override fun dispatchTouchEvent(event: MotionEvent): Boolean {
-        if (move == Move.STRETCH && event.pointerCount >= 2) {
+        if (!isHard && move == Move.STRETCH && event.pointerCount >= 2) {
             val apart = hypot(event.getX(0) - event.getX(1), event.getY(0) - event.getY(1)) / scene.unit
             if (event.actionMasked == MotionEvent.ACTION_POINTER_DOWN) spread = apart
             holds = false
@@ -158,6 +161,15 @@ class GrandFinale : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     }
 
     private fun touch(action: Int, at: PointF) {
+        if (isHard) {
+            if (flood > 0) return
+            when (action) {
+                MotionEvent.ACTION_DOWN -> memories.down(at)
+                MotionEvent.ACTION_MOVE -> memories.move(at)
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> memories.up(at)
+            }
+            return
+        }
         when (action) {
             MotionEvent.ACTION_DOWN -> {
                 finger = PointF(at.x, at.y)
@@ -235,6 +247,14 @@ class GrandFinale : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
             if (flood >= 1) filled = FULL
             return
         }
+        if (isHard) {
+            if (!memories.step(seconds)) return
+            cheer = 1f
+            if (memories.memory == HardFinale.Memory.PULL && memories.done >= 0.999f) flood = 0.001f
+            index = memories.index
+            filled = index * FULL / moves.size
+            return
+        }
         when (move) {
             Move.PRESS, Move.NUMBER, Move.VOLUME -> Unit
             Move.SWIPE -> {
@@ -249,10 +269,7 @@ class GrandFinale : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
                 done = max((tilted() - 4) / TILTED, turnedByHand).coerceAtLeast(0f)
             }
             Move.NOTHING -> done += seconds / 2.2f
-            Move.LEAK -> {
-                keep(holds, 1f, seconds)
-                leak(seconds)
-            }
+            Move.LEAK -> keep(holds, 1f, seconds)
             Move.PULL -> if (!holds) done = done.towards(0f, 10f, seconds)
         }
         if (done >= 1) next()
@@ -261,19 +278,6 @@ class GrandFinale : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     /** Goes on while the finger stays, and back when it leaves. */
     private fun keep(isHeld: Boolean, long: Float, seconds: Float) {
         done = (done + if (isHeld) seconds / long else -seconds * 2.5f).coerceAtLeast(0f)
-    }
-
-    private fun leak(seconds: Float) {
-        sinceDrop += seconds
-        if (!holds && sinceDrop > 0.13f) {
-            sinceDrop = 0f
-            drops += Drop(LEAK_X + sin(waited * 50) * 2, THICK, 30f)
-        }
-        drops.forEach {
-            it.speed += 600 * seconds
-            it.y += it.speed * seconds
-        }
-        drops.removeAll { it.y > scene.edges.bottom + 10 }
     }
 
     private fun next() {
@@ -297,6 +301,11 @@ class GrandFinale : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private val beat get() = sin(scene.time * 5).coerceAtLeast(0f) * (0.3f + 0.7f * ((waited - 3) / 4).coerceIn(0f, 1f))
 
     private fun Canvas.paint() {
+        crayon.canvas = this
+        if (isHard) {
+            remember()
+            return
+        }
         number.alpha = if (flood > 0) 0f else 1f
         val growth = if (move == Move.NUMBER) 1 + beat * 0.07f + pressed * 0.1f else 1f
         number.scaleX = growth
@@ -312,13 +321,23 @@ class GrandFinale : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         val enter = min(1f, waited * 5)
         withTranslation(sin(jolt * 40) * jolt * 8, Y + (1 - enter) * 16) {
             when (move) {
-                Move.PRESS -> key(0f)
-                Move.SWIPE -> slide()
-                Move.HOLD -> key(done)
-                Move.STRETCH -> elastic()
-                Move.VOLUME -> phone(0f, true)
-                Move.TILT -> phone(-62 * (1 - done) + beat * 14, false)
-                Move.NOTHING -> key(0f)
+                Move.PRESS -> key(scene.fill)
+                Move.SWIPE -> crayon.smallLane(0f, 0f, -1f, ball + if (rolled) 0f else beat * 0.08f, 0f)
+                Move.HOLD -> {
+                    crayon.coldButton(0f, 0f, done, if (holds) 1f else 0f)
+                    key(scene.fill)
+                }
+                Move.STRETCH -> {
+                    val half = 34 + 100 * done.coerceIn(0f, 1f) + beat * 10
+                    crayon.smallAccordion(0f, 0f, half)
+                    for (side in listOf(-1f, 1f)) chevron(side * (half + 66 + beat * 6), 0f, if (side > 0) 0f else 180f)
+                }
+                Move.VOLUME -> {
+                    crayon.smallRadio(0f, 0f, done.coerceAtMost(1f), pressed)
+                    chevron(150f, -6f - beat * 10, -90f)
+                }
+                Move.TILT -> crayon.smallRocket(0f, 0f, (done + beat * 0.12f).coerceIn(0f, 1f))
+                Move.NOTHING -> key(ColorUtils.blendARGB(scene.fill, scene.ground, 0.35f))
                 Move.NUMBER, Move.LEAK, Move.PULL -> Unit
             }
         }
@@ -326,82 +345,51 @@ class GrandFinale : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         if (isShown) show()
     }
 
+    /** In the HARDCORE mode: how far it has got, then what is asked for. */
+    private fun Canvas.remember() {
+        number.alpha = if (flood > 0) 0f else 1f
+        if (flood > 0) {
+            hundred()
+            return
+        }
+        if (memories.memory == HardFinale.Memory.PULL) {
+            val edges = scene.edges
+            val (up, low) = memories.sides[0] to memories.sides[1]
+            crayon.box(-scene.reach, -THICK - (-edges.top - THICK) * up, scene.reach, THICK + (edges.bottom - THICK) * low, 12f, scene.fill)
+            if (max(up, low) < 0.05f) for (x in listOf(-90f, 0f, 90f)) {
+                chevron(x, -38 - 8 * beat, -90f)
+                chevron(x, 38 + 8 * beat, 90f)
+            }
+            return
+        }
+        pieces()
+        withTranslation(0f, (1 - min(1f, memories.waited * 5)) * 16) { memories.paint(crayon) }
+    }
+
     private fun Canvas.pieces() {
+        val done = if (isHard) memories.done else done
+        val isPulled = if (isHard) memories.memory == HardFinale.Memory.PULL else move == Move.PULL
         val wide = 2 * scene.reach / moves.size
         for (piece in moves.indices) {
             val left = -scene.reach + piece * wide + 3
             val right = left + wide - 6
             val high = THICK + if (piece == index - 1) cheer * 7 else 0f
             drawRoundRect(left, -high, right, high, 7f, 7f, scene.solid(scene.track))
-            val full = if (piece < index) 1f else if (piece == index && move != Move.PULL) done.coerceIn(0f, 1f) else 0f
+            val full = if (piece < index) 1f else if (piece == index && !isPulled) done.coerceIn(0f, 1f) else 0f
             if (full > 0) drawRoundRect(left, -high, max(left + 6, left + (right - left) * full), high, 7f, 7f, scene.solid(scene.fill))
         }
-        if (move == Move.LEAK) {
-            drops.forEach { drawOval(it.x - 4, it.y - 5 - it.speed * 0.012f, it.x + 4, it.y + 5, scene.solid(scene.fill)) }
-            drawCircle(LEAK_X, 0f, 10f + beat * 3, scene.solid(scene.ground))
-            drawCircle(LEAK_X, 0f, 10f + beat * 3, scene.line(scene.ink, 3f))
-            if (done > 0) ring(LEAK_X, 0f, 46f)
-        }
+        if (!isHard && move == Move.LEAK) crayon.smallLeak(LEAK_X, min(184f, scene.edges.bottom - 14), if (holds) 1f else 0f, done)
     }
 
-    private fun Canvas.ring(x: Float, y: Float, size: Float) {
-        drawCircle(x, y, size, scene.line(scene.track, 6f))
-        drawArc(x - size, y - size, x + size, y + size, -90f, 360 * done.coerceAtMost(1f), false, scene.line(scene.ink, 6f))
+    private fun key(colour: Int) {
+        val down = max(pressed, if (move == Move.HOLD && holds) 1f else 0f)
+        crayon.plainKey(0f, 0f, "+", colour, 1.1f + beat * 0.08f - down * 0.09f)
     }
 
-    /** The button of the first levels, with a ring around it that closes while it is held. */
-    private fun Canvas.key(held: Float) {
-        val down = max(pressed, if (held > 0) 1f else 0f)
-        val size = 1 + beat * 0.08f - down * 0.09f
-        withScale(size, size) {
-            drawRoundRect(-60f, -36f, 60f, 36f, 20f, 20f, scene.solid(if (move == Move.NOTHING) ColorUtils.blendARGB(scene.fill, scene.ground, 0.35f) else scene.fill))
-            drawText("+", 0f, 10f, scene.lettering(scene.onFill, 30f))
-        }
-        if (move == Move.HOLD) {
-            val outline = Path().apply { addRoundRect(-72f, -48f, 72f, 48f, 30f, 30f, Path.Direction.CW) }
-            drawPath(outline, scene.line(scene.track, 6f))
-            if (held > 0) {
-                val measure = PathMeasure(outline, false)
-                val part = Path().also { measure.getSegment(0f, measure.length * held.coerceAtMost(1f), it, true) }
-                drawPath(part, scene.line(scene.ink, 6f))
-            }
-        }
-    }
-
-    private fun Canvas.slide() {
-        drawRoundRect(-150f, -32f, 150f, 32f, 32f, 32f, scene.line(scene.ink, 4f))
-        drawCircle(-118 + 236 * ball + if (rolled) 0f else beat * 20, 0f, 22f, scene.solid(scene.fill))
-    }
-
-    /** A short bar with a handle at each end. */
-    private fun Canvas.elastic() {
-        val half = 56 + 110 * done.coerceIn(0f, 1f) + beat * 12
-        drawLine(-half, 0f, half, 0f, scene.line(scene.fill, 20f))
-        for (side in listOf(-1f, 1f)) {
-            drawCircle(side * half, 0f, 20f, scene.solid(scene.ground))
-            drawCircle(side * half, 0f, 18f, scene.solid(scene.fill))
-            chevron(side * (half + 38 + beat * 6), 0f, if (side > 0) 0f else 180f)
-        }
-    }
-
-    private fun Canvas.phone(angle: Float, asksForVolume: Boolean) = withRotation(angle) {
+    private fun Canvas.phone(angle: Float) = withRotation(angle) {
         drawRoundRect(-32f, -58f, 32f, 58f, 11f, 11f, scene.solid(scene.ground))
         drawRoundRect(-32f, -58f, 32f, 58f, 11f, 11f, scene.line(scene.ink, 5f))
         drawLine(-8f, 46f, 8f, 46f, scene.line(scene.ink, 4f))
-        if (asksForVolume) {
-            // The upper key stands out, and goes in when it is pressed
-            val key = 40 + beat * 5 - pressed * 6
-            drawLine(key, -36f, key, -14f, scene.line(scene.fill, 10f))
-            drawLine(38f, 2f, 38f, 22f, scene.line(scene.shade(0.45f), 6f))
-            for (bar in 0..2) {
-                val lit = bar < done * 3
-                drawLine(-16f + bar * 16, 16f, -16f + bar * 16, 6f - bar * 12, scene.line(if (lit) scene.fill else scene.shade(0.3f), 9f))
-            }
-            chevron(66f, -25f - beat * 8, -90f)
-        } else {
-            drawLine(-16f, 0f, 16f, 0f, scene.line(scene.shade(0.3f), 9f))
-            if (done > 0) drawLine(-16f, 0f, -16 + 32 * done.coerceAtMost(1f), 0f, scene.line(scene.fill, 9f))
-        }
     }
 
     private fun Canvas.chevron(x: Float, y: Float, angle: Float) = withRotation(angle, x, y) {
@@ -457,8 +445,8 @@ class GrandFinale : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
             Move.HOLD -> finger(14f, Y + 12, phase > 0.15f)
             Move.NUMBER -> finger(scene.numberX + 10, scene.baseline - 22, taps)
             Move.STRETCH -> for (side in listOf(-1, 1)) finger(side * (50 + 110 * along), Y + 8, phase in 0.15f..0.8f)
-            Move.VOLUME -> finger(56f, Y - 22, taps)
-            Move.TILT -> withTranslation(150f, Y) { phone(-62 * (1 - along), false) }
+            Move.VOLUME -> finger(0f, Y + 27, taps)
+            Move.TILT -> withTranslation(180f, Y) { phone(-62 * (1 - along)) }
             Move.NOTHING -> {
                 finger(120f, Y, false)
                 drawLine(120f - 26, Y + 26, 120f + 26, Y - 26, scene.line(scene.ground, 14f))

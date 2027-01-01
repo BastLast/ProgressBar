@@ -260,7 +260,7 @@
 "scene102" = "Uma barra atrás de uma cerca, visível só entre as tábuas";
 "scene11" = "Uma cena inteira deitada de lado: um foguete na plataforma de lançamento e uma torre que é a barra";
 "scene12" = "Um botão treme na neve, sob uma barra cheia de pingentes de gelo";
-"scene13" = "Uma mala cheia demais, em uma esteira que é a barra; três algarismos a trancam";
+"scene13" = "Uma chaleira sobre sua base, que tem três botões com um algarismo cada; a barra é o termômetro dela";
 "scene14" = "Um plugue na ponta de um cabo procura uma tomada na parede; a outra ponta do cabo segura uma bateria, que é a barra";
 "scene15" = "Atrás da barra, uma multidão espera o seu ritmo; embaixo, um tambor com dois traços e um prato com um só";
 "scene16" = "Uma paisagem cujo horizonte é a barra: o sol nasce atrás dela, acima da água e de um barquinho";
@@ -339,12 +339,12 @@
 "scene90" = "Um rato diante da sua toca, um queijo na outra ponta da barra e, entre os dois, um gato gordo dormindo de costas";
 "scene91" = "Um cadarço amarrado em laço";
 "scene92" = "Alguém de chapéu desenrola um tapete por uma rua e segue por trás de uma casa com uma porta no fim; o botão abre a porta";
-"scene93" = "Nove pontos em uma tela não muito limpa";
+"scene93" = "Um telefone apoiado na mesa, bloqueado por nove pontos em três fileiras; ao lado, uma caixa de batatas fritas";
 "scene94" = "Uma barra de plástico pálido e uma lâmpada com correntinha que desliza por um trilho acima dela";
 "scene94_off" = "Lâmpada apagada, %d%% da barra brilha";
 "scene94_on" = "Lâmpada acesa, a %d%% do trilho";
-"scene95" = "Um tubo de pasta de dente cheio, deitado, com a tampa";
-"scene96" = "Uma barra de cinco partes, um copo de cinco e um copo de três";
+"scene95" = "Um banheiro; sob a prateleira, que é a barra, um tubo de pasta de dente com a tampa e um dente que estende a escova";
+"scene96" = "Uma barra cheia até três quintos, um copo grande vazio e um pequeno cheio; entre eles, um barman de bigode fica de olho em você";
 "scene97" = "Um gato dormindo sobre a barra";
 "scene98" = "Um robô segura a barra sobre a cabeça; um botão já apertado está preso na boca dele e o faz tossir";
 "scene99" = "99 por cento, e uma roda que gira sem parar";

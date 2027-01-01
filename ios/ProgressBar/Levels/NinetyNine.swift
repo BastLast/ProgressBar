@@ -1,8 +1,13 @@
 import UIKit
 
 /// The bar jams at 99 %, as all bars do, and only starting it again helps: leave the level, or the game.
+///
+/// HARDCORE: it jams twice. Back once, it starts again and jams once more.
 final class NinetyNine: Level {
     override var whenLeft: WhenLeft { .burns }
+    override var fuse: Double { 60 }
+    /// How many times it has jammed in the HARDCORE mode, kept from one level to the next one, and forgotten by a fall.
+    private static var jams = 0
     private var isAgain = false
     private var hiccup = 0.0
     private var reached = 0.0
@@ -11,8 +16,8 @@ final class NinetyNine: Level {
     private lazy var reading = Text("0 %", Fonts.heavy(26), paint.ink)
 
     override func build() {
-        isAgain = progress.isJammed
-        reached = isAgain ? 99 : 0
+        isAgain = hard(progress.isJammed, NinetyNine.jams > 1)
+        reached = isAgain ? 99 : isHard && NinetyNine.jams == 1 ? 50 : 0
         filled = reached
         reading.fit(120)
         add(reading.sized(120, 34), W / 2, below - 44).named("reading")
@@ -30,13 +35,13 @@ final class NinetyNine: Level {
         if isAgain && time > 0.7 {
             reached += dt * 1.6
             if reached >= 99.95 {
-                progress.isJammed = false
+                if isHard { NinetyNine.jams = 0 } else { progress.isJammed = false }
                 reached = 100
             }
         } else if !isAgain && reached < 99 {
             // Fast, then slower and slower, as they all are
             reached = min(99, reached + dt * max(4, (103 - reached) * 1.5))
-            if reached == 99 { progress.isJammed = true }
+            if reached == 99 { if isHard { NinetyNine.jams += 1 } else { progress.isJammed = true } }
         }
         angle += dt * (hiccup > 0 ? -2 : 6)
         wheel.transform = .init(rotationAngle: CGFloat(angle))
@@ -53,5 +58,15 @@ final class NinetyNine: Level {
     }
 
     /// Only after a real departure: a call or a glance at the notifications does not send it to sleep.
-    override func woke(after nap: TimeInterval) { isAgain = isAgain || progress.isJammed }
+    override func woke(after nap: TimeInterval) {
+        guard isHard else { isAgain = isAgain || progress.isJammed; return }
+        guard reached >= 99, !isAgain else { return }
+        if NinetyNine.jams > 1 { isAgain = true } else { reached = 50 }
+    }
+
+    /// After a fall, all is forgotten.
+    override func advance(_ dt: Double) {
+        super.advance(dt)
+        if isFallen { NinetyNine.jams = 0 }
+    }
 }

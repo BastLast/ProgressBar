@@ -6,7 +6,7 @@
     <string name="scene8">Puzon pod paskiem; jego suwak można wysuwać, a z czary wychodzą fale</string>
     <string name="scene9">Przycisk z dwojgiem oczu i dwiema nogami na jednej z pięciu półek pod paskiem; dotknięty, skacze na inną</string>
     <string name="scene12">Przycisk drży w śniegu pod paskiem pełnym sopli</string>
-    <string name="scene13">Zbyt pełna walizka na taśmie, którą jest pasek; zamykają ją trzy cyfry</string>
+    <string name="scene13">Czajnik na podstawce z trzema pokrętłami, na każdym cyfra; pasek jest jego termometrem</string>
     <string name="scene10">Dwa kręgle grają w ping-ponga na pasku; piłka odbija się na rakietce lewego</string>
     <string name="scene7">Winda zawieszona na pasku, nad drzwiami napis 100; przed nią czekają hipopotam, żyrafa i pingwin, każde z wypisaną wagą</string>
     <string name="scene15">Za paskiem tłum czeka na swój rytm; niżej bęben z dwiema kreskami i talerz z jedną</string>
@@ -79,12 +79,12 @@
     <string name="scene90">Mysz przed swoją norką, ser na drugim końcu paska, a między nimi gruby kot śpiący na grzbiecie</string>
     <string name="scene91">Sznurowadło zawiązane na kokardę</string>
     <string name="scene92">Ktoś w kapeluszu rozwija dywan wzdłuż ulicy, a potem idzie dalej za domem z drzwiami na końcu; przycisk je otwiera</string>
-    <string name="scene93">Dziewięć kropek na niezbyt czystym ekranie</string>
+    <string name="scene93">Telefon oparty na stole, zablokowany dziewięcioma kropkami w trzech rzędach; obok pudełko frytek</string>
     <string name="scene94">Pasek z bladego plastiku, a nad nim lampa z łańcuszkiem, przesuwana po szynie</string>
     <string name="scene94_on">Lampa włączona, na %d%% szyny</string>
     <string name="scene94_off">Lampa wyłączona, świeci %d%% paska</string>
-    <string name="scene95">Pełna tubka pasty do zębów, leżąca, z nakrętką</string>
-    <string name="scene96">Pasek na pięć części, szklanka na pięć i szklanka na trzy</string>
+    <string name="scene95">Łazienka; pod półką, którą jest pasek, tubka pasty z nakrętką i ząb, który podaje szczoteczkę</string>
+    <string name="scene96">Pasek pełny w trzech piątych, duża pusta szklanka i mała pełna; między nimi pilnuje cię wąsaty barman</string>
     <string name="scene97">Kot śpiący na pasku</string>
     <string name="scene98">Robot trzyma pasek nad głową; w ustach utknął mu już wciśnięty przycisk, przez który kaszle</string>
     <string name="scene99">99 procent i kółko, które kręci się bez końca</string>

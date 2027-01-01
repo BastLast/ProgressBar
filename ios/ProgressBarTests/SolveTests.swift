@@ -104,7 +104,7 @@ final class SolveTests: XCTestCase {
             wait(0.3)
             switch expected {
             case .press: press("key")
-            case .swipe: swipe(200)
+            case .swipe: swipe(200); wait(0.3)
             case .hold: (find("key") as! Key).isHighlighted = true; wait(1.5)
             case .number: press("number")
             case .stretch: last.stretched(1.2); last.stretched(1.8)

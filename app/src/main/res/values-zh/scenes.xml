@@ -6,7 +6,7 @@
     <string name="scene8">进度条下面有一把长号；它的滑管可以拉动，喇叭口传出声波</string>
     <string name="scene9">一个长着两只眼睛和两条腿的按钮，站在进度条下五个台阶中的一个上；一碰它就跳到另一个</string>
     <string name="scene12">挂满冰柱的进度条下面，一个按钮在雪里发抖</string>
-    <string name="scene13">一只塞得太满的行李箱，放在传送带上，传送带就是进度条；三个数字锁着它</string>
+    <string name="scene13">底座上的一只水壶，底座有三个旋钮，每个上面有一个数字；进度条是它的温度计</string>
     <string name="scene10">两个球瓶在进度条上打乒乓球；球在左边那个的球拍上弹跳</string>
     <string name="scene7">一部挂在进度条下面的电梯，门上写着 100；门口等着河马、长颈鹿和企鹅，身上都写着自己的体重</string>
     <string name="scene15">进度条后面有一群观众在等节奏；下面是画着两条横线的鼓和画着一条横线的镲</string>
@@ -79,12 +79,12 @@
     <string name="scene90">洞口前有一只老鼠，进度条另一端有一块奶酪，中间一只胖猫正仰面大睡</string>
     <string name="scene91">系成蝴蝶结的鞋带</string>
     <string name="scene92">一个戴帽子的人沿街铺开地毯，接着从一栋房子后面走过，房子尽头有一扇门；按钮能把它打开</string>
-    <string name="scene93">不太干净的屏幕上有九个点</string>
+    <string name="scene93">一部靠在桌上的手机，用三排共九个点锁着；旁边是一盒薯条</string>
     <string name="scene94">一根浅色塑料进度条，上方有一盏带拉链的灯，可沿轨道滑动</string>
     <string name="scene94_on">灯开着，在轨道的 %d%% 处</string>
     <string name="scene94_off">灯关着，进度条有 %d%% 在发光</string>
-    <string name="scene95">一管满满的牙膏平放着，盖子盖着</string>
-    <string name="scene96">一根五格的进度条，一个五格的杯子，和一个三格的杯子</string>
+    <string name="scene95">浴室里，进度条是一块搁板；下面有一支盖着盖子的牙膏，还有一颗伸出牙刷的牙齿</string>
+    <string name="scene96">一根装了五分之三的进度条，一只空的大杯子和一只满的小杯子；中间有个留胡子的酒保盯着你</string>
     <string name="scene97">一只睡在进度条上的猫</string>
     <string name="scene98">机器人把进度条举过头顶；一个已经按下的按钮卡在它嘴里，害得它直咳嗽</string>
     <string name="scene99">百分之九十九，和一个转个不停的圆圈</string>

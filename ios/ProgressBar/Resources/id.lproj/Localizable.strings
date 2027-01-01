@@ -260,7 +260,7 @@
 "scene102" = "Batang di balik pagar, hanya terlihat di sela-sela papan";
 "scene11" = "Seluruh pemandangan rebah ke samping: roket di landasannya, dan menara yang merupakan bilahnya";
 "scene12" = "Sebuah tombol menggigil di salju, di bawah bar yang penuh es gantung";
-"scene13" = "Koper yang terlalu penuh, di atas ban berjalan yaitu bar; tiga angka menguncinya";
+"scene13" = "Ketel di atas dudukannya, yang punya tiga pengatur, masing-masing dengan satu angka; bar adalah termometernya";
 "scene14" = "Steker di ujung kabel mencari stopkontak di dinding; ujung kabel satunya tersambung ke baterai, yaitu bar";
 "scene15" = "Di balik bilah, kerumunan menunggu iramanya; di bawahnya ada drum bergaris dua dan simbal bergaris satu";
 "scene16" = "Pemandangan dengan bar sebagai cakrawala: matahari terbit dari baliknya, di atas air dan sebuah perahu kecil";
@@ -339,12 +339,12 @@
 "scene90" = "Tikus di depan lubangnya, keju di ujung lain bar, dan di antaranya seekor kucing gemuk tidur telentang";
 "scene91" = "Tali sepatu yang diikat pita";
 "scene92" = "Seseorang bertopi membentangkan karpet di sepanjang jalan, lalu terus berjalan di belakang rumah yang punya pintu di ujungnya; tombol membukanya";
-"scene93" = "Sembilan titik di layar yang tidak begitu bersih";
+"scene93" = "Ponsel yang bersandar di meja, terkunci dengan sembilan titik dalam tiga baris; di sampingnya, sekotak kentang goreng";
 "scene94" = "Bar dari plastik pucat, dan lampu berantai yang bergeser pada rel di atasnya";
 "scene94_off" = "Lampu mati, %d%% bar berpendar";
 "scene94_on" = "Lampu menyala, di %d%% rel";
-"scene95" = "Tabung pasta gigi penuh yang tergeletak, dengan tutup terpasang";
-"scene96" = "Bar untuk lima bagian, gelas untuk lima bagian, dan gelas untuk tiga bagian";
+"scene95" = "Kamar mandi; di bawah rak, yaitu bar, ada tube pasta gigi bertutup dan sebuah gigi yang menyodorkan sikatnya";
+"scene96" = "Bar yang terisi tiga perlima, gelas besar kosong dan gelas kecil penuh; di antaranya, bartender berkumis mengawasimu";
 "scene97" = "Kucing yang tidur di atas bar";
 "scene98" = "Robot mengangkat bar di atas kepalanya; tombol yang sudah tertekan tersangkut di mulutnya dan membuatnya batuk";
 "scene99" = "99 persen, dan roda yang terus berputar";

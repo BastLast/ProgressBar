@@ -260,7 +260,7 @@
 "scene102" = "Una barra dietro una staccionata, visibile solo tra le assi";
 "scene11" = "Un'intera scena coricata su un fianco: un razzo sulla rampa di lancio e una torre che è la barra";
 "scene12" = "Un pulsante trema nella neve, sotto una barra piena di ghiaccioli";
-"scene13" = "Una valigia troppo piena, su un nastro che è la barra; tre cifre la chiudono";
+"scene13" = "Un bollitore sulla sua base, che ha tre manopole con una cifra ciascuna; la barra è il suo termometro";
 "scene14" = "Una spina all’estremità di un cavo cerca una presa a muro; l’altro capo del cavo regge una batteria, che è la barra";
 "scene15" = "Dietro la barra una folla aspetta il suo ritmo; sotto, un tamburo con due trattini e un piatto con uno solo";
 "scene16" = "Un paesaggio il cui orizzonte è la barra: il sole sorge lì dietro, sopra l’acqua e una barchetta";
@@ -339,12 +339,12 @@
 "scene90" = "Un topo davanti alla sua tana, un formaggio all'altro capo della barra e, in mezzo, un grosso gatto che dorme sulla schiena";
 "scene91" = "Un laccio annodato a fiocco";
 "scene92" = "Qualcuno con il cappello srotola un tappeto lungo una strada, poi prosegue dietro una casa con una porta in fondo; il pulsante la apre";
-"scene93" = "Nove punti su uno schermo non proprio pulito";
+"scene93" = "Un telefono appoggiato sul tavolo, bloccato da nove punti su tre file; accanto, una scatola di patatine fritte";
 "scene94" = "Una barra di plastica pallida e una lampada con catenella che scorre su un binario sopra di essa";
 "scene94_off" = "Lampada spenta, brilla il %d%% della barra";
 "scene94_on" = "Lampada accesa, al %d%% del binario";
-"scene95" = "Un tubetto di dentifricio pieno, sdraiato, con il suo tappo";
-"scene96" = "Una barra da cinque parti, un bicchiere da cinque e un bicchiere da tre";
+"scene95" = "Un bagno; sotto la mensola, che è la barra, un tubetto di dentifricio con il tappo e un dente che porge lo spazzolino";
+"scene96" = "Una barra piena per tre quinti, un bicchiere grande vuoto e uno piccolo pieno; in mezzo, un barista con i baffi ti tiene d’occhio";
 "scene97" = "Un gatto che dorme sulla barra";
 "scene98" = "Un robot tiene la barra sopra la testa; un pulsante già premuto è incastrato nella sua bocca e lo fa tossire";
 "scene99" = "99 per cento, e una rotella che gira senza fine";
