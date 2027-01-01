@@ -70,6 +70,8 @@ class NinetyNine : Level() {
     private fun step(seconds: Float) {
         hiccup -= seconds
         when {
+            // Won, it has nothing left to remember: what is written now would be found the next time
+            filled == FULL -> turned += seconds * 700
             isBack && isHard && !kept.getBoolean(AGAIN, false) -> jamAgain()
             isBack -> {
                 ending += seconds / ENDING_SECONDS
