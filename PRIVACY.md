@@ -17,6 +17,8 @@
 
 Selon les réglages de votre profil, d'autres joueurs peuvent voir vos succès. Éteignez l'interrupteur dans les Réglages du jeu et plus rien n'est envoyé ; ce qui l'a déjà été se gère dans votre profil Google Play Games ou Game Center.
 
+**Les niveaux que vous partagez.** Rien ne part tant que vous ne partagez pas un niveau ou ne tapez pas un code. Le jeu parle alors à `levels.bastlast.com`, hébergé par Cloudflare. Il y envoie le niveau (ses objets et ses règles, aucun texte libre), ou le code demandé ou signalé, sans nom ni identifiant. Pour limiter les abus, le serveur garde jusqu'à la fin de la journée (UTC) une empreinte de votre adresse IP, jamais l'adresse elle-même. Un niveau partagé reste en ligne jusqu'à ce que vous touchiez « Ne plus partager » ; ceux qui l'ont déjà reçu le gardent, et les sauvegardes de Cloudflare peuvent le contenir encore 7 jours.
+
 **La version de F-Droid** ne contient rien de Google : ses succès restent sur l'appareil, dans un écran du jeu, et rien n'est jamais envoyé.
 
 **Les magasins et les liens.** Google Play et l'App Store fournissent au développeur des statistiques globales et des rapports de plantage, selon les réglages de votre appareil. Les liens du jeu (Crownicles, noter le jeu) ouvrent un site ou un magasin, qui a ses propres règles.
