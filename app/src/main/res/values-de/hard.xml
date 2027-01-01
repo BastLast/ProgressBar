@@ -13,4 +13,5 @@
     <string name="hard_restart_sure">Wieder beim ersten Level anfangen? Dieser Aufstieg geht verloren.</string>
     <string name="hard_practice">Üben</string>
     <string name="hard_share">Teilen</string>
+    <string name="challenges_open">Herausforderungen ›</string>
 </resources>

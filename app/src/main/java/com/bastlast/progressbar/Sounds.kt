@@ -3,6 +3,8 @@ package com.bastlast.progressbar
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.SoundPool
+import android.os.Handler
+import android.os.Looper
 import android.os.SystemClock
 import androidx.annotation.RawRes
 import androidx.annotation.VisibleForTesting
@@ -46,6 +48,9 @@ object Sounds {
 
     /** How long the loudspeaker may still move the phone after a short sound was asked for. */
     private const val ECHO_MS = 300L
+
+    private const val FADES = 6
+    private val fading = Handler(Looper.getMainLooper())
 
     private var pool: SoundPool? = null
     private val loaded = mutableMapOf<Sound, Int>()
@@ -120,6 +125,20 @@ object Sounds {
         if (stream != 0) {
             streams[sound] = stream
             listener?.invoke(sound, 1f)
+        }
+    }
+
+    /** Plays the beginning of a sound, which fades away. */
+    fun playShort(context: Context, sound: Sound, speed: Float, milliseconds: Long) {
+        play(context, sound, speed)
+        val stream = streams[sound] ?: return
+        for (step in 1..FADES) {
+            fading.postDelayed({
+                if (streams[sound] == stream) {
+                    val volume = sound.volume * (1 - step.toFloat() / FADES)
+                    if (step == FADES) stop(sound) else pool?.setVolume(stream, volume, volume)
+                }
+            }, milliseconds / 2 + milliseconds / 2 * step / FADES)
         }
     }
 

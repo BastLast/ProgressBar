@@ -80,8 +80,11 @@ object GooglePlayGames : Games {
         Achievement.GOOD_COMPANY -> R.string.achievement_in_good_company
     }
 
-    override fun rank(activity: Activity, time: Long, answer: (Boolean) -> Unit) {
-        val id = activity.getString(R.string.leaderboard_speedrun)
+    override fun rank(activity: Activity, time: Long, answer: (Boolean) -> Unit) = submit(activity, activity.getString(R.string.leaderboard_speedrun), time, answer)
+
+    override fun rankClimb(activity: Activity, climb: Long, answer: (Boolean) -> Unit) = submit(activity, Hardcore.RANKING, climb, answer)
+
+    private fun submit(activity: Activity, id: String, time: Long, answer: (Boolean) -> Unit) {
         if (id.isEmpty()) {
             answer(false)
             return
@@ -89,8 +92,11 @@ object GooglePlayGames : Games {
         PlayGames.getLeaderboardsClient(activity).submitScoreImmediate(id, time).addOnCompleteListener { answer(it.isSuccessful) }
     }
 
-    override fun ranking(activity: Activity, answer: (Intent?) -> Unit) {
-        val id = activity.getString(R.string.leaderboard_speedrun)
+    override fun ranking(activity: Activity, answer: (Intent?) -> Unit) = show(activity, activity.getString(R.string.leaderboard_speedrun), answer)
+
+    override fun rankingOfClimbs(activity: Activity, answer: (Intent?) -> Unit) = show(activity, Hardcore.RANKING, answer)
+
+    private fun show(activity: Activity, id: String, answer: (Intent?) -> Unit) {
         if (id.isEmpty()) {
             answer(null)
             return

@@ -13,4 +13,5 @@
     <string name="hard_restart_sure">Начать с первого уровня? Это восхождение будет забыто.</string>
     <string name="hard_practice">Тренировка</string>
     <string name="hard_share">Поделиться</string>
+    <string name="challenges_open">Испытания ›</string>
 </resources>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Every colour of the HARDCORE mode, and nowhere else: one colour, hotter and lighter as one climbs. Its rules are in Hardcore.kt -->
+<resources>
+    <style name="Embers">
+        <item name="ground">#000000</item>
+        <item name="ink">#F6EEE6</item>
+        <item name="on_fill">#000000</item>
+    </style>
+
+    <style name="Embers.First">
+        <item name="fill">#FF5A36</item>
+        <item name="track_color">#2A1410</item>
+        <item name="line_color">#6B3A2E</item>
+    </style>
+    <style name="Embers.Second">
+        <item name="fill">#FF8A1F</item>
+        <item name="track_color">#2A1A0C</item>
+        <item name="line_color">#6B4A22</item>
+    </style>
+    <style name="Embers.Third">
+        <item name="fill">#FFC02E</item>
+        <item name="track_color">#2A210C</item>
+        <item name="line_color">#6B5822</item>
+    </style>
+    <style name="Embers.White">
+        <item name="fill">#FFF0CF</item>
+        <item name="track_color">#2B2823</item>
+        <item name="line_color">#6B6557</item>
+    </style>
+
+    <!-- For who plays in black and white -->
+    <style name="Embers.Bone">
+        <item name="fill">#EDE6DA</item>
+        <item name="track_color">#2A2825</item>
+        <item name="line_color">#625D55</item>
+    </style>
+</resources>

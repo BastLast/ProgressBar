@@ -24,6 +24,8 @@ import kotlin.math.max
  * without opening the camera. If the lamp cannot be used, the level gives way to the next.
  */
 class Flashlight : Level() {
+    override val whenLeft = WhenLeft.BURNS
+
     private val cameras by lazy { getSystemService<CameraManager>() }
     private val scene: Scene by lazy { Scene(this, R.string.scene69, step = ::step, draw = { paint() }, touch = ::touch) }
 

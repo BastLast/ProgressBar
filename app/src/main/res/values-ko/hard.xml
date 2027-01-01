@@ -13,4 +13,5 @@
     <string name="hard_restart_sure">첫 레벨부터 다시 시작할까요? 이번 등반은 사라져요.</string>
     <string name="hard_practice">연습</string>
     <string name="hard_share">공유</string>
+    <string name="challenges_open">도전 ›</string>
 </resources>

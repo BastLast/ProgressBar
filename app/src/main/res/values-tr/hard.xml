@@ -13,4 +13,5 @@
     <string name="hard_restart_sure">İlk bölümden yeniden başlansın mı? Bu tırmanış unutulacak.</string>
     <string name="hard_practice">Alıştırma</string>
     <string name="hard_share">Paylaş</string>
+    <string name="challenges_open">Meydan okumalar ›</string>
 </resources>

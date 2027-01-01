@@ -13,4 +13,5 @@
     <string name="hard_restart_sure">Recommencer au premier niveau ? Cette ascension sera oubliée.</string>
     <string name="hard_practice">S’entraîner</string>
     <string name="hard_share">Partager</string>
+    <string name="challenges_open">Défis ›</string>
 </resources>

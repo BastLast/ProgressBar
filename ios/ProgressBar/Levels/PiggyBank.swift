@@ -17,7 +17,7 @@ final class PiggyBank: Level {
     private var coins: [(view: UIView, way: Double)] = []
     /// Which of the things inside is the trouser button, if there is one: never the first to come.
     private lazy var odd: Int? = hard(nil, .random(in: 1...4))
-    private lazy var inside = hard(5, 6)
+    private lazy var inside = hard(5, 6) // once for all, hard-check: 5 5 5
     override var fuse: Double { 40 }
     private let crack = Shape()
     private var blows = 0

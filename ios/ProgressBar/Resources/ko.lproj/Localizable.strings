@@ -2,6 +2,8 @@
 "achievements" = "업적 ›";
 "back" = "뒤로";
 "challenges" = "도전";
+"challenges_open" = "도전 ›";
+"challenges_which" = "Speedrun · HARDCORE";
 "code" = "코드가 있나요?";
 "code_crownicles" = "오, 그거 진짜 재밌는 게임이죠!";
 "code_good" = "토큰 하나 추가!";

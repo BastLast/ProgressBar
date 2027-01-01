@@ -13,4 +13,5 @@
     <string name="hard_restart_sure">最初のレベルからやり直しますか？今回の挑戦は消えます。</string>
     <string name="hard_practice">練習</string>
     <string name="hard_share">共有</string>
+    <string name="challenges_open">チャレンジ ›</string>
 </resources>

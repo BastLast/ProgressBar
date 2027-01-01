@@ -45,6 +45,7 @@ class MainActivity : Screen(R.layout.activity_main) {
         super.onResume()
         Run.putAside(this)
         findViewById<View>(R.id.speedrun).isVisible = Run.isUnlocked(this)
+        findViewById<View>(R.id.challenges_card).isVisible = Hard.isUnlocked(this)
         dimTheChoice()
         val bar = findViewById<ProgressBar>(R.id.game)
         val playable = LEVELS.filter { it.isPlayableOn(this) }

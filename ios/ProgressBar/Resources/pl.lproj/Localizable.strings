@@ -2,6 +2,8 @@
 "achievements" = "Osiągnięcia ›";
 "back" = "Wróć";
 "challenges" = "Wyzwania";
+"challenges_open" = "Wyzwania ›";
+"challenges_which" = "Speedrun · HARDCORE";
 "code" = "Jakiś kod?";
 "code_crownicles" = "O tak, super gra!";
 "code_good" = "Dodatkowy żeton!";

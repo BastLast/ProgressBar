@@ -13,4 +13,5 @@
     <string name="hard_restart_sure">¿Volver al primer nivel? Esta subida se olvidará.</string>
     <string name="hard_practice">Practicar</string>
     <string name="hard_share">Compartir</string>
+    <string name="challenges_open">Desafíos ›</string>
 </resources>

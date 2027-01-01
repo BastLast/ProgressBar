@@ -2,6 +2,8 @@
 "achievements" = "Logros ›";
 "back" = "Volver";
 "challenges" = "Desafíos";
+"challenges_open" = "Desafíos ›";
+"challenges_which" = "Speedrun · HARDCORE";
 "code" = "¿Un código?";
 "code_crownicles" = "¡Ah, sí, qué juegazo!";
 "code_good" = "¡Una ficha más!";

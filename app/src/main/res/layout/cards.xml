@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Under the menu and at the end: the achievements, for nobody to miss them, then the other game -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.bastlast.progressbar.ShrinkingRow xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/cards"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
@@ -55,6 +55,54 @@
         </LinearLayout>
     </LinearLayout>
 
+    <!-- For who knows all the levels -->
+    <LinearLayout
+        android:id="@+id/challenges_card"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/outline"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="8dp"
+        android:onClick="openChallenges"
+        android:stateListAnimator="@animator/pressed"
+        android:visibility="gone">
+
+        <ImageView
+            android:theme="@style/Embers.First"
+            android:layout_width="26dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="10dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/flame" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/challenges_which"
+                android:textColor="?attr/ink"
+                android:textSize="12sp" />
+
+            <TextView
+                style="@style/Heavy"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/challenges_open"
+                android:textColor="?attr/ink"
+                android:textSize="15sp" />
+        </LinearLayout>
+    </LinearLayout>
+
     <LinearLayout
         android:id="@+id/achievements_card"
         android:layout_width="wrap_content"
@@ -102,4 +150,4 @@
     </LinearLayout>
 
     <include layout="@layout/crownicles" />
-</LinearLayout>
+</com.bastlast.progressbar.ShrinkingRow>

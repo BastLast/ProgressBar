@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the game may hand to another one: the picture of a climb -->
+<paths>
+    <cache-path
+        name="shared"
+        path="shared/" />
+</paths>

@@ -2,6 +2,8 @@
 "achievements" = "Başarılar ›";
 "back" = "Geri";
 "challenges" = "Meydan okumalar";
+"challenges_open" = "Meydan okumalar ›";
+"challenges_which" = "Speedrun · HARDCORE";
 "code" = "Bir kod mu?";
 "code_crownicles" = "Ah evet, harika oyun!";
 "code_good" = "Bir jeton daha!";

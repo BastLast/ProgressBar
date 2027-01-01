@@ -26,6 +26,8 @@ import kotlin.random.Random
  * The bar is the horizon, from behind which the sun rises as the screen gets brighter.
  */
 class Brightness : Level() {
+    override val whenLeft = WhenLeft.BURNS
+
     private class Star(val x: Float, val y: Float, val size: Float, val seed: Float)
 
     private val scene: Scene by lazy { Scene(this, R.string.scene16, behind = true, step = ::step, draw = { paint() }, touch = ::touch) }

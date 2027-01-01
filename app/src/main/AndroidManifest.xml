@@ -37,6 +37,16 @@
                 android:name="androidx.emoji2.text.EmojiCompatInitializer"
                 tools:node="remove" />
         </provider>
+        <!-- Hands the picture of a climb to the game or the friend it is shared with, and nothing else -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.shared"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/shared" />
+        </provider>
         <activity
             android:name=".Splasscreen"
             android:exported="true"
@@ -63,6 +73,9 @@
             android:configChanges="uiMode|orientation|screenLayout|screenSize|smallestScreenSize|keyboard|keyboardHidden|navigation"
             android:screenOrientation="landscape" />
         <activity android:name=".Speedrun" android:launchMode="singleTop" android:screenOrientation="landscape" />
+        <activity android:name=".Challenges" android:launchMode="singleTop" android:screenOrientation="landscape" />
+        <activity android:name=".HardPage" android:launchMode="singleTop" android:screenOrientation="landscape" />
+        <activity android:name=".HardEnd" android:screenOrientation="landscape" />
         <activity android:name=".levels.OneButton" android:screenOrientation="landscape" />
         <activity android:name=".levels.TwoButtons" android:screenOrientation="landscape" />
         <activity android:name=".levels.SlowButton" android:screenOrientation="landscape" />

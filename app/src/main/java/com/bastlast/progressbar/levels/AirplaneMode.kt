@@ -35,6 +35,8 @@ import kotlin.random.Random
  * plane waits for the player to be back from the settings before it goes, so as to be seen.
  */
 class AirplaneMode : Level() {
+    override val whenLeft = WhenLeft.BURNS
+
     /** What the plane is doing: held on the ground then off, or going round, leaving to turn back, and landing. */
     private enum class Flight { HELD, TAKE_OFF, ROUND, AWAY, LANDING }
 
