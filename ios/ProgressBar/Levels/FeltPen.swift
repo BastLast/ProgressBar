@@ -83,7 +83,8 @@ final class FeltPen: UIView {
 
     func live(_ dt: CGFloat, _ finger: CGPoint?, _ half: Int?) {
         age += Double(dt)
-        squeaked += Double(dt)
+        // A drink, and all is forgotten
+        squeaked = ink > 0.9 ? 99 : squeaked + Double(dt)
         level = ink < level - 0.1 ? max(ink, level - 5 * dt) : level.towards(ink, 18, dt)
         if let finger {
             tip = CGPoint(x: tip.x.towards(finger.x, 30, dt), y: tip.y.towards(finger.y, 30, dt))
@@ -139,22 +140,23 @@ final class FeltPen: UIView {
     }
 }
 
-/// A white board, what was wiped off it, and its tray, where the eraser waits.
+/// A white board, what was wiped off it, and its tray, where the eraser waits; bare, where more is to be on it.
 final class Board {
     static let tray: CGFloat = 196, eraser: CGFloat = 236
     private let stage: Scenery, paint: Paint, eraserView = UIView()
     private var blots: [(all: UIView, ring: Shape, drops: Shape, shine: Shape)] = []
 
-    init(_ stage: Scenery, _ paint: Paint, _ end: CGFloat) {
+    init(_ stage: Scenery, _ paint: Paint, _ end: CGFloat, isBare: Bool) {
         (self.stage, self.paint) = (stage, paint)
         stage.box(12 - stage.right, stage.top + 10, stage.right - 12, Board.tray, round: 14, stage.shade(0.06), stroke: stage.shade(0.3), width: 5)
         // There was a bar there
         for (from, to, y) in [(-0.8, -0.42, -3), (-0.5, -0.1, 4), (0.04, 0.38, -2), (0.3, 0.62, 5), (0.7, 0.82, -1)] as [(CGFloat, CGFloat, CGFloat)] {
             stage.line(from * end, y, to * end, y + 2, stage.shade(0.13), 13)
         }
-        buildDoodles()
+        if !isBare { buildDoodles() }
         stage.box(-stage.reach * 0.86, Board.tray, stage.reach * 0.86, Board.tray + 11, round: 5, stage.shade(0.45))
-        buildTools()
+        if !isBare { buildCap() }
+        buildEraser()
         for side in [-1, 1] as [CGFloat] { buildBlot(side, end) }
     }
 
@@ -174,12 +176,15 @@ final class Board {
         note.disc(0, -25, 5.5, paint.fill)
     }
 
-    private func buildTools() {
-        // The cap of the pen, lost
+    /// The cap of the pen, lost.
+    private func buildCap() {
         let cap = stage.group(-Board.eraser, Board.tray)
         cap.box(-26, -21, 20, 0, round: 7, paint.fill)
         cap.line(-14, -25, 12, -25, paint.fill, 4)
         cap.oval(16, -20, 24, -1, stage.shade(0.35))
+    }
+
+    private func buildEraser() {
         stage.addSubview(eraserView.at(Board.eraser, Board.tray))
         eraserView.box(-38, -34, 38, -12, round: 7, stage.shade(0.6))
         eraserView.line(-26, -23, 26, -23, stage.shade(0.3), 4)

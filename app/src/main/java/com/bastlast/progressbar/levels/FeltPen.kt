@@ -44,7 +44,8 @@ internal class FeltPen(private val scene: Scene) {
 
     fun live(seconds: Float, finger: PointF?, half: Int?, end: Float) {
         age += seconds
-        squeaked += seconds
+        // A drink, and all is forgotten
+        squeaked = if (ink > 0.9f) 99f else squeaked + seconds
         level = if (ink < level - 0.1f) max(ink, level - 5 * seconds) else level.towards(ink, 18f, seconds)
         isResting = finger == null
         if (finger != null) {
@@ -142,8 +143,8 @@ internal class FeltPen(private val scene: Scene) {
     }
 }
 
-/** A white board, what was wiped off it, and its tray. The eraser leaps when it wipes, from 0 to 1. */
-internal fun Canvas.board(scene: Scene, end: Float, wiping: Float) {
+/** A white board, what was wiped off it, and its tray; bare, where more is to be on it. The eraser leaps when it wipes, from 0 to 1. */
+internal fun Canvas.board(scene: Scene, end: Float, isBare: Boolean, wiping: Float) {
     val edges = scene.edges
     val rim = scene.shade(0.3f)
     drawRoundRect(edges.left + 12, edges.top + 10, edges.right - 12, TRAY, 14f, 14f, scene.solid(scene.shade(0.06f)))
@@ -151,18 +152,10 @@ internal fun Canvas.board(scene: Scene, end: Float, wiping: Float) {
     // There was a bar there
     val smear = scene.shade(0.13f)
     for ((from, to, y) in SMEARS) drawLine(from * end, y, to * end, y + 2, scene.line(smear, 13f))
-    drawPath(SUN, scene.line(scene.shade(0.26f), 4f))
-    withTranslation(scene.reach * 0.72f, -104f) {
-        withRotation(5f) {
-            drawRect(-38f, -26f, 38f, 30f, scene.solid(scene.shade(0.3f)))
-            for ((row, wide) in listOf(46f, 58f, 30f).withIndex()) drawLine(-28f, -8f + row * 12, wide - 30, -8f + row * 12, scene.line(scene.shade(0.55f), 3.5f))
-            drawCircle(0f, -25f, 7f, scene.solid(scene.ground))
-            drawCircle(0f, -25f, 5.5f, scene.solid(scene.fill))
-        }
-    }
+    if (!isBare) doodles(scene)
     drawRoundRect(-scene.reach * 0.86f, TRAY, scene.reach * 0.86f, TRAY + 11, 5f, 5f, scene.solid(scene.shade(0.45f)))
     // The cap of the pen, lost
-    withTranslation(-ERASER, TRAY) {
+    if (!isBare) withTranslation(-ERASER, TRAY) {
         drawRoundRect(-26f, -21f, 20f, 0f, 7f, 7f, scene.solid(scene.fill))
         drawLine(-14f, -25f, 12f, -25f, scene.line(scene.fill, 4f))
         drawOval(16f, -20f, 24f, -1f, scene.solid(scene.shade(0.35f)))
@@ -174,6 +167,18 @@ internal fun Canvas.board(scene: Scene, end: Float, wiping: Float) {
             drawRoundRect(-36f, -14f, 36f, 0f, 3f, 3f, scene.solid(scene.shade(0.85f)))
             // What it ate
             for (x in listOf(-24f, -6f, 16f)) drawOval(x - 7, -6f, x + 9, 0f, scene.solid(scene.fill))
+        }
+    }
+}
+
+private fun Canvas.doodles(scene: Scene) {
+    drawPath(SUN, scene.line(scene.shade(0.26f), 4f))
+    withTranslation(scene.reach * 0.72f, -104f) {
+        withRotation(5f) {
+            drawRect(-38f, -26f, 38f, 30f, scene.solid(scene.shade(0.3f)))
+            for ((row, wide) in listOf(46f, 58f, 30f).withIndex()) drawLine(-28f, -8f + row * 12, wide - 30, -8f + row * 12, scene.line(scene.shade(0.55f), 3.5f))
+            drawCircle(0f, -25f, 7f, scene.solid(scene.ground))
+            drawCircle(0f, -25f, 5.5f, scene.solid(scene.fill))
         }
     }
 }

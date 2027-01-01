@@ -23,6 +23,9 @@ import kotlin.math.min
  *
  * The ink is for a length: a doodle goes nowhere. Starting again from an end draws its half again, and a tap on the
  * eraser wipes both.
+ *
+ * HARDCORE: magnets stick out from above and from below, and the stroke must not touch them. It has to wind between
+ * them, and close by: who goes too wide runs dry before the halves can meet. See DrawBarHard.
  */
 class DrawBar : Level() {
     /** A point of a stroke, and how much ink it took to get there. */
@@ -33,6 +36,9 @@ class DrawBar : Level() {
     private val scene: Scene by lazy { Scene(this, R.string.scene51, step = ::step, draw = { pen.draw(this) }, touch = ::touch) }
     private val pen by lazy { FeltPen(scene) }
     private val halves = listOf(mutableListOf<Mark>(), mutableListOf<Mark>())
+
+    private val magnets by lazy { if (isHard) Magnets(scene, end) else null }
+    override val fuse = 30
 
     /** How much ink each end shows: it takes some time to gather again. */
     private val blots = floatArrayOf(1f, 1f)
@@ -111,6 +117,11 @@ class DrawBar : Level() {
             if (far < STEP) break
             mine += Mark(last.x + (finger.x - last.x) / far * STEP, last.y + (finger.y - last.y) / far * STEP, last.used + STEP)
             pen.ink = 1 - mine.last().used / length
+            if (magnets?.stops(mine.last().x, mine.last().y) == true) {
+                half = null
+                fall()
+                break
+            }
             if (meets(mine.last(), halves[1 - side])) {
                 half = null
                 joined = 0f
@@ -165,9 +176,10 @@ class DrawBar : Level() {
     }
 
     private fun Canvas.paint() {
-        board(scene, end, if (wiped < WIPING_SECONDS) wiped / WIPING_SECONDS else 0f)
+        board(scene, end, isBare = isHard, wiping = if (wiped < WIPING_SECONDS) wiped / WIPING_SECONDS else 0f)
         for (side in 0..1) blot(scene, (side * 2 - 1) * end, blots[side], side, 1 - straight)
         halves.forEach { stroke(it) }
+        magnets?.draw(this)
         if (scratch.size > 1 && scratched < SCRATCH_SECONDS) {
             path.rewind()
             scratch.forEachIndexed { index, it -> if (index == 0) path.moveTo(it.x, it.y) else path.lineTo(it.x, it.y) }

@@ -6,6 +6,9 @@ import UIKit
 ///
 /// The ink is for a length: a doodle goes nowhere. Starting again from an end draws its half again, and a tap on the
 /// eraser wipes both.
+///
+/// HARDCORE: magnets stick out from above and from below, and the stroke must not touch them. It has to wind between
+/// them, and close by: who goes too wide runs dry before the halves can meet. See DrawBarHard.
 final class DrawBar: Level {
     /// A point of a stroke, and how much ink it took to get there.
     private struct Mark { let x: CGFloat, y: CGFloat, used: CGFloat }
@@ -20,8 +23,10 @@ final class DrawBar: Level {
 
     private lazy var stage = Scenery(self)
     private lazy var front = Scenery(self, over: true)
-    private lazy var board = Board(stage, paint, end)
+    private lazy var board = Board(stage, paint, end, isBare: isHard)
     private lazy var pen = FeltPen(paint)
+    private lazy var magnets: Magnets? = isHard ? Magnets(stage, paint, end) : nil
+    override var fuse: Double { 30 }
     private var halves: [[Mark]] = [[], []], strokes: [[Shape]] = [[], []]
     /// How much ink each end shows: it takes some time to gather again.
     private var blots: [CGFloat] = [1, 1]
@@ -39,6 +44,7 @@ final class DrawBar: Level {
         bar.isHidden = true
         _ = board
         for side in 0...1 { strokes[side] = (0..<9).map { _ in stroke(16) } }
+        _ = magnets
         scratch.shape.fillColor = nil
         scratch.shape.strokeColor = stage.shade(0.3).cgColor
         scratch.shape.lineWidth = 3
@@ -102,6 +108,11 @@ final class DrawBar: Level {
             let mark = Mark(x: last.x + (p.x - last.x) / far * DrawBar.stride, y: last.y + (p.y - last.y) / far * DrawBar.stride, used: last.used + DrawBar.stride)
             halves[side].append(mark)
             pen.ink = 1 - mark.used / length
+            if magnets?.stops(mark.x, mark.y) == true {
+                half = nil
+                fall()
+                break
+            }
             if halves[1 - side].count > 1 && halves[1 - side].contains(where: { hypot($0.x - mark.x, $0.y - mark.y) < DrawBar.meeting }) {
                 half = nil
                 joined = 0
