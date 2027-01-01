@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene21">Un treno fermo su un binario che è la barra; da un finestrino qualcuno saluta con la mano, poi aspetta</string>
+    <string name="scene22">Una fisarmonica chiusa, al centro di un binario lungo come una barra; il suo mantice respira un po\'</string>
     <string name="scene27">Il numero è allo specchio. Sotto, un timbro si inclina con il telefono; accanto, la sua impronta: il numero dritto e una barra piena</string>
     <string name="scene30">Un aereo aspetta all\'inizio di una pista, che è la barra; dal telefono partono delle onde</string>
     <string name="scene30_air">Un aereo gira sopra una pista, che è la barra, senza atterrare</string>
+    <string name="scene31">Una fotocopiatrice sotto la barra: sul vetro c\'è un pezzo di barra, e ne esce un foglio vuoto</string>
+    <string name="scene33">Un\'auto con il muso contro un muro, in fondo a una strada che è la barra; su un cartello, una freccia che torna indietro</string>
+    <string name="scene35">Un telegrafo il cui filo è la barra: il pulsante è il suo tasto, e la sua striscia di carta è bianca</string>
     <string name="scene37">Una barra spessa con un buco; il pulsante sotto è grande quanto il buco</string>
     <string name="scene38">Una porta chiusa; qualcuno bussa tre volte</string>
     <string name="scene39">Un metro a nastro nella sua custodia, con un pulsante sopra</string>
@@ -39,7 +44,7 @@
     <string name="scene70">Quattro file di mattoni con una colonna vuota, e un pezzo lungo sdraiato sopra</string>
     <string name="scene71">Un numero di due cifre e una barra piena altrettanto</string>
     <string name="scene72">Una biglia all’inizio della barra, e un occhio che la guarda</string>
-    <string name="scene74">Un muro che si muove con il telefono, e una freccia verso ciò che non si vede</string>
+    <string name="scene74">Una stanza che si muove con il telefono; un orsacchiotto su una mensola guarda uno spago di cui non si vede la fine</string>
     <string name="scene75">Sembra la fine del gioco, ma una delle piccole barre non è piena</string>
     <string name="scene76">Un grosso lucchetto a quattro cifre</string>
     <string name="scene77">Niente sotto la barra, che batte una volta come un cuore</string>

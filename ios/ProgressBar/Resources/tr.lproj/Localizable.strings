@@ -245,7 +245,12 @@
 "scene100" = "On parça hâlinde bir çubuk ve altında önceki bir bölümden küçük bir çizim";
 "scene101" = "Aynanın her iki yanında bir top ve bir delik";
 "scene102" = "Çitin arkasında bir çubuk, yalnızca tahtaların arasından görünüyor";
+"scene21" = "Çubuğun ray olduğu yerde duran bir tren; pencerelerden birinde biri el sallıyor, sonra bekliyor";
+"scene22" = "Çubuk uzunluğunda bir rayın ortasında kapalı bir akordeon; körüğü hafifçe nefes alıyor";
 "scene27" = "Sayı aynadaki gibi ters. Altında telefonla birlikte eğilen bir kaşe, yanında bıraktığı iz: düz bir sayı ve dolu bir çubuk";
+"scene31" = "Çubuğun altında bir fotokopi makinesi: camında bir çubuk parçası duruyor, içinden boş bir kâğıt çıkıyor";
+"scene33" = "Çubuğun yol olduğu yerde, yolun sonunda burnu duvara dayanmış bir araba; bir levhada geri dönen ok";
+"scene35" = "Telinin çubuk olduğu bir telgraf: düğme onun anahtarı, kâğıt şeridi ise boş";
 "scene37" = "Ortasında boşluk olan kalın bir çubuk; alttaki düğme boşlukla aynı boyda";
 "scene38" = "Kapalı bir kapı; biri üç kez vuruyor";
 "scene39" = "Kutusunda bir şerit metre, üstünde bir düğme";
@@ -280,7 +285,7 @@
 "scene70" = "Bir sütunu boş dört sıra tuğla ve üstlerinde yatan uzun bir parça";
 "scene71" = "İki basamaklı bir sayı ve o kadar dolu bir çubuk";
 "scene72" = "Çubuğun başında bir bilye ve onu izleyen bir göz";
-"scene74" = "Telefonla birlikte hareket eden bir duvar ve görünmeyen şeyi gösteren bir ok";
+"scene74" = "Telefonla birlikte hareket eden bir oda; raftaki oyuncak ayı, ucu görünmeyen bir ipe bakıyor";
 "scene75" = "Oyunun sonu gibi görünüyor ama küçük çubuklardan biri dolu değil";
 "scene76" = "Dört rakamlı büyük bir asma kilit";
 "scene77" = "Çubuğun altında hiçbir şey yok; çubuk bir kez kalp gibi atıyor";

@@ -245,7 +245,12 @@
 "scene100" = "Uma barra em dez pedaços e, embaixo, um pequeno desenho de um nível anterior";
 "scene101" = "Uma bola e um buraco de cada lado de um espelho";
 "scene102" = "Uma barra atrás de uma cerca, visível só entre as tábuas";
+"scene21" = "Um trem parado sobre um trilho que é a barra; em uma janela alguém acena e depois espera";
+"scene22" = "Um acordeão fechado no meio de um trilho do tamanho de uma barra; o fole respira um pouco";
 "scene27" = "O número está espelhado. Embaixo, um carimbo se inclina com o celular; ao lado, sua marca: o número do lado certo e uma barra cheia";
+"scene31" = "Uma copiadora sob a barra: sobre o vidro há um pedaço de barra, e dela sai uma folha vazia";
+"scene33" = "Um carro com a frente contra um muro, no fim de uma estrada que é a barra; em uma placa, uma seta de retorno";
+"scene35" = "Um telégrafo cujo fio é a barra: o botão é a tecla, e a fita de papel está em branco";
 "scene37" = "Uma barra grossa com um buraco; o botão embaixo tem o tamanho do buraco";
 "scene38" = "Uma porta fechada; alguém bate três vezes";
 "scene39" = "Uma trena em seu estojo, com um botão em cima";
@@ -280,7 +285,7 @@
 "scene70" = "Quatro fileiras de tijolos com uma coluna vazia, e uma peça comprida deitada acima delas";
 "scene71" = "Um número de dois algarismos e uma barra cheia na mesma medida";
 "scene72" = "Uma bolinha no começo da barra, e um olho que a observa";
-"scene74" = "Uma parede que se move com o celular, e uma seta apontando para o que não se vê";
+"scene74" = "Um quarto que se move com o celular; um ursinho em uma prateleira olha para um barbante cuja ponta não se vê";
 "scene75" = "Parece o fim do jogo, mas uma das barrinhas não está cheia";
 "scene76" = "Um cadeado grande de quatro algarismos";
 "scene77" = "Nada embaixo da barra, que bate uma vez como um coração";

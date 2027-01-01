@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene21">막대로 된 레일 위에 멈춰 선 기차. 한 창문에서 누군가 손을 흔들고 기다림</string>
+    <string name="scene22">막대만큼 긴 레일 한가운데 닫힌 아코디언. 주름통이 살짝 숨을 쉼</string>
     <string name="scene27">숫자가 거울처럼 뒤집혀 있음. 아래에는 휴대폰과 함께 기우는 도장, 옆에는 찍힌 자국: 똑바른 숫자와 가득 찬 막대</string>
     <string name="scene30">활주로가 된 막대 끝에서 비행기가 기다리고, 휴대폰에서 전파가 퍼져 나감</string>
     <string name="scene30_air">활주로가 된 막대 위를 비행기가 착륙하지 못하고 계속 돌고 있음</string>
+    <string name="scene31">막대 아래의 복사기. 유리 위에 막대 조각이 놓여 있고 빈 종이가 나옴</string>
+    <string name="scene33">막대로 된 길 끝에서 벽에 코를 댄 자동차. 표지판에는 되돌아가는 화살표</string>
+    <string name="scene35">막대가 전선인 전신기. 버튼이 전건이고 종이 띠는 비어 있음</string>
     <string name="scene37">구멍이 난 두꺼운 막대. 아래 버튼은 구멍과 크기가 같음</string>
     <string name="scene38">닫힌 문. 누군가 세 번 노크함</string>
     <string name="scene39">케이스에 든 줄자. 위에 버튼이 있음</string>
@@ -39,7 +44,7 @@
     <string name="scene70">한 열이 비어 있는 벽돌 네 줄과 그 위에 누운 긴 조각</string>
     <string name="scene71">두 자리 숫자와 그만큼 채워진 막대</string>
     <string name="scene72">막대 시작점의 구슬과 그것을 지켜보는 눈</string>
-    <string name="scene74">휴대폰과 함께 움직이는 벽과 보이지 않는 것을 가리키는 화살표</string>
+    <string name="scene74">휴대폰과 함께 움직이는 방. 선반 위 곰 인형이 끝이 보이지 않는 끈을 바라봄</string>
     <string name="scene75">게임의 끝처럼 보이지만 작은 막대 하나가 가득 차지 않음</string>
     <string name="scene76">숫자 네 자리의 커다란 자물쇠</string>
     <string name="scene77">막대 아래에 아무것도 없음. 막대가 심장처럼 한 번 뜀</string>

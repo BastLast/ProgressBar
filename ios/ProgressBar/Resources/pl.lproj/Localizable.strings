@@ -245,7 +245,12 @@
 "scene100" = "Pasek w dziesięciu kawałkach, a pod nim mały rysunek z wcześniejszego poziomu";
 "scene101" = "Kulka i otwór po każdej stronie lustra";
 "scene102" = "Pasek za płotem, widoczny tylko między deskami";
+"scene21" = "Pociąg stoi na szynie, którą jest pasek; w jednym z okien ktoś macha, a potem czeka";
+"scene22" = "Zamknięty akordeon pośrodku szyny długiej jak pasek; jego miech lekko oddycha";
 "scene27" = "Liczba jest w lustrzanym odbiciu. Poniżej pieczątka przechyla się razem z telefonem; obok jej odcisk: liczba zapisana normalnie i pełny pasek";
+"scene31" = "Kserokopiarka pod paskiem: na szybie leży kawałek paska, a z maszyny wychodzi pusta kartka";
+"scene33" = "Samochód z maską przy murze, na końcu drogi, którą jest pasek; na znaku strzałka zawracająca";
+"scene35" = "Telegraf, którego drutem jest pasek: przycisk to jego klucz, a taśma papieru jest pusta";
 "scene37" = "Gruby pasek z dziurą; przycisk pod nim ma rozmiar tej dziury";
 "scene38" = "Zamknięte drzwi; ktoś puka trzy razy";
 "scene39" = "Miarka zwijana w obudowie, z przyciskiem na górze";
@@ -280,7 +285,7 @@
 "scene70" = "Cztery rzędy klocków z jedną pustą kolumną i długi klocek leżący nad nimi";
 "scene71" = "Liczba dwucyfrowa i pasek wypełniony w takim samym stopniu";
 "scene72" = "Kulka na początku paska i oko, które na nią patrzy";
-"scene74" = "Ściana, która porusza się razem z telefonem, i strzałka ku temu, czego nie widać";
+"scene74" = "Pokój, który porusza się razem z telefonem; miś na półce patrzy na sznurek, którego końca nie widać";
 "scene75" = "Wygląda to na koniec gry, ale jeden z małych pasków nie jest pełny";
 "scene76" = "Duża kłódka z czterema cyframi";
 "scene77" = "Nic pod paskiem, który uderza raz jak serce";

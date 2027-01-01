@@ -245,7 +245,12 @@
 "scene100" = "Bar dalam sepuluh potongan, dan di bawahnya gambar kecil dari level sebelumnya";
 "scene101" = "Satu bola dan satu lubang di tiap sisi cermin";
 "scene102" = "Batang di balik pagar, hanya terlihat di sela-sela papan";
+"scene21" = "Kereta berhenti di atas rel yang merupakan bar; di salah satu jendela seseorang melambai, lalu menunggu";
+"scene22" = "Akordeon tertutup di tengah rel sepanjang bar; lipatannya sedikit bernapas";
 "scene27" = "Angkanya terbalik seperti di cermin. Di bawahnya, stempel ikut miring bersama ponsel; di sebelahnya, hasil capnya: angka yang benar dan bilah penuh";
+"scene31" = "Mesin fotokopi di bawah bar: sepotong bar terletak di kacanya, dan selembar kertas kosong keluar darinya";
+"scene33" = "Mobil dengan moncong menempel di tembok, di ujung jalan yang merupakan bar; di rambu ada panah berbalik";
+"scene35" = "Telegraf yang kabelnya adalah bar: tombolnya adalah kuncinya, dan pita kertasnya kosong";
 "scene37" = "Bar tebal dengan sebuah lubang; tombol di bawahnya seukuran lubang itu";
 "scene38" = "Pintu tertutup; seseorang mengetuk tiga kali";
 "scene39" = "Pita pengukur dalam wadahnya, dengan sebuah tombol di atasnya";
@@ -280,7 +285,7 @@
 "scene70" = "Empat baris bata dengan satu kolom kosong, dan sebuah balok panjang tergeletak di atasnya";
 "scene71" = "Angka dua digit, dan bar yang terisi sebanyak itu";
 "scene72" = "Kelereng di awal bar, dan mata yang mengawasinya";
-"scene74" = "Dinding yang bergerak bersama ponsel, dan panah ke arah yang tidak terlihat";
+"scene74" = "Kamar yang bergerak bersama ponsel; boneka beruang di rak memandangi tali yang ujungnya tidak terlihat";
 "scene75" = "Tampak seperti akhir permainan, tetapi salah satu bar kecil belum penuh";
 "scene76" = "Gembok besar dengan empat digit";
 "scene77" = "Tidak ada apa-apa di bawah bar, yang berdetak sekali seperti jantung";

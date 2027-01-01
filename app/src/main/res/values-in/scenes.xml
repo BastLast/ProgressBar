@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene21">Kereta berhenti di atas rel yang merupakan bar; di salah satu jendela seseorang melambai, lalu menunggu</string>
+    <string name="scene22">Akordeon tertutup di tengah rel sepanjang bar; lipatannya sedikit bernapas</string>
     <string name="scene27">Angkanya terbalik seperti di cermin. Di bawahnya, stempel ikut miring bersama ponsel; di sebelahnya, hasil capnya: angka yang benar dan bilah penuh</string>
     <string name="scene30">Pesawat menunggu di ujung landasan, yaitu bar; gelombang menyebar dari ponsel</string>
     <string name="scene30_air">Pesawat berputar-putar di atas landasan, yaitu bar, tanpa mendarat</string>
+    <string name="scene31">Mesin fotokopi di bawah bar: sepotong bar terletak di kacanya, dan selembar kertas kosong keluar darinya</string>
+    <string name="scene33">Mobil dengan moncong menempel di tembok, di ujung jalan yang merupakan bar; di rambu ada panah berbalik</string>
+    <string name="scene35">Telegraf yang kabelnya adalah bar: tombolnya adalah kuncinya, dan pita kertasnya kosong</string>
     <string name="scene37">Bar tebal dengan sebuah lubang; tombol di bawahnya seukuran lubang itu</string>
     <string name="scene38">Pintu tertutup; seseorang mengetuk tiga kali</string>
     <string name="scene39">Pita pengukur dalam wadahnya, dengan sebuah tombol di atasnya</string>
@@ -39,7 +44,7 @@
     <string name="scene70">Empat baris bata dengan satu kolom kosong, dan sebuah balok panjang tergeletak di atasnya</string>
     <string name="scene71">Angka dua digit, dan bar yang terisi sebanyak itu</string>
     <string name="scene72">Kelereng di awal bar, dan mata yang mengawasinya</string>
-    <string name="scene74">Dinding yang bergerak bersama ponsel, dan panah ke arah yang tidak terlihat</string>
+    <string name="scene74">Kamar yang bergerak bersama ponsel; boneka beruang di rak memandangi tali yang ujungnya tidak terlihat</string>
     <string name="scene75">Tampak seperti akhir permainan, tetapi salah satu bar kecil belum penuh</string>
     <string name="scene76">Gembok besar dengan empat digit</string>
     <string name="scene77">Tidak ada apa-apa di bawah bar, yang berdetak sekali seperti jantung</string>

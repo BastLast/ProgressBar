@@ -245,7 +245,12 @@
 "scene100" = "Een balk in tien stukken, en daaronder een kleine tekening uit een eerder level";
 "scene101" = "Een bal en een gat aan elke kant van een spiegel";
 "scene102" = "Een balk achter een hek, alleen te zien tussen de planken";
+"scene21" = "Een stilstaande trein op een rail die de balk is; achter een raam zwaait iemand en wacht dan";
+"scene22" = "Een dichte accordeon midden op een rail zo lang als een balk; de balg ademt een beetje";
 "scene27" = "Het getal staat in spiegelbeeld. Eronder helt een stempel mee met de telefoon; ernaast de afdruk: het getal goed om en een volle balk";
+"scene31" = "Een kopieerapparaat onder de balk: op het glas ligt een stuk balk, en er komt een leeg vel uit";
+"scene33" = "Een auto met zijn neus tegen een muur, aan het eind van een weg die de balk is; op een bord een pijl terug";
+"scene35" = "Een telegraaf waarvan de balk de draad is: de knop is de sleutel, en de papierstrook is leeg";
 "scene37" = "Een dikke balk met een gat; de knop eronder is even groot als het gat";
 "scene38" = "Een gesloten deur; iemand klopt drie keer";
 "scene39" = "Een rolmaat in zijn behuizing, met een knop erop";
@@ -280,7 +285,7 @@
 "scene70" = "Vier rijen blokken met één lege kolom, en een lang stuk dat er plat boven ligt";
 "scene71" = "Een getal van twee cijfers en een balk die even vol is";
 "scene72" = "Een knikker aan het begin van de balk, en een oog dat ernaar kijkt";
-"scene74" = "Een muur die met de telefoon meebeweegt, en een pijl naar wat niet te zien is";
+"scene74" = "Een kamer die met de telefoon meebeweegt; een teddybeer op een plank kijkt naar een touwtje waarvan het eind niet te zien is";
 "scene75" = "Het lijkt het einde van het spel, maar een van de kleine balken is niet vol";
 "scene76" = "Een groot hangslot met vier cijfers";
 "scene77" = "Niets onder de balk, die één keer klopt als een hart";
