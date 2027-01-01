@@ -340,7 +340,7 @@
     </string-array>
     <string-array name="hints_85">
         <item>Een nul is niets waard. Nou ja, hangt ervan af waar.</item>
-        <item>Voor de 1, of achter een komma, tellen ze niet mee.</item>
+        <item>Vóór de 1 tellen ze niet mee.</item>
     </string-array>
     <string-array name="hints_86">
         <item>Er zit nog meer in.</item>

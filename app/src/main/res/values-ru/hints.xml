@@ -340,7 +340,7 @@
     </string-array>
     <string-array name="hints_85">
         <item>Ноль ничего не стоит. Ну, смотря где.</item>
-        <item>Перед единицей или после запятой они ничего не значат.</item>
+        <item>Перед единицей они ничего не значат.</item>
     </string-array>
     <string-array name="hints_86">
         <item>Внутри ещё что-то есть.</item>

@@ -340,7 +340,7 @@
     </string-array>
     <string-array name="hints_85">
         <item>A zero is worth nothing. Well, that depends where.</item>
-        <item>In front of the 1, or after a comma, they count for nothing.</item>
+        <item>In front of the 1, they count for nothing.</item>
     </string-array>
     <string-array name="hints_86">
         <item>There is more inside.</item>

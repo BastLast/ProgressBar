@@ -340,7 +340,7 @@
     </string-array>
     <string-array name="hints_85">
         <item>Uno zero non vale niente. Beh, dipende da dove.</item>
-        <item>Davanti all\'1, o dopo una virgola, non contano nulla.</item>
+        <item>Davanti all’1, non contano niente.</item>
     </string-array>
     <string-array name="hints_86">
         <item>Dentro ce n’è ancora.</item>

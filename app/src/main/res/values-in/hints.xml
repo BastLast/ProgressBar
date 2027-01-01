@@ -340,7 +340,7 @@
     </string-array>
     <string-array name="hints_85">
         <item>Nol tidak bernilai. Yah, tergantung di mana.</item>
-        <item>Di depan angka 1, atau di belakang koma, mereka tak bernilai.</item>
+        <item>Di depan angka 1, mereka tidak dihitung.</item>
     </string-array>
     <string-array name="hints_86">
         <item>Di dalam masih ada.</item>

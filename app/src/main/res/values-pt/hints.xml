@@ -340,7 +340,7 @@
     </string-array>
     <string-array name="hints_85">
         <item>Um zero não vale nada. Bem, depende de onde.</item>
-        <item>Antes do 1, ou depois de uma vírgula, não contam nada.</item>
+        <item>Na frente do 1, eles não contam.</item>
     </string-array>
     <string-array name="hints_86">
         <item>Ainda tem mais lá dentro.</item>

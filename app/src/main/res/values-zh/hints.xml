@@ -340,7 +340,7 @@
     </string-array>
     <string-array name="hints_85">
         <item>零不值钱。不过，要看放在哪儿。</item>
-        <item>在1前面，或在小数点后面，它们都不算数。</item>
+        <item>放在 1 的前面，它们什么都不算。</item>
     </string-array>
     <string-array name="hints_86">
         <item>里面还有呢。</item>

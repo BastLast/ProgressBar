@@ -7,7 +7,7 @@ import com.bastlast.progressbar.Scale
 import com.bastlast.progressbar.Sound
 import kotlin.random.Random
 
-/** Repeat what the squares play: three of them, then five. A mistake only costs the current one. */
+/** Repeat what the squares play: three of them, then four, then five. A mistake only costs the current one. */
 class Melody : Level(R.layout.melody) {
     private val squares by lazy { listOf(R.id.square1, R.id.square2, R.id.square3, R.id.square4).map { findViewById<View>(it) } }
     private var melody = listOf<Int>()
@@ -22,7 +22,7 @@ class Melody : Level(R.layout.melody) {
     private fun play() {
         listening = false
         played = 0
-        melody = List(if (filled == 0) 3 else 5) { Random.nextInt(squares.size) }
+        melody = List(FIRST_LENGTH + filled / STEP) { Random.nextInt(squares.size) }
         squares.forEach { it.alpha = DIM }
         melody.forEachIndexed { position, square -> after(PAUSE_MS + position * NOTE_MS) { flash(square) } }
         after(PAUSE_MS + melody.size * NOTE_MS) { listening = true }
@@ -56,7 +56,8 @@ class Melody : Level(R.layout.melody) {
     private companion object {
         /** Do, mi, sol, do: a note for each square, in semitones. */
         val NOTES = listOf(0, 4, 7, 12)
-        const val STEP = 50
+        const val FIRST_LENGTH = 3
+        const val STEP = 34
         const val PAUSE_MS = 900L
         const val NOTE_MS = 600L
         const val FLASH_MS = 350L

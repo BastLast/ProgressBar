@@ -340,7 +340,7 @@
     </string-array>
     <string-array name="hints_85">
         <item>ゼロに価値はありません。場所によりますが。</item>
-        <item>1の前でも、小数点のあとでも、ゼロは数のうちに入りません。</item>
+        <item>1の前にあっても、ゼロは数のうちに入りません。</item>
     </string-array>
     <string-array name="hints_86">
         <item>中にまだ入っています。</item>
