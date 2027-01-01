@@ -20,7 +20,8 @@ import kotlin.random.Random
 /**
  * Turn the brightness of the screen well up; who already has it high first turns it down. Nobody can be asked for the
  * highest value Android knows: with their slider at its end, some phones only tell 100 out of 255, the rest being kept
- * for the sun. What counts is how much brighter it is than at its dimmest since the level opened.
+ * for the sun, and the brighter the sun they are made for, the less they tell: about 64 on a Pixel 11 Pro. What
+ * counts is how much brighter it is than at its dimmest since the level opened.
  *
  * The bar is the horizon, from behind which the sun rises as the screen gets brighter.
  */
@@ -56,7 +57,7 @@ class Brightness : Level() {
         every(100) {
             val brightness = Settings.System.getInt(contentResolver, Settings.System.SCREEN_BRIGHTNESS, 0)
             dimmest = min(dimmest, brightness)
-            val goal = (dimmest * BRIGHTER).toInt().coerceIn(BRIGHT, HIGHEST)
+            val goal = min((dimmest * BRIGHTER).toInt().coerceIn(BRIGHT, HIGHEST), max(dimmest, 1) * FAR_BRIGHTER)
             // At its highest from the start, there is nothing to turn up yet
             filled = if (brightness >= goal && dimmest < goal) FULL else (brightness * FULL / goal).coerceAtMost(FULL - 1)
         }
@@ -254,7 +255,12 @@ class Brightness : Level() {
 
     private companion object {
         const val BRIGHTER = 1.5f
-        const val BRIGHT = 80
+
+        /** Who starts in the dark has to go past this, which is beyond the middle of the slider. */
+        const val BRIGHT = 30
+
+        /** That much brighter is enough, whatever the phone tells: from one end of the slider to the other always wins. */
+        const val FAR_BRIGHTER = 10
         const val HIGHEST = 250
 
         const val RAYS = 12
