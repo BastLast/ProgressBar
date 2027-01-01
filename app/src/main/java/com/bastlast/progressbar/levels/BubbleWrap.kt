@@ -18,17 +18,25 @@ import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.sin
 
-/** Bubble wrap: nineteen bubbles for a bar of twenty. The last one is the loop of a digit of the number. */
+/**
+ * Bubble wrap: nineteen bubbles for a bar of twenty. The last one is the loop of a digit of the number, and what was
+ * wrapped points its nose at it once it is free: see [SausageDog].
+ *
+ * Its hard version: the bubbles swell up again, one after the other. They have to be all flat at once.
+ */
 class BubbleWrap : Level() {
     private class Bubble(val x: Float, val y: Float) {
         var isFlat = false
-
-        /** 1 when it bursts or is pressed again, back to 0. */
-        var jolt = 0f
+        var flatFor = 0f
     }
 
     private val scene: Scene by lazy { Scene(this, R.string.scene68, step = ::step, draw = { paint() }, touch = { action, _ -> touch(action) }) }
+    private val dog by lazy { SausageDog(scene) }
+    override val fuse = 25
     private val bubbles = List(19) { if (it < 10) Bubble((it - 4.5f) * PITCH, FIRST_ROW) else Bubble((it - 14) * PITCH, SECOND_ROW) }
+
+    /** Every one burst once: what they held is free. */
+    private var isFree = false
 
     private val landing = PointF()
 
@@ -63,25 +71,29 @@ class BubbleWrap : Level() {
     private fun touch(action: Int) {
         if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN) {
             press(scene.toX(landing.x), scene.toY(landing.y))
+        } else if (action == MotionEvent.ACTION_MOVE) {
+            // A finger that slides bursts all those on its way
+            at(scene.toX(landing.x), scene.toY(landing.y))?.takeIf { !it.isFlat && !isFree }?.let(::burst)
         }
     }
 
+    private fun at(x: Float, y: Float) = bubbles.minBy { hypot(it.x - x, it.y - y) }.takeIf { hypot(it.x - x, it.y - y) < PITCH * 0.6f }
+
     private fun press(x: Float, y: Float) {
-        val bubble = bubbles.minBy { hypot(it.x - x, it.y - y) }.takeIf { hypot(it.x - x, it.y - y) < PITCH * 0.6f }
+        dog.finger = x
+        val bubble = at(x, y)
         when {
-            bubble != null -> {
-                bubble.jolt = 1f
-                if (bubble.isFlat) {
-                    play(Sound.PRESS, 0.6f, 0.6f)
-                } else {
-                    bubble.isFlat = true
-                    burst()
-                }
+            bubble != null && !isFree -> if (bubble.isFlat) {
+                dog.jolts[bubbles.indexOf(bubble)] = 1f
+                play(Sound.PRESS, 0.6f, 0.6f)
+            } else {
+                burst(bubble)
             }
             !hidden.contains(x, y) || isHiddenFlat -> Unit
-            bubbles.all { it.isFlat } -> {
+            isFree -> {
                 isHiddenFlat = true
                 hiddenJolt = 1f
+                dog.isHappy = true
                 burst()
             }
             // Something there is soft
@@ -89,15 +101,37 @@ class BubbleWrap : Level() {
         }
     }
 
+    private fun burst(bubble: Bubble) {
+        bubble.isFlat = true
+        bubble.flatFor = 0f
+        dog.finger = bubble.x
+        dog.burst(bubbles.indexOf(bubble))
+        isFree = bubbles.all { it.isFlat }
+        dog.isFree = isFree
+        burst()
+    }
+
     private fun burst() {
         alone = 0f
         scene.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
-        filled += 5
+        filled = (bubbles.count { it.isFlat } + if (isHiddenFlat) 1 else 0) * 5
+    }
+
+    /** It is seen to swell before it is whole again. */
+    private fun swell(seconds: Float) = bubbles.filter { it.isFlat }.forEach {
+        it.flatFor += seconds
+        dog.air[bubbles.indexOf(it)] = ((it.flatFor - FLAT_SECONDS) / SWELLING_SECONDS).coerceIn(0f, 1f) * 0.94f
+        if (it.flatFor > FLAT_SECONDS + SWELLING_SECONDS) {
+            it.isFlat = false
+            dog.air[bubbles.indexOf(it)] = 1f
+            filled = bubbles.count { one -> one.isFlat } * 5
+        }
     }
 
     private fun step(seconds: Float) {
         alone += seconds
-        bubbles.forEach { it.jolt = (it.jolt - seconds * 4).coerceAtLeast(0f) }
+        if (isHard && !isFree) swell(seconds)
+        dog.step(seconds)
         hiddenJolt = (hiddenJolt - seconds * 4).coerceAtLeast(0f)
     }
 
@@ -127,20 +161,13 @@ class BubbleWrap : Level() {
     }
 
     private fun Canvas.paint() {
-        drawRoundRect(-SHEET, FIRST_ROW - PITCH / 2 - 4, SHEET, SECOND_ROW + PITCH / 2 + 4, 18f, 18f, scene.solid(scene.shade(0.1f)))
-        val round = Path()
-        for (bubble in bubbles) {
-            round.rewind()
-            round.addCircle(bubble.x, bubble.y, RADIUS, Path.Direction.CW)
-            val soft = if (bubble.isFlat) sin(bubble.jolt * 9) * bubble.jolt * 0.08f else 0f
-            bubble(round, (if (bubble.isFlat) 0.84f else 1f) + soft, bubble.isFlat, bubble.jolt)
-        }
+        dog.draw(this)
         number()
     }
 
     /** Its loops shine a little from the start; once it is the only one left, the largest swells. */
     private fun Canvas.number() {
-        if (isHiddenFlat || bubbles.all { it.isFlat }) {
+        if (isHiddenFlat || isFree) {
             val ready = (alone / READY_SECONDS).coerceIn(0f, 1f)
             val beat = max(0f, sin(alone * 4.5f)) * ready
             bubble(loop, if (isHiddenFlat) 0.84f else 0.55f + ready * 0.5f + beat * 0.22f, isHiddenFlat, hiddenJolt)
@@ -179,15 +206,17 @@ class BubbleWrap : Level() {
 
     internal companion object {
         @VisibleForTesting
-        const val PITCH = 66f
+        const val PITCH = SausageDog.PITCH
 
         @VisibleForTesting
-        const val FIRST_ROW = 70f
+        const val FIRST_ROW = SausageDog.FIRST_ROW
 
         @VisibleForTesting
-        const val SECOND_ROW = 136f
-        private const val RADIUS = 28f
-        private const val SHEET = 344f
+        const val SECOND_ROW = SausageDog.SECOND_ROW
+
+        /** How long a bubble stays flat in the hard version, then takes to swell. */
+        private const val FLAT_SECONDS = 1.8f
+        private const val SWELLING_SECONDS = 1f
 
         /** How long before the hidden one is as swollen as the others. */
         private const val READY_SECONDS = 5f
