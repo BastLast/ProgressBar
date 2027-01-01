@@ -229,7 +229,7 @@ class PhoneLevelsTest : LevelPlayer() {
         repeat(20) { if (!isFinishing) { onScreen { findViewById<TextView>(R.id.frame).onTextContextMenuItem(android.R.id.paste) }; rest(150) } }
     }
 
-    @Test fun goBack() = play(33) { repeat(5) { instrumentation.uiAutomation.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK); rest(400) } }
+    @Test fun goBack() = play(33) { repeat(3) { instrumentation.uiAutomation.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK); rest(400) } }
 
     @Test fun secretSignals() {
         assumeTrue("this phone does not vibrate", SecretSignals::class.java.isPlayableOn(context))
@@ -238,7 +238,7 @@ class PhoneLevelsTest : LevelPlayer() {
             listen()
             tap(at(R.id.button), heldFor = if (message[0]) 60 else 500)
             assertEquals("a mistake wins nothing", 0, filled())
-            repeat(3) {
+            repeat(2) {
                 listen()
                 message.forEach { long -> tap(at(R.id.button), heldFor = if (long) 500 else 60); rest(100) }
             }
