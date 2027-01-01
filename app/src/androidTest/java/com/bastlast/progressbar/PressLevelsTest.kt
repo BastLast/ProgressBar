@@ -354,9 +354,11 @@ class PressLevelsTest : LevelPlayer() {
     private fun Activity.spot() = onScreen { (this as BlindSearch).spot.let { it.x to it.y } }
 
     @Test fun blindSearch() = play(77) {
-        repeat(2) {
+        repeat(2) { turn ->
             val (x, y) = spot()
-            press(on(x + 10, y), heldFor = 1_500)
+            // As long as it takes the drawing, however slow
+            hold(on(x + 10, y)) { filled() > turn * 50 }
+            rest(50)
         }
     }
 
