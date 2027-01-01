@@ -27,7 +27,9 @@ class Player: XCTestCase {
         corner = CGPoint(x: (size.width - W * zoom) / 2, y: (size.height - H * zoom) / 2)
     }
 
-    func open(_ id: Int, _ arguments: String...) {
+    func open(_ id: Int, _ arguments: String...) { open(id, arguments) }
+
+    func open(_ id: Int, _ arguments: [String]) {
         app.launchArguments = ["-clean", "YES", "-AppleLanguages", "(en)", "-id", String(id)] + arguments
         start()
         XCTAssertTrue(app.otherElements["bar"].waitForExistence(timeout: 20) || number.exists || app.otherElements["weight"].exists)
@@ -67,6 +69,25 @@ final class FirstTouchTests: Player {
     func testTwoButtons() { open(2); for turn in 0..<8 { app.buttons[turn % 2 == 0 ? "left" : "right"].tap() }; assertWon(2) }
     func testRollingBall() { open(4); for _ in 0..<5 { drag(W * 0.3, H * 0.8, W * 0.6, H * 0.8) }; assertWon(4) }
     func testSliderStop() { open(8); drag(W / 2 - 160, below, W / 2 - 160 + 256, below, hold: 0.3); assertWon(8) }
+    /// The system gives its keyboard back to a field on the way in, even one that has just left the screen.
+    func testTheKeyboardGoesWithItsLevel() {
+        for mode in [["-hard", "YES"], []] {
+            for pause in [0, 0.5] {
+                app.terminate()
+                open(49, mode)
+                let keyboard = app.keyboards.firstMatch
+                XCTAssertTrue(keyboard.waitForExistence(timeout: 5), "the field asks for it")
+                let back = at(28, 32)
+                leave()
+                app.activate()
+                Thread.sleep(forTimeInterval: pause)
+                back.tap()
+                sleep(2)
+                XCTAssertFalse(app.keyboards.firstMatch.exists, "\(mode) after \(pause): nothing to type in here")
+            }
+        }
+    }
+
     func testHoldButton() { open(12); app.buttons["key"].press(forDuration: 15); assertWon(12) }
     func testNumberButton() { open(19); for _ in 0..<5 { at(W / 2, barY / 2).tap() }; assertWon(19) }
     func testWavingHand() { open(21); for window in 0..<5 { sleep(2); at(W / 2 + barWidth * (CGFloat(window) - 2.5) / 6, barY + 53).press(forDuration: 1.2) }; assertWon(21) }
