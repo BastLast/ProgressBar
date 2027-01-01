@@ -90,9 +90,10 @@ class HardLot7Test : HardPlayer() {
             while (!isOver) {
                 if (!onScreen { glow.isLit }) tapHard(on(onScreen { glow.lamp }, 60f))
                 live(500)
-                stroll(glow, -reach, 0.6f)
+                // To the very end, in as many strokes as it takes a machine out of breath
+                while (!isOver && onScreen { glow.lamp } > -0.88f * reach) stroll(glow, -reach - 20, 0.6f)
                 live(300)
-                stroll(glow, reach, 2.4f)
+                stroll(glow, reach + 20, 1.5f)
                 tapHard(on(onScreen { glow.lamp }, 60f))
                 live(1_500)
             }

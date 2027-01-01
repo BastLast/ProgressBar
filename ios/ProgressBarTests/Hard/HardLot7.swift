@@ -46,7 +46,7 @@ extension SolveTests {
                     let lamp = self.middle("lamp"), end = level.barLeft + level.barWidth
                     self.dragHard([lamp, self.at(level.barLeft - 10, lamp.y)], in: 0.6)
                     self.wait(0.35)
-                    self.dragHard([self.middle("lamp"), self.at(end + 10, lamp.y)], in: 2.9)
+                    self.dragHard([self.middle("lamp"), self.at(end + 10, lamp.y)], in: 2.6)
                     self.wait(0.15)
                     self.pressHard("lamp")
                     self.wait(1.6)

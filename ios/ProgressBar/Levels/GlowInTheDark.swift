@@ -21,7 +21,7 @@ final class GlowInTheDark: Level {
     private static let half: CGFloat = 27, thick: CGFloat = 10, chainAt: CGFloat = 17, chainLong: CGFloat = 26
     /// The share of the bar that is lit at once, and where the lamp first hangs, to the left.
     private static let start: CGFloat = 0.46
-    private lazy var wide: CGFloat = hard(0.2, 0.13)
+    private lazy var wide: CGFloat = hard(0.2, 0.16)
     private static let pieces = 96
     /// How long the light takes to be stored, and how long it is given back; under `faded`, a piece is out.
     private static let faded = 1.0

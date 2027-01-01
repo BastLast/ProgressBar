@@ -44,7 +44,7 @@ import kotlin.math.tan
 class GlowInTheDark : Level() {
     private val scene: Scene by lazy { Scene(this, R.string.scene94, step = ::step, draw = { paint() }, touch = ::touch) }
 
-    private val wide get() = hard(WIDE, 0.13f)
+    private val wide get() = hard(WIDE, 0.16f)
     private val lasting get() = hard(GLOW, 4.5f)
     private val charging get() = hard(CHARGING, 0.3f)
     override val fuse = 30
