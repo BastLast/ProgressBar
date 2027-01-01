@@ -17,7 +17,7 @@
     <string name="scene37">穴のあいた太いバー。下のボタンは穴と同じ大きさ</string>
     <string name="scene38">閉まったドア。誰かが3回ノックしている</string>
     <string name="scene39">ケースに入った巻き尺。上にボタンがついている</string>
-    <string name="scene40">上下に並んだ2本のバーと、それぞれのボタン。下のバーは灰色</string>
+    <string name="scene40">店のレジに並ぶ二つの列。それぞれにボタンがあり、上があなたの列、下は灰色</string>
     <string name="scene41">バーはひとりでに満ちていく管で、水が弱いところに届くと破れる。下の水たまりにはアヒルが浮かんでいる</string>
     <string name="scene42">バーの場所に点線、そして上端から矢印が下りてくる画面</string>
     <string name="scene43">増えるのが止まった太いバーと、はさみ</string>
@@ -26,7 +26,7 @@
     <string name="scene46">眠そうな目をした数字と、ゆっくりゆれるゆりかご</string>
     <string name="scene47">バーは5つのマスでできている。真ん中の3つはいっぱいで、両端の2つは空</string>
     <string name="scene48">全体がけずれる膜でおおわれ、けずれた角から、上が開いた空のバーの端が見えている</string>
-    <string name="scene49">南京錠と、パスワードの入力欄</string>
+    <string name="scene49">腕のある南京錠が、パスワードを書く欄のとなりで眠っている。バーはそのバーベル</string>
     <string name="scene50">砂がすべて下に落ちた砂時計</string>
     <string name="scene51">バーのないホワイトボード。始まりと終わりの場所にインクのしみが二つだけあり、空っぽのペンが待っている</string>
     <string name="scene53">雨の中、むっつりした小さな人が大きな傘でバーを濡れないように守っている。風が傘のふちを持ち上げる</string>
@@ -34,7 +34,7 @@
     <string name="scene55">近すぎるレベル。数字の下の部分とバーの一部が、とても大きく見える</string>
     <string name="scene56">ガラスのふたをしたフライパンに、トウモロコシの粒が26個。火はとても弱く、つまみがときどきぴくりと動く</string>
     <string name="scene57">バーの始まりにいるカタツムリ</string>
-    <string name="scene58">針のある時計</string>
+    <string name="scene58">針のある鳩時計と、針が示す時刻の札。鳩がのぞきに出てくる</string>
     <string name="scene59">指から逃げる3つの玉と、右側が開いた囲い</string>
     <string name="scene60">バーの下の床にバスケットボール、ボードに書かれたゼロの下にネット。観客がバーにもたれている</string>
     <string name="scene61">鳴っている電話</string>

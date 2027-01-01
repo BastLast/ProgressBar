@@ -276,7 +276,7 @@
 "scene37" = "Uma barra grossa com um buraco; o botão embaixo tem o tamanho do buraco";
 "scene38" = "Uma porta fechada; alguém bate três vezes";
 "scene39" = "Uma trena em seu estojo, com um botão em cima";
-"scene40" = "Duas barras, uma embaixo da outra, cada uma com seu botão; a de baixo é cinza";
+"scene40" = "Duas filas nos caixas de uma loja, cada uma com seu botão; a de cima é a sua e a de baixo é cinza";
 "scene41" = "A barra é um cano que se enche sozinho e estoura quando a água chega a um ponto fraco; um pato boia na poça embaixo";
 "scene42" = "Um tracejado no lugar da barra, e uma tela com uma seta que desce da borda de cima";
 "scene43" = "Uma barra grossa que para de encher, e uma tesoura";
@@ -285,7 +285,7 @@
 "scene46" = "O número tem olhos sonolentos, acima de um berço que balança devagar";
 "scene47" = "A barra é feita de cinco quadrados: os três do meio estão cheios, os dois das pontas estão vazios";
 "scene48" = "Uma camada para raspar cobre tudo; um canto raspado deixa ver a ponta de uma barra vazia, aberta em cima";
-"scene49" = "Um cadeado, e um campo para escrever uma senha";
+"scene49" = "Um cadeado com braços, dormindo ao lado de um campo para escrever uma senha; a barra é o halter dele";
 "scene50" = "Uma ampulheta com toda a areia embaixo";
 "scene51" = "Um quadro branco sem barra: só duas manchas de tinta, onde ela deveria começar e terminar, e uma canetinha vazia que espera";
 "scene53" = "Está chovendo; alguém pequeno e rabugento mantém a barra seca sob um grande guarda-chuva, e o vento levanta as bordas";
@@ -293,7 +293,7 @@
 "scene55" = "O nível é visto de perto demais: a parte de baixo dos algarismos e um pedaço da barra, enormes";
 "scene56" = "Uma frigideira com tampa de vidro e vinte e seis grãos de milho, em fogo bem baixo; o botão dá um pulinho de vez em quando";
 "scene57" = "Um caracol no começo da barra";
-"scene58" = "Um relógio de ponteiros";
+"scene58" = "Um relógio cuco com ponteiros e uma placa com a hora que eles marcam; o cuco sai para olhar";
 "scene59" = "Três bolinhas que fogem do dedo, e um cercado aberto à esquerda";
 "scene6" = "Uma lua meio escura e uma coruja dormindo no oco de uma árvore; a barra é um dos galhos";
 "scene60" = "Uma bola de basquete no chão, embaixo da barra, e uma rede embaixo do zero, pintado em uma tabela; a torcida se apoia na barra";
