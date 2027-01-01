@@ -5,11 +5,13 @@ import android.app.Activity
 import android.os.SystemClock
 import android.widget.TextView
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.bastlast.progressbar.Hardcore
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.levels.BubbleWrap
 import com.bastlast.progressbar.levels.CameraHole
 import com.bastlast.progressbar.levels.CeilingButton
 import com.bastlast.progressbar.levels.GoBack
+import com.bastlast.progressbar.levels.Level
 import com.bastlast.progressbar.levels.NumberPadlock
 import com.bastlast.progressbar.levels.SliceBar
 import com.bastlast.progressbar.levels.SlowSnail
@@ -152,8 +154,10 @@ class HardLot4Test : HardPlayer() {
     private fun Activity.steer(milliseconds: Long) {
         // Flat at first, as the emulator is
         repeat(12) { feel(0f, 0f, 9.81f); rest(20) }
-        val end = SystemClock.uptimeMillis() + milliseconds
-        while (SystemClock.uptimeMillis() < end && !isOver) {
+        // By the time of the level, which a busy machine lets go more slowly
+        val limit = SystemClock.uptimeMillis() + 8 * milliseconds
+        val end = (this as Level).lived + milliseconds
+        while (lived < end && SystemClock.uptimeMillis() < limit && !isOver) {
             val way = onScreen { (this as CameraHole).toHole }
             val far = hypot(way.x, way.y).coerceAtLeast(1f)
             feel(-3f * way.x / far, 3f * way.y / far, 9f)
@@ -201,8 +205,9 @@ class HardLot4Test : HardPlayer() {
 
     @Test fun theSlothIsWoken() {
         openHard(46).run {
-            live(1_700)
-            repeat(20) { if (!isOver) { feel(0f, 22f, 9f); rest(20) } }
+            // The first moments forgive, by the time of the level
+            waitUntil(30) { onScreen { (this as Level).lived } > Hardcore.GRACE_MS }
+            repeat(40) { if (!isOver) { feel(0f, 22f, 9f); rest(20) } }
         }
         assertEquals(1, falls)
     }

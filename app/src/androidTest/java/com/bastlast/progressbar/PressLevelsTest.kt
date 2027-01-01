@@ -13,13 +13,14 @@ import com.bastlast.progressbar.levels.AskForHelp
 import com.bastlast.progressbar.levels.BlindSearch
 import com.bastlast.progressbar.levels.BubbleWrap
 import com.bastlast.progressbar.levels.FakeEnding
+import com.bastlast.progressbar.levels.Kind
 import com.bastlast.progressbar.levels.LEVELS
 import com.bastlast.progressbar.levels.Level
+import com.bastlast.progressbar.levels.Load
+import com.bastlast.progressbar.levels.OtherQueue
 import com.bastlast.progressbar.levels.PondReflection
 import com.bastlast.progressbar.levels.hints
 import com.bastlast.progressbar.levels.id
-import com.bastlast.progressbar.levels.Kind
-import com.bastlast.progressbar.levels.Load
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -206,25 +207,32 @@ class PressLevelsTest : LevelPlayer() {
 
     @Test fun pondReflection_pressingTheReflection() = mistake(62) { repeat(4) { PondReflection.SPOTS.forEach { (x, y) -> press(on(x, -y)) } } }
 
+    /** The key of a queue, once nobody is on the way from one to the other. */
+    private fun Activity.pushQueue(row: Int) {
+        waitUntil { onScreen { !(this as OtherQueue).isChanging } }
+        press(on(reach - 46, if (row == 0) 44f else 156f))
+        rest(120)
+    }
+
     @Test fun otherQueue() = play(40) {
-        repeat(3) { press(on(reach - 46, 112f)) }
-        live(1_200)
-        // It has changed queue
-        repeat(3) { press(on(reach - 46, 0f)) }
+        repeat(3) { pushQueue(1) }
+        // It changes queue
+        waitUntil { onScreen { (this as OtherQueue).row == 1 } }
+        repeat(3) { pushQueue(0) }
     }
 
     @Test fun otherQueue_oneThenTheOther() = mistake(40) {
-        repeat(12) { press(on(reach - 46, if (it % 2 == 0) 112f else 0f)) }
+        repeat(12) { pushQueue(if (it % 2 == 0) 1 else 0) }
         rest(500)
     }
 
     @Test fun otherQueue_neverChanging() = mistake(40) {
-        repeat(14) { press(on(reach - 46, 112f)) }
+        repeat(14) { pushQueue(1) }
         rest(500)
     }
 
     @Test fun otherQueue_pushingItsOwn() = mistake(40) {
-        repeat(9) { press(on(reach - 46, 0f)) }
+        repeat(9) { pushQueue(0) }
         rest(500)
     }
 
@@ -237,8 +245,13 @@ class PressLevelsTest : LevelPlayer() {
 
     /** The second clue makes a piece beat: read, it does not get in the way. */
     @Test fun linkedPieces_afterTheClues() = play(47) {
-        repeat(2) { onScreen { (this as Level).help(findViewById(R.id.help)); findViewById<View>(R.id.yes).performClick() } }
-        rest(500)
+        repeat(2) {
+            onScreen { (this as Level).help(findViewById(R.id.help)) }
+            // Read before on this phone, it is shown at once, without a question
+            onScreen { if (findViewById<View>(R.id.question).isShown) findViewById<View>(R.id.yes).performClick() }
+        }
+        waitUntil { onScreen { !findViewById<View>(R.id.question).isShown } }
+        rest(1_500)
         listOf(3, 0, 2).forEach { touchPiece(it) }
     }
 
