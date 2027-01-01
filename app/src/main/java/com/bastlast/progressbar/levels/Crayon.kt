@@ -67,6 +67,16 @@ internal class Crayon(val scene: Scene) {
     }
 }
 
+/** What is drawn over the bar itself, in its own pixels. */
+internal class OverTheBar(private val draw: Canvas.(android.graphics.Rect) -> Unit) : android.graphics.drawable.Drawable() {
+    override fun draw(canvas: Canvas) = canvas.draw(bounds)
+    override fun setAlpha(alpha: Int) = Unit
+    override fun setColorFilter(filter: android.graphics.ColorFilter?) = Unit
+
+    @Deprecated("Deprecated in Java")
+    override fun getOpacity() = android.graphics.PixelFormat.TRANSLUCENT
+}
+
 internal fun Path.to(x: Float, y: Float) = lineTo(x, y)
 internal fun Path.bend(x1: Float, y1: Float, x: Float, y: Float) = quadTo(x1, y1, x, y)
 internal fun Path.curve(x1: Float, y1: Float, x2: Float, y2: Float, x: Float, y: Float) = cubicTo(x1, y1, x2, y2, x, y)
