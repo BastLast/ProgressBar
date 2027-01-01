@@ -107,8 +107,8 @@
         <item>Katakan kembali pada mereka, dengan urutan yang sama.</item>
     </string-array>
     <string-array name="hints_27">
-        <item>Semua orang bisa melihat kartumu. Kartu mereka tidak terlihat siapa pun.</item>
-        <item>Kartumu adalah yang ada di tanganmu. Mainkan seperti mereka memainkan kartunya.</item>
+        <item>Dia bisa melihat kartumu. Kamu tidak bisa melihat kartunya.</item>
+        <item>Kartumu adalah yang ada di tanganmu. Mainkan seperti dia memainkan kartunya.</item>
     </string-array>
     <string-array name="hints_28">
         <item>Gelembung ini tidak betah di lingkarannya.</item>

@@ -71,8 +71,8 @@
 "hint_25_2" = "Le téléphone lui-même, à plat, dans le sens de la flèche.";
 "hint_26_1" = "Les carrés vous disent quelque chose.";
 "hint_26_2" = "Redites-le-leur, dans le même ordre.";
-"hint_27_1" = "Tout le monde voit votre carte. Personne ne voit les leurs.";
-"hint_27_2" = "Votre carte, c'est celle que vous avez en main. Jouez-la comme ils jouent les leurs.";
+"hint_27_1" = "Il voit votre carte. Vous ne voyez pas la sienne.";
+"hint_27_2" = "Votre carte, c'est celle que vous avez en main. Jouez-la comme il joue la sienne.";
 "hint_28_1" = "Cette bulle ne reste pas dans son cercle.";
 "hint_28_2" = "Une table ferait ça très bien.";
 "hint_29_1" = "Il a sommeil. Mais vous le regardez…";
@@ -265,7 +265,7 @@
 "scene22" = "Un accordéon fermé, au milieu d'un rail long comme une barre ; son soufflet respire un peu";
 "scene23" = "Une boussole posée sur une carte dont l'échelle est la barre ; une grande lettre sur son cadran, et un repère en haut de son boîtier";
 "scene25" = "Un disque qui tourne, une flèche sur son étiquette ; le bras de la platine est la barre";
-"scene27" = "Une partie de cartes dont l'enjeu est des biscuits. Un renard, une oie et un hibou gardent leurs cartes face cachée et se penchent sur la vôtre, face visible, en ricanant. Elle se retourne avec le téléphone";
+"scene27" = "Un duel de cartes, une chacun. Le renard d'en face garde les deux pattes sur la sienne, face cachée ; la vôtre, le 37, est face visible, et il se penche pour la regarder. Elle se retourne avec le téléphone";
 "scene28" = "Un niveau à bulle vu de dessus ; au milieu de son verre rond, un cercle, et une bulle qui se promène autour";
 "scene29" = "Quelqu'un au lit, en bonnet de nuit, avec la barre pour couette, garde un œil ouvert ; une lampe est allumée à côté";
 "scene31" = "Une photocopieuse sous la barre : un morceau de barre est posé sur sa vitre, et une feuille vide en sort";

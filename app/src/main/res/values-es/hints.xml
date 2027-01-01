@@ -107,8 +107,8 @@
         <item>Repíteselo, en el mismo orden.</item>
     </string-array>
     <string-array name="hints_27">
-        <item>Todos ven tu carta. Nadie ve las suyas.</item>
-        <item>Tu carta es la que tienes en la mano. Juégala como ellos juegan las suyas.</item>
+        <item>Él ve tu carta. Tú no ves la suya.</item>
+        <item>Tu carta es la que tienes en la mano. Juégala como él juega la suya.</item>
     </string-array>
     <string-array name="hints_28">
         <item>Esta burbuja no se queda en su círculo.</item>

@@ -71,8 +71,8 @@
 "hint_25_2" = "Ponselnya sendiri, dalam posisi datar, searah panah.";
 "hint_26_1" = "Kotak-kotak ini sedang memberitahumu sesuatu.";
 "hint_26_2" = "Katakan kembali pada mereka, dengan urutan yang sama.";
-"hint_27_1" = "Semua orang bisa melihat kartumu. Kartu mereka tidak terlihat siapa pun.";
-"hint_27_2" = "Kartumu adalah yang ada di tanganmu. Mainkan seperti mereka memainkan kartunya.";
+"hint_27_1" = "Dia bisa melihat kartumu. Kamu tidak bisa melihat kartunya.";
+"hint_27_2" = "Kartumu adalah yang ada di tanganmu. Mainkan seperti dia memainkan kartunya.";
 "hint_28_1" = "Gelembung ini tidak betah di lingkarannya.";
 "hint_28_2" = "Meja pasti jago soal ini.";
 "hint_29_1" = "Dia mengantuk. Tapi kamu terus menatapnya…";
@@ -265,7 +265,7 @@
 "scene22" = "Akordeon tertutup di tengah rel sepanjang bar; lipatannya sedikit bernapas";
 "scene23" = "Kompas di atas peta dengan bar sebagai skalanya; huruf besar di piringannya, dan tanda di bagian atas wadahnya";
 "scene25" = "Piringan hitam berputar, dengan panah di labelnya; lengan pemutarnya adalah bilahnya";
-"scene27" = "Permainan kartu dengan taruhan biskuit. Rubah, angsa, dan burung hantu menutup kartu mereka, lalu mengintip kartumu yang terbuka sambil terkikik. Kartu itu berbalik bersama ponsel";
+"scene27" = "Duel kartu, masing-masing satu. Rubah di seberang meja menutup kartunya dengan kedua cakarnya; kartumu, 37, terbuka, dan dia mencondongkan badan untuk melihatnya. Kartu itu berbalik bersama ponsel";
 "scene28" = "Waterpas dilihat dari atas; di tengah kaca bundarnya ada lingkaran, dan gelembung yang berkeliaran di sekitarnya";
 "scene29" = "Seseorang di tempat tidur bertopi tidur, berselimut bilah, membuka satu mata; lampu menyala di sampingnya";
 "scene31" = "Mesin fotokopi di bawah bar: sepotong bar terletak di kacanya, dan selembar kertas kosong keluar darinya";

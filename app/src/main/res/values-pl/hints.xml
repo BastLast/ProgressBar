@@ -107,8 +107,8 @@
         <item>Powtórz im to, w tej samej kolejności.</item>
     </string-array>
     <string-array name="hints_27">
-        <item>Wszyscy widzą twoją kartę. Ich kart nie widzi nikt.</item>
-        <item>Twoja karta to ta, którą masz w ręce. Zagraj nią tak, jak oni grają swoimi.</item>
+        <item>On widzi twoją kartę. Ty jego nie widzisz.</item>
+        <item>Twoja karta to ta, którą masz w ręce. Zagraj nią tak, jak on gra swoją.</item>
     </string-array>
     <string-array name="hints_28">
         <item>Ten bąbelek nie chce siedzieć w swoim kółku.</item>

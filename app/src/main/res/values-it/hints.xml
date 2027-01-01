@@ -107,8 +107,8 @@
         <item>Ridiglielo, nello stesso ordine.</item>
     </string-array>
     <string-array name="hints_27">
-        <item>Tutti vedono la tua carta. Le loro non le vede nessuno.</item>
-        <item>La tua carta è quella che hai in mano. Giocala come loro giocano le proprie.</item>
+        <item>Lei vede la tua carta. Tu non vedi la sua.</item>
+        <item>La tua carta è quella che hai in mano. Giocala come lei gioca la sua.</item>
     </string-array>
     <string-array name="hints_28">
         <item>Questa bolla non vuole stare nel suo cerchio.</item>

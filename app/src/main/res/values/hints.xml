@@ -107,8 +107,8 @@
         <item>Say it back to them, in the same order.</item>
     </string-array>
     <string-array name="hints_27">
-        <item>Everybody can see your card. Nobody can see theirs.</item>
-        <item>The card that is yours is the one in your hand. Play it as they play theirs.</item>
+        <item>He can see your card. You cannot see his.</item>
+        <item>The card that is yours is the one in your hand. Play it as he plays his.</item>
     </string-array>
     <string-array name="hints_28">
         <item>This bubble will not stay in its circle.</item>

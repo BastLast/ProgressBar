@@ -107,8 +107,8 @@
         <item>Diga de volta para eles, na mesma ordem.</item>
     </string-array>
     <string-array name="hints_27">
-        <item>Todo mundo vê a sua carta. Ninguém vê as deles.</item>
-        <item>A sua carta é a que está na sua mão. Jogue-a como eles jogam as deles.</item>
+        <item>Ela vê a sua carta. Você não vê a dela.</item>
+        <item>A sua carta é a que está na sua mão. Jogue-a como ela joga a dela.</item>
     </string-array>
     <string-array name="hints_28">
         <item>Esta bolha não para dentro do círculo.</item>

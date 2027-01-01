@@ -107,8 +107,8 @@
         <item>같은 순서로 그대로 되돌려 말해 주세요.</item>
     </string-array>
     <string-array name="hints_27">
-        <item>모두가 당신의 카드를 보고 있어요. 그들의 카드는 아무도 못 보죠.</item>
-        <item>당신의 카드는 지금 손에 들고 있는 그것이에요. 다들 하는 대로 내 보세요.</item>
+        <item>여우는 당신의 카드를 보고 있어요. 당신은 여우의 카드를 못 보죠.</item>
+        <item>당신의 카드는 지금 손에 들고 있는 그것이에요. 여우가 하는 대로 내 보세요.</item>
     </string-array>
     <string-array name="hints_28">
         <item>이 기포는 원 안에 얌전히 있질 않아요.</item>

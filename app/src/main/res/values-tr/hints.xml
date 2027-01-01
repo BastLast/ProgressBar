@@ -107,8 +107,8 @@
         <item>Aynısını onlara söyle, aynı sırayla.</item>
     </string-array>
     <string-array name="hints_27">
-        <item>Herkes senin kartını görüyor. Onlarınkini gören yok.</item>
-        <item>Senin kartın, elinde tuttuğun. Onu, onların oynadığı gibi oyna.</item>
+        <item>O senin kartını görüyor. Sen onunkini görmüyorsun.</item>
+        <item>Senin kartın, elinde tuttuğun. Onu, tilkinin oynadığı gibi oyna.</item>
     </string-array>
     <string-array name="hints_28">
         <item>Bu kabarcık dairesinde durmuyor.</item>

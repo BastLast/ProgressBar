@@ -71,8 +71,8 @@
 "hint_25_2" = "The phone itself, lying flat, the same way as the arrow.";
 "hint_26_1" = "The squares are telling you something.";
 "hint_26_2" = "Say it back to them, in the same order.";
-"hint_27_1" = "Everybody can see your card. Nobody can see theirs.";
-"hint_27_2" = "The card that is yours is the one in your hand. Play it as they play theirs.";
+"hint_27_1" = "He can see your card. You cannot see his.";
+"hint_27_2" = "The card that is yours is the one in your hand. Play it as he plays his.";
 "hint_28_1" = "This bubble will not stay in its circle.";
 "hint_28_2" = "A table would be very good at this.";
 "hint_29_1" = "It is sleepy. But you keep looking at it…";
@@ -265,7 +265,7 @@
 "scene22" = "An accordion, closed, in the middle of a rail as long as a bar; its bellows breathe a little";
 "scene23" = "A compass lying on a map whose scale is the bar; a large letter on its dial, and a mark at the top of its case";
 "scene25" = "A record turning, with an arrow on its label; the arm of the turntable is the bar";
-"scene27" = "A game of cards for biscuits. A fox, a goose and an owl keep their cards face down, and lean over yours, which is face up, to snigger. It turns over as the phone does";
+"scene27" = "A duel of cards, one each. The fox across the table keeps both paws on his, face down; yours, 37, is face up, and he leans over to look at it. It turns over as the phone does";
 "scene28" = "A spirit level seen from above; in the middle of its round glass, a ring, and a bubble that wanders around it";
 "scene29" = "Someone in bed in a nightcap, the bar for a quilt, keeps one eye open; a lamp is lit beside them";
 "scene31" = "A photocopier under the bar: a piece of bar lies on its glass, and an empty sheet comes out of it";

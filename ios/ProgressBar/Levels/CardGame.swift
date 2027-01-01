@@ -1,54 +1,32 @@
 import UIKit
 
-/// A game of cards for biscuits. Everybody keeps theirs face down, but for the player, whose card is this very screen:
-/// the others lean over it and snigger. It is to be laid face down, as theirs. The card turns over as the phone does, and
-/// the less they see of it, the less they laugh; no finger turns it. The biscuits are won once the phone is up again.
+/// A duel: one card each. That of the fox is hidden under his paws; that of the player, this very screen, is face up, and
+/// he will not play as long as he sees it. It is to be laid face down, as his. He then pushes his card forward as the bar
+/// fills; turned up again, both are shown, and that of the player is worth one more.
 ///
-/// HARDCORE: three hands, of any length. The phone buzzes at the end of each, and the card is to be shown at once: a mouse
-/// steals those left too long. See CardGameHard.
+/// HARDCORE: three hands in a row against him, of any length. The phone buzzes at the end of each, and the card is to be
+/// shown at once, or he has had a look at it. See CardHands.
 final class CardGame: Level {
-    private lazy var players = CardPlayers(Scenery(self), Scenery(self, over: true), paint)
-    private let card = UIView(), face = UIView(), shadow = UIView()
-    private var back = UIView()
+    private lazy var fox = CardFox(self)
+    private(set) lazy var hands = CardHands()
+    private var card: PlayingCard!
     private var isFaceDown = false
     /// How far the screen is from facing the floor, and how far the card has turned over: from 0 to 180 degrees.
     private var lean = 180.0
     private(set) var turned = 0.0
-    /// Seconds since the biscuits are won, once that can be seen, and those spent waiting for it.
-    private var won = 0.0, waited = 0.0
-    private(set) lazy var hands = CardHands()
-    private lazy var thief = CardThief(players.front, paint)
-    /// How far out the mouse is: it shows itself at first.
-    private var out = 1.0
-    private var middle: CGFloat { min(H - barY - 80, 150) }
-    private static let wide = CardPlayers.wide, high = CardPlayers.high
-    /// Between which slopes of the phone the card turns over.
-    private static let rises = 105.0, lies = 30.0
-    /// From which one the card is shown again, between two hands.
-    private static let seen = 75.0
-    private static let scene = 1.3, patience = 4.0
+    /// Seconds since the win can be seen, and those spent waiting for it; and those his card is still seen, between two hands.
+    private var won = 0.0, waited = 0.0, shown = 0.0
+    private var middle: CGFloat { min(H - barY - 64, 170) }
+    /// Between which slopes of the phone the card turns over, and from which one it is shown again, between two hands.
+    private static let rises = 105.0, lies = 30.0, seen = 75.0
+    private static let scene = 1.6, patience = 4.0
     override var usesMotion: Bool { true }
 
     override func build() {
-        let front = players.front, wide = CardGame.wide, high = CardGame.high
-        for view in [shadow, card] { view.isUserInteractionEnabled = false; front.addSubview(view) }
-        shadow.oval(-wide / 2, -9, wide / 2, 10, paint.ground.withAlphaComponent(0.5))
-        back = players.cardBack(in: card, wide, high)
-        card.addSubview(face)
-        players.cardPaper(in: face, wide, high)
+        fox.build()
+        card = PlayingCard(self, 186, 118, number)
         number.textColor = paint.ground
-        let large = face.group()
-        large.addSubview(number.at(0, 0))
-        large.transform = .init(scaleX: 0.92, y: 0.92)
-        for half in 0...1 {
-            let corner = face.group()
-            corner.addSubview(Text(number.text ?? "", Fonts.heavy(17), paint.ground).fit().at(20 - wide / 2, 19 - high / 2))
-            corner.disc(20 - wide / 2, 37 - high / 2, 4.5, paint.ground)
-            corner.transform = .init(rotationAngle: .pi * CGFloat(half))
-        }
-        // Each pile over the card it is won beside
-        if isHard { CardHands.cut(players.front, paint) }
-        players.pileUp()
+        fox.table.addSubview(card)
         live(0)
     }
 
@@ -59,16 +37,18 @@ final class CardGame: Level {
 
     override func tick(_ dt: Double) {
         if isHard { playHands(dt) } else { filled += dt * (isFaceDown ? 60 : -60) }
-        if !isEnded { live(dt) }
+        live(dt)
     }
 
     private func playHands(_ dt: Double) {
+        shown = max(0, shown - dt)
         let event = hands.step(dt, isFaceDown, isUp: lean > CardGame.seen)
         filled = hands.share * 100
         switch event {
         case .buzz: tap(.heavy); Sounds.shared.play(.hint)
         case .tick: tap(.light); Sounds.shared.play(.knock, share: 0.4, degree: 6)
-        case .stolen: fall()
+        case .shown: shown = 1
+        case .peeked: fox.hasThrown = true; fall()
         case nil: break
         }
     }
@@ -88,21 +68,14 @@ final class CardGame: Level {
         let before = turned
         turned += (((CardGame.rises - lean) / (CardGame.rises - CardGame.lies)).clamped(0, 1) * 180 - turned) * min(1, 10 * dt)
         if before < 90 && turned >= 90 { moan() }
-        players.step(CGFloat(dt), seen: CGFloat(1 - turned / 90).clamped(0, 1), pot: CGFloat(filled / 100), won: CGFloat(won))
+        // One less than the player has; in the hard version, one less again for each hand that is left
+        let left = !isHard || isWon ? 0 : 2 - hands.won + (shown > 0 ? 1 : 0), share = isHard ? (filled * 3 / 100).truncatingRemainder(dividingBy: 1) : filled / 100
+        fox.worth = place - 1 - left
+        fox.step(CGFloat(dt), seen: CGFloat(1 - turned / 90).clamped(0, 1), pushes: won > 0 ? 1 : CGFloat(share), isShowing: won > 0.25 || shown > 0, creeps: isHard ? CGFloat(hands.haste) : 0)
         // Higher over the table while it turns over, and a hop once it has won
-        let angle = CGFloat(turned * .pi / 180), lift = sin(angle) * 34 + sin(CGFloat(min(1, won / 0.35)) * .pi) * 14
-        var slant = CATransform3DIdentity
-        slant.m34 = -1 / 648
-        card.layer.sublayerTransform = CATransform3DRotate(slant, angle, 1, 0, 0)
+        let lift = CGFloat(sin(turned * .pi / 180) * 30 + sin(min(1, won / 0.35) * .pi) * 14)
         card.center = CGPoint(x: 0, y: middle - lift)
-        face.isHidden = turned >= 90
-        back.isHidden = !face.isHidden
-        shadow.center = CGPoint(x: 0, y: middle + CardGame.high / 2 - 3)
-        shadow.transform = .init(scaleX: 1 - lift / CardGame.wide, y: 1)
-        players.stake(middle)
-        guard isHard else { return }
-        out += ((isWon ? 0 : time < 1.5 ? 0.5 : turned / 180) - out) * min(1, 8 * dt)
-        thief.lurk(CGFloat(won > 0 ? 0 : out), CGFloat(time), from: CardGame.wide / 2 + 46, to: CardGame.wide / 2 - 6)
+        card.turn(turned)
     }
 
     /// Two notes going down, for who is no longer looking.
@@ -112,19 +85,15 @@ final class CardGame: Level {
     }
 
     override func down(_ p: CGPoint) {
-        let p = players.front.toStage(p)
-        if cover(p) { return }
-        if players.touch(p) { tap() }
+        move(p)
+        if fox.isOnHisCard(fox.table.toStage(p)) { fox.tight = 1; tap() }
     }
 
-    override func move(_ p: CGPoint) { cover(players.front.toStage(p)) }
-    override func up(_ p: CGPoint) { players.covered = nil }
-
-    /// A finger on the card hides it, until they have found another way to look.
-    @discardableResult
-    private func cover(_ p: CGPoint) -> Bool {
-        let isOnCard = abs(p.x) < CardGame.wide / 2 && abs(p.y - middle) < CardGame.high / 2
-        players.covered = isOnCard ? p.x : nil
-        return isOnCard
+    /// A finger on the card hides it, until he has found another way to look.
+    override func move(_ p: CGPoint) {
+        let p = fox.table.toStage(p)
+        fox.covered = abs(p.x) < 93 && abs(p.y - middle) < 59 ? p.x : nil
     }
+
+    override func up(_ p: CGPoint) { fox.covered = nil }
 }

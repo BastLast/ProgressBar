@@ -42,6 +42,9 @@ class MarbleHerding : Level() {
     }
     private var finger: PointF? = null
 
+    /** A finger that came and went between two pictures scared them all the same. */
+    private var glimpsed: PointF? = null
+
     /** Seconds the machine has been going round. */
     private var washing = 0f
     private val washed get() = marbles.filter { !it.isDyed }
@@ -57,6 +60,7 @@ class MarbleHerding : Level() {
     }
 
     private fun touch(action: Int, place: PointF) {
+        if (action == MotionEvent.ACTION_DOWN) glimpsed = PointF(place.x, place.y)
         finger = if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) null else place
     }
 
@@ -66,6 +70,7 @@ class MarbleHerding : Level() {
             return
         }
         marbles.forEach { move(it, seconds) }
+        glimpsed = null
         marbles.forEach { one -> marbles.filter { it !== one }.forEach { keepApart(one, it) } }
         marbles.forEach(::keepInside)
         if (marbles.any { it.isHome && it.isDyed }) {
@@ -91,7 +96,7 @@ class MarbleHerding : Level() {
     private val drum get() = -scene.reach + PEN_WIDTH / 2 + 2
 
     private fun move(marble: Marble, seconds: Float) {
-        val threat = finger?.takeIf { !marble.isHome }
+        val threat = (finger ?: glimpsed)?.takeIf { !marble.isHome }
         val awayX = marble.x - (threat?.x ?: 0f)
         val awayY = marble.y - (threat?.y ?: 0f)
         val distance = hypot(awayX, awayY).coerceAtLeast(1f)

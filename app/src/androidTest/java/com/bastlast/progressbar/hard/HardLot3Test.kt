@@ -86,21 +86,11 @@ class HardLot3Test : HardPlayer() {
         },
         59 to {
             live(500)
-            val room = this as MarbleHerding
-            while (!isOver) {
-                val gate = -reach + MarbleHerding.PEN_WIDTH
-                val (dyed, white) = onScreen {
-                    val dyed = room.marbles.first { it.isDyed }.let { it.x to it.y }
-                    dyed to room.marbles.filter { !it.isHome && !it.isDyed }.minByOrNull { it.x }?.let { it.x to it.y }
-                }
-                if (white == null) break
+            herd { room ->
                 // The one that is not white is sent away first
-                val isInTheWay = dyed.first < gate + 190 && abs(dyed.second - 23) < 110
-                val (x, y) = if (isInTheWay) dyed else white
-                val awayX = if (isInTheWay) -1f else x - (gate - 40)
-                val awayY = if (isInTheWay) 0f else y - 23
-                val distance = hypot(awayX, awayY)
-                press(near(on(x + awayX / distance * 75, y + awayY / distance * 75)), heldFor = 50)
+                val gate = -reach + MarbleHerding.PEN_WIDTH
+                val dyed = room.marbles.first { it.isDyed }
+                if (dyed.x < gate + 190 && abs(dyed.y - 23) < 110) Triple(dyed.x, dyed.y, reach) else room.marbles.filter { !it.isHome && !it.isDyed }.minByOrNull { it.x }?.let { Triple(it.x, it.y, null) }
             }
         },
         22 to {
@@ -163,18 +153,8 @@ class HardLot3Test : HardPlayer() {
         44 to { carry(-span, span); live(3_000) },
         81 to { repeat(3) { plug(); live(600); tapHard(on(-250f, 45f)); live(300) } },
         50 to { held(7_000, 0f, -9f, 3f) },
-        59 to {
-            // All of them, as in the game, the one that is not white too
-            val room = this as MarbleHerding
-            val gate = -reach + MarbleHerding.PEN_WIDTH
-            while (!isOver) {
-                val (x, y) = onScreen { room.marbles.filter { !it.isHome }.minByOrNull { it.x }?.let { it.x to it.y } } ?: break
-                val awayX = x - (gate - 40)
-                val awayY = y - 23
-                val distance = hypot(awayX, awayY)
-                press(on(x + awayX / distance * 75, y + awayY / distance * 75), heldFor = 50)
-            }
-        },
+        // All of them, as in the game, the one that is not white too
+        59 to { herd { room -> room.marbles.filter { !it.isHome }.minByOrNull { it.x }?.let { Triple(it.x, it.y, null) } } },
         22 to { pinch { move -> for (step in 1..30) { move(150f + step * 9); rest(15) } } },
         23 to { repeat(60) { point((it * 6f) % 360); rest(20) } },
         28 to { held(4_000, 0f, 0f, 9.8f) },
@@ -216,6 +196,24 @@ class HardLot3Test : HardPlayer() {
         val high = (y - on(0f, 0f).second) / unit
         val (x, _) = near(on(to, 0f))
         glide(from to high, (x - on(0f, 0f).first) / unit to high, during = 400)
+    }
+
+    /** A finger always behind the one that is told, on its way to the machine, or to the place along the floor it is sent to. */
+    private fun Activity.herd(which: (MarbleHerding) -> Triple<Float, Float, Float?>?) {
+        val gate = -reach + MarbleHerding.PEN_WIDTH
+        val down = SystemClock.uptimeMillis()
+        var place = on(reach, 130f)
+        send(MotionEvent.ACTION_DOWN, down, place)
+        while (!isOver) {
+            val (x, y, sentTo) = onScreen { which(this as MarbleHerding) } ?: break
+            val isBeside = sentTo == null && x < gate + 110 && abs(y - 23) > 40
+            val goalX = sentTo ?: if (isBeside) gate + 160 else gate - 40
+            val far = hypot(goalX - x, 23 - y).coerceAtLeast(1f)
+            place = near(on(x - (goalX - x) / far * 85, y - (23 - y) / far * 85))
+            send(MotionEvent.ACTION_MOVE, down, place)
+            rest(20)
+        }
+        send(MotionEvent.ACTION_UP, down, place)
     }
 
     /** Two fingers that do not leave the screen: [moves] tells how far each is from the middle of it. */
