@@ -79,7 +79,6 @@ class HardTest : LevelPlayer() {
         onScreen { first.fall() }
         val second = waitFor(SlowButton::class.java, but = first)
         assertEquals(1, Hard.total(context))
-        assertNotNull(onScreen { second.findViewById<View>(R.id.number).foreground })
         repeat(5) {
             waitUntil { onScreen { second.findViewById<View>(R.id.button).alpha == 1f } }
             tap(second.at(R.id.button))

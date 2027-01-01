@@ -32,7 +32,9 @@ final class MinuteStrike: Level {
     private static let hiddenFrom = 11
     private var fog: CGFloat = 0, fogPicture: Picture?
     private var period: Int { hard(60, 20) }
-    override var fuse: Double { 75 }
+    override var hasFuse: Bool { false }
+    /// Whether the clock was seen for long enough to count from it, and then hidden.
+    private var isCounting = false, wasFoggy = false
 
     private var reach: CGFloat { barWidth / 2 }
     private var towerX: CGFloat { reach - 70 }
@@ -77,8 +79,18 @@ final class MinuteStrike: Level {
     /// Whether the fog is there, which lifts once it is too late.
     private var isFoggy: Bool { isHard && !isWon && (second <= 1 || second >= MinuteStrike.hiddenFrom) }
 
+    /// The fog lifts on a bell nobody rang: that is a fall, for who had the time to count.
+    private func watchTheBell() {
+        guard isHard, !isEnded else { return }
+        if isFoggy { wasFoggy = true; return }
+        if wasFoggy && isCounting { fall() }
+        wasFoggy = false
+        if second <= MinuteStrike.hiddenFrom - 3 { isCounting = true }
+    }
+
     override func tick(_ dt: Double) {
         clock.set(format.string(from: now()))
+        watchTheBell()
         bar.set(isFoggy ? Double(MinuteStrike.hiddenFrom) / Double(period) * 100 : strikes ? 100 : Double(second) / Double(period) * 100)
         live(dt)
     }

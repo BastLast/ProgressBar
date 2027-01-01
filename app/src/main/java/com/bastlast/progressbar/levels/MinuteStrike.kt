@@ -50,7 +50,11 @@ class MinuteStrike : Level(R.layout.clock) {
     private var fog = 0f
     private val crayon by lazy { Crayon(scene) }
     private val period by lazy { hard(MINUTE, 20) }
-    override val fuse = 75
+    override val hasFuse = false
+
+    /** Whether the clock was seen for long enough to count from it, and then hidden. */
+    private var isCounting = false
+    private var wasHidden = false
 
     private val tower get() = scene.reach - 70
     private val bell get() = tower - 112
@@ -94,11 +98,21 @@ class MinuteStrike : Level(R.layout.clock) {
     /** Whether the fog is there, which lifts once it is too late. */
     private fun isHidden() = isHard && filled < FULL && second().let { it <= 1 || it >= HIDDEN_FROM }
 
+    /** The fog lifts on a bell nobody rang: that is a fall, for who had the time to count. */
+    private fun watchTheBell(isHidden: Boolean) {
+        if (!isHidden && filled < FULL) {
+            if (wasHidden && isCounting) fall()
+            if (second() <= HIDDEN_FROM - 3) isCounting = true
+        }
+        wasHidden = isHidden
+    }
+
     private fun step(seconds: Float) {
         // The hour is on the tower, and the button in the middle
         clock.place(tower, PANEL, 0.62f)
         button.place(0f, BUTTON, 1f)
         val isHidden = isHidden()
+        if (isHard) watchTheBell(isHidden)
         // Its first wisps come before it
         fog = fog.towards(if (isHidden) 1f else if (isHard && second() >= HIDDEN_FROM - 2) 0.25f else 0f, if (filled == FULL) 12f else 3f, seconds)
         clock.alpha = if (fog > 0.6f) 0f else 1f

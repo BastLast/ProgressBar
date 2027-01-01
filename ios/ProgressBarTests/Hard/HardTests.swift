@@ -104,7 +104,6 @@ final class HardTests: XCTestCase {
         XCTAssertEqual(game.hard.falls, [3: 1])
         pass(0.7)
         XCTAssertEqual(level.id, 3)
-        XCTAssertNotNil(find("crack"))
         pass(1)
         level.filled = 100
         XCTAssertTrue(level.isWon)
@@ -112,7 +111,6 @@ final class HardTests: XCTestCase {
         XCTAssertEqual(game.hard.total, 1, "a won level is won")
         pass(1)
         XCTAssertEqual(level.id, 4)
-        XCTAssertNil(find("crack"))
         XCTAssertEqual(game.hard.elapsed, 6.1, accuracy: 0.6)
         // The way back: the climb is kept
         let later = Hard(store: own, base: game.progress)

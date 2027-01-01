@@ -3,14 +3,9 @@ package com.bastlast.progressbar
 import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.Canvas
-import android.graphics.ColorFilter
 import android.graphics.Paint
-import android.graphics.Path
-import android.graphics.PixelFormat
-import android.graphics.drawable.Drawable
 import android.os.Build
 import android.view.View
-import android.widget.TextView
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -57,6 +52,8 @@ class HardSigns(context: Context) : View(context) {
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
     }
 
+    var hasFuse = true
+
     fun burn(left: Float, seconds: Float) {
         this.left = left.coerceIn(0f, 1f)
         turned += seconds * SPIN
@@ -71,9 +68,11 @@ class HardSigns(context: Context) : View(context) {
         val to = width / dp * (1 - MARGIN)
         val end = from + (to - from) * left
         val swell = if (isCalm) (if (left < LAST) 2f else 0f) else 1 - cos(beat * 2 * PI.toFloat())
-        canvas.drawLine(from, TOP, to, TOP, paint.of(line, 1f))
-        if (left > 0) canvas.drawLine(from + 1.5f, TOP, end.coerceAtLeast(from + 1.5f), TOP, paint.of(fill, 3 + swell))
-        if (left > 0 && left < 1) spark(canvas, end)
+        if (hasFuse) {
+            canvas.drawLine(from, TOP, to, TOP, paint.of(line, 1f))
+            if (left > 0) canvas.drawLine(from + 1.5f, TOP, end.coerceAtLeast(from + 1.5f), TOP, paint.of(fill, 3 + swell))
+            if (left > 0 && left < 1) spark(canvas, end)
+        }
         if (falls >= 0) count(canvas, from, to)
     }
 
@@ -104,48 +103,5 @@ class HardSigns(context: Context) : View(context) {
         const val TOP = 6.5f
         const val LAST = 0.25f
         const val SPIN = 9f
-    }
-}
-
-/** The number of a level cracks: one line more for each fall, three at most, then it is whole again. */
-class Cracks(falls: Int, ground: Int) : Drawable() {
-    private val lines = LINES.take(falls % (LINES.size + 1))
-    private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ground
-        style = Paint.Style.STROKE
-        strokeCap = Paint.Cap.ROUND
-        strokeJoin = Paint.Join.ROUND
-    }
-
-    override fun draw(canvas: Canvas) {
-        paint.strokeWidth = bounds.height() * 0.034f
-        for (line in lines) {
-            val path = Path()
-            for (point in line.indices step 2) {
-                val x = bounds.left + line[point] * bounds.width()
-                val y = bounds.top + line[point + 1] * bounds.height()
-                if (point == 0) path.moveTo(x, y) else path.lineTo(x, y)
-            }
-            canvas.drawPath(path, paint)
-        }
-    }
-
-    override fun setAlpha(alpha: Int) = Unit
-    override fun setColorFilter(filter: ColorFilter?) = Unit
-
-    @Deprecated("Android no longer asks for it")
-    override fun getOpacity() = PixelFormat.TRANSLUCENT
-
-    companion object {
-        /** From its top to its bottom, or across it: shares of the width then of the height of what breaks. */
-        private val LINES = listOf(
-            floatArrayOf(0.30f, 0.10f, 0.43f, 0.33f, 0.32f, 0.50f, 0.52f, 0.69f, 0.42f, 0.92f),
-            floatArrayOf(0.98f, 0.34f, 0.74f, 0.42f, 0.66f, 0.58f, 0.44f, 0.52f),
-            floatArrayOf(0.02f, 0.66f, 0.20f, 0.60f, 0.36f, 0.72f, 0.47f, 0.64f, 0.72f, 0.84f)
-        )
-
-        fun draw(number: TextView, falls: Int) {
-            number.foreground = Cracks(falls, number.context.paint(R.attr.ground))
-        }
     }
 }
