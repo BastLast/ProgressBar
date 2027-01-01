@@ -230,7 +230,7 @@ final class RulesPage: Screen {
     }
 
     private func things(_ now: Int?, needsCount: Bool, _ done: @escaping (Int) -> Void) -> Chip {
-        Chip(draft.name(now), paint, sign: Editor.sign(of: draft.recipe.thing(now)), menu: UIMenu(children: draft.recipe.things.filter { !needsCount || $0.counts }.map { thing in
+        Chip(draft.name(now), paint, sign: draft.recipe.thing(now)?.kind == .sign ? Editor.sign(of: draft.recipe.thing(now)) : nil, menu: UIMenu(children: draft.recipe.things.filter { !needsCount || $0.counts }.map { thing in
             Choose.item(draft.name(thing.id), sign: Editor.sign(of: thing), isOn: thing.id == now) { done(thing.id) }
         }))
     }

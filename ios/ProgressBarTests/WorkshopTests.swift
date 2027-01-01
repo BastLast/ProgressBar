@@ -222,9 +222,11 @@ final class WorkshopTests: XCTestCase {
             let id = level.thing(at: CGPoint(x: level.W * 0.2, y: level.H * 0.6))
             XCTAssertEqual(id, 1)
             level.press(id)
+            var isHeld = true
             for step in 1...40 {
                 let share = CGFloat(step) / 40
-                if !level.isTorn(1) { level.drag(1, to: CGPoint(x: level.W * (0.2 + 0.6 * share), y: level.H * 0.6 + (p.y - level.H * 0.6) * sin(share * .pi) + (level.H * -0.2) * share)) }
+                isHeld = isHeld && !level.isTorn(1)
+                if isHeld { level.drag(1, to: CGPoint(x: level.W * (0.2 + 0.6 * share), y: level.H * 0.6 + (p.y - level.H * 0.6) * sin(share * .pi) + (level.H * -0.2) * share)) }
                 pass(1 / 60 + 0.001, level)
             }
             level.release(1)

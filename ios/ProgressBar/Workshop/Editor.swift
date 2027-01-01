@@ -141,7 +141,7 @@ final class Editor: Screen {
 
     static func sign(_ kind: Thing.Kind) -> String {
         switch kind {
-        case .bar: return "minus"
+        case .bar: return "rectangle.split.2x1"
         case .number: return "number"
         case .words: return "textformat"
         case .button: return "hand.tap"
