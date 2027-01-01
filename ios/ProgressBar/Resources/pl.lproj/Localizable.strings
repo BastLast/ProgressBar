@@ -254,6 +254,7 @@
 "run_rules" = "Wszystkie poziomy po kolei, na czas. Zegar staje, gdy wychodzisz: możesz wrócić później.";
 "run_skip" = "Pominąć ten poziom?\nDolicza %1$@ do twojego czasu.";
 "same_author" = "Od tego samego twórcy";
+"scene10" = "Dwa kręgle grają w ping-ponga na pasku; piłka odbija się na rakietce lewego";
 "scene100" = "Pasek w dziesięciu kawałkach, a pod nim mały rysunek z wcześniejszego poziomu";
 "scene101" = "Kulka i otwór po każdej stronie lustra";
 "scene102" = "Pasek za płotem, widoczny tylko między deskami";
@@ -276,6 +277,7 @@
 "scene37" = "Gruby pasek z dziurą; przycisk pod nim ma rozmiar tej dziury";
 "scene38" = "Zamknięte drzwi; ktoś puka trzy razy";
 "scene39" = "Miarka zwijana w obudowie, z przyciskiem na górze";
+"scene4" = "Kula do kręgli na początku toru, którym jest pasek; na drugim końcu, po prawej, czeka pięć kręgli";
 "scene40" = "Dwie kolejki do kas w sklepie, każda ze swoim przyciskiem; górna jest twoja, dolna jest szara";
 "scene41" = "Pasek to rura, która napełnia się sama i pęka, gdy woda dojdzie do słabego miejsca; na kałuży poniżej pływa kaczka";
 "scene42" = "Kreski zamiast paska i ekran ze strzałką schodzącą z górnej krawędzi";
@@ -286,6 +288,7 @@
 "scene47" = "Pasek składa się z pięciu pól: trzy środkowe są pełne, dwa skrajne są puste";
 "scene48" = "Warstwa do zdrapania zakrywa wszystko; w zdrapanym rogu widać koniec pustego paska, otwartego od góry";
 "scene49" = "Kłódka z rękami śpi obok pola na hasło; pasek jest jej sztangą";
+"scene5" = "Gumowy pasek z syczącą dziurą i pompka, która go nadmuchuje; przycisk jest jej uchwytem";
 "scene50" = "Klepsydra z całym piaskiem na dole";
 "scene51" = "Biała tablica bez paska: tylko dwie plamy atramentu, tam gdzie powinien się zaczynać i kończyć, i pusty pisak, który czeka";
 "scene53" = "Pada; ktoś mały i nadąsany osłania pasek dużym parasolem, a wiatr unosi jego brzegi";
@@ -315,6 +318,7 @@
 "scene77" = "Nic pod paskiem, który uderza raz jak serce";
 "scene78" = "Zbyt pełna walizka z otwartym zamkiem: to pasek. Po drodze wystają skarpetka i krawat";
 "scene79" = "Pasek, który drga jak struna";
+"scene8" = "Puzon pod paskiem; jego suwak można wysuwać, a z czary wychodzą fale";
 "scene80" = "Sześć kawałków paska unoszących się na różnych głębokościach";
 "scene81" = "Wtyczka USB przed gniazdem";
 "scene82" = "Droga wysadzana drzewami po horyzont, maleńki pasek na samym jej końcu i szerokie kreski na pierwszym planie";
@@ -346,7 +350,6 @@
 "sound" = "Dźwięk";
 "speedrun" = "Speedrun";
 "stuck" = "Hej, utknęło?";
-"swipe" = "Kulka w prowadnicy";
 "the_end" = "Brawo, wszystkie paski są pełne!\nDziękujemy za grę. Będzie więcej poziomów.";
 "tokens" = "Żetony: %1$d. Każdy pomija jeden poziom i wraca, gdy go wygrasz.";
 "w_add" = "Dodaj";

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene4">Eine Bowlingkugel am Anfang ihrer Bahn, die der Balken ist; am anderen Ende, rechts, warten fünf Kegel</string>
+    <string name="scene5">Ein Balken aus Gummi mit einem zischenden Loch und die Pumpe, die ihn aufbläst; der Knopf ist ihr Griff</string>
+    <string name="scene8">Eine Posaune unter dem Balken; ihr Zug lässt sich ziehen, und aus dem Trichter kommen Wellen</string>
+    <string name="scene10">Zwei Kegel spielen auf dem Balken Tischtennis; der Ball hüpft auf dem Schläger des linken</string>
     <string name="scene7">Ein Aufzug, der am Balken hängt, über den Türen steht 100; davor warten ein Nilpferd, eine Giraffe und ein Pinguin, jeder mit seinem Gewicht beschriftet</string>
     <string name="scene21">Ein haltender Zug auf einer Schiene, die der Balken ist; an einem Fenster winkt jemand und wartet dann</string>
     <string name="scene22">Ein geschlossenes Akkordeon in der Mitte einer Schiene, so lang wie ein Balken; sein Balg atmet ein wenig</string>

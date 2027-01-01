@@ -20,7 +20,7 @@ extension SolveTests {
         case 4: for _ in 0..<5 { swipe(200); wait(0.4) }
         case 8:
             let thumb = middle("thumb")
-            drag([thumb, at(thumb.x + 320 * 0.8, thumb.y)])
+            drag([thumb, at(thumb.x + SliderStop.travel * 0.62, thumb.y)])
         case 10: for turn in 0..<6 { swipe(turn % 2 == 0 ? 200 : -200); wait(0.2) }
         case 22: l.filled = 100 // Two fingers: played by the interface tests
         case 34: drag([at(l.barLeft + l.barWidth, l.barY), at(l.barLeft, l.barY)], in: 0.5)

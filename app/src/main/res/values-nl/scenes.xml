@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene4">Een bowlingbal aan het begin van zijn baan, die de balk is; aan de andere kant, rechts, wachten vijf kegels</string>
+    <string name="scene5">Een rubberen balk met een sissend gat, en de pomp die hem oppompt; de knop is het handvat</string>
+    <string name="scene8">Een trombone onder de balk; de schuif kan worden uitgetrokken, en uit de beker komen golven</string>
+    <string name="scene10">Twee kegels spelen tafeltennis op de balk; de bal stuitert op het batje van de linker</string>
     <string name="scene7">Een lift die aan de balk hangt, met 100 boven de deuren; ervoor wachten een nijlpaard, een giraf en een pinguïn, elk met zijn gewicht erop</string>
     <string name="scene21">Een stilstaande trein op een rail die de balk is; achter een raam zwaait iemand en wacht dan</string>
     <string name="scene22">Een dichte accordeon midden op een rail zo lang als een balk; de balg ademt een beetje</string>

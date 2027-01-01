@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene4">保龄球停在球道起点，球道就是进度条；另一头，右边，有五个球瓶在等着</string>
+    <string name="scene5">一根橡胶进度条，上面有个嘶嘶漏气的洞，还有给它打气的气筒；按钮就是气筒的把手</string>
+    <string name="scene8">进度条下面有一把长号；它的滑管可以拉动，喇叭口传出声波</string>
+    <string name="scene10">两个球瓶在进度条上打乒乓球；球在左边那个的球拍上弹跳</string>
     <string name="scene7">一部挂在进度条下面的电梯，门上写着 100；门口等着河马、长颈鹿和企鹅，身上都写着自己的体重</string>
     <string name="scene21">一列火车停在进度条做的铁轨上，窗边有人挥手，然后等待</string>
     <string name="scene22">一架合拢的手风琴，在和进度条一样长的轨道中间，风箱微微起伏</string>

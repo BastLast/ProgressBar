@@ -254,6 +254,7 @@
 "run_rules" = "Semua level berturut-turut, melawan waktu. Waktu berhenti saat kamu keluar: kamu bisa lanjut nanti.";
 "run_skip" = "Lewati level ini?\nWaktumu bertambah %1$@.";
 "same_author" = "Dari pembuat yang sama";
+"scene10" = "Dua pin bermain tenis meja di atas bar; bolanya memantul di bet yang kiri";
 "scene100" = "Bar dalam sepuluh potongan, dan di bawahnya gambar kecil dari level sebelumnya";
 "scene101" = "Satu bola dan satu lubang di tiap sisi cermin";
 "scene102" = "Batang di balik pagar, hanya terlihat di sela-sela papan";
@@ -276,6 +277,7 @@
 "scene37" = "Bar tebal dengan sebuah lubang; tombol di bawahnya seukuran lubang itu";
 "scene38" = "Pintu tertutup; seseorang mengetuk tiga kali";
 "scene39" = "Pita pengukur dalam wadahnya, dengan sebuah tombol di atasnya";
+"scene4" = "Bola boling di awal lintasannya, yaitu bar; lima pin menunggu di ujung lain, di kanan";
 "scene40" = "Dua antrean di kasir toko, masing-masing dengan tombolnya; yang atas milikmu, yang bawah abu-abu";
 "scene41" = "Bar ini pipa yang terisi sendiri, dan pecah saat air sampai di titik lemah; seekor bebek mengapung di genangan di bawahnya";
 "scene42" = "Garis putus-putus di tempat bar, dan layar dengan panah turun dari tepi atasnya";
@@ -286,6 +288,7 @@
 "scene47" = "Bar terdiri dari lima kotak: tiga di tengah penuh, dua di ujung kosong";
 "scene48" = "Lapisan yang bisa digosok menutupi semuanya; satu sudut yang tergores memperlihatkan ujung bar kosong yang terbuka di atas";
 "scene49" = "Gembok berlengan tertidur di samping kolom untuk menulis kata sandi; bar adalah barbelnya";
+"scene5" = "Bar karet dengan lubang yang mendesis, dan pompa yang meniupnya; tombolnya adalah gagangnya";
 "scene50" = "Jam pasir dengan semua pasirnya di bawah";
 "scene51" = "Papan tulis putih tanpa bar: hanya dua noda tinta di tempat bar seharusnya mulai dan berakhir, dan sebuah spidol kosong yang menunggu";
 "scene53" = "Hujan turun; seseorang yang mungil dan cemberut menjaga bar tetap kering di bawah payung besar, dan angin mengangkat tepinya";
@@ -315,6 +318,7 @@
 "scene77" = "Tidak ada apa-apa di bawah bar, yang berdetak sekali seperti jantung";
 "scene78" = "Koper yang terlalu penuh dengan ritsleting terbuka: barnya. Kaus kaki dan dasi menjuntai di tengah jalan";
 "scene79" = "Bar yang bergetar seperti senar";
+"scene8" = "Trombon di bawah bar; pipa gesernya bisa ditarik, dan gelombang keluar dari corongnya";
 "scene80" = "Enam potongan bar yang melayang di kedalaman berbeda";
 "scene81" = "Diska USB di depan colokannya";
 "scene82" = "Jalan yang diapit pepohonan sampai ke cakrawala, bar mungil di ujungnya, dan garis putus-putus lebar di latar depan";
@@ -346,7 +350,6 @@
 "sound" = "Suara";
 "speedrun" = "Speedrun";
 "stuck" = "Hei, buntu?";
-"swipe" = "Bola di relnya";
 "the_end" = "Hebat, semua bilah sudah penuh!\nTerima kasih sudah bermain. Akan ada level baru.";
 "tokens" = "Token: %1$d. Satu token melewati satu level, dan kembali setelah level itu dimenangkan.";
 "w_add" = "Tambah";

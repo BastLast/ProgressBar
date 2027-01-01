@@ -254,6 +254,7 @@
 "run_rules" = "Todos os níveis seguidos, contra o relógio. O tempo para quando você sai: dá para continuar depois.";
 "run_skip" = "Pular este nível?\nSoma %1$@ ao seu tempo.";
 "same_author" = "Do mesmo criador";
+"scene10" = "Dois pinos jogam pingue-pongue na barra; a bola quica na raquete do que está à esquerda";
 "scene100" = "Uma barra em dez pedaços e, embaixo, um pequeno desenho de um nível anterior";
 "scene101" = "Uma bola e um buraco de cada lado de um espelho";
 "scene102" = "Uma barra atrás de uma cerca, visível só entre as tábuas";
@@ -276,6 +277,7 @@
 "scene37" = "Uma barra grossa com um buraco; o botão embaixo tem o tamanho do buraco";
 "scene38" = "Uma porta fechada; alguém bate três vezes";
 "scene39" = "Uma trena em seu estojo, com um botão em cima";
+"scene4" = "Uma bola de boliche no início da pista, que é a barra; cinco pinos esperam na outra ponta, à direita";
 "scene40" = "Duas filas nos caixas de uma loja, cada uma com seu botão; a de cima é a sua e a de baixo é cinza";
 "scene41" = "A barra é um cano que se enche sozinho e estoura quando a água chega a um ponto fraco; um pato boia na poça embaixo";
 "scene42" = "Um tracejado no lugar da barra, e uma tela com uma seta que desce da borda de cima";
@@ -286,6 +288,7 @@
 "scene47" = "A barra é feita de cinco quadrados: os três do meio estão cheios, os dois das pontas estão vazios";
 "scene48" = "Uma camada para raspar cobre tudo; um canto raspado deixa ver a ponta de uma barra vazia, aberta em cima";
 "scene49" = "Um cadeado com braços, dormindo ao lado de um campo para escrever uma senha; a barra é o halter dele";
+"scene5" = "Uma barra de borracha com um furo que assobia, e a bomba que a enche; o botão é o cabo";
 "scene50" = "Uma ampulheta com toda a areia embaixo";
 "scene51" = "Um quadro branco sem barra: só duas manchas de tinta, onde ela deveria começar e terminar, e uma canetinha vazia que espera";
 "scene53" = "Está chovendo; alguém pequeno e rabugento mantém a barra seca sob um grande guarda-chuva, e o vento levanta as bordas";
@@ -315,6 +318,7 @@
 "scene77" = "Nada embaixo da barra, que bate uma vez como um coração";
 "scene78" = "Uma mala cheia demais com o zíper aberto: a barra. No caminho, uma meia e uma gravata estão para fora";
 "scene79" = "Uma barra que vibra como uma corda";
+"scene8" = "Um trombone sob a barra; sua vara pode ser puxada, e ondas saem da campana";
 "scene80" = "Seis pedaços de barra flutuando em profundidades diferentes";
 "scene81" = "Um pen drive diante da entrada";
 "scene82" = "Uma estrada ladeada de árvores até o horizonte, uma barra minúscula lá no fim, e faixas largas em primeiro plano";
@@ -346,7 +350,6 @@
 "sound" = "Som";
 "speedrun" = "Speedrun";
 "stuck" = "Ei, travou?";
-"swipe" = "Uma bola no trilho";
 "the_end" = "Parabéns, todas as barras estão cheias!\nObrigado por jogar. Mais níveis virão.";
 "tokens" = "Fichas: %1$d. Cada uma pula um nível e volta quando você o vence.";
 "w_add" = "Adicionar";
