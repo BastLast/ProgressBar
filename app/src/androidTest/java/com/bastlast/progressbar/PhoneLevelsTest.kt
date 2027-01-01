@@ -351,11 +351,12 @@ class PhoneLevelsTest : LevelPlayer() {
 
     @Test fun sixFaces_flatOnly() = mistake(66, highest = 20) { lay(4_000, 0f, 0f, 9.8f) }
 
-    /** Lifted to the ear, and held there. */
+    /** Lifted to the ear, held there, then taken away. */
     @Test fun phoneCall() = play(61) {
         lay(1_000, 0f, 5f, 8f)
         feel(0f, 0f, 0f, Sensor.TYPE_PROXIMITY)
         lay(9_000, -9f, 1f, 3f)
+        feel(0f, 8f, 0f, Sensor.TYPE_PROXIMITY)
     }
 
     /** A hand over the screen of a phone that lies there is no ear. */
