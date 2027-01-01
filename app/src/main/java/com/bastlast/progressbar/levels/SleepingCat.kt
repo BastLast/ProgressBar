@@ -45,7 +45,6 @@ class SleepingCat : Level() {
 
     @VisibleForTesting
     internal var facing = 1f
-        private set
 
     // Which way it is to face: it always ends its turn, even with nothing left to run after, or it would stay flat.
     private var side = 1f
