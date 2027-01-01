@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene21">Un train à l\'arrêt sur un rail qui est la barre ; à une fenêtre, quelqu\'un fait signe de la main, puis attend</string>
+    <string name="scene22">Un accordéon fermé, au milieu d\'un rail long comme une barre ; son soufflet respire un peu</string>
     <string name="scene27">Le nombre est en miroir. Dessous, un tampon encreur penche avec le téléphone ; à côté, son empreinte : le nombre à l\'endroit et une barre pleine</string>
     <string name="scene30">Un avion attend au début d\'une piste qui est la barre ; des ondes partent du téléphone</string>
     <string name="scene30_air">Un avion tourne au-dessus d\'une piste qui est la barre, sans se poser</string>
+    <string name="scene31">Une photocopieuse sous la barre : un morceau de barre est posé sur sa vitre, et une feuille vide en sort</string>
+    <string name="scene33">Une voiture, le nez contre un mur, au bout d\'une route qui est la barre ; sur un panneau, une flèche de retour</string>
+    <string name="scene35">Un télégraphe dont la barre est le fil : le bouton est sa touche, et sa bande de papier est vierge</string>
     <string name="scene37">Une barre épaisse avec un trou ; le bouton dessous a la taille du trou</string>
     <string name="scene38">Une porte fermée ; on y frappe trois coups</string>
     <string name="scene39">Un mètre ruban dans son boîtier, avec un bouton dessus</string>
@@ -39,7 +44,7 @@
     <string name="scene70">Quatre lignes de briques avec une colonne vide, et une longue pièce couchée au-dessus</string>
     <string name="scene71">Un nombre à deux chiffres, et une barre remplie d\'autant</string>
     <string name="scene72">Une bille au début de la barre, et un œil qui la regarde</string>
-    <string name="scene74">Un mur qui bouge avec le téléphone, et une flèche vers ce qu\'on ne voit pas</string>
+    <string name="scene74">Une pièce qui bouge avec le téléphone ; un ours en peluche, sur une étagère, regarde une ficelle dont on ne voit pas le bout</string>
     <string name="scene75">On dirait la fin du jeu, mais une des petites barres n\'est pas pleine</string>
     <string name="scene76">Un gros cadenas à quatre chiffres</string>
     <string name="scene77">Rien sous la barre, qui bat une fois comme un cœur</string>

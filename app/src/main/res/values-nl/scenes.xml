@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene21">Een stilstaande trein op een rail die de balk is; achter een raam zwaait iemand en wacht dan</string>
+    <string name="scene22">Een dichte accordeon midden op een rail zo lang als een balk; de balg ademt een beetje</string>
     <string name="scene27">Het getal staat in spiegelbeeld. Eronder helt een stempel mee met de telefoon; ernaast de afdruk: het getal goed om en een volle balk</string>
     <string name="scene30">Een vliegtuig wacht aan het begin van een startbaan, die de balk is; de telefoon zendt golven uit</string>
     <string name="scene30_air">Een vliegtuig cirkelt boven een landingsbaan, die de balk is, zonder te landen</string>
+    <string name="scene31">Een kopieerapparaat onder de balk: op het glas ligt een stuk balk, en er komt een leeg vel uit</string>
+    <string name="scene33">Een auto met zijn neus tegen een muur, aan het eind van een weg die de balk is; op een bord een pijl terug</string>
+    <string name="scene35">Een telegraaf waarvan de balk de draad is: de knop is de sleutel, en de papierstrook is leeg</string>
     <string name="scene37">Een dikke balk met een gat; de knop eronder is even groot als het gat</string>
     <string name="scene38">Een gesloten deur; iemand klopt drie keer</string>
     <string name="scene39">Een rolmaat in zijn behuizing, met een knop erop</string>
@@ -39,7 +44,7 @@
     <string name="scene70">Vier rijen blokken met één lege kolom, en een lang stuk dat er plat boven ligt</string>
     <string name="scene71">Een getal van twee cijfers en een balk die even vol is</string>
     <string name="scene72">Een knikker aan het begin van de balk, en een oog dat ernaar kijkt</string>
-    <string name="scene74">Een muur die met de telefoon meebeweegt, en een pijl naar wat niet te zien is</string>
+    <string name="scene74">Een kamer die met de telefoon meebeweegt; een teddybeer op een plank kijkt naar een touwtje waarvan het eind niet te zien is</string>
     <string name="scene75">Het lijkt het einde van het spel, maar een van de kleine balken is niet vol</string>
     <string name="scene76">Een groot hangslot met vier cijfers</string>
     <string name="scene77">Niets onder de balk, die één keer klopt als een hart</string>

@@ -245,7 +245,12 @@
 "scene100" = "Une barre en dix morceaux et, dessous, un petit dessin repris d'un ancien niveau";
 "scene101" = "Une bille et un trou de chaque côté d’un miroir";
 "scene102" = "Une barre derrière une palissade, visible seulement entre les planches";
+"scene21" = "Un train à l'arrêt sur un rail qui est la barre ; à une fenêtre, quelqu'un fait signe de la main, puis attend";
+"scene22" = "Un accordéon fermé, au milieu d'un rail long comme une barre ; son soufflet respire un peu";
 "scene27" = "Le nombre est en miroir. Dessous, un tampon encreur penche avec le téléphone ; à côté, son empreinte : le nombre à l'endroit et une barre pleine";
+"scene31" = "Une photocopieuse sous la barre : un morceau de barre est posé sur sa vitre, et une feuille vide en sort";
+"scene33" = "Une voiture, le nez contre un mur, au bout d'une route qui est la barre ; sur un panneau, une flèche de retour";
+"scene35" = "Un télégraphe dont la barre est le fil : le bouton est sa touche, et sa bande de papier est vierge";
 "scene37" = "Une barre épaisse avec un trou ; le bouton dessous a la taille du trou";
 "scene38" = "Une porte fermée ; on y frappe trois coups";
 "scene39" = "Un mètre ruban dans son boîtier, avec un bouton dessus";
@@ -280,7 +285,7 @@
 "scene70" = "Quatre lignes de briques avec une colonne vide, et une longue pièce couchée au-dessus";
 "scene71" = "Un nombre à deux chiffres, et une barre remplie d'autant";
 "scene72" = "Une bille au début de la barre, et un œil qui la regarde";
-"scene74" = "Un mur qui bouge avec le téléphone, et une flèche vers ce qu'on ne voit pas";
+"scene74" = "Une pièce qui bouge avec le téléphone ; un ours en peluche, sur une étagère, regarde une ficelle dont on ne voit pas le bout";
 "scene75" = "On dirait la fin du jeu, mais une des petites barres n'est pas pleine";
 "scene76" = "Un gros cadenas à quatre chiffres";
 "scene77" = "Rien sous la barre, qui bat une fois comme un cœur";

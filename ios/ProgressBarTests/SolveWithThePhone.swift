@@ -67,10 +67,10 @@ extension SolveTests {
         case 28: hold = held(0.01, 0.02, 1); wait(3.5)
         case 29: wait(1); l.slept(); l.woke(after: 6)
         case 31: let field = find("frame") as! UITextField; field.text = String(repeating: "█", count: 20); field.sendActions(for: .editingChanged)
-        case 33: for _ in 0..<5 { drag([at(l.whole.minX + 6, H / 2), at(l.whole.minX + 190, H / 2)]) }
+        case 33: for _ in 0..<3 { drag([at(l.whole.minX + 6, H / 2), at(l.whole.minX + 190, H / 2)]) }
         case 35:
             let level = l as! SecretSignals, key = find("key") as! Key
-            for _ in 0..<3 where !isWon {
+            for _ in 0..<2 where !isWon {
                 while !level.isListening { wait(0.1) }
                 for long in level.message { key.sendActions(for: .touchDown); wait(long ? 0.5 : 0.1); key.sendActions(for: .touchUpInside); wait(0.1) }
             }

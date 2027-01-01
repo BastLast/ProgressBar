@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene21">Çubuğun ray olduğu yerde duran bir tren; pencerelerden birinde biri el sallıyor, sonra bekliyor</string>
+    <string name="scene22">Çubuk uzunluğunda bir rayın ortasında kapalı bir akordeon; körüğü hafifçe nefes alıyor</string>
     <string name="scene27">Sayı aynadaki gibi ters. Altında telefonla birlikte eğilen bir kaşe, yanında bıraktığı iz: düz bir sayı ve dolu bir çubuk</string>
     <string name="scene30">Bir uçak, pist olan çubuğun başında bekliyor; telefondan dalgalar yayılıyor</string>
     <string name="scene30_air">Bir uçak, pist olan çubuğun üzerinde inmeden dönüp duruyor</string>
+    <string name="scene31">Çubuğun altında bir fotokopi makinesi: camında bir çubuk parçası duruyor, içinden boş bir kâğıt çıkıyor</string>
+    <string name="scene33">Çubuğun yol olduğu yerde, yolun sonunda burnu duvara dayanmış bir araba; bir levhada geri dönen ok</string>
+    <string name="scene35">Telinin çubuk olduğu bir telgraf: düğme onun anahtarı, kâğıt şeridi ise boş</string>
     <string name="scene37">Ortasında boşluk olan kalın bir çubuk; alttaki düğme boşlukla aynı boyda</string>
     <string name="scene38">Kapalı bir kapı; biri üç kez vuruyor</string>
     <string name="scene39">Kutusunda bir şerit metre, üstünde bir düğme</string>
@@ -39,7 +44,7 @@
     <string name="scene70">Bir sütunu boş dört sıra tuğla ve üstlerinde yatan uzun bir parça</string>
     <string name="scene71">İki basamaklı bir sayı ve o kadar dolu bir çubuk</string>
     <string name="scene72">Çubuğun başında bir bilye ve onu izleyen bir göz</string>
-    <string name="scene74">Telefonla birlikte hareket eden bir duvar ve görünmeyen şeyi gösteren bir ok</string>
+    <string name="scene74">Telefonla birlikte hareket eden bir oda; raftaki oyuncak ayı, ucu görünmeyen bir ipe bakıyor</string>
     <string name="scene75">Oyunun sonu gibi görünüyor ama küçük çubuklardan biri dolu değil</string>
     <string name="scene76">Dört rakamlı büyük bir asma kilit</string>
     <string name="scene77">Çubuğun altında hiçbir şey yok; çubuk bir kez kalp gibi atıyor</string>

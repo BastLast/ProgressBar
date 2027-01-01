@@ -245,7 +245,12 @@
 "scene100" = "Una barra en diez trozos y, debajo, un pequeño dibujo de un nivel anterior";
 "scene101" = "Una bola y un agujero a cada lado de un espejo";
 "scene102" = "Una barra detrás de una valla, visible solo entre las tablas";
+"scene21" = "Un tren parado sobre un raíl que es la barra; en una ventana alguien saluda con la mano y espera";
+"scene22" = "Un acordeón cerrado en medio de un raíl tan largo como una barra; su fuelle respira un poco";
 "scene27" = "El número está en espejo. Debajo, un sello de goma se inclina con el teléfono; al lado, su marca: el número al derecho y una barra llena";
+"scene31" = "Una fotocopiadora bajo la barra: sobre su cristal hay un trozo de barra, y de ella sale una hoja vacía";
+"scene33" = "Un coche con el morro contra un muro, al final de una carretera que es la barra; en una señal, una flecha de vuelta";
+"scene35" = "Un telégrafo cuyo cable es la barra: el botón es su tecla, y su tira de papel está en blanco";
 "scene37" = "Una barra gruesa con un hueco; el botón de abajo es del tamaño del hueco";
 "scene38" = "Una puerta cerrada; alguien llama tres veces";
 "scene39" = "Una cinta métrica en su carcasa, con un botón encima";
@@ -280,7 +285,7 @@
 "scene70" = "Cuatro filas de ladrillos con una columna vacía, y una pieza larga tumbada encima";
 "scene71" = "Un número de dos cifras y una barra igual de llena";
 "scene72" = "Una canica al principio de la barra, y un ojo que la mira";
-"scene74" = "Una pared que se mueve con el teléfono, y una flecha hacia lo que no se ve";
+"scene74" = "Una habitación que se mueve con el teléfono; un osito en un estante mira un cordel cuyo extremo no se ve";
 "scene75" = "Parece el final del juego, pero una de las barras pequeñas no está llena";
 "scene76" = "Un candado grande de cuatro cifras";
 "scene77" = "Nada bajo la barra, que late una vez como un corazón";

@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene21">Un tren parado sobre un raíl que es la barra; en una ventana alguien saluda con la mano y espera</string>
+    <string name="scene22">Un acordeón cerrado en medio de un raíl tan largo como una barra; su fuelle respira un poco</string>
     <string name="scene27">El número está en espejo. Debajo, un sello de goma se inclina con el teléfono; al lado, su marca: el número al derecho y una barra llena</string>
     <string name="scene30">Un avión espera al principio de una pista que es la barra; del teléfono salen ondas</string>
     <string name="scene30_air">Un avión da vueltas sobre una pista que es la barra, sin aterrizar</string>
+    <string name="scene31">Una fotocopiadora bajo la barra: sobre su cristal hay un trozo de barra, y de ella sale una hoja vacía</string>
+    <string name="scene33">Un coche con el morro contra un muro, al final de una carretera que es la barra; en una señal, una flecha de vuelta</string>
+    <string name="scene35">Un telégrafo cuyo cable es la barra: el botón es su tecla, y su tira de papel está en blanco</string>
     <string name="scene37">Una barra gruesa con un hueco; el botón de abajo es del tamaño del hueco</string>
     <string name="scene38">Una puerta cerrada; alguien llama tres veces</string>
     <string name="scene39">Una cinta métrica en su carcasa, con un botón encima</string>
@@ -39,7 +44,7 @@
     <string name="scene70">Cuatro filas de ladrillos con una columna vacía, y una pieza larga tumbada encima</string>
     <string name="scene71">Un número de dos cifras y una barra igual de llena</string>
     <string name="scene72">Una canica al principio de la barra, y un ojo que la mira</string>
-    <string name="scene74">Una pared que se mueve con el teléfono, y una flecha hacia lo que no se ve</string>
+    <string name="scene74">Una habitación que se mueve con el teléfono; un osito en un estante mira un cordel cuyo extremo no se ve</string>
     <string name="scene75">Parece el final del juego, pero una de las barras pequeñas no está llena</string>
     <string name="scene76">Un candado grande de cuatro cifras</string>
     <string name="scene77">Nada bajo la barra, que late una vez como un corazón</string>

@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene21">一列火车停在进度条做的铁轨上，窗边有人挥手，然后等待</string>
+    <string name="scene22">一架合拢的手风琴，在和进度条一样长的轨道中间，风箱微微起伏</string>
     <string name="scene27">数字是反的。下方的印章随手机一起倾斜；旁边是它印出的图案：正着的数字和满满的进度条</string>
     <string name="scene30">进度条是一条跑道，一架飞机在起点等待，手机正向外发出电波</string>
     <string name="scene30_air">进度条是一条跑道，一架飞机在上空不停盘旋，无法降落</string>
+    <string name="scene31">进度条下有一台复印机，玻璃上放着一段进度条，一张白纸从中伸出</string>
+    <string name="scene33">进度条做的路尽头，一辆车车头顶着墙，路牌上有一个返回箭头</string>
+    <string name="scene35">一台以进度条为电线的电报机，按钮是电键，纸带是空白的</string>
     <string name="scene37">一根有缺口的粗进度条，下面的按钮和缺口一样大</string>
     <string name="scene38">一扇关着的门，有人敲了三下</string>
     <string name="scene39">一把装在盒子里的卷尺，上面有一个按钮</string>
@@ -39,7 +44,7 @@
     <string name="scene70">四行砖块，有一列是空的，上方横着一根长条</string>
     <string name="scene71">一个两位数，和一条填充得同样多的进度条</string>
     <string name="scene72">进度条起点有一颗弹珠，一只眼睛看着它</string>
-    <string name="scene74">一面随手机移动的墙，和一个指向看不见之处的箭头</string>
+    <string name="scene74">一个随手机移动的房间，架子上的玩具熊望着一根看不到尽头的细绳</string>
     <string name="scene75">看起来像游戏的结尾，但有一根小进度条没有满</string>
     <string name="scene76">一把四位数字的大挂锁</string>
     <string name="scene77">进度条下面什么都没有，它像心脏一样跳了一下</string>

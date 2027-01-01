@@ -245,7 +245,12 @@
 "scene100" = "Ein Balken in zehn Stücken und darunter eine kleine Zeichnung aus einem früheren Level";
 "scene101" = "Eine Kugel und ein Loch auf jeder Seite eines Spiegels";
 "scene102" = "Ein Balken hinter einem Zaun, nur zwischen den Brettern zu sehen";
+"scene21" = "Ein haltender Zug auf einer Schiene, die der Balken ist; an einem Fenster winkt jemand und wartet dann";
+"scene22" = "Ein geschlossenes Akkordeon in der Mitte einer Schiene, so lang wie ein Balken; sein Balg atmet ein wenig";
 "scene27" = "Die Zahl ist spiegelverkehrt. Darunter neigt sich ein Stempel mit dem Handy; daneben sein Abdruck: die Zahl richtig herum und ein voller Balken";
+"scene31" = "Ein Kopierer unter dem Balken: Auf seinem Glas liegt ein Stück Balken, und ein leeres Blatt kommt heraus";
+"scene33" = "Ein Auto mit der Nase an einer Mauer, am Ende einer Straße, die der Balken ist; auf einem Schild ein Pfeil zurück";
+"scene35" = "Ein Telegraf, dessen Draht der Balken ist: Der Knopf ist seine Taste, und sein Papierstreifen ist leer";
 "scene37" = "Ein dicker Balken mit einer Lücke; der Knopf darunter ist so groß wie die Lücke";
 "scene38" = "Eine geschlossene Tür; jemand klopft dreimal";
 "scene39" = "Ein Maßband in seinem Gehäuse, mit einem Knopf obendrauf";
@@ -280,7 +285,7 @@
 "scene70" = "Vier Reihen Steine mit einer leeren Spalte und darüber ein langes, liegendes Teil";
 "scene71" = "Eine zweistellige Zahl und ein Balken, der genau so voll ist";
 "scene72" = "Eine Murmel am Anfang des Balkens und ein Auge, das sie beobachtet";
-"scene74" = "Eine Wand, die sich mit dem Handy bewegt, und ein Pfeil zu dem, was man nicht sieht";
+"scene74" = "Ein Zimmer, das sich mit dem Handy bewegt; ein Teddybär auf einem Regal schaut auf eine Schnur, deren Ende man nicht sieht";
 "scene75" = "Es sieht aus wie das Ende des Spiels, aber einer der kleinen Balken ist nicht voll";
 "scene76" = "Ein großes Vorhängeschloss mit vier Ziffern";
 "scene77" = "Nichts unter dem Balken, der einmal schlägt wie ein Herz";
