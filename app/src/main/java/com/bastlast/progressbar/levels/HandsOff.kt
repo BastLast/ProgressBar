@@ -35,10 +35,13 @@ class HandsOff : Level(R.layout.one_button) {
 
     override fun dispatchTouchEvent(event: MotionEvent): Boolean {
         if (event.actionMasked == MotionEvent.ACTION_DOWN) {
-            touched = true
-            calm = 0f
-            reached = 0f
             fail()
+            // An answer to a question of the game is no touch of the level, and leaves the bar where it is
+            if (filled == 0) {
+                touched = true
+                calm = 0f
+                reached = 0f
+            }
         }
         return super.dispatchTouchEvent(event)
     }
