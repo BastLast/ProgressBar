@@ -336,12 +336,12 @@
 "scene90" = "A mouse in front of its hole, a cheese at the other end of the bar, and between them a fat cat asleep on its back";
 "scene91" = "A lace tied in a bow";
 "scene92" = "Somebody in a hat unrolls a carpet along a street, then goes on behind a house with a door at its end; the button opens it";
-"scene93" = "Nine dots on a screen that is not quite clean";
+"scene93" = "A phone leaning on the table, locked by nine dots in three rows; beside it, a box of fries";
 "scene94" = "A bar of pale plastic, and a lamp with a chain that slides along a rail above it";
 "scene94_off" = "Lamp off, %d%% of the bar glows";
 "scene94_on" = "Lamp on, at %d%% of the rail";
-"scene95" = "A full tube of toothpaste lying down, its cap on";
-"scene96" = "A bar of five parts, a glass of five and a glass of three";
+"scene95" = "A bathroom; under a shelf that is the bar, a tube of toothpaste with its cap on, and a tooth that holds out its brush";
+"scene96" = "A bar full to three fifths, a big empty glass and a small full one; between them a barman with a moustache keeps an eye on you";
 "scene97" = "A cat sleeping on the bar";
 "scene98" = "A robot holds the bar over its head; a button, already pressed, is stuck in its mouth, and makes it cough";
 "scene99" = "99 percent, and a wheel that keeps turning";
