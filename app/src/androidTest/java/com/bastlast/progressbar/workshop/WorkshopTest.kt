@@ -57,6 +57,7 @@ class WorkshopTest : WorkshopPlayer() {
 
     /** From nothing to a level that is won, without ever touching anything but the screen. */
     @Test fun aLevelIsMadeTriedAndWon() {
+        val won = Progress.won(context)
         open(Workshop::class.java).press("new_level")
         waitFor(TemplatesPage::class.java).press("from_empty")
         val editor = waitFor(Editor::class.java)
@@ -85,7 +86,7 @@ class WorkshopTest : WorkshopPlayer() {
         }
         assertTrue(kept().mine.single().isWon)
         assertTrue(hasEarned(Achievement.HOME_MADE))
-        assertTrue("none of the hundred", Progress.won(context).isEmpty())
+        assertEquals("none of the hundred", won, Progress.won(context))
         // The way back: the level, then the workshop, where it has its tick
         shell("input keyevent BACK")
         waitFor(Editor::class.java).press("back")
@@ -277,10 +278,12 @@ class WorkshopTest : WorkshopPlayer() {
         var place: Pair<Float, Float>? = null
         assertTrue("$text is seen", waitUntil(8) {
             val found = instrumentation.uiAutomation.windows.mapNotNull { it.root }.flatMap { it.findAccessibilityNodeInfosByText(text) }.firstOrNull { it.text?.toString() == text }
+            // Once the menu has come to its place
+            val before = place
             place = found?.let { node -> android.graphics.Rect().also(node::getBoundsInScreen).let { it.exactCenterX() to it.exactCenterY() } }
-            place != null
+            rest(200)
+            place != null && place == before
         })
-        rest(300)
         tap(place!!)
         rest(300)
     }
