@@ -412,6 +412,7 @@
 "w_once" = "à chaque fois";
 "w_one_chance" = "une chance sur %d";
 "w_one_in" = "toutes les %d fois";
+"w_one_level" = "Niveau";
 "w_only_android" = "Ne marche que sur Android";
 "w_only_won" = "Les autres niveaux pourront être ajoutés une fois réussis.";
 "w_other" = "Autre…";

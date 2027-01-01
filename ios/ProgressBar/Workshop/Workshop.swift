@@ -287,7 +287,7 @@ final class LevelTile: UIButton {
             words.at(size.width / 2, size.height - 12)
         }
         if let rank { badge("\(rank)", nil, paint) }
-        accessibilityLabel = caption ?? (rank.map { "\($0). " } ?? "") + (recipe.map { $0.clue.isEmpty ? text("w_level") : Words.read($0.clue) } ?? text("w_level"))
+        accessibilityLabel = caption ?? (rank.map { "\($0). " } ?? "") + (recipe.map { $0.clue.isEmpty ? text("w_one_level") : Words.read($0.clue) } ?? text("w_one_level"))
     }
 
     private func badge(_ words: String, _ sign: String?, _ paint: Paint) {
