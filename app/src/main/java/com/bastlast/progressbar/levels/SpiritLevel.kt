@@ -169,7 +169,7 @@ class SpiritLevel : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         }
         // The ring it has to stay in, and the cross of the workshop
         val ring = aim().let { place(it.x, it.y) }
-        drawCircle(ring.x, ring.y, RING + calm * 1.5f * sin(scene.time * 9), scene.line(if (calm > 0.5f) scene.ink else scene.ink.faded(0.75f), 3f + calm * 1.5f))
+        drawCircle(ring.x, ring.y, RING + calm * 1.5f * sin(scene.time * 9), scene.line(if (calm > 0.5f) scene.ink else scene.ink.faded(0.75f), 3f + calm * 1.5f)) // in the middle before: hard-check: 0, 0
         for (side in 0 until 4) withRotation(side * 90f) { drawLine(0f, -RING - 9, 0f, -GLASS + 6, scene.line(scene.ink.faded(0.3f), 2f)) }
         drawArc(-GLASS + 8, -GLASS + 8, GLASS - 8, GLASS - 8, 200f, 48f, false, scene.line(scene.ink.faded(0.45f), 5f))
         drawArc(-GLASS + 8, -GLASS + 8, GLASS - 8, GLASS - 8, 257f, 7f, false, scene.line(scene.ink.faded(0.45f), 5f))
