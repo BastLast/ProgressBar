@@ -3,20 +3,28 @@ package com.bastlast.progressbar.levels
 import android.graphics.Canvas
 import android.graphics.Path
 import android.graphics.PointF
+import android.graphics.RectF
 import android.os.Bundle
 import android.view.MotionEvent
 import androidx.annotation.VisibleForTesting
+import androidx.core.graphics.withTranslation
 import androidx.core.view.doOnLayout
 import com.bastlast.progressbar.R
 import kotlin.math.abs
+import kotlin.math.cos
 import kotlin.math.exp
 import kotlin.math.hypot
 import kotlin.math.sin
 
-/** Three marbles run away from the finger: come from behind, and they run into the pen. */
+/**
+ * It is washing day, and the socks, rolled into balls, run away from the finger: come from behind, and they run into the
+ * machine.
+ *
+ * HARDCORE: one of them is not white, and would dye all the others: it must stay out.
+ */
 class MarbleHerding : Level() {
     @VisibleForTesting
-    internal class Marble(var x: Float, var y: Float) {
+    internal class Marble(var x: Float, var y: Float, val isDyed: Boolean = false) {
         var speedX = 0f
         var speedY = 0f
         var isHome = false
@@ -29,8 +37,19 @@ class MarbleHerding : Level() {
     internal val scene: Scene by lazy { Scene(this, R.string.scene59, step = ::step, draw = { paint() }, touch = ::touch) }
 
     @VisibleForTesting
-    internal val marbles = listOf(Marble(-60f, 60f), Marble(110f, 10f), Marble(210f, 100f))
+    internal val marbles by lazy {
+        listOf(Marble(-60f, 60f), Marble(110f, 10f), Marble(210f, 100f)) + if (isHard) listOf(Marble(30f, -70f), Marble(140f, 70f, isDyed = true)) else emptyList()
+    }
     private var finger: PointF? = null
+
+    /** Seconds the machine has been going round. */
+    private var washing = 0f
+    private val washed get() = marbles.filter { !it.isDyed }
+
+    override val fuse = 45
+
+    /** One turn of the drum, and they are clean. */
+    override val isWinSeen get() = filled < FULL || washing > 1.1f
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -42,12 +61,34 @@ class MarbleHerding : Level() {
     }
 
     private fun step(seconds: Float) {
+        if (filled == FULL) {
+            wash(seconds)
+            return
+        }
         marbles.forEach { move(it, seconds) }
         marbles.forEach { one -> marbles.filter { it !== one }.forEach { keepApart(one, it) } }
         marbles.forEach(::keepInside)
-        val home = marbles.count { it.isHome }
-        filled = if (home == marbles.size) FULL else home * 33
+        if (marbles.any { it.isHome && it.isDyed }) {
+            fall()
+            return
+        }
+        val home = washed.count { it.isHome }
+        filled = if (home == washed.size) FULL else home * hard(33, 25)
     }
+
+    /** Round and round, all those that are in. */
+    private fun wash(seconds: Float) {
+        washing += seconds
+        val turn = (washing * 11).coerceAtMost(7f) * seconds
+        for (marble in washed) {
+            val x = marble.x - drum
+            val y = marble.y - MIDDLE
+            marble.x = drum + x * cos(turn) - y * sin(turn)
+            marble.y = MIDDLE + x * sin(turn) + y * cos(turn)
+        }
+    }
+
+    private val drum get() = -scene.reach + PEN_WIDTH / 2 + 2
 
     private fun move(marble: Marble, seconds: Float) {
         val threat = finger?.takeIf { !marble.isHome }
@@ -109,29 +150,16 @@ class MarbleHerding : Level() {
     }
 
     private fun Canvas.paint() {
-        fence()
-        marbles.forEach { marble(it) }
-    }
-
-    /** Two rails between posts, open on the right. */
-    private fun Canvas.fence() {
+        laundry(scene)
         val left = -scene.reach + 4
         val right = -scene.reach + PEN_WIDTH
-        val rails = Path().apply {
-            moveTo(right, GATE_TOP)
-            lineTo(right, PEN_TOP)
-            lineTo(left, PEN_TOP)
-            lineTo(left, PEN_BOTTOM)
-            lineTo(right, PEN_BOTTOM)
-            lineTo(right, GATE_BOTTOM)
+        val shake = if (washing > 0) sin(scene.time * 60) * 2 else 0f
+        withTranslation(shake, 0f) {
+            machine(scene, RectF(left, PEN_TOP - 16, right, PEN_BOTTOM + 8), GATE_TOP, GATE_BOTTOM, drum, MIDDLE, washing, marbles.count { it.isHome }, washed.size)
+            marbles.filter { it.isHome }.forEach { marble(it) }
+            if (washing > 0) water(scene, drum, MIDDLE, washing)
         }
-        drawPath(rails, scene.line(scene.ink, 4f))
-        val middle = (left + right) / 2
-        val posts = listOf(left to PEN_TOP, middle to PEN_TOP, right to PEN_TOP, right to GATE_TOP, right to GATE_BOTTOM, right to PEN_BOTTOM, middle to PEN_BOTTOM, left to PEN_BOTTOM, left to (PEN_TOP + PEN_BOTTOM) / 2)
-        for ((x, y) in posts) {
-            drawCircle(x, y, 9f, scene.solid(scene.ground))
-            drawCircle(x, y, 6.5f, scene.solid(scene.ink))
-        }
+        marbles.filter { !it.isHome }.forEach { marble(it) }
     }
 
     private fun Canvas.marble(marble: Marble) {
@@ -139,8 +167,9 @@ class MarbleHerding : Level() {
         val x = marble.x + shiver
         val y = marble.y
         drawCircle(x, y, RADIUS + 4, scene.solid(scene.ground))
-        drawCircle(x, y, RADIUS, scene.solid(if (marble.isHome) scene.fill else scene.ink))
-        val eyes = if (marble.isHome) scene.onFill else scene.ground
+        val isColoured = marble.isDyed || isFallen && marble.isHome
+        sock(scene, x, y, RADIUS, if (isColoured) scene.fill else scene.ink, marbles.indexOf(marble), marble.x / RADIUS)
+        val eyes = if (isColoured) scene.onFill else scene.ground
         for (side in listOf(-1f, 1f)) {
             if (marble.isHome) {
                 // At ease, its eyes shut
@@ -156,7 +185,7 @@ class MarbleHerding : Level() {
             val distance = hypot(towardX, towardY).coerceAtLeast(1f)
             val wide = 6f + marble.fear * 1.6f
             drawCircle(x + side * 7.5f, y - 2, wide, scene.solid(eyes))
-            drawCircle(x + side * 7.5f + towardX / distance * 2.6f, y - 2 + towardY / distance * 2.6f, 3.2f - marble.fear, scene.solid(scene.ink))
+            drawCircle(x + side * 7.5f + towardX / distance * 2.6f, y - 2 + towardY / distance * 2.6f, 3.2f - marble.fear, scene.solid(if (isColoured) scene.fill else scene.ink))
         }
     }
 
@@ -168,6 +197,7 @@ class MarbleHerding : Level() {
         const val PEN_WIDTH = 176f
         private const val PEN_TOP = -100f
         private const val PEN_BOTTOM = 146f
+        private const val MIDDLE = 23f
         private const val GATE_TOP = -44f
         private const val GATE_BOTTOM = 90f
         private const val HIGHEST = -100f
