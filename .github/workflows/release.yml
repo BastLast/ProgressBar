@@ -83,12 +83,24 @@ jobs:
           base64 -d <<< "$KEYSTORE" > "$RUNNER_TEMP/upload.keystore"
           ./gradlew --no-daemon bundlePlayRelease
           jarsigner -verify app/build/outputs/bundle/playRelease/app-play-release.aab | grep "jar verified"
+      # Without the upload key at hand, Gradle leaves it unsigned: it gets a key of its own, whose print the README gives
+      - name: Build and sign the game without Google
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_FOSS_KEYSTORE }}
+          PASSWORD: ${{ secrets.ANDROID_FOSS_PASSWORD }}
+        run: |
+          trap 'rm -f "$RUNNER_TEMP/foss.keystore"' EXIT
+          base64 -d <<< "$KEYSTORE" > "$RUNNER_TEMP/foss.keystore"
+          ./gradlew --no-daemon assembleFdroidRelease
+          scripts/sign-foss.sh app/build/outputs/apk/fdroid/release/app-fdroid-release-unsigned.apk "$RUNNER_TEMP/foss.keystore" foss.apk
       - uses: actions/upload-artifact@v7
         with:
           name: android-release
           path: |
             app/build/outputs/bundle/playRelease/app-play-release.aab
             app/build/outputs/mapping/playRelease/mapping.txt
+            foss.apk
+            app/build/outputs/mapping/fdroidRelease/mapping.txt
       # No key of Google is kept here: it trusts this repository, in this environment, for a few minutes
       - uses: google-github-actions/auth@v3
         with:
@@ -97,9 +109,14 @@ jobs:
       - run: pip install --quiet 'google-auth==2.*' 'requests==2.*'
       - name: Google Play lets it in
         run: python3 scripts/play.py hello
+      - name: itch.io lets it in
+        if: env.SENT == 'false'
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: scripts/itch.sh hello
       - name: Send to Google Play
         if: env.SENT == 'true'
-        run: python3 scripts/play.py send app/build/outputs/bundle/playRelease/app-play-release.aab production completed "ProgressBar-${TAG#v}.apk"
+        run: python3 scripts/play.py send app/build/outputs/bundle/playRelease/app-play-release.aab production completed "ProgressBar-${TAG#v}-play.apk"
       - name: Publish on GitHub
         if: env.SENT == 'true'
         env:
@@ -109,7 +126,14 @@ jobs:
           # Who makes the tag from the page of the releases has made the release as well
           gh release view "$TAG" > /dev/null 2>&1 || gh release create "$TAG" --verify-tag --title "ProgressBar ${TAG#v}" --notes-file "$RUNNER_TEMP/notes.md"
           gh release edit "$TAG" --title "ProgressBar ${TAG#v}" --notes-file "$RUNNER_TEMP/notes.md"
-          gh release upload "$TAG" "ProgressBar-${TAG#v}.apk" --clobber
+          mv foss.apk "ProgressBar-${TAG#v}-foss.apk"
+          gh release upload "$TAG" "ProgressBar-${TAG#v}-play.apk" "ProgressBar-${TAG#v}-foss.apk" --clobber
+      # Last: should it fail, the version is out all the same, and scripts/itch.sh can be run by hand
+      - name: Send to itch.io
+        if: env.SENT == 'true'
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: scripts/itch.sh send "${TAG#v}" "ProgressBar-${TAG#v}-play.apk" "ProgressBar-${TAG#v}-foss.apk"
 
   iphone:
     name: iPhone
