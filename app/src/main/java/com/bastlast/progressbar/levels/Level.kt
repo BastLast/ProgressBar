@@ -83,6 +83,9 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     protected open val stepSound = Sound.STEP
     private val scale = Scale()
 
+    /** Whether a step of the bar is felt: not where the hand has something else to feel, nor where the phone would feel itself. */
+    protected open val isStepFelt = true
+
     /** How full the bar is; reaching 100 wins the level. */
     protected var filled = 0
         set(value) {
@@ -174,6 +177,9 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
 
     /** The bar thickens for an instant when it takes a step; what fills it little by little leaves it still. */
     private fun swell() {
+        if (isStepFelt) {
+            bar.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+        }
         ObjectAnimator.ofFloat(bar, View.SCALE_Y, 1f, SWOLLEN, 1f).setDuration(SWELL_MS).start()
     }
 
@@ -226,7 +232,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
             findViewById<View>(R.id.level).doOnLayout { placeClock() }
         }
         if (needsAnObject) after(WAY_OUT_MS, ::showWayOut)
-        after(if (inRun) HELP_IN_RUN_MS else HELP_AFTER_MS) { if (clues == 0 && !needsAnObject) appear(findViewById(R.id.help)) }
+        after(if (inRun) HELP_IN_RUN_MS else helpDelay()) { if (clues == 0 && !needsAnObject) appear(findViewById(R.id.help)) }
         patience.stir()
         after(SECOND_MS, ::waitWithThem)
         listenToMoves()
@@ -235,6 +241,9 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
             after(OFFER_AFTER_MS) { if (!won && !asking) TheShop.offer(this, question) }
         }
     }
+
+    /** Who comes back to a level does not wait for its clues all over again. */
+    private fun helpDelay() = if (javaClass.id in Progress.won(this)) HELP_AFTER_MS else (HELP_AFTER_MS - patience.seconds * SECOND_MS).coerceAtLeast(HELP_BACK_MS)
 
     /** On the left, but where a level has its number up there: then it is on the right of all, beyond a bar cut short. */
     private fun placeClock() {
@@ -303,6 +312,11 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         if (won || asking) {
             return
         }
+        // One read already is shown again at once
+        if (clues < patience.cluesRead) {
+            showHint()
+            return
+        }
         ask(getString(if (clues == 0) R.string.hint_sure else R.string.hint_sure_again), ::showHint, R.string.hint_yes)
     }
 
@@ -312,10 +326,16 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
             TheShop.count(this)
         }
         val hints = javaClass.hints(this)
+        // The one before stays in sight, paler: each clue follows from the last
+        findViewById<TextView>(R.id.hint_before).run {
+            text = hints.getOrNull(clues - 1)
+            isVisible = clues > 0
+        }
         findViewById<TextView>(R.id.hint).run {
             text = hints[clues++]
             isVisible = true
         }
+        patience.cluesRead = clues
         findViewById<TextView>(R.id.more).run {
             setText(R.string.more_help)
             isVisible = clues < hints.size
@@ -464,6 +484,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         private const val HOP = 1.15f
         private const val TOKEN_AFTER_MS = 400L
         private const val HELP_AFTER_MS = 90_000L
+        private const val HELP_BACK_MS = 3_000L
         private const val WAY_OUT_MS = 15_000L
         private const val HELP_IN_RUN_MS = 15_000L
         private const val CLOCK_MS = 100L

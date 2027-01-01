@@ -1,91 +1,118 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The clues of a level, from the vaguest to the plainest: where to look, then what to do. Most of the first levels have
-     only one. hints_27 is for the level whose id is 27 in Levels.kt, not for the one that shows 27 -->
+<!-- The two clues of a level: where to look, then what to think of, without ever telling the whole move.
+     hints_27 is for the level whose id is 27 in Levels.kt, not for the one that shows 27 -->
 <resources>
     <string-array name="hints_1">
-        <item>Просто кнопка.</item>
+        <item>Трогать тут можно только одно.</item>
+        <item>Кнопку, и не один раз.</item>
     </string-array>
     <string-array name="hints_2">
+        <item>Одной кнопкой не обойтись.</item>
         <item>Никогда одну и ту же дважды подряд.</item>
     </string-array>
     <string-array name="hints_3">
-        <item>Терпение: дождитесь, пока кнопка снова загорится.</item>
+        <item>Этой кнопке нужно отдышаться.</item>
+        <item>Проверьте, ярко ли она горит, прежде чем нажать снова.</item>
     </string-array>
     <string-array name="hints_4">
-        <item>Проведите пальцем вправо.</item>
+        <item>Этот шарик только и ждёт, чтобы покатиться.</item>
+        <item>Палец умеет и скользить. Но не в любую сторону.</item>
     </string-array>
     <string-array name="hints_5">
-        <item>Быстрее!</item>
+        <item>Стоит передохнуть, и полоска пустеет.</item>
+        <item>Не давайте ей времени опуститься.</item>
     </string-array>
     <string-array name="hints_6">
         <item>Полоска любит темноту.</item>
+        <item>Телефон чувствует свет вокруг. Лишите его света.</item>
     </string-array>
     <string-array name="hints_7">
-        <item>Нужно попасть ровно в 100.</item>
+        <item>Сначала посчитайте, потом нажимайте.</item>
+        <item>Ровно 100, ни одним больше. Хватит двух кнопок.</item>
     </string-array>
     <string-array name="hints_8">
+        <item>Двигайте и поглядывайте на верхнюю полоску.</item>
         <item>Конец ползунка — не то место.</item>
     </string-array>
     <string-array name="hints_9">
-        <item>Поймайте её.</item>
+        <item>Ей не сидится на месте. И вы не сидите.</item>
+        <item>Она убегает, только если её тронуть. Не отставайте, и побыстрее.</item>
     </string-array>
     <string-array name="hints_10">
-        <item>Раз вправо, раз влево.</item>
+        <item>На этот раз шарик сам не вернётся.</item>
+        <item>Отправьте его туда, откуда он пришёл.</item>
     </string-array>
     <string-array name="hints_11">
-        <item>Поставьте телефон вертикально.</item>
+        <item>Телефон двигается — и полоска двигается.</item>
+        <item>Лёжа не получится. Прямее!</item>
     </string-array>
     <string-array name="hints_12">
-        <item>Нажмите и не отпускайте.</item>
+        <item>Просто потыкать — мало.</item>
+        <item>Стоит отпустить, и всё останавливается.</item>
     </string-array>
     <string-array name="hints_13">
-        <item>По одной цифре: полоска подскажет, теплее или холоднее.</item>
+        <item>Меняете цифру — следите за полоской.</item>
+        <item>Чем теплее, тем она выше. По одной цифре за раз.</item>
     </string-array>
     <string-array name="hints_14">
-        <item>Подключите зарядку, а потом отключите.</item>
+        <item>Она ищет розетку.</item>
+        <item>Подключили — полдела сделано. А вторая половина?</item>
     </string-array>
     <string-array name="hints_15">
-        <item>Раз справа, два раза слева.</item>
+        <item>Одна чёрточка, две чёрточки: это неспроста.</item>
+        <item>Сколько на кнопке чёрточек, столько и нажатий. И всё сначала.</item>
     </string-array>
     <string-array name="hints_16">
         <item>Темновато на этом экране.</item>
+        <item>Такое же солнышко есть и в вашем телефоне, рядом с ползунком.</item>
     </string-array>
     <string-array name="hints_17">
-        <item>Кнопки сбоку телефона.</item>
+        <item>Этой ноте хочется, чтобы её услышали.</item>
+        <item>Не все кнопки — на экране.</item>
     </string-array>
     <string-array name="hints_18">
         <item>Он дрожит. А вы?</item>
+        <item>Пальцы тут не помогут. Двигаться должен весь телефон.</item>
     </string-array>
     <string-array name="hints_19">
         <item>Кнопки нет. Или всё-таки есть?</item>
+        <item>Что-то на экране время от времени пульсирует.</item>
     </string-array>
     <string-array name="hints_20">
+        <item>Эта кнопка — ловушка.</item>
         <item>А если ничего не делать?</item>
     </string-array>
     <string-array name="hints_21">
-        <item>Проведите рукой над экраном несколько раз.</item>
+        <item>Трогать не обязательно.</item>
+        <item>Помашите ему над экраном. Несколько раз.</item>
     </string-array>
     <string-array name="hints_22">
-        <item>Растяните двумя пальцами.</item>
+        <item>Ей бы стать подлиннее.</item>
+        <item>Двумя пальцами, как когда увеличиваете фото.</item>
     </string-array>
     <string-array name="hints_23">
-        <item>N — это север.</item>
+        <item>Эта буква — направление.</item>
+        <item>Поворачивайтесь вместе с телефоном, как с компасом.</item>
     </string-array>
     <string-array name="hints_24">
-        <item>Нужны обе руки.</item>
+        <item>Одного пальца мало.</item>
+        <item>Ни одна из кнопок не работает без другой.</item>
     </string-array>
     <string-array name="hints_25">
-        <item>Положите его на стол и поверните на полный оборот.</item>
+        <item>Стрелка крутится. А что ещё могло бы?</item>
+        <item>Сам телефон, лёжа, в ту же сторону, что и стрелка.</item>
     </string-array>
     <string-array name="hints_26">
-        <item>Смотрите, а потом повторите.</item>
+        <item>Квадраты вам что-то говорят.</item>
+        <item>Скажите им то же самое, в том же порядке.</item>
     </string-array>
     <string-array name="hints_27">
         <item>На штампе всё написано зеркально. На вашем экране тоже.</item>
-        <item>Переверните телефон экраном вниз. Стол не нужен.</item>
+        <item>Штамп ставят лицом вниз. Стол не нужен.</item>
     </string-array>
     <string-array name="hints_28">
-        <item>Положите его совершенно ровно.</item>
+        <item>Этому пузырьку не сидится в своём кружке.</item>
+        <item>Стол справился бы отлично.</item>
     </string-array>
     <string-array name="hints_29">
         <item>Ему хочется спать. Но вы всё смотрите на него…</item>
@@ -93,65 +120,71 @@
     </string-array>
     <string-array name="hints_30">
         <item>Самолёт застрял из-за телефона.</item>
-        <item>Включите режим полёта или выключите, если он был включён. Потом можно вернуть как было.</item>
+        <item>У самолётов и телефонов есть общий режим. Потом вернёте как было.</item>
     </string-array>
     <string-array name="hints_31">
-        <item>Копировать, вставить.</item>
+        <item>Кусочек всего один. А нужно несколько.</item>
+        <item>Подержите на нём палец: телефон умеет делать копии.</item>
     </string-array>
     <string-array name="hints_32">
-        <item>Полоска следует за секундами. Нажмите, когда начнётся минута.</item>
+        <item>Посмотрите на часы, прежде чем нажать.</item>
+        <item>Полоска следует за секундами. Когда она будет полной?</item>
     </string-array>
     <string-array name="hints_33">
-        <item>Вернитесь назад, не бойтесь.</item>
+        <item>Эта стрелка вам знакома.</item>
+        <item>Вернитесь назад, не бойтесь. И не один раз.</item>
     </string-array>
     <string-array name="hints_34">
-        <item>Уже полная? Она врёт. Сдвиньте её обратно к началу.</item>
+        <item>Уже полная? Она врёт.</item>
+        <item>Её конец можно подвинуть. Докуда?</item>
     </string-array>
     <string-array name="hints_35">
-        <item>Смотрите, как мигает кнопка, и повторите: коротко или долго.</item>
+        <item>Телефон шлёт вам сообщение. Смотрите на кнопку.</item>
+        <item>Ответьте тем же: коротко или долго.</item>
     </string-array>
     <string-array name="hints_36">
-        <item>В падающем лифте он ничего не весит. Держите крепко и резко опустите руку несколько раз.</item>
+        <item>В падающем лифте он бы ничего не весил.</item>
+        <item>Держите крепко и резко опустите, несколько раз.</item>
     </string-array>
     <string-array name="hints_37">
         <item>Этой полосе чего-то не хватает.</item>
-        <item>Перетащите кнопку в пустое место.</item>
+        <item>Кнопка как раз подходящего размера.</item>
     </string-array>
     <string-array name="hints_38">
         <item>Стучат. Ответьте.</item>
-        <item>Постучите три раза по задней стороне телефона.</item>
+        <item>Не по экрану: сзади. Столько же раз, сколько стучали вам.</item>
     </string-array>
     <string-array name="hints_39">
         <item>Она сматывается сама.</item>
-        <item>Нажмите на тормоз, потом вытяните ленту до конца.</item>
+        <item>На рулетке есть чем удержать ленту.</item>
     </string-array>
     <string-array name="hints_40">
         <item>Другая всегда движется быстрее.</item>
-        <item>Подтолкните нижнюю очередь.</item>
+        <item>Ну так подтолкните другую.</item>
     </string-array>
     <string-array name="hints_41">
         <item>Она протекает.</item>
-        <item>Зажмите дырку пальцем на секунду, потом следующие.</item>
+        <item>Палец — отличная затычка. Только не торопитесь.</item>
     </string-array>
     <string-array name="hints_42">
         <item>Игра с самого начала прячет от вас одну полосу.</item>
-        <item>Проведите вниз от верхнего края экрана.</item>
+        <item>Она ждёт прямо над экраном.</item>
     </string-array>
     <string-array name="hints_43">
         <item>А что, если полоса слишком длинная?</item>
-        <item>Разрежьте полосу пальцем там, где кончается заполненная часть.</item>
+        <item>Ваш палец умеет резать. Оставьте только полное.</item>
     </string-array>
     <string-array name="hints_44">
         <item>Это число довольно тяжёлое.</item>
-        <item>Перенесите число на другой конец полосы.</item>
+        <item>На другом конце оно бы перевесило.</item>
     </string-array>
     <string-array name="hints_45">
+        <item>По одной клавише далеко не уйдёте.</item>
         <item>Хватит и одного пальца, если его не отрывать.</item>
-        <item>Проведите от одного края клавиатуры до другого одним движением.</item>
     </string-array>
     <string-array name="hints_46">
         <item>Тсс. Она засыпает.</item>
-        <item>Покачайте телефон очень плавно, из стороны в сторону.</item>
+        <item>Покачайте её, как младенца.</item>
     </string-array>
     <string-array name="hints_47">
         <item>Не забудьте и про соседей.</item>
@@ -159,7 +192,7 @@
     </string-array>
     <string-array name="hints_48">
         <item>Посмотрите, куда падают крошки.</item>
-        <item>Стирайте слой над полосой, чтобы они падали в неё.</item>
+        <item>Полоса поймала бы их, если стирать в нужном месте.</item>
     </string-array>
     <string-array name="hints_49">
         <item>Не очень-то надёжно.</item>
@@ -167,111 +200,111 @@
     </string-array>
     <string-array name="hints_50">
         <item>Песок внизу.</item>
-        <item>Переверните телефон вверх дном и подождите.</item>
+        <item>Что делают с песочными часами, когда песок высыпался?</item>
     </string-array>
     <string-array name="hints_51">
         <item>Куда делась полоса?</item>
-        <item>Нарисуйте её от точки до точки, не отрывая пальца.</item>
+        <item>Двум точкам не хватает только черты.</item>
     </string-array>
     <string-array name="hints_52">
         <item>Код у вас перед глазами. Он был на каждом уровне.</item>
-        <item>Это номер уровня.</item>
+        <item>Он написан крупно. Очень крупно.</item>
     </string-array>
     <string-array name="hints_53">
         <item>Идёт дождь, а полоса сухая.</item>
-        <item>Выверните зонт: потяните его вверх.</item>
+        <item>Из вывернутого зонта выходит отличная миска.</item>
     </string-array>
     <string-array name="hints_54">
         <item>Он катится. А в экране есть отверстие.</item>
-        <item>Наклоняйте телефон, чтобы закатить шарик в камеру.</item>
+        <item>Он катится под уклон. А отверстие смотрит на вас.</item>
     </string-array>
     <string-array name="hints_55">
         <item>Отойдите подальше.</item>
-        <item>Сведите два пальца на экране, как на карте.</item>
+        <item>Как на карте, когда хочется увидеть побольше.</item>
     </string-array>
     <string-array name="hints_56">
         <item>Подождите, пока всё утихнет.</item>
-        <item>Держите и отпустите, когда всё перестанет лопаться.</item>
+        <item>Держите на огне, пока лопается.</item>
     </string-array>
     <string-array name="hints_57">
         <item>Она не любит спешки.</item>
-        <item>Тяните её очень медленно.</item>
+        <item>Проводите её. Медленнее. Ещё медленнее.</item>
     </string-array>
     <string-array name="hints_58">
         <item>Эти часы врут.</item>
-        <item>Поставьте время, которое сейчас.</item>
+        <item>А вот ваши часы не врут.</item>
     </string-array>
     <string-array name="hints_59">
         <item>Они боятся вашего пальца.</item>
-        <item>Загоните их в загон, не касаясь.</item>
+        <item>Вот и пользуйтесь: зайдите сзади.</item>
     </string-array>
     <string-array name="hints_60">
         <item>Мяч, сетка…</item>
-        <item>Забросьте мяч в ноль.</item>
+        <item>Сетка выше, в числе.</item>
     </string-array>
     <string-array name="hints_61">
         <item>Это вас.</item>
-        <item>Поднесите телефон к уху.</item>
+        <item>Ответьте по старинке, без громкой связи.</item>
     </string-array>
     <string-array name="hints_62">
         <item>Кнопка в воде. Точно?</item>
-        <item>Это лишь отражение: нажмите выше, там, где она должна быть.</item>
+        <item>Это лишь отражение. А где же настоящая?</item>
     </string-array>
     <string-array name="hints_63">
         <item>Посмотрите по углам.</item>
-        <item>Потяните за отогнутый уголок и снимите лист.</item>
+        <item>Один из них отклеивается.</item>
     </string-array>
     <string-array name="hints_64">
         <item>Долго. А как вы обычно делаете?</item>
-        <item>Быстро коснитесь дважды правой стороны экрана.</item>
+        <item>Перемотайте на десять секунд, как в любом видео: два быстрых касания.</item>
     </string-array>
     <string-array name="hints_65">
         <item>Ваш палец — не стрелка.</item>
-        <item>Проведите, чтобы двигать стрелку, коснитесь, чтобы щёлкнуть.</item>
+        <item>Как на ноутбуке: проведите, потом коснитесь.</item>
     </string-array>
     <string-array name="hints_66">
         <item>У кубика шесть граней. У телефона тоже.</item>
-        <item>Поверните его на каждую сторону, даже экраном к полу.</item>
+        <item>Покажите полу каждую из них, даже экран.</item>
     </string-array>
     <string-array name="hints_67">
         <item>Медленно — ещё больнее.</item>
-        <item>Сорвите его одним рывком.</item>
+        <item>Лучше уж сразу.</item>
     </string-array>
     <string-array name="hints_68">
         <item>Остался ещё один.</item>
-        <item>Посмотрите на число: в нём прячется пузырёк.</item>
+        <item>Он притворяется частью числа.</item>
     </string-array>
     <string-array name="hints_69">
         <item>Здесь ничего не видно.</item>
-        <item>Включите фонарик телефона.</item>
+        <item>У вашего телефона есть свой свет, сзади.</item>
     </string-array>
     <string-array name="hints_70">
         <item>Как раз та фигура, что нужна.</item>
-        <item>Коснитесь, чтобы поставить её, и сдвиньте в пустой столбец.</item>
+        <item>Стоя она вошла бы лучше.</item>
     </string-array>
     <string-array name="hints_71">
         <item>Это точно правильный номер?</item>
-        <item>Поменяйте цифры местами. То, чего ещё не хватает, — там, наверху.</item>
+        <item>Верните цифры на свои места. Одна из них ещё пригодится.</item>
     </string-array>
     <string-array name="hints_72">
         <item>Не попадитесь на глаза.</item>
-        <item>Двигайтесь, пока глаз закрыт, и замрите, как только он откроется.</item>
+        <item>Когда он смотрит — замрите.</item>
     </string-array>
     <string-array name="hints_73">
         <item>Вы играете слишком хорошо.</item>
-        <item>Ошибайтесь нарочно: всё время одна и та же кнопка.</item>
+        <item>А если разок проиграть?</item>
     </string-array>
     <string-array name="hints_74">
         <item>Выше что-то есть.</item>
-        <item>Поднимите телефон к потолку, потом нажмите кнопку.</item>
+        <item>Поднимите глаза, и телефон вместе с ними.</item>
     </string-array>
     <string-array name="hints_75">
         <item>Конец? Точно все полосы заполнены?</item>
-        <item>Коснитесь полосы, которая не заполнена.</item>
+        <item>Присмотритесь: одна ещё осталась.</item>
     </string-array>
     <string-array name="hints_76">
         <item>Вы ищете код. А есть ли он?</item>
-        <item>Он не заперт: потяните дужку вверх.</item>
+        <item>А кто сказал, что он заперт?</item>
     </string-array>
     <string-array name="hints_77">
         <item>Здесь есть кнопка. Её не видно.</item>
@@ -279,27 +312,27 @@
     </string-array>
     <string-array name="hints_78">
         <item>Заедает. Как и все остальные.</item>
-        <item>Отведите чуть назад и тяните дальше.</item>
+        <item>Заело — не давите. Дайте слабину.</item>
     </string-array>
     <string-array name="hints_79">
         <item>Она тянется.</item>
-        <item>Оттяните полосу вниз как можно дальше и отпустите.</item>
+        <item>Потяните и отпустите. Нет, сильнее.</item>
     </string-array>
     <string-array name="hints_80">
         <item>Посмотрите под другим углом.</item>
-        <item>Плавно наклоняйте телефон, пока части не сойдутся.</item>
+        <item>Наклоняйте плавно: части не на одном расстоянии от вас.</item>
     </string-array>
     <string-array name="hints_81">
         <item>Уверены, что вставили правильно?</item>
-        <item>Переверните и попробуйте снова. А потом ещё раз.</item>
+        <item>Попробуйте другой стороной. И не сдавайтесь после первого отказа.</item>
     </string-array>
     <string-array name="hints_82">
         <item>Сама она к вам не придёт.</item>
-        <item>Тяните дорогу к себе, снова и снова: движетесь вы, а не она.</item>
+        <item>Тогда идите к ней сами. Дорогу можно тянуть.</item>
     </string-array>
     <string-array name="hints_83">
         <item>Кнопка не в игре.</item>
-        <item>Нажмите и удерживайте значок игры на главном экране.</item>
+        <item>Её прячет значок игры. Нажмите на него подольше, чем обычно.</item>
     </string-array>
     <string-array name="hints_84">
         <item>Просить о помощи не стыдно.</item>
@@ -307,31 +340,31 @@
     </string-array>
     <string-array name="hints_85">
         <item>Ноль ничего не стоит. Ну, смотря где.</item>
-        <item>Поставьте оба нуля справа от 1.</item>
+        <item>Перед единицей они ничего не значат.</item>
     </string-array>
     <string-array name="hints_86">
         <item>Внутри ещё что-то есть.</item>
-        <item>Переверните телефон вверх дном и постучите по нему.</item>
+        <item>Монеты выходят там же, где вошли. Помогите им немного.</item>
     </string-array>
     <string-array name="hints_87">
         <item>Полная, но совсем тонкая.</item>
-        <item>Тяните полосу вниз, пока она не заполнит экран.</item>
+        <item>Ей не хватает высоты. Очень не хватает.</item>
     </string-array>
     <string-array name="hints_88">
         <item>Такими темпами доберётесь завтра.</item>
-        <item>Положите 8 на бок, потом нажмите.</item>
+        <item>Лёжа восьмёрка стоит куда больше восьми.</item>
     </string-array>
     <string-array name="hints_89">
         <item>Почувствуйте руками.</item>
-        <item>Плавно поворачивайте телефон, как руль, и остановитесь там, где он вибрирует сильнее всего.</item>
+        <item>Поворачивайте медленно, как руль. Нужное место почувствуете.</item>
     </string-array>
     <string-array name="hints_90">
         <item>Здесь не пройти. А с другой стороны?</item>
-        <item>Проведите влево.</item>
+        <item>В один край вышел, из другого вернулся.</item>
     </string-array>
     <string-array name="hints_91">
         <item>Чем сильнее тянете, тем туже узел.</item>
-        <item>Тяните за конец, а не за петлю.</item>
+        <item>Бантик развязывают за концы.</item>
     </string-array>
     <string-array name="hints_92">
         <item>Она никогда не замедляется.</item>
@@ -339,31 +372,31 @@
     </string-array>
     <string-array name="hints_93">
         <item>До вас здесь кто-то был. Поймайте свет.</item>
-        <item>Наклоните телефон: появится след пальца. Проведите по нему одним движением.</item>
+        <item>Наклоните телефон: пальцы оставляют следы.</item>
     </string-array>
     <string-array name="hints_94">
         <item>Эта полоса хранит свет, который получает.</item>
-        <item>Проведите лампой над всей полосой, затем выключите её.</item>
+        <item>Осветите её всю. Видно это станет только в темноте.</item>
     </string-array>
     <string-array name="hints_95">
         <item>Ничего не выходит? Посмотрите на другой конец.</item>
-        <item>Снимите крышку, затем давите от самого конца тюбика до отверстия.</item>
+        <item>Крышки снимаются. А тюбик выдавливают с конца.</item>
     </string-array>
     <string-array name="hints_96">
         <item>Из полосы тоже можно переливать.</item>
-        <item>Перелейте полосу в большой стакан, долейте его из малого, а потом вылейте большой обратно в полосу.</item>
+        <item>Малый стакан доливает большой. А в конце всё вернётся в полосу.</item>
     </string-array>
     <string-array name="hints_97">
         <item>Кота не передвинуть.</item>
-        <item>Поводите пальцем чуть дальше: он придёт поохотиться.</item>
+        <item>Надо, чтобы он сам захотел. За чем бегают кошки?</item>
     </string-array>
     <string-array name="hints_98">
         <item>Она уже нажата.</item>
-        <item>Потяните кнопку вверх, потом нажмите.</item>
+        <item>Она застряла внизу. Помогите ей подняться.</item>
     </string-array>
     <string-array name="hints_99">
         <item>Зависла. С вами такое уже бывало.</item>
-        <item>Не пробовали выйти и вернуться?</item>
+        <item>Что вы делаете, когда приложение зависает?</item>
     </string-array>
     <string-array name="hints_100">
         <item>Вы уже всё умеете.</item>

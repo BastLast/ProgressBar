@@ -569,11 +569,43 @@ final class SolveTests: XCTestCase {
         press("hint_yes")
         XCTAssertTrue(has(.nudge))
         XCTAssertEqual((find("clue") as! Text).text, text("hint_37_1"))
-        (level.clues!.subviews.compactMap { $0 as? HelpSign }.first)!.onPress!()
+        (find("more") as! Link).onPress!()
         XCTAssertEqual((find("clue") as! Text).text, text("hint_37_1"))
         press("hint_yes")
         XCTAssertEqual((find("clue") as! Text).text, text("hint_37_2"))
-        XCTAssertTrue(level.clues!.subviews.compactMap { $0 as? HelpSign }.isEmpty)
+        XCTAssertEqual((find("clue_before") as! Text).text, text("hint_37_1"), "the first one stays in sight")
+        XCTAssertFalse(level.clues!.subviews.contains { $0 is Link })
+    }
+
+    /// Who leaves a level and comes back does not wait for its clues all over again, nor is asked about those already read.
+    func testTheCluesAreThereForWhoComesBack() {
+        open(37)
+        wait(60)
+        level.closed()
+        game.play(37)
+        wait(20)
+        XCTAssertNil(level.helpSign)
+        wait(15)
+        press("help")
+        press("hint_yes")
+        game.play(37)
+        wait(4)
+        press("help")
+        XCTAssertNil(level.question)
+        XCTAssertEqual((find("clue") as! Text).text, text("hint_37_1"))
+        (find("more") as! Link).onPress!()
+        XCTAssertNotNil(level.question, "the second one was not read yet")
+    }
+
+    /// All fits above the bar, in the longest language too.
+    func testTheCluesStayAboveTheBar() {
+        for id in Levels.order where ![84, 100, 75].contains(id) {
+            open(id)
+            level.offerHelp()
+            level.help()
+            level.help()
+            XCTAssertLessThan(level.clues!.frame.maxY, level.barY - 8, "\(id)")
+        }
     }
 
     func testSkippingAsksFirst() {

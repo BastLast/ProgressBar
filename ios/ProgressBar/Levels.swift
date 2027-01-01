@@ -120,9 +120,8 @@ enum Levels {
 
     static func type(_ id: Int) -> Level.Type? { all.first { $0.id == id }?.type }
 
-    /// The first levels have one clue, those of an id over 36 two; so have the dark mode, which hides in the phone,
-    /// the phone to lay on its face, and the game to let sleep.
-    static func hints(_ id: Int) -> Int { id <= 36 && ![6, 27, 29].contains(id) ? 1 : 2 }
+    /// The first clue tells where to look, the second what to think of: neither is the solution.
+    static func hints(_ id: Int) -> Int { 2 }
 
     /// Played with the way the phone is held: every iPhone and iPad can, but not a Mac running the game.
     private static let needMotion: Set<Int> = [11, 18, 23, 25, 27, 28, 36, 38, 46, 50, 54, 61, 66, 74, 86, 89]

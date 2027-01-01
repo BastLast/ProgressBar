@@ -16,7 +16,7 @@
     <string name="start_over">Level baru di mana-mana, dan yang lama sudah begitu berubah sehingga progresmu tidak ada artinya lagi. Semua mulai dari awal!\n\nSebagai permintaan maaf, ini satu token lagi untuk melewati level.</string>
     <string name="start_over_go">Ayo mulai</string>
     <string name="hint_sure">Lihat petunjuk?</string>
-    <string name="hint_sure_again">Lihat petunjuk lain?\nYang ini hampir jawabannya.</string>
+    <string name="hint_sure_again">Lihat petunjuk lain?\nYang ini lebih jelas.</string>
     <string name="hint_yes">Lihat petunjuk</string>
     <string name="code_crownicles">Oh iya, gim keren!</string>
 </resources>

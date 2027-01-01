@@ -1,91 +1,118 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The clues of a level, from the vaguest to the plainest: where to look, then what to do. Most of the first levels have
-     only one. hints_27 is for the level whose id is 27 in Levels.kt, not for the one that shows 27 -->
+<!-- The two clues of a level: where to look, then what to think of, without ever telling the whole move.
+     hints_27 is for the level whose id is 27 in Levels.kt, not for the one that shows 27 -->
 <resources>
     <string-array name="hints_1">
-        <item>Tombolnya, itu saja.</item>
+        <item>Cuma ada satu hal yang bisa disentuh.</item>
+        <item>Tombolnya, dan lebih dari sekali.</item>
     </string-array>
     <string-array name="hints_2">
+        <item>Satu tombol saja tidak cukup.</item>
         <item>Jangan tombol yang sama dua kali berturut-turut.</item>
     </string-array>
     <string-array name="hints_3">
-        <item>Sabar: tunggu tombolnya menyala lagi.</item>
+        <item>Tombol ini butuh waktu untuk menarik napas.</item>
+        <item>Lihat dulu seterang apa dia, baru tekan lagi.</item>
     </string-array>
     <string-array name="hints_4">
-        <item>Geser jarimu ke kanan.</item>
+        <item>Bola ini sudah tidak sabar ingin menggelinding.</item>
+        <item>Jari juga bisa digeser. Tapi jangan asal arah.</item>
     </string-array>
     <string-array name="hints_5">
-        <item>Lebih cepat!</item>
+        <item>Begitu kamu istirahat, bilahnya langsung surut.</item>
+        <item>Jangan beri dia waktu untuk turun lagi.</item>
     </string-array>
     <string-array name="hints_6">
         <item>Bilahnya suka gelap.</item>
+        <item>Ponsel merasakan cahaya di sekitarnya. Jauhkan dia dari cahaya.</item>
     </string-array>
     <string-array name="hints_7">
-        <item>Harus tepat 100.</item>
+        <item>Hitung dulu, baru tekan.</item>
+        <item>Tepat 100, tidak lebih satu pun. Dua tombol cukup.</item>
     </string-array>
     <string-array name="hints_8">
+        <item>Geser, sambil melirik bilah yang di atas.</item>
         <item>Ujung penggeser bukan tempat yang benar.</item>
     </string-array>
     <string-array name="hints_9">
-        <item>Tangkap dia.</item>
+        <item>Dia tidak bisa diam. Kamu juga jangan.</item>
+        <item>Dia hanya kabur kalau disentuh. Kejar terus, yang cepat.</item>
     </string-array>
     <string-array name="hints_10">
-        <item>Sekali ke kanan, sekali ke kiri.</item>
+        <item>Kali ini bolanya tidak kembali sendiri.</item>
+        <item>Kirim dia kembali ke tempat asalnya.</item>
     </string-array>
     <string-array name="hints_11">
-        <item>Tegakkan ponselnya.</item>
+        <item>Bilahnya bergerak kalau ponselnya bergerak.</item>
+        <item>Sambil rebahan tidak bisa. Lebih tegak!</item>
     </string-array>
     <string-array name="hints_12">
-        <item>Tekan, dan jangan dilepas.</item>
+        <item>Ketuk-ketuk saja tidak cukup.</item>
+        <item>Begitu kamu lepas, semuanya berhenti.</item>
     </string-array>
     <string-array name="hints_13">
-        <item>Satu angka setiap kali: bilahnya memberi tahu jika sudah dekat.</item>
+        <item>Perhatikan bilahnya setiap kali kamu mengganti angka.</item>
+        <item>Dia naik kalau kamu makin dekat. Satu angka setiap kali.</item>
     </string-array>
     <string-array name="hints_14">
-        <item>Colokkan, lalu cabut.</item>
+        <item>Dia mencari stopkontak.</item>
+        <item>Begitu tercolok, separuhnya beres. Separuhnya lagi?</item>
     </string-array>
     <string-array name="hints_15">
-        <item>Sekali di kanan, dua kali di kiri.</item>
+        <item>Satu garis, dua garis: itu bukan kebetulan.</item>
+        <item>Tekan tiap tombol sebanyak garisnya. Lalu ulangi lagi.</item>
     </string-array>
     <string-array name="hints_16">
         <item>Layar ini agak gelap.</item>
+        <item>Matahari ini juga ada di ponselmu, di dekat sebuah penggeser.</item>
     </string-array>
     <string-array name="hints_17">
-        <item>Tombol di sisi ponsel.</item>
+        <item>Not ini ingin didengar.</item>
+        <item>Tidak semua tombol ada di layar.</item>
     </string-array>
     <string-array name="hints_18">
         <item>Dia bergetar. Kamu?</item>
+        <item>Jari tidak ada gunanya di sini. Seluruh ponsel yang harus bergerak.</item>
     </string-array>
     <string-array name="hints_19">
         <item>Tidak ada tombol. Atau ada?</item>
+        <item>Ada yang sesekali berdenyut di layar.</item>
     </string-array>
     <string-array name="hints_20">
+        <item>Tombol ini jebakan.</item>
         <item>Bagaimana kalau kamu diam saja?</item>
     </string-array>
     <string-array name="hints_21">
-        <item>Lewatkan tanganmu di atas layar, beberapa kali.</item>
+        <item>Tidak perlu disentuh.</item>
+        <item>Lambaikan tangan padanya, di atas layar. Beberapa kali.</item>
     </string-array>
     <string-array name="hints_22">
-        <item>Rentangkan, dengan dua jari.</item>
+        <item>Dia akan lebih bagus kalau lebih panjang.</item>
+        <item>Dengan dua jari, seperti saat memperbesar foto.</item>
     </string-array>
     <string-array name="hints_23">
-        <item>N berarti utara.</item>
+        <item>Huruf ini adalah arah.</item>
+        <item>Berputarlah bersama ponselmu, seperti memegang kompas.</item>
     </string-array>
     <string-array name="hints_24">
-        <item>Butuh dua tangan.</item>
+        <item>Satu jari tidak cukup.</item>
+        <item>Kedua tombol ini tidak mau bekerja sendiri-sendiri.</item>
     </string-array>
     <string-array name="hints_25">
-        <item>Letakkan di meja dan putar satu putaran penuh.</item>
+        <item>Panahnya berputar. Apa lagi yang bisa berputar?</item>
+        <item>Ponselnya sendiri, dalam posisi datar, searah panah.</item>
     </string-array>
     <string-array name="hints_26">
-        <item>Perhatikan, lalu ulangi.</item>
+        <item>Kotak-kotak ini sedang memberitahumu sesuatu.</item>
+        <item>Katakan kembali pada mereka, dengan urutan yang sama.</item>
     </string-array>
     <string-array name="hints_27">
         <item>Tulisan pada stempel selalu terbalik. Layarmu juga.</item>
-        <item>Balikkan ponsel, layar menghadap ke bawah. Tidak perlu meja.</item>
+        <item>Stempel dipakai menghadap ke bawah. Tidak perlu meja.</item>
     </string-array>
     <string-array name="hints_28">
-        <item>Letakkan benar-benar datar.</item>
+        <item>Gelembung ini tidak betah di lingkarannya.</item>
+        <item>Meja pasti jago soal ini.</item>
     </string-array>
     <string-array name="hints_29">
         <item>Dia mengantuk. Tapi kamu terus menatapnya…</item>
@@ -93,65 +120,71 @@
     </string-array>
     <string-array name="hints_30">
         <item>Pesawat itu tertahan gara-gara ponsel.</item>
-        <item>Aktifkan mode pesawat, atau matikan jika sudah aktif. Setelah itu boleh dikembalikan.</item>
+        <item>Pesawat dan ponsel punya satu mode yang sama. Nanti boleh dikembalikan.</item>
     </string-array>
     <string-array name="hints_31">
-        <item>Salin, tempel.</item>
+        <item>Potongannya cuma satu. Kamu butuh beberapa.</item>
+        <item>Tahan jarimu di atasnya: ponselmu pandai membuat salinan.</item>
     </string-array>
     <string-array name="hints_32">
-        <item>Bilahnya mengikuti detik. Tekan saat menit berganti.</item>
+        <item>Lihat jam dulu sebelum menekan.</item>
+        <item>Bilahnya mengikuti detik. Kapan penuhnya?</item>
     </string-array>
     <string-array name="hints_33">
-        <item>Kembali saja, jangan takut.</item>
+        <item>Kamu pernah melihat panah ini.</item>
+        <item>Kembali saja, jangan takut. Lebih dari sekali.</item>
     </string-array>
     <string-array name="hints_34">
-        <item>Sudah penuh? Dia bohong. Dorong kembali ke awal.</item>
+        <item>Sudah penuh? Dia bohong.</item>
+        <item>Ujungnya bisa didorong. Sampai mana?</item>
     </string-array>
     <string-array name="hints_35">
-        <item>Lihat tombolnya berkedip, lalu ulangi: pendek atau panjang.</item>
+        <item>Ponselmu mengirim pesan. Perhatikan tombolnya.</item>
+        <item>Kirim balik yang sama: pendek atau panjang.</item>
     </string-array>
     <string-array name="hints_36">
-        <item>Di lift yang jatuh, ia tak berbobot. Pegang erat dan turunkan dengan cepat, beberapa kali.</item>
+        <item>Di lift yang jatuh, ia tak akan berbobot.</item>
+        <item>Pegang erat dan turunkan dengan sekali sentak, beberapa kali.</item>
     </string-array>
     <string-array name="hints_37">
         <item>Ada yang kurang dari bar ini.</item>
-        <item>Seret tombol ke dalam lubang.</item>
+        <item>Ukuran tombolnya kok pas sekali, ya.</item>
     </string-array>
     <string-array name="hints_38">
         <item>Ada yang mengetuk. Jawablah.</item>
-        <item>Ketuk bagian belakang ponsel tiga kali.</item>
+        <item>Bukan di layar: di belakangnya. Sebanyak ketukan mereka.</item>
     </string-array>
     <string-array name="hints_39">
         <item>Ia tergulung sendiri.</item>
-        <item>Tekan remnya, lalu tarik pitanya sampai ujung.</item>
+        <item>Ada sesuatu di situ yang bisa menahan pitanya.</item>
     </string-array>
     <string-array name="hints_40">
         <item>Yang satunya selalu lebih cepat.</item>
-        <item>Dorong antrean yang di bawah.</item>
+        <item>Kalau begitu, dorong yang satunya.</item>
     </string-array>
     <string-array name="hints_41">
         <item>Bocor.</item>
-        <item>Tutup lubangnya dengan jari selama satu detik, lalu yang berikutnya.</item>
+        <item>Jari bisa jadi sumbat yang bagus. Beri waktu.</item>
     </string-array>
     <string-array name="hints_42">
         <item>Sejak awal game ini menyembunyikan sebuah bar darimu.</item>
-        <item>Usap ke bawah dari tepi atas layar.</item>
+        <item>Ia menunggu tepat di atas layar.</item>
     </string-array>
     <string-array name="hints_43">
         <item>Bagaimana kalau barnya terlalu panjang?</item>
-        <item>Potong bar dengan jari, tepat di ujung bagian yang terisi.</item>
+        <item>Jarimu bisa memotong. Sisakan yang penuh saja.</item>
     </string-array>
     <string-array name="hints_44">
         <item>Angka itu lumayan berat.</item>
-        <item>Bawa angka itu ke ujung bar yang lain.</item>
+        <item>Di ujung satunya, ia bisa membuat timbangan berbalik.</item>
     </string-array>
     <string-array name="hints_45">
+        <item>Satu tuts demi satu tuts, kamu tidak akan sampai.</item>
         <item>Satu jari cukup, asal tidak diangkat.</item>
-        <item>Geser dari ujung ke ujung tuts dalam satu gerakan.</item>
     </string-array>
     <string-array name="hints_46">
         <item>Sst. Ia mulai tertidur.</item>
-        <item>Ayunkan ponsel pelan-pelan, dari satu sisi ke sisi lain.</item>
+        <item>Ayun-ayunkan, seperti menimang bayi.</item>
     </string-array>
     <string-array name="hints_47">
         <item>Perhatikan juga tetangganya.</item>
@@ -159,7 +192,7 @@
     </string-array>
     <string-array name="hints_48">
         <item>Perhatikan ke mana remahnya jatuh.</item>
-        <item>Gosok di atas bar, supaya remahnya jatuh ke dalamnya.</item>
+        <item>Bar bisa menampungnya, kalau kamu menggosok di tempat yang tepat.</item>
     </string-array>
     <string-array name="hints_49">
         <item>Kurang kuat, nih.</item>
@@ -167,111 +200,111 @@
     </string-array>
     <string-array name="hints_50">
         <item>Pasirnya ada di bawah.</item>
-        <item>Balikkan ponsel, atas jadi bawah, lalu tunggu.</item>
+        <item>Kalau jam pasir sudah habis, biasanya diapakan?</item>
     </string-array>
     <string-array name="hints_51">
         <item>Ke mana barnya?</item>
-        <item>Gambarlah dari titik ke titik, tanpa mengangkat jari.</item>
+        <item>Kedua titik itu tinggal menunggu sebuah garis.</item>
     </string-array>
     <string-array name="hints_52">
         <item>Kodenya ada di depan matamu. Di setiap level selalu ada.</item>
-        <item>Itu nomor levelnya.</item>
+        <item>Tulisannya besar. Besar sekali.</item>
     </string-array>
     <string-array name="hints_53">
         <item>Hujan, tetapi barnya tetap kering.</item>
-        <item>Balikkan payungnya: tarik ke atas.</item>
+        <item>Payung yang terbalik bisa jadi mangkuk yang bagus.</item>
     </string-array>
     <string-array name="hints_54">
         <item>Ia menggelinding. Dan ada lubang di layarmu.</item>
-        <item>Miringkan ponsel agar kelereng masuk ke kamera.</item>
+        <item>Ia mengikuti kemiringan. Dan lubangnya sedang menatapmu.</item>
     </string-array>
     <string-array name="hints_55">
         <item>Coba mundur sedikit.</item>
-        <item>Cubit layar dengan dua jari, seperti di peta.</item>
+        <item>Seperti di peta, saat ingin melihat lebih luas.</item>
     </string-array>
     <string-array name="hints_56">
         <item>Tunggu sampai tenang.</item>
-        <item>Tekan terus, dan lepaskan saat tak ada lagi yang meletup.</item>
+        <item>Biarkan di atas api selama masih meletup.</item>
     </string-array>
     <string-array name="hints_57">
         <item>Ia tidak suka diburu-buru.</item>
-        <item>Seret pelan sekali.</item>
+        <item>Temani ia jalan. Lebih pelan. Lebih pelan lagi.</item>
     </string-array>
     <string-array name="hints_58">
         <item>Jam ini salah.</item>
-        <item>Atur ke jam sekarang.</item>
+        <item>Jammu sendiri lebih tahu.</item>
     </string-array>
     <string-array name="hints_59">
         <item>Mereka takut pada jarimu.</item>
-        <item>Giring mereka ke kandang tanpa menyentuhnya.</item>
+        <item>Manfaatkan itu: datangi dari belakang.</item>
     </string-array>
     <string-array name="hints_60">
         <item>Sebuah bola, sebuah jaring…</item>
-        <item>Lempar bola ke dalam angka nol.</item>
+        <item>Jaringnya lebih ke atas, di dalam angka.</item>
     </string-array>
     <string-array name="hints_61">
         <item>Ini untukmu.</item>
-        <item>Dekatkan ponsel ke telingamu.</item>
+        <item>Jawab seperti zaman dulu, tanpa pengeras suara.</item>
     </string-array>
     <string-array name="hints_62">
         <item>Tombolnya di dalam air. Yakin?</item>
-        <item>Itu hanya pantulannya: tekan di atas, di tempat seharusnya.</item>
+        <item>Itu hanya pantulannya. Yang asli di mana, ya?</item>
     </string-array>
     <string-array name="hints_63">
         <item>Lihat di sudut-sudutnya.</item>
-        <item>Tarik sudut yang terangkat dan kelupas lembarannya.</item>
+        <item>Salah satunya mulai terkelupas.</item>
     </string-array>
     <string-array name="hints_64">
         <item>Lama, ya. Biasanya kamu bagaimana?</item>
-        <item>Ketuk dua kali dengan cepat sisi kanan layar.</item>
+        <item>Maju sepuluh detik, seperti di video mana pun: dua ketukan cepat.</item>
     </string-array>
     <string-array name="hints_65">
         <item>Jarimu bukan panahnya.</item>
-        <item>Geser untuk menggerakkan panah, ketuk untuk mengeklik.</item>
+        <item>Seperti di laptop: geser, lalu ketuk.</item>
     </string-array>
     <string-array name="hints_66">
         <item>Dadu punya enam sisi. Ponselmu juga.</item>
-        <item>Putar ke semua sisi, bahkan dengan layar menghadap lantai.</item>
+        <item>Hadapkan semuanya ke lantai satu per satu, layarnya juga.</item>
     </string-array>
     <string-array name="hints_67">
         <item>Kalau pelan-pelan malah lebih sakit.</item>
-        <item>Cabut dalam sekali tarik.</item>
+        <item>Mending langsung dituntaskan.</item>
     </string-array>
     <string-array name="hints_68">
         <item>Masih ada satu lagi.</item>
-        <item>Lihat angkanya: ada gelembung bersembunyi di situ.</item>
+        <item>Ia menyamar jadi bagian dari angka.</item>
     </string-array>
     <string-array name="hints_69">
         <item>Gelap sekali di sini.</item>
-        <item>Nyalakan senter ponselmu.</item>
+        <item>Ponselmu punya lampu sendiri, di belakangnya.</item>
     </string-array>
     <string-array name="hints_70">
         <item>Pas sekali, balok yang kamu butuhkan.</item>
-        <item>Ketuk agar berdiri, lalu geser ke kolom yang kosong.</item>
+        <item>Kalau berdiri, ia pasti lebih muat.</item>
     </string-array>
     <string-array name="hints_71">
         <item>Apakah nomornya memang benar?</item>
-        <item>Tukar kedua angkanya. Yang masih kurang ada di atas sana.</item>
+        <item>Kembalikan urutan angkanya. Salah satunya masih bisa berguna.</item>
     </string-array>
     <string-array name="hints_72">
         <item>Jangan sampai terlihat.</item>
-        <item>Maju saat matanya tertutup, berhenti begitu terbuka.</item>
+        <item>Saat ia melihat, jangan bergerak sedikit pun.</item>
     </string-array>
     <string-array name="hints_73">
         <item>Kamu bermain terlalu bagus.</item>
-        <item>Sengaja salah: selalu tombol yang sama.</item>
+        <item>Bagaimana kalau sekali-sekali kamu kalah?</item>
     </string-array>
     <string-array name="hints_74">
         <item>Ada sesuatu di atas sana.</item>
-        <item>Angkat ponsel ke arah langit-langit, lalu tekan tombolnya.</item>
+        <item>Lihat ke atas, dan ajak ponselmu.</item>
     </string-array>
     <string-array name="hints_75">
         <item>Tamat? Benarkah semua bar sudah penuh?</item>
-        <item>Sentuh bar yang belum penuh.</item>
+        <item>Lihat baik-baik: masih ada satu.</item>
     </string-array>
     <string-array name="hints_76">
         <item>Kamu mencari kodenya. Memangnya ada?</item>
-        <item>Tidak terkunci: tarik lengkungannya ke atas.</item>
+        <item>Siapa bilang itu terkunci?</item>
     </string-array>
     <string-array name="hints_77">
         <item>Ada tombol. Kamu tidak bisa melihatnya.</item>
@@ -279,27 +312,27 @@
     </string-array>
     <string-array name="hints_78">
         <item>Macet. Semuanya memang begitu.</item>
-        <item>Mundurkan sedikit, lalu lanjutkan.</item>
+        <item>Kalau macet, jangan dipaksa. Kendurkan sedikit.</item>
     </string-array>
     <string-array name="hints_79">
         <item>Ia elastis.</item>
-        <item>Tarik bar ke bawah sejauh mungkin, lalu lepaskan.</item>
+        <item>Tarik, lalu lepaskan. Lebih kuat dari itu.</item>
     </string-array>
     <string-array name="hints_80">
         <item>Lihat dari sudut lain.</item>
-        <item>Miringkan ponsel pelan-pelan sampai potongannya sejajar.</item>
+        <item>Miringkan pelan-pelan: jarak tiap potongan tidak sama.</item>
     </string-array>
     <string-array name="hints_81">
         <item>Yakin sudah benar sisinya?</item>
-        <item>Balik dan coba lagi. Lalu sekali lagi.</item>
+        <item>Coba sisi sebaliknya. Dan jangan menyerah saat pertama kali ditolak.</item>
     </string-array>
     <string-array name="hints_82">
         <item>Ia tidak akan datang kepadamu.</item>
-        <item>Tarik jalannya ke arahmu, berulang-ulang: kamulah yang bergerak.</item>
+        <item>Kalau begitu, kamu yang ke sana. Jalannya bisa ditarik.</item>
     </string-array>
     <string-array name="hints_83">
         <item>Tombolnya tidak ada di dalam game.</item>
-        <item>Tekan lama ikon game ini di layar utama.</item>
+        <item>Ikonnya yang menyembunyikan. Tekan lebih lama dari biasanya.</item>
     </string-array>
     <string-array name="hints_84">
         <item>Minta bantuan itu tidak memalukan.</item>
@@ -307,31 +340,31 @@
     </string-array>
     <string-array name="hints_85">
         <item>Nol tidak bernilai. Yah, tergantung di mana.</item>
-        <item>Taruh kedua nol di sebelah kanan angka 1.</item>
+        <item>Di depan angka 1, mereka tidak dihitung.</item>
     </string-array>
     <string-array name="hints_86">
         <item>Di dalam masih ada.</item>
-        <item>Balikkan ponsel, atas jadi bawah, lalu ketuk-ketuk.</item>
+        <item>Koin keluar lewat tempat masuknya. Bantu sedikit.</item>
     </string-array>
     <string-array name="hints_87">
         <item>Penuh, tapi tipis sekali.</item>
-        <item>Tarik bar ke bawah sampai memenuhi layar.</item>
+        <item>Ia kurang tinggi. Kurang tinggi sekali.</item>
     </string-array>
     <string-array name="hints_88">
         <item>Kalau begini terus, besok baru sampai.</item>
-        <item>Rebahkan angka 8, lalu tekan.</item>
+        <item>Kalau rebahan, angka 8 nilainya jauh lebih dari 8.</item>
     </string-array>
     <string-array name="hints_89">
         <item>Rasakan dengan tanganmu.</item>
-        <item>Putar ponsel perlahan seperti setir, lalu berhenti di tempat getarannya paling kuat.</item>
+        <item>Putar pelan-pelan, seperti setir. Tempat yang tepat akan terasa.</item>
     </string-array>
     <string-array name="hints_90">
         <item>Lewat sini buntu. Kalau lewat sisi lain?</item>
-        <item>Usap ke kiri.</item>
+        <item>Keluar dari satu tepi, masuk lagi dari tepi lainnya.</item>
     </string-array>
     <string-array name="hints_91">
         <item>Makin ditarik, makin kencang.</item>
-        <item>Tarik ujungnya, bukan simpulnya.</item>
+        <item>Simpul pita dibuka dari ujungnya.</item>
     </string-array>
     <string-array name="hints_92">
         <item>Ia tidak pernah melambat.</item>
@@ -339,31 +372,31 @@
     </string-array>
     <string-array name="hints_93">
         <item>Ada yang pernah ke sini sebelum kamu. Tangkap cahayanya.</item>
-        <item>Miringkan ponsel: bekas jarinya muncul. Ikuti dalam satu gerakan.</item>
+        <item>Miringkan ponsel: jari meninggalkan bekas.</item>
     </string-array>
     <string-array name="hints_94">
         <item>Bar ini menyimpan cahaya yang diterimanya.</item>
-        <item>Gerakkan lampu di sepanjang bar, lalu matikan.</item>
+        <item>Terangi semuanya. Hasilnya baru terlihat dalam gelap.</item>
     </string-array>
     <string-array name="hints_95">
         <item>Tidak ada yang keluar? Lihat ujung satunya.</item>
-        <item>Lepas tutupnya, lalu pencet dari pangkal tube sampai ke lubangnya.</item>
+        <item>Tutup itu bisa dilepas. Dan tube dipencet dari pangkalnya.</item>
     </string-array>
     <string-array name="hints_96">
         <item>Bar juga bisa dituang.</item>
-        <item>Kosongkan bar ke gelas besar, penuhi dengan isi gelas kecil, lalu tuang gelas besar kembali ke bar.</item>
+        <item>Gelas kecil melengkapi yang besar. Akhirnya, semua kembali ke bar.</item>
     </string-array>
     <string-array name="hints_97">
         <item>Kucing tidak bisa dipindahkan.</item>
-        <item>Gerakkan jarimu agak jauh: ia akan datang mengejarnya.</item>
+        <item>Ia harus mau sendiri. Kucing suka mengejar apa?</item>
     </string-array>
     <string-array name="hints_98">
         <item>Sudah tertekan.</item>
-        <item>Tarik tombolnya ke atas, lalu tekan.</item>
+        <item>Ia tersangkut di bawah. Bantu ia naik lagi.</item>
     </string-array>
     <string-array name="hints_99">
         <item>Macet. Kamu pernah mengalaminya di tempat lain.</item>
-        <item>Sudah coba keluar, lalu kembali?</item>
+        <item>Apa yang kamu lakukan kalau aplikasi macet?</item>
     </string-array>
     <string-array name="hints_100">
         <item>Kamu sudah tahu semuanya.</item>

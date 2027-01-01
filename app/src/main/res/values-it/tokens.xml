@@ -16,7 +16,7 @@
     <string name="start_over">Livelli nuovi ovunque, e quelli vecchi così cambiati che i tuoi progressi non volevano più dire nulla. Si riparte tutti da zero!\n\nPer farci perdonare, ecco un gettone in più per saltare un livello.</string>
     <string name="start_over_go">Andiamo</string>
     <string name="hint_sure">Vedere un indizio?</string>
-    <string name="hint_sure_again">Vedere un altro indizio?\nQuesto è quasi la risposta.</string>
+    <string name="hint_sure_again">Vedere un altro indizio?\nQuesto dice di più.</string>
     <string name="hint_yes">Vedi l’indizio</string>
     <string name="code_crownicles">Eh sì, gran bel gioco!</string>
 </resources>

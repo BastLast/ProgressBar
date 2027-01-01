@@ -104,10 +104,10 @@ final class Speedrun: Screen {
 final class Link: UIControl {
     var onPress: (() -> Void)?
 
-    init(_ title: String, _ paint: Paint) {
-        let words = Text(title, Fonts.medium(16), paint.ink).fit()
+    init(_ title: String, _ paint: Paint, size: CGFloat = 16, side: CGFloat = 16, height: CGFloat = 48) {
+        let words = Text(title, Fonts.medium(size), paint.ink).fit()
         super.init(frame: .zero)
-        sized(words.bounds.width + 32, 48)
+        sized(words.bounds.width + 2 * side, height)
         addSubview(words)
         words.at(bounds.midX, bounds.midY)
         isAccessibilityElement = true

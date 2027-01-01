@@ -21,6 +21,8 @@ import com.bastlast.progressbar.Sound
  * when nothing is answered.
  */
 class SecretSignals : Level(R.layout.one_button) {
+    override val isStepFelt = false
+
     private val vibrator by lazy { getSystemService<Vibrator>() }
     private val button: View by lazy { findViewById(R.id.button) }
 

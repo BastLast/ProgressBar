@@ -16,7 +16,7 @@
     <string name="start_over">Des nouveaux niveaux partout, et les anciens tellement remaniés que votre progression ne voulait plus rien dire. On repart de zéro !\n\nPour se faire pardonner, voici un jeton de plus pour passer un niveau.</string>
     <string name="start_over_go">C\'est parti</string>
     <string name="hint_sure">Voir un indice ?</string>
-    <string name="hint_sure_again">Voir un autre indice ?\nCelui-ci donne presque la réponse.</string>
+    <string name="hint_sure_again">Voir un autre indice ?\nCelui-ci en dit plus.</string>
     <string name="hint_yes">Voir l’indice</string>
     <string name="code_crownicles">Ah ouais, super jeu !</string>
 </resources>

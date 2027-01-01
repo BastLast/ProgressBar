@@ -25,6 +25,8 @@ import kotlin.math.sqrt
  * one does; beside it the same die is unfolded, and the face looking up fills there.
  */
 class SixFaces : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
+    override val isStepFelt = false
+
     private class Vector(val x: Float, val y: Float, val z: Float) {
         operator fun times(size: Float) = Vector(x * size, y * size, z * size)
         operator fun plus(other: Vector) = Vector(x + other.x, y + other.y, z + other.z)

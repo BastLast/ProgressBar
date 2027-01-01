@@ -1,91 +1,118 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The clues of a level, from the vaguest to the plainest: where to look, then what to do. Most of the first levels have
-     only one. hints_27 is for the level whose id is 27 in Levels.kt, not for the one that shows 27 -->
+<!-- The two clues of a level: where to look, then what to think of, without ever telling the whole move.
+     hints_27 is for the level whose id is 27 in Levels.kt, not for the one that shows 27 -->
 <resources>
     <string-array name="hints_1">
-        <item>Gewoon de knop.</item>
+        <item>Er is maar één ding om aan te raken.</item>
+        <item>De knop, en meer dan één keer.</item>
     </string-array>
     <string-array name="hints_2">
+        <item>Eén knop alleen is niet genoeg.</item>
         <item>Nooit twee keer achter elkaar dezelfde.</item>
     </string-array>
     <string-array name="hints_3">
-        <item>Geduld: wacht tot de knop weer oplicht.</item>
+        <item>Deze knop moet even op adem komen.</item>
+        <item>Kijk hoe fel hij brandt voor je weer drukt.</item>
     </string-array>
     <string-array name="hints_4">
-        <item>Veeg met je vinger naar rechts.</item>
+        <item>Deze bal wil niets liever dan rollen.</item>
+        <item>Een vinger kan ook glijden. Maar niet zomaar alle kanten op.</item>
     </string-array>
     <string-array name="hints_5">
-        <item>Sneller!</item>
+        <item>De balk loopt leeg zodra je even uitrust.</item>
+        <item>Geef hem geen tijd om weer te zakken.</item>
     </string-array>
     <string-array name="hints_6">
         <item>De balk houdt van het donker.</item>
+        <item>De telefoon voelt het licht om zich heen. Houd het bij hem weg.</item>
     </string-array>
     <string-array name="hints_7">
-        <item>Je moet precies op 100 uitkomen.</item>
+        <item>Eerst rekenen, dan drukken.</item>
+        <item>Precies 100, en niet één meer. Twee knoppen zijn genoeg.</item>
     </string-array>
     <string-array name="hints_8">
+        <item>Schuif, en houd de balk bovenaan in de gaten.</item>
         <item>Het einde van de regelaar is niet de juiste plek.</item>
     </string-array>
     <string-array name="hints_9">
-        <item>Vang hem.</item>
+        <item>Hij zit niet stil. Jij beter ook niet.</item>
+        <item>Hij vlucht alleen als je hem aanraakt. Blijf erachteraan, en snel.</item>
     </string-array>
     <string-array name="hints_10">
-        <item>Eén keer naar rechts, één keer naar links.</item>
+        <item>Deze keer komt de bal niet vanzelf terug.</item>
+        <item>Stuur hem terug naar waar hij vandaan kwam.</item>
     </string-array>
     <string-array name="hints_11">
-        <item>Zet de telefoon rechtop.</item>
+        <item>De balk beweegt als de telefoon beweegt.</item>
+        <item>Liggend lukt het niet. Rechter!</item>
     </string-array>
     <string-array name="hints_12">
-        <item>Druk en laat niet los.</item>
+        <item>Tikken is niet genoeg.</item>
+        <item>Alles stopt zodra je loslaat.</item>
     </string-array>
     <string-array name="hints_13">
-        <item>Eén cijfer tegelijk: de balk zegt of je warmer wordt.</item>
+        <item>Let op de balk als je een cijfer verandert.</item>
+        <item>Hij stijgt als je warmer wordt. Eén cijfer tegelijk.</item>
     </string-array>
     <string-array name="hints_14">
-        <item>Steek de stekker erin en haal hem er weer uit.</item>
+        <item>Hij zoekt een stopcontact.</item>
+        <item>Zit hij erin, dan ben je op de helft. En de andere helft?</item>
     </string-array>
     <string-array name="hints_15">
-        <item>Eén keer rechts, twee keer links.</item>
+        <item>Eén streepje, twee streepjes: dat is geen toeval.</item>
+        <item>Druk elke knop zo vaak in als hij streepjes heeft. En dan opnieuw.</item>
     </string-array>
     <string-array name="hints_16">
         <item>Dit scherm is nogal donker.</item>
+        <item>Dit zonnetje zit ook in je telefoon, naast een schuifregelaar.</item>
     </string-array>
     <string-array name="hints_17">
-        <item>De knoppen aan de zijkant van de telefoon.</item>
+        <item>Deze noot wil graag gehoord worden.</item>
+        <item>Niet alle knoppen zitten op het scherm.</item>
     </string-array>
     <string-array name="hints_18">
         <item>Hij trilt. En jij?</item>
+        <item>Aan vingers heb je hier niets. De hele telefoon moet bewegen.</item>
     </string-array>
     <string-array name="hints_19">
         <item>Er is geen knop. Of toch wel?</item>
+        <item>Iets op het scherm klopt af en toe.</item>
     </string-array>
     <string-array name="hints_20">
+        <item>Deze knop is een valstrik.</item>
         <item>En als je nu eens niets deed?</item>
     </string-array>
     <string-array name="hints_21">
-        <item>Beweeg je hand een paar keer over het scherm.</item>
+        <item>Aanraken hoeft niet.</item>
+        <item>Zwaai er eens naar, boven het scherm. Een paar keer.</item>
     </string-array>
     <string-array name="hints_22">
-        <item>Rek uit, met twee vingers.</item>
+        <item>Hij zou best wat langer mogen zijn.</item>
+        <item>Met twee vingers, zoals je een foto vergroot.</item>
     </string-array>
     <string-array name="hints_23">
-        <item>N van noord.</item>
+        <item>Deze letter is een richting.</item>
+        <item>Draai rond met de telefoon, zoals met een kompas.</item>
     </string-array>
     <string-array name="hints_24">
-        <item>Je hebt twee handen nodig.</item>
+        <item>Eén vinger is niet genoeg.</item>
+        <item>Geen van beide knoppen werkt zonder de andere.</item>
     </string-array>
     <string-array name="hints_25">
-        <item>Leg hem op tafel en draai hem helemaal rond.</item>
+        <item>De pijl draait. Wat zou er nog meer kunnen draaien?</item>
+        <item>De telefoon zelf, plat neergelegd, met de pijl mee.</item>
     </string-array>
     <string-array name="hints_26">
-        <item>Kijk en doe het dan na.</item>
+        <item>De vierkantjes vertellen je iets.</item>
+        <item>Zeg het ze na, in dezelfde volgorde.</item>
     </string-array>
     <string-array name="hints_27">
         <item>Een stempel staat in spiegelbeeld. Je scherm ook.</item>
-        <item>Draai de telefoon om, met het scherm naar beneden. Een tafel is niet nodig.</item>
+        <item>Stempelen doe je met het gezicht naar beneden. Een tafel is niet nodig.</item>
     </string-array>
     <string-array name="hints_28">
-        <item>Leg hem perfect plat.</item>
+        <item>Deze luchtbel blijft maar niet in zijn cirkel.</item>
+        <item>Een tafel zou hier heel goed in zijn.</item>
     </string-array>
     <string-array name="hints_29">
         <item>Hij heeft slaap. Maar je blijft naar hem kijken…</item>
@@ -93,65 +120,71 @@
     </string-array>
     <string-array name="hints_30">
         <item>Het vliegtuig zit vast door de telefoon.</item>
-        <item>Zet de vliegtuigstand aan, of uit als hij al aan stond. Daarna mag je hem terugzetten.</item>
+        <item>Vliegtuig en telefoon delen een stand. Je mag hem daarna terugzetten.</item>
     </string-array>
     <string-array name="hints_31">
-        <item>Kopiëren, plakken.</item>
+        <item>Er is maar één stuk. Je hebt er meer nodig.</item>
+        <item>Houd je vinger erop: je telefoon weet hoe je kopieën maakt.</item>
     </string-array>
     <string-array name="hints_32">
-        <item>De balk volgt de seconden. Druk als de minuut ingaat.</item>
+        <item>Kijk op de klok voor je drukt.</item>
+        <item>De balk volgt de seconden. Wanneer is hij vol?</item>
     </string-array>
     <string-array name="hints_33">
-        <item>Ga terug, wees niet bang.</item>
+        <item>Deze pijl ken je al.</item>
+        <item>Ga terug, wees niet bang. En meer dan één keer.</item>
     </string-array>
     <string-array name="hints_34">
-        <item>Al vol? Hij liegt. Duw hem terug naar het begin.</item>
+        <item>Al vol? Hij liegt.</item>
+        <item>Zijn uiteinde laat zich duwen. Tot hoever?</item>
     </string-array>
     <string-array name="hints_35">
-        <item>Kijk hoe de knop knippert en doe het na: kort of lang.</item>
+        <item>De telefoon stuurt je een bericht. Let op de knop.</item>
+        <item>Stuur hetzelfde terug: kort of lang.</item>
     </string-array>
     <string-array name="hints_36">
-        <item>In een vallende lift weegt hij niets. Houd hem stevig vast en beweeg hem een paar keer snel omlaag.</item>
+        <item>In een vallende lift zou hij niets wegen.</item>
+        <item>Houd hem stevig vast en laat hem ineens zakken, een paar keer.</item>
     </string-array>
     <string-array name="hints_37">
         <item>Er ontbreekt iets aan deze balk.</item>
-        <item>Sleep de knop in het gat.</item>
+        <item>De knop is precies groot genoeg.</item>
     </string-array>
     <string-array name="hints_38">
         <item>Er wordt geklopt. Geef antwoord.</item>
-        <item>Klop drie keer op de achterkant van de telefoon.</item>
+        <item>Niet op het scherm: op de achterkant. Even vaak als je hoort.</item>
     </string-array>
     <string-array name="hints_39">
         <item>Het rolt vanzelf weer op.</item>
-        <item>Duw op de rem en trek het lint dan helemaal uit.</item>
+        <item>Er zit iets op dat het lint kan tegenhouden.</item>
     </string-array>
     <string-array name="hints_40">
         <item>De andere gaat altijd sneller.</item>
-        <item>Duw de onderste rij vooruit.</item>
+        <item>Duw dan de andere.</item>
     </string-array>
     <string-array name="hints_41">
         <item>Hij lekt.</item>
-        <item>Houd je vinger een seconde op het gat, en dan op de volgende.</item>
+        <item>Een vinger is een prima stop. Geef hem de tijd.</item>
     </string-array>
     <string-array name="hints_42">
         <item>Het spel verbergt al de hele tijd een balk voor je.</item>
-        <item>Veeg omlaag vanaf de bovenrand van het scherm.</item>
+        <item>Hij wacht vlak boven het scherm.</item>
     </string-array>
     <string-array name="hints_43">
         <item>En als de balk nu te lang was?</item>
-        <item>Snijd de balk met je vinger door, precies waar het volle deel eindigt.</item>
+        <item>Je vinger kan snijden. Houd alleen over wat vol is.</item>
     </string-array>
     <string-array name="hints_44">
         <item>Dat getal is behoorlijk zwaar.</item>
-        <item>Draag het getal naar het andere eind van de balk.</item>
+        <item>Aan het andere eind zou het de doorslag geven.</item>
     </string-array>
     <string-array name="hints_45">
+        <item>Toets voor toets kom je er niet.</item>
         <item>Eén vinger is genoeg, als hij op het scherm blijft.</item>
-        <item>Veeg in één beweging van het ene eind van de toetsen naar het andere.</item>
     </string-array>
     <string-array name="hints_46">
         <item>Sst. Hij valt in slaap.</item>
-        <item>Wieg de telefoon heel zachtjes heen en weer.</item>
+        <item>Wieg hem, als een baby.</item>
     </string-array>
     <string-array name="hints_47">
         <item>Let ook op de buren.</item>
@@ -159,7 +192,7 @@
     </string-array>
     <string-array name="hints_48">
         <item>Kijk waar de kruimels vallen.</item>
-        <item>Kras boven de balk, zodat ze erin vallen.</item>
+        <item>De balk kan ze opvangen, als je op de juiste plek krast.</item>
     </string-array>
     <string-array name="hints_49">
         <item>Niet erg sterk, dit.</item>
@@ -167,111 +200,111 @@
     </string-array>
     <string-array name="hints_50">
         <item>Het zand ligt onderin.</item>
-        <item>Zet de telefoon op zijn kop en wacht.</item>
+        <item>Wat doe je met een zandloper die leeg is?</item>
     </string-array>
     <string-array name="hints_51">
         <item>Waar is de balk gebleven?</item>
-        <item>Teken hem, van punt naar punt, zonder je vinger op te tillen.</item>
+        <item>De twee stippen wachten alleen nog op een streep.</item>
     </string-array>
     <string-array name="hints_52">
         <item>Je hebt de code voor je neus. Hij stond in elk level.</item>
-        <item>Het is het nummer van het level.</item>
+        <item>Hij staat er in het groot. Heel groot.</item>
     </string-array>
     <string-array name="hints_53">
         <item>Het regent, en de balk blijft droog.</item>
-        <item>Klap de paraplu om: trek hem omhoog.</item>
+        <item>Binnenstebuiten is een paraplu een prima kom.</item>
     </string-array>
     <string-array name="hints_54">
         <item>Hij rolt. En er zit een gat in je scherm.</item>
-        <item>Kantel de telefoon om de knikker in de camera te rollen.</item>
+        <item>Hij volgt de helling. En het gat kijkt je aan.</item>
     </string-array>
     <string-array name="hints_55">
         <item>Neem wat afstand.</item>
-        <item>Knijp met twee vingers op het scherm, zoals op een kaart.</item>
+        <item>Zoals op een kaart, als je er meer van wilt zien.</item>
     </string-array>
     <string-array name="hints_56">
         <item>Wacht tot het rustig wordt.</item>
-        <item>Blijf drukken en laat los als er niets meer ploft.</item>
+        <item>Houd het op het vuur zolang het ploft.</item>
     </string-array>
     <string-array name="hints_57">
         <item>Hij houdt niet van haast.</item>
-        <item>Sleep hem heel langzaam.</item>
+        <item>Loop met hem mee. Langzamer. Nog langzamer.</item>
     </string-array>
     <string-array name="hints_58">
         <item>Deze klok loopt niet gelijk.</item>
-        <item>Zet hem op de tijd van nu.</item>
+        <item>Je eigen horloge weet wel beter.</item>
     </string-array>
     <string-array name="hints_59">
         <item>Ze zijn bang voor je vinger.</item>
-        <item>Duw ze naar de omheining, zonder ze aan te raken.</item>
+        <item>Maak daar gebruik van: kom van achteren.</item>
     </string-array>
     <string-array name="hints_60">
         <item>Een bal, een net…</item>
-        <item>Gooi de bal in de nul.</item>
+        <item>Het net hangt hoger, in het getal.</item>
     </string-array>
     <string-array name="hints_61">
         <item>Het is voor jou.</item>
-        <item>Houd de telefoon aan je oor.</item>
+        <item>Neem op zoals vroeger, zonder luidspreker.</item>
     </string-array>
     <string-array name="hints_62">
         <item>De knop ligt in het water. Echt?</item>
-        <item>Dat is alleen zijn spiegelbeeld: druk erboven, waar hij zou moeten zijn.</item>
+        <item>Dat is alleen zijn spiegelbeeld. Waar zou de echte zijn?</item>
     </string-array>
     <string-array name="hints_63">
         <item>Kijk in de hoeken.</item>
-        <item>Trek aan de omgekrulde hoek en haal het vel eraf.</item>
+        <item>Eentje laat al los.</item>
     </string-array>
     <string-array name="hints_64">
         <item>Het duurt lang. Wat doe je normaal?</item>
-        <item>Tik twee keer snel op de rechterkant van het scherm.</item>
+        <item>Spring tien seconden vooruit, zoals in elke video: twee snelle tikken.</item>
     </string-array>
     <string-array name="hints_65">
         <item>Je vinger is niet de pijl.</item>
-        <item>Veeg om de pijl te bewegen, tik om te klikken.</item>
+        <item>Zoals op een laptop: veeg, en tik dan.</item>
     </string-array>
     <string-array name="hints_66">
         <item>Een dobbelsteen heeft zes kanten. Je telefoon ook.</item>
-        <item>Draai hem op elke kant, ook met het scherm naar de grond.</item>
+        <item>Laat ze allemaal eens naar de grond kijken, zelfs het scherm.</item>
     </string-array>
     <string-array name="hints_67">
         <item>Langzaam doet het nog meer pijn.</item>
-        <item>Trek hem er in één ruk af.</item>
+        <item>Dan maar liever meteen ervan af.</item>
     </string-array>
     <string-array name="hints_68">
         <item>Er is er nog één over.</item>
-        <item>Kijk naar het getal: er zit een bubbel in verstopt.</item>
+        <item>Hij doet alsof hij bij het getal hoort.</item>
     </string-array>
     <string-array name="hints_69">
         <item>Je ziet hier niets.</item>
-        <item>Zet de zaklamp van je telefoon aan.</item>
+        <item>Je telefoon heeft zelf een licht, op de achterkant.</item>
     </string-array>
     <string-array name="hints_70">
         <item>Precies het stuk dat je nodig had.</item>
-        <item>Tik erop om het rechtop te zetten en schuif het in de lege kolom.</item>
+        <item>Rechtop zou het beter passen.</item>
     </string-array>
     <string-array name="hints_71">
         <item>Is dat echt het juiste nummer?</item>
-        <item>Verwissel de cijfers. Wat nog ontbreekt, staat daarboven.</item>
+        <item>Zet de cijfers weer op volgorde. Eentje kan nog van pas komen.</item>
     </string-array>
     <string-array name="hints_72">
         <item>Laat je niet zien.</item>
-        <item>Ga vooruit als het oog dicht is, stop zodra het opengaat.</item>
+        <item>Als het kijkt, geen beweging meer.</item>
     </string-array>
     <string-array name="hints_73">
         <item>Je speelt te goed.</item>
-        <item>Maak expres fouten: steeds dezelfde knop.</item>
+        <item>En als je nu eens een keer verloor?</item>
     </string-array>
     <string-array name="hints_74">
         <item>Er is iets hogerop.</item>
-        <item>Til de telefoon naar het plafond en druk dan op de knop.</item>
+        <item>Kijk omhoog, en neem de telefoon mee.</item>
     </string-array>
     <string-array name="hints_75">
         <item>Klaar? Zijn echt alle balken vol?</item>
-        <item>Tik op de balk die niet vol is.</item>
+        <item>Kijk goed: er is er nog één over.</item>
     </string-array>
     <string-array name="hints_76">
         <item>Je zoekt de code. Is er wel een?</item>
-        <item>Het zit niet dicht: trek de beugel omhoog.</item>
+        <item>Wie zegt dat het op slot zit?</item>
     </string-array>
     <string-array name="hints_77">
         <item>Er is een knop. Je ziet hem niet.</item>
@@ -279,27 +312,27 @@
     </string-array>
     <string-array name="hints_78">
         <item>Hij hapert. Dat doen ze allemaal.</item>
-        <item>Een stukje terug, dan weer verder.</item>
+        <item>Als hij vastzit, forceer niets. Geef hem wat speling.</item>
     </string-array>
     <string-array name="hints_79">
         <item>Hij is rekbaar.</item>
-        <item>Trek de balk zo ver mogelijk omlaag en laat los.</item>
+        <item>Trek eraan en laat los. Het mag wel wat harder.</item>
     </string-array>
     <string-array name="hints_80">
         <item>Bekijk het eens van een andere kant.</item>
-        <item>Kantel de telefoon rustig tot de stukken op één lijn liggen.</item>
+        <item>Kantel rustig: de stukken zijn niet allemaal even ver weg.</item>
     </string-array>
     <string-array name="hints_81">
         <item>Weet je zeker dat hij goed zit?</item>
-        <item>Draai hem om en probeer opnieuw. En daarna nog een keer.</item>
+        <item>Probeer het andersom. En geef niet op na de eerste weigering.</item>
     </string-array>
     <string-array name="hints_82">
         <item>Hij komt niet naar je toe.</item>
-        <item>Trek de weg naar je toe, steeds opnieuw: jij bent het die beweegt.</item>
+        <item>Ga dan maar naar hem toe. Aan de weg kun je trekken.</item>
     </string-array>
     <string-array name="hints_83">
         <item>De knop zit niet in het spel.</item>
-        <item>Houd het icoon van het spel ingedrukt, op het startscherm.</item>
+        <item>Hij zit achter het icoon. Druk er langer op dan anders.</item>
     </string-array>
     <string-array name="hints_84">
         <item>Om hulp vragen is geen schande.</item>
@@ -307,31 +340,31 @@
     </string-array>
     <string-array name="hints_85">
         <item>Een nul is niets waard. Nou ja, hangt ervan af waar.</item>
-        <item>Zet de twee nullen rechts van de 1.</item>
+        <item>Vóór de 1 tellen ze niet mee.</item>
     </string-array>
     <string-array name="hints_86">
         <item>Er zit nog meer in.</item>
-        <item>Zet de telefoon op zijn kop en tik er een paar keer op.</item>
+        <item>De munten gaan eruit waar ze erin gingen. Help ze een handje.</item>
     </string-array>
     <string-array name="hints_87">
         <item>Vol, maar flinterdun.</item>
-        <item>Trek de balk omlaag tot hij het scherm vult.</item>
+        <item>Hij komt hoogte tekort. Veel hoogte.</item>
     </string-array>
     <string-array name="hints_88">
         <item>In dit tempo ben je er morgen.</item>
-        <item>Leg de 8 op zijn kant en druk dan.</item>
+        <item>Liggend is een 8 veel meer waard dan 8.</item>
     </string-array>
     <string-array name="hints_89">
         <item>Voel met je handen.</item>
-        <item>Draai de telefoon rustig als een stuur en stop waar hij het sterkst trilt.</item>
+        <item>Draai hem langzaam, als een stuur. De juiste plek voel je.</item>
     </string-array>
     <string-array name="hints_90">
         <item>Hier kom je er niet door. En aan de andere kant?</item>
-        <item>Veeg naar links.</item>
+        <item>Aan de ene kant eruit, aan de andere weer erin.</item>
     </string-array>
     <string-array name="hints_91">
         <item>Hoe meer je trekt, hoe strakker hij zit.</item>
-        <item>Trek aan een uiteinde, niet aan een lus.</item>
+        <item>Een strik maak je los aan de uiteinden.</item>
     </string-array>
     <string-array name="hints_92">
         <item>Hij gaat nooit langzamer.</item>
@@ -339,31 +372,31 @@
     </string-array>
     <string-array name="hints_93">
         <item>Iemand was hier vóór jou. Vang het licht.</item>
-        <item>Kantel de telefoon: het vingerspoor verschijnt. Volg het in één beweging.</item>
+        <item>Kantel de telefoon: vingers laten sporen na.</item>
     </string-array>
     <string-array name="hints_94">
         <item>Deze balk bewaart het licht dat hij krijgt.</item>
-        <item>Beweeg de lamp over de hele balk en doe hem dan uit.</item>
+        <item>Verlicht hem helemaal. Je ziet het pas in het donker.</item>
     </string-array>
     <string-array name="hints_95">
         <item>Komt er niets uit? Kijk eens aan de andere kant.</item>
-        <item>Haal de dop eraf en knijp dan vanaf de onderkant van de tube tot aan de opening.</item>
+        <item>Een dop kan eraf. En een tube knijp je vanaf de onderkant.</item>
     </string-array>
     <string-array name="hints_96">
         <item>Ook de balk kun je leegschenken.</item>
-        <item>Giet de balk leeg in het grote glas, vul het bij met het kleine en giet het grote terug in de balk.</item>
+        <item>Het kleine glas vult het grote bij. Aan het eind gaat alles terug in de balk.</item>
     </string-array>
     <string-array name="hints_97">
         <item>Een kat verplaats je niet.</item>
-        <item>Beweeg je vinger iets verderop: hij komt erop jagen.</item>
+        <item>Hij moet er zin in krijgen. Waar rent een kat achteraan?</item>
     </string-array>
     <string-array name="hints_98">
         <item>Hij is al ingedrukt.</item>
-        <item>Trek de knop omhoog en druk dan.</item>
+        <item>Hij zit onderin vast. Help hem weer omhoog.</item>
     </string-array>
     <string-array name="hints_99">
         <item>Hij zit vast. Dat ken je van ergens anders.</item>
-        <item>Heb je al geprobeerd weg te gaan en terug te komen?</item>
+        <item>Wat doe je als een app vastloopt?</item>
     </string-array>
     <string-array name="hints_100">
         <item>Je weet alles al.</item>

@@ -2,6 +2,8 @@ import UIKit
 
 /// Someone knocks from inside the phone: knock back three times, on its back or on the table it lies on.
 final class KnockKnock: Level {
+    override var isStepFelt: Bool { false }
+
     /// What the speaker plays, the phone would feel as a knock.
     override func loudness(of sound: Sounds.Name) -> Float { isWon ? 1 : 0 }
 

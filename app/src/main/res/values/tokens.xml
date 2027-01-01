@@ -16,7 +16,7 @@
     <string name="start_over">New levels everywhere, and the old ones so reworked that your progress no longer meant anything. So everyone starts over!\n\nTo make up for it, here is one more token to skip a level.</string>
     <string name="start_over_go">Let\'s go</string>
     <string name="hint_sure">Show a hint?</string>
-    <string name="hint_sure_again">Show another hint?\nThis one is nearly the answer.</string>
+    <string name="hint_sure_again">See another hint?\nThis one says more.</string>
     <string name="hint_yes">Show it</string>
     <string name="code_crownicles">Oh yeah, great game!</string>
 </resources>

@@ -16,7 +16,7 @@
     <string name="start_over">Overal nieuwe levels, en de oude zo veranderd dat je voortgang niets meer betekende. Iedereen begint opnieuw!\n\nOm het goed te maken krijg je een extra munt om een level over te slaan.</string>
     <string name="start_over_go">Aan de slag</string>
     <string name="hint_sure">Een hint bekijken?</string>
-    <string name="hint_sure_again">Nog een hint bekijken?\nDeze is bijna het antwoord.</string>
+    <string name="hint_sure_again">Nog een hint bekijken?\nDeze zegt meer.</string>
     <string name="hint_yes">Hint bekijken</string>
     <string name="code_crownicles">O ja, topspel!</string>
 </resources>

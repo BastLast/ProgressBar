@@ -23,6 +23,15 @@ class Patience(context: Context, id: Int) {
             kept.edit { putBoolean("asked$key", value) }
         }
 
+    /** How many clues of this level were read, over all the visits. */
+    var cluesRead = kept.getInt("clues$key", 0)
+        set(value) {
+            if (value > field) {
+                field = value
+                kept.edit { putInt("clues$key", value) }
+            }
+        }
+
     fun stir() {
         touchedAt = SystemClock.elapsedRealtime()
     }

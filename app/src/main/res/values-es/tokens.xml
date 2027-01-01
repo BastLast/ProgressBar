@@ -16,7 +16,7 @@
     <string name="start_over">Niveles nuevos por todas partes, y los antiguos tan cambiados que tu progreso ya no significaba nada. ¡Todos empezamos de cero!\n\nPara que nos perdones, aquí tienes una ficha más para saltar un nivel.</string>
     <string name="start_over_go">¡Vamos!</string>
     <string name="hint_sure">¿Ver una pista?</string>
-    <string name="hint_sure_again">¿Ver otra pista?\nEsta es casi la respuesta.</string>
+    <string name="hint_sure_again">¿Ver otra pista?\nEsta dice más.</string>
     <string name="hint_yes">Ver la pista</string>
     <string name="code_crownicles">¡Ah, sí, qué juegazo!</string>
 </resources>

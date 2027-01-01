@@ -4,6 +4,8 @@ import UIKit
 /// The phone is a die: show each of its six faces to the sky. A small phone with pips turns as the real one does;
 /// beside it the same die is unfolded, and the face looking up fills there.
 final class SixFaces: Level {
+    override var isStepFelt: Bool { false }
+
     private struct Side {
         let up, across: SIMD3<Double>
         let pips: Int

@@ -125,10 +125,18 @@ class Level: Screen {
         tap(.medium)
     }
 
-    func tap(_ style: UIImpactFeedbackGenerator.FeedbackStyle = .light) { UIImpactFeedbackGenerator(style: style).impactOccurred() }
+    func tap(_ style: UIImpactFeedbackGenerator.FeedbackStyle = .light) {
+        lastTap = time
+        UIImpactFeedbackGenerator(style: style).impactOccurred()
+    }
+
+    private var lastTap = -1.0
+    /// Whether a step of the bar is felt: not where the hand has something else to feel, nor where the phone would feel itself.
+    var isStepFelt: Bool { true }
 
     /// The bar thickens for an instant when it takes a step.
     private func swell() {
+        if isStepFelt && time > 0 && lastTap != time { tap() }
         let swell = CAKeyframeAnimation(keyPath: "transform.scale.y")
         swell.values = [1, 2.2, 1]
         swell.duration = 0.2
@@ -172,7 +180,7 @@ class Level: Screen {
         for one in due where !isWon { one.action() }
         if !isWon { tick(dt) }
         if needsAnObject && time > 15 && helpSign == nil && clues == nil && !isWon { showWayOut() }
-        if time > (inRun ? min(15, patience) : patience) && helpSign == nil && !isWon { offerHelp() }
+        if time > (inRun ? min(15, patience) : max(3, patience - searchedBefore)) && helpSign == nil && !isWon { offerHelp() }
     }
 
     /// The run goes on with its next level, whatever would follow otherwise.
@@ -184,6 +192,7 @@ class Level: Screen {
 
     override func opened() {
         Sounds.shared.level = { [weak self] in self?.loudness(of: $0) ?? 1 }
+        _ = searchedBefore
         game.achievements.open(id)
         // What the drawing shows, for who hears the screen rather than see it
         let scene = text("scene\(id)")
@@ -352,6 +361,8 @@ class Level: Screen {
 
     /// Whether a clue was read since the level opened.
     private var isHinted = false
+    /// How long it was searched the other times: who comes back to a level does not wait for the clues all over again.
+    private lazy var searchedBefore = game.progress.won.contains(id) ? 0 : game.progress.searched(id)
 
     /// Starts the clues afresh, where what there is to do has changed.
     func forgetClues() {
@@ -362,9 +373,9 @@ class Level: Screen {
         rank = 0
     }
 
-    /// The player is teased before each clue; only a yes counts as having read it.
+    /// The player is teased before each clue; only a yes counts as having read it. One read already is shown again at once.
     private func askForClue() {
-        guard isClueHelp else { help(); return }
+        guard isClueHelp, rank >= game.progress.cluesRead(id) else { help(); return }
         endEditing(true)
         ask(text(rank == 0 ? "hint_sure" : "hint_sure_again"), [
             key(text("keep_searching"), "stay") { [unowned self] in self.dismissQuestion() },
@@ -377,36 +388,40 @@ class Level: Screen {
         rank += 1
         isHinted = isHinted || isClueHelp
         if isClueHelp { game.achievements.readHint() }
+        game.progress.read(rank, of: id)
         Sounds.shared.play(.hint)
         clues?.removeFromSuperview()
         helpSign?.isHidden = true
         let box = Clues(), right = barLeft + barWidth, width: CGFloat = 232
-        let clue = Text(text(hint(rank)), Fonts.medium(14), paint.ink)
-        clue.textAlignment = .right
-        clue.fit(width)
-        clue.named("clue")
-        let more = Levels.hints(id) > rank
-        box.sized(width, clue.bounds.height + 48)
-        box.addSubview(clue)
-        clue.at(width - clue.bounds.width / 2, clue.bounds.height / 2)
-        var edge = width
-        if more {
-            let sign = HelpSign(paint)
-            sign.sized(44, 44)
-            sign.onPress = { [unowned self] in self.askForClue() }
-            box.addSubview(sign)
-            sign.at(width - 18, clue.bounds.height + 24)
-            edge -= 48
+        // The ones before stay in sight, paler: each clue follows from the last
+        var y: CGFloat = 0
+        for one in 1...rank {
+            let clue = Text(text(hint(one)), Fonts.medium(14), paint.ink)
+            clue.textAlignment = .right
+            clue.fit(width)
+            clue.named(one == rank ? "clue" : "clue_before")
+            if one < rank { clue.alpha = 0.55 }
+            box.addSubview(clue)
+            clue.at(width - clue.bounds.width / 2, y + clue.bounds.height / 2)
+            y += clue.bounds.height + 4
         }
-        let skip = SkipSign(self, room: edge)
+        if Levels.hints(id) > rank {
+            let more = Link(text("more_help"), paint, size: 14, side: 0, height: 40).named("more")
+            more.onPress = { [unowned self] in self.askForClue() }
+            box.addSubview(more)
+            more.at(width - more.bounds.width / 2, y + 20)
+            y += 40
+        }
+        let skip = SkipSign(self, room: width)
         box.addSubview(skip)
-        skip.at(edge - skip.bounds.width / 2, clue.bounds.height + 24)
+        skip.at(width - skip.bounds.width / 2, y + skip.bounds.height / 2)
+        box.sized(width, y + skip.bounds.height)
         box.layer.zPosition = 80
         add(box, right - width / 2, 10 + box.bounds.height / 2)
         clues = box
         box.alpha = 0
         UIView.animate(withDuration: 0.32, delay: 0, options: .allowUserInteraction) { box.alpha = 1 }
-        UIAccessibility.post(notification: .layoutChanged, argument: clue)
+        UIAccessibility.post(notification: .layoutChanged, argument: box.subviews.first { $0.accessibilityIdentifier == "clue" })
     }
 
     // MARK: Passing over
@@ -524,11 +539,11 @@ private final class SkipSign: UIControl {
         // Nothing to pay with where it is free
         coin.isHidden = level.needsAnObject
         count.at(11, 11)
-        sized(words.bounds.width + 30, 48)
+        sized(words.bounds.width + 30, 44)
         addSubview(coin)
         addSubview(words)
-        coin.at(11, 24)
-        words.at(30 + words.bounds.width / 2, 24)
+        coin.at(11, 22)
+        words.at(30 + words.bounds.width / 2, 22)
         alpha = level.needsAnObject || progress.canSkip(level.id) ? 1 : 0.4
         isAccessibilityElement = true
         accessibilityTraits = .button

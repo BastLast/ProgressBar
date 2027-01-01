@@ -3,6 +3,8 @@ import UIKit
 
 /// What fills the bar is in a piggy bank: turn it upside down, then tap it, for the coins to fall out.
 final class PiggyBank: Level {
+    override var isStepFelt: Bool { false }
+
     /// Its origin is between the feet of the pig, whose slot is 134 above.
     private let holder = UIView(), stuck = UIView(), eye = Shape(), shut = Shape()
     private var size: CGFloat = 1

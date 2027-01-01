@@ -135,7 +135,7 @@ private val ENTRY_OF: Map<Class<out Level>, Entry> = ENTRIES.associateBy { it.le
 /** What the save and the texts know a level by: not the number the player sees. */
 val Class<out Level>.id: Int get() = ENTRY_OF.getValue(this).id
 
-/** The clues of a level, from the vaguest to the plainest; most of the first levels have only one. */
+/** The clues of a level, two each: where to look, then what to think of. */
 fun Class<out Level>.hints(context: Context): List<String> = context.resources.getStringArray(ENTRY_OF.getValue(this).hints).toList()
 
 /** The sensors a level cannot be played without. */
