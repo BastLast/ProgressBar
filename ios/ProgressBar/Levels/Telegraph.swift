@@ -26,7 +26,7 @@ final class Telegraph: UIView {
         addSubview(desk.at(0, button))
         buildPaper()
         buildCup()
-        for index in 0..<2 { telegram(214 + CGFloat(index) * 24, 84 - 6 * CGFloat(index), -7 + CGFloat(index) * 6) }
+        for index in 0..<3 { telegram(210 + CGFloat(index) * 17, 84 - 6 * CGFloat(index), -7 + CGFloat(index) * 6) }
         desk.piece(fill: shade(0.2)) { $0.box(-W, 84, W, H) }
         desk.piece(fill: shade(0.42)) { $0.box(-W, 84, W, 89) }
         buildKey()
@@ -140,7 +140,7 @@ final class Telegraph: UIView {
         if isPrinting, let last = marks.indices.last { marks[last].to = max(marks[last].to, fed) }
         tornFor += dt
         fright = max(0, fright - dt * 2)
-        if sent > 1 { flown += step }
+        if sent > 2 { flown += step }
         for (index, one) in telegrams.enumerated() {
             one.alpha = one.alpha.towards(index < sent ? 1 : 0, 9, dt)
             one.transform = .init(translationX: 0, y: (1 - one.alpha) * 60)

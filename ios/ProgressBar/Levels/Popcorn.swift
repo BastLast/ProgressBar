@@ -46,7 +46,8 @@ final class Popcorn: Level {
     override func up(_ p: CGPoint) { isHeld = false }
 
     override func tick(_ dt: Double) {
-        heat = (heat + (isHeld ? dt * 0.5 : -dt * (isServed ? 3 : 0.35))).clamped(0, 1.4)
+        // It cools down fast: letting go too soon has to be seen, and the pan does not finish by itself
+        heat = (heat + (isHeld ? dt * 0.5 : -dt * (isServed ? 3 : 1.4))).clamped(0, 1.4)
         burn()
         if heat > 0.55 && !isQuiet && !isBurnt {
             pause -= dt

@@ -23,9 +23,9 @@ import kotlin.math.PI
 import kotlin.math.sin
 
 /**
- * A telegraph, whose wire is the bar: send back the short and long vibrations of the phone: three of them, then five. Only the hand
- * can tell them apart, until a clue is asked for: the button then blinks along. They come again after a mistake, or
- * when nothing is answered.
+ * A telegraph, whose wire is the bar: send back the short and long vibrations of the phone: three of them, then four,
+ * then five. Only the hand can tell them apart, until a clue is asked for: the button then blinks along. They come
+ * again after a mistake, or when nothing is answered.
  *
  * While the phone speaks, its paper comes out blank, at an even pace: nothing of the signals may be read there. It
  * only prints what the player sends.
@@ -60,7 +60,7 @@ class SecretSignals : Level(R.layout.one_button) {
     private var tilt = 0f
 
     /** How far up each telegram and the birds are, from 0 to 1. */
-    private val sent = FloatArray(2)
+    private val sent = FloatArray(3)
     private var flown = 0f
     private var fright = 0f
     private val path = Path()
@@ -105,7 +105,7 @@ class SecretSignals : Level(R.layout.one_button) {
 
     /** Never all alike, so that there is something to tell apart. */
     private fun newMessage(): List<Boolean> {
-        val length = if (filled == 0) FIRST_LENGTH else LAST_LENGTH
+        val length = FIRST_LENGTH + filled / STEP
         return generateSequence { List(length) { listOf(true, false).random() } }.first { it.distinct().size == 2 }
     }
 
@@ -333,7 +333,7 @@ class SecretSignals : Level(R.layout.one_button) {
     /** One for each message that was sent back whole. */
     private fun Canvas.telegrams() {
         for (index in sent.indices) if (sent[index] > 0.02f) {
-            val x = 214f + index * 24
+            val x = 210f + index * 17
             withTranslation(x, 84 - 6f * index + (1 - sent[index]) * 60) {
                 withRotation(-7f + index * 6) {
                     drawRoundRect(-2.5f, -58.5f, 86.5f, 2.5f, 7f, 7f, scene.solid(scene.ground))
@@ -355,8 +355,7 @@ class SecretSignals : Level(R.layout.one_button) {
         const val PIVOT = -92f
         const val DOT = 13f
         const val FIRST_LENGTH = 3
-        const val LAST_LENGTH = 5
-        const val STEP = 50
+        const val STEP = 34
         const val SHORT_MS = 90L
         const val LONG_MS = 500L
         const val GAP_MS = 300L

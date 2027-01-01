@@ -56,6 +56,9 @@ extension SolveTests {
         [
             56: {
                 let p = self.at(300, 300)
+                // Let go while it pops, it stops there
+                self.level.down(p); self.wait(3); self.level.up(p); self.wait(6)
+                XCTAssertLessThan(self.level.filled, 90)
                 self.level.down(p); self.wait(12); self.level.up(p); self.wait(3)
                 for _ in 0..<5 { self.tap(p); self.wait(0.3) }
             },
