@@ -150,7 +150,7 @@ final class ObjectTests: Player {
         drag(W * 0.76, H - 76, W / 2 + 150, barY + 34)
         assertWon(85)
     }
-    func testAroundTheScreen() { open(90); drag(W * 0.7, H * 0.9, W * 0.3, H * 0.9); assertWon(90) }
+    func testAroundTheScreen() { open(90); drag(W * 0.3, H * 0.25, W * 0.7, H * 0.25); sleep(4); for side in [-0.2, 0.2, -0.2, 0.2] as [CGFloat] { drag(W * (0.5 - side), H * 0.25, W * (0.5 + side), H * 0.25); sleep(2) }; assertWon(90) }
     func testShoeLace() { open(91); drag(W / 2 + 210, barY + 150, W / 2 + 290, H - 20); assertWon(91) }
     /// One too many first, then all by the bar: dragged, then touched.
     func testPouringGlasses() {
@@ -294,7 +294,7 @@ final class UprightTests: Player {
 
     func testMissingPiece() { open(37); snap("37"); drag(W / 2, below, W / 2 + 10, barY); assertWon(37) }
     func testGoBack() { open(33); snap("33"); for _ in 0..<3 { drag(4, H / 2, W * 0.4, H / 2) }; assertWon(33) }
-    func testAroundTheScreen() { open(90); snap("90"); drag(W * 0.7, H * 0.9, W * 0.3, H * 0.9); assertWon(90) }
+    func testAroundTheScreen() { open(90); snap("90"); for side in [-0.2, 0.2, -0.2, 0.2] as [CGFloat] { drag(W * (0.5 - side), H * 0.25, W * (0.5 + side), H * 0.25); sleep(2) }; assertWon(90) }
 
     /// From the edge of the screen itself, well above the level.
     func testHiddenBar() {
