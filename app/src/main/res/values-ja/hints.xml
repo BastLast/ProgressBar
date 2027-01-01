@@ -187,8 +187,8 @@
         <item>赤ちゃんをあやすように、ゆらしてあげて。</item>
     </string-array>
     <string-array name="hints_47">
-        <item>どのマスも、となりを道連れにします。</item>
-        <item>脈打っているマスをタッチしましょう。</item>
+        <item>どの花も、となりの花を道連れにする。</item>
+        <item>脈打っている花にさわって。</item>
     </string-array>
     <string-array name="hints_48">
         <item>かけらがどこに落ちるか見てみましょう。</item>
@@ -307,8 +307,8 @@
         <item>鍵がかかっているなんて、誰が言いました？</item>
     </string-array>
     <string-array name="hints_77">
-        <item>ボタンがあります。見えないだけ。</item>
-        <item>指を動かしましょう。振動が速いほど、近くにあります。</item>
+        <item>砂の下に何かある。見えないけれど、感じられる。</item>
+        <item>探知機を動かしてみて。脈が速いほど近い。そして、そこにとどまって。</item>
     </string-array>
     <string-array name="hints_78">
         <item>引っかかる。ファスナーはみんなそう。</item>

@@ -34,6 +34,7 @@ class DrawBar : Level() {
     /** The board, and the pen before all the rest, the number too. */
     private val background by lazy { Scene(this, R.string.scene51, behind = true, draw = { paint() }).apply { importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO } }
     private val scene: Scene by lazy { Scene(this, R.string.scene51, step = ::step, draw = { pen.draw(this) }, touch = ::touch) }
+    private val board by lazy { Board(background, end, isBare = isHard) }
     private val pen by lazy { FeltPen(scene) }
     private val halves = listOf(mutableListOf<Mark>(), mutableListOf<Mark>())
 
@@ -176,7 +177,7 @@ class DrawBar : Level() {
     }
 
     private fun Canvas.paint() {
-        board(scene, end, isBare = isHard, wiping = if (wiped < WIPING_SECONDS) wiped / WIPING_SECONDS else 0f)
+        board.draw(this, if (wiped < WIPING_SECONDS) wiped / WIPING_SECONDS else 0f)
         for (side in 0..1) blot(scene, (side * 2 - 1) * end, blots[side], side, 1 - straight)
         halves.forEach { stroke(it) }
         magnets?.draw(this)

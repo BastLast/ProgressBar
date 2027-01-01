@@ -187,8 +187,8 @@
         <item>Ayun-ayunkan, seperti menimang bayi.</item>
     </string-array>
     <string-array name="hints_47">
-        <item>Setiap kotak menyeret tetangganya.</item>
-        <item>Sentuh kotak yang berdenyut.</item>
+        <item>Setiap bunga mengajak tetangganya.</item>
+        <item>Sentuh bunga yang berdenyut.</item>
     </string-array>
     <string-array name="hints_48">
         <item>Perhatikan ke mana remahnya jatuh.</item>
@@ -307,8 +307,8 @@
         <item>Siapa bilang itu terkunci?</item>
     </string-array>
     <string-array name="hints_77">
-        <item>Ada tombol. Kamu tidak bisa melihatnya.</item>
-        <item>Gerakkan jarimu: makin cepat denyutnya, makin dekat.</item>
+        <item>Ada sesuatu di bawah pasir. Tidak terlihat, tapi terasa.</item>
+        <item>Gerakkan detektornya: makin cepat denyutnya, makin dekat. Lalu diam di situ.</item>
     </string-array>
     <string-array name="hints_78">
         <item>Macet. Semuanya memang begitu.</item>

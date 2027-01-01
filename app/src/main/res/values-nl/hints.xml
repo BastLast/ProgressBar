@@ -187,8 +187,8 @@
         <item>Wieg hem, als een baby.</item>
     </string-array>
     <string-array name="hints_47">
-        <item>Elk vakje neemt zijn buren mee.</item>
-        <item>Tik op het vakje dat klopt.</item>
+        <item>Elke bloem neemt haar buren mee.</item>
+        <item>Raak de bloem aan die klopt.</item>
     </string-array>
     <string-array name="hints_48">
         <item>Kijk waar de kruimels vallen.</item>
@@ -307,8 +307,8 @@
         <item>Wie zegt dat het op slot zit?</item>
     </string-array>
     <string-array name="hints_77">
-        <item>Er is een knop. Je ziet hem niet.</item>
-        <item>Beweeg je vinger rond: hoe sneller het klopt, hoe dichterbij.</item>
+        <item>Er ligt iets onder het zand. Je ziet het niet, je voelt het.</item>
+        <item>Beweeg de detector: hoe sneller het klopt, hoe dichterbij het is. Blijf daar dan.</item>
     </string-array>
     <string-array name="hints_78">
         <item>Hij hapert. Dat doen ze allemaal.</item>

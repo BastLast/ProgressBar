@@ -187,8 +187,8 @@
         <item>Wieg ihn wie ein Baby.</item>
     </string-array>
     <string-array name="hints_47">
-        <item>Jedes Feld zieht seine Nachbarn mit.</item>
-        <item>Tippe auf das Feld, das pulsiert.</item>
+        <item>Jede Blume zieht ihre Nachbarn mit.</item>
+        <item>Berühre die Blume, die pulsiert.</item>
     </string-array>
     <string-array name="hints_48">
         <item>Achte darauf, wohin die Krümel fallen.</item>
@@ -307,8 +307,8 @@
         <item>Wer sagt denn, dass es zu ist?</item>
     </string-array>
     <string-array name="hints_77">
-        <item>Da ist ein Knopf. Du siehst ihn nicht.</item>
-        <item>Bewege den Finger: Je schneller es pocht, desto näher ist er.</item>
+        <item>Da liegt etwas im Sand. Man sieht es nicht, man spürt es.</item>
+        <item>Bewege den Detektor umher: Je schneller es pocht, desto näher ist es. Dann bleib dort.</item>
     </string-array>
     <string-array name="hints_78">
         <item>Er klemmt. Wie alle anderen auch.</item>

@@ -2,6 +2,9 @@ import UIKit
 
 /// The bar is not small, it is far away, and it will not come: it gives a little and springs back. The player goes to
 /// it, by pulling the road towards oneself, stroke after stroke, until the bar is as wide as the dashes.
+///
+/// HARDCORE: hedgehogs cross. One waits at the side first; as long as it is on the road, whoever goes on is a danger, and
+/// that is a fall. And the road rolls back sooner.
 final class FarAwayBar: Level {
     /// How far the bar is at first, the unit being the distance from the eye to the dashed outline: what lies twice as
     /// far is seen twice as small.
@@ -12,6 +15,9 @@ final class FarAwayBar: Level {
     private static let sight: CGFloat = 26, trees = 38
 
     private let far = UIView(), grip = Grip(), slot = Shape()
+    private(set) lazy var hedgehog: Hedgehog? = isHard ? Hedgehog(paint) : nil
+    private lazy var waits: CGFloat = hard(5, 1.5)
+    override var fuse: Double { 45 }
     private lazy var marks = Shape(fill: paint.mid)
     private lazy var woods = Shape(fill: paint.mid)
     /// How far the player went along the road, and how fast.
@@ -60,6 +66,7 @@ final class FarAwayBar: Level {
         // A thin blank all around, against the marks of the road
         far.layer.borderColor = paint.track.cgColor
         addSubview(far)
+        if let hedgehog { addSubview(hedgehog) }
         grip.named("far")
         grip.isAccessibilityElement = true
         lay()
@@ -99,9 +106,10 @@ final class FarAwayBar: Level {
         } else {
             // It keeps rolling a little; left alone for long, it slowly rolls back
             alone += dt
-            speed += ((alone > 5 ? -0.4 : 0) - speed) * min(1, dt * 3.5)
+            speed += ((alone > waits ? -0.4 : 0) - speed) * min(1, dt * 3.5)
             way = (way + speed * dt).clamped(0, FarAwayBar.far - 1)
         }
+        if let hedgehog, !isHere, hedgehog.live(dt, way, left: FarAwayBar.far - 1 - way) { fall(); return }
         last = way
         if !grip.isHeld || isHere {
             pull.x -= pull.x * min(1, dt * 14)
@@ -123,6 +131,10 @@ final class FarAwayBar: Level {
         far.layer.cornerRadius = high / 2 + 3
         grip.sized(wide + 56, 60).at(middle.x, middle.y)
         marks.draw(drawMarks)
+        if let hedgehog {
+            let size = 1 / max(0.5, hedgehog.away - way), foot = spot(size, hedgehog.across * (half + 26))
+            hedgehog.at(foot.x, foot.y).transform = .init(scaleX: size * 1.5, y: size * 1.5)
+        }
         woods.draw { path in for tree in 0...FarAwayBar.trees { self.draw(tree, path) } }
     }
 

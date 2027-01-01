@@ -187,8 +187,8 @@
         <item>像哄宝宝那样，轻轻摇一摇。</item>
     </string-array>
     <string-array name="hints_47">
-        <item>每个方块都会带动旁边的。</item>
-        <item>点那个正在跳动的格子。</item>
+        <item>每朵花都会带动旁边的花。</item>
+        <item>碰一下那朵在跳动的花。</item>
     </string-array>
     <string-array name="hints_48">
         <item>看看碎屑掉到哪里去了。</item>
@@ -307,8 +307,8 @@
         <item>谁告诉你它锁着了？</item>
     </string-array>
     <string-array name="hints_77">
-        <item>这里有个按钮，只是你看不见。</item>
-        <item>移动手指：跳得越快，离得越近。</item>
+        <item>沙子下面有东西。看不见，但感觉得到。</item>
+        <item>移动探测器：跳得越快，离得越近。然后停在那里。</item>
     </string-array>
     <string-array name="hints_78">
         <item>卡住了。拉链都这样。</item>

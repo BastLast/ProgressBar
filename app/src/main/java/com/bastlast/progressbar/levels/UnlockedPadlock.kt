@@ -19,14 +19,15 @@ import kotlin.math.abs
 import kotlin.math.sqrt
 
 /**
- * A third padlock, larger still. Its code opens nothing: it was never locked, and its shackle comes when pulled.
+ * A third padlock, larger still, on a gate that stands alone in a meadow. Its code opens nothing: it was never locked, and its shackle comes when pulled.
  * It looks closed, but each digit turned makes the shackle jump, as only a loose one would.
  *
  * HARDCORE: this one is locked. Nothing jumps any more, whoever pulls falls, and the code is the number of the level,
  * which nods once its two digits are there.
  */
 class UnlockedPadlock : Level() {
-    private val scene: Scene by lazy { Scene(this, R.string.scene76, step = ::step, draw = { paint() }, touch = ::touch) }
+    private val scene: Scene by lazy { Scene(this, R.string.scene76, behind = true, step = ::step, draw = { paint() }, touch = ::touch) }
+    private val gate by lazy { Gate(scene, isFenced = isHard) }
     private val digits = IntArray(4)
 
     /** How far each digit still has to roll, from 1 to 0. */
@@ -149,8 +150,11 @@ class UnlockedPadlock : Level() {
     private fun digitX(index: Int) = (index - 1.5f) * SPACING
 
     private fun Canvas.paint() {
+        gate.draw(this, open)
         shackle()
         val top = BODY_Y - BODY / 2
+        // Cut out from the gate
+        drawRoundRect(-WIDTH / 2 - 5, top - 5, WIDTH / 2 + 5, BODY_Y + BODY / 2 + 5, 30f, 30f, scene.solid(scene.ground))
         drawRoundRect(-WIDTH / 2, top, WIDTH / 2, BODY_Y + BODY / 2, 26f, 26f, scene.solid(scene.fill))
         digits.forEachIndexed { index, digit -> digit(RectF(digitX(index) - 31, BODY_Y - 34, digitX(index) + 31, BODY_Y + 34), digit, rolls[index]) }
     }
@@ -164,6 +168,7 @@ class UnlockedPadlock : Level() {
                 arcTo(-LEG, ARCH_Y - LEG - lift, LEG, ARCH_Y + LEG - lift, 180f, 180f, false)
                 lineTo(LEG, SHORT_Y - lift)
             }
+            drawPath(shape, scene.line(scene.ground, 30f).apply { strokeCap = Paint.Cap.BUTT })
             drawPath(shape, scene.line(scene.ink, 20f).apply { strokeCap = Paint.Cap.BUTT })
             scene.line(scene.ink, 1f).strokeCap = Paint.Cap.ROUND
         }

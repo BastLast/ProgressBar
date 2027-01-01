@@ -4,8 +4,15 @@ import UIKit
 /// A castaway too proud to ask for help: the "?" of the game, there from the start, does it for them. Each of its five
 /// presses fires a flare, which bursts into a "?", and brings a ship closer: the bar is the horizon it comes along, and
 /// its way is the bar. Everything else can be touched for a joke, and for nothing.
+///
+/// HARDCORE: the ship looks this way, its lamp lit, then away, in turn. A flare that nobody can see is a fall.
 final class AskForHelp: Level {
     override var isClueHelp: Bool { false }
+    override var fuse: Double { 30 }
+    /// In the HARDCORE mode: how long the ship takes to look around, for how long it looks this way, and its lamp.
+    private static let round = 3.2, looking = 1.6
+    private let lamp = UIView()
+    var isLooking: Bool { !isHard || clock.truncatingRemainder(dividingBy: AskForHelp.round) > AskForHelp.round - AskForHelp.looking }
 
     private static let presses = 5, longAgo = 99.0, flight = 0.5, burst = 1.9, bonk = 0.4, coconut = 1.0, swim = 2.4
     /// Where the feet of the castaway are, and the top of the palm tree from there.
@@ -97,6 +104,16 @@ final class AskForHelp: Level {
             }
         }
         ship.line(-55, -13, 58, -13, paint.fill, 5)
+        if isHard {
+            // What it looks with
+            ship.line(40, -25, 40, -50, scene.shade(0.7), 5)
+            ship.addSubview(lamp)
+            lamp.facet(paint.fill.withAlphaComponent(0.35), (44, -56), (190, -96), (190, -8))
+            ship.disc(42, -56, 8, paint.ground)
+            ship.disc(42, -56, 6, scene.shade(0.7))
+            lamp.disc(42, -56, 9, paint.fill)
+            ship.bringSubviewToFront(lamp)
+        }
         for wave in [-40, 0, 40] as [CGFloat] { ship.group(wave, 8).arc(14, from: 205, over: 130, scene.shade(0.3), 4) }
     }
 
@@ -132,10 +149,11 @@ final class AskForHelp: Level {
 
     override func help() {
         guard asked < AskForHelp.presses else { return }
+        if !isLooking { fall(); return }
         asked += 1
         quiet = 0
         // Both clues are read here, then they stay on screen: beside the "?", which stays in its corner to be pressed again
-        if asked <= 2 {
+        if asked <= 2 && !isHard {
             super.help()
             clues?.center.x -= 66
         }
@@ -194,7 +212,8 @@ final class AskForHelp: Level {
         swum += dt
         fly(dt)
         near = near.towards(CGFloat(seen) / CGFloat(AskForHelp.presses), 4.5, dt)
-        bow = bow.towards(seen > 0 && !isWon ? 1 : -1, 9, dt)
+        bow = bow.towards(isHard ? (isLooking || isWon ? 1 : -1) : seen > 0 && !isWon ? 1 : -1, 9, dt)
+        lamp.isHidden = !isLooking
         if seen == AskForHelp.presses && near > 0.985 {
             person.leap = min(1, person.leap + CGFloat(dt / 0.4))
             if person.leap == 1 && !isWon { filled = 100 }

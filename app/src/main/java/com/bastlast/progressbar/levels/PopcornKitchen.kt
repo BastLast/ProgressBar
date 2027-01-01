@@ -2,11 +2,10 @@ package com.bastlast.progressbar.levels
 
 import android.graphics.Canvas
 import android.graphics.Path
+import android.graphics.RectF
 import androidx.core.graphics.withClip
 import androidx.core.graphics.withRotation
 import androidx.core.graphics.withTranslation
-import kotlin.math.PI
-import kotlin.math.cos
 import kotlin.math.sin
 
 private const val TOP = 192f
@@ -14,17 +13,23 @@ private const val TOP = 192f
 /** Around the pan of [Popcorn]: the bar is the rail its tools hang from; below, the stove, and the knob of its fire. */
 internal class Kitchen(private val scene: Scene) {
     /** All that never moves. */
-    private val still = Stamp(scene, { scene.edges.apply { top = TOP - 86 } }) {
+    private val still = Stamp(scene, { scene.edges.apply { top = TOP - 86 } }, isGround = true) {
         stove(scene)
         tub(scene)
         cob(scene)
     }
 
+    private val knob = Stamp(scene, 15f) { knob(scene, 14f, scene.ink) }
+    private val tools = List(3) { Stamp(scene, { RectF(-26f, 0f, 20f, 86f) }) { tool(scene, it) } }
+
     /** With its knob [turned] from 0, shut, to 1, towards the flame. */
     fun draw(canvas: Canvas, turned: Float) {
         still.lay(canvas)
-        canvas.knob(scene, 0f, 14f, turned, scene.ink)
-        canvas.tools(scene)
+        canvas.withTranslation(0f, TOP + 22) { withRotation(-130 + 130 * turned) { knob.lay(this) } }
+        for ((index, tool) in tools.withIndex()) {
+            val x = when (index) { 0 -> 34 - scene.reach; 1 -> 72 - scene.reach; else -> scene.reach - 40 }
+            canvas.withTranslation(x, 0f) { withRotation(sin(scene.time * 1.5f + index * 1.3f) * 3) { tool.lay(this) } }
+        }
     }
 }
 
@@ -43,7 +48,7 @@ private fun Canvas.stove(scene: Scene) {
         drawRoundRect(-160f, 262f, 160f, edges.bottom + 30, 14f, 14f, scene.solid(scene.shade(0.08f)))
         drawLine(-140f, 248f, 140f, 248f, scene.line(scene.shade(0.45f), 7f))
     }
-    for (x in listOf(-132f, -84f, 84f, 132f)) knob(scene, x, 9f, 0f, scene.shade(0.38f))
+    for (x in listOf(-132f, -84f, 84f, 132f)) withTranslation(x, TOP + 22) { withRotation(-130f) { knob(scene, 9f, scene.shade(0.38f)) } }
     drawCircle(-34f, TOP + 30, 2.5f, scene.solid(scene.shade(0.5f)))
     withTranslation(36f, TOP + 21) { drawPath(FLAME, scene.solid(scene.fill)) }
     // The burner, and what the pan stands on
@@ -51,34 +56,30 @@ private fun Canvas.stove(scene: Scene) {
     for (x in listOf(-128f, 128f)) drawPath(through(x, TOP, x, 161f, x * 0.84f, 161f, isClosed = false), scene.line(scene.shade(0.3f), 6f))
 }
 
-private fun Canvas.knob(scene: Scene, x: Float, radius: Float, turned: Float, colour: Int) = withTranslation(x, TOP + 22) {
+/** Turned to the right. */
+private fun Canvas.knob(scene: Scene, radius: Float, colour: Int) {
     drawCircle(0f, 0f, radius, scene.solid(colour))
-    val angle = (-130 + 130 * turned) * PI.toFloat() / 180
-    drawLine(cos(angle) * radius * 0.2f, sin(angle) * radius * 0.2f, cos(angle) * radius * 0.75f, sin(angle) * radius * 0.75f, scene.line(scene.ground, radius * 0.24f))
+    drawLine(radius * 0.2f, 0f, radius * 0.75f, 0f, scene.line(scene.ground, radius * 0.24f))
 }
 
-/** A ladle, a slice and a glove, which swing a little. */
-private fun Canvas.tools(scene: Scene) {
+/** A ladle, a slice or a glove, hung from the rail. */
+private fun Canvas.tool(scene: Scene, which: Int) {
     val grey = scene.shade(0.45f)
-    for ((index, x) in listOf(34 - scene.reach, 72 - scene.reach, scene.reach - 40).withIndex()) withTranslation(x, 0f) {
-        withRotation(sin(scene.time * 1.5f + index * 1.3f) * 3) {
-            drawLine(0f, 2f, 0f, 16f, scene.line(grey, 3f))
-            when (index) {
-                0 -> {
-                    drawLine(0f, 20f, 0f, 62f, scene.line(grey, 5f))
-                    drawPath(LADLE, scene.solid(grey))
-                }
-                1 -> {
-                    drawLine(0f, 20f, 0f, 52f, scene.line(grey, 5f))
-                    drawRoundRect(-11f, 52f, 11f, 82f, 4f, 4f, scene.solid(grey))
-                    for (slot in -1..1) drawLine(slot * 6f, 59f, slot * 6f, 74f, scene.line(scene.ground, 2.5f))
-                }
-                else -> {
-                    drawPath(GLOVE, scene.solid(scene.fill))
-                    drawPath(GLOVE, scene.line(scene.fill, 4f))
-                    drawLine(-13f, 28f, 13f, 28f, scene.line(scene.ground, 3f))
-                }
-            }
+    drawLine(0f, 2f, 0f, 16f, scene.line(grey, 3f))
+    when (which) {
+        0 -> {
+            drawLine(0f, 20f, 0f, 62f, scene.line(grey, 5f))
+            drawPath(LADLE, scene.solid(grey))
+        }
+        1 -> {
+            drawLine(0f, 20f, 0f, 52f, scene.line(grey, 5f))
+            drawRoundRect(-11f, 52f, 11f, 82f, 4f, 4f, scene.solid(grey))
+            for (slot in -1..1) drawLine(slot * 6f, 59f, slot * 6f, 74f, scene.line(scene.ground, 2.5f))
+        }
+        else -> {
+            drawPath(GLOVE, scene.solid(scene.fill))
+            drawPath(GLOVE, scene.line(scene.fill, 4f))
+            drawLine(-13f, 28f, 13f, 28f, scene.line(scene.ground, 3f))
         }
     }
 }

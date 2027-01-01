@@ -1,7 +1,7 @@
 import CoreText
 import UIKit
 
-/// The third padlock with a code has none: it was never locked, and its shackle comes when pulled. It looks closed,
+/// The third padlock with a code has none, on a gate that stands alone in a meadow: it was never locked, and its shackle comes when pulled. It looks closed,
 /// but each digit turned makes the shackle jump, as only a loose one would.
 ///
 /// HARDCORE: this one is locked. Nothing jumps any more, whoever pulls falls, and the code is the number of the level,
@@ -9,7 +9,8 @@ import UIKit
 final class UnlockedPadlock: Level {
     /// From the middle of the shackle to each of its legs.
     private static let leg: CGFloat = 58
-    private let shackle = Shape(), grip = Grip(), lock = UIView()
+    private lazy var gate = Gate(Scenery(self), paint, barAt: bar.center.y - barY, isFenced: isHard)
+    private let shackle = Shape(), halo = Shape(), grip = Grip(), lock = UIView()
     private var values = [0, 0, 0, 0]
     /// How far the finger holds the shackle up, from 0 to 1, and where it took it.
     private var pulled: CGFloat = 0, from: CGFloat = 0
@@ -31,6 +32,7 @@ final class UnlockedPadlock: Level {
         bar.center.y = (H * 0.26).rounded()
         number.font = Fonts.heavy(64)
         number.fit().at(W / 2, bar.center.y / 2 + 4)
+        gate.live(0, open: 0)
         let leg = UnlockedPadlock.leg, middle = bar.center.y + 186 + (H - 400) * 0.35, top = middle - 49
         shackle.shape.fillColor = nil
         shackle.shape.strokeColor = paint.ink.cgColor
@@ -43,7 +45,19 @@ final class UnlockedPadlock: Level {
             path.addArc(withCenter: CGPoint(x: leg, y: -39), radius: leg, startAngle: .pi, endAngle: 0, clockwise: true)
             path.addLine(to: CGPoint(x: leg * 2, y: 6))
         }
+        // Cut out from the gate
+        halo.shape.fillColor = nil
+        halo.shape.strokeColor = paint.ground.cgColor
+        halo.shape.lineWidth = 30
+        halo.shape.lineCap = .butt
+        halo.shape.path = shackle.shape.path
+        add(halo, W / 2 - leg, top)
         add(shackle, W / 2 - leg, top)
+        let edge = UIView().sized(340, 108)
+        edge.backgroundColor = paint.ground
+        edge.layer.cornerRadius = 30
+        edge.isUserInteractionEnabled = false
+        add(edge, W / 2, middle)
         add(lock.sized(330, 98), W / 2, middle)
         lock.backgroundColor = paint.fill
         lock.layer.cornerRadius = 26
@@ -158,5 +172,7 @@ final class UnlockedPadlock: Level {
         }
         // It leans as it goes up, then swings open
         shackle.transform = CGAffineTransform(translationX: 0, y: -lift).rotated(by: -lift * 0.0052 - open * 0.66)
+        halo.transform = shackle.transform
+        gate.live(CGFloat(time), open: open)
     }
 }

@@ -320,16 +320,16 @@ final class Game: UIViewController {
     }
 
     /// The button of a level that is on the icon of the game was pressed: perhaps before the game was even there.
-    func pressedOnIcon() {
+    func pressedOnIcon(_ worth: Int = 100) {
         // Once won, it still wins the level played again, but takes nobody there from another screen
         let isClimbing = hard.left == 83
         guard screen == nil || screen is AppShortcut || !progress.won.contains(83) || run.isPlaying(83) || isClimbing else { AppShortcut.leaveIcon(); return }
-        if screen == nil { isIconPressed = true; return }
+        if screen == nil { iconPressed = worth; return }
         if !(screen is AppShortcut) { play(83, mode: isClimbing ? .climb : .base) }
-        (screen as? AppShortcut)?.isPressed = true
+        (screen as? AppShortcut)?.pressed = worth
     }
 
-    private var isIconPressed = false
+    private var iconPressed: Int?
 
     /// Kept while the game is open: who plays a level again finds the list where it was.
     var listLeft: LevelChoice.Place?
@@ -338,7 +338,7 @@ final class Game: UIViewController {
         #if DEBUG
         if Debug.start(self) { return }
         #endif
-        if isIconPressed { play(83, mode: hard.left == 83 ? .climb : .base); pressedOnIcon(); return }
+        if let iconPressed { play(83, mode: hard.left == 83 ? .climb : .base); pressedOnIcon(iconPressed); return }
         show(Splash(self))
     }
 

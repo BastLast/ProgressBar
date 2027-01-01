@@ -132,6 +132,13 @@ final class Popcorn: Level {
     }
 
     private func seed() -> UIView {
+        let seed = Stamped(seedPicture)
+        seeds.addSubview(seed)
+        return seed
+    }
+
+    /// Drawn once for all of them.
+    private lazy var seedPicture = Stamped.picture(14) { [paint] seed in
         func outline(_ path: UIBezierPath) {
             path.move(to: CGPoint(x: 0, y: -10))
             path.addCurve(to: CGPoint(x: 7, y: 5), controlPoint1: CGPoint(x: 5, y: -7), controlPoint2: CGPoint(x: 9, y: 0))
@@ -139,7 +146,6 @@ final class Popcorn: Level {
             path.addCurve(to: CGPoint(x: 0, y: -10), controlPoint1: CGPoint(x: -9, y: 0), controlPoint2: CGPoint(x: -5, y: -7))
             path.close()
         }
-        let seed = seeds.group()
         seed.piece(stroke: paint.ground, width: 4, outline)
         seed.piece(fill: paint.corn, outline)
         seed.piece(fill: paint.ink) { path in
@@ -149,7 +155,6 @@ final class Popcorn: Level {
             path.addQuadCurve(to: CGPoint(x: 0, y: -10), controlPoint: CGPoint(x: -3, y: -8))
             path.close()
         }
-        return seed
     }
 
     override func down(_ p: CGPoint) { if burnt == nil && served == nil { isHeld = true } }
@@ -190,7 +195,7 @@ final class Popcorn: Level {
     /// First one, then all of them, then one here and there.
     private func burst() {
         pause = 0.42 - 0.36 * sin(.pi * min(1, Double(popped) / Double(Popcorn.grains) * 1.05))
-        let puff = Puff(paint, brown: stage.shade(0.45), black: stage.shade(0.3))
+        let puff = Puff(puffPictures)
         heap.addSubview(puff)
         corns[ripe].puff = puff
         corns[ripe].rest = heapPlaces[popped]
@@ -202,6 +207,8 @@ final class Popcorn: Level {
         tap(.light)
         ripe = corns.indices.filter { corns[$0].puff == nil }.randomElement() ?? ripe
     }
+
+    private lazy var puffPictures = [(paint.ink, paint.corn), (stage.shade(0.45), paint.corn), (stage.shade(0.3), paint.ground)].map { [paint] colour, skin in Puff.picture(paint, colour, skin) }
 
     /// The fire goes out at the right moment: the lid flies off, and all of it leaps out of the pan.
     private func serve() {
@@ -334,8 +341,7 @@ final class Popcorn: Level {
 
 /// A grain once it has popped: white lobes around its skin. Too long on the fire, it goes brown from below.
 private final class Puff: UIView {
-    private let spun = UIView(), body: Shape, front: Shape, details = UIView(), skin: Shape
-    private let brown: UIColor, black: UIColor, paint: Paint
+    private let back: Stamped, front: Stamped, pictures: [UIImage]
     private var isBurnt = false
 
     static func outline(_ path: UIBezierPath) {
@@ -346,28 +352,29 @@ private final class Puff: UIView {
         }
     }
 
-    init(_ paint: Paint, brown: UIColor, black: UIColor) {
-        (self.paint, self.brown, self.black) = (paint, brown, black)
-        body = Shape(fill: paint.ink)
-        front = Shape(fill: paint.ink)
-        skin = Shape(stroke: paint.corn, width: 3)
+    /// Drawn once for all of them.
+    static func picture(_ paint: Paint, _ colour: UIColor, _ skin: UIColor) -> UIImage {
+        Stamped.picture(26) { puff in
+            puff.piece(fill: paint.ground, stroke: paint.ground, width: 5, outline)
+            puff.piece(fill: colour, outline)
+            puff.piece(stroke: paint.ground.withAlphaComponent(0.75), width: 2) { path in
+                path.arc(0, -4, 9, 310, 95)
+                path.arc(6, 7, 7, 150, 110)
+                path.arc(-8, 2, 6, 60, 100)
+            }
+            puff.piece(stroke: skin, width: 3) { $0.arc(0, 2, 5, 30, 90) }
+        }
+    }
+
+    /// White, brown and black.
+    init(_ pictures: [UIImage]) {
+        self.pictures = pictures
+        (back, front) = (Stamped(pictures[0]), Stamped(pictures[0]))
         super.init(frame: .zero)
         isUserInteractionEnabled = false
-        spun.piece(fill: paint.ground, stroke: paint.ground, width: 5, Puff.outline)
-        body.draw(Puff.outline)
-        front.draw(Puff.outline)
         front.isHidden = true
-        spun.addSubview(body)
-        details.piece(stroke: paint.ground.withAlphaComponent(0.75), width: 2) { path in
-            for (x, y, radius, from, over) in [(0, -4, 9, 310, 95), (6, 7, 7, 150, 110), (-8, 2, 6, 60, 100)] as [(CGFloat, CGFloat, CGFloat, CGFloat, CGFloat)] {
-                let start = from * .pi / 180
-                path.move(to: CGPoint(x: x + cos(start) * radius, y: y + sin(start) * radius))
-                path.addArc(withCenter: CGPoint(x: x, y: y), radius: radius, startAngle: start, endAngle: start + over * .pi / 180, clockwise: true)
-            }
-        }
-        skin.draw { $0.addArc(withCenter: CGPoint(x: 0, y: 2), radius: 5, startAngle: .pi / 6, endAngle: .pi * 2 / 3, clockwise: true) }
-        details.addSubview(skin)
-        for view in [spun, front, details] { addSubview(view) }
+        addSubview(back)
+        addSubview(front)
     }
 
     required init?(coder: NSCoder) { nil }
@@ -375,10 +382,9 @@ private final class Puff: UIView {
     func lay(turned: CGFloat, size: CGFloat, brown share: CGFloat) {
         transform = .init(scaleX: size, y: size)
         let turn = CGAffineTransform(rotationAngle: turned)
-        spun.transform = turn
-        details.transform = turn
+        back.transform = turn
         guard !isBurnt else { return }
-        body.shape.fillColor = (share > 0 ? brown : paint.ink).cgColor
+        back.show(pictures[share > 0 ? 1 : 0])
         front.isHidden = share == 0 || share == 1
         front.transform = turn.concatenating(.init(scaleX: 1 - 0.35 * share, y: 1 - 0.35 * share)).concatenating(.init(translationX: 0, y: -7 * share))
     }
@@ -386,7 +392,6 @@ private final class Puff: UIView {
     func burn() {
         isBurnt = true
         front.isHidden = true
-        body.shape.fillColor = black.cgColor
-        skin.shape.strokeColor = paint.ground.cgColor
+        back.show(pictures[2])
     }
 }

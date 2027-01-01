@@ -1,64 +1,54 @@
 import UIKit
 
-/// A million, eight by eight, takes for ever: laid on its side, the 8 is infinity.
+/// An 8 that cannot sleep counts sheep, eight by eight: a million takes for ever. Laid on its side, it is asleep, and it
+/// is infinity: then a single press will do.
+///
+/// HARDCORE: it sleeps badly, and is soon up again. It has to be laid down three times, for a thousand, a million, then
+/// all of them.
 final class InfinityEight: Level {
-    private static let million = 1_000_000.0
-    private lazy var button = Key("+8", paint)
-    private let eight = Shape(), grip = Grip()
-    private var count = 0.0, race: Double?, before = 0.0
-    private var score: Text!
+    private static let million = 1_000_000.0, nap = 1.2
+    private lazy var stage = Scenery(self)
+    private lazy var bedroom = Bedroom(stage, paint)
+    private lazy var button = Key("", paint)
+    private let grip = Grip()
+    private var count = 0.0, race: Double?, before = 0.0, goal = InfinityEight.million, nextSheep = 0.0
+    private lazy var score = Text("", Fonts.heavy(23), paint.ink)
     /// In degrees, clockwise: where the finger turned it, and where it settles.
-    private var angle = 0.0, goal = 0.0, from = (angle: 0.0, finger: 0.0, point: CGPoint.zero), isTurning = false
+    private var angle = 0.0, rest = 0.0, from = (angle: 0.0, finger: 0.0, point: CGPoint.zero), isTurning = false
+    /// In the HARDCORE mode: how many times it slept enough, and for how long it has been lying.
+    private var naps = 0, asleep = 0.0
+    override var fuse: Double { 25 }
     private let numbers = NumberFormatter()
-    private var isLying: Bool { abs(goal.truncatingRemainder(dividingBy: 180)) == 90 }
+    private var isLying: Bool { abs(rest.truncatingRemainder(dividingBy: 180)) == 90 }
 
     override func build() {
         numbers.numberStyle = .decimal
         numbers.maximumFractionDigits = 0
         numbers.locale = Locale(identifier: Bundle.main.preferredLocalizations.first ?? "en")
-        let y = below + 14
-        score = words("", 20, W / 2, barY + 33)
-        button.named("key").sized(230, 112)
-        button.layer.cornerRadius = 28
-        // Drawn, not written: two equal loops make as good an infinity as an 8
-        button.label.isHidden = true
+        // It is drawn with the rest of the room
+        button.named("key").sized(88, 76)
+        button.backgroundColor = .clear
+        button.accessibilityLabel = "+8"
         button.onPress = { [unowned self] in self.press() }
-        let plus = Shape(stroke: paint.onFill, width: 13)
-        plus.draw { path in
-            path.move(to: CGPoint(x: -19, y: 0))
-            path.addLine(to: CGPoint(x: 19, y: 0))
-            path.move(to: CGPoint(x: 0, y: -19))
-            path.addLine(to: CGPoint(x: 0, y: 19))
-        }
-        button.addSubview(plus)
-        plus.at(62, 56)
-        eight.shape.strokeColor = paint.onFill.cgColor
-        eight.shape.fillColor = nil
-        eight.shape.lineWidth = 13
-        eight.draw { path in
-            path.move(to: .zero)
-            for side in [-1, 1] as [CGFloat] {
-                path.addCurve(to: CGPoint(x: 0, y: 34 * side), controlPoint1: CGPoint(x: 26 * -side, y: 11 * side), controlPoint2: CGPoint(x: 26 * -side, y: 34 * side))
-                path.addCurve(to: .zero, controlPoint1: CGPoint(x: 26 * side, y: 34 * side), controlPoint2: CGPoint(x: 26 * side, y: 11 * side))
-            }
-        }
-        button.addSubview(eight)
-        eight.at(151, 56)
-        add(button, W / 2, y)
-        grip.sized(104, 108).named("eight")
-        add(grip, W / 2 + 36, y)
+        add(button, W / 2 - 60, barY + Bedroom.middle - 4)
+        grip.sized(104, 112).named("eight")
+        add(grip, W / 2 + Bedroom.eightX, barY + Bedroom.middle)
         grip.onStart = { [unowned self] finger in
             self.isTurning = false
             self.from = (self.angle, self.direction(finger), finger)
-            self.button.isHighlighted = true
             Sounds.shared.touched()
         }
         grip.onMove = { [unowned self] _, finger in self.turn(finger) }
-        grip.onEnd = { [unowned self] _, _, _ in
-            self.button.isHighlighted = false
-            if self.isTurning { self.settle() } else { self.press() }
-        }
+        grip.onEnd = { [unowned self] _, _, _ in if self.isTurning { self.settle() } else { self.press() } }
+        stage.addSubview(score)
         show()
+        bedroom.live(0, 0, angle: 0, isAsleep: false, isHeld: false, isWaking: false)
+    }
+
+    /// Anywhere on the bed, once it lies there.
+    override func down(_ p: CGPoint) {
+        let p = stage.toStage(p)
+        if isLying && Bedroom.bed.contains(p) { press() }
     }
 
     private func direction(_ p: CGPoint) -> Double { Double(atan2(p.y - grip.center.y, p.x - grip.center.x)) * 180 / .pi }
@@ -68,7 +58,6 @@ final class InfinityEight: Level {
         if !isTurning {
             guard finger.distance(to: from.point) > 8 else { return }
             isTurning = true
-            button.isHighlighted = false
         }
         // Taken by its middle, it has no direction to follow: it rolls
         if from.point.distance(to: grip.center) < 16 {
@@ -83,41 +72,73 @@ final class InfinityEight: Level {
     private func settle() {
         isTurning = false
         let lying = 90 + 180 * ((angle - 90) / 180).rounded()
-        goal = abs(angle - lying) < 50 ? lying : 180 * (angle / 180).rounded()
+        rest = abs(angle - lying) < 50 ? lying : 180 * (angle / 180).rounded()
+        asleep = 0
         button.accessibilityLabel = isLying ? "+∞" : "+8"
         if isLying { tap(.medium); Sounds.shared.play(.click) }
     }
 
     private func press() {
         guard race == nil else { return }
+        bedroom.press()
         if isLying {
             race = 0
             before = count
+            goal = isHard && naps == 0 ? 1_000 : InfinityEight.million
             tap(.medium)
         } else {
             count += 8
-            score.beat(1.08, 0.14)
+            bedroom.leap()
             show()
-            filled = count / InfinityEight.million * 100
         }
     }
 
+    /// In the HARDCORE mode, each nap is a third of the bar: a few sheep are worth nothing there.
     private func show() {
         let all = [count, InfinityEight.million].map { numbers.string(from: NSNumber(value: $0)) ?? "" }
-        score.set(all.joined(separator: " / "))
-        score.fit()
+        score.set(naps == 2 && race == 1 ? "∞" : all.joined(separator: " / "))
+        score.fit().at(104 - stage.reach, 54)
+        filled = isHard ? (Double(naps) + (race ?? 0)) / 3 * 100 : count / InfinityEight.million * 100
     }
 
     override func tick(_ dt: Double) {
-        if !isTurning { angle += (goal - angle) * min(1, dt * 14) }
-        let isAtRest = !grip.isHeld && !isLying && race == nil
-        let rock = isAtRest ? sin(time * 2.2) * max(0, sin(time * 0.8)) * 16 : 0
-        eight.transform = .init(rotationAngle: CGFloat((angle + rock) * .pi / 180))
-        guard let race else { return }
-        let now = min(1, race + dt / 0.9)
-        self.race = now
-        count = before + (InfinityEight.million - before) * now * now
-        show()
-        filled = count / InfinityEight.million * 100
+        if !isTurning { angle += (rest - angle) * min(1, dt * 14) }
+        if let race {
+            let now = min(1, race + dt / 0.9)
+            self.race = now
+            count = before + (goal - before) * now * now
+            nextSheep -= dt
+            if nextSheep <= 0 {
+                nextSheep = 0.06
+                bedroom.leap()
+            }
+            show()
+            if now == 1 && isHard && naps < 2 {
+                naps += 1
+                self.race = nil
+                wake()
+            }
+        } else if isHard && isLying && !isTurning {
+            asleep += dt
+            if asleep > InfinityEight.nap { wake() }
+        }
+        lay(dt)
+    }
+
+    private func wake() {
+        rest = 180 * (rest / 180).rounded()
+        asleep = 0
+        button.accessibilityLabel = "+8"
+        Sounds.shared.play(.knock, share: 0.4)
+    }
+
+    /// The flock goes on while the bar is won.
+    override func advance(_ dt: Double) {
+        super.advance(dt)
+        if isWon { lay(dt) }
+    }
+
+    private func lay(_ dt: Double) {
+        bedroom.live(CGFloat(dt), CGFloat(time), angle: CGFloat(angle), isAsleep: isLying && !isTurning, isHeld: grip.isHeld, isWaking: isHard && race == nil && asleep > InfinityEight.nap * 0.6)
     }
 }

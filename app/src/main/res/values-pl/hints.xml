@@ -187,8 +187,8 @@
         <item>Ukołysz go, jak niemowlę.</item>
     </string-array>
     <string-array name="hints_47">
-        <item>Każde pole pociąga za sobą sąsiadów.</item>
-        <item>Dotknij pola, które pulsuje.</item>
+        <item>Każdy kwiat pociąga za sobą sąsiadów.</item>
+        <item>Dotknij kwiatu, który pulsuje.</item>
     </string-array>
     <string-array name="hints_48">
         <item>Zobacz, gdzie spadają okruchy.</item>
@@ -307,8 +307,8 @@
         <item>A kto powiedział, że jest zamknięta?</item>
     </string-array>
     <string-array name="hints_77">
-        <item>Jest tu przycisk. Nie widać go.</item>
-        <item>Wódź palcem: im szybciej bije, tym jest bliżej.</item>
+        <item>Coś leży pod piaskiem. Nie widać tego, ale to czuć.</item>
+        <item>Przesuwaj wykrywacz: im szybciej bije, tym bliżej. Potem tam zostań.</item>
     </string-array>
     <string-array name="hints_78">
         <item>Zacina się. Jak każdy.</item>
