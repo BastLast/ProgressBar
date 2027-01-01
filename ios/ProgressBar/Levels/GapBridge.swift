@@ -19,8 +19,8 @@ final class GapBridge: Chalk {
     var splash: CGFloat = 0
     private var hop: CGFloat = 0
 
-    /// Where the front of the van is, and what is full behind it.
-    private var stop: CGFloat { gap - half - 36 }
+    /// Where the front of the van is, never in front of the number while it waits, and what is full behind it.
+    private var stop: CGFloat { min(gap - half - 36, -76) }
     private var front: CGFloat { stop + (right + 110 - stop) * gone }
 
     /// The horn: a van that is asked nothing waits with patience, then less.

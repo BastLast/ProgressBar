@@ -2,6 +2,7 @@ package com.bastlast.progressbar.levels
 
 import kotlin.math.abs
 import kotlin.math.max
+import kotlin.math.min
 import kotlin.math.sin
 
 /**
@@ -25,8 +26,8 @@ internal class GapBridge(scene: Scene) : Chalk(scene) {
     var splash = 0f
     private var hop = 0f
 
-    /** Where the front of the van is, and what is full behind it. */
-    private val stop: Float get() = gap - half - 36f
+    /** Where the front of the van is, never in front of the number while it waits, and what is full behind it. */
+    private val stop: Float get() = min(gap - half - 36f, -76f)
     private val front: Float get() = stop + (right + 110f - stop) * gone
 
     /** The horn: a van that is asked nothing waits with patience, then less. */

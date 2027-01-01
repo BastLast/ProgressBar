@@ -120,17 +120,23 @@ internal class DrumStand(scene: Scene) : Chalk(scene) {
         mallet(x + 46f, axis - 44f, hit, 1f)
     }
 
+    /** Small and bright beside the drum, and seen from its side. */
     private fun cymbal(x: Float, hit: Float) {
         limb(start(x, axis) { to(x, axis + 78f) }, shade(0.4f), 7f, 0f)
         limb(start(x - 26f, axis + 82f) { to(x, axis + 62f); to(x + 26f, axis + 82f) }, shade(0.4f), 7f, 0f)
-        at(x, axis, sin(hit * 30f) * hit * 9f, 1f, 1f - abs(sin(hit * 24f)) * hit * 0.16f) {
-            circle(0f, 0f, 54f, fill)
-            ring(0f, 0f, 46f, faded(onFill, 0.25f), 2.4f)
-            ring(0f, 0f, 38f, faded(onFill, 0.25f), 2.4f)
-            ring(0f, 0f, 30f, faded(onFill, 0.25f), 2.4f)
-            marks(0f, 0f, 1)
+        at(x, axis, -13f + sin(hit * 30f) * hit * 15f) {
+            oval(0f, 5f, 53f, 19f, shade(0.55f))
+            oval(0f, 0f, 53f, 19f, ink)
+            trace(disc(0f, 0f, 42f, 13.5f), shade(0.7f), 2.2f)
+            oval(0f, -11f, 15f, 9f, ink)
+            line(-9f, 4f, 9f, 4f, ground, 7f)
         }
-        mallet(x + 46f, axis - 44f, hit, 1f)
+        if (hit > 0.3f) {
+            for (ray in 0 until 5) {
+                at(x, axis - 12f, f(ray - 2) * 32f) { line(0f, -34f - (1f - hit) * 20f, 0f, -44f - (1f - hit) * 20f, ink, 4f) }
+            }
+        }
+        mallet(x + 42f, axis - 30f, hit, 1f)
     }
 
     /** Three strokes, for the hard version: a small drum with its snares. */
