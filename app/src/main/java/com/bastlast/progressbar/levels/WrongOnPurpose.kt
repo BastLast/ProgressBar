@@ -25,6 +25,10 @@ class WrongOnPurpose : Level(R.layout.two_buttons) {
     private var minusBefore = 1
     private var restsUntil = 0L
 
+    /** Milliseconds, which wait for a phone that lags, as the fuse does. */
+    private var clock = 0L
+    private var tickedAt = 0L
+
     @VisibleForTesting
     internal val right get() = keys[minus]
     override val fuse = 25
@@ -36,29 +40,31 @@ class WrongOnPurpose : Level(R.layout.two_buttons) {
         keys.forEach { it.textSize = 34f }
         write()
         if (isHard) every(FRAME_MS) {
-            if (SystemClock.uptimeMillis() - dealtAt > DEALS_MS) deal()
-            keys.forEach { it.alpha = if (SystemClock.uptimeMillis() < restsUntil) 0.35f else 1f }
+            val now = SystemClock.uptimeMillis()
+            clock += (now - tickedAt).coerceAtMost(LONGEST_MS)
+            tickedAt = now
+            if (clock - dealtAt > DEALS_MS) deal()
+            keys.forEach { it.alpha = if (clock < restsUntil) 0.35f else 1f }
         }
     }
 
     override fun press(view: View) {
-        val now = SystemClock.uptimeMillis()
-        if (isHard && now < restsUntil) return
+        if (isHard && clock < restsUntil) return
         val index = keys.indexOf(view)
         // Under the finger as it came down, the sign may have only just changed
-        if (index == minus || isHard && index == minusBefore && now - dealtAt < LATE_MS) {
+        if (index == minus || isHard && index == minusBefore && clock - dealtAt < LATE_MS) {
             shake()
             filled += GAIN
         } else {
             filled -= LOSS
             fall()
         }
-        restsUntil = now + REST_MS
+        restsUntil = clock + REST_MS
         deal()
     }
 
     private fun deal() {
-        dealtAt = SystemClock.uptimeMillis()
+        dealtAt = clock
         minusBefore = minus
         val next = if (alike == 2) 1 - minus else Random.nextInt(2)
         alike = if (next == minus) alike + 1 else 1
@@ -74,6 +80,7 @@ class WrongOnPurpose : Level(R.layout.two_buttons) {
         const val DEALS_MS = 1_100L
         const val LATE_MS = 250L
         const val REST_MS = 350L
+        const val LONGEST_MS = 50L
         const val MINUS = "\u2212"
     }
 }

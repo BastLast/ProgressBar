@@ -79,10 +79,10 @@ class HardLot6Test : HardPlayer() {
                 tapHard(on(0f, 60f))
                 rest(40)
                 tapHard(on(0f, 60f))
-                rest(400)
+                live(450)
             }
         },
-        97 to { wriggle(20_000) },
+        97 to { wriggle(90_000) },
         73 to {
             while (!isOver) {
                 waitFor { (this as WrongOnPurpose).right.alpha == 1f }
