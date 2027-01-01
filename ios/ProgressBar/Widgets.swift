@@ -164,6 +164,7 @@ final class Bar: UIView {
     }
 
     func dye(_ color: UIColor) { inner.backgroundColor = color }
+    var colour: UIColor? { inner.backgroundColor }
 
     /// From 0 to 100. Small steps are drawn at once, as they are already a movement.
     func set(_ new: Double, animated: Bool = true) {
@@ -228,7 +229,7 @@ final class Key: UIControl {
     private var isLate: Bool {
         var view = superview
         while let one = view, !(one is Level) { view = one.superview }
-        return (view as? Level)?.isWon ?? false
+        return (view as? Level)?.isEnded ?? false
     }
 
     override func sendAction(_ action: Selector, to target: Any?, for event: UIEvent?) {

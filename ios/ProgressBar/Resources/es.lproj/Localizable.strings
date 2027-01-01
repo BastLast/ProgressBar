@@ -1,6 +1,7 @@
 /* Written by ios/scripts/strings.py: do not edit */
 "achievements" = "Logros ›";
 "back" = "Volver";
+"challenges" = "Desafíos";
 "code" = "¿Un código?";
 "code_crownicles" = "¡Ah, sí, qué juegazo!";
 "code_good" = "¡Una ficha más!";
@@ -15,6 +16,18 @@
 "game_center_silent" = "No se ha podido conectar con Game Center";
 "game_center_yes" = "Sí";
 "go_to_level" = "Nivel %1$d ›";
+"hard_falls" = "Caídas";
+"hard_falls_count" = "Caídas: %1$d";
+"hard_new_record" = "¡Nuevo récord!";
+"hard_none" = "Ileso";
+"hard_practice" = "Practicar";
+"hard_record" = "Récord de caídas: %1$d · %2$@";
+"hard_restart_sure" = "¿Volver al primer nivel? Esta subida se olvidará.";
+"hard_rules" = "Los mismos niveles, pero peor. Un fallo y el nivel vuelve a empezar. Gana quien menos caiga.";
+"hard_share" = "Compartir";
+"hard_short" = "Todos los niveles, pero peor";
+"hard_skip" = "¿Saltar este nivel?\nCaídas que suma: %1$d.";
+"hardcore" = "HARDCORE";
 "help" = "Una pista";
 "hint_100_1" = "Ya lo sabes todo.";
 "hint_100_2" = "Repite el gesto de entonces.";
@@ -332,6 +345,7 @@
 "slider" = "Un control deslizante";
 "sound" = "Sonido";
 "speedrun" = "Speedrun";
+"speedrun_short" = "Todos los niveles, contrarreloj";
 "stuck" = "Eh, ¿te has atascado?";
 "swipe" = "Una bola en su carril";
 "the_end" = "¡Bravo, todas las barras están llenas!\nGracias por jugar. Llegarán más niveles.";

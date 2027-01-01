@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="challenges">Défis</string>
+    <string name="speedrun_short">Tous les niveaux, contre la montre</string>
+    <string name="hard_short">Tous les niveaux, en pire</string>
+    <string name="hard_rules">Les mêmes niveaux, en pire. Une faute et le niveau recommence. Le moins de chutes gagne.</string>
+    <string name="hard_record">Record de chutes : %1$d · %2$s</string>
+    <string name="hard_new_record">Nouveau record !</string>
+    <string name="hard_falls">Chutes</string>
+    <string name="hard_falls_count">Chutes : %1$d</string>
+    <string name="hard_none">Indemne</string>
+    <string name="hard_skip">Passer ce niveau ?\nChutes comptées : %1$d.</string>
+    <string name="hard_restart_sure">Recommencer au premier niveau ? Cette ascension sera oubliée.</string>
+    <string name="hard_practice">S’entraîner</string>
+    <string name="hard_share">Partager</string>
+</resources>

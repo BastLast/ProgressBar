@@ -83,13 +83,13 @@ final class BehindTheWall: Level {
 
     private func press() {
         guard state == .running else { return }
-        if abs(reached - 100) <= tolerance { fall(); return }
+        if abs(reached - 100) <= tolerance { tumble(); return }
         tolerance = 12
         show()
         shake()
     }
 
-    private func fall() {
+    private func tumble() {
         state = .broken
         bar.set(100)
         plate.isHidden = true

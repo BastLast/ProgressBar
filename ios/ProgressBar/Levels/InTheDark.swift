@@ -6,6 +6,7 @@ import UIKit
 /// The bar is the branch of a tree; the owl that lives there sleeps until then, and the moon is the sign the phone
 /// itself gives to its dark mode.
 final class InTheDark: Level {
+    override var whenLeft: WhenLeft { .burns }
     private struct Leaf { var x: CGFloat, y: CGFloat, age = 0.0 }
 
     /// From the place of a bar, down to the branch, the middle of the hole, and the moon above it.

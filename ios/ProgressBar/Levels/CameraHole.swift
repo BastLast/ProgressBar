@@ -90,7 +90,7 @@ final class CameraHole: Level {
         if at.x < edge || at.x > right { bump(speed.x); speed.x *= -0.45; at.x = at.x.clamped(edge, right) }
         if at.y < edge || at.y > bottom { bump(speed.y); speed.y *= -0.45; at.y = at.y.clamped(edge, bottom) }
         ball.center = CGPoint(x: at.x, y: at.y)
-        if ball.center.distance(to: hole) < max(26, radius) { fall() }
+        if ball.center.distance(to: hole) < max(26, radius) { tumble() }
     }
 
     private func bump(_ speed: Double) {
@@ -99,7 +99,7 @@ final class CameraHole: Level {
         tap()
     }
 
-    private func fall() {
+    private func tumble() {
         isFalling = true
         tap(.medium)
         UIView.animate(withDuration: 0.25) {

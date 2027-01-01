@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The HARDCORE mode: each level in a harder version, in a row, for the fewest falls. Its name is the same everywhere -->
+    <string name="hardcore" translatable="false">HARDCORE</string>
+    <string name="challenges">Challenges</string>
+    <string name="speedrun_short">Every level, against the clock</string>
+    <string name="hard_short">Every level, worse</string>
+    <string name="hard_rules">The same levels, worse. One fault and the level starts again. Fewest falls wins.</string>
+    <string name="hard_record">Fewest falls: %1$d · %2$s</string>
+    <string name="hard_new_record">A new best climb!</string>
+    <string name="hard_falls">Falls</string>
+    <string name="hard_falls_count">Falls: %1$d</string>
+    <string name="hard_none">Unscathed</string>
+    <string name="hard_skip">Skip this level?\nFalls counted for it: %1$d.</string>
+    <string name="hard_restart_sure">Start again from the first level? This climb will be forgotten.</string>
+    <string name="hard_practice">Practice</string>
+    <string name="hard_share">Share</string>
+</resources>

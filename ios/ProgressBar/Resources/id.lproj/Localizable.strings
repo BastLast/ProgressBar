@@ -1,6 +1,7 @@
 /* Written by ios/scripts/strings.py: do not edit */
 "achievements" = "Pencapaian ›";
 "back" = "Kembali";
+"challenges" = "Tantangan";
 "code" = "Ada kode?";
 "code_crownicles" = "Oh iya, gim keren!";
 "code_good" = "Dapat satu token!";
@@ -15,6 +16,18 @@
 "game_center_silent" = "Tidak dapat terhubung ke Game Center";
 "game_center_yes" = "Ya";
 "go_to_level" = "Level %1$d ›";
+"hard_falls" = "Jatuh";
+"hard_falls_count" = "Jatuh: %1$d";
+"hard_new_record" = "Rekor baru!";
+"hard_none" = "Tanpa luka";
+"hard_practice" = "Latihan";
+"hard_record" = "Jatuh paling sedikit: %1$d · %2$@";
+"hard_restart_sure" = "Mulai lagi dari level pertama? Pendakian ini akan dilupakan.";
+"hard_rules" = "Level yang sama, lebih parah. Sekali salah, level diulang. Paling sedikit jatuh, menang.";
+"hard_share" = "Bagikan";
+"hard_short" = "Semua level, lebih parah";
+"hard_skip" = "Lewati level ini?\nJatuh yang dihitung: %1$d.";
+"hardcore" = "HARDCORE";
 "help" = "Petunjuk";
 "hint_100_1" = "Kamu sudah tahu semuanya.";
 "hint_100_2" = "Ulangi gerakan yang dulu.";
@@ -332,6 +345,7 @@
 "slider" = "Penggeser";
 "sound" = "Suara";
 "speedrun" = "Speedrun";
+"speedrun_short" = "Semua level, melawan waktu";
 "stuck" = "Hei, buntu?";
 "swipe" = "Bola di relnya";
 "the_end" = "Hebat, semua bilah sudah penuh!\nTerima kasih sudah bermain. Akan ada level baru.";

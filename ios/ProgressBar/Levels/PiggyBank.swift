@@ -4,21 +4,28 @@ import UIKit
 /// What fills the bar is in a piggy bank: turn it upside down, then tap it, for the coins to fall out. Or break it, as
 /// most would rather do: each blow of the finger cracks it a little more, until it bursts. But then its coins lie on the
 /// floor: they are still to be poured, upside down, or carried up one by one.
+///
+/// HARDCORE: there is a trouser button among the coins, which must not get into the bar. Once the pig is broken, it can
+/// be thrown out of the screen, by either side. See PiggyBankHard.
 final class PiggyBank: Level {
     override var isStepFelt: Bool { false }
 
     /// Its origin is between the feet of the pig, whose slot is 134 above.
-    private let holder = UIView(), stuck = UIView(), eye = Shape(), shut = Shape()
+    private let holder = UIView(), stuck = UIView(), stuckButton = UIView(), eye = Shape(), shut = Shape()
     private var size: CGFloat = 1
     /// The coins on their way to the bar, from 0 to 1.
     private var coins: [(view: UIView, way: Double)] = []
+    /// Which of the things inside is the trouser button, if there is one: never the first to come.
+    private lazy var odd: Int? = hard(nil, .random(in: 1...4))
+    private lazy var inside = hard(5, 6)
+    override var fuse: Double { 40 }
     private let crack = Shape()
     private var blows = 0
     /// The pieces of the pig once it has burst, each with its speed and its spin.
     private var shards: [(view: Shape, speed: CGPoint, spin: CGFloat)] = []
     private var burst: Double?
     /// The coins it leaves on the floor, and how fast each goes.
-    private var loose: [(coin: Grip, speed: CGPoint)] = []
+    private(set) var loose: [(coin: Grip, speed: CGPoint)] = []
     /// Where the pig stood: any lower, a finger taking a coin would be at the edge of the system.
     private var floor: CGFloat { base - PiggyBank.coin * size }
     private static let enough = 8
@@ -38,6 +45,7 @@ final class PiggyBank: Level {
         holder.isUserInteractionEnabled = false
         add(holder, W / 2, base)
         holder.addSubview(coin(stuck))
+        holder.addSubview(trouserButton(stuckButton, size, paint))
         for x in [-46, 24] as [CGFloat] { holder.piece(size, fill: paint.fill) { $0.append(UIBezierPath(roundedRect: CGRect(x: x, y: -40, width: 24, height: 40), cornerRadius: 8)) } }
         holder.piece(size, stroke: paint.fill, width: 6) { path in
             path.move(to: CGPoint(x: -74, y: -84))
@@ -98,7 +106,7 @@ final class PiggyBank: Level {
     /// On the glass or on the back, a tap is a tap.
     override func touched(_ p: CGPoint) {
         knock()
-        if over == 0, taps == 0, burst == nil, p.distance(to: CGPoint(x: W / 2, y: base - 78 * size)) < 95 * size { hit() }
+        if over == 0, hard(taps == 0, true), burst == nil, p.distance(to: CGPoint(x: W / 2, y: base - 78 * size)) < 95 * size { hit() }
     }
 
     private func hit() {
@@ -113,7 +121,9 @@ final class PiggyBank: Level {
         guard blows >= PiggyBank.enough else { return }
         tap(.heavy)
         burst = 0
-        taps = 5
+        // What came out before stays out
+        let left = (taps..<inside).filter { $0 != odd } + (taps..<inside).filter { $0 == odd }
+        taps = inside
         holder.isHidden = true
         for index in 0..<13 {
             let angle = CGFloat.pi * (1.1 + 0.8 * CGFloat(index) / 12) + .random(in: -0.15...0.15), speed = CGFloat.random(in: 170...360) * size, far = CGFloat.random(in: 14...34) * size
@@ -128,15 +138,26 @@ final class PiggyBank: Level {
             add(piece, W / 2, base - 78 * size)
             shards.append((piece, CGPoint(x: cos(angle) * speed * 1.5, y: sin(angle) * speed), .random(in: -8...8)))
         }
-        for index in 0..<5 {
-            let loose = Grip().sized(76, 76).named("coin\(index)"), side = CGFloat(index) - 2
-            loose.addSubview(coin(UIView()).at(38, 38))
+        for index in left {
+            let isButton = index == odd
+            let loose = Grip().sized(76, 76).named(isButton ? PiggyBank.button : "coin\(index)"), side = CGFloat(index) - CGFloat(inside - 1) / 2
+            loose.addSubview((isButton ? trouserButton(UIView(), size, paint) : coin(UIView())).at(38, 38))
             loose.isAccessibilityElement = true
-            loose.accessibilityLabel = "🪙"
+            loose.accessibilityLabel = isButton ? "🔘" : "🪙"
             add(loose, W / 2 + side * 22 * size, base - 70 * size)
-            loose.onEnd = { [unowned self] _, _, moved in self.letGo(loose, moved) }
+            loose.onEnd = { [unowned self] _, speed, moved in
+                self.letGo(loose, moved)
+                if isButton { self.throwOut(loose, speed) }
+            }
             self.loose.append((loose, CGPoint(x: side * 105, y: -230 - .random(in: 0...90))))
         }
+    }
+
+    /// The button goes on the way it was thrown, or falls over the side it was brought to.
+    private func throwOut(_ button: Grip, _ speed: CGPoint) {
+        guard let index = loose.firstIndex(where: { $0.coin === button }) else { return }
+        let x = button.center.x, isOver = x < barLeft || x > barLeft + barWidth
+        if isOver || abs(speed.x) > 250 { loose[index].speed = CGPoint(x: isOver ? (x < W / 2 ? -420 : 420) : speed.x.clamped(-1_200, 1_200), y: speed.y.clamped(-500, 0)) }
     }
 
     private func letGo(_ coin: Grip, _ moved: Bool) {
@@ -156,24 +177,36 @@ final class PiggyBank: Level {
             let coin = loose[index].coin
             guard !coin.isHeld else { continue }
             loose[index].speed.y += pull * step
-            coin.center.x = (coin.center.x + loose[index].speed.x * step).clamped(barLeft + 20, barLeft + barWidth - 20)
+            let x = coin.center.x + loose[index].speed.x * step
+            coin.center.x = coin.accessibilityIdentifier == PiggyBank.button ? x : x.clamped(barLeft + 20, barLeft + barWidth - 20)
             coin.center.y += loose[index].speed.y * step
             if coin.center.y > floor {
                 coin.center.y = floor
                 let isLoud = loose[index].speed.y > 120
                 if isLoud { Sounds.shared.play(.knock, share: 0.3) }
-                loose[index].speed = CGPoint(x: loose[index].speed.x * 0.6, y: isLoud ? -loose[index].speed.y * 0.35 : 0)
+                loose[index].speed = CGPoint(x: loose[index].speed.x * (abs(loose[index].speed.x) > 300 ? 0.9 : 0.6), y: isLoud ? -loose[index].speed.y * 0.35 : 0)
             }
             coin.subviews[0].transform = .init(rotationAngle: coin.center.x / 20)
+        }
+        // Out of the screen for good
+        for (coin, _) in loose where coin.accessibilityIdentifier == PiggyBank.button && !(whole.minX - 30...whole.maxX + 30).contains(coin.center.x) {
+            loose.removeAll { $0.coin === coin }
+            coin.removeFromSuperview()
+            Sounds.shared.play(.drop)
         }
         // Poured or carried, one that reaches the bar is in it
         for (coin, _) in loose where coin.center.y < barY + near && (coin.isHeld || isPouring) && abs(coin.center.x - W / 2) < barWidth / 2 + 20 {
             loose.removeAll { $0.coin === coin }
             coin.removeFromSuperview()
-            tap(.medium)
-            landed += 1
-            filled = Double(landed) * 20
+            land(isButton: coin.accessibilityIdentifier == PiggyBank.button)
         }
+    }
+
+    private func land(isButton: Bool) {
+        if isButton { fall(); return }
+        tap(.medium)
+        landed += 1
+        filled = Double(landed) * 20
     }
 
     private func fly(_ dt: Double) {
@@ -187,7 +220,7 @@ final class PiggyBank: Level {
     }
 
     private func knock() {
-        guard time - last > 0.2, taps < 5 else { return }
+        guard time - last > 0.2, taps < inside else { return }
         last = time
         jolt = 1
         // The right way up, the coins only jump and fall back
@@ -195,7 +228,8 @@ final class PiggyBank: Level {
         taps += 1
         out = 0
         tap(.medium)
-        let view = coin(UIView())
+        let view = taps - 1 == odd ? trouserButton(UIView(), size, paint) : coin(UIView())
+        if taps - 1 == odd { view.accessibilityIdentifier = PiggyBank.button }
         insertSubview(view.at(W / 2, base - (PiggyBank.slot + PiggyBank.coin) * size), belowSubview: holder)
         coins.append((view, 0))
     }
@@ -215,8 +249,7 @@ final class PiggyBank: Level {
         }
         for one in coins where one.way >= 1 {
             one.view.removeFromSuperview()
-            landed += 1
-            filled = Double(landed) * 20
+            if one.view.accessibilityIdentifier == PiggyBank.button { fall() } else { landed += 1; filled = Double(landed) * 20 }
         }
         coins.removeAll { $0.way >= 1 }
         lay()
@@ -225,8 +258,10 @@ final class PiggyBank: Level {
     private func lay() {
         let sway = over > 0 ? 0 : sin(time * 1.8) * 0.03
         holder.transform = CGAffineTransform(translationX: 0, y: over > 0 ? 0 : -CGFloat(sin(jolt * .pi)) * 10).rotated(by: CGFloat(sway + sin(jolt * 6 * .pi) * jolt * 0.09))
-        stuck.isHidden = taps == 5
+        stuck.isHidden = taps == inside || taps == odd
+        stuckButton.isHidden = taps != odd
         stuck.center = CGPoint(x: 0, y: (6 - PiggyBank.slot - out * 15) * size)
+        stuckButton.center = stuck.center
         eye.isHidden = jolt > 0.3
         shut.isHidden = !eye.isHidden
     }

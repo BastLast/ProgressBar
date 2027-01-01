@@ -13,6 +13,8 @@ final class Weightless: Level {
 
     private var falling = 0.0, fallen = 0.0
     override var usesMotion: Bool { true }
+    /// Nothing harder in the HARDCORE mode, on purpose: that would be bigger falls of the phone.
+    override var fuse: Double { 45 }
 
     private var sky: Picture!, still: Picture!, actors: Picture!
     private var life = 0.0, frames = 0

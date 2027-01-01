@@ -112,7 +112,7 @@ final class SliceBar: Level {
         end = cut
         lay(0)
         guard end - fill < 32 else { return }
-        if cuts == 1 { game.achievements.earn(.steadyHand) }
+        if cuts == 1 { earn(.steadyHand) }
         isBusy = true
         after(0.35) { [unowned self] in
             UIView.animate(withDuration: 0.26) { self.end = self.barWidth; self.fill = self.barWidth; self.lay(0) }

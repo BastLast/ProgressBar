@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="challenges">Meydan okumalar</string>
+    <string name="speedrun_short">Tüm bölümler, zamana karşı</string>
+    <string name="hard_short">Tüm bölümler, daha beteri</string>
+    <string name="hard_rules">Aynı bölümler, daha beteri. Tek hatada bölüm baştan başlar. En az düşen kazanır.</string>
+    <string name="hard_record">En az düşüş: %1$d · %2$s</string>
+    <string name="hard_new_record">Yeni rekor!</string>
+    <string name="hard_falls">Düşüş</string>
+    <string name="hard_falls_count">Düşüş: %1$d</string>
+    <string name="hard_none">Yara almadan</string>
+    <string name="hard_skip">Bu bölümü geçmek ister misin?\nSayılacak düşüş: %1$d.</string>
+    <string name="hard_restart_sure">İlk bölümden yeniden başlansın mı? Bu tırmanış unutulacak.</string>
+    <string name="hard_practice">Alıştırma</string>
+    <string name="hard_share">Paylaş</string>
+</resources>

@@ -5,6 +5,7 @@ import UIKit
 ///
 ///     -id 62           opens the level of this id, which is not the number it shows
 ///     -look full          paints the game with this look
+///     -hard YES           opens it in its HARDCORE version, for nothing; -climb 37 goes on with a climb from this place
 ///     -clean YES          forgets every save
 ///     -unlocked YES       every level won
 ///     -gesture shake      a phone held as told by `FakeSensors`
@@ -25,7 +26,7 @@ enum Debug {
     }
 
     static func prepare() {
-        if options.bool(forKey: "clean"), let id = Bundle.main.bundleIdentifier { options.removePersistentDomain(forName: id) }
+        if options.bool(forKey: "clean"), let id = Bundle.main.bundleIdentifier { options.removePersistentDomain(forName: id); options.removePersistentDomain(forName: Hard.suite) }
         if !options.bool(forKey: "offer") { options.set(true, forKey: "achievements.offered") }
         if options.bool(forKey: "unlocked") { options.set(Levels.order.map(String.init).joined(separator: ","), forKey: "done") }
     }
@@ -39,12 +40,14 @@ enum Debug {
             shootRecipes(game, folder)
             return true
         }
+        if options.integer(forKey: "climb") > 0 { game.hard.imagine(upTo: options.integer(forKey: "climb")) }
         if let screen = options.string(forKey: "screen") {
             game.show(self.screen(screen, game))
             return true
         }
+        if options.integer(forKey: "climb") > 0 { game.climb(); return true }
         guard options.integer(forKey: "id") > 0 else { return false }
-        game.play(options.integer(forKey: "id"))
+        game.play(options.integer(forKey: "id"), mode: options.bool(forKey: "hard") ? .practice : .base)
         for _ in 0..<options.integer(forKey: "clues") { askForClue(game) }
         return true
     }
@@ -56,6 +59,10 @@ enum Debug {
         case "settings": return Settings(game)
         case "end": return TheEnd(game)
         case "speedrun": return Speedrun(game)
+        case "challenges": return Challenges(game)
+        case "hard": return HardPage(game)
+        case "hardend": return HardEnd(game)
+        case "practice": return LevelChoice(game, isPractice: true)
         case "workshop": return Workshop(game)
         case "templates": return TemplatesPage(game)
         case "chain": return ChainPage(game, Shelf.Item(Samples.all, isChain: true))

@@ -12,14 +12,14 @@ class Screen: UIView {
     unowned let game: Game
 
     /// The place of the level whose colour this screen wears; 0 is the menu.
-    init(_ game: Game, place: Int = 0, look: Look? = nil) {
+    init(_ game: Game, place: Int = 0, look: Look? = nil, paint: Paint? = nil) {
         self.game = game
-        paint = (look ?? game.progress.look).paint(place)
+        self.paint = paint ?? (look ?? game.progress.look).paint(place)
         let canvas = Screen.canvas(for: game.size)
         W = canvas.width
         H = canvas.height
         super.init(frame: CGRect(origin: .zero, size: canvas))
-        backgroundColor = paint.ground
+        backgroundColor = self.paint.ground
         isMultipleTouchEnabled = true
         isOpaque = true
         clipsToBounds = true
@@ -121,6 +121,14 @@ class Screen: UIView {
 
     /// The two cards of the menu and of the end screen, side by side.
     func cards(y: CGFloat, first: [UIView] = []) -> UIView { row(first + [achievements(), crownicles()], gap: 16, y: y) }
+
+    /// The way to the modes for who knows all the levels.
+    func challenges() -> UIView {
+        let card = card(symbol("flame.fill", 24, Hardcore.paint(1, game.progress.look).fill), "Speedrun · \(Hardcore.name)", text("challenges") + " ›", paint.ink) { [game] in game.show(Challenges(game)) }
+        card.layer.borderWidth = 1
+        card.layer.borderColor = paint.line.cgColor
+        return card.named("challenges")
+    }
 
     /// Painted as the keys are, not to be missed: it turns Game Center on if need be, then shows the list.
     private func achievements() -> UIView {
@@ -254,17 +262,20 @@ final class Game: UIViewController {
     let sensors: Sensors
     let achievements: Achievements
     let run: Run
+    let hard: Hard
     private(set) var screen: Screen!
     private var link: CADisplayLink?
     private var last: CFTimeInterval = 0
     private var leftAt: Date?
 
-    init(progress: Progress, sensors: Sensors, achievements: Achievements? = nil) {
+    init(progress: Progress, sensors: Sensors, achievements: Achievements? = nil, hard: Hard? = nil) {
         self.progress = progress
         self.achievements = achievements ?? Achievements(progress: progress)
         self.sensors = sensors
         run = Run(store: progress.store, progress: progress)
+        self.hard = hard ?? Hard(base: progress)
         self.achievements.rankedTime = { [run] in run.rankedTime }
+        self.achievements.rankedClimb = { [hard = self.hard] in hard.ranked }
         super.init(nibName: nil, bundle: nil)
     }
 
@@ -293,9 +304,10 @@ final class Game: UIViewController {
     /// The button of a level that is on the icon of the game was pressed: perhaps before the game was even there.
     func pressedOnIcon() {
         // Once won, it still wins the level played again, but takes nobody there from another screen
-        guard screen == nil || screen is AppShortcut || !progress.won.contains(83) || run.isPlaying(83) else { AppShortcut.leaveIcon(); return }
+        let isClimbing = hard.left == 83
+        guard screen == nil || screen is AppShortcut || !progress.won.contains(83) || run.isPlaying(83) || isClimbing else { AppShortcut.leaveIcon(); return }
         if screen == nil { isIconPressed = true; return }
-        if !(screen is AppShortcut) { play(83) }
+        if !(screen is AppShortcut) { play(83, mode: isClimbing ? .climb : .base) }
         (screen as? AppShortcut)?.isPressed = true
     }
 
@@ -308,7 +320,7 @@ final class Game: UIViewController {
         #if DEBUG
         if Debug.start(self) { return }
         #endif
-        if isIconPressed { play(83); pressedOnIcon(); return }
+        if isIconPressed { play(83, mode: hard.left == 83 ? .climb : .base); pressedOnIcon(); return }
         show(Splash(self))
     }
 
@@ -359,9 +371,20 @@ final class Game: UIViewController {
     func back() { isFromTheList ? show(LevelChoice(self)) : menu() }
 
     /// A level by its id, or the end when there is none left.
-    func play(_ id: Int?, from colour: UIColor? = nil) {
+    func play(_ id: Int?, from colour: UIColor? = nil, mode: Mode = .base, startsOver: Bool = false) {
         guard let id, let type = Levels.type(id) else { show(TheEnd(self)); return }
-        show(type.init(self, id: id, from: colour))
+        show(type.init(self, id: id, from: colour, mode: mode, startsOver: startsOver))
+    }
+
+    /// The next level of the climb, or its end.
+    func climb(from colour: UIColor? = nil) {
+        run.putAside()
+        guard let id = hard.goOn() else {
+            show(HardEnd(self))
+            if let colour { screen.reveal(from: colour) }
+            return
+        }
+        play(id, from: colour, mode: .climb)
     }
 
     /// The next level of the run, or the time made once there is none left.
@@ -447,6 +470,7 @@ final class Game: UIViewController {
         settled = 0
         leftAt = Date()
         run.save()
+        (screen as? Level)?.leftAlone()
         screen?.slept()
     }
 
@@ -455,7 +479,10 @@ final class Game: UIViewController {
         setNeedsUpdateOfHomeIndicatorAutoHidden()
         settled = 0
         last = 0
-        if let leftAt { screen?.woke(after: Date().timeIntervalSince(leftAt)) }
+        if let leftAt {
+            (screen as? Level)?.cameBack()
+            screen?.woke(after: Date().timeIntervalSince(leftAt))
+        }
         leftAt = nil
     }
 }

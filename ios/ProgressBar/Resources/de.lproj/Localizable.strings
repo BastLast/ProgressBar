@@ -1,6 +1,7 @@
 /* Written by ios/scripts/strings.py: do not edit */
 "achievements" = "Erfolge ›";
 "back" = "Zurück";
+"challenges" = "Herausforderungen";
 "code" = "Ein Code?";
 "code_crownicles" = "Oh ja, super Spiel!";
 "code_good" = "Eine Marke mehr!";
@@ -15,6 +16,18 @@
 "game_center_silent" = "Keine Verbindung zu Game Center";
 "game_center_yes" = "Ja";
 "go_to_level" = "Level %1$d ›";
+"hard_falls" = "Stürze";
+"hard_falls_count" = "Stürze: %1$d";
+"hard_new_record" = "Neuer Rekord!";
+"hard_none" = "Unversehrt";
+"hard_practice" = "Üben";
+"hard_record" = "Wenigste Stürze: %1$d · %2$@";
+"hard_restart_sure" = "Wieder beim ersten Level anfangen? Dieser Aufstieg geht verloren.";
+"hard_rules" = "Dieselben Level, nur schlimmer. Ein Fehler, und das Level beginnt von vorn. Die wenigsten Stürze gewinnen.";
+"hard_share" = "Teilen";
+"hard_short" = "Alle Level, nur schlimmer";
+"hard_skip" = "Dieses Level überspringen?\nDafür gezählte Stürze: %1$d.";
+"hardcore" = "HARDCORE";
 "help" = "Ein Tipp";
 "hint_100_1" = "Du kannst schon alles.";
 "hint_100_2" = "Mach dieselbe Bewegung wie damals.";
@@ -332,6 +345,7 @@
 "slider" = "Ein Schieberegler";
 "sound" = "Ton";
 "speedrun" = "Speedrun";
+"speedrun_short" = "Alle Level, gegen die Uhr";
 "stuck" = "Na, hängst du fest?";
 "swipe" = "Eine Kugel in ihrer Bahn";
 "the_end" = "Bravo, alle Balken sind voll!\nDanke fürs Spielen. Weitere Level folgen.";

@@ -1,6 +1,7 @@
 /* Written by ios/scripts/strings.py: do not edit */
 "achievements" = "Osiągnięcia ›";
 "back" = "Wróć";
+"challenges" = "Wyzwania";
 "code" = "Jakiś kod?";
 "code_crownicles" = "O tak, super gra!";
 "code_good" = "Dodatkowy żeton!";
@@ -15,6 +16,18 @@
 "game_center_silent" = "Nie udało się połączyć z Game Center";
 "game_center_yes" = "Tak";
 "go_to_level" = "Poziom %1$d ›";
+"hard_falls" = "Upadki";
+"hard_falls_count" = "Upadki: %1$d";
+"hard_new_record" = "Nowy rekord!";
+"hard_none" = "Bez szwanku";
+"hard_practice" = "Trening";
+"hard_record" = "Najmniej upadków: %1$d · %2$@";
+"hard_restart_sure" = "Zacząć od pierwszego poziomu? Ta wspinaczka przepadnie.";
+"hard_rules" = "Te same poziomy, tylko gorzej. Jeden błąd i poziom zaczyna się od nowa. Wygrywa najmniej upadków.";
+"hard_share" = "Udostępnij";
+"hard_short" = "Wszystkie poziomy, tylko gorzej";
+"hard_skip" = "Pominąć ten poziom?\nDoliczone upadki: %1$d.";
+"hardcore" = "HARDCORE";
 "help" = "Wskazówka";
 "hint_100_1" = "Wszystko już umiesz.";
 "hint_100_2" = "Powtórz dawny ruch.";
@@ -332,6 +345,7 @@
 "slider" = "Suwak";
 "sound" = "Dźwięk";
 "speedrun" = "Speedrun";
+"speedrun_short" = "Wszystkie poziomy, na czas";
 "stuck" = "Hej, utknęło?";
 "swipe" = "Kulka w prowadnicy";
 "the_end" = "Brawo, wszystkie paski są pełne!\nDziękujemy za grę. Będzie więcej poziomów.";

@@ -2,6 +2,7 @@ import UIKit
 
 /// The bar jams at 99 %, as all bars do, and only starting it again helps: leave the level, or the game.
 final class NinetyNine: Level {
+    override var whenLeft: WhenLeft { .burns }
     private var isAgain = false
     private var hiccup = 0.0
     private var reached = 0.0
@@ -10,7 +11,7 @@ final class NinetyNine: Level {
     private lazy var reading = Text("0 %", Fonts.heavy(26), paint.ink)
 
     override func build() {
-        isAgain = game.progress.isJammed
+        isAgain = progress.isJammed
         reached = isAgain ? 99 : 0
         filled = reached
         reading.fit(120)
@@ -29,13 +30,13 @@ final class NinetyNine: Level {
         if isAgain && time > 0.7 {
             reached += dt * 1.6
             if reached >= 99.95 {
-                game.progress.isJammed = false
+                progress.isJammed = false
                 reached = 100
             }
         } else if !isAgain && reached < 99 {
             // Fast, then slower and slower, as they all are
             reached = min(99, reached + dt * max(4, (103 - reached) * 1.5))
-            if reached == 99 { game.progress.isJammed = true }
+            if reached == 99 { progress.isJammed = true }
         }
         angle += dt * (hiccup > 0 ? -2 : 6)
         wheel.transform = .init(rotationAngle: CGFloat(angle))
@@ -52,5 +53,5 @@ final class NinetyNine: Level {
     }
 
     /// Only after a real departure: a call or a glance at the notifications does not send it to sleep.
-    override func woke(after nap: TimeInterval) { isAgain = isAgain || game.progress.isJammed }
+    override func woke(after nap: TimeInterval) { isAgain = isAgain || progress.isJammed }
 }

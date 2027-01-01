@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="challenges">Tantangan</string>
+    <string name="speedrun_short">Semua level, melawan waktu</string>
+    <string name="hard_short">Semua level, lebih parah</string>
+    <string name="hard_rules">Level yang sama, lebih parah. Sekali salah, level diulang. Paling sedikit jatuh, menang.</string>
+    <string name="hard_record">Jatuh paling sedikit: %1$d · %2$s</string>
+    <string name="hard_new_record">Rekor baru!</string>
+    <string name="hard_falls">Jatuh</string>
+    <string name="hard_falls_count">Jatuh: %1$d</string>
+    <string name="hard_none">Tanpa luka</string>
+    <string name="hard_skip">Lewati level ini?\nJatuh yang dihitung: %1$d.</string>
+    <string name="hard_restart_sure">Mulai lagi dari level pertama? Pendakian ini akan dilupakan.</string>
+    <string name="hard_practice">Latihan</string>
+    <string name="hard_share">Bagikan</string>
+</resources>

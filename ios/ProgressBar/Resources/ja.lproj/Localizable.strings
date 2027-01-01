@@ -1,6 +1,7 @@
 /* Written by ios/scripts/strings.py: do not edit */
 "achievements" = "実績 ›";
 "back" = "戻る";
+"challenges" = "チャレンジ";
 "code" = "コードは？";
 "code_crownicles" = "おお、あれは最高のゲーム！";
 "code_good" = "トークンを1枚獲得！";
@@ -15,6 +16,18 @@
 "game_center_silent" = "Game Centerに接続できませんでした";
 "game_center_yes" = "はい";
 "go_to_level" = "レベル%1$d ›";
+"hard_falls" = "落下";
+"hard_falls_count" = "落下：%1$d";
+"hard_new_record" = "新記録！";
+"hard_none" = "無傷";
+"hard_practice" = "練習";
+"hard_record" = "最少落下：%1$d · %2$@";
+"hard_restart_sure" = "最初のレベルからやり直しますか？今回の挑戦は消えます。";
+"hard_rules" = "同じレベルが、もっとひどく。一度のミスで最初からやり直し。落ちた回数が少ないほど上位です。";
+"hard_share" = "共有";
+"hard_short" = "全レベル、もっとひどく";
+"hard_skip" = "このレベルをスキップしますか？\n落下として数える回数：%1$d";
+"hardcore" = "HARDCORE";
 "help" = "ヒント";
 "hint_100_1" = "もう全部知っています。";
 "hint_100_2" = "あのときの動きを、もう一度。";
@@ -332,6 +345,7 @@
 "slider" = "スライダー";
 "sound" = "サウンド";
 "speedrun" = "Speedrun";
+"speedrun_short" = "全レベルのタイムアタック";
 "stuck" = "もしかして、行き詰まり？";
 "swipe" = "溝の中のボール";
 "the_end" = "おめでとう、すべてのバーが満タンです！\n遊んでくれてありがとう。新しいレベルも登場します。";

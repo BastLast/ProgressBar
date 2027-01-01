@@ -44,6 +44,9 @@ final class Achievements {
     private var sentTime: TimeInterval?
     /// The best time of the run as others see it, if there is one.
     var rankedTime: () -> TimeInterval? = { nil }
+    private var sentClimb: Int?
+    /// The best climb of the HARDCORE mode, in one number.
+    var rankedClimb: () -> Int? = { nil }
 
     init(store: UserDefaults = .standard, progress: Progress, centre: GameCentre = AppleGameCentre()) {
         self.store = store
@@ -147,6 +150,7 @@ final class Achievements {
                 store.set(true, forKey: key("on"))
                 sent = [:]
                 sentTime = nil
+                sentClimb = nil
                 send()
             }
             answer(connected)
@@ -168,6 +172,9 @@ final class Achievements {
             if let time = rankedTime(), time != sentTime {
                 centre.rank(time) { [self] given in if given { sentTime = time } }
             }
+            if let climb = rankedClimb(), climb != sentClimb {
+                centre.rank(climb: climb) { [self] given in if given { sentClimb = climb } }
+            }
             let due = Achievement.allCases.map { ($0, steps($0)) }.filter { $0.1 > sent[$0.0] ?? 0 }
             guard !due.isEmpty else { return }
             let shares = Dictionary(uniqueKeysWithValues: due.map { ($0.0.id, Double($0.1) / Double($0.0.steps) * 100) })
@@ -187,9 +194,9 @@ final class Achievements {
     }
 
     /// Shows the best times, for which it is turned on if it was not.
-    func ranking(from screen: UIViewController, _ answer: @escaping (Bool) -> Void) {
+    func ranking(from screen: UIViewController, ofClimbs: Bool = false, _ answer: @escaping (Bool) -> Void) {
         let open = { [self] (connected: Bool) in
-            if connected { centre.ranking() }
+            if connected { ofClimbs ? centre.rankingOfClimbs() : centre.ranking() }
             answer(connected)
         }
         if isOn { centre.connect(asking: screen, open) } else { turnOn(from: screen, open) }
@@ -213,6 +220,15 @@ protocol GameCentre: AnyObject {
     /// The best time of the run, in seconds.
     func rank(_ time: TimeInterval, _ answer: @escaping (Bool) -> Void)
     func ranking()
+    /// The best climb of the HARDCORE mode, and where those of others are.
+    func rank(climb: Int, _ answer: @escaping (Bool) -> Void)
+    func rankingOfClimbs()
+}
+
+/// Nothing, where there is no such ranking.
+extension GameCentre {
+    func rank(climb: Int, _ answer: @escaping (Bool) -> Void) { answer(false) }
+    func rankingOfClimbs() {}
 }
 
 /// The only door to GameKit, which starts at the first connection: only a player who turned it on ever makes one.
@@ -293,6 +309,21 @@ final class AppleGameCentre: GameCentre {
     }
 
     func ranking() { GKAccessPoint.shared.trigger(state: .leaderboards) {} }
+
+    func rank(climb: Int, _ answer: @escaping (Bool) -> Void) {
+        guard !Hardcore.ranking.isEmpty else { answer(false); return }
+        GKLeaderboard.submitScore(climb, context: 0, player: GKLocalPlayer.local, leaderboardIDs: [Hardcore.ranking]) { error in
+            DispatchQueue.main.async { answer(error == nil) }
+        }
+    }
+
+    func rankingOfClimbs() {
+        if #available(iOS 18, *) {
+            GKAccessPoint.shared.trigger(leaderboardID: Hardcore.ranking, playerScope: .global, timeScope: .allTime) {}
+        } else {
+            ranking()
+        }
+    }
 
     func list() { GKAccessPoint.shared.trigger(state: .achievements) {} }
 }

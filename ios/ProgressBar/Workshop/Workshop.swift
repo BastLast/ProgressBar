@@ -9,7 +9,7 @@ final class Workshop: Screen {
     static func isOpen(_ game: Game) -> Bool { game.run.wasFinished || isTested }
 
     /// On TestFlight, and in the simulator.
-    private static let isTested: Bool = {
+    static let isTested: Bool = {
         #if DEBUG
         return true
         #else

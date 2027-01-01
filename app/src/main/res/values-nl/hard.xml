@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="challenges">Uitdagingen</string>
+    <string name="speedrun_short">Alle levels, tegen de klok</string>
+    <string name="hard_short">Alle levels, maar erger</string>
+    <string name="hard_rules">Dezelfde levels, maar erger. Eén fout en het level begint opnieuw. Wie het minst valt, wint.</string>
+    <string name="hard_record">Minste vallen: %1$d · %2$s</string>
+    <string name="hard_new_record">Nieuw record!</string>
+    <string name="hard_falls">Vallen</string>
+    <string name="hard_falls_count">Vallen: %1$d</string>
+    <string name="hard_none">Ongedeerd</string>
+    <string name="hard_skip">Dit level overslaan?\nGetelde vallen: %1$d.</string>
+    <string name="hard_restart_sure">Opnieuw beginnen bij het eerste level? Deze klim gaat verloren.</string>
+    <string name="hard_practice">Oefenen</string>
+    <string name="hard_share">Delen</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="challenges">Sfide</string>
+    <string name="speedrun_short">Tutti i livelli, contro il tempo</string>
+    <string name="hard_short">Tutti i livelli, ma peggio</string>
+    <string name="hard_rules">Gli stessi livelli, ma peggio. Un errore e il livello ricomincia. Vince chi cade meno.</string>
+    <string name="hard_record">Record di cadute: %1$d · %2$s</string>
+    <string name="hard_new_record">Nuovo record!</string>
+    <string name="hard_falls">Cadute</string>
+    <string name="hard_falls_count">Cadute: %1$d</string>
+    <string name="hard_none">Illeso</string>
+    <string name="hard_skip">Saltare questo livello?\nCadute contate: %1$d.</string>
+    <string name="hard_restart_sure">Ricominciare dal primo livello? Questa scalata andrà persa.</string>
+    <string name="hard_practice">Allenamento</string>
+    <string name="hard_share">Condividi</string>
+</resources>

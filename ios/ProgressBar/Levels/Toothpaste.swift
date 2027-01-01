@@ -14,7 +14,7 @@ final class Toothpaste: Level {
     private var cap = Stopper.on
     private let lid = UIView(), ridges = Shape(), grip = Grip()
     /// Where the middle of its open side is, seen from its place on the neck, how it leans, and how fast it falls.
-    private var away = CGPoint.zero, lean: CGFloat = 0, fall: CGFloat = 0
+    private var away = CGPoint.zero, lean: CGFloat = 0, plunge: CGFloat = 0
     /// How far it is unscrewed, one tap being enough to loosen it, and how hard the paste pushes on it, from 0 to 1.
     private var turn: CGFloat = 0, isLoose = false, push: CGFloat = 0
     private var taken = CGPoint.zero
@@ -94,9 +94,9 @@ final class Toothpaste: Level {
             away.y -= away.y * min(1, dt * 12)
         } else if cap == .off && !grip.isHeld {
             let floor = H - 8 - y
-            fall += 1500 * dt
+            plunge += 1500 * dt
             away.x += (away.x.clamped(70, barLeft + barWidth - left - long - 40) - away.x) * min(1, dt * 9)
-            away.y = min(floor, away.y + fall * dt)
+            away.y = min(floor, away.y + plunge * dt)
             lean += (-.pi / 2 - lean) * min(1, dt * 11)
             if away.y == floor && lean < -1.55 { cap = .down; lean = -.pi / 2 }
         }
