@@ -25,7 +25,7 @@
 "hint_10_1" = "Desta vez, a bola não volta sozinha.";
 "hint_10_2" = "Mande-a de volta para onde ela veio.";
 "hint_11_1" = "A barra se mexe quando o celular se mexe.";
-"hint_11_2" = "Deitado não dá. Mais reto!";
+"hint_11_2" = "Deitado de lado não dá. De pé!";
 "hint_12_1" = "Só dar toquinhos não basta.";
 "hint_12_2" = "Tudo para assim que você solta.";
 "hint_13_1" = "Fique de olho na barra ao mudar um número.";
@@ -100,7 +100,7 @@
 "hint_45_2" = "Um dedo basta, se ele não sair da tela.";
 "hint_46_1" = "Psiu. Ela está dormindo.";
 "hint_46_2" = "Embale-a, como um bebê.";
-"hint_47_1" = "Olhe também as vizinhas.";
+"hint_47_1" = "Cada casa leva as vizinhas junto.";
 "hint_47_2" = "Toque na casa que está pulsando.";
 "hint_48_1" = "Veja onde caem as migalhas.";
 "hint_48_2" = "A barra poderia pegá-las, se você raspasse no lugar certo.";
@@ -222,7 +222,6 @@
 "keep_searching" = "Vou continuar";
 "level83_shortcut" = "100%";
 "levels" = "Níveis";
-"look" = "Estilo";
 "look_colour" = "Uma cor por nível";
 "look_full" = "Cor total";
 "look_mono" = "Preto e branco";

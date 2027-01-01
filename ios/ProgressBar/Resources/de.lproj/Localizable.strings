@@ -25,7 +25,7 @@
 "hint_10_1" = "Diesmal kommt die Kugel nicht von allein zurück.";
 "hint_10_2" = "Schick sie dahin zurück, wo sie herkam.";
 "hint_11_1" = "Der Balken bewegt sich, wenn sich das Handy bewegt.";
-"hint_11_2" = "Im Liegen wird das nichts. Gerader!";
+"hint_11_2" = "Auf der Seite liegen bringt nichts. Aufstehen!";
 "hint_12_1" = "Antippen reicht nicht.";
 "hint_12_2" = "Sobald du loslässt, ist alles vorbei.";
 "hint_13_1" = "Achte auf den Balken, wenn du eine Ziffer änderst.";
@@ -100,7 +100,7 @@
 "hint_45_2" = "Ein Finger reicht, wenn er unten bleibt.";
 "hint_46_1" = "Pst. Er schläft gerade ein.";
 "hint_46_2" = "Wieg ihn wie ein Baby.";
-"hint_47_1" = "Achte auch auf die Nachbarn.";
+"hint_47_1" = "Jedes Feld zieht seine Nachbarn mit.";
 "hint_47_2" = "Tippe auf das Feld, das pulsiert.";
 "hint_48_1" = "Achte darauf, wohin die Krümel fallen.";
 "hint_48_2" = "Der Balken könnte sie auffangen, wenn du an der richtigen Stelle rubbelst.";
@@ -222,7 +222,6 @@
 "keep_searching" = "Ich suche weiter";
 "level83_shortcut" = "100 %";
 "levels" = "Level";
-"look" = "Stil";
 "look_colour" = "Eine Farbe pro Level";
 "look_full" = "Volle Farbe";
 "look_mono" = "Schwarz-weiß";

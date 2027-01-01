@@ -25,7 +25,7 @@
 "hint_10_1" = "Deze keer komt de bal niet vanzelf terug.";
 "hint_10_2" = "Stuur hem terug naar waar hij vandaan kwam.";
 "hint_11_1" = "De balk beweegt als de telefoon beweegt.";
-"hint_11_2" = "Liggend lukt het niet. Rechter!";
+"hint_11_2" = "Op zijn kant liggen werkt niet. Overeind!";
 "hint_12_1" = "Tikken is niet genoeg.";
 "hint_12_2" = "Alles stopt zodra je loslaat.";
 "hint_13_1" = "Let op de balk als je een cijfer verandert.";
@@ -100,7 +100,7 @@
 "hint_45_2" = "Eén vinger is genoeg, als hij op het scherm blijft.";
 "hint_46_1" = "Sst. Hij valt in slaap.";
 "hint_46_2" = "Wieg hem, als een baby.";
-"hint_47_1" = "Let ook op de buren.";
+"hint_47_1" = "Elk vakje neemt zijn buren mee.";
 "hint_47_2" = "Tik op het vakje dat klopt.";
 "hint_48_1" = "Kijk waar de kruimels vallen.";
 "hint_48_2" = "De balk kan ze opvangen, als je op de juiste plek krast.";
@@ -222,7 +222,6 @@
 "keep_searching" = "Ik zoek verder";
 "level83_shortcut" = "100%";
 "levels" = "Levels";
-"look" = "Stijl";
 "look_colour" = "Een kleur per level";
 "look_full" = "Volle kleur";
 "look_mono" = "Zwart-wit";

@@ -25,7 +25,7 @@
 "hint_10_1" = "Cette fois, la bille ne revient pas toute seule.";
 "hint_10_2" = "Renvoyez-la d'où elle vient.";
 "hint_11_1" = "La barre bouge quand le téléphone bouge.";
-"hint_11_2" = "Couché, ça ne va pas. Plus droit !";
+"hint_11_2" = "Couché sur le côté, ça ne va pas. Debout !";
 "hint_12_1" = "Tapoter ne suffit pas.";
 "hint_12_2" = "Tout s'arrête dès que vous lâchez.";
 "hint_13_1" = "Surveillez la barre quand vous changez un chiffre.";
@@ -47,7 +47,7 @@
 "hint_20_1" = "Ce bouton est un piège.";
 "hint_20_2" = "Et si vous ne faisiez rien ?";
 "hint_21_1" = "Pas besoin de toucher.";
-"hint_21_2" = "Faites-lui coucou, au-dessus de l'écran. Plusieurs fois.";
+"hint_21_2" = "Faites coucou au-dessus de l'écran. Plusieurs fois.";
 "hint_22_1" = "Elle gagnerait à être plus longue.";
 "hint_22_2" = "Avec deux doigts, comme pour agrandir une photo.";
 "hint_23_1" = "Cette lettre est une direction.";
@@ -100,7 +100,7 @@
 "hint_45_2" = "Un doigt suffit, s'il ne se lève pas.";
 "hint_46_1" = "Chut. Elle s'endort.";
 "hint_46_2" = "Bercez-la, comme un bébé.";
-"hint_47_1" = "Regardez aussi ses voisins.";
+"hint_47_1" = "Chaque case entraîne ses voisines.";
 "hint_47_2" = "Touchez la case qui bat.";
 "hint_48_1" = "Regardez où tombent les miettes.";
 "hint_48_2" = "La barre pourrait les recueillir, si vous grattiez au bon endroit.";
@@ -222,7 +222,6 @@
 "keep_searching" = "Je cherche encore";
 "level83_shortcut" = "100 %";
 "levels" = "Niveaux";
-"look" = "Style";
 "look_colour" = "Une couleur par niveau";
 "look_full" = "Pleine couleur";
 "look_mono" = "Noir et blanc";

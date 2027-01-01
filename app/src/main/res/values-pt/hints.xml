@@ -44,7 +44,7 @@
     </string-array>
     <string-array name="hints_11">
         <item>A barra se mexe quando o celular se mexe.</item>
-        <item>Deitado não dá. Mais reto!</item>
+        <item>Deitado de lado não dá. De pé!</item>
     </string-array>
     <string-array name="hints_12">
         <item>Só dar toquinhos não basta.</item>
@@ -187,7 +187,7 @@
         <item>Embale-a, como um bebê.</item>
     </string-array>
     <string-array name="hints_47">
-        <item>Olhe também as vizinhas.</item>
+        <item>Cada casa leva as vizinhas junto.</item>
         <item>Toque na casa que está pulsando.</item>
     </string-array>
     <string-array name="hints_48">

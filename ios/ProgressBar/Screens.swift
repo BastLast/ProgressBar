@@ -280,7 +280,7 @@ final class Settings: Screen, UITextFieldDelegate {
 
     override func opened() {
         let y = H / 2
-        title(text("look"), 36, W / 2, y - 164)
+        title(text("settings"), 36, W / 2, y - 164)
         showSwitches()
         row(Look.allCases.map(preview), gap: 16, y: y - 56)
         count = words("", 16, W / 2, y + 52)

@@ -19,12 +19,14 @@ class SliderStop : Level(R.layout.slider) {
             override fun onStartTrackingTouch(seekBar: SeekBar) = Unit
 
             override fun onStopTrackingTouch(seekBar: SeekBar) {
-                filled = value
+                // A finger is not that precise: almost full is full
+                filled = if (value >= ALMOST_FULL) FULL else value
             }
         })
     }
 
     private companion object {
         const val PEAK = 40
+        const val ALMOST_FULL = 97
     }
 }

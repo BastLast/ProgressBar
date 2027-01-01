@@ -8,7 +8,6 @@
     <string name="help">힌트</string>
     <string name="skip">이 레벨 건너뛰기 ›</string>
     <string name="play_again">레벨 다시 하기</string>
-    <string name="look">스타일</string>
     <string name="look_colour">레벨마다 다른 색</string>
     <string name="look_mono">흑백</string>
     <string name="look_full">풀 컬러</string>

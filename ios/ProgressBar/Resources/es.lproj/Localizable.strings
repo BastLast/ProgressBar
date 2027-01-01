@@ -25,7 +25,7 @@
 "hint_10_1" = "Esta vez, la bola no vuelve sola.";
 "hint_10_2" = "Mándala por donde ha venido.";
 "hint_11_1" = "La barra se mueve cuando se mueve el teléfono.";
-"hint_11_2" = "Tumbado no vale. ¡Más derecho!";
+"hint_11_2" = "Tumbado de lado no sirve. ¡Arriba!";
 "hint_12_1" = "Con toquecitos no basta.";
 "hint_12_2" = "Todo se para en cuanto sueltas.";
 "hint_13_1" = "Vigila la barra cada vez que cambies una cifra.";
@@ -100,7 +100,7 @@
 "hint_45_2" = "Basta un dedo, si no se levanta.";
 "hint_46_1" = "Chis. Se está durmiendo.";
 "hint_46_2" = "Mécela, como a un bebé.";
-"hint_47_1" = "Fíjate también en sus vecinas.";
+"hint_47_1" = "Cada casilla arrastra a sus vecinas.";
 "hint_47_2" = "Toca la casilla que late.";
 "hint_48_1" = "Fíjate en dónde caen las migas.";
 "hint_48_2" = "La barra podría recogerlas, si rascaras en el sitio adecuado.";
@@ -222,7 +222,6 @@
 "keep_searching" = "Sigo buscando";
 "level83_shortcut" = "100 %";
 "levels" = "Niveles";
-"look" = "Estilo";
 "look_colour" = "Un color por nivel";
 "look_full" = "A todo color";
 "look_mono" = "Blanco y negro";

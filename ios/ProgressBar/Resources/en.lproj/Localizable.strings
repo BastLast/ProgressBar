@@ -25,7 +25,7 @@
 "hint_10_1" = "This time, the ball does not come back by itself.";
 "hint_10_2" = "Send it back where it came from.";
 "hint_11_1" = "The bar moves when the phone moves.";
-"hint_11_2" = "Lying down will not do. Straighter!";
+"hint_11_2" = "On its side will not do. Up it gets!";
 "hint_12_1" = "Tapping is not enough.";
 "hint_12_2" = "It all stops as soon as you let go.";
 "hint_13_1" = "Watch the bar whenever you change a digit.";
@@ -100,7 +100,7 @@
 "hint_45_2" = "One finger is enough, as long as it never leaves the screen.";
 "hint_46_1" = "Shh. It is falling asleep.";
 "hint_46_2" = "Rock it, as you would a baby.";
-"hint_47_1" = "Mind its neighbours too.";
+"hint_47_1" = "Each square takes its neighbours along.";
 "hint_47_2" = "Touch the square that is beating.";
 "hint_48_1" = "Watch where the crumbs fall.";
 "hint_48_2" = "The bar could catch them, if you scratched in the right place.";
@@ -222,7 +222,6 @@
 "keep_searching" = "Keep looking";
 "level83_shortcut" = "100%";
 "levels" = "Levels";
-"look" = "Style";
 "look_colour" = "A colour per level";
 "look_full" = "Full colour";
 "look_mono" = "Black and white";

@@ -8,7 +8,6 @@
     <string name="help">Een hint</string>
     <string name="skip">Dit level overslaan ›</string>
     <string name="play_again">Level opnieuw spelen</string>
-    <string name="look">Stijl</string>
     <string name="look_colour">Een kleur per level</string>
     <string name="look_mono">Zwart-wit</string>
     <string name="look_full">Volle kleur</string>

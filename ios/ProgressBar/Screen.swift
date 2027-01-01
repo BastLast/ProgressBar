@@ -443,6 +443,8 @@ final class Game: UIViewController {
     }
 
     @objc private func woke() {
+        // Shown by the way back in, it would stay
+        setNeedsUpdateOfHomeIndicatorAutoHidden()
         settled = 0
         last = 0
         if let leftAt { screen?.woke(after: Date().timeIntervalSince(leftAt)) }

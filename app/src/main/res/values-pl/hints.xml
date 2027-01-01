@@ -44,7 +44,7 @@
     </string-array>
     <string-array name="hints_11">
         <item>Pasek rusza się, gdy rusza się telefon.</item>
-        <item>Na leżąco nic z tego. Prościej!</item>
+        <item>Na boku nic z tego. Wstajemy!</item>
     </string-array>
     <string-array name="hints_12">
         <item>Samo stukanie nie wystarczy.</item>
@@ -187,7 +187,7 @@
         <item>Ukołysz go, jak niemowlę.</item>
     </string-array>
     <string-array name="hints_47">
-        <item>Zwróć uwagę też na sąsiadów.</item>
+        <item>Każde pole pociąga za sobą sąsiadów.</item>
         <item>Dotknij pola, które pulsuje.</item>
     </string-array>
     <string-array name="hints_48">

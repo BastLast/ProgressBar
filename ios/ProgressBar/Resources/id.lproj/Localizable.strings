@@ -25,7 +25,7 @@
 "hint_10_1" = "Kali ini bolanya tidak kembali sendiri.";
 "hint_10_2" = "Kirim dia kembali ke tempat asalnya.";
 "hint_11_1" = "Bilahnya bergerak kalau ponselnya bergerak.";
-"hint_11_2" = "Sambil rebahan tidak bisa. Lebih tegak!";
+"hint_11_2" = "Berbaring miring tidak akan berhasil. Ayo berdiri!";
 "hint_12_1" = "Ketuk-ketuk saja tidak cukup.";
 "hint_12_2" = "Begitu kamu lepas, semuanya berhenti.";
 "hint_13_1" = "Perhatikan bilahnya setiap kali kamu mengganti angka.";
@@ -100,7 +100,7 @@
 "hint_45_2" = "Satu jari cukup, asal tidak diangkat.";
 "hint_46_1" = "Sst. Ia mulai tertidur.";
 "hint_46_2" = "Ayun-ayunkan, seperti menimang bayi.";
-"hint_47_1" = "Perhatikan juga tetangganya.";
+"hint_47_1" = "Setiap kotak menyeret tetangganya.";
 "hint_47_2" = "Sentuh kotak yang berdenyut.";
 "hint_48_1" = "Perhatikan ke mana remahnya jatuh.";
 "hint_48_2" = "Bar bisa menampungnya, kalau kamu menggosok di tempat yang tepat.";
@@ -222,7 +222,6 @@
 "keep_searching" = "Cari lagi";
 "level83_shortcut" = "100%";
 "levels" = "Level";
-"look" = "Gaya";
 "look_colour" = "Satu warna per level";
 "look_full" = "Penuh warna";
 "look_mono" = "Hitam putih";

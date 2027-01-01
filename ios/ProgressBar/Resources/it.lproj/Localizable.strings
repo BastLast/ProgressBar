@@ -25,7 +25,7 @@
 "hint_10_1" = "Stavolta la pallina non torna da sola.";
 "hint_10_2" = "Rimandala da dove è venuta.";
 "hint_11_1" = "La barra si muove quando si muove il telefono.";
-"hint_11_2" = "Sdraiato non va bene. Più dritto!";
+"hint_11_2" = "Sdraiato su un fianco non va. In piedi!";
 "hint_12_1" = "I colpetti non bastano.";
 "hint_12_2" = "Si ferma tutto appena lasci.";
 "hint_13_1" = "Tieni d’occhio la barra quando cambi una cifra.";
@@ -100,7 +100,7 @@
 "hint_45_2" = "Basta un dito, se non si alza mai.";
 "hint_46_1" = "Sst. Si sta addormentando.";
 "hint_46_2" = "Cullala, come faresti con un bimbo.";
-"hint_47_1" = "Guarda anche le sue vicine.";
+"hint_47_1" = "Ogni casella si porta dietro le vicine.";
 "hint_47_2" = "Tocca la casella che pulsa.";
 "hint_48_1" = "Guarda dove cadono le briciole.";
 "hint_48_2" = "La barra potrebbe raccoglierle, se grattassi nel punto giusto.";
@@ -222,7 +222,6 @@
 "keep_searching" = "Continuo a cercare";
 "level83_shortcut" = "100%";
 "levels" = "Livelli";
-"look" = "Stile";
 "look_colour" = "Un colore per livello";
 "look_full" = "Tutto colore";
 "look_mono" = "Bianco e nero";

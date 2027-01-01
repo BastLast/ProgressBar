@@ -4,7 +4,6 @@
     <string name="levels">Levels</string>
     <string name="explain">Info</string>
     <string name="settings">Settings</string>
-    <string name="look">Style</string>
     <string name="look_colour">A colour per level</string>
     <string name="look_mono">Black and white</string>
     <string name="look_full">Full colour</string>

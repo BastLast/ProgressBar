@@ -25,7 +25,7 @@
 "hint_10_1" = "Bu sefer top kendiliğinden geri gelmiyor.";
 "hint_10_2" = "Onu geldiği yere geri yolla.";
 "hint_11_1" = "Telefon kımıldayınca çubuk da kımıldıyor.";
-"hint_11_2" = "Yatarak olmaz. Daha dik!";
+"hint_11_2" = "Yan yatarak olmaz. Haydi, ayağa!";
 "hint_12_1" = "Dokunup geçmek yetmez.";
 "hint_12_2" = "Bıraktığın an her şey duruyor.";
 "hint_13_1" = "Rakam değiştirirken gözün çubukta olsun.";
@@ -100,7 +100,7 @@
 "hint_45_2" = "Ekrandan hiç kalkmazsa tek parmak yeter.";
 "hint_46_1" = "Şşş. Uykuya dalıyor.";
 "hint_46_2" = "Onu salla, bebek uyutur gibi.";
-"hint_47_1" = "Komşularına da dikkat et.";
+"hint_47_1" = "Her kare komşularını da peşinden sürükler.";
 "hint_47_2" = "Atan kareye dokun.";
 "hint_48_1" = "Kırıntıların nereye düştüğüne bak.";
 "hint_48_2" = "Doğru yeri kazısan çubuk onları toplayabilirdi.";
@@ -222,7 +222,6 @@
 "keep_searching" = "Aramaya devam";
 "level83_shortcut" = "%100";
 "levels" = "Bölümler";
-"look" = "Stil";
 "look_colour" = "Her bölüme bir renk";
 "look_full" = "Tam renk";
 "look_mono" = "Siyah beyaz";

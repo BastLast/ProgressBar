@@ -4,7 +4,6 @@
     <string name="levels">Niveaux</string>
     <string name="explain">Tuto</string>
     <string name="settings">Réglages</string>
-    <string name="look">Style</string>
     <string name="look_colour">Une couleur par niveau</string>
     <string name="look_mono">Noir et blanc</string>
     <string name="look_full">Pleine couleur</string>

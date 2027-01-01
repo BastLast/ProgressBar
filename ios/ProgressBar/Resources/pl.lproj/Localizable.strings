@@ -25,7 +25,7 @@
 "hint_10_1" = "Tym razem kulka sama nie wróci.";
 "hint_10_2" = "Odeślij ją tam, skąd przyszła.";
 "hint_11_1" = "Pasek rusza się, gdy rusza się telefon.";
-"hint_11_2" = "Na leżąco nic z tego. Prościej!";
+"hint_11_2" = "Na boku nic z tego. Wstajemy!";
 "hint_12_1" = "Samo stukanie nie wystarczy.";
 "hint_12_2" = "Wszystko staje, gdy tylko puścisz.";
 "hint_13_1" = "Obserwuj pasek, gdy zmieniasz cyfrę.";
@@ -100,7 +100,7 @@
 "hint_45_2" = "Wystarczy jeden palec, jeśli go nie oderwiesz.";
 "hint_46_1" = "Cii. Zasypia.";
 "hint_46_2" = "Ukołysz go, jak niemowlę.";
-"hint_47_1" = "Zwróć uwagę też na sąsiadów.";
+"hint_47_1" = "Każde pole pociąga za sobą sąsiadów.";
 "hint_47_2" = "Dotknij pola, które pulsuje.";
 "hint_48_1" = "Zobacz, gdzie spadają okruchy.";
 "hint_48_2" = "Pasek mógłby je złapać, gdyby zdrapywać we właściwym miejscu.";
@@ -222,7 +222,6 @@
 "keep_searching" = "Szukam dalej";
 "level83_shortcut" = "100%";
 "levels" = "Poziomy";
-"look" = "Styl";
 "look_colour" = "Kolor na każdy poziom";
 "look_full" = "Pełny kolor";
 "look_mono" = "Czarno-biały";

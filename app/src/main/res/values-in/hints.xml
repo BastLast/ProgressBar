@@ -44,7 +44,7 @@
     </string-array>
     <string-array name="hints_11">
         <item>Bilahnya bergerak kalau ponselnya bergerak.</item>
-        <item>Sambil rebahan tidak bisa. Lebih tegak!</item>
+        <item>Berbaring miring tidak akan berhasil. Ayo berdiri!</item>
     </string-array>
     <string-array name="hints_12">
         <item>Ketuk-ketuk saja tidak cukup.</item>
@@ -187,7 +187,7 @@
         <item>Ayun-ayunkan, seperti menimang bayi.</item>
     </string-array>
     <string-array name="hints_47">
-        <item>Perhatikan juga tetangganya.</item>
+        <item>Setiap kotak menyeret tetangganya.</item>
         <item>Sentuh kotak yang berdenyut.</item>
     </string-array>
     <string-array name="hints_48">

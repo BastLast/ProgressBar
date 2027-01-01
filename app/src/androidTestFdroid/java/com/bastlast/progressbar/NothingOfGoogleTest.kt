@@ -51,7 +51,7 @@ class NothingOfGoogleTest : Player() {
     @Test fun theSettingsKeepTheLooksTheSoundAndTheTokens() = open(Settings::class.java).run {
         assertEquals(texts(R.string.sound) + "" + context.getString(R.string.back), keys())
         assertTrue(onScreen { views().any { it.id == R.id.tokens } })
-        assertTrue(onScreen { views().any { it is TextView && it.text.toString() == context.getString(R.string.look) } })
+        assertTrue(onScreen { views().any { it is TextView && it.text.toString() == context.getString(R.string.settings) } })
     }
 
     @Test fun theRunKeepsItsBestTimeAlone() {

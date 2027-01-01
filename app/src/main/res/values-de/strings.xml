@@ -8,7 +8,6 @@
     <string name="help">Ein Tipp</string>
     <string name="skip">Level überspringen ›</string>
     <string name="play_again">Level wiederholen</string>
-    <string name="look">Stil</string>
     <string name="look_colour">Eine Farbe pro Level</string>
     <string name="look_mono">Schwarz-weiß</string>
     <string name="look_full">Volle Farbe</string>
