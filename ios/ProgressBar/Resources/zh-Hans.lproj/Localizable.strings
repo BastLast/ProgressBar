@@ -10,7 +10,6 @@
 "code_wrong" = "这个代码没有用";
 "crownicles" = "Crownicles，一款中世纪冒险游戏";
 "crownicles_url" = "https://crownicles.com/en/";
-"explain" = "说明";
 "frame" = "待填满的框";
 "game_center_no" = "不用了";
 "game_center_offer" = "第一个成就！\n要把你的成就保存到 Game Center 吗？\n否则，任何数据都不会离开你的设备。";
@@ -245,7 +244,6 @@
 "play_again" = "重玩一关";
 "plug" = "电源插头";
 "rate" = "给游戏评分";
-"rules" = "填满进度条，进入下一关。每次填满的方法都不同：用手指或手机，自己找出来吧。\n\n卡住了吗？过一会儿会出现“？”：可以看提示，也可以用一枚代币跳过本关。一开始你有一枚代币。";
 "run_go" = "出发";
 "run_new_record" = "刷新最佳时间！";
 "run_passed" = "跳过的关卡：%1$d";

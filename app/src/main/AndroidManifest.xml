@@ -57,7 +57,6 @@
             </intent-filter>
         </activity>
         <activity android:name=".MainActivity" android:screenOrientation="landscape" />
-        <activity android:name=".About" android:screenOrientation="landscape" />
         <activity android:name=".Settings" android:screenOrientation="landscape" android:windowSoftInputMode="stateHidden|adjustPan" />
         <activity android:name=".StartOver" android:screenOrientation="landscape" />
         <activity android:name=".LevelChoice" android:screenOrientation="landscape" />

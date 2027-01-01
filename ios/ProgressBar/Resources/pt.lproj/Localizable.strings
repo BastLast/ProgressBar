@@ -10,7 +10,6 @@
 "code_wrong" = "Este código não faz nada";
 "crownicles" = "Crownicles, um jogo de aventura medieval";
 "crownicles_url" = "https://crownicles.com/en/";
-"explain" = "Info";
 "frame" = "Uma moldura para preencher";
 "game_center_no" = "Agora não";
 "game_center_offer" = "Primeira conquista!\nGuardar as suas no Game Center?\nSenão, nada sai do seu aparelho.";
@@ -245,7 +244,6 @@
 "play_again" = "Jogar um nível de novo";
 "plug" = "Uma tomada";
 "rate" = "Avaliar o jogo";
-"rules" = "Encha a barra para passar ao próximo nível. Ela enche de um jeito diferente a cada vez: descubra como, com os dedos ou com o celular.\n\nTravou? Depois de um tempo aparece um “?”: ele dá dicas e, por uma ficha, permite pular o nível. Você começa com uma ficha.";
 "run_go" = "Vamos lá";
 "run_new_record" = "Novo recorde!";
 "run_passed" = "Níveis pulados: %1$d";

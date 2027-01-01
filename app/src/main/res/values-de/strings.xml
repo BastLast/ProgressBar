@@ -2,7 +2,6 @@
 <resources>
     <string name="play">Spielen</string>
     <string name="levels">Level</string>
-    <string name="explain">Info</string>
     <string name="settings">Optionen</string>
     <string name="back">Zurück</string>
     <string name="help">Ein Tipp</string>
@@ -19,6 +18,5 @@
     <string name="same_author">Vom selben Entwickler</string>
     <string name="crownicles">Crownicles, ein mittelalterliches Abenteuerspiel</string>
     <string name="the_end">Bravo, alle Balken sind voll!\nDanke fürs Spielen. Weitere Level folgen.</string>
-    <string name="rules">Fülle den Balken, um ins nächste Level zu kommen. Er füllt sich jedes Mal anders: Finde heraus wie, mit den Fingern oder mit dem Handy.\n\nHängst du fest? Nach einer Weile erscheint ein „?“: Es gibt Tipps, und für eine Marke kannst du das Level überspringen. Du beginnst mit einer Marke.</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 </resources>

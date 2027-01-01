@@ -63,7 +63,6 @@ enum Debug {
     private static func screen(_ name: String, _ game: Game) -> Screen {
         switch name {
         case "levels": return LevelChoice(game)
-        case "about": return About(game)
         case "settings": return Settings(game)
         case "end": return TheEnd(game)
         case "speedrun": return Speedrun(game)
@@ -122,7 +121,7 @@ enum Debug {
         let only = Set((options.string(forKey: "only") ?? "").split(separator: ",").compactMap { Int($0) })
         var scenes: [(String, () -> Void)] = []
         for look in looks {
-            for name in ["menu", "levels", "about", "settings", "end", "speedrun", "workshop", "chain", "editor", "rules"] where only.isEmpty {
+            for name in ["menu", "levels", "settings", "end", "speedrun", "workshop", "chain", "editor", "rules"] where only.isEmpty {
                 scenes.append(("\(look.rawValue)-\(name)", { game.progress.look = look; game.show(screen(name, game)) }))
             }
             for (index, id) in Levels.order.enumerated() where only.isEmpty || only.contains(id) {

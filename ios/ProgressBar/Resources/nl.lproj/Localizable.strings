@@ -10,7 +10,6 @@
 "code_wrong" = "Deze code doet niets";
 "crownicles" = "Crownicles, een middeleeuws avonturenspel";
 "crownicles_url" = "https://crownicles.com/en/";
-"explain" = "Info";
 "frame" = "Een kader om te vullen";
 "game_center_no" = "Nee, bedankt";
 "game_center_offer" = "Eerste prestatie!\nDie van jou bewaren in Game Center?\nAnders verlaat niets je apparaat.";
@@ -245,7 +244,6 @@
 "play_again" = "Level opnieuw spelen";
 "plug" = "Een stekker";
 "rate" = "Beoordeel het spel";
-"rules" = "Vul de balk om naar het volgende level te gaan. Hij vult zich elke keer anders: ontdek hoe, met je vingers of met de telefoon.\n\nZit je vast? Na een tijdje verschijnt er een ‘?’: die geeft hints, en voor een munt kun je het level overslaan. Je begint met één munt.";
 "run_go" = "Aan de slag";
 "run_new_record" = "Nieuw record!";
 "run_passed" = "Overgeslagen levels: %1$d";

@@ -10,7 +10,6 @@
 "code_wrong" = "このコードは使えません";
 "crownicles" = "Crownicles、中世の冒険ゲーム";
 "crownicles_url" = "https://crownicles.com/en/";
-"explain" = "説明";
 "frame" = "うめる枠";
 "game_center_no" = "いいえ";
 "game_center_offer" = "はじめての達成！\n記録をGame Centerに残しますか？\n残さなければ、何も端末の外に出ません。";
@@ -245,7 +244,6 @@
 "play_again" = "レベルをもう一度遊ぶ";
 "plug" = "電源プラグ";
 "rate" = "ゲームを評価する";
-"rules" = "バーを満タンにすると次のレベルに進みます。ため方は毎回ちがいます。指やスマホを使って見つけてください。\n\n行き詰まったら、しばらくすると「？」が現れます。ヒントを見たり、トークン1枚でレベルをスキップしたりできます。トークンは最初に1枚あります。";
 "run_go" = "はじめる";
 "run_new_record" = "ベストタイム更新！";
 "run_passed" = "スキップしたレベル：%1$d";

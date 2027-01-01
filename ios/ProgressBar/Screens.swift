@@ -34,7 +34,6 @@ final class Menu: Screen {
         let keys = [
             key(text("play"), "play") { [game] in game.play(game.progress.current) },
             key(text("levels"), "levels") { [game] in game.show(LevelChoice(game)) },
-            key(text("explain"), "explain") { [game] in game.show(About(game)) },
             key(text("settings"), "settings") { [game] in game.show(Settings(game)) }
         ]
         let isRunOpen = game.run.isUnlocked
@@ -276,16 +275,6 @@ private final class Tile: UIControl {
 
     override func layoutSubviews() { super.layoutSubviews(); label.at(bounds.midX, bounds.midY) }
     @objc private func pressed() { onPress?() }
-}
-
-final class About: Screen {
-    override func opened() {
-        let rules = Text(text("rules"), Fonts.medium(20), paint.ink).fit(W - 130)
-        let high = 58 + 18 + rules.bounds.height + 24 + 64, top = (H - high) / 2
-        title(text("explain"), 48, W / 2, top + 29)
-        add(rules, W / 2, top + 76 + rules.bounds.height / 2)
-        row([key(text("back"), "back") { [game] in game.menu() }], gap: 0, y: top + high - 32)
-    }
 }
 
 /// Where the player chooses how the game looks, each look being shown as a small level painted with it; and

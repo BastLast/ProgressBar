@@ -10,7 +10,6 @@
 "code_wrong" = "Bu kod bir işe yaramıyor";
 "crownicles" = "Crownicles, bir Orta Çağ macera oyunu";
 "crownicles_url" = "https://crownicles.com/en/";
-"explain" = "Bilgi";
 "frame" = "Doldurulacak bir çerçeve";
 "game_center_no" = "Hayır, teşekkürler";
 "game_center_offer" = "İlk başarı!\nBaşarıların Game Center’da saklansın mı?\nYoksa cihazından hiçbir şey çıkmaz.";
@@ -245,7 +244,6 @@
 "play_again" = "Bir bölümü yeniden oyna";
 "plug" = "Bir elektrik fişi";
 "rate" = "Oyunu değerlendir";
-"rules" = "Sonraki bölüme geçmek için çubuğu doldur. Her seferinde farklı dolar: nasıl olduğunu parmaklarınla ya da telefonla sen bul.\n\nTakıldın mı? Bir süre sonra bir “?” belirir: ipucu verir, bir jeton karşılığında da bölümü atlatır. Bir jetonla başlarsın.";
 "run_go" = "Haydi";
 "run_new_record" = "Yeni rekor!";
 "run_passed" = "Geçilen bölümler: %1$d";

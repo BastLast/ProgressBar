@@ -79,10 +79,6 @@ class MainActivity : Screen(R.layout.activity_main) {
         startActivity(Intent(this, Speedrun::class.java))
     }
 
-    fun explain(view: View) {
-        startActivity(Intent(this, About::class.java))
-    }
-
     fun settings(view: View) {
         startActivity(Intent(this, Settings::class.java))
     }

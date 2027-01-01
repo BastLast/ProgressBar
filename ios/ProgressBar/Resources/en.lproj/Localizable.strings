@@ -10,7 +10,6 @@
 "code_wrong" = "This code does nothing";
 "crownicles" = "Crownicles, a medieval adventure game";
 "crownicles_url" = "https://crownicles.com/en/";
-"explain" = "Info";
 "frame" = "A frame to fill";
 "game_center_no" = "No thanks";
 "game_center_offer" = "First achievement!\nKeep yours on Game Center?\nOtherwise, nothing leaves your device.";
@@ -245,7 +244,6 @@
 "play_again" = "Play a level again";
 "plug" = "A power plug";
 "rate" = "Rate the game";
-"rules" = "Fill the bar to reach the next level. It fills differently every time: it is up to you to find out how, with your fingers or with the phone.\n\nStuck? After a while, a “?” shows up: it gives hints and, for a token, lets you skip the level. You have one token to start with.";
 "run_go" = "Let's go";
 "run_new_record" = "A new best time!";
 "run_passed" = "Levels skipped: %1$d";

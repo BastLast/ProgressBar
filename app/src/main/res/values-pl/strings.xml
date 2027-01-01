@@ -2,7 +2,6 @@
 <resources>
     <string name="play">Graj</string>
     <string name="levels">Poziomy</string>
-    <string name="explain">Info</string>
     <string name="settings">Opcje</string>
     <string name="back">Wróć</string>
     <string name="help">Wskazówka</string>
@@ -19,6 +18,5 @@
     <string name="same_author">Od tego samego twórcy</string>
     <string name="crownicles">Crownicles, średniowieczna gra przygodowa</string>
     <string name="the_end">Brawo, wszystkie paski są pełne!\nDziękujemy za grę. Będzie więcej poziomów.</string>
-    <string name="rules">Wypełnij pasek, aby przejść do następnego poziomu. Za każdym razem wypełnia się inaczej: odkryj jak, palcami albo telefonem.\n\nUtknęło? Po chwili pojawi się „?”: daje wskazówki, a za żeton pozwala pominąć poziom. Na początek masz jeden żeton.</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 </resources>

@@ -10,7 +10,6 @@
 "code_wrong" = "Ce code ne donne rien";
 "crownicles" = "Crownicles, un jeu d'aventure médiéval";
 "crownicles_url" = "https://crownicles.com/";
-"explain" = "Tuto";
 "frame" = "Un cadre à remplir";
 "game_center_no" = "Non merci";
 "game_center_offer" = "Premier succès !\nGarder les vôtres sur Game Center ?\nSinon, rien ne quitte votre appareil.";
@@ -245,7 +244,6 @@
 "play_again" = "Rejouer un niveau";
 "plug" = "Une prise électrique";
 "rate" = "Noter le jeu";
-"rules" = "Remplissez la barre pour passer au niveau suivant. Elle se remplit chaque fois autrement : à vous de trouver comment, avec les doigts ou avec le téléphone.\n\nVous séchez ? Au bout d'un moment, un « ? » apparaît : il donne des indices et, contre un jeton, permet de passer le niveau. Vous commencez avec un jeton.";
 "run_go" = "C'est parti";
 "run_new_record" = "Nouveau record !";
 "run_passed" = "Niveaux passés : %1$d";

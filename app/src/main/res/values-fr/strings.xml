@@ -2,14 +2,12 @@
 <resources>
     <string name="play">Jouer</string>
     <string name="levels">Niveaux</string>
-    <string name="explain">Tuto</string>
     <string name="settings">Réglages</string>
     <string name="look_colour">Une couleur par niveau</string>
     <string name="look_mono">Noir et blanc</string>
     <string name="look_full">Pleine couleur</string>
     <string name="sound">Son</string>
     <string name="back">Retour</string>
-    <string name="rules">Remplissez la barre pour passer au niveau suivant. Elle se remplit chaque fois autrement : à vous de trouver comment, avec les doigts ou avec le téléphone.\n\nVous séchez ? Au bout d\'un moment, un « ? » apparaît : il donne des indices et, contre un jeton, permet de passer le niveau. Vous commencez avec un jeton.</string>
     <string name="the_end">Bravo, toutes les barres sont pleines !\nMerci d\'avoir joué. D\'autres niveaux arriveront.</string>
     <string name="play_again">Rejouer un niveau</string>
     <string name="help">Un indice</string>

@@ -10,7 +10,6 @@
 "code_wrong" = "쓸 수 없는 코드예요";
 "crownicles" = "Crownicles, 중세 모험 게임";
 "crownicles_url" = "https://crownicles.com/en/";
-"explain" = "정보";
 "frame" = "채워야 할 틀";
 "game_center_no" = "아니요";
 "game_center_offer" = "첫 업적 달성!\n업적을 Game Center에 보관할까요?\n원하지 않으면 아무것도 기기 밖으로 나가지 않아요.";
@@ -245,7 +244,6 @@
 "play_again" = "레벨 다시 하기";
 "plug" = "전원 플러그";
 "rate" = "게임 평가하기";
-"rules" = "바를 가득 채우면 다음 레벨로 넘어갑니다. 채우는 방법은 매번 달라요. 손가락이나 휴대폰으로 직접 찾아보세요.\n\n막혔나요? 조금 기다리면 “?”가 나타나요. 힌트를 보거나, 토큰 하나로 레벨을 건너뛸 수 있어요. 처음에 토큰 하나를 갖고 시작해요.";
 "run_go" = "시작하기";
 "run_new_record" = "최고 기록 경신!";
 "run_passed" = "건너뛴 레벨: %1$d";

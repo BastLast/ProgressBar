@@ -2,7 +2,6 @@
 <resources>
     <string name="play">Играть</string>
     <string name="levels">Уровни</string>
-    <string name="explain">Инфо</string>
     <string name="settings">Настройки</string>
     <string name="back">Назад</string>
     <string name="help">Подсказка</string>
@@ -19,6 +18,5 @@
     <string name="same_author">От того же автора</string>
     <string name="crownicles">Crownicles, средневековая приключенческая игра</string>
     <string name="the_end">Браво, все полоски заполнены!\nСпасибо за игру. Будут и новые уровни.</string>
-    <string name="rules">Заполните полоску, чтобы перейти на следующий уровень. Каждый раз она заполняется по-новому: догадайтесь как, пальцами или телефоном.\n\nНе получается? Через некоторое время появится «?»: он даёт подсказки, а за жетон позволяет пропустить уровень. В начале у вас один жетон.</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 </resources>

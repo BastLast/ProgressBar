@@ -54,11 +54,6 @@
 
         <Button
             style="@style/Key"
-            android:onClick="explain"
-            android:text="@string/explain" />
-
-        <Button
-            style="@style/Key"
             android:onClick="settings"
             android:text="@string/settings" />
     </LinearLayout>
