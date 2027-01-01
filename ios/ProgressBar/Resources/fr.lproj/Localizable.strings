@@ -123,8 +123,8 @@
 "hint_4_2" = "Un doigt peut aussi glisser. Mais pas dans n'importe quel sens.";
 "hint_50_1" = "Le sable est en bas.";
 "hint_50_2" = "Quand un sablier est fini, qu'est-ce qu'on en fait ?";
-"hint_51_1" = "Où est passée la barre ?";
-"hint_51_2" = "Les deux points n'attendent qu'un trait.";
+"hint_51_1" = "Le feutre est vide. Mais il y a de l'encre sur le tableau.";
+"hint_51_2" = "Il ne va jamais jusqu'au bout. Mais ce qui est tracé reste.";
 "hint_52_1" = "Vous avez le code sous les yeux. Il était dans chaque niveau.";
 "hint_52_2" = "Il est écrit en grand. En très grand.";
 "hint_53_1" = "Il pleut, et la barre reste au sec.";
@@ -287,7 +287,7 @@
 "scene48" = "Une couche à gratter recouvre tout ; un coin gratté laisse voir le bout d'une barre vide, ouverte sur le dessus";
 "scene49" = "Un cadenas, et un champ où écrire un mot de passe";
 "scene50" = "Un sablier dont tout le sable est en bas";
-"scene51" = "Pas de barre, seulement deux points là où elle commence et finit ; le premier bat";
+"scene51" = "Un tableau blanc sans barre : seulement deux taches d'encre, là où elle devrait commencer et finir, et un feutre vide qui attend";
 "scene53" = "Il pleut, et un parapluie ouvert couvre la barre";
 "scene54" = "Une bille qui roule, et un anneau qui bat autour d'un trou au bord de l'écran";
 "scene55" = "Le niveau est vu de beaucoup trop près : le bas des chiffres et un bout de la barre, énormes";

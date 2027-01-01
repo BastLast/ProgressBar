@@ -203,8 +203,8 @@
         <item>Cuando un reloj de arena se acaba, ¿qué se hace con él?</item>
     </string-array>
     <string-array name="hints_51">
-        <item>¿Dónde se ha metido la barra?</item>
-        <item>Los dos puntos solo esperan una línea.</item>
+        <item>El rotulador está vacío. Pero hay tinta en la pizarra.</item>
+        <item>Nunca llega hasta el final. Pero lo que se dibuja se queda.</item>
     </string-array>
     <string-array name="hints_52">
         <item>Tienes el código delante. Estaba en todos los niveles.</item>

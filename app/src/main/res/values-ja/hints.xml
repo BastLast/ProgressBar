@@ -203,8 +203,8 @@
         <item>砂時計が終わったら、ふつうどうする？</item>
     </string-array>
     <string-array name="hints_51">
-        <item>バーはどこへ行った？</item>
-        <item>二つの点は、線を待っているだけ。</item>
+        <item>ペンは空っぽ。でも、ボードの上にインクがある。</item>
+        <item>最後まで届くことはない。でも、描いたものは残る。</item>
     </string-array>
     <string-array name="hints_52">
         <item>暗証番号は目の前にあります。どのレベルにもありました。</item>

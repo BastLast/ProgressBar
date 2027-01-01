@@ -123,8 +123,8 @@
 "hint_4_2" = "Parmak kaymayı da bilir. Ama her yöne değil.";
 "hint_50_1" = "Kum aşağıda.";
 "hint_50_2" = "Kum saati bitince ne yaparsın?";
-"hint_51_1" = "Çubuk nereye gitti?";
-"hint_51_2" = "İki nokta sadece bir çizgi bekliyor.";
+"hint_51_1" = "Kalem boş. Ama tahtada mürekkep var.";
+"hint_51_2" = "Hiçbir zaman sonuna kadar gidemiyor. Ama çizilen kalıyor.";
 "hint_52_1" = "Kod gözünün önünde. Her bölümde vardı.";
 "hint_52_2" = "Büyük yazılmış. Çok büyük.";
 "hint_53_1" = "Yağmur yağıyor ama çubuk kuru kalıyor.";
@@ -287,7 +287,7 @@
 "scene48" = "Kazınacak bir katman her şeyi kaplıyor; kazınmış bir köşeden, üstü açık boş bir çubuğun ucu görünüyor";
 "scene49" = "Bir asma kilit ve parola yazılacak bir alan";
 "scene50" = "Tüm kumu altta olan bir kum saati";
-"scene51" = "Çubuk yok, yalnızca başlaması ve bitmesi gereken yerlerde iki nokta var; ilki atıyor";
+"scene51" = "Çubuğu olmayan beyaz bir tahta: yalnızca başlaması ve bitmesi gereken yerlerde iki mürekkep lekesi ve bekleyen boş bir keçeli kalem";
 "scene53" = "Yağmur yağıyor ve açık bir şemsiye çubuğu örtüyor";
 "scene54" = "Yuvarlanan bir bilye ve ekranın kenarındaki deliğin çevresinde atan bir halka";
 "scene55" = "Bölüm çok fazla yakından görünüyor: rakamların altı ve çubuğun bir parçası, kocaman";

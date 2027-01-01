@@ -123,8 +123,8 @@
 "hint_4_2" = "Un dedo también se desliza. Pero no hacia cualquier lado.";
 "hint_50_1" = "La arena está abajo.";
 "hint_50_2" = "Cuando un reloj de arena se acaba, ¿qué se hace con él?";
-"hint_51_1" = "¿Dónde se ha metido la barra?";
-"hint_51_2" = "Los dos puntos solo esperan una línea.";
+"hint_51_1" = "El rotulador está vacío. Pero hay tinta en la pizarra.";
+"hint_51_2" = "Nunca llega hasta el final. Pero lo que se dibuja se queda.";
 "hint_52_1" = "Tienes el código delante. Estaba en todos los niveles.";
 "hint_52_2" = "Está escrito en grande. Muy grande.";
 "hint_53_1" = "Llueve, y la barra sigue seca.";
@@ -287,7 +287,7 @@
 "scene48" = "Una capa para rascar lo cubre todo; una esquina rascada deja ver el extremo de una barra vacía, abierta por arriba";
 "scene49" = "Un candado, y un campo donde escribir una contraseña";
 "scene50" = "Un reloj de arena con toda la arena abajo";
-"scene51" = "No hay barra, solo dos puntos donde debería empezar y acabar; el primero late";
+"scene51" = "Una pizarra blanca sin barra: solo dos manchas de tinta, donde debería empezar y acabar, y un rotulador vacío que espera";
 "scene53" = "Llueve, y un paraguas abierto cubre la barra";
 "scene54" = "Una canica que rueda, y un anillo que late alrededor de un agujero en el borde de la pantalla";
 "scene55" = "El nivel se ve desde demasiado cerca: la parte baja de las cifras y un trozo de la barra, enormes";

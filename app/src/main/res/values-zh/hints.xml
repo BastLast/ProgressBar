@@ -203,8 +203,8 @@
         <item>沙漏漏完了，该拿它怎么办？</item>
     </string-array>
     <string-array name="hints_51">
-        <item>进度条去哪儿了？</item>
-        <item>那两个点，就差一条线了。</item>
+        <item>笔是空的。可是白板上有墨水。</item>
+        <item>它总是画不到头。但画好的会留下。</item>
     </string-array>
     <string-array name="hints_52">
         <item>密码就在你眼前。每一关里都有。</item>

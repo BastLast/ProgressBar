@@ -123,8 +123,8 @@
 "hint_4_2" = "Um dedo também desliza. Mas não para qualquer lado.";
 "hint_50_1" = "A areia está embaixo.";
 "hint_50_2" = "Quando uma ampulheta termina, o que se faz com ela?";
-"hint_51_1" = "Onde foi parar a barra?";
-"hint_51_2" = "Os dois pontos só estão esperando um traço.";
+"hint_51_1" = "A canetinha está vazia. Mas há tinta no quadro.";
+"hint_51_2" = "Ela nunca chega até o fim. Mas o que foi traçado fica.";
 "hint_52_1" = "O código está bem na sua frente. Estava em todos os níveis.";
 "hint_52_2" = "Está escrito bem grande. Grande mesmo.";
 "hint_53_1" = "Está chovendo, e a barra continua seca.";
@@ -287,7 +287,7 @@
 "scene48" = "Uma camada para raspar cobre tudo; um canto raspado deixa ver a ponta de uma barra vazia, aberta em cima";
 "scene49" = "Um cadeado, e um campo para escrever uma senha";
 "scene50" = "Uma ampulheta com toda a areia embaixo";
-"scene51" = "Nenhuma barra, só dois pontos onde ela deveria começar e terminar; o primeiro pulsa";
+"scene51" = "Um quadro branco sem barra: só duas manchas de tinta, onde ela deveria começar e terminar, e uma canetinha vazia que espera";
 "scene53" = "Está chovendo, e um guarda-chuva aberto cobre a barra";
 "scene54" = "Uma bolinha que rola, e um anel que pulsa em volta de um buraco na borda da tela";
 "scene55" = "O nível é visto de perto demais: a parte de baixo dos algarismos e um pedaço da barra, enormes";

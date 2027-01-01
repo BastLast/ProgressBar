@@ -203,8 +203,8 @@
         <item>Quando uma ampulheta termina, o que se faz com ela?</item>
     </string-array>
     <string-array name="hints_51">
-        <item>Onde foi parar a barra?</item>
-        <item>Os dois pontos só estão esperando um traço.</item>
+        <item>A canetinha está vazia. Mas há tinta no quadro.</item>
+        <item>Ela nunca chega até o fim. Mas o que foi traçado fica.</item>
     </string-array>
     <string-array name="hints_52">
         <item>O código está bem na sua frente. Estava em todos os níveis.</item>

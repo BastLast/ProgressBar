@@ -203,8 +203,8 @@
         <item>Quand un sablier est fini, qu\'est-ce qu\'on en fait ?</item>
     </string-array>
     <string-array name="hints_51">
-        <item>Où est passée la barre ?</item>
-        <item>Les deux points n\'attendent qu\'un trait.</item>
+        <item>Le feutre est vide. Mais il y a de l\'encre sur le tableau.</item>
+        <item>Il ne va jamais jusqu\'au bout. Mais ce qui est tracé reste.</item>
     </string-array>
     <string-array name="hints_52">
         <item>Vous avez le code sous les yeux. Il était dans chaque niveau.</item>

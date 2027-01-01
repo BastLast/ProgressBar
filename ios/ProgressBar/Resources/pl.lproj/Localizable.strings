@@ -123,8 +123,8 @@
 "hint_4_2" = "Palec też umie się ślizgać. Ale nie w każdą stronę.";
 "hint_50_1" = "Piasek jest na dole.";
 "hint_50_2" = "Co się robi z klepsydrą, gdy się przesypie?";
-"hint_51_1" = "Gdzie się podział pasek?";
-"hint_51_2" = "Te dwie kropki czekają tylko na kreskę.";
+"hint_51_1" = "Pisak jest pusty. Ale na tablicy jest atrament.";
+"hint_51_2" = "Nigdy nie dociera do końca. Ale to, co narysowane, zostaje.";
 "hint_52_1" = "Kod masz przed oczami. Był na każdym poziomie.";
 "hint_52_2" = "Jest napisany dużym drukiem. Bardzo dużym.";
 "hint_53_1" = "Pada, a pasek jest suchy.";
@@ -287,7 +287,7 @@
 "scene48" = "Warstwa do zdrapania zakrywa wszystko; w zdrapanym rogu widać koniec pustego paska, otwartego od góry";
 "scene49" = "Kłódka i pole do wpisania hasła";
 "scene50" = "Klepsydra z całym piaskiem na dole";
-"scene51" = "Nie ma paska, tylko dwie kropki tam, gdzie powinien się zaczynać i kończyć; pierwsza pulsuje";
+"scene51" = "Biała tablica bez paska: tylko dwie plamy atramentu, tam gdzie powinien się zaczynać i kończyć, i pusty pisak, który czeka";
 "scene53" = "Pada deszcz, a otwarty parasol zasłania pasek";
 "scene54" = "Tocząca się kulka i pulsujący pierścień wokół dziury przy krawędzi ekranu";
 "scene55" = "Poziom widać ze zbyt bliska: dół cyfr i kawałek paska, ogromne";

@@ -123,8 +123,8 @@
 "hint_4_2" = "A finger can slide, too. But not just any way.";
 "hint_50_1" = "The sand is at the bottom.";
 "hint_50_2" = "When an hourglass is done, what do you do with it?";
-"hint_51_1" = "Where has the bar gone?";
-"hint_51_2" = "The two dots are only waiting for a line.";
+"hint_51_1" = "The pen is empty. But there is ink on the board.";
+"hint_51_2" = "It never gets all the way. But what is drawn stays.";
 "hint_52_1" = "The code is in front of you. It was in every level.";
 "hint_52_2" = "It is written in big letters. Very big.";
 "hint_53_1" = "It is raining, and the bar stays dry.";
@@ -287,7 +287,7 @@
 "scene48" = "A layer to scratch covers everything; a scratched corner shows the end of an empty bar, open at the top";
 "scene49" = "A padlock, and a field where to write a password";
 "scene50" = "An hourglass with all its sand at the bottom";
-"scene51" = "No bar, only two dots where it should start and end; the first one is beating";
+"scene51" = "A whiteboard without a bar: only two blots of ink, where it should start and end, and an empty felt pen that waits";
 "scene53" = "It is raining, and an open umbrella covers the bar";
 "scene54" = "A ball that rolls, and a ring pulsing around a hole at the edge of the screen";
 "scene55" = "The level is seen from much too near: the bottom of the digits and a piece of the bar, huge";

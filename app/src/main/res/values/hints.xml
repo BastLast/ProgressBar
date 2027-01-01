@@ -203,8 +203,8 @@
         <item>When an hourglass is done, what do you do with it?</item>
     </string-array>
     <string-array name="hints_51">
-        <item>Where has the bar gone?</item>
-        <item>The two dots are only waiting for a line.</item>
+        <item>The pen is empty. But there is ink on the board.</item>
+        <item>It never gets all the way. But what is drawn stays.</item>
     </string-array>
     <string-array name="hints_52">
         <item>The code is in front of you. It was in every level.</item>

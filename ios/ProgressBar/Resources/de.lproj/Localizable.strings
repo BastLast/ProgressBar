@@ -123,8 +123,8 @@
 "hint_4_2" = "Auch ein Finger kann gleiten. Aber nicht in jede Richtung.";
 "hint_50_1" = "Der Sand ist unten.";
 "hint_50_2" = "Was macht man mit einer Sanduhr, wenn sie durchgelaufen ist?";
-"hint_51_1" = "Wo ist der Balken geblieben?";
-"hint_51_2" = "Die zwei Punkte warten nur auf einen Strich.";
+"hint_51_1" = "Der Stift ist leer. Aber auf der Tafel ist Tinte.";
+"hint_51_2" = "Er kommt nie ganz bis ans Ende. Aber was gezeichnet ist, bleibt.";
 "hint_52_1" = "Du hast den Code vor Augen. Wie in jedem Level.";
 "hint_52_2" = "Er steht ganz groß da. Riesengroß.";
 "hint_53_1" = "Es regnet, und der Balken bleibt trocken.";
@@ -287,7 +287,7 @@
 "scene48" = "Eine Schicht zum Rubbeln bedeckt alles; eine freigekratzte Ecke zeigt das Ende eines leeren, oben offenen Balkens";
 "scene49" = "Ein Vorhängeschloss und ein Feld für ein Passwort";
 "scene50" = "Eine Sanduhr, deren Sand ganz unten liegt";
-"scene51" = "Kein Balken, nur zwei Punkte, wo er anfangen und enden sollte; der erste pulsiert";
+"scene51" = "Eine weiße Tafel ohne Balken: nur zwei Tintenkleckse, wo er anfangen und enden sollte, und ein leerer Filzstift, der wartet";
 "scene53" = "Es regnet, und ein offener Regenschirm bedeckt den Balken";
 "scene54" = "Eine rollende Murmel und ein pulsierender Ring um ein Loch am Bildschirmrand";
 "scene55" = "Das Level ist viel zu nah zu sehen: der untere Teil der Ziffern und ein Stück des Balkens, riesig";
