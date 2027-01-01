@@ -66,7 +66,7 @@
 "hint_29_2" = "Il ne s'endort que dans le noir, écran compris.";
 "hint_2_1" = "Un seul bouton ne suffit pas.";
 "hint_2_2" = "Jamais deux fois de suite le même.";
-"hint_31_1" = "Il n'y a qu'un morceau. Il en faudrait plusieurs.";
+"hint_31_1" = "Il n'y a qu'un morceau. Il en faudrait deux.";
 "hint_31_2" = "Laissez le doigt dessus : votre téléphone sait faire des copies.";
 "hint_32_1" = "Regardez l'heure avant d'appuyer.";
 "hint_32_2" = "La barre suit les secondes. Quand sera-t-elle pleine ?";
@@ -300,6 +300,7 @@
 "scene81" = "Une clé USB devant sa prise";
 "scene82" = "Une route bordée d'arbres jusqu'à l'horizon, une barre minuscule tout au bout, et de larges pointillés au premier plan";
 "scene83" = "L'icône du jeu, et un doigt appuyé longuement dessus";
+"scene84" = "Un naufragé sur une île minuscule avec un palmier sifflote comme si tout allait bien ; la barre est l'horizon, et un tout petit bateau est à l'autre bout";
 "scene85" = "1 pour cent, et deux gros zéros";
 "scene86" = "Une tirelire cochon sous la barre, une pièce à moitié sortie de la fente de son dos";
 "scene87" = "Une barre pleine, toute fine, qui gonfle par moments";

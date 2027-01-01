@@ -66,7 +66,7 @@
 "hint_29_2" = "Dia hanya tertidur dalam gelap, termasuk layarnya.";
 "hint_2_1" = "Satu tombol saja tidak cukup.";
 "hint_2_2" = "Jangan tombol yang sama dua kali berturut-turut.";
-"hint_31_1" = "Potongannya cuma satu. Kamu butuh beberapa.";
+"hint_31_1" = "Potongannya cuma satu. Kamu butuh dua.";
 "hint_31_2" = "Tahan jarimu di atasnya: ponselmu pandai membuat salinan.";
 "hint_32_1" = "Lihat jam dulu sebelum menekan.";
 "hint_32_2" = "Bilahnya mengikuti detik. Kapan penuhnya?";
@@ -300,6 +300,7 @@
 "scene81" = "Diska USB di depan colokannya";
 "scene82" = "Jalan yang diapit pepohonan sampai ke cakrawala, bar mungil di ujungnya, dan garis putus-putus lebar di latar depan";
 "scene83" = "Ikon permainan, dan jari yang menekannya lama";
+"scene84" = "Orang terdampar di pulau mungil dengan pohon kelapa bersiul seolah semua baik-baik saja; bar adalah cakrawala, dan kapal mungil ada di ujung lainnya";
 "scene85" = "1 persen, dan dua angka nol besar";
 "scene86" = "Celengan babi di bawah bilah, sekeping koin separuh keluar dari celah di punggungnya";
 "scene87" = "Bar penuh, sangat tipis, yang sesekali menggembung";

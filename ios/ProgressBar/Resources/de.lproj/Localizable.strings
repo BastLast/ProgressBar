@@ -66,7 +66,7 @@
 "hint_29_2" = "Es schläft nur im Dunkeln ein, auch der Bildschirm muss dunkel sein.";
 "hint_2_1" = "Ein Knopf allein reicht nicht.";
 "hint_2_2" = "Nie zweimal denselben hintereinander.";
-"hint_31_1" = "Es gibt nur ein Stück. Du brauchst mehrere.";
+"hint_31_1" = "Es gibt nur ein Stück. Du brauchst zwei.";
 "hint_31_2" = "Lass den Finger drauf: Dein Handy weiß, wie man Kopien macht.";
 "hint_32_1" = "Schau auf die Uhr, bevor du drückst.";
 "hint_32_2" = "Der Balken folgt den Sekunden. Wann ist er voll?";
@@ -300,6 +300,7 @@
 "scene81" = "Ein USB-Stecker vor seiner Buchse";
 "scene82" = "Eine von Bäumen gesäumte Straße bis zum Horizont, ganz hinten ein winziger Balken und vorne breite Striche";
 "scene83" = "Das Symbol des Spiels und ein Finger, der lange darauf drückt";
+"scene84" = "Eine gestrandete Person auf einer winzigen Insel mit Palme pfeift, als wäre alles in Ordnung; der Balken ist der Horizont, an seinem anderen Ende ein winziges Schiff";
 "scene85" = "1 Prozent und zwei große Nullen";
 "scene86" = "Ein Sparschwein unter dem Balken, eine Münze ragt halb aus dem Schlitz auf seinem Rücken";
 "scene87" = "Ein voller, ganz dünner Balken, der ab und zu anschwillt";
