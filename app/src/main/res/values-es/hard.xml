@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="hard_short">Todos los niveles, pero peor</string>
-    <string name="hard_rules">Los mismos niveles, pero peor. Un fallo y el nivel vuelve a empezar. Gana quien menos caiga.</string>
-    <string name="hard_record">Récord de caídas: %1$d · %2$s</string>
+    <string name="hard_rules">Los mismos niveles, pero peor. Un fallo y el nivel vuelve a empezar. Gana quien rompa menos barras.</string>
+    <string name="hard_record">Récord de barras rotas: %1$d · %2$s</string>
     <string name="hard_new_record">¡Nuevo récord!</string>
-    <string name="hard_falls">Caídas</string>
-    <string name="hard_falls_count">Caídas: %1$d</string>
+    <string name="hard_falls">Barras rotas</string>
+    <string name="hard_falls_count">Barras rotas: %1$d</string>
     <string name="hard_none">Ileso</string>
-    <string name="hard_skip">¿Saltar este nivel?\nCaídas que suma: %1$d.</string>
-    <string name="hard_restart_sure">¿Volver al primer nivel? Esta subida se olvidará.</string>
+    <string name="hard_skip">¿Saltar este nivel?\nBarras rotas que suma: %1$d.</string>
+    <string name="hard_restart_sure">¿Volver al primer nivel? Esta partida se olvidará.</string>
     <string name="hard_practice">Practicar</string>
     <string name="hard_share">Compartir</string>
 </resources>

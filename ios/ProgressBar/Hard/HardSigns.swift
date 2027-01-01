@@ -75,29 +75,6 @@ final class FallSign: UIView {
     }
 }
 
-enum Cracks {
-    /// From its top to its bottom, or across it: shares of the width and of the height of what breaks.
-    private static let lines: [[(CGFloat, CGFloat)]] = [
-        [(0.30, 0.10), (0.43, 0.33), (0.32, 0.50), (0.52, 0.69), (0.42, 0.92)],
-        [(0.98, 0.34), (0.74, 0.42), (0.66, 0.58), (0.44, 0.52)],
-        [(0.02, 0.66), (0.20, 0.60), (0.36, 0.72), (0.47, 0.64), (0.72, 0.84)]
-    ]
-
-    /// One line more for each fall, three at most, then whole again.
-    static func draw(_ falls: Int, on number: UIView, _ ground: UIColor) {
-        number.subviews.forEach { if $0.accessibilityIdentifier == "crack" { $0.removeFromSuperview() } }
-        let size = number.bounds.size
-        for line in lines.prefix(falls % (lines.count + 1)) {
-            number.piece(stroke: ground, width: size.height * 0.034) { path in
-                for (index, point) in line.enumerated() {
-                    let p = CGPoint(x: point.0 * size.width, y: point.1 * size.height)
-                    index == 0 ? path.move(to: p) : path.addLine(to: p)
-                }
-            }.named("crack")
-        }
-    }
-}
-
 extension Bar {
     /// Its colour runs out of it, downwards.
     func drain() {

@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="hard_short">所有关卡，更狠</string>
-    <string name="hard_rules">同样的关卡，更狠。一次失误，本关重来。跌倒最少者胜。</string>
-    <string name="hard_record">最少跌倒：%1$d · %2$s</string>
+    <string name="hard_rules">同样的关卡，更狠。一次失误，本关重来。断掉的进度条最少者胜。</string>
+    <string name="hard_record">最少断条：%1$d · %2$s</string>
     <string name="hard_new_record">新纪录！</string>
-    <string name="hard_falls">跌倒</string>
-    <string name="hard_falls_count">跌倒：%1$d</string>
+    <string name="hard_falls">断掉的进度条</string>
+    <string name="hard_falls_count">断掉的进度条：%1$d</string>
     <string name="hard_none">毫发无伤</string>
-    <string name="hard_skip">跳过这一关？\n计入跌倒次数：%1$d</string>
-    <string name="hard_restart_sure">从第一关重新开始？这次攀登将被清除。</string>
+    <string name="hard_skip">跳过这一关？\n计入断掉的进度条：%1$d</string>
+    <string name="hard_restart_sure">从第一关重新开始？这次挑战将被清除。</string>
     <string name="hard_practice">练习</string>
     <string name="hard_share">分享</string>
 </resources>

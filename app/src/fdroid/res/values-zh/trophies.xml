@@ -68,13 +68,13 @@
         <item>通过代码收到一个关卡。</item>
         <item>通过代码收到一条关卡链。</item>
         <item>通过 10 个收到的关卡。</item>
-        <item>在 HARDCORE 攀登中第一次跌倒。</item>
-        <item>在一次 HARDCORE 攀登中越过前 25 关。</item>
-        <item>在一次 HARDCORE 攀登中越过前 75 关。</item>
-        <item>完成一次 HARDCORE 攀登。</item>
-        <item>在 HARDCORE 攀登中连续通过 10 关而不跌倒。</item>
-        <item>在 HARDCORE 攀登中通过一个让你跌倒至少九次的关卡。</item>
-        <item>以少于 50 次跌倒完成一次 HARDCORE 攀登。</item>
+        <item>在 HARDCORE 挑战中第一次弄断进度条。</item>
+        <item>在一次 HARDCORE 挑战中越过前 25 关。</item>
+        <item>在一次 HARDCORE 挑战中越过前 75 关。</item>
+        <item>完成一次 HARDCORE 挑战。</item>
+        <item>在 HARDCORE 挑战中连续通过 10 关而不弄断进度条。</item>
+        <item>在 HARDCORE 挑战中通过一个弄断至少九条进度条的关卡。</item>
+        <item>以少于 50 条断掉的进度条完成一次 HARDCORE 挑战。</item>
         <item>只剩下一点火星。</item>
         <item>那个按钮真诱人。</item>
         <item>一下就够了。</item>

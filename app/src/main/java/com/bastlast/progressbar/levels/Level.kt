@@ -37,7 +37,6 @@ import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import com.bastlast.progressbar.Achievement
 import com.bastlast.progressbar.Achievements
-import com.bastlast.progressbar.Cracks
 import com.bastlast.progressbar.Hard
 import com.bastlast.progressbar.HardSigns
 import com.bastlast.progressbar.Hardcore
@@ -598,6 +597,9 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     /** Seconds to win the hard version, once its fuse is lit. */
     protected open val fuse = Hardcore.FUSE_SECONDS
 
+    /** A level where one counts in one's head has none: it would tell the time. What ends such a level is its own rule. */
+    protected open val hasFuse = true
+
     /** What leaving the hard version does, once it was touched. */
     protected enum class WhenLeft { FALLS, BURNS, WAITS }
 
@@ -640,6 +642,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
 
     private fun layFuse(saved: Bundle?) {
         findViewById<ViewGroup>(R.id.level).addView(signs, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, (SIGNS_DP * resources.displayMetrics.density).toInt()))
+        signs.hasFuse = hasFuse
         // A screen made again goes on where it was; unless the game was killed meanwhile, which was a fall
         if (saved != null && (isChangingScreens || mode == Mode.PRACTICE)) {
             burnt = saved.getFloat(BURNT)
@@ -649,7 +652,6 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         isChangingScreens = false
         if (mode != Mode.CLIMB) return
         signs.falls = Hard.total(this)
-        Cracks.draw(number, Hard.fallsOn(this, javaClass.id))
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -703,7 +705,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         tickedAt = now
         if (!asking) {
             lived += passed
-            if (lived > Hardcore.GRACE_MS) burnt += passed * haste
+            if (lived > Hardcore.GRACE_MS && hasFuse) burnt += passed * haste
         }
         signs.burn(1 - burnt / fuseLasts, passed / SECOND_MS)
         if (filled > 0) begin()
@@ -753,7 +755,6 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
             if (mode == Mode.CLIMB) {
                 Hard.fall(this, javaClass.id)
                 signs.falls = Hard.total(this)
-                Cracks.draw(number, Hard.fallsOn(this, javaClass.id))
                 @Suppress("DEPRECATION")
                 signs.announceForAccessibility(signs.contentDescription)
             }

@@ -5,6 +5,7 @@ import UIKit
 /// and paste it in the other, with the menu of the phone, until it is long enough. Each copy flies up to the bar.
 final class CopyPaste: Level {
     override var whenLeft: WhenLeft { .burns }
+    override var fuse: Double { 75 }
     private static let piece = "██████████", pieces = 2, lid: CGFloat = 26, lasts = 0.45
     private let frameToFill = UITextField()
     private let stage = UIView(), machine = UIView(), lid = Shape(), pad = Shape(), light = UIView(), start = UIView(), copy = UIView()

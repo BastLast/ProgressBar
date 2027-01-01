@@ -1,16 +1,26 @@
 import UIKit
 
-/// The clock of the game is wrong: set it to the time it is.
+/// The cuckoo clock of the game is wrong: set it to the time it is. Its cuckoo comes out now and then to see, shakes its
+/// head at any other time, and sings at the right one.
+///
+/// HARDCORE: the clock is seen in a mirror, its hands go the other way round, and no plate tells the time they show.
 final class WrongClock: Level {
     private enum Hand { case hours, minutes }
+    private static let radius: CGFloat = 88
     /// Read here so that a test may choose the time.
     var now: () -> Date = Date.init
-    private var minutes = 0.0, right = 0.0
+    private(set) var minutes = 0.0
+    private var right = 0.0
     private var held: Hand?, last = 0.0
     private(set) var middle = CGPoint.zero
-    private var radius: CGFloat = 0
-    private let hours = Shape(), long = Shape(), seconds = Shape()
     private var reading: Text!
+    private var bird: Picture!, hands: Picture!, swing: Picture!
+    private var age: CGFloat = 0
+    /// The cuckoo: how far out of its door, how much it still says no, and when it comes to see.
+    private var out: CGFloat = 0, no: CGFloat = 0, nextLook = 2.5
+    /// Which way the hands go round for the finger.
+    var way: CGFloat { hard(1, -1) }
+    override var fuse: Double { 50 }
 
     /// Minutes since noon or midnight.
     private var wanted: Double {
@@ -24,45 +34,36 @@ final class WrongClock: Level {
     }
 
     override func build() {
-        bar.center.y = H - 30
+        let radius = WrongClock.radius, low = H - 24 - barY
+        bar.center.y = H - 24
         number.font = Fonts.heavy(76)
         number.fit().at(cornerLeft + number.bounds.width / 2, 58)
-        radius = min(150, (H - 118) / 2)
         // Leaves the clues their corner
-        middle = CGPoint(x: min(W / 2, barLeft + barWidth - 242 - radius), y: (H - 118) / 2 + 16)
+        let x = min(0, barWidth / 2 - 262 - radius), y: CGFloat = 8
+        middle = CGPoint(x: W / 2 + x, y: barY + y)
         minutes = (wanted + .random(in: 185...535)).truncatingRemainder(dividingBy: 720)
-        let dial = Shape(stroke: paint.ink, width: 5), marks = Shape(stroke: paint.ink, width: 4)
-        dial.draw { $0.append(UIBezierPath(ovalIn: CGRect(x: -self.radius, y: -self.radius, width: self.radius * 2, height: self.radius * 2))) }
-        marks.draw { path in
-            for hour in 0..<12 {
-                let turn = CGFloat(hour) * .pi / 6, from = self.radius - 12, to = from - (hour % 3 == 0 ? 18 : 9)
-                path.move(to: CGPoint(x: sin(turn) * from, y: -cos(turn) * from))
-                path.addLine(to: CGPoint(x: sin(turn) * to, y: -cos(turn) * to))
-            }
-        }
-        let hands: [(Shape, UIColor, CGFloat, CGFloat, CGFloat)] = [
-            (hours, paint.ink, 13, 0, radius * 0.5), (long, paint.fill, 7, 0, radius * 0.8), (seconds, paint.ink, 2, -18, radius * 0.85)
-        ]
-        add(dial, middle.x, middle.y)
-        add(marks, middle.x, middle.y)
-        for (hand, color, width, from, to) in hands {
-            hand.shape.strokeColor = color.cgColor
-            hand.shape.lineWidth = width
-            hand.draw { $0.move(to: CGPoint(x: 0, y: -from)); $0.addLine(to: CGPoint(x: 0, y: -to)) }
-            add(hand, middle.x, middle.y)
-        }
-        reading = Text("00:00", .monospacedDigitSystemFont(ofSize: 30, weight: .bold), paint.ink).fit()
-        reading.sized(130, 40)
+        swing = Picture(self, CGRect(x: x - 90, y: y + radius, width: 180, height: low - y - radius)) { [unowned self] in Crayon(on: $0, time: self.age).pendulum(x, y + radius + 16, low - 42) }
+        let hasPlate = !isHard
+        _ = Picture(self, CGRect(x: x - 134, y: y - radius - 90, width: 268, height: radius * 2 + 130)) { Crayon(on: $0, time: 0).chalet(x, y, radius, hasPlate) }
+        bird = Picture(self, CGRect(x: x - 120, y: y - radius - 82, width: 240, height: 90)) { [unowned self] in self.cuckoo(Crayon(on: $0, time: self.age), x, y - radius - 8) }
+        hands = Picture(self, CGRect(x: x - radius - 4, y: y - radius - 4, width: radius * 2 + 8, height: radius * 2 + 8)) { [unowned self] in self.dial(Crayon(on: $0, time: self.age), x, y) }
+        reading = Text("00:00", .monospacedDigitSystemFont(ofSize: 18, weight: .bold), paint.ink).fit()
+        reading.sized(80, 22)
         reading.named("reading")
-        add(reading, middle.x, middle.y + radius + 28)
+        reading.isHidden = isHard
+        add(reading, middle.x, middle.y + radius + 19)
         tick(0)
     }
 
-    private func angle(_ p: CGPoint) -> Double { atan2(Double(p.x - middle.x), Double(middle.y - p.y)) }
+    private func angle(_ p: CGPoint) -> Double { atan2(Double((p.x - middle.x) * way), Double(middle.y - p.y)) }
 
     override func down(_ p: CGPoint) {
-        let away = p.distance(to: middle)
-        guard away < radius + 34 else { return }
+        let away = p.distance(to: middle), radius = WrongClock.radius
+        guard away < radius * 1.35 else {
+            // Poked in its door, it comes to see who it is
+            if abs(p.x - middle.x) < 34 && p.y < middle.y { nextLook = 0 }
+            return
+        }
         last = angle(p)
         func gap(_ turn: Double) -> Double { let d = last - turn; return abs(atan2(sin(d), cos(d))) }
         let isHours = away < radius * 0.62 && gap(minutes / 720 * 2 * .pi) < gap(minutes / 60 * 2 * .pi)
@@ -77,17 +78,50 @@ final class WrongClock: Level {
     }
 
     override func up(_ p: CGPoint) {
-        if held != nil && off > 4 { seconds.shakeSideways(6); tap() }
+        if held != nil && off > 4 {
+            no = 1
+            tap()
+            Sounds.shared.play(.click)
+        }
         held = nil
     }
 
     override func tick(_ dt: Double) {
-        func turn(_ share: Double) -> CGAffineTransform { .init(rotationAngle: CGFloat(share * 2 * .pi)) }
-        hours.transform = turn(minutes / 720)
-        long.transform = turn(minutes / 60)
-        seconds.transform = turn(Double(Calendar.current.component(.second, from: now())) / 60)
         reading.set(String(format: "%d:%02d", minutes < 60 ? 12 : Int(minutes) / 60, Int(minutes) % 60))
         right = off <= 4 ? right + dt : 0
         filled = right * 100
+        live(dt)
+    }
+
+    override func advance(_ dt: Double) {
+        super.advance(dt)
+        if isWon { live(dt) }
+    }
+
+    private func live(_ dt: Double) {
+        age += CGFloat(dt)
+        no = max(0, no - CGFloat(dt) / 1.1)
+        nextLook -= dt
+        if nextLook < -1.3 { nextLook = .random(in: 3...6) }
+        out = out.towards(right > 0 ? 1 : no > 0.1 ? 0.9 : nextLook < 0 ? 0.72 : 0, right > 0 ? 7 : 11, CGFloat(dt))
+        swing.redraw()
+        bird.redraw()
+        hands.redraw()
+    }
+
+    private func cuckoo(_ crayon: Crayon, _ x: CGFloat, _ y: CGFloat) {
+        let song = CGFloat(min(1, right * 3))
+        crayon.cuckoo(x, y, out, song > 0 ? 0 : sin(age * 2.6) * way, no, song)
+        if song > 0 { crayon.cuckooSong(x, y - 22, song) }
+    }
+
+    private func dial(_ crayon: Crayon, _ x: CGFloat, _ y: CGFloat) {
+        let radius = WrongClock.radius
+        crayon.cuckooDial(x, y, radius, isHard)
+        crayon.carvedHand(x, y, CGFloat(minutes) / 2 * way, radius * 0.55, 8, paint.ink)
+        crayon.carvedHand(x, y, CGFloat(minutes) * 6 * way, radius * 0.84, 5, paint.fill)
+        crayon.at(x, y, turn: CGFloat(Calendar.current.component(.second, from: now())) * 6 * way) { crayon.line(0, 14, 0, -radius + 8, crayon.shade(0.6), 2) }
+        crayon.disc(x, y, 6, paint.ink)
+        crayon.disc(x, y, 2.5, paint.ground)
     }
 }

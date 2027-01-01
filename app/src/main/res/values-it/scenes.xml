@@ -17,7 +17,7 @@
     <string name="scene37">Una barra spessa con un buco; il pulsante sotto è grande quanto il buco</string>
     <string name="scene38">Una porta chiusa; qualcuno bussa tre volte</string>
     <string name="scene39">Un metro a nastro nella sua custodia, con un pulsante sopra</string>
-    <string name="scene40">Due barre, una sotto l’altra, ognuna con il suo pulsante; quella in basso è grigia</string>
+    <string name="scene40">Due file alle casse di un negozio, ognuna con il suo pulsante; quella in alto è la tua, quella in basso è grigia</string>
     <string name="scene41">La barra è un tubo che si riempie da solo e scoppia quando l\'acqua arriva a un punto debole; un\'anatra galleggia sulla pozzanghera sotto</string>
     <string name="scene42">Dei trattini al posto della barra, e uno schermo con una freccia che scende dal bordo superiore</string>
     <string name="scene43">Una barra spessa che smette di riempirsi, e un paio di forbici</string>
@@ -26,7 +26,7 @@
     <string name="scene46">Il numero ha gli occhi assonnati, sopra una culla che dondola piano</string>
     <string name="scene47">La barra è fatta di cinque caselle: le tre al centro sono piene, le due alle estremità sono vuote</string>
     <string name="scene48">Uno strato da grattare copre tutto; un angolo grattato lascia vedere l’estremità di una barra vuota, aperta in alto</string>
-    <string name="scene49">Un lucchetto, e un campo dove scrivere una password</string>
+    <string name="scene49">Un lucchetto con le braccia, addormentato accanto a un campo dove scrivere una password; la barra è il suo bilanciere</string>
     <string name="scene50">Una clessidra con tutta la sabbia in basso</string>
     <string name="scene51">Una lavagna bianca senza barra: solo due macchie d’inchiostro, dove dovrebbe iniziare e finire, e un pennarello vuoto che aspetta</string>
     <string name="scene53">Piove; qualcuno piccolo e imbronciato tiene la barra all\'asciutto sotto un grande ombrello, e il vento ne solleva i bordi</string>
@@ -34,7 +34,7 @@
     <string name="scene55">Il livello è visto da troppo vicino: la parte bassa delle cifre e un pezzo della barra, enormi</string>
     <string name="scene56">Una padella sotto un coperchio di vetro, con ventisei chicchi di mais, su un fuoco bassissimo; la manopola ogni tanto sussulta</string>
     <string name="scene57">Una lumaca all’inizio della barra</string>
-    <string name="scene58">Un orologio con le lancette</string>
+    <string name="scene58">Un orologio a cucù con le lancette e una targa con l’ora che segnano; il cucù esce a guardare</string>
     <string name="scene59">Tre biglie che scappano dal dito, e un recinto aperto a destra</string>
     <string name="scene60">Un pallone da basket a terra, sotto la barra, e una rete sotto lo zero, dipinto su un tabellone; il pubblico è appoggiato alla barra</string>
     <string name="scene61">Un telefono squilla sulla barra; il pappagallo accanto si tappa le orecchie e un vaso trema</string>

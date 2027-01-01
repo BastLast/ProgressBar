@@ -1,8 +1,8 @@
-Aïe | Tombez pour la première fois dans une ascension HARDCORE.
-Ça chauffe | Dépassez les 25 premiers niveaux d’une ascension HARDCORE.
-Chauffé à blanc | Dépassez les 75 premiers niveaux d’une ascension HARDCORE.
-Increvable | Allez au bout d’une ascension HARDCORE.
-Sans une égratignure | Gagnez dix niveaux de suite sans tomber dans une ascension HARDCORE.
-Dixième round | Dans une ascension HARDCORE gagnez un niveau qui vous a fait tomber neuf fois ou plus.
-Main de maître | Terminez une ascension HARDCORE avec moins de 50 chutes.
+Aïe | Cassez votre première barre dans une partie HARDCORE.
+Ça chauffe | Dépassez les 25 premiers niveaux d’une partie HARDCORE.
+Chauffé à blanc | Dépassez les 75 premiers niveaux d’une partie HARDCORE.
+Increvable | Allez au bout d’une partie HARDCORE.
+Sans une égratignure | Gagnez dix niveaux de suite sans casser de barre dans une partie HARDCORE.
+Dixième round | Dans une partie HARDCORE gagnez un niveau qui vous a cassé neuf barres ou plus.
+Main de maître | Terminez une partie HARDCORE avec moins de 50 barres cassées.
 Il était moins une | Il restait à peine une étincelle.

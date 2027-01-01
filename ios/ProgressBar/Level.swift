@@ -95,6 +95,8 @@ class Level: Screen {
     func hard<T>(_ base: T, _ hard: T) -> T { isHard ? hard : base }
     /// Seconds to win the hard version, once its fuse is lit.
     var fuse: Double { Hardcore.fuse }
+    /// A level where one counts in one's head has none: it would tell the time. What ends such a level is its own rule.
+    var hasFuse: Bool { true }
     /// What leaving the hard version does, once it was touched.
     enum WhenLeft { case falls, burns, waits }
     /// Leaving is a fall; but where leaving is the level or its tool, the fuse only burns meanwhile, or waits.
@@ -599,6 +601,7 @@ class Level: Screen {
 
     private func layFuse() {
         add(burner.sized(barWidth, 7), W / 2, 0).layer.zPosition = 65
+        burner.isHidden = !hasFuse
         // It was left without being lost: by now the rest may have burnt too
         if mode == .climb { burnt = game.hard.takeBurnt(id, whileAway: whenLeft == .burns) }
         burn(0)
@@ -606,14 +609,11 @@ class Level: Screen {
         fallSign.layer.zPosition = 60
         addSubview(fallSign)
         fallSign.set(game.hard.total, left: 63, 17)
-        crack()
     }
-
-    private func crack() { Cracks.draw(game.hard.falls[id] ?? 0, on: number, paint.ground) }
 
     private func burn(_ dt: Double) {
         guard isHard else { return }
-        if time > Hardcore.grace { burnt += dt }
+        if time > Hardcore.grace && hasFuse { burnt += dt }
         // At the very top of the window, which a tablet has above its canvas
         burner.center = CGPoint(x: W / 2, y: whole.minY + 6)
         burner.set(1 - burnt / fuseLasts, dt)
@@ -645,7 +645,6 @@ class Level: Screen {
         game.hard.fall(id)
         fallSign.set(game.hard.total, left: 63, 17)
         fallSign.beat(1.3, 0.3)
-        crack()
         UIAccessibility.post(notification: .announcement, argument: fallSign.accessibilityLabel)
     }
 

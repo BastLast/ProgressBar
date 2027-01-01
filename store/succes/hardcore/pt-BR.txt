@@ -1,8 +1,8 @@
-Ai | Caia pela primeira vez em uma subida HARDCORE.
-Está esquentando | Passe dos 25 primeiros níveis de uma subida HARDCORE.
-Incandescente | Passe dos 75 primeiros níveis de uma subida HARDCORE.
-Inquebrável | Chegue ao fim de uma subida HARDCORE.
-Sem um arranhão | Vença dez níveis seguidos sem cair em uma subida HARDCORE.
-Décimo assalto | Em uma subida HARDCORE vença um nível que fez você cair nove vezes ou mais.
-Mão de mestre | Termine uma subida HARDCORE com menos de 50 quedas.
+Ai | Quebre sua primeira barra em uma partida HARDCORE.
+Está esquentando | Passe dos 25 primeiros níveis de uma partida HARDCORE.
+Incandescente | Passe dos 75 primeiros níveis de uma partida HARDCORE.
+Inquebrável | Chegue ao fim de uma partida HARDCORE.
+Sem um arranhão | Vença dez níveis seguidos sem quebrar uma barra em uma partida HARDCORE.
+Décimo assalto | Em uma partida HARDCORE vença um nível que quebrou nove barras ou mais.
+Mão de mestre | Termine uma partida HARDCORE com menos de 50 barras quebradas.
 Por um triz | Mal restava uma faísca.

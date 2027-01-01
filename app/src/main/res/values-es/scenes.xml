@@ -17,7 +17,7 @@
     <string name="scene37">Una barra gruesa con un hueco; el botón de abajo es del tamaño del hueco</string>
     <string name="scene38">Una puerta cerrada; alguien llama tres veces</string>
     <string name="scene39">Una cinta métrica en su carcasa, con un botón encima</string>
-    <string name="scene40">Dos barras, una debajo de la otra, cada una con su botón; la de abajo es gris</string>
+    <string name="scene40">Dos colas en las cajas de una tienda, cada una con su botón; la de arriba es la tuya y la de abajo es gris</string>
     <string name="scene41">La barra es una tubería que se llena sola y revienta cuando el agua llega a un punto débil; un pato flota en el charco de abajo</string>
     <string name="scene42">Una línea de puntos en lugar de la barra, y una pantalla con una flecha que baja desde el borde superior</string>
     <string name="scene43">Una barra gruesa que deja de llenarse, y unas tijeras</string>
@@ -26,7 +26,7 @@
     <string name="scene46">El número tiene los ojos medio cerrados, sobre una cuna que se mece despacio</string>
     <string name="scene47">La barra está hecha de cinco casillas: las tres del medio están llenas, las dos de los extremos están vacías</string>
     <string name="scene48">Una capa para rascar lo cubre todo; una esquina rascada deja ver el extremo de una barra vacía, abierta por arriba</string>
-    <string name="scene49">Un candado, y un campo donde escribir una contraseña</string>
+    <string name="scene49">Un candado con brazos, dormido junto a un campo para escribir una contraseña; la barra es su pesa</string>
     <string name="scene50">Un reloj de arena con toda la arena abajo</string>
     <string name="scene51">Una pizarra blanca sin barra: solo dos manchas de tinta, donde debería empezar y acabar, y un rotulador vacío que espera</string>
     <string name="scene53">Llueve; alguien pequeño y gruñón mantiene la barra seca bajo un gran paraguas, y el viento le levanta los bordes</string>
@@ -34,7 +34,7 @@
     <string name="scene55">El nivel se ve desde demasiado cerca: la parte baja de las cifras y un trozo de la barra, enormes</string>
     <string name="scene56">Una sartén bajo una tapa de cristal, con veintiséis granos de maíz, a fuego muy bajo; el mando da un respingo de vez en cuando</string>
     <string name="scene57">Un caracol al principio de la barra</string>
-    <string name="scene58">Un reloj de agujas</string>
+    <string name="scene58">Un reloj de cuco con sus agujas, y una placa con la hora que marcan; el cuco sale a mirar</string>
     <string name="scene59">Tres canicas que huyen del dedo, y un cercado abierto por la derecha</string>
     <string name="scene60">Un balón de baloncesto en el suelo, bajo la barra, y una red bajo el cero, pintado en un tablero; el público se apoya en la barra</string>
     <string name="scene61">Un teléfono suena sobre la barra; el loro de al lado se tapa los oídos y un jarrón tiembla</string>

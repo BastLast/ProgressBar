@@ -1,11 +1,9 @@
 package com.bastlast.progressbar.levels
 
 import android.graphics.Canvas
-import android.graphics.ColorFilter
 import android.graphics.Paint
-import android.graphics.PixelFormat
 import android.graphics.PointF
-import android.graphics.drawable.Drawable
+import android.graphics.Rect
 import android.os.Bundle
 import android.view.MotionEvent
 import android.view.View
@@ -66,22 +64,14 @@ class VideoBar : Level() {
             verticalBias = 0.2f
             marginStart = (10 * resources.displayMetrics.density).toInt()
         }
-        if (isHard) bar.foreground = Loaded()
+        if (isHard) bar.foreground = OverTheBar { come(it) }
         findViewById<View>(R.id.level).doOnLayout { bar.translationY = (low - BAR_UP) * scene.unit }
     }
 
     /** What has come, on the bar itself, ahead of what was seen. */
-    private inner class Loaded : Drawable() {
-        override fun draw(canvas: Canvas) {
-            val (wide, middle, half) = Triple(bounds.width() / 100f, bounds.exactCenterY(), 3 * scene.unit)
-            if (loaded > filled + 1) canvas.drawRoundRect(wide * filled + half, middle - half, wide * loaded - half, middle + half, half, half, scene.solid(scene.shade(0.5f)))
-        }
-
-        override fun setAlpha(alpha: Int) = Unit
-        override fun setColorFilter(filter: ColorFilter?) = Unit
-
-        @Deprecated("Deprecated in Java")
-        override fun getOpacity() = PixelFormat.TRANSLUCENT
+    private fun Canvas.come(box: Rect) {
+        val (wide, middle, half) = Triple(box.width() / 100f, box.exactCenterY(), 3 * scene.unit)
+        if (loaded > filled + 1) drawRoundRect(wide * filled + half, middle - half, wide * loaded - half, middle + half, half, half, scene.solid(scene.shade(0.5f)))
     }
 
     private fun touch(action: Int, finger: PointF) {

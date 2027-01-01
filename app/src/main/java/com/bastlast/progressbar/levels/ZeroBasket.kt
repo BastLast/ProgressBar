@@ -67,6 +67,9 @@ class ZeroBasket : Level() {
     private val home get() = PointF(-scene.edges.width() * 0.235f, floor - RADIUS)
 
     private var ball = Ball.WAITING
+
+    @get:VisibleForTesting
+    internal val isFlying get() = ball == Ball.FLYING
     private var x = Float.NaN
     private var y = 0f
     private var speedX = 0f

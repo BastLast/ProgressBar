@@ -68,13 +68,13 @@
         <item>Recibe un nivel gracias a un código.</item>
         <item>Recibe una cadena gracias a un código.</item>
         <item>Gana diez niveles recibidos.</item>
-        <item>Cae por primera vez en una subida HARDCORE.</item>
-        <item>Supera los 25 primeros niveles de una subida HARDCORE.</item>
-        <item>Supera los 75 primeros niveles de una subida HARDCORE.</item>
-        <item>Llega al final de una subida HARDCORE.</item>
-        <item>Gana diez niveles seguidos sin caer en una subida HARDCORE.</item>
-        <item>En una subida HARDCORE gana un nivel que te haya hecho caer nueve veces o más.</item>
-        <item>Termina una subida HARDCORE con menos de 50 caídas.</item>
+        <item>Rompe tu primera barra en una partida HARDCORE.</item>
+        <item>Supera los 25 primeros niveles de una partida HARDCORE.</item>
+        <item>Supera los 75 primeros niveles de una partida HARDCORE.</item>
+        <item>Llega al final de una partida HARDCORE.</item>
+        <item>Gana diez niveles seguidos sin romper una barra en una partida HARDCORE.</item>
+        <item>En una partida HARDCORE gana un nivel que te haya roto nueve barras o más.</item>
+        <item>Termina una partida HARDCORE con menos de 50 barras rotas.</item>
         <item>Apenas quedaba una chispa.</item>
         <item>El botón era tentador.</item>
         <item>Bastaba un solo gesto.</item>

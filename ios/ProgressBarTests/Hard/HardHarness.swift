@@ -80,15 +80,23 @@ extension SolveTests {
                 finish(within: 2)
                 XCTAssertTrue(isWon && falls == 0, "\(id) in \(size): won \(isWon), \(falls) falls")
             }
-            // Waiting burns the fuse, and costs one fall
+            // Waiting burns the fuse, and costs one fall; where there is none, the level has its own way to end
             openHard(id)
-            let lasts = level.fuse
-            wait(Hardcore.grace + lasts - 0.5)
-            let isWaitingEnough = id == 20
-            XCTAssertEqual(falls, 0, "\(id): a fall before the end of the fuse, for who does nothing")
-            XCTAssertEqual(isWon, isWaitingEnough, "\(id): won by who does nothing")
-            wait(Hardcore.rest + 0.6)
-            XCTAssertEqual(falls, isWaitingEnough ? 0 : 1, "\(id): what the fuse costs")
+            if let tower = level as? MinuteStrike {
+                tower.now = { [unowned tower] in Date(timeIntervalSince1970: 1_800_000_003 + tower.time) }
+                wait(18)
+                XCTAssertEqual(falls, 0, "the bell can still be rung")
+                wait(3)
+                XCTAssertEqual(falls, 1, "nobody rang it")
+            } else {
+                let lasts = level.fuse
+                wait(Hardcore.grace + lasts - 0.5)
+                let isWaitingEnough = id == 20
+                XCTAssertEqual(falls, 0, "\(id): a fall before the end of the fuse, for who does nothing")
+                XCTAssertEqual(isWon, isWaitingEnough, "\(id): won by who does nothing")
+                wait(Hardcore.rest + 0.6)
+                XCTAssertEqual(falls, isWaitingEnough ? 0 : 1, "\(id): what the fuse costs")
+            }
             // Whatever goes wrong in the same instant, one fall
             openHard(id)
             wait(Hardcore.grace + 0.1)
