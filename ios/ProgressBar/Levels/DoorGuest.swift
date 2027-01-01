@@ -30,6 +30,9 @@ final class DoorGuest: Chalk {
         call = 1
     }
 
+    /// The middle of the plate the number is on.
+    func plateY() -> CGFloat { top + 24 + (floor - top - 24) * 0.36 }
+
     func shift() -> CGFloat { sin(jolt * 9) * jolt * 6 }
 
     override func live(_ seconds: CGFloat) {

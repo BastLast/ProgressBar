@@ -25,7 +25,7 @@ import kotlin.math.sin
 class SlowSnail : Level() {
     private val scene: Scene by lazy { Scene(this, R.string.scene57, step = ::step, draw = { paint() }, touch = ::touch) }
 
-    override val fuse = 40
+    override val fuse = 50
 
     /** Seconds before the bird is over it again; less than 0, it is. */
     @VisibleForTesting
@@ -40,6 +40,11 @@ class SlowSnail : Level() {
     private var grip = 0f
     private var speed = 0f
     private var measured = 0L
+
+    /** The speed of the finger by its own clock, for the hard version: a phone that hiccups must not cost a fall. */
+    private var ownSpeed = 0f
+    private var moved = 0f
+    private var movedAt = 0L
 
     /** Seconds before it dares to come out; how far it is out of its shell, and its horns out of its head. */
     private var afraid = 0f
@@ -65,8 +70,19 @@ class SlowSnail : Level() {
                 last = at
                 grip = at - way
                 speed = 0f
+                ownSpeed = 0f
+                moved = at
+                movedAt = scene.touchedAt
             }
-            MotionEvent.ACTION_MOVE -> if (this.finger != null) this.finger = at
+            MotionEvent.ACTION_MOVE -> if (this.finger != null) {
+                this.finger = at
+                val lasted = scene.touchedAt - movedAt
+                if (lasted >= MEASURED_MS) {
+                    ownSpeed = abs(at - moved) * 1_000 / lasted
+                    moved = at
+                    movedAt = scene.touchedAt
+                }
+            }
             MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> this.finger = null
         }
     }
@@ -79,6 +95,7 @@ class SlowSnail : Level() {
         measured = now
         speed = speed.towards(if (finger == null) 0f else abs(finger - last) / elapsed, 9f, elapsed)
         last = finger ?: last
+        if (isHard) speed = if (finger == null || now - movedAt > 3 * MEASURED_MS) 0f else ownSpeed
         if (speed > tooFast) {
             if (isHard) fall()
             afraid = FEAR_SECONDS
@@ -227,8 +244,8 @@ class SlowSnail : Level() {
         /** Bars per second, for a tablet to be crossed in the same time as a phone. */
         const val FASTEST = 0.19f
         const val TOO_FAST = 0.36f
-        const val HARD_FASTEST = 0.13f
-        const val HARD_TOO_FAST = 0.24f
+        const val HARD_FASTEST = 0.15f
+        const val HARD_TOO_FAST = 0.27f
 
         /** The bird: how often, for how long it stays, comes and leaves, and how fast is still not too fast for it. */
         const val CYCLE = 4.6f
@@ -236,6 +253,7 @@ class SlowSnail : Level() {
         const val COMES = 1f
         const val LEAVES = 0.35f
         const val STILL = 0.05f
+        const val MEASURED_MS = 70L
         const val FEAR_SECONDS = 0.7f
 
         val SHELL = Path().apply {

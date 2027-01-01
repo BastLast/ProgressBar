@@ -68,6 +68,7 @@ class HardLot4Test : HardPlayer() {
         },
         // Where it comes back, which is where it is the slowest
         43 to {
+            live(1_200)
             waitFor { (this as SliceBar).content > 0.696f }
             val x = (onScreen { (this as SliceBar).content } * 2 - 1) * reach + 4
             if (!isOver) glide(x to -60f, x to 60f, during = 90)
@@ -85,10 +86,11 @@ class HardLot4Test : HardPlayer() {
         },
         // A little at a time, between two visits of the bird
         57 to {
+            live(600)
             while (!isOver) {
-                waitFor { (this as SlowSnail).safeFor > 2.4f }
+                waitFor { (this as SlowSnail).safeFor > 2.7f }
                 val way = filled() / 100f
-                if (!isOver) glide(62 - reach + way * (2 * reach - 124) to 60f, 62 - reach + (way + 0.17f) * (2 * reach - 124) to 60f, during = 1_600)
+                if (!isOver) glide(62 - reach + way * (2 * reach - 124) to 60f, 62 - reach + (way + 0.24f) * (2 * reach - 124) to 60f, during = 2_200)
             }
         },
         33 to {
@@ -114,7 +116,6 @@ class HardLot4Test : HardPlayer() {
         },
         43 to {
             val x = (0.63f * 2 - 1) * reach
-            rest(1_600)
             glide(x to -60f, x to 60f, during = 90)
             rest(900)
         },
@@ -160,25 +161,31 @@ class HardLot4Test : HardPlayer() {
         }
     }
 
-    @Test fun eachFallIsToldBefore() {
+    @Test fun theTapeWithoutItsBrake() {
         openHard(39).run {
-            rest(1_700)
+            live(1_700)
             drag(100 - reach to 5f, 0f to 5f)
             rest(300)
         }
-        assertEquals("without the brake", 1, falls)
+        assertEquals(1, falls)
+    }
+
+    @Test fun theBarrierIsDown() {
         openHard(33).run {
-            rest(1_600)
+            live(1_600)
             waitFor { (this as GoBack).isUp }
             waitFor { !(this as GoBack).isUp }
             goBack()
             rest(400)
         }
-        assertEquals("the barrier down", 1, falls)
+        assertEquals(1, falls)
+    }
+
+    @Test fun theSlothIsWoken() {
         openHard(46).run {
-            rest(1_700)
+            live(1_700)
             repeat(20) { if (!isOver) { feel(0f, 22f, 9f); rest(20) } }
         }
-        assertEquals("shaken", 1, falls)
+        assertEquals(1, falls)
     }
 }

@@ -33,7 +33,7 @@ final class KnockKnock: Level {
         guest.floor = bar.center.y - barY - 9
         guest.step(0)
         number.font = Fonts.heavy(60)
-        number.fit().at(W / 2, 24 + (guest.floor + barY - 24) * 0.36)
+        number.fit().at(W / 2, barY + guest.plateY())
         bringSubviewToFront(number)
     }
 

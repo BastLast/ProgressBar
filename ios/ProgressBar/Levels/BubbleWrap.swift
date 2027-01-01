@@ -82,6 +82,7 @@ final class BubbleWrap: Level {
     /// Every one burst once: what they held is free.
     private var isFree = false
     private var since = 0.0
+    private var before = CGPoint.zero
 
     override func build() {
         dog.step(0)
@@ -146,7 +147,17 @@ final class BubbleWrap: Level {
         if p.distance(to: last.center) < 46 && isFree { finish() } else if let index = bubble(at: p) { press(index) } else if number.frame.contains(p) { number.beat(1.06) }
     }
 
-    override func move(_ p: CGPoint) { if let index = bubble(at: p), flat[index] == nil { press(index) } }
+    override func down(_ p: CGPoint) { before = p }
+
+    /// However far the finger went since it was last heard of.
+    override func move(_ p: CGPoint) {
+        let steps = Int(p.distance(to: before) / 20) + 1
+        for step in 1...steps {
+            let way = CGFloat(step) / CGFloat(steps)
+            if let index = bubble(at: CGPoint(x: before.x + (p.x - before.x) * way, y: before.y + (p.y - before.y) * way)), flat[index] == nil { press(index) }
+        }
+        before = p
+    }
 
     private func bubble(at p: CGPoint) -> Int? {
         guard !isFree else { return nil }

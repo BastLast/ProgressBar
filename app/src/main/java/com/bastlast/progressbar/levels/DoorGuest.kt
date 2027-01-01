@@ -37,6 +37,9 @@ internal class DoorGuest(scene: Scene) : Chalk(scene) {
         call = 1f
     }
 
+    /** The middle of the plate the number is on. */
+    fun plateY(): Float = top + 24f + (floor - top - 24f) * 0.36f
+
     fun shift(): Float = sin(jolt * 9f) * jolt * 6f
 
     override fun live(seconds: Float) {

@@ -6,7 +6,7 @@ final class SlowSnail: Level {
     private lazy var snail = Snail(paint)
     private var x: CGFloat = 0, finger: CGFloat = 0, before: CGFloat = 0, owed: CGFloat = 0
     private var speed: CGFloat = 0, shy = 0.0
-    override var fuse: Double { 40 }
+    override var fuse: Double { 50 }
     /// The bird: how often, for how long it stays, comes and leaves.
     private static let cycle = 4.6, stays = 1.4, comes = 1.0, leaves = 0.35
     private let bird = UIView(), wings = [Shape(), Shape()], shadow = Shape()

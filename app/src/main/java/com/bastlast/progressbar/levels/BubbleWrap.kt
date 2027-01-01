@@ -40,6 +40,9 @@ class BubbleWrap : Level() {
 
     private val landing = PointF()
 
+    /** Where the finger that slides was. */
+    private val before = PointF()
+
     /** The loops of the number, in the font of this phone, and the largest: where it is, and where it may be pressed. */
     private val loops by lazy { findLoops() }
     private val loop by lazy { loops.maxBy { bounds(it).height() } }
@@ -72,14 +75,24 @@ class BubbleWrap : Level() {
         if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN) {
             press(scene.toX(landing.x), scene.toY(landing.y))
         } else if (action == MotionEvent.ACTION_MOVE) {
-            // A finger that slides bursts all those on its way
-            at(scene.toX(landing.x), scene.toY(landing.y))?.takeIf { !it.isFlat && !isFree }?.let(::burst)
+            slide(scene.toX(landing.x), scene.toY(landing.y))
         }
+    }
+
+    /** A finger that slides bursts all those on its way, however far it went since it was last heard of. */
+    private fun slide(x: Float, y: Float) {
+        val steps = (hypot(x - before.x, y - before.y) / 20).toInt() + 1
+        for (step in 1..steps) {
+            val way = step / steps.toFloat()
+            at(before.x + (x - before.x) * way, before.y + (y - before.y) * way)?.takeIf { !it.isFlat && !isFree }?.let(::burst)
+        }
+        before.set(x, y)
     }
 
     private fun at(x: Float, y: Float) = bubbles.minBy { hypot(it.x - x, it.y - y) }.takeIf { hypot(it.x - x, it.y - y) < PITCH * 0.6f }
 
     private fun press(x: Float, y: Float) {
+        before.set(x, y)
         dog.finger = x
         val bubble = at(x, y)
         when {

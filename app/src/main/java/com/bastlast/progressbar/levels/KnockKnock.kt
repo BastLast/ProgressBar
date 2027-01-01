@@ -232,6 +232,7 @@ class KnockKnock : Level(), SensorEventListener {
         guest.floor = -scene.dp(8) - 1
         guest.step(elapsed)
         number.translationX = guest.shift() * scene.unit
+        number.translationY = guest.plateY() * scene.unit + bar.top + bar.height / 2f - number.top - number.height / 2f
         number.alpha = if (guest.isOpen) 0f else number.alpha
     }
 

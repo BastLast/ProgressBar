@@ -9,6 +9,7 @@ import android.widget.Button
 import androidx.annotation.VisibleForTesting
 import androidx.core.view.doOnLayout
 import androidx.core.view.isInvisible
+import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import com.bastlast.progressbar.R
 import kotlin.random.Random
@@ -41,7 +42,9 @@ class NumberPadlock : Level(R.layout.level52_padlock) {
         super.onCreate(savedInstanceState)
         bar.isInvisible = true
         if (isHard) change()
-        scene.doOnLayout { lay() }
+        scene.isVisible = true
+        // Once all of the screen has its place, and not the drawing alone
+        findViewById<View>(R.id.level).doOnLayout { lay() }
         every(100) {
             if (lastPress > 0 && !opened && SystemClock.uptimeMillis() - lastPress > SETTLED_MS) {
                 lastPress = 0
