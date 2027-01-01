@@ -16,4 +16,4 @@ Progressbar
 
 휴대폰에 센서가 없으면 그 센서를 쓰는 레벨은 건너뜁니다.
 
-레벨 아이디어가 있나요? Discord에서 알려 주세요: discord.gg/SQqX39r
+레벨 아이디어가 있나요? Discord에서 알려 주세요: discord.gg/UTjWH8NRvH

@@ -67,6 +67,12 @@
 
         <Button
             style="@style/Key"
+            android:id="@+id/discord"
+            android:onClick="openDiscord"
+            android:text="@string/discord" />
+
+        <Button
+            style="@style/Key"
             android:onClick="leave"
             android:text="@string/back" />
     </LinearLayout>

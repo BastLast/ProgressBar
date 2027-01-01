@@ -8,6 +8,8 @@
 "code_wrong" = "这个代码没有用";
 "crownicles" = "Crownicles，一款中世纪冒险游戏";
 "crownicles_url" = "https://crownicles.com/en/";
+"discord" = "Discord";
+"discord_url" = "https://discord.gg/UTjWH8NRvH";
 "frame" = "待填满的框";
 "game_center_no" = "不用了";
 "game_center_offer" = "第一个成就！\n要把你的成就保存到 Game Center 吗？\n否则，任何数据都不会离开你的设备。";

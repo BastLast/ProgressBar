@@ -8,6 +8,8 @@
 "code_wrong" = "Este código no hace nada";
 "crownicles" = "Crownicles, un juego de aventura medieval";
 "crownicles_url" = "https://crownicles.com/en/";
+"discord" = "Discord";
+"discord_url" = "https://discord.gg/UTjWH8NRvH";
 "frame" = "Un marco por rellenar";
 "game_center_no" = "No, gracias";
 "game_center_offer" = "¡Primer logro!\n¿Guardar los tuyos en Game Center?\nSi no, nada sale de tu dispositivo.";

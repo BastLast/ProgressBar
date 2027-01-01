@@ -301,7 +301,10 @@ final class Settings: Screen {
         row(Look.allCases.map(preview), gap: 16, y: y - 56)
         count = words("", 16, W / 2, y + 52)
         write()
-        add(key(text("back"), "back") { [game] in game.menu() }, W / 2, y + 112)
+        row([
+            key("Discord", "discord") { if let server = URL(string: text("discord_url")) { UIApplication.shared.open(server) } },
+            key(text("back"), "back") { [game] in game.menu() }
+        ], gap: 20, y: y + 112)
     }
 
     // MARK: Sound and Game Center

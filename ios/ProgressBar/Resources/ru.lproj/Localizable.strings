@@ -8,6 +8,8 @@
 "code_wrong" = "Этот код ничего не даёт";
 "crownicles" = "Crownicles, средневековая приключенческая игра";
 "crownicles_url" = "https://crownicles.com/en/";
+"discord" = "Discord";
+"discord_url" = "https://discord.gg/UTjWH8NRvH";
 "frame" = "Рамка, которую нужно заполнить";
 "game_center_no" = "Нет, спасибо";
 "game_center_offer" = "Первое достижение!\nХранить ваши в Game Center?\nЕсли нет, ничто не покинет ваше устройство.";
