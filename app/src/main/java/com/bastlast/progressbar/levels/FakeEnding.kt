@@ -25,13 +25,25 @@ import com.bastlast.progressbar.Sound
 import kotlin.math.hypot
 import kotlin.random.Random
 
-/** The end screen, with a bar per level: but one of them never fills, and the number of the level is still there. */
+/**
+ * The end screen, with a bar per level: but one of them never fills, and the number of the level is still there.
+ *
+ * HARDCORE: it is nearly full, another one takes its place every now and then, and a full one touched is a fall.
+ */
 class FakeEnding : Level() {
     private val bars: GridLayout by lazy { findViewById(R.id.level75_bars) }
 
     /** Away from the edges, and from the clue at the top right. */
     @VisibleForTesting
-    internal val short: ProgressBar by lazy { bars.getChildAt(Random.nextInt(1, ROWS - 1) * COLUMNS + Random.nextInt(2, COLUMNS / 2)) as ProgressBar }
+    internal val short: ProgressBar get() = bars.getChildAt(shortest) as ProgressBar
+    private var shortest = Random.nextInt(1, ROWS - 1) * COLUMNS + Random.nextInt(2, COLUMNS / 2)
+
+    /** How many times another one took its place, in the hard version, and whether it was found. */
+    private var moves = 0
+    private var isFound = false
+    private val stuckAt get() = hard(STUCK_AT, STUCK_HARD_AT)
+    private val hasPoured get() = SystemClock.uptimeMillis() - startedAt > LEVELS.size * CASCADE_MS + FILLING_MS
+    override val fuse = 25
     private var startedAt = 0L
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -60,7 +72,8 @@ class FakeEnding : Level() {
         if (savedInstanceState == null) {
             play(Sound.ACHIEVEMENT)
         }
-        every(HICCUP_MS) { if (SystemClock.uptimeMillis() - startedAt > LEVELS.size * CASCADE_MS + FILLING_MS) hiccup() }
+        every(HICCUP_MS) { if (hasPoured && !isHard) hiccup() }
+        if (isHard) every(LOOK_MS) { if (!isFound && SystemClock.uptimeMillis() - startedAt > LEVELS.size * CASCADE_MS + (moves + 1) * STAYS_MS) move() }
         cascade()
     }
 
@@ -87,13 +100,27 @@ class FakeEnding : Level() {
 
     private fun cascade() {
         startedAt = SystemClock.uptimeMillis()
+        moves = 0
         bars.children.forEachIndexed { index, view ->
-            fill(view as ProgressBar, 0, if (view == short) STUCK_AT else FULL).apply { startDelay = index * CASCADE_MS }.start()
+            fill(view as ProgressBar, 0, if (view == short) stuckAt else FULL).apply { startDelay = index * CASCADE_MS }.start()
             view.progress = 0
         }
     }
 
     private fun fill(bar: ProgressBar, vararg way: Int) = ObjectAnimator.ofInt(bar, "progress", *way).setDuration(FILLING_MS).apply { setAutoCancel(true) }
+
+    /** It fills up, and one of the others comes down. */
+    private fun move() {
+        moves++
+        fill(short, FULL).start()
+        short.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        short.setOnClickListener(null)
+        short.isClickable = false
+        shortest = LEVELS.indices.filter { it != shortest }.random()
+        short.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
+        short.setOnClickListener { complete() }
+        fill(short, stuckAt).start()
+    }
 
     private fun hiccup() = fill(short, STUCK_AT, STUCK_AT + 12, STUCK_AT).start()
 
@@ -107,10 +134,12 @@ class FakeEnding : Level() {
         val nearest = bars.children.minBy(::distance)
         if (distance(nearest) < near) {
             nearest.animate().translationX(nearest.width * 0.12f).setInterpolator(CycleInterpolator(3f)).setDuration(FILLING_MS).withEndAction { nearest.translationX = 0f }
+            if (hasPoured) fall()
         }
     }
 
     private fun complete() {
+        isFound = true
         fill(short, FULL).start()
         // The colour of the win comes out of its row
         val row = IntArray(2).also(short::getLocationInWindow)[1]
@@ -135,6 +164,10 @@ class FakeEnding : Level() {
         /** The rows are further apart than at the real end, for a finger to choose among them. */
         const val SPREAD = 3
         const val STUCK_AT = 56
+
+        /** In the hard version: how full it is, and how long it stays the one. */
+        const val STUCK_HARD_AT = 80
+        const val STAYS_MS = 4_000L
         const val CASCADE_MS = 36L
         const val FILLING_MS = 350L
         const val HICCUP_MS = 1_800L
