@@ -11,7 +11,10 @@ final class SecretSignals: Level {
     /// Only the hand listens.
     override func loudness(of sound: Sounds.Name) -> Float { sound == .press ? 0 : 1 }
 
-    private static let short = 0.09, long = 0.5, gap = 0.3, silence = 7.0
+    override var fuse: Double { 75 }
+
+    /// In the hard version, the messages are longer and the long signals shorter: less to tell them apart by.
+    private static let short = 0.09, long = 0.5, longHard = 0.35, gap = 0.3, silence = 7.0
     private lazy var button = key("+", "key") {}
     private var engine: CHHapticEngine?
     private var player: CHHapticPatternPlayer?
@@ -39,7 +42,7 @@ final class SecretSignals: Level {
     /// Never all alike, so that there is something to tell apart.
     private func newMessage() -> [Bool] {
         var message = [true]
-        while Set(message).count < 2 { message = (0..<(3 + Int(filled / SecretSignals.step))).map { _ in .random() } }
+        while Set(message).count < 2 { message = (0..<(hard(3, 4) + Int(filled / SecretSignals.step))).map { _ in .random() } }
         return message
     }
 
@@ -53,7 +56,7 @@ final class SecretSignals: Level {
         let vibrates = engine.map { (try? $0.start()) != nil } ?? false
         var at = 0.9, events: [CHHapticEvent] = []
         for long in message {
-            let lasts = long ? SecretSignals.long : SecretSignals.short
+            let lasts = long ? hard(SecretSignals.long, SecretSignals.longHard) : SecretSignals.short
             events.append(CHHapticEvent(eventType: .hapticContinuous, parameters: [
                 .init(parameterID: .hapticIntensity, value: 1), .init(parameterID: .hapticSharpness, value: 0.6)
             ], relativeTime: at, duration: lasts))
@@ -91,7 +94,7 @@ final class SecretSignals: Level {
     @objc private func released() {
         guard let start = pressedAt else { return }
         pressedAt = nil
-        if isListening { answer(time - start > 0.28) }
+        if isListening { answer(time - start > hard(0.28, 0.22)) }
     }
 
     private func answer(_ long: Bool) {
@@ -100,6 +103,7 @@ final class SecretSignals: Level {
             shake()
             telegraph.fright = 1
             telegraph.tear()
+            fall()
             send()
             return
         }

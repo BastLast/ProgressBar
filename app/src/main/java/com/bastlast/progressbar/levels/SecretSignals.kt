@@ -33,6 +33,8 @@ import kotlin.math.sin
 class SecretSignals : Level(R.layout.one_button) {
     override val isStepFelt = false
 
+    override val fuse = 75
+
     private val vibrator by lazy { getSystemService<Vibrator>() }
     private val button: View by lazy { findViewById(R.id.button) }
 
@@ -82,7 +84,7 @@ class SecretSignals : Level(R.layout.one_button) {
         button.setOnTouchListener { _, event ->
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> pressedAt = event.eventTime
-                MotionEvent.ACTION_UP -> if (listening && pressedAt > 0) answer(event.eventTime - pressedAt > LONG_PRESS_MS)
+                MotionEvent.ACTION_UP -> if (listening && pressedAt > 0) answer(event.eventTime - pressedAt > hard(LONG_PRESS_MS, LONG_PRESS_HARD_MS))
             }
             false
         }
@@ -105,7 +107,7 @@ class SecretSignals : Level(R.layout.one_button) {
 
     /** Never all alike, so that there is something to tell apart. */
     private fun newMessage(): List<Boolean> {
-        val length = FIRST_LENGTH + filled / STEP
+        val length = hard(FIRST_LENGTH, FIRST_LENGTH + 1) + filled / STEP
         return generateSequence { List(length) { listOf(true, false).random() } }.first { it.distinct().size == 2 }
     }
 
@@ -114,7 +116,7 @@ class SecretSignals : Level(R.layout.one_button) {
         answered = 0
         pressedAt = 0
         button.alpha = DIM
-        val timings = message.flatMap { long -> listOf(GAP_MS, if (long) LONG_MS else SHORT_MS) }.toLongArray()
+        val timings = message.flatMap { long -> listOf(GAP_MS, if (long) hard(LONG_MS, LONG_HARD_MS) else SHORT_MS) }.toLongArray()
         timings[0] = PAUSE_MS
         vibrate(timings)
         if (clues > 0) blink(timings)
@@ -156,6 +158,7 @@ class SecretSignals : Level(R.layout.one_button) {
             shake()
             fright = 1f
             tear()
+            fall()
             send()
             return
         }
@@ -358,9 +361,11 @@ class SecretSignals : Level(R.layout.one_button) {
         const val STEP = 34
         const val SHORT_MS = 90L
         const val LONG_MS = 500L
+        const val LONG_HARD_MS = 350L
         const val GAP_MS = 300L
         const val PAUSE_MS = 900L
         const val LONG_PRESS_MS = 280L
+        const val LONG_PRESS_HARD_MS = 220L
         const val SILENCE_MS = 7_000L
         const val DIM = 0.25f
     }
