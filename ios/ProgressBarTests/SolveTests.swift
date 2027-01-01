@@ -556,7 +556,7 @@ final class SolveTests: XCTestCase {
 
     func testCluesComeOneAfterTheOther() {
         open(37)
-        wait(89)
+        wait(59)
         XCTAssertNil(level.helpSign)
         wait(2)
         XCTAssertNotNil(level.helpSign)
@@ -580,10 +580,10 @@ final class SolveTests: XCTestCase {
     /// Who leaves a level and comes back does not wait for its clues all over again, nor is asked about those already read.
     func testTheCluesAreThereForWhoComesBack() {
         open(37)
-        wait(60)
+        wait(40)
         level.closed()
         game.play(37)
-        wait(20)
+        wait(10)
         XCTAssertNil(level.helpSign)
         wait(15)
         press("help")
@@ -663,6 +663,16 @@ final class SolveTests: XCTestCase {
         level.slept()
         level.woke(after: 2)
         XCTAssertTrue(game.screen is Menu)
+    }
+
+    func testTheWayBackLeadsWhereTheLevelWasOpened() {
+        open(1)
+        (find("back") as! BackSign).onPress!()
+        XCTAssertTrue(game.screen is Menu)
+        game.show(LevelChoice(game))
+        game.play(1)
+        (find("back") as! BackSign).onPress!()
+        XCTAssertTrue(game.screen is LevelChoice)
     }
 
     func testTheListIsFoundWhereItWasLeft() {

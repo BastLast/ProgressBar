@@ -325,6 +325,7 @@ final class Game: UIViewController {
         screen?.closed()
         screen?.removeFromSuperview()
         screen = next
+        if !(next is Level) { isFromTheList = next is LevelChoice }
         view.addSubview(next)
         fit()
         setNeedsStatusBarAppearanceUpdate()
@@ -342,6 +343,12 @@ final class Game: UIViewController {
         run.putAside()
         show(Menu(self))
     }
+
+    /// Whether the levels are those of someone who came by the list.
+    private var isFromTheList = false
+
+    /// Where a level was opened from: the list, or the menu.
+    func back() { isFromTheList ? show(LevelChoice(self)) : menu() }
 
     /// A level by its id, or the end when there is none left.
     func play(_ id: Int?, from colour: UIColor? = nil) {

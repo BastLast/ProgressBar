@@ -67,7 +67,7 @@ class Level: Screen {
     /// Which text tells the clue of this rank, from 1.
     func hint(_ rank: Int) -> String { "hint_\(id)_\(rank)" }
     /// How long someone searches before being offered a clue.
-    var patience: Double { 90 }
+    var patience: Double { 60 }
     /// Whether it takes something the player may not have at hand: it can then be passed over soon, and for free.
     var needsAnObject: Bool { false }
     /// Whether reading a clue is help: not where asking for it is the level.
@@ -207,7 +207,12 @@ class Level: Screen {
         build()
         bar.layoutIfNeeded()
         // The way back to the menu, but where finding the way back is the level
-        if id != 33 { add(BackSign(self), 28, 32).layer.zPosition = 70 }
+        if id != 33 {
+            let back = add(BackSign(self), 28, 32)
+            back.layer.zPosition = 70
+            // To the list, for who chose the level there
+            back.onPress = { [unowned self] in self.inRun ? self.game.menu() : self.game.back() }
+        }
         if inRun {
             // Small, on the ground of the screen: whatever the level draws, it can be read
             clock.set(Run.write(game.run.elapsed))

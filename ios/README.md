@@ -24,7 +24,7 @@ xcodebuild test -project ios/ProgressBar.xcodeproj -scheme ProgressBar -destinat
 ## Comment c'est fait
 
 - `Screen` : chaque écran est dessiné sur une toile d'au moins 760 × 400, agrandie à la taille de l'appareil et centrée dans la fenêtre. Utiliser `W`, `H`, `barY`, `below`, jamais la taille de l'écran.
-- `Level` : la barre, les indices, « Passer », la question avant chaque indice (au bout de 90 secondes), « Hé, ça coince ? ». Un niveau remplit `build()` et `tick()`.
+- `Level` : la barre, les indices, « Passer », la question avant chaque indice (au bout de 60 secondes, comptées d’une visite à l’autre), « Hé, ça coince ? ». Un niveau remplit `build()` et `tick()`.
 - `Paint` : ne jamais écrire une couleur en dur, prendre celles du style.
 - `Sensors` : tout ce que le jeu sent de l'appareil.
 - `Progress` : la sauvegarde, par identifiant de niveau (`id`), qui n’est pas le numéro affiché. Le compte des jetons se déduit : 1, plus 1 avec le code, moins ceux qui sont prêtés.
