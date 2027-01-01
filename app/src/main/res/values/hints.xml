@@ -107,8 +107,8 @@
         <item>Say it back to them, in the same order.</item>
     </string-array>
     <string-array name="hints_27">
-        <item>A rubber stamp is written back to front. So is your screen.</item>
-        <item>A stamp is used face down. No table needed.</item>
+        <item>Everybody can see your card. Nobody can see theirs.</item>
+        <item>The card that is yours is the one in your hand. Play it as they play theirs.</item>
     </string-array>
     <string-array name="hints_28">
         <item>This bubble will not stay in its circle.</item>

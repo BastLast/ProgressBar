@@ -69,8 +69,8 @@
 "hint_25_2" = "Il telefono stesso, in piano, nel verso della freccia.";
 "hint_26_1" = "I quadrati ti stanno dicendo qualcosa.";
 "hint_26_2" = "Ridiglielo, nello stesso ordine.";
-"hint_27_1" = "Un timbro è scritto al contrario. Anche il tuo schermo.";
-"hint_27_2" = "Un timbro si usa a faccia in giù. Non serve un tavolo.";
+"hint_27_1" = "Tutti vedono la tua carta. Le loro non le vede nessuno.";
+"hint_27_2" = "La tua carta è quella che hai in mano. Giocala come loro giocano le proprie.";
 "hint_28_1" = "Questa bolla non vuole stare nel suo cerchio.";
 "hint_28_2" = "Un tavolo sarebbe bravissimo.";
 "hint_29_1" = "Ha sonno. Ma tu continui a guardarlo…";
@@ -263,7 +263,7 @@
 "scene22" = "Una fisarmonica chiusa, al centro di un binario lungo come una barra; il suo mantice respira un po'";
 "scene23" = "Una bussola su una mappa la cui scala è la barra; una grande lettera sul quadrante e un segno in cima alla cassa";
 "scene25" = "Un disco che gira, con una freccia sull'etichetta; il braccio del giradischi è la barra";
-"scene27" = "Il numero è allo specchio. Sotto, un timbro si inclina con il telefono; accanto, la sua impronta: il numero dritto e una barra piena";
+"scene27" = "Una partita a carte con in palio dei biscotti. Una volpe, un'oca e un gufo tengono le carte coperte e si sporgono sulla tua, che è scoperta, ridacchiando. Si gira insieme al telefono";
 "scene28" = "Una livella vista dall’alto; al centro del vetro rotondo un anello, e una bolla che gli gira intorno";
 "scene29" = "Qualcuno a letto con il berretto da notte, la barra per trapunta, tiene un occhio aperto; accanto una lampada è accesa";
 "scene31" = "Una fotocopiatrice sotto la barra: sul vetro c'è un pezzo di barra, e ne esce un foglio vuoto";

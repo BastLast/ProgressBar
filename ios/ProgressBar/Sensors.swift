@@ -197,6 +197,8 @@ final class FakeSensors: Sensors {
             case "north": now.heading = max(0, 150 - t * 60)
             case "spin": now.spin = -2
             case "face": held(0, 0, -1)
+            // Turned over slowly, then back
+            case "flip": let slope = (t < 4.6 ? max(0, 2.2 - t) : min(2.2, (t - 4.6) * 3)); held(0, sin(slope), -cos(slope))
             case "flat": held(0, 0, 1)
             case "upside": held(0, -0.95, 0.2)
             case "rock": held(sin(t * .pi) * 0.4, 0.4, 0.8)
