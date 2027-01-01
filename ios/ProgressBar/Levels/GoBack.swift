@@ -4,6 +4,8 @@ import UIKit
 /// Go back, which nobody dares to do for fear of leaving: on an iPhone, by swiping from the left edge. The bar is a
 /// road that ends at a wall, and a car has its nose against it. Forwards it only bumps; each time one goes back, so
 /// does the car.
+///
+/// In the hard version there is a level crossing right behind it, each time: only go back while its barrier is up.
 final class GoBack: Level {
     private var from: CGPoint?
     private let page = UIView()
@@ -20,6 +22,11 @@ final class GoBack: Level {
     /// Seconds since it last bumped into the wall, or hooted.
     private var bumped = 0.0, hooted = 9.0
     private var clock = 0.0, nextPuff = 0.0
+    /// The barrier: how long it is down, then up, and how long before it comes down again one is told.
+    private static let closed = 1.7, cycle = 3.7, warning = 0.6
+    private var turn: Double { clock.truncatingRemainder(dividingBy: GoBack.cycle) }
+    var isUp: Bool { turn > GoBack.closed }
+    private let crossing = UIView(), barrier = UIView(), signal = Shape()
     private var wall: CGFloat { 6 - barWidth / 2 }
     private var room: CGFloat { barWidth - 12 - GoBack.long }
 
@@ -44,6 +51,7 @@ final class GoBack: Level {
         buildWall()
         buildSign()
         buildCar()
+        if isHard { buildCrossing() }
         // What comes from the side while the finger goes back
         page.backgroundColor = paint.fill
         page.isUserInteractionEnabled = false
@@ -134,6 +142,28 @@ final class GoBack: Level {
         for ring in 0..<3 { hoot.piece(stroke: paint.ink.withAlphaComponent(1 - CGFloat(ring) * 0.25), width: 4) { $0.arc(-4, -58, 16 + CGFloat(ring) * 12, 195, 62) } }
     }
 
+    private func buildCrossing() {
+        stage.addSubview(crossing)
+        for (colour, width) in [(paint.ground, 15), (shade(0.55), 7)] as [(UIColor, CGFloat)] { crossing.piece(stroke: colour, width: width) { $0.line(0, 0, 0, -74) } }
+        crossing.piece(fill: paint.ground) { $0.disc(0, -86, 14) }
+        signal.draw { $0.disc(0, -86, 11) }
+        crossing.addSubview(signal)
+        crossing.addSubview(barrier.at(0, -46))
+        for (colour, width) in [(paint.ground, 15), (paint.ink, 9)] as [(UIColor, CGFloat)] { barrier.piece(stroke: colour, width: width) { $0.line(0, 0, 92, 0) } }
+        barrier.piece(stroke: paint.fill, width: 9) { for stripe in 0..<4 { let x = 12 + CGFloat(stripe) * 24; $0.line(x, 0, x + 8, 0) } }
+        crossing.piece(fill: shade(0.55)) { $0.disc(0, -46, 7) }
+    }
+
+    /// Its lamp blinks as soon as the barrier is to come down.
+    private func layCrossing() {
+        let up = ((turn - GoBack.closed) / 0.3).clamped(0, 1) * ((GoBack.cycle - turn) / 0.18).clamped(0, 1)
+        let isLit = (!isUp || turn > GoBack.cycle - GoBack.warning) && clock.truncatingRemainder(dividingBy: 0.3) < 0.16
+        crossing.isHidden = isWon
+        crossing.center = CGPoint(x: wall + room * CGFloat(filled) / 100 + GoBack.long + 42, y: GoBack.road - 8)
+        barrier.transform = .init(rotationAngle: -CGFloat(up) * 82 * .pi / 180)
+        signal.shape.fillColor = (isLit ? paint.fill : shade(0.3)).cgColor
+    }
+
     /// The way out is that of the phone: whoever leaves the game finds the menu again.
     override func woke(after nap: TimeInterval) { game.menu() }
 
@@ -154,7 +184,10 @@ final class GoBack: Level {
         guard let from else { return }
         self.from = nil
         drawn = 0
-        if p.x - from.x > 70 { filled += GoBack.step }
+        if p.x - from.x > 70 {
+            if isHard && !isUp { fall() }
+            filled += GoBack.step
+        }
         UIView.animate(withDuration: 0.18, delay: 0, options: .allowUserInteraction) { self.page.frame.size.width = 0 }
     }
 
@@ -201,6 +234,7 @@ final class GoBack: Level {
 
     private func lay() {
         let isBack = pace > 20
+        if isHard { layCrossing() }
         car.transform = .init(translationX: wall + far + 7 + lunge, y: GoBack.road - 8)
         body.transform = .init(translationX: 0, y: isBack ? 0 : CGFloat(sin(clock * 38)) * 0.7)
         for wheel in wheels { wheel.transform = .init(rotationAngle: (far + lunge) / 15) }

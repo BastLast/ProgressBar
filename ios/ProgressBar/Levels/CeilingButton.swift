@@ -3,6 +3,8 @@ import UIKit
 
 /// The screen is a window on a room, where a teddy bear has let go of its balloon: only the end of the string still
 /// hangs in sight. The button is the balloon, against the ceiling: raise the phone to see it.
+///
+/// In the hard version there are three, on one side then on the other.
 final class CeilingButton: Level {
     /// What slides with the phone, and where each thing is at the start.
     private var room: [(view: UIView, home: CGFloat, rise: CGFloat)] = []
@@ -20,6 +22,8 @@ final class CeilingButton: Level {
     /// How far the room has slid, and how far a finger drags it.
     private var slid = 0.0, pull: CGFloat = 0, from: CGFloat?
     private var isPressed = false, isSeen = false
+    private var popped = 0
+    override var fuse: Double { 40 }
     private var turned: Double { start.map { ((angle - $0) * way).clamped(-50, 50) } ?? 0 }
     override var usesMotion: Bool { true }
 
@@ -233,6 +237,18 @@ final class CeilingButton: Level {
         for (view, much) in [(muzzle, 5), (nose, 7), (eyes, 4.5)] as [(UIView, CGFloat)] { view.transform = .init(translationX: look.x * much, y: look.y * much) }
     }
 
+    /// The next one is on the other side.
+    private func launch() {
+        // From how the phone is held now: looking down again is enough
+        start = angle
+        way = -way
+        for view in [balloon, button.label] as [UIView] { view.isHidden = false }
+        burst.isHidden = true
+        string.layer.removeAllAnimations()
+        string.transform = .identity
+        isPressed = false
+    }
+
     /// The balloon flies to pieces, and its string falls.
     private func pop() {
         balloon.isHidden = true
@@ -256,6 +272,12 @@ final class CeilingButton: Level {
         guard !isPressed, bounds.contains(button.center) else { return }
         isPressed = true
         pop()
+        popped += 1
+        if isHard && popped < 3 {
+            filled = Double(popped * 100 / 3)
+            after(0.5) { [unowned self] in self.launch() }
+            return
+        }
         tap(.medium)
         // The bar, left behind, comes back to be filled, and the ceiling makes room for it
         UIView.animate(withDuration: 0.36, delay: 0, usingSpringWithDamping: 0.75, initialSpringVelocity: 0) {
