@@ -123,8 +123,8 @@
 "hint_4_2" = "Palec też umie się ślizgać. Ale nie w każdą stronę.";
 "hint_50_1" = "Piasek jest na dole.";
 "hint_50_2" = "Co się robi z klepsydrą, gdy się przesypie?";
-"hint_51_1" = "Gdzie się podział pasek?";
-"hint_51_2" = "Te dwie kropki czekają tylko na kreskę.";
+"hint_51_1" = "Pisak jest pusty. Ale na tablicy jest atrament.";
+"hint_51_2" = "Nigdy nie dociera do końca. Ale to, co narysowane, zostaje.";
 "hint_52_1" = "Kod masz przed oczami. Był na każdym poziomie.";
 "hint_52_2" = "Jest napisany dużym drukiem. Bardzo dużym.";
 "hint_53_1" = "Pada, a pasek jest suchy.";
@@ -133,8 +133,8 @@
 "hint_54_2" = "Toczy się tam, gdzie z górki. A dziura na ciebie patrzy.";
 "hint_55_1" = "Nabierz dystansu.";
 "hint_55_2" = "Jak na mapie, gdy chcesz zobaczyć więcej.";
-"hint_56_1" = "Poczekaj, aż się uspokoi.";
-"hint_56_2" = "Trzymaj na ogniu, dopóki strzela.";
+"hint_56_1" = "Ten ogień ledwo się tli. Trzeba mu tylko pomocnej dłoni.";
+"hint_56_2" = "Trzymaj na ogniu, dopóki strzela. Ani chwili dłużej.";
 "hint_57_1" = "Nie lubi pośpiechu.";
 "hint_57_2" = "Dotrzymaj mu kroku. Wolniej. Jeszcze wolniej.";
 "hint_58_1" = "Ten zegar źle chodzi.";
@@ -287,11 +287,11 @@
 "scene48" = "Warstwa do zdrapania zakrywa wszystko; w zdrapanym rogu widać koniec pustego paska, otwartego od góry";
 "scene49" = "Kłódka i pole do wpisania hasła";
 "scene50" = "Klepsydra z całym piaskiem na dole";
-"scene51" = "Nie ma paska, tylko dwie kropki tam, gdzie powinien się zaczynać i kończyć; pierwsza pulsuje";
+"scene51" = "Biała tablica bez paska: tylko dwie plamy atramentu, tam gdzie powinien się zaczynać i kończyć, i pusty pisak, który czeka";
 "scene53" = "Pada; ktoś mały i nadąsany osłania pasek dużym parasolem, a wiatr unosi jego brzegi";
 "scene54" = "Tocząca się kulka i pulsujący pierścień wokół dziury przy krawędzi ekranu";
 "scene55" = "Poziom widać ze zbyt bliska: dół cyfr i kawałek paska, ogromne";
-"scene56" = "Patelnia z dziewięcioma ziarnami kukurydzy";
+"scene56" = "Patelnia pod szklaną pokrywką, z dwudziestoma sześcioma ziarnami kukurydzy, na bardzo małym ogniu; pokrętło co jakiś czas drga";
 "scene57" = "Ślimak na początku paska";
 "scene58" = "Zegar ze wskazówkami";
 "scene59" = "Trzy kulki, które uciekają przed palcem, i zagroda otwarta z lewej strony";

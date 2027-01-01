@@ -203,8 +203,8 @@
         <item>모래가 다 떨어진 모래시계는 어떻게 하죠?</item>
     </string-array>
     <string-array name="hints_51">
-        <item>막대가 어디 갔을까요?</item>
-        <item>두 점은 선 하나만 기다리고 있어요.</item>
+        <item>펜이 비었어요. 하지만 칠판에 잉크가 있어요.</item>
+        <item>끝까지 가는 법이 없어요. 하지만 그린 것은 남아요.</item>
     </string-array>
     <string-array name="hints_52">
         <item>비밀번호가 바로 눈앞에 있어요. 모든 레벨에 있었어요.</item>
@@ -223,8 +223,8 @@
         <item>지도를 더 넓게 보고 싶을 때처럼요.</item>
     </string-array>
     <string-array name="hints_56">
-        <item>잠잠해질 때까지 기다리세요.</item>
-        <item>터지는 동안에는 계속 불 위에 두세요.</item>
+        <item>불이 너무 약해요. 손길만 있으면 돼요.</item>
+        <item>터지는 동안에는 계속 불 위에 두세요. 그 이상은 안 돼요.</item>
     </string-array>
     <string-array name="hints_57">
         <item>재촉받는 걸 싫어해요.</item>

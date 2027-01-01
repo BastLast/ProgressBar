@@ -203,8 +203,8 @@
         <item>Was macht man mit einer Sanduhr, wenn sie durchgelaufen ist?</item>
     </string-array>
     <string-array name="hints_51">
-        <item>Wo ist der Balken geblieben?</item>
-        <item>Die zwei Punkte warten nur auf einen Strich.</item>
+        <item>Der Stift ist leer. Aber auf der Tafel ist Tinte.</item>
+        <item>Er kommt nie ganz bis ans Ende. Aber was gezeichnet ist, bleibt.</item>
     </string-array>
     <string-array name="hints_52">
         <item>Du hast den Code vor Augen. Wie in jedem Level.</item>
@@ -223,8 +223,8 @@
         <item>Wie bei einer Karte, wenn du mehr davon sehen willst.</item>
     </string-array>
     <string-array name="hints_56">
-        <item>Warte, bis es sich beruhigt.</item>
-        <item>Lass es auf dem Feuer, solange es ploppt.</item>
+        <item>Die Flamme ist sehr klein. Ihr fehlt nur eine helfende Hand.</item>
+        <item>Lass es auf dem Feuer, solange es ploppt. Nicht länger.</item>
     </string-array>
     <string-array name="hints_57">
         <item>Sie mag keine Eile.</item>

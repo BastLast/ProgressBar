@@ -123,8 +123,8 @@
 "hint_4_2" = "Een vinger kan ook glijden. Maar niet zomaar alle kanten op.";
 "hint_50_1" = "Het zand ligt onderin.";
 "hint_50_2" = "Wat doe je met een zandloper die leeg is?";
-"hint_51_1" = "Waar is de balk gebleven?";
-"hint_51_2" = "De twee stippen wachten alleen nog op een streep.";
+"hint_51_1" = "De stift is leeg. Maar er zit inkt op het bord.";
+"hint_51_2" = "Hij komt nooit helemaal aan de overkant. Maar wat getekend is, blijft.";
 "hint_52_1" = "Je hebt de code voor je neus. Hij stond in elk level.";
 "hint_52_2" = "Hij staat er in het groot. Heel groot.";
 "hint_53_1" = "Het regent, en de balk blijft droog.";
@@ -133,8 +133,8 @@
 "hint_54_2" = "Hij volgt de helling. En het gat kijkt je aan.";
 "hint_55_1" = "Neem wat afstand.";
 "hint_55_2" = "Zoals op een kaart, als je er meer van wilt zien.";
-"hint_56_1" = "Wacht tot het rustig wordt.";
-"hint_56_2" = "Houd het op het vuur zolang het ploft.";
+"hint_56_1" = "Dat vuur staat wel erg laag. Het heeft alleen een hand nodig.";
+"hint_56_2" = "Houd het op het vuur zolang het ploft. Niet langer.";
 "hint_57_1" = "Hij houdt niet van haast.";
 "hint_57_2" = "Loop met hem mee. Langzamer. Nog langzamer.";
 "hint_58_1" = "Deze klok loopt niet gelijk.";
@@ -287,11 +287,11 @@
 "scene48" = "Een kraslaag bedekt alles; een weggekraste hoek toont het uiteinde van een lege balk, open aan de bovenkant";
 "scene49" = "Een hangslot, en een veld om een wachtwoord in te typen";
 "scene50" = "Een zandloper met al het zand onderin";
-"scene51" = "Geen balk, alleen twee stippen waar hij zou moeten beginnen en eindigen; de eerste klopt";
+"scene51" = "Een whiteboard zonder balk: alleen twee inktvlekken, waar hij zou moeten beginnen en eindigen, en een lege viltstift die wacht";
 "scene53" = "Het regent; iemand klein en nors houdt de balk droog onder een grote paraplu, en de wind tilt de randen op";
 "scene54" = "Een rollende knikker, en een kloppende ring rond een gat aan de rand van het scherm";
 "scene55" = "Het level is van veel te dichtbij te zien: de onderkant van de cijfers en een stuk van de balk, enorm groot";
-"scene56" = "Een koekenpan met negen maïskorrels";
+"scene56" = "Een pan onder een glazen deksel, met zesentwintig maïskorrels, op een heel laag vuur; de knop schokt af en toe";
 "scene57" = "Een slak aan het begin van de balk";
 "scene58" = "Een klok met wijzers";
 "scene59" = "Drie knikkers die voor de vinger vluchten, en een hok dat links open is";

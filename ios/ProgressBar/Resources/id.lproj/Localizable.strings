@@ -123,8 +123,8 @@
 "hint_4_2" = "Jari juga bisa digeser. Tapi jangan asal arah.";
 "hint_50_1" = "Pasirnya ada di bawah.";
 "hint_50_2" = "Kalau jam pasir sudah habis, biasanya diapakan?";
-"hint_51_1" = "Ke mana barnya?";
-"hint_51_2" = "Kedua titik itu tinggal menunggu sebuah garis.";
+"hint_51_1" = "Spidolnya kosong. Tapi ada tinta di papan.";
+"hint_51_2" = "Ia tak pernah sampai ke ujung. Tapi yang sudah digambar tetap ada.";
 "hint_52_1" = "Kodenya ada di depan matamu. Di setiap level selalu ada.";
 "hint_52_2" = "Tulisannya besar. Besar sekali.";
 "hint_53_1" = "Hujan, tetapi barnya tetap kering.";
@@ -133,8 +133,8 @@
 "hint_54_2" = "Ia mengikuti kemiringan. Dan lubangnya sedang menatapmu.";
 "hint_55_1" = "Coba mundur sedikit.";
 "hint_55_2" = "Seperti di peta, saat ingin melihat lebih luas.";
-"hint_56_1" = "Tunggu sampai tenang.";
-"hint_56_2" = "Biarkan di atas api selama masih meletup.";
+"hint_56_1" = "Apinya kecil sekali. Ia cuma butuh uluran tangan.";
+"hint_56_2" = "Biarkan di atas api selama masih meletup. Jangan lebih lama.";
 "hint_57_1" = "Ia tidak suka diburu-buru.";
 "hint_57_2" = "Temani ia jalan. Lebih pelan. Lebih pelan lagi.";
 "hint_58_1" = "Jam ini salah.";
@@ -287,11 +287,11 @@
 "scene48" = "Lapisan yang bisa digosok menutupi semuanya; satu sudut yang tergores memperlihatkan ujung bar kosong yang terbuka di atas";
 "scene49" = "Gembok, dan kolom untuk menulis kata sandi";
 "scene50" = "Jam pasir dengan semua pasirnya di bawah";
-"scene51" = "Tidak ada bar, hanya dua titik di tempat bar seharusnya mulai dan berakhir; yang pertama berdenyut";
+"scene51" = "Papan tulis putih tanpa bar: hanya dua noda tinta di tempat bar seharusnya mulai dan berakhir, dan sebuah spidol kosong yang menunggu";
 "scene53" = "Hujan turun; seseorang yang mungil dan cemberut menjaga bar tetap kering di bawah payung besar, dan angin mengangkat tepinya";
 "scene54" = "Kelereng yang menggelinding, dan cincin berdenyut mengelilingi lubang di tepi layar";
 "scene55" = "Level terlihat dari jarak yang terlalu dekat: bagian bawah angka dan sepotong bar, sangat besar";
-"scene56" = "Wajan dengan sembilan butir jagung";
+"scene56" = "Wajan bertutup kaca dengan dua puluh enam butir jagung, di atas api yang sangat kecil; kenopnya sesekali tersentak";
 "scene57" = "Siput di awal bar";
 "scene58" = "Jam dengan jarum";
 "scene59" = "Tiga kelereng yang lari dari jari, dan kandang yang terbuka di sisi kiri";

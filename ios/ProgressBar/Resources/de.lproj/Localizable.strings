@@ -123,8 +123,8 @@
 "hint_4_2" = "Auch ein Finger kann gleiten. Aber nicht in jede Richtung.";
 "hint_50_1" = "Der Sand ist unten.";
 "hint_50_2" = "Was macht man mit einer Sanduhr, wenn sie durchgelaufen ist?";
-"hint_51_1" = "Wo ist der Balken geblieben?";
-"hint_51_2" = "Die zwei Punkte warten nur auf einen Strich.";
+"hint_51_1" = "Der Stift ist leer. Aber auf der Tafel ist Tinte.";
+"hint_51_2" = "Er kommt nie ganz bis ans Ende. Aber was gezeichnet ist, bleibt.";
 "hint_52_1" = "Du hast den Code vor Augen. Wie in jedem Level.";
 "hint_52_2" = "Er steht ganz groß da. Riesengroß.";
 "hint_53_1" = "Es regnet, und der Balken bleibt trocken.";
@@ -133,8 +133,8 @@
 "hint_54_2" = "Sie rollt, wohin es bergab geht. Und das Loch schaut dich an.";
 "hint_55_1" = "Geh mal auf Abstand.";
 "hint_55_2" = "Wie bei einer Karte, wenn du mehr davon sehen willst.";
-"hint_56_1" = "Warte, bis es sich beruhigt.";
-"hint_56_2" = "Lass es auf dem Feuer, solange es ploppt.";
+"hint_56_1" = "Die Flamme ist sehr klein. Ihr fehlt nur eine helfende Hand.";
+"hint_56_2" = "Lass es auf dem Feuer, solange es ploppt. Nicht länger.";
 "hint_57_1" = "Sie mag keine Eile.";
 "hint_57_2" = "Begleite sie. Langsamer. Noch langsamer.";
 "hint_58_1" = "Diese Uhr geht falsch.";
@@ -287,11 +287,11 @@
 "scene48" = "Eine Schicht zum Rubbeln bedeckt alles; eine freigekratzte Ecke zeigt das Ende eines leeren, oben offenen Balkens";
 "scene49" = "Ein Vorhängeschloss und ein Feld für ein Passwort";
 "scene50" = "Eine Sanduhr, deren Sand ganz unten liegt";
-"scene51" = "Kein Balken, nur zwei Punkte, wo er anfangen und enden sollte; der erste pulsiert";
+"scene51" = "Eine weiße Tafel ohne Balken: nur zwei Tintenkleckse, wo er anfangen und enden sollte, und ein leerer Filzstift, der wartet";
 "scene53" = "Es regnet; jemand Kleines und Mürrisches hält den Balken unter einem großen Schirm trocken, und der Wind hebt dessen Ränder";
 "scene54" = "Eine rollende Murmel und ein pulsierender Ring um ein Loch am Bildschirmrand";
 "scene55" = "Das Level ist viel zu nah zu sehen: der untere Teil der Ziffern und ein Stück des Balkens, riesig";
-"scene56" = "Eine Pfanne mit neun Maiskörnern";
+"scene56" = "Eine Pfanne unter einem Glasdeckel, mit sechsundzwanzig Maiskörnern, auf ganz kleiner Flamme; ihr Knopf zuckt ab und zu";
 "scene57" = "Eine Schnecke am Anfang des Balkens";
 "scene58" = "Eine Uhr mit Zeigern";
 "scene59" = "Drei Murmeln, die vor dem Finger fliehen, und ein Gehege, das links offen ist";

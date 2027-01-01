@@ -123,8 +123,8 @@
 "hint_4_2" = "Un doigt peut aussi glisser. Mais pas dans n'importe quel sens.";
 "hint_50_1" = "Le sable est en bas.";
 "hint_50_2" = "Quand un sablier est fini, qu'est-ce qu'on en fait ?";
-"hint_51_1" = "Où est passée la barre ?";
-"hint_51_2" = "Les deux points n'attendent qu'un trait.";
+"hint_51_1" = "Le feutre est vide. Mais il y a de l'encre sur le tableau.";
+"hint_51_2" = "Il ne va jamais jusqu'au bout. Mais ce qui est tracé reste.";
 "hint_52_1" = "Vous avez le code sous les yeux. Il était dans chaque niveau.";
 "hint_52_2" = "Il est écrit en grand. En très grand.";
 "hint_53_1" = "Il pleut, et la barre reste au sec.";
@@ -133,8 +133,8 @@
 "hint_54_2" = "Elle suit la pente. Et le trou vous regarde.";
 "hint_55_1" = "Prenez du recul.";
 "hint_55_2" = "Comme sur une carte, pour voir plus large.";
-"hint_56_1" = "Attendez que ça se calme.";
-"hint_56_2" = "Gardez-le sur le feu tant que ça éclate.";
+"hint_56_1" = "Ce feu est bien bas. Il ne demande qu'un coup de main.";
+"hint_56_2" = "Gardez-la sur le feu tant que ça éclate. Pas plus.";
 "hint_57_1" = "Il n'aime pas qu'on le presse.";
 "hint_57_2" = "Accompagnez-le. Moins vite. Encore moins vite.";
 "hint_58_1" = "Cette horloge n'est pas à l'heure.";
@@ -287,11 +287,11 @@
 "scene48" = "Une couche à gratter recouvre tout ; un coin gratté laisse voir le bout d'une barre vide, ouverte sur le dessus";
 "scene49" = "Un cadenas, et un champ où écrire un mot de passe";
 "scene50" = "Un sablier dont tout le sable est en bas";
-"scene51" = "Pas de barre, seulement deux points là où elle commence et finit ; le premier bat";
+"scene51" = "Un tableau blanc sans barre : seulement deux taches d'encre, là où elle devrait commencer et finir, et un feutre vide qui attend";
 "scene53" = "Il pleut ; un petit personnage grognon garde la barre au sec sous un grand parapluie, dont le vent soulève les bords";
 "scene54" = "Une bille qui roule, et un anneau qui bat autour d'un trou au bord de l'écran";
 "scene55" = "Le niveau est vu de beaucoup trop près : le bas des chiffres et un bout de la barre, énormes";
-"scene56" = "Une poêle avec neuf grains de maïs";
+"scene56" = "Une poêle sous un couvercle en verre, avec vingt-six grains de maïs, sur un feu tout bas ; son bouton tressaille de temps en temps";
 "scene57" = "Un escargot au début de la barre";
 "scene58" = "Une horloge à aiguilles";
 "scene59" = "Trois billes qui fuient le doigt, et un enclos ouvert à gauche";

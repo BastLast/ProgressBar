@@ -203,8 +203,8 @@
         <item>Quando una clessidra ha finito, che cosa ci fai?</item>
     </string-array>
     <string-array name="hints_51">
-        <item>Dov’è finita la barra?</item>
-        <item>I due punti aspettano solo una linea.</item>
+        <item>Il pennarello è vuoto. Ma sulla lavagna c’è dell’inchiostro.</item>
+        <item>Non arriva mai fino in fondo. Ma quel che è tracciato resta.</item>
     </string-array>
     <string-array name="hints_52">
         <item>Hai il codice sotto gli occhi. C’era in ogni livello.</item>
@@ -223,8 +223,8 @@
         <item>Come su una mappa, quando vuoi vederne di più.</item>
     </string-array>
     <string-array name="hints_56">
-        <item>Aspetta che si calmi.</item>
-        <item>Tienilo sul fuoco finché scoppietta.</item>
+        <item>Quel fuoco è molto basso. Ha solo bisogno di una mano.</item>
+        <item>Tienilo sul fuoco finché scoppietta. Non di più.</item>
     </string-array>
     <string-array name="hints_57">
         <item>Non ama la fretta.</item>
