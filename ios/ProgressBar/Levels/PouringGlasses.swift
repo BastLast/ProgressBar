@@ -97,7 +97,7 @@ final class PouringGlasses: Level {
         // The number stands between the glasses, and leaves room above the bar to pour into it
         number.center.y = barY + floor + edge - number.font.ascender + number.bounds.height / 2
         let reach = barWidth / 2
-        _ = Picture(self, CGRect(x: -reach, y: -150, width: barWidth, height: 92), behind: true) { Crayon(on: $0, time: 0).bottles(-reach + 6, reach - 6, -64) }
+        _ = Picture(self, CGRect(x: -reach, y: -150, width: barWidth, height: 92), behind: true) { Crayon(on: $0, time: 0).cups(-reach + 6, reach - 6, -64) }
         man = Picture(self, CGRect(x: -74, y: 10, width: 148, height: 120)) { [unowned self] in
             Crayon(on: $0, time: CGFloat(self.time + self.cheered)).barman(0, PouringGlasses.head, self.look.x, self.look.y, self.worry * (1 - self.glad), self.glad)
         }

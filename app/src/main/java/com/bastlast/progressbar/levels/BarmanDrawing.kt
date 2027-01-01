@@ -5,19 +5,20 @@ import kotlin.math.sin
 
 // The bar of PouringGlasses, and who keeps it. Drawn the same on iPhone, in BarmanDrawing.swift.
 
-/** The bottles behind, out of the light, on both sides of the one who serves. */
-internal fun Crayon.bottles(left: Float, right: Float, y: Float) {
+/** The cups behind, one on the other, out of the light, on both sides of the one who serves. */
+internal fun Crayon.cups(left: Float, right: Float, y: Float) {
     for (side in floatArrayOf(-1f, 1f)) {
         val start = either(side < 0, left, 96f)
         val end = either(side < 0, -96f, right)
         line(start, y, end, y, shade(0.2f), 4f)
         each(7) { one ->
             val x = start + 20 + one * (end - start - 40) / 6
-            val high = 42 + 16 * sin(one * 2.3f + side)
-            val wide = 8 + 3 * sin(one * 1.7f)
-            box(x - wide, y - high, x + wide, y - 2, 4f, shade(0.13f))
-            box(x - 3, y - high - 16, x + 3, y - high + 4, 2f, shade(0.13f))
-            box(x - wide, y - high * 0.6f, x + wide, y - high * 0.3f, 0f, shade(0.2f))
+            each(if (sin(one * 2.3f + side) > 0) 3 else 2) { high ->
+                val low = y - 2 - high * 21
+                box(x + 6, low - 15, x + 18, low - 4, 5f, shade(0.2f))
+                box(x + 9, low - 12, x + 15, low - 7, 2f, ground)
+                box(x - 12, low - 19, x + 12, low, 5f, shade(0.15f))
+            }
         }
     }
 }

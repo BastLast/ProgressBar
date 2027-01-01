@@ -368,7 +368,7 @@ class PouringGlasses : Level() {
     private fun Canvas.paint() {
         crayon.run {
             canvas = this@paint
-            bottles(-scene.reach + 6, scene.reach - 6, -64f)
+            cups(-scene.reach + 6, scene.reach - 6, -64f)
             barman(scene.numberX, MAN, eyes.x, eyes.y, worry * (1 - glad), glad)
         }
         val shelf = FLOOR + EDGE + 4.5f
