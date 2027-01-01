@@ -92,7 +92,7 @@ class HardLot7Test : HardPlayer() {
                 live(500)
                 stroll(glow, -reach, 0.6f)
                 live(300)
-                stroll(glow, reach, 2.9f)
+                stroll(glow, reach, 2.4f)
                 tapHard(on(onScreen { glow.lamp }, 60f))
                 live(1_500)
             }
