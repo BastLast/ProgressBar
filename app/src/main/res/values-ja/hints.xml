@@ -123,7 +123,7 @@
         <item>飛行機とスマホには、同じ名前のモードが。あとで戻せます。</item>
     </string-array>
     <string-array name="hints_31">
-        <item>かけらは一つだけ。いくつか必要です。</item>
+        <item>かけらは一つだけ。二つ必要です。</item>
         <item>指を置いたままにして。スマホは複製が得意です。</item>
     </string-array>
     <string-array name="hints_32">
