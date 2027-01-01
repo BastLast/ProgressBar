@@ -19,8 +19,6 @@
     <string name="square4" translatable="false">4</string>
     <string name="help_sign" translatable="false">\?</string>
     <string name="sign6" translatable="false"><big><big>☾</big></big></string>
-    <string name="sign16" translatable="false">☀\uFE0E</string>
-    <string name="sign17" translatable="false"><big><big>♪</big></big></string>
     <string name="sign21" translatable="false"><big><big>◉</big></big></string>
     <string name="sign22" translatable="false">←    →</string>
     <string name="sign25" translatable="false"><big><big>↻</big></big></string>
