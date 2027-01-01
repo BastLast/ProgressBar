@@ -4,9 +4,12 @@
     <string name="scene21">Pociąg stoi na szynie, którą jest pasek; w jednym z okien ktoś macha, a potem czeka</string>
     <string name="scene22">Zamknięty akordeon pośrodku szyny długiej jak pasek; jego miech lekko oddycha</string>
     <string name="scene27">Liczba jest w lustrzanym odbiciu. Poniżej pieczątka przechyla się razem z telefonem; obok jej odcisk: liczba zapisana normalnie i pełny pasek</string>
+    <string name="scene29">Ktoś w łóżku, w szlafmycy i z paskiem zamiast kołdry, ma otwarte jedno oko; obok świeci się lampa</string>
     <string name="scene28">Poziomica widziana z góry; na środku okrągłego szkła pierścień i bąbelek, który krąży wokół niego</string>
     <string name="scene30">Samolot czeka na początku pasa startowego, którym jest pasek; z telefonu rozchodzą się fale</string>
     <string name="scene30_air">Samolot krąży nad pasem lotniska, którym jest pasek, i nie ląduje</string>
+    <string name="scene32">Wieża zegarowa z dzwonem na końcu paska; ludzik z młotem zbliża się do niej sekunda po sekundzie</string>
+    <string name="scene36">Liczba się unosi; pod nią astronauta przywiązany do lądownika potrafi tylko podskakiwać na pasku</string>
     <string name="scene31">Kserokopiarka pod paskiem: na szybie leży kawałek paska, a z maszyny wychodzi pusta kartka</string>
     <string name="scene33">Samochód z maską przy murze, na końcu drogi, którą jest pasek; na znaku strzałka zawracająca</string>
     <string name="scene35">Telegraf, którego drutem jest pasek: przycisk to jego klucz, a taśma papieru jest pusta</string>
@@ -79,4 +82,7 @@
     <string name="scene16">Krajobraz, którego horyzontem jest pasek: słońce wschodzi zza niego, nad wodą i małą łódką</string>
     <string name="scene17">Stare radio, którego skalą jest pasek, z dwoma głośnikami, kasetą i pokrętłem; wyskakuje z niego nuta</string>
     <string name="scene23">Kompas na mapie, której podziałką jest pasek; duża litera na tarczy i znak u góry obudowy</string>
+    <string name="scene6">Sierp księżyca i sowa śpiąca w dziupli drzewa; pasek jest jego gałęzią</string>
+    <string name="scene11">Cała scena leżąca na boku: rakieta na wyrzutni i wieża, która jest paskiem</string>
+    <string name="scene25">Obracająca się płyta ze strzałką na etykiecie; ramię gramofonu jest paskiem</string>
 </resources>

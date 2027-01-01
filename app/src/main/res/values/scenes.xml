@@ -5,9 +5,12 @@
     <string name="scene21">A train at a stop, on a rail that is the bar; at one of its windows someone waves, then waits</string>
     <string name="scene22">An accordion, closed, in the middle of a rail as long as a bar; its bellows breathe a little</string>
     <string name="scene27">The number is back to front. Below, a rubber stamp leans as the phone does; next to it, its print: the number the right way round, and a full bar</string>
+    <string name="scene29">Someone in bed in a nightcap, the bar for a quilt, keeps one eye open; a lamp is lit beside them</string>
     <string name="scene28">A spirit level seen from above; in the middle of its round glass, a ring, and a bubble that wanders around it</string>
     <string name="scene30">A plane waits at the start of a runway that is the bar; waves spread from the phone</string>
     <string name="scene30_air">A plane goes round and round above a runway that is the bar, without landing</string>
+    <string name="scene32">A clock tower and its bell at the end of the bar; a little man with a mallet walks up to it, second by second</string>
+    <string name="scene36">The number floats; under it, an astronaut tied to a lander only manages to hop on the bar</string>
     <string name="scene31">A photocopier under the bar: a piece of bar lies on its glass, and an empty sheet comes out of it</string>
     <string name="scene33">A car with its nose against a wall, at the end of a road that is the bar; on a road sign, an arrow that turns back</string>
     <string name="scene35">A telegraph whose wire is the bar: the button is its key, and its strip of paper is blank</string>
@@ -80,4 +83,7 @@
     <string name="scene16">A landscape whose horizon is the bar: the sun comes up from behind it, above the water and a small boat</string>
     <string name="scene17">An old radio whose dial is the bar, with two loudspeakers, a cassette and a knob; a note jumps out of it</string>
     <string name="scene23">A compass lying on a map whose scale is the bar; a large letter on its dial, and a mark at the top of its case</string>
+    <string name="scene6">A crescent moon, and an owl asleep in the hollow of a tree; the bar is a branch of it</string>
+    <string name="scene11">A whole scene lying on its side: a rocket on its launch pad, and a tower that is the bar</string>
+    <string name="scene25">A record turning, with an arrow on its label; the arm of the turntable is the bar</string>
 </resources>

@@ -4,9 +4,12 @@
     <string name="scene21">Ein haltender Zug auf einer Schiene, die der Balken ist; an einem Fenster winkt jemand und wartet dann</string>
     <string name="scene22">Ein geschlossenes Akkordeon in der Mitte einer Schiene, so lang wie ein Balken; sein Balg atmet ein wenig</string>
     <string name="scene27">Die Zahl ist spiegelverkehrt. Darunter neigt sich ein Stempel mit dem Handy; daneben sein Abdruck: die Zahl richtig herum und ein voller Balken</string>
+    <string name="scene29">Jemand liegt mit Schlafmütze im Bett, der Balken als Decke, und hält ein Auge offen; daneben brennt eine Lampe</string>
     <string name="scene28">Eine Wasserwaage von oben; in der Mitte ihres runden Glases ein Ring und eine Blase, die darum herumwandert</string>
     <string name="scene30">Ein Flugzeug wartet am Anfang einer Startbahn, die der Balken ist; vom Handy gehen Wellen aus</string>
     <string name="scene30_air">Ein Flugzeug kreist über einer Landebahn, die der Balken ist, ohne zu landen</string>
+    <string name="scene32">Ein Uhrturm mit Glocke am Ende des Balkens; ein Männchen mit einem Hammer geht Sekunde um Sekunde darauf zu</string>
+    <string name="scene36">Die Zahl schwebt; darunter schafft ein Astronaut, an seine Landefähre geleint, nur kleine Hüpfer auf dem Balken</string>
     <string name="scene31">Ein Kopierer unter dem Balken: Auf seinem Glas liegt ein Stück Balken, und ein leeres Blatt kommt heraus</string>
     <string name="scene33">Ein Auto mit der Nase an einer Mauer, am Ende einer Straße, die der Balken ist; auf einem Schild ein Pfeil zurück</string>
     <string name="scene35">Ein Telegraf, dessen Draht der Balken ist: Der Knopf ist seine Taste, und sein Papierstreifen ist leer</string>
@@ -79,4 +82,7 @@
     <string name="scene16">Eine Landschaft, deren Horizont der Balken ist: Dahinter geht die Sonne auf, über dem Wasser und einem kleinen Boot</string>
     <string name="scene17">Ein altes Radio, dessen Skala der Balken ist, mit zwei Lautsprechern, einer Kassette und einem Drehknopf; eine Note springt heraus</string>
     <string name="scene23">Ein Kompass auf einer Karte, deren Maßstab der Balken ist; ein großer Buchstabe auf der Scheibe und eine Marke oben am Gehäuse</string>
+    <string name="scene6">Eine Mondsichel und eine Eule, die in einer Baumhöhle schläft; der Balken ist ein Ast des Baums</string>
+    <string name="scene11">Eine ganze Szene, die auf der Seite liegt: eine Rakete auf ihrer Startrampe und ein Turm, der der Balken ist</string>
+    <string name="scene25">Eine Schallplatte, die sich dreht, mit einem Pfeil auf dem Etikett; der Tonarm ist der Balken</string>
 </resources>

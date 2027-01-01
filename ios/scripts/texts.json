@@ -32,6 +32,22 @@
     "tr": "Denetim Merkezi’nde. Parlaklığı basılı tut.",
     "zh-Hans": "它在控制中心里。长按亮度。"
   },
+  "scene6": {
+    "en": "A moon half dark, and an owl asleep in the hollow of a tree; the bar is a branch of it",
+    "fr": "Une lune à moitié sombre, et un hibou endormi dans le creux d'un arbre ; la barre en est une branche",
+    "de": "Ein halb dunkler Mond und eine Eule, die in einer Baumhöhle schläft; der Balken ist ein Ast des Baums",
+    "es": "Una luna medio oscura y un búho dormido en el hueco de un árbol; la barra es una de sus ramas",
+    "id": "Bulan setengah gelap, dan burung hantu tidur di lubang pohon; bilahnya adalah dahan pohon itu",
+    "it": "Una luna mezza scura e un gufo che dorme nel cavo di un albero; la barra è uno dei suoi rami",
+    "ja": "半分暗い月と、木のうろで眠るフクロウ。バーはその木の枝",
+    "ko": "반쯤 어두운 달, 그리고 나무 구멍에서 잠든 올빼미. 막대는 그 나무의 가지",
+    "nl": "Een half donkere maan, en een uil die slaapt in de holte van een boom; de balk is een tak ervan",
+    "pl": "Księżyc w połowie ciemny i sowa śpiąca w dziupli drzewa; pasek jest jego gałęzią",
+    "pt": "Uma lua meio escura e uma coruja dormindo no oco de uma árvore; a barra é um dos galhos",
+    "ru": "Наполовину тёмная луна и сова, спящая в дупле дерева; полоса — его ветка",
+    "tr": "Yarısı karanlık bir ay ve ağaç kovuğunda uyuyan bir baykuş; çubuk ağacın bir dalı",
+    "zh-Hans": "半明半暗的月亮，一只猫头鹰睡在树洞里；进度条是树的一根枝条"
+  },
   "achievements": {
     "en": "Achievements ›",
     "fr": "Succès ›",

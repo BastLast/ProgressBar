@@ -4,9 +4,12 @@
     <string name="scene21">Un train à l\'arrêt sur un rail qui est la barre ; à une fenêtre, quelqu\'un fait signe de la main, puis attend</string>
     <string name="scene22">Un accordéon fermé, au milieu d\'un rail long comme une barre ; son soufflet respire un peu</string>
     <string name="scene27">Le nombre est en miroir. Dessous, un tampon encreur penche avec le téléphone ; à côté, son empreinte : le nombre à l\'endroit et une barre pleine</string>
+    <string name="scene29">Quelqu\'un au lit, en bonnet de nuit, avec la barre pour couette, garde un œil ouvert ; une lampe est allumée à côté</string>
     <string name="scene28">Un niveau à bulle vu de dessus ; au milieu de son verre rond, un cercle, et une bulle qui se promène autour</string>
     <string name="scene30">Un avion attend au début d\'une piste qui est la barre ; des ondes partent du téléphone</string>
     <string name="scene30_air">Un avion tourne au-dessus d\'une piste qui est la barre, sans se poser</string>
+    <string name="scene32">Une tour d\'horloge et sa cloche au bout de la barre ; un petit homme avec un maillet s\'en approche, seconde après seconde</string>
+    <string name="scene36">Le numéro flotte ; en dessous, un astronaute relié à son module n\'arrive qu\'à sautiller sur la barre</string>
     <string name="scene31">Une photocopieuse sous la barre : un morceau de barre est posé sur sa vitre, et une feuille vide en sort</string>
     <string name="scene33">Une voiture, le nez contre un mur, au bout d\'une route qui est la barre ; sur un panneau, une flèche de retour</string>
     <string name="scene35">Un télégraphe dont la barre est le fil : le bouton est sa touche, et sa bande de papier est vierge</string>
@@ -79,4 +82,7 @@
     <string name="scene16">Un paysage dont l\'horizon est la barre : le soleil se lève derrière elle, au-dessus de l\'eau et d\'un petit bateau</string>
     <string name="scene17">Un vieux poste de radio dont le cadran est la barre, avec deux haut-parleurs, une cassette et un bouton ; une note en sort d\'un bond</string>
     <string name="scene23">Une boussole posée sur une carte dont l\'échelle est la barre ; une grande lettre sur son cadran, et un repère en haut de son boîtier</string>
+    <string name="scene6">Un croissant de lune, et un hibou endormi dans le creux d\'un arbre ; la barre en est une branche</string>
+    <string name="scene11">Tout un décor couché sur le côté : une fusée sur son pas de tir, et une tour qui est la barre</string>
+    <string name="scene25">Un disque qui tourne, une flèche sur son étiquette ; le bras de la platine est la barre</string>
 </resources>

@@ -4,9 +4,12 @@
     <string name="scene21">Çubuğun ray olduğu yerde duran bir tren; pencerelerden birinde biri el sallıyor, sonra bekliyor</string>
     <string name="scene22">Çubuk uzunluğunda bir rayın ortasında kapalı bir akordeon; körüğü hafifçe nefes alıyor</string>
     <string name="scene27">Sayı aynadaki gibi ters. Altında telefonla birlikte eğilen bir kaşe, yanında bıraktığı iz: düz bir sayı ve dolu bir çubuk</string>
+    <string name="scene29">Gece başlığıyla yatakta, yorganı çubuk olan biri tek gözünü açık tutuyor; yanında bir lamba yanıyor</string>
     <string name="scene28">Yukarıdan görülen bir su terazisi; yuvarlak camının ortasında bir halka ve çevresinde gezinen bir kabarcık</string>
     <string name="scene30">Bir uçak, pist olan çubuğun başında bekliyor; telefondan dalgalar yayılıyor</string>
     <string name="scene30_air">Bir uçak, pist olan çubuğun üzerinde inmeden dönüp duruyor</string>
+    <string name="scene32">Çubuğun ucunda çanıyla bir saat kulesi; tokmaklı küçük bir adam saniye saniye ona yaklaşıyor</string>
+    <string name="scene36">Sayı süzülüyor; altında, aracına bağlı bir astronot çubuğun üstünde ancak zıplayabiliyor</string>
     <string name="scene31">Çubuğun altında bir fotokopi makinesi: camında bir çubuk parçası duruyor, içinden boş bir kâğıt çıkıyor</string>
     <string name="scene33">Çubuğun yol olduğu yerde, yolun sonunda burnu duvara dayanmış bir araba; bir levhada geri dönen ok</string>
     <string name="scene35">Telinin çubuk olduğu bir telgraf: düğme onun anahtarı, kâğıt şeridi ise boş</string>
@@ -79,4 +82,7 @@
     <string name="scene16">Ufku çubuk olan bir manzara: güneş onun ardından, suyun ve küçük bir teknenin üzerinde doğuyor</string>
     <string name="scene17">Kadranı çubuk olan eski bir radyo; iki hoparlörü, bir kaseti ve bir düğmesi var, içinden bir nota sıçrıyor</string>
     <string name="scene23">Ölçeği çubuk olan bir haritanın üstünde bir pusula; kadranında büyük bir harf, kutusunun tepesinde bir işaret</string>
+    <string name="scene6">Bir hilal ve ağaç kovuğunda uyuyan bir baykuş; çubuk ağacın bir dalı</string>
+    <string name="scene11">Yan yatmış koca bir sahne: fırlatma rampasında bir roket ve çubuktan bir kule</string>
+    <string name="scene25">Dönen bir plak, etiketinde bir ok; pikabın kolu çubuk</string>
 </resources>

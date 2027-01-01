@@ -18,7 +18,7 @@ private class Entry(val id: Int, val level: Class<out Level>, @param:ArrayRes va
  * Every level, in the order they are played, each with its id. The place where it is played, which is the number the
  * player sees, is only its rank here: it is the comment at the end of the line.
  *
- * The id is for ever, and means nothing else: the save, the achievements and the texts (hints_27, scene27, sign6) go
+ * The id is for ever, and means nothing else: the save, the achievements and the texts (hints_27, scene27, sign17) go
  * by it, so that levels can be moved or slipped in between two versions. A new level takes the next free id.
  *
  * Some need a place of their own: 60 has a zero, 68 a digit with a loop, 52 has two different digits, SwappedDigits

@@ -4,9 +4,12 @@
     <string name="scene21">Een stilstaande trein op een rail die de balk is; achter een raam zwaait iemand en wacht dan</string>
     <string name="scene22">Een dichte accordeon midden op een rail zo lang als een balk; de balg ademt een beetje</string>
     <string name="scene27">Het getal staat in spiegelbeeld. Eronder helt een stempel mee met de telefoon; ernaast de afdruk: het getal goed om en een volle balk</string>
+    <string name="scene29">Iemand in bed met een slaapmuts, de balk als dekbed, houdt één oog open; ernaast brandt een lamp</string>
     <string name="scene28">Een waterpas van boven gezien; midden in het ronde glas een ring, en een luchtbel die eromheen zwerft</string>
     <string name="scene30">Een vliegtuig wacht aan het begin van een startbaan, die de balk is; de telefoon zendt golven uit</string>
     <string name="scene30_air">Een vliegtuig cirkelt boven een landingsbaan, die de balk is, zonder te landen</string>
+    <string name="scene32">Een klokkentoren met een bel aan het eind van de balk; een mannetje met een hamer loopt er seconde na seconde naartoe</string>
+    <string name="scene36">Het getal zweeft; eronder komt een astronaut, vast aan zijn lander, niet verder dan hupjes op de balk</string>
     <string name="scene31">Een kopieerapparaat onder de balk: op het glas ligt een stuk balk, en er komt een leeg vel uit</string>
     <string name="scene33">Een auto met zijn neus tegen een muur, aan het eind van een weg die de balk is; op een bord een pijl terug</string>
     <string name="scene35">Een telegraaf waarvan de balk de draad is: de knop is de sleutel, en de papierstrook is leeg</string>
@@ -79,4 +82,7 @@
     <string name="scene16">Een landschap met de balk als horizon: de zon komt erachter op, boven het water en een bootje</string>
     <string name="scene17">Een oude radio met de balk als afstemschaal, twee luidsprekers, een cassette en een draaiknop; er springt een noot uit</string>
     <string name="scene23">Een kompas op een kaart met de balk als schaal; een grote letter op de wijzerplaat en een streepje boven aan de kast</string>
+    <string name="scene6">Een maansikkel, en een uil die slaapt in de holte van een boom; de balk is een tak ervan</string>
+    <string name="scene11">Een heel tafereel dat op zijn kant ligt: een raket op het lanceerplatform, en een toren die de balk is</string>
+    <string name="scene25">Een plaat die draait, met een pijl op het etiket; de arm van de platenspeler is de balk</string>
 </resources>

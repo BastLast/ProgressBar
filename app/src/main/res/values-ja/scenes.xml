@@ -4,9 +4,12 @@
     <string name="scene21">バーのレールに停まった列車。窓から誰かが手を振り、そして待っている</string>
     <string name="scene22">バーと同じ長さのレールの真ん中に、閉じたアコーディオン。蛇腹が少し息をしている</string>
     <string name="scene27">数字が裏返しになっている。下ではスタンプがスマホと一緒に傾き、横にはその印影がある。正しい向きの数字と満タンのバー</string>
+    <string name="scene29">ナイトキャップ姿でベッドに入り、バーを布団にして片目を開けている人。隣でランプがついている</string>
     <string name="scene28">上から見た水準器。丸いガラスの真ん中に輪があり、気泡がそのまわりをさまよう</string>
     <string name="scene30">バーが滑走路になり、その端で飛行機が待っている。スマホから電波が広がっている</string>
     <string name="scene30_air">滑走路になったバーの上を、飛行機が着陸せずに回り続けている</string>
+    <string name="scene32">バーの端に時計塔と鐘。木づちを持った小さな人が一秒ごとに近づいていく</string>
+    <string name="scene36">数字が浮いている。その下で、着陸船につながれた宇宙飛行士がバーの上を小さく跳ねるだけ</string>
     <string name="scene31">バーの下にコピー機。ガラスの上にバーのかけらがあり、白紙が出てくる</string>
     <string name="scene33">バーの道の行き止まりで、壁に鼻先をつけた車。標識には戻る矢印</string>
     <string name="scene35">バーが電線の電信機。ボタンが電鍵で、紙テープは白紙</string>
@@ -79,4 +82,7 @@
     <string name="scene16">バーが水平線になった風景。その向こうから、水面と小さな舟の上に太陽がのぼる</string>
     <string name="scene17">バーが目盛りになった古いラジオ。スピーカーが二つ、カセットとつまみがあり、音符が飛び出してくる</string>
     <string name="scene23">バーが縮尺になった地図の上のコンパス。文字盤に大きな文字、ケースの上に目印がある</string>
+    <string name="scene6">三日月と、木のうろで眠るフクロウ。バーはその木の枝</string>
+    <string name="scene11">横倒しになった風景。発射台のロケットと、バーでできた塔</string>
+    <string name="scene25">回るレコード。ラベルには矢印。プレーヤーのアームがバー</string>
 </resources>

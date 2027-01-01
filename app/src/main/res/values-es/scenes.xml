@@ -4,9 +4,12 @@
     <string name="scene21">Un tren parado sobre un raíl que es la barra; en una ventana alguien saluda con la mano y espera</string>
     <string name="scene22">Un acordeón cerrado en medio de un raíl tan largo como una barra; su fuelle respira un poco</string>
     <string name="scene27">El número está en espejo. Debajo, un sello de goma se inclina con el teléfono; al lado, su marca: el número al derecho y una barra llena</string>
+    <string name="scene29">Alguien en la cama con gorro de dormir y la barra por edredón mantiene un ojo abierto; al lado hay una lámpara encendida</string>
     <string name="scene28">Un nivel de burbuja visto desde arriba; en medio de su cristal redondo, un anillo, y una burbuja que da vueltas alrededor</string>
     <string name="scene30">Un avión espera al principio de una pista que es la barra; del teléfono salen ondas</string>
     <string name="scene30_air">Un avión da vueltas sobre una pista que es la barra, sin aterrizar</string>
+    <string name="scene32">Una torre del reloj con su campana al final de la barra; un hombrecillo con un mazo se acerca segundo a segundo</string>
+    <string name="scene36">El número flota; debajo, un astronauta atado a su módulo solo consigue dar saltitos sobre la barra</string>
     <string name="scene31">Una fotocopiadora bajo la barra: sobre su cristal hay un trozo de barra, y de ella sale una hoja vacía</string>
     <string name="scene33">Un coche con el morro contra un muro, al final de una carretera que es la barra; en una señal, una flecha de vuelta</string>
     <string name="scene35">Un telégrafo cuyo cable es la barra: el botón es su tecla, y su tira de papel está en blanco</string>
@@ -79,4 +82,7 @@
     <string name="scene16">Un paisaje cuyo horizonte es la barra: el sol sale por detrás, sobre el agua y un barquito</string>
     <string name="scene17">Una radio antigua cuyo dial es la barra, con dos altavoces, un casete y un mando; una nota sale de un salto</string>
     <string name="scene23">Una brújula sobre un mapa cuya escala es la barra; una letra grande en su esfera y una marca en lo alto de la caja</string>
+    <string name="scene6">Una luna creciente y un búho dormido en el hueco de un árbol; la barra es una de sus ramas</string>
+    <string name="scene11">Toda una escena tumbada de lado: un cohete en su plataforma de lanzamiento y una torre que es la barra</string>
+    <string name="scene25">Un disco que gira, con una flecha en la etiqueta; el brazo del tocadiscos es la barra</string>
 </resources>
