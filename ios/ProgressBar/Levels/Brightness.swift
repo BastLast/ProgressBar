@@ -5,6 +5,8 @@ import UIKit
 final class Brightness: Level {
     override var whenLeft: WhenLeft { .burns }
     private var wasDim = false
+    /// Nothing harder: each phone has its own range, and light that changes by itself.
+    override var fuse: Double { 90 }
 
     private var scene: Scenery!, sun: UIView!, moon: UIView!, lamp: Shape!, boat: UIView!, wake: UIView!
     private var stars: [(view: UIView, seed: CGFloat)] = [], halos: [Shape] = [], rays: [Shape] = [], snow: [Shape] = [], birds: [Shape] = []

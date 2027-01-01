@@ -148,7 +148,9 @@ struct Standing {
 
     init(_ first: Motion) { isRaised = first.isPortrait && first.held.y < 0.6 }
 
-    func share(_ motion: Motion) -> Double { abs(isRaised ? motion.held.y : motion.held.x) }
+    func share(_ motion: Motion) -> Double { abs(way(motion)) }
+    /// The same, with its sign for the end it stands on.
+    func way(_ motion: Motion) -> Double { isRaised ? motion.held.y : motion.held.x }
 }
 
 #if DEBUG

@@ -1,8 +1,11 @@
+import AVFoundation
 import UIKit
 
 /// Turn the volume up, with the buttons on the side of the phone. At its highest the phone no longer says that
 /// they are pressed: getting there is enough. The bar is the dial of an old radio, whose knob turns by itself but not
 /// under the finger; a note would like to get out of it.
+///
+/// In the hard version an arrow comes up where the cassette is: up or down, and not in a while.
 final class VolumeUp: Level {
     /// The volume is on its way to its highest: only the end is heard, and not that loud.
     override func loudness(of sound: Sounds.Name) -> Float { sound == .win ? 0.25 : 0 }
@@ -14,6 +17,12 @@ final class VolumeUp: Level {
     private var speakers: [Speaker] = [], rings: [(view: Shape, x: CGFloat, turn: CGFloat)] = [], notes: [Shape] = [], marks: [Shape] = [], reels: [UIView] = []
     /// From 0 to 1, how loud it plays; and where the music is.
     private var loud: CGFloat = 0, beat: CGFloat = 0, spread: CGFloat = 0, reel: CGFloat = 0, age: CGFloat = 0, forced: CGFloat = 0
+    override var fuse: Double { 30 }
+    /// In the hard version: whether the arrow goes up, how many were followed, and for how long this one has waited.
+    private(set) var isUp = true
+    private var followed = 0, waited = 0.0, level = Double(AVAudioSession.sharedInstance().outputVolume)
+    private static let moves = 7, patience = 2.5
+    private var arrow: UIView!
     private var low: CGFloat { scene.low - 14 }
     private var middle: CGFloat { (low + 18) / 2 }
     private var apart: CGFloat { scene.reach * 0.62 }
@@ -29,7 +38,9 @@ final class VolumeUp: Level {
         for side in [-1, 1] as [CGFloat] { speakers.append(drawSpeaker(side * apart)) }
         drawCassette()
         drawKnob()
+        if isHard { drawArrow(); ask() }
         game.sensors.onVolume = { [unowned self] step, highest in
+            if self.isHard { self.follow(step); return }
             self.filled = step > 0 && highest ? 100 : self.filled + Double(step) * 15
         }
         game.sensors.watchVolume(true)
@@ -101,13 +112,45 @@ final class VolumeUp: Level {
         knob.line(0, -20, 0, -9, paint.ground, 5)
     }
 
+    private func drawArrow() {
+        let box = scene.group(0, 64)
+        box.box(-86, -34, 86, 34, round: 10, paint.ground)
+        arrow = box.group()
+        arrow.line(0, 20, 0, -18, paint.fill, 8)
+        arrow.line(0, -18, -16, -3, paint.fill, 8)
+        arrow.line(0, -18, 16, -3, paint.fill, 8)
+    }
+
+    /// Never where the phone has nothing more to tell: it says nothing at either end of its range.
+    private func ask() {
+        isUp = level > 0.8 ? false : level < 0.2 ? true : .random()
+        waited = 0
+        arrow.transform = .init(rotationAngle: isUp ? 0 : .pi)
+        arrow.superview?.hop()
+    }
+
+    private func follow(_ step: Int) {
+        guard (step > 0) == isUp else { fall(); return }
+        level += Double(step) / 16
+        followed += 1
+        filled = Double(followed) * 100 / Double(VolumeUp.moves)
+        if followed < VolumeUp.moves { ask() }
+    }
+
     override func down(_ p: CGPoint) {
         let at = scene.toStage(p)
         for index in speakers.indices where hypot(at.x - speakers[index].x, at.y - middle) < VolumeUp.cone + 20 { speakers[index].pushed = 1 }
         if hypot(at.x, at.y - low + VolumeUp.knobUp) < 44 { forced = 1 }
     }
 
-    override func tick(_ dt: Double) { live(CGFloat(dt)) }
+    override func tick(_ dt: Double) {
+        live(CGFloat(dt))
+        // The first one has all its time
+        guard isHard && followed > 0 && followed < VolumeUp.moves else { return }
+        waited += dt
+        arrow.alpha = CGFloat(1 - 0.75 * waited / VolumeUp.patience)
+        if waited > VolumeUp.patience { fall() }
+    }
 
     override func advance(_ dt: Double) {
         super.advance(dt)
