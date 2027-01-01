@@ -1,7 +1,7 @@
 package com.bastlast.progressbar.levels
 
-import android.graphics.Canvas
 import android.graphics.Path
+import android.graphics.PointF
 import android.graphics.RectF
 import android.hardware.Sensor
 import android.hardware.SensorEvent
@@ -17,12 +17,15 @@ import kotlin.math.exp
 import kotlin.math.hypot
 import kotlin.math.min
 import kotlin.math.sin
-import kotlin.random.Random
 
-/** Roll the ball into a true hole of the screen, that of the camera. */
+/**
+ * Roll the ball into a true hole of the screen, that of the camera: see [GolfMole] for the course around it. Twice; three
+ * times in the hard version, with a ball that rolls more freely.
+ */
 class CameraHole : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
-    private val sketch by lazy { Sketch(this, R.string.scene54, ::step) { drawLevel(it) } }
-    private var seconds = 0f
+    private val scene: Scene by lazy { Scene(this, R.string.scene54, step = ::step, draw = { golf.draw(this) }, touch = ::touch) }
+    private val golf by lazy { GolfMole(scene) }
+    override val fuse = 60
 
     private var ballX = 0f
     private var ballY = 0f
@@ -38,11 +41,9 @@ class CameraHole : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
 
     /** From 0, about to fall, to 1, gone. */
     private var falling: Float? = null
-    private var trembling = 0f
 
     /** The hole of the camera, or one drawn where it could be. */
     private var hole: RectF? = null
-    private var drawn = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -52,9 +53,7 @@ class CameraHole : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
                 layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
             }
         }
-        sketch.keepScreenOn = true
-        sketch.show(over = true)
-        every(Sketch.FRAME_MS) { sketch.tick() }
+        scene.keepScreenOn = true
     }
 
     override fun onResume() {
@@ -76,72 +75,71 @@ class CameraHole : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         leanY = sin(angleY - restY).toFloat()
     }
 
-    /** Pushed with a finger, the ball only trembles. */
-    override fun onTouchEvent(event: MotionEvent): Boolean {
-        if (event.actionMasked != MotionEvent.ACTION_UP && hypot(event.x - ballX, event.y - ballY) < 48 * sketch.dp) {
-            trembling = 1f
-        }
-        return true
+    private fun touch(action: Int, finger: PointF) {
+        if (action == MotionEvent.ACTION_DOWN && hypot(finger.x - ballX, finger.y - ballY) < 48) golf.refuse()
     }
 
     private fun step(elapsed: Float) {
-        if (sketch.width == 0) {
-            return
-        }
+        if (scene.width == 0) return
         if (hole == null) {
             findHole()
             putBack()
         }
         val hole = hole ?: return
-        seconds += elapsed
-        trembling = (trembling - elapsed * 2).coerceAtLeast(0f)
+        if (falling == null) roll(hole, elapsed) else fallIn(hole, elapsed)
+        golf.holeX = hole.centerX()
+        golf.holeY = hole.centerY()
+        golf.holeWide = hole.width() / 2
+        golf.holeHigh = hole.height() / 2
+        golf.ballX = ballX
+        golf.ballY = ballY
+        golf.ballSize = 1 - (falling ?: 0f)
+        golf.isBallOut = filled < FULL
+        golf.step(elapsed)
+    }
 
-        falling?.let {
-            val next = it + elapsed / FALL_S
-            falling = next
-            ballX += (hole.centerX() - ballX) * 0.3f
-            ballY += (hole.centerY() - ballY) * 0.3f
-            if (next >= 1f) {
-                falling = null
-                putBack()
-                filled += FULL / FALLS
-            }
-            return
-        }
-
-        val radius = RADIUS_DP * sketch.dp
-        val slowing = exp(-SLOWING * elapsed)
-        speedX = (speedX + leanX * PULL * sketch.dp * elapsed) * slowing
-        speedY = (speedY + leanY * PULL * sketch.dp * elapsed) * slowing
-        ballX += speedX * elapsed
-        ballY += speedY * elapsed
-        if (ballX < radius || ballX > sketch.width - radius) {
-            speedX *= -BOUNCE
-        }
-        if (ballY < radius || ballY > sketch.height - radius) {
-            speedY *= -BOUNCE
-        }
-        ballX = ballX.coerceIn(radius, sketch.width - radius)
-        ballY = ballY.coerceIn(radius, sketch.height - radius)
-        if (hypot(ballX - hole.centerX(), ballY - hole.centerY()) < min(hole.width(), hole.height()) / 2 + CAUGHT_DP * sketch.dp) {
-            falling = 0f
+    private fun fallIn(hole: RectF, elapsed: Float) {
+        val next = (falling ?: 0f) + elapsed / FALL_S
+        falling = next
+        ballX += (hole.centerX() - ballX) * 0.3f
+        ballY += (hole.centerY() - ballY) * 0.3f
+        if (next >= 1f) {
+            falling = null
+            putBack()
+            golf.holed++
+            filled = golf.holed * FULL / hard(FALLS, HARD_FALLS)
         }
     }
 
+    private fun roll(hole: RectF, elapsed: Float) {
+        val edges = scene.edges
+        val slowing = exp(-hard(SLOWING, HARD_SLOWING) * elapsed)
+        speedX = (speedX + leanX * PULL * elapsed) * slowing
+        speedY = (speedY + leanY * PULL * elapsed) * slowing
+        ballX += speedX * elapsed
+        ballY += speedY * elapsed
+        val bounce = hard(BOUNCE, HARD_BOUNCE)
+        if (ballX < edges.left + RADIUS || ballX > edges.right - RADIUS) speedX *= -bounce
+        if (ballY < edges.top + RADIUS || ballY > edges.bottom - RADIUS) speedY *= -bounce
+        ballX = ballX.coerceIn(edges.left + RADIUS, edges.right - RADIUS)
+        ballY = ballY.coerceIn(edges.top + RADIUS, edges.bottom - RADIUS)
+        if (hypot(ballX - hole.centerX(), ballY - hole.centerY()) < min(hole.width(), hole.height()) / 2 + CAUGHT) falling = 0f
+    }
+
     private fun putBack() {
-        ballX = sketch.width * 0.72f
-        ballY = sketch.height * 0.74f
+        ballX = scene.reach * 0.5f
+        ballY = scene.edges.bottom * 0.5f
         speedX = 0f
         speedY = 0f
     }
 
     /** The system gives a box that runs to the edge of the screen, and from Android 12 the true shape of the hole. */
     private fun findHole() {
-        val dp = sketch.dp
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             val cutout = window.decorView.rootWindowInsets?.displayCutout
             val box = cutout?.boundingRects?.map(::RectF)?.firstOrNull { !it.isEmpty }
             if (box != null) {
+                golf.isReal = true
                 hole = box
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                     val shape = Path().apply { addRect(box, Path.Direction.CW) }
@@ -156,48 +154,26 @@ class CameraHole : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
                         it.left <= 1f -> RectF(it.right - it.height(), it.top, it.right, it.bottom)
                         else -> RectF(it.left, it.top, it.left + it.height(), it.bottom)
                     }
-                }
+                }?.let { RectF(scene.toX(it.left), scene.toY(it.top), scene.toX(it.right), scene.toY(it.bottom)) }
                 return
             }
         }
-        drawn = true
-        val centre = sketch.height / 2f
-        hole = RectF(18 * dp, centre - 13 * dp, 44 * dp, centre + 13 * dp)
-    }
-
-    private fun Sketch.drawLevel(canvas: Canvas) {
-        val hole = hole ?: return
-        val centreX = hole.centerX()
-        val centreY = hole.centerY()
-        val size = min(hole.width(), hole.height()) / 2
-        for (ring in 0..1) {
-            val grown = (seconds / 1.6f + ring * 0.5f) % 1f
-            canvas.drawCircle(centreX, centreY, size + (4 + 26 * grown) * dp, stroke(fill, 3f, 1 - grown))
-        }
-        if (drawn) {
-            canvas.drawCircle(centreX, centreY, size, solid(ground))
-            canvas.drawCircle(centreX, centreY, size, stroke(ink, 2.5f))
-        }
-
-        val left = 1 - (falling ?: 0f)
-        val shake = trembling * 3 * dp
-        val shownX = ballX + (Random.nextFloat() - 0.5f) * 2 * shake
-        val shownY = ballY + (Random.nextFloat() - 0.5f) * 2 * shake
-        val radius = RADIUS_DP * dp * left
-        canvas.drawCircle(shownX, shownY, radius + 3 * dp * left, solid(ground))
-        canvas.drawCircle(shownX, shownY, radius, solid(fill))
-        canvas.drawArc(shownX - radius * 0.62f, shownY - radius * 0.62f, shownX + radius * 0.62f, shownY + radius * 0.62f, 190f, 70f, false, stroke(ground, 2.5f * left))
+        val edges = scene.edges
+        hole = RectF(edges.left + 20, edges.centerY() - 15, edges.left + 50, edges.centerY() + 15)
     }
 
     private companion object {
-        const val RADIUS_DP = 15
-        const val CAUGHT_DP = 9
+        const val RADIUS = 17f
+        const val CAUGHT = 10f
         const val FIRST_READINGS = 10
-        const val PULL = 1_100
+        const val PULL = 1_100f
         const val SLOWING = 0.9f
         const val BOUNCE = 0.45f
         const val FALL_S = 0.3f
         const val FALLS = 2
+        const val HARD_FALLS = 3
+        const val HARD_SLOWING = 0.5f
+        const val HARD_BOUNCE = 0.65f
     }
 }
 
