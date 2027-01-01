@@ -1,32 +1,116 @@
 package com.bastlast.progressbar.levels
 
+import android.graphics.Canvas
 import android.os.Bundle
+import android.view.View
 import android.widget.SeekBar
+import androidx.annotation.VisibleForTesting
+import androidx.core.view.doOnLayout
+import androidx.core.view.updateLayoutParams
 import com.bastlast.progressbar.R
+import kotlin.math.min
+import kotlin.math.sin
 
-/** Let go of the slider where the bar is full, which is not at its end. */
+/**
+ * Let go of the slide where the bar is full, which is not at its end: it is that of a trombone, and only one place gives the
+ * right note.
+ *
+ * HARDCORE: the right note wanders, and has to be held for two seconds. Letting go is a fall.
+ */
 class SliderStop : Level(R.layout.slider) {
+    private val scene: Scene by lazy { Scene(this, R.string.scene8, behind = true, step = ::step, draw = { paint() }) }
+    private val crayon by lazy { Crayon(scene) }
+    private val slider: SeekBar by lazy { findViewById(R.id.slider) }
+    override val fuse = 30
+
+    /** Where the slide is and looks to be, from 0 to 1, and how right that is, from 0 to 100. */
+    private var position = 0f
+    private var shown = 0f
+    private var value = 0f
+    private var isHeld = false
+    private var blow = 0f
+    private var right = 0f
+
+    /** How long the right note has been held, in the HARDCORE mode. */
+    private var held = 0f
+
+    /** Where the right note is. */
+    @VisibleForTesting
+    internal val peak get() = hard(PEAK, PEAK + 0.13f * sin(scene.time * 0.45f))
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        findViewById<SeekBar>(R.id.slider).setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            private var value = 0
-
+        scene.keepScreenOn = true
+        slider.max = STEPS
+        slider.alpha = 0f
+        findViewById<View>(R.id.level).doOnLayout { place() }
+        slider.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: SeekBar, position: Int, fromUser: Boolean) {
-                value = if (position > PEAK) FULL - 2 * (position - PEAK) else FULL * position / PEAK
-                bar.setProgress(value, true)
+                this@SliderStop.position = position / STEPS.toFloat()
+                listen()
             }
 
-            override fun onStartTrackingTouch(seekBar: SeekBar) = Unit
+            override fun onStartTrackingTouch(seekBar: SeekBar) {
+                isHeld = true
+            }
 
             override fun onStopTrackingTouch(seekBar: SeekBar) {
+                isHeld = false
+                if (isHard) {
+                    fall()
+                    return
+                }
                 // A finger is not that precise: almost full is full
-                filled = if (value >= ALMOST_FULL) FULL else value
+                filled = if (value >= ALMOST_FULL) FULL else value.toInt()
             }
         })
     }
 
+    /** Under the finger, the slider of the phone is the slide of the trombone. */
+    private fun place() {
+        val padding = slider.paddingLeft + slider.paddingRight
+        slider.updateLayoutParams {
+            width = (TRAVEL * scene.unit).toInt() + padding
+            height = (HEIGHT * scene.unit).toInt()
+        }
+        slider.doOnLayout { scene.put(slider, FIRST + TRAVEL / 2, SLIDE) }
+    }
+
+    private fun listen() {
+        value = (if (position > peak) FULL - FULL * (position - peak) else FULL * position / peak).coerceIn(0f, FULL.toFloat())
+        bar.setProgress(value.toInt(), true)
+    }
+
+    private fun step(seconds: Float) {
+        shown = shown.towards(position, 26f, seconds)
+        blow = blow.towards(if (isHeld || filled == FULL) 1f else 0f, 12f, seconds)
+        right = right.towards(if (value >= ALMOST_FULL) 1f else value / 160, 14f, seconds)
+        if (!isHard || !isHeld || filled == FULL) return
+        listen()
+        held = if (value >= GOOD) held + seconds else (held - seconds).coerceAtLeast(0f)
+        if (held > HOLDING) filled = FULL
+    }
+
+    private fun Canvas.paint() = crayon.run {
+        canvas = this@paint
+        val idle = if (isHeld || position > 0) 0f else 3 * sin(time * 3)
+        trombone(FIRST + TRAVEL * shown + idle, blow, right, if (isHeld) 1f else 0f)
+        soundOf(205f, 78f, blow, right, scene.reach + 20)
+        // How long it has been held
+        if (isHard && held > 0) arc(FIRST + TRAVEL * shown, SLIDE, 27f, -90f, 360 * min(1f, held / HOLDING), ink, 4f)
+    }
+
     private companion object {
-        const val PEAK = 40
-        const val ALMOST_FULL = 97
+        const val PEAK = 0.62f
+        const val ALMOST_FULL = 95
+        const val GOOD = 93
+        const val HOLDING = 2f
+        const val STEPS = 1_000
+
+        /** Where the slide is at first, how far it goes, and how high it is. */
+        const val FIRST = -130f
+        const val TRAVEL = 220f
+        const val SLIDE = 156f
+        const val HEIGHT = 80f
     }
 }

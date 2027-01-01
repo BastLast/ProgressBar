@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene4">Bola boling di awal lintasannya, yaitu bar; lima pin menunggu di ujung lain, di kanan</string>
+    <string name="scene5">Bar karet dengan lubang yang mendesis, dan pompa yang meniupnya; tombolnya adalah gagangnya</string>
+    <string name="scene8">Trombon di bawah bar; pipa gesernya bisa ditarik, dan gelombang keluar dari corongnya</string>
+    <string name="scene10">Dua pin bermain tenis meja di atas bar; bolanya memantul di bet yang kiri</string>
     <string name="scene7">Lift yang tergantung pada bar, dengan tulisan 100 di atas pintunya; di depannya menunggu kuda nil, jerapah, dan penguin, masing-masing dengan beratnya</string>
     <string name="scene15">Di balik bilah, kerumunan menunggu iramanya; di bawahnya ada drum bergaris dua dan simbal bergaris satu</string>
     <string name="scene21">Kereta berhenti di atas rel yang merupakan bar; di salah satu jendela seseorang melambai, lalu menunggu</string>

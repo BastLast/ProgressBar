@@ -254,6 +254,7 @@
 "run_rules" = "Tous les niveaux à la suite, contre la montre. Le chrono s’arrête quand vous quittez : vous pourrez reprendre plus tard.";
 "run_skip" = "Passer ce niveau ?\nVotre temps prendra %1$@ de plus.";
 "same_author" = "Du même créateur";
+"scene10" = "Deux quilles jouent au ping-pong sur la barre ; la balle rebondit sur la raquette de celle de gauche";
 "scene100" = "Une barre en dix morceaux et, dessous, un petit dessin repris d'un ancien niveau";
 "scene101" = "Une bille et un trou de chaque côté d’un miroir";
 "scene102" = "Une barre derrière une palissade, visible seulement entre les planches";
@@ -278,6 +279,7 @@
 "scene37" = "Une camionnette attend sur un pont, qui est la barre, devant un trou ; dessous, sur une péniche, un bouton aussi grand que le trou";
 "scene38" = "Une porte en bois fermée, de la lumière et deux pieds dessous ; quelqu'un, à l'intérieur, frappe trois coups";
 "scene39" = "Un mètre ruban dans son boîtier, avec un bouton dessus ; dessous, un long serpent se tient immobile pour être mesuré";
+"scene4" = "Une boule de bowling au départ de sa piste, qui est la barre ; cinq quilles attendent à l’autre bout, à droite";
 "scene40" = "Deux files aux caisses d'un magasin, chacune avec son bouton ; celle du haut est la vôtre, celle du bas est grise";
 "scene41" = "La barre est un tuyau qui se remplit tout seul, et éclate quand l'eau arrive à un point faible ; un canard flotte sur la flaque en dessous";
 "scene42" = "Trois glaces fondent au soleil ; des pointillés à la place de la barre, et la frange d’un store tout en haut de l’écran";
@@ -288,6 +290,7 @@
 "scene47" = "La barre est faite de cinq cases : les trois du milieu sont pleines, les deux des bouts sont vides";
 "scene48" = "Une couche à gratter recouvre tout ; un coin gratté laisse voir le bout d'une barre vide, ouverte sur le dessus";
 "scene49" = "Un cadenas avec des bras, endormi à côté d'un champ où écrire un mot de passe ; la barre est son haltère";
+"scene5" = "Une barre en caoutchouc avec un trou qui siffle, et la pompe qui la gonfle ; le bouton en est la poignée";
 "scene50" = "Un sablier dont tout le sable est en bas";
 "scene51" = "Un tableau blanc sans barre : seulement deux taches d'encre, là où elle devrait commencer et finir, et un feutre vide qui attend";
 "scene52" = "Un coffre fermé par la barre, et un cadenas à deux chiffres ; un perroquet regarde le nombre et le répète sans arrêt";
@@ -318,6 +321,7 @@
 "scene77" = "Rien sous la barre, qui bat une fois comme un cœur";
 "scene78" = "Une valise bien trop pleine, sa fermeture éclair ouverte : la barre. Une chaussette et une cravate dépassent en chemin";
 "scene79" = "Une barre qui vibre comme une corde";
+"scene8" = "Un trombone sous la barre ; sa coulisse se tire, et des ondes sortent de son pavillon";
 "scene80" = "Six morceaux de barre qui flottent à des profondeurs différentes";
 "scene81" = "Une clé USB devant sa prise";
 "scene82" = "Une route bordée d'arbres jusqu'à l'horizon, une barre minuscule tout au bout, et de larges pointillés au premier plan";
@@ -349,7 +353,6 @@
 "sound" = "Son";
 "speedrun" = "Speedrun";
 "stuck" = "Hé, ça coince ?";
-"swipe" = "Une bille dans sa glissière";
 "the_end" = "Bravo, toutes les barres sont pleines !\nMerci d'avoir joué. D'autres niveaux arriveront.";
 "tokens" = "Jetons : %1$d. Chacun permet de passer un niveau. Gagnez ce niveau plus tard, et le jeton revient.";
 "w_add" = "Ajouter";

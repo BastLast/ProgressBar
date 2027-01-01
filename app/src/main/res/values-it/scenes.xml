@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene4">Una palla da bowling all’inizio della pista, che è la barra; cinque birilli aspettano all’altro capo, a destra</string>
+    <string name="scene5">Una barra di gomma con un buco che fischia, e la pompa che la gonfia; il pulsante è la maniglia</string>
+    <string name="scene8">Un trombone sotto la barra; la sua coulisse si può tirare, e dalla campana escono onde</string>
+    <string name="scene10">Due birilli giocano a ping-pong sulla barra; la pallina rimbalza sulla racchetta di quello a sinistra</string>
     <string name="scene7">Un ascensore appeso alla barra, con scritto 100 sopra le porte; sul pianerottolo un ippopotamo, una giraffa e un pinguino, ognuno con il suo peso addosso</string>
     <string name="scene15">Dietro la barra una folla aspetta il suo ritmo; sotto, un tamburo con due trattini e un piatto con uno solo</string>
     <string name="scene21">Un treno fermo su un binario che è la barra; da un finestrino qualcuno saluta con la mano, poi aspetta</string>

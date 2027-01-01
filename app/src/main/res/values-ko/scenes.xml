@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene4">막대가 레인인 볼링공이 출발점에 있음. 반대쪽 끝, 오른쪽에서 핀 다섯 개가 기다림</string>
+    <string name="scene5">쉭쉭 새는 구멍이 난 고무 막대와 그것을 부풀리는 펌프. 버튼이 펌프의 손잡이</string>
+    <string name="scene8">막대 아래의 트롬본. 슬라이드를 당길 수 있고 나팔에서 물결이 나옴</string>
+    <string name="scene10">핀 두 개가 막대 위에서 탁구를 침. 공은 왼쪽 핀의 라켓 위에서 튀고 있음</string>
     <string name="scene7">막대에 매달린 엘리베이터, 문 위에는 100이라고 쓰여 있음. 그 앞에서 몸무게가 적힌 하마, 기린, 펭귄이 기다림</string>
     <string name="scene15">막대 뒤에서 관중이 리듬을 기다립니다. 아래에는 줄이 두 개인 북과 한 개인 심벌즈가 있습니다</string>
     <string name="scene21">막대로 된 레일 위에 멈춰 선 기차. 한 창문에서 누군가 손을 흔들고 기다림</string>

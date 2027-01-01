@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene4">Una bola de bolos al principio de su pista, que es la barra; cinco bolos esperan al otro lado, a la derecha</string>
+    <string name="scene5">Una barra de goma con un agujero que silba, y la bomba que la infla; el botón es su mango</string>
+    <string name="scene8">Un trombón bajo la barra; su vara se puede deslizar, y de su campana salen ondas</string>
+    <string name="scene10">Dos bolos juegan al ping-pong sobre la barra; la pelota bota en la pala del de la izquierda</string>
     <string name="scene7">Un ascensor colgado de la barra, con un 100 sobre las puertas; en el rellano, un hipopótamo, una jirafa y un pingüino, cada uno con su peso escrito</string>
     <string name="scene15">Detrás de la barra, un público espera su ritmo; debajo, un tambor con dos rayas y un platillo con una</string>
     <string name="scene21">Un tren parado sobre un raíl que es la barra; en una ventana alguien saluda con la mano y espera</string>

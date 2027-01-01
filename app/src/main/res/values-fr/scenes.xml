@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene4">Une boule de bowling au départ de sa piste, qui est la barre ; cinq quilles attendent à l’autre bout, à droite</string>
+    <string name="scene5">Une barre en caoutchouc avec un trou qui siffle, et la pompe qui la gonfle ; le bouton en est la poignée</string>
+    <string name="scene8">Un trombone sous la barre ; sa coulisse se tire, et des ondes sortent de son pavillon</string>
+    <string name="scene10">Deux quilles jouent au ping-pong sur la barre ; la balle rebondit sur la raquette de celle de gauche</string>
     <string name="scene7">Un ascenseur suspendu à la barre, 100 écrit au-dessus de ses portes ; sur le palier, un hippopotame, une girafe et un pingouin, chacun avec son poids écrit dessus</string>
     <string name="scene15">Une foule derrière la barre attend son rythme ; dessous, un tambour avec deux tirets et une cymbale avec un seul</string>
     <string name="scene21">Un train à l\'arrêt sur un rail qui est la barre ; à une fenêtre, quelqu\'un fait signe de la main, puis attend</string>

@@ -160,7 +160,7 @@ class OtherQueue : Level() {
         const val STEP = 0.14f
 
         /** Lower than a bar usually is, for the heads not to touch the number. */
-        const val FIRST_Y = 26f
+        const val FIRST_Y = 44f
         const val KEY_WIDTH = 92f
 
         /** How many are before them, and how far from one another. */

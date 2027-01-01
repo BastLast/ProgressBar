@@ -254,6 +254,7 @@
 "run_rules" = "Todos los niveles seguidos, contrarreloj. El tiempo se detiene cuando sales: podrás seguir más tarde.";
 "run_skip" = "¿Saltar este nivel?\nSuma %1$@ a tu tiempo.";
 "same_author" = "Del mismo creador";
+"scene10" = "Dos bolos juegan al ping-pong sobre la barra; la pelota bota en la pala del de la izquierda";
 "scene100" = "Una barra en diez trozos y, debajo, un pequeño dibujo de un nivel anterior";
 "scene101" = "Una bola y un agujero a cada lado de un espejo";
 "scene102" = "Una barra detrás de una valla, visible solo entre las tablas";
@@ -278,6 +279,7 @@
 "scene37" = "Una furgoneta espera en un puente, que es la barra, ante un hueco; debajo, en una barcaza, un botón tan grande como el hueco";
 "scene38" = "Una puerta de madera cerrada, con luz y dos pies por debajo; alguien dentro llama tres veces";
 "scene39" = "Una cinta métrica en su caja, con un botón encima; debajo, una larga serpiente se queda quieta para que la midan";
+"scene4" = "Una bola de bolos al principio de su pista, que es la barra; cinco bolos esperan al otro lado, a la derecha";
 "scene40" = "Dos colas en las cajas de una tienda, cada una con su botón; la de arriba es la tuya y la de abajo es gris";
 "scene41" = "La barra es una tubería que se llena sola y revienta cuando el agua llega a un punto débil; un pato flota en el charco de abajo";
 "scene42" = "Tres helados se derriten al sol; una línea de puntos donde debería estar la barra, y el fleco de un toldo en lo alto de la pantalla";
@@ -288,6 +290,7 @@
 "scene47" = "La barra está hecha de cinco casillas: las tres del medio están llenas, las dos de los extremos están vacías";
 "scene48" = "Una capa para rascar lo cubre todo; una esquina rascada deja ver el extremo de una barra vacía, abierta por arriba";
 "scene49" = "Un candado con brazos, dormido junto a un campo para escribir una contraseña; la barra es su pesa";
+"scene5" = "Una barra de goma con un agujero que silba, y la bomba que la infla; el botón es su mango";
 "scene50" = "Un reloj de arena con toda la arena abajo";
 "scene51" = "Una pizarra blanca sin barra: solo dos manchas de tinta, donde debería empezar y acabar, y un rotulador vacío que espera";
 "scene52" = "Un cofre atrancado con la barra y un candado de dos cifras; un loro mira el número y lo repite sin parar";
@@ -318,6 +321,7 @@
 "scene77" = "Nada bajo la barra, que late una vez como un corazón";
 "scene78" = "Una maleta demasiado llena con la cremallera abierta: la barra. Por el camino asoman un calcetín y una corbata";
 "scene79" = "Una barra que vibra como una cuerda";
+"scene8" = "Un trombón bajo la barra; su vara se puede deslizar, y de su campana salen ondas";
 "scene80" = "Seis trozos de barra que flotan a distintas profundidades";
 "scene81" = "Una llave USB delante de su puerto";
 "scene82" = "Una carretera bordeada de árboles hasta el horizonte, una barra diminuta al fondo, y rayas anchas en primer plano";
@@ -349,7 +353,6 @@
 "sound" = "Sonido";
 "speedrun" = "Speedrun";
 "stuck" = "Eh, ¿te has atascado?";
-"swipe" = "Una bola en su carril";
 "the_end" = "¡Bravo, todas las barras están llenas!\nGracias por jugar. Llegarán más niveles.";
 "tokens" = "Fichas: %1$d. Cada una salta un nivel y vuelve cuando lo ganas.";
 "w_add" = "Añadir";

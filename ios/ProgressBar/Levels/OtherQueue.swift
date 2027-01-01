@@ -7,7 +7,7 @@ import UIKit
 /// one gets there first, it is a fall.
 final class OtherQueue: Level {
     /// Where the first belt is, lower than a bar usually is for the heads not to touch the number, and the other one.
-    private static let rows: [CGFloat] = [26, 138], apart: CGFloat = 76, ahead = 7
+    private static let rows: [CGFloat] = [44, 156], apart: CGFloat = 76, ahead = 7
     private var picture: Picture!, keys: [Key] = []
     private var share = [20.0, 20.0], shown: [CGFloat] = [20, 20], pushed: [CGFloat] = [0, 0], isOver = false
     /// Which row is yours: the first, then the other one; and how many times that has changed.
@@ -25,7 +25,7 @@ final class OtherQueue: Level {
     override func build() {
         bar.isHidden = true
         bar.center.y = barY + OtherQueue.rows[0]
-        picture = Picture(self, CGRect(x: left - 14, y: -66, width: right - left + 40, height: 245), behind: true) { [unowned self] in self.paint(Crayon(on: $0, time: self.age)) }
+        picture = Picture(self, CGRect(x: left - 14, y: -48, width: right - left + 40, height: 245), behind: true) { [unowned self] in self.paint(Crayon(on: $0, time: self.age)) }
         for index in 0..<2 {
             let push = key("+", index == 0 ? "top" : "bottom") { [unowned self] in self.push(index) }
             keys.append(push)

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene4">Kulvarının başında bir bowling topu, kulvar çubuğun kendisi; öbür uçta, sağda beş lobut bekliyor</string>
+    <string name="scene5">Tıslayan bir deliği olan lastik bir çubuk ve onu şişiren pompa; düğme pompanın kolu</string>
+    <string name="scene8">Çubuğun altında bir trombon; sürgüsü çekilebiliyor ve ağzından dalgalar çıkıyor</string>
+    <string name="scene10">İki lobut çubuğun üzerinde masa tenisi oynuyor; top soldakinin raketinde zıplıyor</string>
     <string name="scene7">Çubuğa asılı bir asansör, kapılarının üstünde 100 yazıyor; önünde bir su aygırı, bir zürafa ve bir penguen bekliyor, her birinin üstünde ağırlığı yazılı</string>
     <string name="scene15">Çubuğun arkasında bir kalabalık ritmini bekliyor; altında iki çizgili bir davul ve tek çizgili bir zil var</string>
     <string name="scene21">Çubuğun ray olduğu yerde duran bir tren; pencerelerden birinde biri el sallıyor, sonra bekliyor</string>

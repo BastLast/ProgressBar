@@ -167,7 +167,8 @@ abstract class HardPlayer : LevelPlayer() {
 
     @Test fun oneFallAtATimeAndItStartsAgain() = ids.forEach { id ->
         val level = openHard(id) as Level
-        rest(Hardcore.GRACE_MS)
+        // That time slows down with a phone that lags
+        waitUntil(30) { onScreen { level.lived } > Hardcore.GRACE_MS }
         onScreen {
             level.fall()
             level.fall()

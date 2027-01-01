@@ -254,6 +254,7 @@
 "run_rules" = "Tutti i livelli di fila, contro il tempo. Il cronometro si ferma quando esci: potrai riprendere più tardi.";
 "run_skip" = "Saltare questo livello?\nAggiunge %1$@ al tuo tempo.";
 "same_author" = "Dallo stesso autore";
+"scene10" = "Due birilli giocano a ping-pong sulla barra; la pallina rimbalza sulla racchetta di quello a sinistra";
 "scene100" = "Una barra in dieci pezzi e, sotto, un piccolo disegno di un livello precedente";
 "scene101" = "Una pallina e un buco su ogni lato di uno specchio";
 "scene102" = "Una barra dietro una staccionata, visibile solo tra le assi";
@@ -278,6 +279,7 @@
 "scene37" = "Un furgone aspetta su un ponte, che è la barra, davanti a un buco; sotto, su una chiatta, un pulsante grande come il buco";
 "scene38" = "Una porta di legno chiusa, sotto si vedono luce e due piedi; qualcuno dentro bussa tre volte";
 "scene39" = "Un metro a nastro nella sua custodia, con un pulsante sopra; sotto, un lungo serpente sta fermo per farsi misurare";
+"scene4" = "Una palla da bowling all’inizio della pista, che è la barra; cinque birilli aspettano all’altro capo, a destra";
 "scene40" = "Due file alle casse di un negozio, ognuna con il suo pulsante; quella in alto è la tua, quella in basso è grigia";
 "scene41" = "La barra è un tubo che si riempie da solo e scoppia quando l'acqua arriva a un punto debole; un'anatra galleggia sulla pozzanghera sotto";
 "scene42" = "Tre gelati si sciolgono al sole; una linea tratteggiata al posto della barra, e la frangia di una tenda in cima allo schermo";
@@ -288,6 +290,7 @@
 "scene47" = "La barra è fatta di cinque caselle: le tre al centro sono piene, le due alle estremità sono vuote";
 "scene48" = "Uno strato da grattare copre tutto; un angolo grattato lascia vedere l’estremità di una barra vuota, aperta in alto";
 "scene49" = "Un lucchetto con le braccia, addormentato accanto a un campo dove scrivere una password; la barra è il suo bilanciere";
+"scene5" = "Una barra di gomma con un buco che fischia, e la pompa che la gonfia; il pulsante è la maniglia";
 "scene50" = "Una clessidra con tutta la sabbia in basso";
 "scene51" = "Una lavagna bianca senza barra: solo due macchie d’inchiostro, dove dovrebbe iniziare e finire, e un pennarello vuoto che aspetta";
 "scene52" = "Un forziere sbarrato dalla barra e un lucchetto a due cifre; un pappagallo guarda il numero e lo ripete di continuo";
@@ -318,6 +321,7 @@
 "scene77" = "Niente sotto la barra, che batte una volta come un cuore";
 "scene78" = "Una valigia troppo piena con la cerniera aperta: la barra. Lungo la strada spuntano un calzino e una cravatta";
 "scene79" = "Una barra che vibra come una corda";
+"scene8" = "Un trombone sotto la barra; la sua coulisse si può tirare, e dalla campana escono onde";
 "scene80" = "Sei pezzi di barra che galleggiano a profondità diverse";
 "scene81" = "Una chiavetta USB davanti alla sua presa";
 "scene82" = "Una strada fiancheggiata da alberi fino all’orizzonte, una barra minuscola in fondo, e larghi trattini in primo piano";
@@ -349,7 +353,6 @@
 "sound" = "Suono";
 "speedrun" = "Speedrun";
 "stuck" = "Ehi, bloccato?";
-"swipe" = "Una pallina nella sua guida";
 "the_end" = "Bravo, tutte le barre sono piene!\nGrazie per aver giocato. Arriveranno altri livelli.";
 "tokens" = "Gettoni: %1$d. Ognuno salta un livello, e torna quando lo vinci.";
 "w_add" = "Aggiungi";
