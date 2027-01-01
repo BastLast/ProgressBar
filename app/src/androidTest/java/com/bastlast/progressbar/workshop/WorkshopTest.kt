@@ -2,6 +2,8 @@ package com.bastlast.progressbar.workshop
 
 import android.app.Activity
 import android.content.Intent
+import android.hardware.camera2.CameraCharacteristics
+import android.hardware.camera2.CameraManager
 import android.view.KeyEvent
 import android.view.View
 import android.widget.EditText
@@ -19,6 +21,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
 import org.junit.Test
 
 /** The screens of the workshop, as a player goes through them. */
@@ -466,6 +469,21 @@ class WorkshopTest : WorkshopPlayer() {
             assertTrue(waitUntil(10) { isWon })
         } finally {
             shell("cmd connectivity airplane-mode disable")
+        }
+    }
+
+    @Test fun theLampIsFelt() {
+        val cameras = context.getSystemService(CameraManager::class.java)
+        val camera = cameras.cameraIdList.firstOrNull { cameras.getCameraCharacteristics(it).get(CameraCharacteristics.FLASH_INFO_AVAILABLE) == true }
+        assumeTrue("this phone has a lamp", camera != null)
+        play(Recipe(rules = listOf(rule(on(When.Kind.LAMP), Step(Step.Kind.WIN)))))
+        rest(500)
+        assertFalse(isWon)
+        try {
+            cameras.setTorchMode(camera!!, true)
+            assertTrue(waitUntil(10) { isWon })
+        } finally {
+            cameras.setTorchMode(camera!!, false)
         }
     }
 
