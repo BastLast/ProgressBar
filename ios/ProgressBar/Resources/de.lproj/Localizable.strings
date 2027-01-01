@@ -361,6 +361,9 @@
 "w_edit" = "Ändern";
 "w_else" = "Sonst";
 "w_empty" = "Auf null setzen";
+"w_empty_bar" = "Leeren";
+"w_enemy" = "Gegner";
+"w_enemy_does" = "Läuft umher, schickt Dinge zurück";
 "w_erase" = "Letztes Wort löschen";
 "w_example" = "Beispiele";
 "w_first_only" = "nur beim ersten Mal";
@@ -422,9 +425,9 @@
 "w_only_android" = "Geht nur auf Android";
 "w_only_won" = "Die anderen Level kannst du hinzufügen, sobald du sie geschafft hast.";
 "w_other" = "Andere…";
-"w_pace_large" = "Viel";
-"w_pace_middle" = "Mittel";
-"w_pace_small" = "Ein wenig";
+"w_pace_large" = "Langer Weg";
+"w_pace_middle" = "Mittlerer Weg";
+"w_pace_small" = "Kurzer Weg";
 "w_pick_after" = "das Level schon eine Weile läuft, einmal";
 "w_pick_atLeast" = "ein Balken oder eine Zahl … erreicht";
 "w_pick_atMost" = "ein Balken oder eine Zahl auf … sinkt";
@@ -442,6 +445,7 @@
 "w_pick_do_toward" = "Etwas zu etwas anderem hin bewegen";
 "w_pick_do_turnTo" = "Etwas um eine Zahl drehen";
 "w_pick_elsewhere" = "der Finger etwas verfehlt";
+"w_pick_empty" = "Balken leeren oder Zahl auf null setzen";
 "w_pick_every" = "alle paar Sekunden, immer wieder";
 "w_pick_held" = "etwas gehalten wird";
 "w_pick_more" = "eine Zahl größer ist als eine andere";
@@ -453,6 +457,7 @@
 "w_pick_touching" = "zwei Dinge sich treffen";
 "w_pick_visible" = "etwas zu sehen ist";
 "w_play_anyway" = "Trotzdem spielen";
+"w_quote" = "„%@“";
 "w_rare_near" = "Tablets und manche Handys spüren keine Hand: Wer dieses Level bekommt, kann es vielleicht nicht gewinnen.";
 "w_rare_north" = "Manche Handys und Tablets haben keinen Kompass: Wer dieses Level bekommt, kann es vielleicht nicht gewinnen.";
 "w_received" = "Erhaltene Level";
@@ -503,7 +508,7 @@
 "w_start_from" = "Womit anfangen?";
 "w_steps_count" = "Füllen, leeren, zählen";
 "w_steps_end" = "Ende";
-"w_steps_feel" = "Ton und Vibration";
+"w_steps_feel" = "Schütteln, Ton, Vibration";
 "w_steps_look" = "Zeigen, verstecken, ändern";
 "w_steps_move" = "Bewegen";
 "w_steps_read" = "Sensor messen";
@@ -538,6 +543,7 @@
 "w_undo" = "Zurück";
 "w_unfinished" = "Eine Regel wartet noch: „Was tun?“";
 "w_wait_server" = "Einen Moment …";
+"w_ways_to_win" = "Dieses Level kann man auf %d Arten schaffen.";
 "w_when" = "Wenn";
 "w_when_after" = "das Level schon läuft seit";
 "w_when_airplane" = "der Flugmodus an ist";

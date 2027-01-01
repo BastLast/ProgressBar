@@ -360,7 +360,10 @@
 "w_do_write" = "Tulis di";
 "w_edit" = "Ubah";
 "w_else" = "Jika tidak";
-"w_empty" = "Kosongkan";
+"w_empty" = "Kembalikan ke nol";
+"w_empty_bar" = "Kosongkan";
+"w_enemy" = "Musuh";
+"w_enemy_does" = "Berkeliling dan mengembalikan ke awal";
 "w_erase" = "Hapus kata terakhir";
 "w_example" = "Contoh";
 "w_first_only" = "hanya pertama kali";
@@ -422,9 +425,9 @@
 "w_only_android" = "Hanya berfungsi di Android";
 "w_only_won" = "Level lain bisa ditambahkan setelah kamu memenangkannya.";
 "w_other" = "Lainnya…";
-"w_pace_large" = "Banyak";
-"w_pace_middle" = "Sedang";
-"w_pace_small" = "Sedikit";
+"w_pace_large" = "Jarak jauh";
+"w_pace_middle" = "Jarak sedang";
+"w_pace_small" = "Jarak pendek";
 "w_pick_after" = "level sudah berjalan beberapa saat, sekali";
 "w_pick_atLeast" = "bar atau angka mencapai…";
 "w_pick_atMost" = "bar atau angka turun ke…";
@@ -442,6 +445,7 @@
 "w_pick_do_toward" = "Gerakkan sesuatu menuju yang lain";
 "w_pick_do_turnTo" = "Putar sesuatu sesuai angka";
 "w_pick_elsewhere" = "jari menyentuh di luar sesuatu";
+"w_pick_empty" = "Kosongkan bar atau kembalikan angka ke nol";
 "w_pick_every" = "setiap beberapa detik, berulang-ulang";
 "w_pick_held" = "sesuatu ditahan";
 "w_pick_more" = "satu angka lebih dari yang lain";
@@ -453,6 +457,7 @@
 "w_pick_touching" = "dua benda bertemu";
 "w_pick_visible" = "sesuatu terlihat";
 "w_play_anyway" = "Tetap main";
+"w_quote" = "“%@”";
 "w_rare_near" = "Tablet dan beberapa ponsel tidak bisa merasakan tangan: penerima level ini mungkin tidak bisa menyelesaikannya.";
 "w_rare_north" = "Beberapa ponsel dan tablet tidak punya kompas: penerima level ini mungkin tidak bisa menyelesaikannya.";
 "w_received" = "Level yang diterima";
@@ -503,7 +508,7 @@
 "w_start_from" = "Mulai dari apa?";
 "w_steps_count" = "Isi, kosongkan, hitung";
 "w_steps_end" = "Akhir";
-"w_steps_feel" = "Suara dan getaran";
+"w_steps_feel" = "Guncang, suara, getar";
 "w_steps_look" = "Tampilkan, sembunyikan, ubah";
 "w_steps_move" = "Gerakkan";
 "w_steps_read" = "Baca sensor";
@@ -538,6 +543,7 @@
 "w_undo" = "Urungkan";
 "w_unfinished" = "Satu aturan masih menunggu: “Lakukan apa?”";
 "w_wait_server" = "Sebentar…";
+"w_ways_to_win" = "Ada %d cara memenangkan level ini.";
 "w_when" = "Saat";
 "w_when_after" = "level sudah berjalan";
 "w_when_airplane" = "mode pesawat aktif";

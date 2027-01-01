@@ -360,7 +360,10 @@
 "w_do_write" = "写在";
 "w_edit" = "修改";
 "w_else" = "否则";
-"w_empty" = "清零";
+"w_empty" = "归零";
+"w_empty_bar" = "清空";
+"w_enemy" = "敌人";
+"w_enemy_does" = "四处走动，把东西送回起点";
 "w_erase" = "删除最后一个词";
 "w_example" = "示例";
 "w_first_only" = "仅第一次";
@@ -422,9 +425,9 @@
 "w_only_android" = "仅适用于 Android";
 "w_only_won" = "其他关卡通过后即可添加。";
 "w_other" = "其他…";
-"w_pace_large" = "很多";
-"w_pace_middle" = "中等";
-"w_pace_small" = "一点";
+"w_pace_large" = "长距离";
+"w_pace_middle" = "中距离";
+"w_pace_small" = "短距离";
 "w_pick_after" = "关卡持续一段时间后，一次";
 "w_pick_atLeast" = "进度条或数字达到…";
 "w_pick_atMost" = "进度条或数字降到…";
@@ -442,6 +445,7 @@
 "w_pick_do_toward" = "让某物移向另一物";
 "w_pick_do_turnTo" = "按数字转动某物";
 "w_pick_elsewhere" = "手指没点中某物";
+"w_pick_empty" = "清空进度条或把数字归零";
 "w_pick_every" = "每隔几秒，不断重复";
 "w_pick_held" = "按住某物";
 "w_pick_more" = "一个数字大于另一个";
@@ -453,6 +457,7 @@
 "w_pick_touching" = "两个物体相碰";
 "w_pick_visible" = "某物可见";
 "w_play_anyway" = "仍然要玩";
+"w_quote" = "“%@”";
 "w_rare_near" = "平板和部分手机感应不到手：收到这一关的人可能无法通关。";
 "w_rare_north" = "部分手机和平板没有指南针：收到这一关的人可能无法通关。";
 "w_received" = "收到的关卡";
@@ -503,7 +508,7 @@
 "w_start_from" = "从什么开始？";
 "w_steps_count" = "填满、清空、计数";
 "w_steps_end" = "结束";
-"w_steps_feel" = "声音和振动";
+"w_steps_feel" = "摇晃、声音、振动";
 "w_steps_look" = "显示、隐藏、更改";
 "w_steps_move" = "移动";
 "w_steps_read" = "读取传感器";
@@ -538,6 +543,7 @@
 "w_undo" = "撤销";
 "w_unfinished" = "还有一条规则待完成：“做什么？”";
 "w_wait_server" = "请稍候…";
+"w_ways_to_win" = "这一关有 %d 种过关方法。";
 "w_when" = "当";
 "w_when_after" = "关卡已持续";
 "w_when_airplane" = "飞行模式已开启";

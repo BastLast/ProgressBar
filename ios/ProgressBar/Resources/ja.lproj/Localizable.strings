@@ -360,7 +360,10 @@
 "w_do_write" = "文字を書く：";
 "w_edit" = "編集";
 "w_else" = "そうでなければ";
-"w_empty" = "ゼロに戻す";
+"w_empty" = "ゼロに戻す：";
+"w_empty_bar" = "空にする：";
+"w_enemy" = "敵";
+"w_enemy_does" = "動き回り、物を最初の場所に戻す";
 "w_erase" = "最後の言葉を消す";
 "w_example" = "例";
 "w_first_only" = "最初の1回だけ";
@@ -422,9 +425,9 @@
 "w_only_android" = "Androidでのみ動作";
 "w_only_won" = "ほかのレベルは、クリアすると追加できます。";
 "w_other" = "その他…";
-"w_pace_large" = "たくさん";
-"w_pace_middle" = "ふつう";
-"w_pace_small" = "少し";
+"w_pace_large" = "長い距離";
+"w_pace_middle" = "中くらいの距離";
+"w_pace_small" = "短い距離";
 "w_pick_after" = "レベル開始からしばらくたつ、1回だけ";
 "w_pick_atLeast" = "バーか数字が…に達する";
 "w_pick_atMost" = "バーか数字が…まで下がる";
@@ -442,6 +445,7 @@
 "w_pick_do_toward" = "何かを別の物へ向かわせる";
 "w_pick_do_turnTo" = "何かを数字の角度に回す";
 "w_pick_elsewhere" = "指が何かを外す";
+"w_pick_empty" = "バーを空にする、または数字をゼロに戻す";
 "w_pick_every" = "数秒ごとに、くり返し";
 "w_pick_held" = "何かを押し続ける";
 "w_pick_more" = "数字が別の数字より大きい";
@@ -453,6 +457,7 @@
 "w_pick_touching" = "2つの物がぶつかる";
 "w_pick_visible" = "何かが見えている";
 "w_play_anyway" = "それでも遊ぶ";
+"w_quote" = "「%@」";
 "w_rare_near" = "タブレットと一部のスマホは手を感知できないよ。受け取った人がこのレベルをクリアできないかも。";
 "w_rare_north" = "コンパスのないスマホやタブレットもあるよ。受け取った人がこのレベルをクリアできないかも。";
 "w_received" = "もらったレベル";
@@ -503,7 +508,7 @@
 "w_start_from" = "何から始める？";
 "w_steps_count" = "満たす・空にする・数える";
 "w_steps_end" = "終わり";
-"w_steps_feel" = "音と振動";
+"w_steps_feel" = "ゆれ・音・振動";
 "w_steps_look" = "見せる・隠す・変える";
 "w_steps_move" = "動かす";
 "w_steps_read" = "センサーを読む";
@@ -538,6 +543,7 @@
 "w_undo" = "取り消す";
 "w_unfinished" = "まだ決まっていないルールがあるよ：「何をする？」";
 "w_wait_server" = "ちょっと待ってね…";
+"w_ways_to_win" = "このレベルのクリア方法は%d通りあります。";
 "w_when" = "次のとき";
 "w_when_after" = "レベルの経過時間：";
 "w_when_airplane" = "機内モードがオン";

@@ -361,6 +361,9 @@
 "w_edit" = "Wijzigen";
 "w_else" = "Anders";
 "w_empty" = "Op nul zetten";
+"w_empty_bar" = "Leegmaken";
+"w_enemy" = "Vijand";
+"w_enemy_does" = "Loopt rond en stuurt dingen terug";
 "w_erase" = "Laatste woord wissen";
 "w_example" = "Voorbeelden";
 "w_first_only" = "alleen de eerste keer";
@@ -422,9 +425,9 @@
 "w_only_android" = "Werkt alleen op Android";
 "w_only_won" = "De andere levels kun je toevoegen zodra je ze hebt gehaald.";
 "w_other" = "Anders…";
-"w_pace_large" = "Veel";
-"w_pace_middle" = "Gemiddeld";
-"w_pace_small" = "Een beetje";
+"w_pace_large" = "Lange route";
+"w_pace_middle" = "Middellange route";
+"w_pace_small" = "Korte route";
 "w_pick_after" = "het level al een tijdje duurt, één keer";
 "w_pick_atLeast" = "een balk of getal … bereikt";
 "w_pick_atMost" = "een balk of getal naar … zakt";
@@ -442,6 +445,7 @@
 "w_pick_do_toward" = "Iets richting iets anders sturen";
 "w_pick_do_turnTo" = "Iets draaien volgens een getal";
 "w_pick_elsewhere" = "de vinger iets mist";
+"w_pick_empty" = "Balk leegmaken of getal op nul zetten";
 "w_pick_every" = "om de paar seconden, steeds weer";
 "w_pick_held" = "iets ingedrukt gehouden wordt";
 "w_pick_more" = "een getal groter is dan een ander";
@@ -453,6 +457,7 @@
 "w_pick_touching" = "twee dingen elkaar raken";
 "w_pick_visible" = "iets te zien is";
 "w_play_anyway" = "Toch spelen";
+"w_quote" = "‘%@’";
 "w_rare_near" = "Tablets en sommige telefoons voelen geen hand: wie dit level krijgt, kan het misschien niet winnen.";
 "w_rare_north" = "Sommige telefoons en tablets hebben geen kompas: wie dit level krijgt, kan het misschien niet winnen.";
 "w_received" = "Ontvangen levels";
@@ -503,7 +508,7 @@
 "w_start_from" = "Waarmee beginnen?";
 "w_steps_count" = "Vullen, legen, tellen";
 "w_steps_end" = "Einde";
-"w_steps_feel" = "Geluid en trilling";
+"w_steps_feel" = "Schudden, geluid, trillen";
 "w_steps_look" = "Tonen, verbergen, veranderen";
 "w_steps_move" = "Bewegen";
 "w_steps_read" = "Sensor meten";
@@ -538,6 +543,7 @@
 "w_undo" = "Herstel";
 "w_unfinished" = "Er wacht nog een regel: ‘Wat doen?’";
 "w_wait_server" = "Een moment…";
+"w_ways_to_win" = "Je kunt dit level op %d manieren halen.";
 "w_when" = "Wanneer";
 "w_when_after" = "het level al duurt";
 "w_when_airplane" = "de vliegtuigstand aanstaat";

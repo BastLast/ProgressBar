@@ -187,14 +187,20 @@ final class RulesPage: Screen {
             }
             y += Chip.high + 6
         }
-        // What not every phone can feel is told at once, not to who receives the level
-        for kind in [rule.when.kind] + rule.ifs.map(\.when.kind) + (rule.steps.contains { $0.kind == .readNorth } ? [.north] : []) {
-            guard let warning = RulesPage.warning(kind) else { continue }
-            let words = Text("⚠︎ " + warning, Fonts.medium(13), paint.ink).fit(width - 28)
+        func note(_ string: String) {
+            let words = Text(string, Fonts.medium(13), paint.ink).fit(width - 28)
             words.textAlignment = .left
             card.addSubview(words)
             words.at(14 + words.bounds.width / 2, y + words.bounds.height / 2)
             y += words.bounds.height + 6
+        }
+        // Two ways to win are seldom meant
+        let wins = draft.recipe.rules.filter { $0.steps.contains { $0.kind == .win } }.count
+        if wins > 1, rule.steps.contains(where: { $0.kind == .win }) { note(String(format: text("w_ways_to_win"), wins)) }
+        // What not every phone can feel is told at once, not to who receives the level
+        for kind in [rule.when.kind] + rule.ifs.map(\.when.kind) + (rule.steps.contains { $0.kind == .readNorth } ? [.north] : []) {
+            guard let warning = RulesPage.warning(kind) else { continue }
+            note("⚠︎ " + warning)
         }
         return card.sized(width, y + 6)
     }
@@ -249,9 +255,20 @@ final class RulesPage: Screen {
     }
 
     private func things(_ now: Int?, needsCount: Bool, _ done: @escaping (Int) -> Void) -> Chip {
-        Chip(draft.name(now), paint, sign: draft.recipe.thing(now)?.kind == .sign ? Editor.sign(of: draft.recipe.thing(now)) : nil, menu: UIMenu(children: draft.recipe.things.filter { !needsCount || $0.counts }.map { thing in
+        let known = draft.recipe.things.filter { !needsCount || $0.counts }.map { thing in
             Choose.item(draft.name(thing.id), sign: Editor.sign(of: thing), isOn: thing.id == now) { done(thing.id) }
-        }))
+        }
+        // What is missing is made from here, and can be placed later
+        let kinds: [Thing.Kind] = needsCount ? [.bar, .number] : Thing.Kind.allCases
+        let new = UIMenu(title: text("w_add"), image: UIImage(systemName: "plus"), children: draft.recipe.things.count >= Recipe.mostThings ? [] : kinds.map { kind in
+            Choose.item(text("w_\(kind.rawValue)"), sign: Editor.sign(kind)) { [unowned self] in
+                var id: Int?
+                self.draft.change { id = $0.add(kind) }
+                id.map(done)
+            }
+        })
+        let current = draft.recipe.thing(now)
+        return Chip(draft.name(now), paint, sign: current?.kind == .sign ? Editor.sign(of: current) : nil, menu: UIMenu(children: [Choose.apart(known), new]))
     }
 
     /// What most levels are made of comes first, all the rest one step further.
@@ -306,7 +323,7 @@ final class RulesPage: Screen {
         if when.kind.isInSeconds {
             all.append(Chip(Choose.write(when.amount, " s", true), paint, menu: Choose.amount(when.amount, [5, 10, 20, 30, 50, 100], unit: " s", tenths: true, on: game) { new in set { $0.amount = new.clamped(0, 1000) } }))
         } else if when.kind.takesAmount {
-            all.append(Chip("\(when.amount)", paint, menu: Choose.amount(when.amount, draft.recipe.thing(when.thing)?.kind == .bar ? [0, 10, 25, 50, 75, 100] : [0, 1, 2, 3, 5, 10, 20], on: game) { new in set { $0.amount = new } }))
+            all.append(Chip("\(when.amount)", paint, menu: Choose.amount(when.amount, draft.recipe.thing(when.thing)?.kind == .bar ? [0, 10, 25, 50, 75, 100] : [0, 1, 2, 3, 5, 7, 10, 20], on: game) { new in set { $0.amount = new } }))
         }
         return all
     }
@@ -336,7 +353,7 @@ final class RulesPage: Screen {
             }
         }
         // Nobody thinks of setting to nothing what is to be emptied
-        let empty = guess(needsCount: true, about).map { id in Choose.item(text("w_empty")) { done(Step(kind: .set, thing: id)) } }
+        let empty = guess(needsCount: true, about).map { id in Choose.item(text("w_pick_empty")) { done(Step(kind: .set, thing: id)) } }
         let all: [UIMenuElement] = [one(.win), one(.reset)] + groups.map { group in
             UIMenu(title: text("w_steps_\(group.name)"), children: (group.name == "count" ? empty.map { [$0] } ?? [] : []) + group.kinds.map(one))
         }
@@ -345,10 +362,11 @@ final class RulesPage: Screen {
 
     private func chips(_ step: Step, goesOn: Bool, about: When?, remove: (() -> Void)?, _ done: @escaping (Step) -> Void) -> [UIView] {
         func set(_ how: (inout Step) -> Void) { var new = step; how(&new); done(new) }
-        var all: [UIView] = [Chip(text("w_do_\(step.kind.rawValue)"), paint, isStrong: step.kind == .nothing, menu: steps(step, about: about, done))]
+        let isBar = draft.recipe.thing(step.thing)?.kind == .bar, isEmptying = step.kind == .set && step.amount == 0
+        var all: [UIView] = [Chip(isEmptying ? text(isBar ? "w_empty_bar" : "w_empty") : text("w_do_\(step.kind.rawValue)"), paint, isStrong: step.kind == .nothing, menu: steps(step, about: about, done))]
         if step.kind.takesThing { all.insert(things(step.thing, needsCount: step.kind.needsCount) { id in set { $0.thing = id } }, at: step.kind.comesAfter ? 0 : 1) }
         if step.kind.takesOther { all.append(things(step.other, needsCount: step.kind.otherCounts) { id in set { $0.other = id } }) }
-        if step.kind.takesAmount {
+        if step.kind.takesAmount && !isEmptying {
             let moves = [.left, .right, .up, .down, .toward, .widen, .heighten].contains(step.kind), unit = (moves ? " px" : "") + (goesOn && ![.set, .random, .drift, .lean].contains(step.kind) ? " /s" : ""), some = step.kind.needsCount ? [0, 1, 2, 5, 10, 20, 50, 100] : [10, 20, 50, 100, 200, 400]
             let sign = step.kind == .add && step.amount >= 0 ? "+" : step.kind == .take ? "−" : ""
             all.append(Chip("\(sign)\(step.amount)\(unit)", paint, menu: Choose.amount(step.amount, some, unit: unit, on: game) { new in set { $0.amount = new } }))

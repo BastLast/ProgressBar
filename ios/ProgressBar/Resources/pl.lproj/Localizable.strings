@@ -361,6 +361,9 @@
 "w_edit" = "Zmień";
 "w_else" = "W przeciwnym razie";
 "w_empty" = "Wyzeruj";
+"w_empty_bar" = "Opróżnij";
+"w_enemy" = "Wróg";
+"w_enemy_does" = "Chodzi i odsyła na start";
 "w_erase" = "Usuń ostatnie słowo";
 "w_example" = "Przykłady";
 "w_first_only" = "tylko za pierwszym razem";
@@ -422,9 +425,9 @@
 "w_only_android" = "Działa tylko na Androidzie";
 "w_only_won" = "Pozostałe poziomy można dodać po ich ukończeniu.";
 "w_other" = "Inne…";
-"w_pace_large" = "Dużo";
-"w_pace_middle" = "Średnio";
-"w_pace_small" = "Trochę";
+"w_pace_large" = "Długa trasa";
+"w_pace_middle" = "Średnia trasa";
+"w_pace_small" = "Krótka trasa";
 "w_pick_after" = "poziom trwa już chwilę, raz";
 "w_pick_atLeast" = "pasek lub liczba osiąga…";
 "w_pick_atMost" = "pasek lub liczba spada do…";
@@ -442,6 +445,7 @@
 "w_pick_do_toward" = "Kieruj coś w stronę czegoś innego";
 "w_pick_do_turnTo" = "Obróć coś według liczby";
 "w_pick_elsewhere" = "palec w coś nie trafia";
+"w_pick_empty" = "Opróżnij pasek lub wyzeruj liczbę";
 "w_pick_every" = "co kilka sekund, w kółko";
 "w_pick_held" = "coś jest przytrzymywane";
 "w_pick_more" = "jedna liczba jest większa od drugiej";
@@ -453,6 +457,7 @@
 "w_pick_touching" = "dwie rzeczy się spotykają";
 "w_pick_visible" = "coś jest na widoku";
 "w_play_anyway" = "Zagraj mimo to";
+"w_quote" = "„%@”";
 "w_rare_near" = "Tablety i niektóre telefony nie wyczuwają dłoni: kto dostanie ten poziom, może nie móc go wygrać.";
 "w_rare_north" = "Niektóre telefony i tablety nie mają kompasu: kto dostanie ten poziom, może nie móc go wygrać.";
 "w_received" = "Otrzymane poziomy";
@@ -503,7 +508,7 @@
 "w_start_from" = "Od czego zacząć?";
 "w_steps_count" = "Napełnij, opróżnij, policz";
 "w_steps_end" = "Koniec";
-"w_steps_feel" = "Dźwięk i wibracje";
+"w_steps_feel" = "Wstrząs, dźwięk, wibracje";
 "w_steps_look" = "Pokaż, ukryj, zmień";
 "w_steps_move" = "Ruch";
 "w_steps_read" = "Odczyt czujnika";
@@ -538,6 +543,7 @@
 "w_undo" = "Cofnij";
 "w_unfinished" = "Jedna reguła wciąż czeka: „Co zrobić?”";
 "w_wait_server" = "Chwileczkę…";
+"w_ways_to_win" = "Ten poziom można wygrać na %d sposoby.";
 "w_when" = "Gdy";
 "w_when_after" = "poziom trwa już";
 "w_when_airplane" = "tryb samolotowy jest włączony";

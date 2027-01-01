@@ -360,7 +360,10 @@
 "w_do_write" = "Üstüne yaz:";
 "w_edit" = "Düzenle";
 "w_else" = "Yoksa";
-"w_empty" = "Sıfırla";
+"w_empty" = "Sıfırla:";
+"w_empty_bar" = "Boşalt:";
+"w_enemy" = "Düşman";
+"w_enemy_does" = "Dolaşır, başa gönderir";
 "w_erase" = "Son kelimeyi sil";
 "w_example" = "Örnekler";
 "w_first_only" = "yalnızca ilk seferde";
@@ -422,9 +425,9 @@
 "w_only_android" = "Yalnızca Android'de çalışır";
 "w_only_won" = "Diğer bölümler, onları geçtikten sonra eklenebilir.";
 "w_other" = "Başka…";
-"w_pace_large" = "Çok";
-"w_pace_middle" = "Orta";
-"w_pace_small" = "Biraz";
+"w_pace_large" = "Uzun yol";
+"w_pace_middle" = "Orta yol";
+"w_pace_small" = "Kısa yol";
 "w_pick_after" = "bölüm başlayalı biraz olmuş, bir kez";
 "w_pick_atLeast" = "bir çubuk veya sayı şuna ulaşıyor…";
 "w_pick_atMost" = "bir çubuk veya sayı şuna iniyor…";
@@ -442,6 +445,7 @@
 "w_pick_do_toward" = "Bir şeyi başka birine doğru götür";
 "w_pick_do_turnTo" = "Bir şeyi bir sayıya göre döndür";
 "w_pick_elsewhere" = "parmak bir şeyi ıskalıyor";
+"w_pick_empty" = "Çubuğu boşalt ya da sayıyı sıfırla";
 "w_pick_every" = "birkaç saniyede bir, tekrar tekrar";
 "w_pick_held" = "bir şey basılı tutuluyor";
 "w_pick_more" = "bir sayı diğerinden büyük";
@@ -453,6 +457,7 @@
 "w_pick_touching" = "iki şey buluşuyor";
 "w_pick_visible" = "bir şey görünüyor";
 "w_play_anyway" = "Yine de oyna";
+"w_quote" = "“%@”";
 "w_rare_near" = "Tabletler ve bazı telefonlar eli algılayamaz: bu bölümü alan kişi onu kazanamayabilir.";
 "w_rare_north" = "Bazı telefon ve tabletlerde pusula yoktur: bu bölümü alan kişi onu kazanamayabilir.";
 "w_received" = "Gelen bölümler";
@@ -503,7 +508,7 @@
 "w_start_from" = "Neyle başlamalı?";
 "w_steps_count" = "Doldur, boşalt, say";
 "w_steps_end" = "Son";
-"w_steps_feel" = "Ses ve titreşim";
+"w_steps_feel" = "Sarsma, ses, titreşim";
 "w_steps_look" = "Göster, gizle, değiştir";
 "w_steps_move" = "Hareket";
 "w_steps_read" = "Sensör okuma";
@@ -538,6 +543,7 @@
 "w_undo" = "Geri al";
 "w_unfinished" = "Bir kural hâlâ bekliyor: “Ne yapsın?”";
 "w_wait_server" = "Bir saniye…";
+"w_ways_to_win" = "Bu bölümü geçmenin %d yolu var.";
 "w_when" = "Şu olunca";
 "w_when_after" = "bölümde geçen süre:";
 "w_when_airplane" = "uçak modu açık";

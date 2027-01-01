@@ -361,6 +361,9 @@
 "w_edit" = "Modifica";
 "w_else" = "Altrimenti";
 "w_empty" = "Azzera";
+"w_empty_bar" = "Svuota";
+"w_enemy" = "Nemico";
+"w_enemy_does" = "Va in giro e rimanda al via";
 "w_erase" = "Cancella l’ultima parola";
 "w_example" = "Esempi";
 "w_first_only" = "solo la prima volta";
@@ -422,9 +425,9 @@
 "w_only_android" = "Funziona solo su Android";
 "w_only_won" = "Gli altri livelli si potranno aggiungere una volta superati.";
 "w_other" = "Altro…";
-"w_pace_large" = "Molto";
-"w_pace_middle" = "Medio";
-"w_pace_small" = "Un po’";
+"w_pace_large" = "Tragitto lungo";
+"w_pace_middle" = "Tragitto medio";
+"w_pace_small" = "Tragitto breve";
 "w_pick_after" = "il livello dura da un po’, una volta";
 "w_pick_atLeast" = "una barra o un numero raggiunge…";
 "w_pick_atMost" = "una barra o un numero scende a…";
@@ -442,6 +445,7 @@
 "w_pick_do_toward" = "Fai avanzare qualcosa verso un’altra cosa";
 "w_pick_do_turnTo" = "Ruota qualcosa secondo un numero";
 "w_pick_elsewhere" = "il dito tocca fuori da qualcosa";
+"w_pick_empty" = "Svuotare una barra o azzerare un numero";
 "w_pick_every" = "ogni tot secondi, di continuo";
 "w_pick_held" = "si tiene premuto qualcosa";
 "w_pick_more" = "un numero è maggiore di un altro";
@@ -453,6 +457,7 @@
 "w_pick_touching" = "due cose si incontrano";
 "w_pick_visible" = "qualcosa si vede";
 "w_play_anyway" = "Gioca lo stesso";
+"w_quote" = "«%@»";
 "w_rare_near" = "I tablet e alcuni telefoni non sentono la mano: chi riceve questo livello potrebbe non riuscire a vincerlo.";
 "w_rare_north" = "Alcuni telefoni e tablet non hanno la bussola: chi riceve questo livello potrebbe non riuscire a vincerlo.";
 "w_received" = "Livelli ricevuti";
@@ -503,7 +508,7 @@
 "w_start_from" = "Da cosa partire?";
 "w_steps_count" = "Riempire, svuotare, contare";
 "w_steps_end" = "Fine";
-"w_steps_feel" = "Suono e vibrazione";
+"w_steps_feel" = "Scossa, suono, vibrazione";
 "w_steps_look" = "Mostrare, nascondere, cambiare";
 "w_steps_move" = "Spostare";
 "w_steps_read" = "Leggere un sensore";
@@ -538,6 +543,7 @@
 "w_undo" = "Annulla";
 "w_unfinished" = "Una regola aspetta ancora: «Fare cosa?»";
 "w_wait_server" = "Un attimo…";
+"w_ways_to_win" = "Ci sono %d modi di vincere questo livello.";
 "w_when" = "Quando";
 "w_when_after" = "il livello dura da";
 "w_when_airplane" = "la modalità aereo è attiva";

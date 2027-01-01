@@ -361,6 +361,9 @@
 "w_edit" = "Modifier";
 "w_else" = "Sinon";
 "w_empty" = "Remettre à zéro";
+"w_empty_bar" = "Vider";
+"w_enemy" = "Ennemi";
+"w_enemy_does" = "Se promène et renvoie au départ";
 "w_erase" = "Effacer le dernier mot";
 "w_example" = "Exemples";
 "w_first_only" = "la première fois seulement";
@@ -422,9 +425,9 @@
 "w_only_android" = "Ne marche que sur Android";
 "w_only_won" = "Les autres niveaux pourront être ajoutés une fois réussis.";
 "w_other" = "Autre…";
-"w_pace_large" = "Beaucoup";
-"w_pace_middle" = "Moyen";
-"w_pace_small" = "Un peu";
+"w_pace_large" = "Grand trajet";
+"w_pace_middle" = "Trajet moyen";
+"w_pace_small" = "Petit trajet";
 "w_pick_after" = "au bout d’un moment, une fois";
 "w_pick_atLeast" = "une barre ou un nombre atteint…";
 "w_pick_atMost" = "une barre ou un nombre descend à…";
@@ -442,6 +445,7 @@
 "w_pick_do_toward" = "Faire avancer un objet vers un autre";
 "w_pick_do_turnTo" = "Tourner un objet selon un nombre";
 "w_pick_elsewhere" = "on touche à côté d’un objet";
+"w_pick_empty" = "Vider une barre ou remettre un nombre à zéro";
 "w_pick_every" = "toutes les … secondes, en boucle";
 "w_pick_held" = "on garde le doigt sur un objet";
 "w_pick_more" = "un nombre dépasse un autre";
@@ -453,6 +457,7 @@
 "w_pick_touching" = "deux objets se rencontrent";
 "w_pick_visible" = "un objet est visible";
 "w_play_anyway" = "Jouer quand même";
+"w_quote" = "« %@ »";
 "w_rare_near" = "Les tablettes et certains téléphones ne sentent pas la main : tout le monde ne pourra pas gagner ce niveau.";
 "w_rare_north" = "Certains téléphones et tablettes n’ont pas de boussole : tout le monde ne pourra pas gagner ce niveau.";
 "w_received" = "Niveaux reçus";
@@ -503,7 +508,7 @@
 "w_start_from" = "Par quoi commencer ?";
 "w_steps_count" = "Remplir, vider, compter";
 "w_steps_end" = "Fin";
-"w_steps_feel" = "Son et vibration";
+"w_steps_feel" = "Secouer, son, vibration";
 "w_steps_look" = "Montrer, cacher, changer";
 "w_steps_move" = "Déplacer";
 "w_steps_read" = "Mesurer un capteur";
@@ -538,6 +543,7 @@
 "w_undo" = "Annuler";
 "w_unfinished" = "Une règle attend encore : « Faire quoi ? »";
 "w_wait_server" = "Un instant…";
+"w_ways_to_win" = "Il y a %d façons de gagner ce niveau.";
 "w_when" = "Quand";
 "w_when_after" = "le niveau dure depuis";
 "w_when_airplane" = "le mode avion est activé";

@@ -361,6 +361,9 @@
 "w_edit" = "Modificar";
 "w_else" = "Si no";
 "w_empty" = "Poner a cero";
+"w_empty_bar" = "Vaciar";
+"w_enemy" = "Enemigo";
+"w_enemy_does" = "Se pasea y devuelve al inicio";
 "w_erase" = "Borrar la última palabra";
 "w_example" = "Ejemplos";
 "w_first_only" = "solo la primera vez";
@@ -422,9 +425,9 @@
 "w_only_android" = "Solo funciona en Android";
 "w_only_won" = "Los demás niveles se podrán añadir cuando los hayas superado.";
 "w_other" = "Otro…";
-"w_pace_large" = "Mucho";
-"w_pace_middle" = "Medio";
-"w_pace_small" = "Un poco";
+"w_pace_large" = "Recorrido largo";
+"w_pace_middle" = "Recorrido medio";
+"w_pace_small" = "Recorrido corto";
 "w_pick_after" = "el nivel dura ya un rato, una vez";
 "w_pick_atLeast" = "una barra o un número llega a…";
 "w_pick_atMost" = "una barra o un número baja a…";
@@ -442,6 +445,7 @@
 "w_pick_do_toward" = "Hacer avanzar algo hacia otra cosa";
 "w_pick_do_turnTo" = "Girar algo según un número";
 "w_pick_elsewhere" = "el dedo toca fuera de algo";
+"w_pick_empty" = "Vaciar una barra o poner un número a cero";
 "w_pick_every" = "cada pocos segundos, una y otra vez";
 "w_pick_held" = "se mantiene pulsado algo";
 "w_pick_more" = "un número es mayor que otro";
@@ -453,6 +457,7 @@
 "w_pick_touching" = "dos cosas se encuentran";
 "w_pick_visible" = "algo se ve";
 "w_play_anyway" = "Jugar igualmente";
+"w_quote" = "«%@»";
 "w_rare_near" = "Las tabletas y algunos teléfonos no notan la mano: quien reciba este nivel quizá no pueda ganarlo.";
 "w_rare_north" = "Algunos teléfonos y tabletas no tienen brújula: quien reciba este nivel quizá no pueda ganarlo.";
 "w_received" = "Niveles recibidos";
@@ -503,7 +508,7 @@
 "w_start_from" = "¿Por dónde empezar?";
 "w_steps_count" = "Llenar, vaciar, contar";
 "w_steps_end" = "Fin";
-"w_steps_feel" = "Sonido y vibración";
+"w_steps_feel" = "Sacudir, sonido, vibración";
 "w_steps_look" = "Mostrar, ocultar, cambiar";
 "w_steps_move" = "Mover";
 "w_steps_read" = "Medir un sensor";
@@ -538,6 +543,7 @@
 "w_undo" = "Deshacer";
 "w_unfinished" = "Una regla sigue esperando: «¿Hacer qué?»";
 "w_wait_server" = "Un momento…";
+"w_ways_to_win" = "Hay %d formas de ganar este nivel.";
 "w_when" = "Cuando";
 "w_when_after" = "el nivel dura ya";
 "w_when_airplane" = "el modo avión está activado";

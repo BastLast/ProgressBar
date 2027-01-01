@@ -361,6 +361,9 @@
 "w_edit" = "Editar";
 "w_else" = "Senão";
 "w_empty" = "Zerar";
+"w_empty_bar" = "Esvaziar";
+"w_enemy" = "Inimigo";
+"w_enemy_does" = "Passeia e manda de volta ao início";
 "w_erase" = "Apagar a última palavra";
 "w_example" = "Exemplos";
 "w_first_only" = "só na primeira vez";
@@ -422,9 +425,9 @@
 "w_only_android" = "Só funciona no Android";
 "w_only_won" = "Os outros níveis poderão ser adicionados depois de vencidos.";
 "w_other" = "Outro…";
-"w_pace_large" = "Muito";
-"w_pace_middle" = "Médio";
-"w_pace_small" = "Um pouco";
+"w_pace_large" = "Trajeto longo";
+"w_pace_middle" = "Trajeto médio";
+"w_pace_small" = "Trajeto curto";
 "w_pick_after" = "o nível já dura um tempo, uma vez";
 "w_pick_atLeast" = "uma barra ou um número chega a…";
 "w_pick_atMost" = "uma barra ou um número desce a…";
@@ -442,6 +445,7 @@
 "w_pick_do_toward" = "Fazer algo avançar até outra coisa";
 "w_pick_do_turnTo" = "Girar algo conforme um número";
 "w_pick_elsewhere" = "o dedo toca fora de algo";
+"w_pick_empty" = "Esvaziar uma barra ou zerar um número";
 "w_pick_every" = "a cada poucos segundos, sem parar";
 "w_pick_held" = "algo é segurado";
 "w_pick_more" = "um número é maior que outro";
@@ -453,6 +457,7 @@
 "w_pick_touching" = "duas coisas se encontram";
 "w_pick_visible" = "algo está à vista";
 "w_play_anyway" = "Jogar mesmo assim";
+"w_quote" = "“%@”";
 "w_rare_near" = "Tablets e alguns celulares não sentem a mão: quem receber este nível talvez não consiga vencer.";
 "w_rare_north" = "Alguns celulares e tablets não têm bússola: quem receber este nível talvez não consiga vencer.";
 "w_received" = "Níveis recebidos";
@@ -503,7 +508,7 @@
 "w_start_from" = "Por onde começar?";
 "w_steps_count" = "Encher, esvaziar, contar";
 "w_steps_end" = "Fim";
-"w_steps_feel" = "Som e vibração";
+"w_steps_feel" = "Sacudir, som, vibração";
 "w_steps_look" = "Mostrar, esconder, mudar";
 "w_steps_move" = "Mover";
 "w_steps_read" = "Ler um sensor";
@@ -538,6 +543,7 @@
 "w_undo" = "Desfazer";
 "w_unfinished" = "Uma regra ainda está esperando: “Fazer o quê?”";
 "w_wait_server" = "Um momento…";
+"w_ways_to_win" = "Há %d formas de vencer este nível.";
 "w_when" = "Quando";
 "w_when_after" = "o nível já dura";
 "w_when_airplane" = "o modo avião está ativado";

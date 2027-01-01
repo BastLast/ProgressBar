@@ -51,6 +51,18 @@ final class Draft {
         change { recipe in recipe.things.firstIndex { $0.id == id }.map { how(&recipe.things[$0]) } }
     }
 
+    /// What is asked for most often, whole: it goes about, and sends home what the player brings.
+    func addEnemy() {
+        change { recipe in
+            let id = recipe.add(.sign)
+            guard let index = recipe.things.firstIndex(where: { $0.id == id }) else { return }
+            (recipe.things[index].words, recipe.things[index].tint, recipe.things[index].roam) = ("ladybug", .ink, .across)
+            selected = id
+            guard recipe.rules.count < Recipe.mostRules, let prey = recipe.things.first(where: { $0.loose != .no }) else { return }
+            recipe.rules.append(Rule(when: When(kind: .touching, thing: id, other: prey.id), then: [Step(kind: .home, thing: prey.id), Step(kind: .fail)]))
+        }
+    }
+
     /// What a new rule does before its maker says: something that shows.
     func usualStep(for kind: When.Kind) -> Step {
         let wins = recipe.rules.contains { $0.steps.contains { $0.kind == .win } }
@@ -67,6 +79,10 @@ final class Draft {
         if thing.kind == .sign {
             let alike = recipe.things.filter { $0.kind == .sign && $0.words == thing.words }, rank = (alike.firstIndex { $0.id == thing.id } ?? 0) + 1
             return text("w_sign_\(thing.words)") + (alike.count > 1 ? " \(rank)" : "")
+        }
+        // Told by what is written on them, as the player sees them
+        if [.button, .words].contains(thing.kind), !thing.words.isEmpty, recipe.things.filter({ $0.kind == thing.kind && $0.words == thing.words }).count == 1 {
+            return text("w_\(thing.kind.rawValue)") + " " + String(format: text("w_quote"), Words.read(thing.words))
         }
         let alike = recipe.things.filter { $0.kind == thing.kind }, rank = (alike.firstIndex { $0.id == thing.id } ?? 0) + 1
         return text("w_\(thing.kind.rawValue)") + (alike.count > 1 ? " \(rank)" : "")
@@ -107,13 +123,17 @@ final class Editor: Screen {
     func refresh() {
         stage.refresh()
         tools.forEach { $0.removeFromSuperview() }
-        let add = UIMenu(children: Thing.Kind.allCases.map { kind in
+        let add = UIMenu(children: Thing.Kind.allCases.map { kind -> UIMenuElement in
             Choose.item(text("w_\(kind.rawValue)"), sign: Editor.sign(kind)) { [unowned self] in
                 self.draft.change { self.draft.selected = $0.add(kind) }
                 self.refresh()
                 self.stage.arrive()
             }
-        })
+        } + [Choose.apart([Choose.item(text("w_enemy"), sign: "ladybug.fill", subtitle: text("w_enemy_does")) { [unowned self] in
+            self.draft.addEnemy()
+            self.refresh()
+            self.stage.arrive()
+        }])])
         let count = draft.recipe.rules.count
         let chips = [
             Chip("", paint, sign: "chevron.left") { [game] in game.show(Workshop(game)) }.named("back"),

@@ -360,7 +360,10 @@
 "w_do_write" = "글자 쓰기:";
 "w_edit" = "수정";
 "w_else" = "아니면";
-"w_empty" = "0으로 되돌리기";
+"w_empty" = "0으로 되돌리기:";
+"w_empty_bar" = "비우기:";
+"w_enemy" = "적";
+"w_enemy_does" = "돌아다니며 처음 자리로 돌려보내요";
 "w_erase" = "마지막 단어 지우기";
 "w_example" = "예시";
 "w_first_only" = "처음 한 번만";
@@ -422,9 +425,9 @@
 "w_only_android" = "Android에서만 작동";
 "w_only_won" = "다른 레벨은 깬 뒤에 추가할 수 있어요.";
 "w_other" = "기타…";
-"w_pace_large" = "많이";
-"w_pace_middle" = "중간";
-"w_pace_small" = "조금";
+"w_pace_large" = "긴 거리";
+"w_pace_middle" = "중간 거리";
+"w_pace_small" = "짧은 거리";
 "w_pick_after" = "레벨이 시작되고 얼마 뒤, 한 번";
 "w_pick_atLeast" = "막대나 숫자가 …에 도달함";
 "w_pick_atMost" = "막대나 숫자가 …까지 내려감";
@@ -442,6 +445,7 @@
 "w_pick_do_toward" = "무언가를 다른 것 쪽으로 이동";
 "w_pick_do_turnTo" = "숫자만큼 무언가 돌리기";
 "w_pick_elsewhere" = "손가락이 무언가를 빗나감";
+"w_pick_empty" = "바를 비우거나 숫자를 0으로";
 "w_pick_every" = "몇 초마다, 계속 반복";
 "w_pick_held" = "무언가를 누르고 있음";
 "w_pick_more" = "한 숫자가 다른 숫자보다 큼";
@@ -453,6 +457,7 @@
 "w_pick_touching" = "두 물건이 만남";
 "w_pick_visible" = "무언가가 보임";
 "w_play_anyway" = "그래도 플레이";
+"w_quote" = "‘%@’";
 "w_rare_near" = "태블릿과 일부 휴대폰은 손을 감지하지 못합니다. 이 레벨을 받은 사람이 깨지 못할 수도 있습니다.";
 "w_rare_north" = "일부 휴대폰과 태블릿에는 나침반이 없습니다. 이 레벨을 받은 사람이 깨지 못할 수도 있습니다.";
 "w_received" = "받은 레벨";
@@ -503,7 +508,7 @@
 "w_start_from" = "무엇부터 시작할까요?";
 "w_steps_count" = "채우기, 비우기, 세기";
 "w_steps_end" = "끝";
-"w_steps_feel" = "소리와 진동";
+"w_steps_feel" = "흔들기, 소리, 진동";
 "w_steps_look" = "보이기, 숨기기, 바꾸기";
 "w_steps_move" = "움직이기";
 "w_steps_read" = "센서 읽기";
@@ -538,6 +543,7 @@
 "w_undo" = "실행 취소";
 "w_unfinished" = "아직 기다리는 규칙이 있습니다: “무엇을 할까요?”";
 "w_wait_server" = "잠시만요…";
+"w_ways_to_win" = "이 레벨을 깨는 방법이 %d가지 있어요.";
 "w_when" = "다음일 때";
 "w_when_after" = "레벨 경과 시간:";
 "w_when_airplane" = "비행기 모드가 켜짐";
