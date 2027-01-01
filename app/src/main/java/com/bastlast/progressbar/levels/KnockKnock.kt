@@ -1,6 +1,5 @@
 package com.bastlast.progressbar.levels
 
-import android.graphics.Canvas
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
@@ -14,28 +13,45 @@ import android.os.VibrationEffect
 import android.os.Vibrator
 import android.view.MotionEvent
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.annotation.VisibleForTesting
 import androidx.core.content.getSystemService
-import androidx.core.graphics.withTranslation
 import androidx.core.view.updateLayoutParams
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.Sound
 import com.bastlast.progressbar.Sounds
 import kotlin.math.abs
 import kotlin.math.min
-import kotlin.math.sin
 import kotlin.math.sqrt
+import kotlin.random.Random
 
 /**
  * Someone knocks from inside the phone: knock back three times, on its back or on the table it lies on.
  * A knock comes out of the blue on a phone held still, is over at once, and pushes it through its screen, away from
- * the finger. A hand that moves does none of the three, and does not count; nor does it cost the knocks before it.
+ * the finger. A hand that moves does none of the three, and does not count; nor does it cost the knocks before it. See
+ * [DoorGuest] for who it is.
+ *
+ * In the hard version they knock two to five times: as many are to be given back, then silence. Twice. One too many is a
+ * fall; one that was not heard is not, as it may be the phone's fault.
  */
 class KnockKnock : Level(), SensorEventListener {
     override val isStepFelt = false
 
     private val sensors by lazy { getSystemService<SensorManager>() }
     private val vibrator by lazy { getSystemService<Vibrator>() }
-    private val sketch by lazy { Sketch(this, R.string.scene38, ::step) { drawLevel(it) } }
+    private val scene: Scene by lazy { Scene(this, R.string.scene38, behind = true, step = ::step, draw = { guest.draw(this) }) }
+    private val guest by lazy { DoorGuest(scene) }
+    override val fuse = 50
+
+    /** How many knocks are to be given back. */
+    @VisibleForTesting
+    internal var asked = NEEDED
+        private set
+    private var answered = 0
+
+    /** Whether they have knocked and now listen. */
+    @VisibleForTesting
+    internal val isListening get() = hasAsked && SystemClock.uptimeMillis() > deafUntil && !Sounds.isEchoing
+    private var hasAsked = false
 
     /** When the game knocks next, and until when it is deaf: its own knocks move the phone. */
     private var nextTurn = 0L
@@ -54,11 +70,6 @@ class KnockKnock : Level(), SensorEventListener {
     private var lastKnock = 0L
     private var knocks = 0
 
-    /** How much the door shakes, the handle turns, and the edges of the screen call. */
-    private var jolt = 0f
-    private var handle = 0f
-    private var edges = 0f
-
     /** The knocks of the player are heard well enough, and a sound for each would hide the next one. */
     override fun play(sound: Sound, speed: Float, share: Float) {
         if (sound != Sound.STEP) {
@@ -72,9 +83,7 @@ class KnockKnock : Level(), SensorEventListener {
         bar.updateLayoutParams<ConstraintLayout.LayoutParams> { verticalBias = 0.82f }
         number.updateLayoutParams<ConstraintLayout.LayoutParams> { verticalBias = 0.28f }
         number.textSize = 46f
-        sketch.keepScreenOn = true
-        sketch.show()
-        every(Sketch.FRAME_MS) { sketch.tick() }
+        scene.keepScreenOn = true
     }
 
     /** Listened to as often as allowed without asking: a knock lasts a few hundredths of a second. */
@@ -102,8 +111,7 @@ class KnockKnock : Level(), SensorEventListener {
             joltStart = 0
         }
         if (event.actionMasked == MotionEvent.ACTION_DOWN) {
-            handle = 1f
-            edges = 1f
+            guest.tap()
         }
         return super.dispatchTouchEvent(event)
     }
@@ -154,24 +162,42 @@ class KnockKnock : Level(), SensorEventListener {
     private fun knocked(time: Long) {
         knocks = if (time - lastKnock > BETWEEN_KNOCKS_MS) 1 else knocks + 1
         lastKnock = time
-        jolt = 1f
+        guest.knock(false)
         nextTurn = SystemClock.uptimeMillis() + PATIENCE_MS
+        if (isHard) {
+            if (knocks > asked) return fall()
+            filled = (answered * FULL + knocks * (FULL - 10) / asked) / ROUNDS
+            return
+        }
         filled = if (knocks >= NEEDED) FULL else knocks * FULL / NEEDED
+        guest.isOpen = filled == FULL
+    }
+
+    /** As many as they gave, then nothing more: that is an answer. */
+    private fun settle() {
+        knocks = 0
+        answered++
+        hasAsked = false
+        filled = answered * FULL / ROUNDS
+        guest.isOpen = filled == FULL
+        nextTurn = SystemClock.uptimeMillis() + FIRST_TURN_MS
     }
 
     private fun forget() {
         knocks = 0
-        filled = 0
+        filled = answered * FULL / ROUNDS
     }
 
     private fun knock() {
+        if (isHard) asked = Random.nextInt(2, 6)
         nextTurn = SystemClock.uptimeMillis() + EVERY_MS
-        deafUntil = SystemClock.uptimeMillis() + 2 * RHYTHM_MS + KNOCK_MS + ECHO_MS
+        deafUntil = SystemClock.uptimeMillis() + (asked - 1) * RHYTHM_MS + KNOCK_MS + ECHO_MS
         forget()
-        vibrate(longArrayOf(0, KNOCK_MS, RHYTHM_MS - KNOCK_MS, KNOCK_MS, RHYTHM_MS - KNOCK_MS, KNOCK_MS))
-        repeat(NEEDED) {
+        hasAsked = true
+        vibrate(LongArray(asked * 2) { if (it == 0) 0 else if (it % 2 == 0) RHYTHM_MS - KNOCK_MS else KNOCK_MS })
+        repeat(asked) {
             after(it * RHYTHM_MS) {
-                jolt = 1f
+                guest.knock(true)
                 play(Sound.KNOCK)
             }
         }
@@ -195,68 +221,26 @@ class KnockKnock : Level(), SensorEventListener {
 
     private fun step(elapsed: Float) {
         val now = SystemClock.uptimeMillis()
-        if (now >= nextTurn) {
+        if (isHard && knocks == asked && joltStart == 0L && SystemClock.elapsedRealtime() - lastKnock > SETTLED_MS) {
+            settle()
+        } else if (now >= nextTurn && filled < FULL) {
             knock()
         } else if (knocks > 0 && joltStart == 0L && SystemClock.elapsedRealtime() - lastKnock > 2 * BETWEEN_KNOCKS_MS) {
             forget()
         }
-        jolt = (jolt - elapsed / 0.22f).coerceAtLeast(0f)
-        handle = (handle - elapsed / 0.5f).coerceAtLeast(0f)
-        edges = (edges - elapsed / 1.2f).coerceAtLeast(0f)
-        number.translationX = shift()
-    }
-
-    private fun shift() = sin(jolt * 9) * jolt * 7 * sketch.dp
-
-    private fun Sketch.drawLevel(canvas: Canvas) {
-        val floor = bar.top - 10 * dp
-        val top = 22 * dp
-        val tall = floor - top
-        val half = tall * 0.29f
-        val x = width / 2f
-        val round = 8 * dp
-
-        // The frame stays, the door shakes in it
-        canvas.drawLine(x - half - 26 * dp, floor, x + half + 26 * dp, floor, stroke(ink, 3f))
-        canvas.drawRoundRect(x - half - 9 * dp, top - 9 * dp, x + half + 9 * dp, floor + round, round, round, stroke(line, 3f))
-        canvas.drawRect(x - half - 12 * dp, floor + 2 * dp, x + half + 12 * dp, floor + round + 4 * dp, solid(ground))
-
-        canvas.withTranslation(shift(), 0f) {
-            canvas.drawRoundRect(x - half, top, x + half, floor - 3 * dp, round / 2, round / 2, stroke(ink, 3f))
-            val inside = half - 14 * dp
-            canvas.drawRoundRect(x - inside, top + tall * 0.55f, x + inside, floor - 17 * dp, round / 2, round / 2, stroke(ink, 2f))
-
-            val y = top + tall * 0.47f
-            val knob = x + half - 13 * dp
-            canvas.rotate(sin(handle * 12) * handle * 28, knob, y)
-            canvas.drawLine(knob, y, knob - 17 * dp, y, stroke(fill, 6f))
-            canvas.drawCircle(knob, y, 5 * dp, solid(fill))
-        }
-
-        if (edges > 0) {
-            drawEdges(canvas)
-        }
-    }
-
-    /** Small strokes all around the screen: it comes from behind it. */
-    private fun Sketch.drawEdges(canvas: Canvas) {
-        val paint = stroke(ink, 4f, edges)
-        val long = (10 + 8 * abs(sin(edges * 9))) * dp
-        val gap = 6 * dp
-        for (i in 1..9) {
-            val x = width * i / 10f
-            canvas.drawLine(x, gap, x, gap + long, paint)
-            canvas.drawLine(x, height - gap, x, height - gap - long, paint)
-        }
-        for (i in 1..4) {
-            val y = height * i / 5f
-            canvas.drawLine(gap, y, gap + long, y, paint)
-            canvas.drawLine(width - gap, y, width - gap - long, y, paint)
-        }
+        // The top of the bar, which is the step of the door
+        guest.floor = -scene.dp(8) - 1
+        guest.step(elapsed)
+        number.translationX = guest.shift() * scene.unit
+        number.alpha = if (guest.isOpen) 0f else number.alpha
     }
 
     private companion object {
         const val NEEDED = 3
+        const val ROUNDS = 2
+
+        /** How long nothing more has to be heard, in the hard version. */
+        const val SETTLED_MS = 1_200L
         const val SAMPLING_US = 5_000
 
         /** How far from still a jolt is, in m/s². */
