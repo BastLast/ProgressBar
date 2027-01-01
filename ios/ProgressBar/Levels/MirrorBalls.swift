@@ -20,7 +20,7 @@ final class MirrorBalls: Level {
     private var last: CGPoint?
     private var side = 0
     private var isIn: Bool { dived != nil }
-    private lazy var spot = isHard ? CGPoint(x: .random(in: 0.3...0.74), y: .random(in: 0.3...0.7)) : CGPoint(x: 0.6, y: 0.42)
+    private lazy var spot = isHard ? CGPoint(x: .random(in: 0.2...0.48), y: .random(in: 0.28...0.72)) : CGPoint(x: 0.6, y: 0.42)
     var hole: CGPoint { CGPoint(x: room.width * spot.x, y: room.height * spot.y) }
     override var fuse: Double { 45 }
 
