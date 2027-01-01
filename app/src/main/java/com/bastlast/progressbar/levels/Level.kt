@@ -327,7 +327,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     protected open fun showHint() = showHint(isHeard = true)
 
     private fun showHint(isHeard: Boolean) {
-        if (clues >= freeClues) {
+        if (isHeard && clues >= freeClues) {
             Achievements.readHint(this)
             TheShop.count(this)
         }

@@ -423,7 +423,7 @@ class Level: Screen {
     func help() {
         rank += 1
         isHinted = isHinted || isClueHelp
-        if isClueHelp { game.achievements.readHint() }
+        if isClueHelp && !isQuiet { game.achievements.readHint() }
         game.progress.read(rank, of: id)
         if !isQuiet { Sounds.shared.play(.hint) }
         clues?.removeFromSuperview()
