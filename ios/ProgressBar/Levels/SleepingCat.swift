@@ -87,7 +87,7 @@ final class SleepingCat: Level {
         rolled = 0
         stroked = 0
         tap(.heavy)
-        game.achievements.earn(.purr)
+        earn(.purr)
         // There and then: the next screen may be far
         game.achievements.send()
     }

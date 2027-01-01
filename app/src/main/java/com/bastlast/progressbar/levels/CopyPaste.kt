@@ -24,6 +24,8 @@ import kotlin.math.sin
  * and paste it in the other, with the menu of the phone, until it is long enough. Each copy flies up to the bar.
  */
 class CopyPaste : Level(R.layout.copy_paste) {
+    override val whenLeft = WhenLeft.BURNS
+
     private val scene: Scene by lazy { Scene(this, R.string.scene31, behind = true, step = ::step, draw = { paint() }, touch = ::touch) }
 
     /** Where the piece and the frame are, in the drawing. */

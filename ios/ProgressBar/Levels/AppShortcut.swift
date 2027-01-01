@@ -2,6 +2,7 @@ import UIKit
 
 /// The button is not in the game but on its icon, on the home screen, under a long press.
 final class AppShortcut: Level {
+    override var whenLeft: WhenLeft { .burns }
     static let button = "com.bastlast.progressbar.fill"
     static func leaveIcon() { UIApplication.shared.shortcutItems = [] }
 

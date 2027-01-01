@@ -3,6 +3,9 @@ import UIKit
 
 /// The third padlock with a code has none: it was never locked, and its shackle comes when pulled. It looks closed,
 /// but each digit turned makes the shackle jump, as only a loose one would.
+///
+/// HARDCORE: this one is locked. Nothing jumps any more, whoever pulls falls, and the code is the number of the level,
+/// which nods once its two digits are there.
 final class UnlockedPadlock: Level {
     /// From the middle of the shackle to each of its legs.
     private static let leg: CGFloat = 58
@@ -17,6 +20,11 @@ final class UnlockedPadlock: Level {
     private static let lowest: CGFloat = 7, highest: CGFloat = 14, gravity: CGFloat = 460
     /// How high the shackle is once out.
     private static let out: CGFloat = 26
+
+    override var fuse: Double { 40 }
+    /// How long the code has been the right one.
+    private var rightFor = 0.0
+    private var code: [Int] { String(format: "%04d", place).compactMap(\.wholeNumberValue) }
 
     override func build() {
         // Higher than usual, for a padlock this large
@@ -52,7 +60,7 @@ final class UnlockedPadlock: Level {
                 digit.title = String(self.values[index])
                 self.roll(digit.label, from: 64, to: 0)
                 self.roll(before, from: 0, to: -64)
-                self.jump(UnlockedPadlock.lowest + CGFloat(self.turns))
+                if !self.isHard { self.jump(UnlockedPadlock.lowest + CGFloat(self.turns)) }
                 self.turns += 1
                 if !self.hasRefused && self.values.suffix(2).map(String.init).joined() == String(self.place) { self.refuse() }
             }
@@ -61,7 +69,7 @@ final class UnlockedPadlock: Level {
         }
         grip.sized(216, 128).named("shackle")
         add(grip, W / 2, top - 64)
-        grip.onStart = { [unowned self] in self.from = $0.y; self.jump(UnlockedPadlock.lowest) }
+        grip.onStart = { [unowned self] in self.from = $0.y; if !self.isHard { self.jump(UnlockedPadlock.lowest) } }
         grip.onMove = { [unowned self] _, finger in self.pull(self.from - finger.y) }
         grip.onEnd = { [unowned self] _, _, _ in self.pulled = 0 }
     }
@@ -69,6 +77,8 @@ final class UnlockedPadlock: Level {
     /// The number of the level opened the padlock before: not this one, it says so, once.
     private func refuse() {
         hasRefused = true
+        // Downwards: a nod
+        if isHard { number.hop(-10, 0.5); return }
         number.shakeSideways(18)
         jump(UnlockedPadlock.highest)
     }
@@ -104,7 +114,12 @@ final class UnlockedPadlock: Level {
     private func pull(_ by: CGFloat) {
         guard !isOpen else { return }
         pulled = (by / 56).clamped(0, 1)
+        if isHard { resist(); return }
         guard pulled == 1 else { return }
+        release()
+    }
+
+    private func release() {
         lift = UnlockedPadlock.out
         isOpen = true
         grip.isUserInteractionEnabled = false
@@ -114,9 +129,23 @@ final class UnlockedPadlock: Level {
         after(0.45) { [unowned self] in self.filled = 100 }
     }
 
+    /// It gives a little, then it is too late.
+    private func resist() {
+        lift = pulled * 5
+        guard pulled > 0.35 else { return }
+        pulled = 0
+        Sounds.shared.play(.knock)
+        shackle.shakeSideways(6)
+        fall()
+    }
+
     override func tick(_ dt: Double) {
         if isOpen {
             open = min(1, open + CGFloat(dt) / 0.45)
+        } else if isHard {
+            rightFor = values == code ? rightFor + dt : 0
+            if pulled == 0 { lift = 0 }
+            if rightFor > 0.2 { release() }
         } else {
             speed -= UnlockedPadlock.gravity * CGFloat(dt)
             lift += speed * CGFloat(dt)

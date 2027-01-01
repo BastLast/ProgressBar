@@ -35,6 +35,9 @@ class Weightless : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
 
     private val scene: Scene by lazy { Scene(this, R.string.scene36, step = ::step, draw = { paint() }, touch = ::touch) }
     private var lastEvent = 0L
+
+    /** Nothing harder in the HARDCORE mode, on purpose: that would be bigger falls of the phone. */
+    override val fuse = 45
     private val falls = Falls()
 
     /** Whether the phone is falling now. */

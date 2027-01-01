@@ -43,6 +43,8 @@ final class Sounds {
 
     /// How loud the level on screen lets each noise be, from 0 to 1; nil outside of the levels.
     var level: ((Name) -> Float)?
+    /// Whether the bar sings lower, in the HARDCORE mode.
+    var isLow = false
 
     #if DEBUG
     /// What a test listens to.
@@ -89,8 +91,11 @@ final class Sounds {
 
     func play(_ name: Name, share: Float = 1, degree: Int = 0) {
         let volume = name.volume * share * (level?(name) ?? 1)
-        play(file: name.rawValue, volume, degree, every: name == .step ? 0.09 : 0.04)
+        play(file: name.rawValue, volume, degree, every: name == .step ? 0.09 : 0.04, lower: isLow && [.step, .win].contains(name) ? Hardcore.lower : 0)
     }
+
+    /// A fall of the HARDCORE mode: a mistake, lower and shorter.
+    func playFall(share: Float = 1) { play(file: Name.fail.rawValue, Name.fail.volume * share, 0, every: 0.04, lower: Hardcore.fallLower, cut: Hardcore.fallLasts) }
 
     func play(_ noise: Noise, share: Float = 1, degree: Int = 0) { play(file: noise.rawValue, noise.volume * share, degree, every: noise == .ring ? 0.28 : 0.09) }
 
@@ -133,21 +138,33 @@ final class Sounds {
     /// Played faster, so higher, along a major scale.
     static func rate(_ degree: Int) -> Float { pow(2, [0, 2, 4, 5, 7, 9, 11][degree.clamped(0, 6)] / 12) }
 
-    private func play(file: String, _ volume: Float, _ degree: Int, every pause: Double) {
+    private func play(file: String, _ volume: Float, _ degree: Int, every pause: Double, lower: Float = 0, cut: Double? = nil) {
         let now = CACurrentMediaTime()
         guard isOn, volume > 0, now - (lastPlayed[file] ?? 0) >= pause else { return }
         #if DEBUG
         onPlay?(file)
         #endif
-        guard UIApplication.shared.applicationState == .active, let buffer = buffer(file), start() else { return }
+        guard UIApplication.shared.applicationState == .active, var buffer = buffer(file), start() else { return }
+        if let cut { buffer = shortened(buffer, to: cut, as: file) }
         lastPlayed[file] = now
         turn = (turn + 1) % voices.count
         let voice = voices[turn]
         voice.player.stop()
         voice.player.volume = volume
-        voice.pitch.rate = Sounds.rate(degree)
+        voice.pitch.rate = Sounds.rate(degree) * pow(2, lower / 12)
         voice.player.scheduleBuffer(buffer)
         voice.player.play()
+    }
+
+    /// Its beginning, which fades away.
+    private func shortened(_ whole: AVAudioPCMBuffer, to seconds: Double, as file: String) -> AVAudioPCMBuffer {
+        let name = file + ".short", frames = min(whole.frameLength, AVAudioFrameCount(seconds * whole.format.sampleRate))
+        if let known = buffers[name], let known { return known }
+        guard let short = AVAudioPCMBuffer(pcmFormat: whole.format, frameCapacity: frames), let from = whole.floatChannelData?[0], let to = short.floatChannelData?[0] else { return whole }
+        short.frameLength = frames
+        for frame in 0..<Int(frames) { to[frame] = from[frame] * min(1, 2 * (1 - Float(frame) / Float(frames))) }
+        buffers[name] = .some(short)
+        return short
     }
 
     private func start() -> Bool {

@@ -26,6 +26,10 @@ object TheShop : Shop {
             isVisible = Sharing.canBeOn(screen)
             setOnClickListener { open(screen, it, Sharing::ranking) }
         }
+        screen.findViewById<View>(R.id.ranking_hard)?.apply {
+            isVisible = Hardcore.RANKING.isNotEmpty() && Sharing.canBeOn(screen)
+            setOnClickListener { open(screen, it, Sharing::rankingOfClimbs) }
+        }
         screen.findViewById<View>(R.id.rate)?.setOnClickListener { rate(screen) }
     }
 

@@ -40,6 +40,16 @@ enum class Achievement(val steps: Int = 1) {
     MAIL,
     PARCEL,
     AUDIENCE(10),
+
+    // Those of the HARDCORE mode, told of by Hard
+    OUCH,
+    WARMING_UP,
+    WHITE_HOT,
+    UNBREAKABLE,
+    NOT_A_SCRATCH,
+    TENTH_ROUND,
+    MASTERSTROKE,
+    CLOSE_CALL,
     COOL_HEAD,
     STEADY_HAND,
     PURR,

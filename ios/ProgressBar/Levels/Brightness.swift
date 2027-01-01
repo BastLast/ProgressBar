@@ -3,6 +3,7 @@ import UIKit
 /// Turn the brightness of the screen up; who already has it at its highest first turns it down. The bar is the horizon,
 /// from behind which the sun rises as the screen gets brighter.
 final class Brightness: Level {
+    override var whenLeft: WhenLeft { .burns }
     private var wasDim = false
 
     private var scene: Scenery!, sun: UIView!, moon: UIView!, lamp: Shape!, boat: UIView!, wake: UIView!

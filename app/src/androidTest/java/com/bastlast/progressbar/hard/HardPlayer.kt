@@ -1,0 +1,186 @@
+package com.bastlast.progressbar.hard
+
+import android.app.Activity
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
+import android.os.SystemClock
+import android.view.Surface
+import com.bastlast.progressbar.Hard
+import com.bastlast.progressbar.Hardcore
+import com.bastlast.progressbar.LevelPlayer
+import com.bastlast.progressbar.levels.LEVELS
+import com.bastlast.progressbar.levels.Level
+import com.bastlast.progressbar.levels.id
+import com.bastlast.progressbar.levels.isPlayableOn
+import kotlin.random.Random
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+
+/**
+ * The HARDCORE version of each level, played with real touches as the others are. Each lot tells in its own file how its
+ * levels are won, `HardATest` to `HardETest`, and `Hard0Test` for the first five: a level is tried here as soon as it
+ * has a way there.
+ *
+ *     override val ways = mapOf<Int, Activity.() -> Unit>(1 to { tapHard(at(R.id.button)) })
+ *
+ * - a hand wins it before the fuse is out;
+ * - so does a clumsy one, most of the time: `react` and `tapHard` are late and tremble when it is its turn;
+ * - the way of the game itself, told again in [old], does not, but for those of [oldStillWins], each with the reason;
+ * - whoever does nothing falls once, when the fuse is out. It burns faster here: its twin on iPhone is the one that waits.
+ *
+ * One lot alone: -Pandroid.testInstrumentationRunnerArguments.class=com.bastlast.progressbar.hard.HardATest, and one of
+ * its levels with ...Arguments.level=1
+ */
+abstract class HardPlayer : LevelPlayer() {
+    protected abstract val ways: Map<Int, Activity.() -> Unit>
+    protected open val old: Map<Int, Activity.() -> Unit> = emptyMap()
+    protected open val oldStillWins: Map<Int, String> = emptyMap()
+
+    private val only = androidx.test.platform.app.InstrumentationRegistry.getArguments().getString("level")?.toIntOrNull()
+    private val ids get() = ways.keys.filter { id -> only?.let { it == id } ?: true }.filter { id -> LEVELS.first { it.id == id }.isPlayableOn(context) }.sorted()
+
+    private var reaction = 0L
+    private var trembling = 0f
+    protected var dice = Random(0)
+        private set
+
+    @Before fun forgetTheClimb() {
+        context.getSharedPreferences(Hard.FILE, 0).edit().clear().commit()
+        Level.haste = 1f
+    }
+
+    @After fun burnAsUsual() {
+        Level.haste = 1f
+    }
+
+    // The hand
+
+    /** A hand of flesh: late to answer to what it sees. */
+    protected fun react() {
+        if (reaction > 0) rest(reaction + dice.nextLong(-40, 80))
+    }
+
+    /** Where a finger really lands. */
+    protected fun near(place: Pair<Float, Float>): Pair<Float, Float> {
+        val far = trembling * context.resources.displayMetrics.density
+        return if (far == 0f) place else place.first + (dice.nextFloat() * 2 - 1) * far to place.second + (dice.nextFloat() * 2 - 1) * far
+    }
+
+    protected fun Activity.tapHard(place: Pair<Float, Float>) {
+        if (!isOver) press(near(place))
+    }
+
+    /** Waits for something to be seen, then for the hand to follow. */
+    protected fun Activity.waitFor(seconds: Int = 20, isSeen: () -> Boolean) {
+        val limit = SystemClock.uptimeMillis() + seconds * 1_000
+        while (!isOver && SystemClock.uptimeMillis() < limit && !onScreen(isSeen)) rest(10)
+        react()
+    }
+
+    /** Won or lost: a way stops there. */
+    protected val Activity.isOver: Boolean get() = (this as Level).let { it.isFallen || it.isFinishing || falls > 0 || hasWonHard(it.javaClass.id) }
+
+    protected val falls get() = Hard.total(context)
+    protected fun hasWonHard(id: Int) = Hard.next(context)?.id != id
+
+    /** The level in its hard version, in a climb that gets there. */
+    protected fun openHard(id: Int): Activity {
+        reach(null)
+        Hard.start(context)
+        context.getSharedPreferences(Hard.FILE, 0).edit().putInt("next", id).commit()
+        return open(Hard.goOn(context))
+    }
+
+    // The phone
+
+    /** Tells the level what a sensor of the phone would, along the axes of the screen; the real ones are not heard any more. */
+    protected fun Activity.feel(x: Float, y: Float, z: Float, type: Int = Sensor.TYPE_ACCELEROMETER) = onScreen {
+        val sensors = getSystemService(SensorManager::class.java)
+        sensors.unregisterListener(this as SensorEventListener)
+        val event = SensorEvent::class.java.getDeclaredConstructor(Int::class.javaPrimitiveType).apply { isAccessible = true }.newInstance(3)
+        val isOnItsLeft = @Suppress("DEPRECATION") windowManager.defaultDisplay.rotation != Surface.ROTATION_270
+        event.values[0] = if (isOnItsLeft) y else -y
+        event.values[1] = if (isOnItsLeft) -x else x
+        event.values[2] = z
+        event.sensor = sensors.getDefaultSensor(type)
+        event.timestamp = SystemClock.elapsedRealtimeNanos()
+        onSensorChanged(event)
+    }
+
+    /** Held so for a while. */
+    protected fun Activity.held(milliseconds: Long, x: Float, y: Float, z: Float) {
+        val limit = SystemClock.uptimeMillis() + milliseconds
+        while (SystemClock.uptimeMillis() < limit && !isOver) {
+            feel(x, y, z)
+            rest(15)
+        }
+    }
+
+    // What is asked of every level
+
+    private fun win(id: Int): Boolean {
+        openHard(id).run { ways.getValue(id)() }
+        waitUntil(3) { hasWonHard(id) || falls > 0 }
+        return hasWonHard(id) && falls == 0
+    }
+
+    @Test fun aHandWinsEach() = ids.forEach { id -> assertTrue("$id: $falls falls", win(id)) }
+
+    @Test fun aClumsyHandWinsToo() = ids.forEach { id ->
+        reaction = 250
+        trembling = 6f
+        val wins = (0 until TRIES).count { seed ->
+            dice = Random(seed)
+            win(id)
+        }
+        reaction = 0
+        trembling = 0f
+        assertTrue("$id asks for a machine: $wins wins out of $TRIES", wins >= NEEDED)
+    }
+
+    /** Twice, where chance has its share. */
+    @Test fun theWayOfTheGameDoesNot() = ids.forEach { id ->
+        if (id in oldStillWins) return@forEach
+        val way = old[id] ?: throw AssertionError("how $id is won in the game is not told")
+        fun wins(): Boolean {
+            openHard(id).way()
+            rest(1_000)
+            return hasWonHard(id) && falls == 0
+        }
+        assertTrue("$id is won as in the game", !wins() || !wins())
+    }
+
+    @Test fun whoeverWaitsFallsOnce() = ids.forEach { id ->
+        openHard(id)
+        Level.haste = HASTE
+        waitUntil(20) { falls > 0 || hasWonHard(id) }
+        Level.haste = 1f
+        assertEquals("$id won by who does nothing", id == 20, hasWonHard(id))
+        rest(1_200)
+        if (id != 20) assertEquals("$id: what the fuse costs", 1, falls)
+    }
+
+    @Test fun oneFallAtATimeAndItStartsAgain() = ids.forEach { id ->
+        val level = openHard(id) as Level
+        rest(Hardcore.GRACE_MS)
+        onScreen {
+            level.fall()
+            level.fall()
+        }
+        assertEquals(id.toString(), 1, falls)
+        assertTrue("$id does not start again", waitUntil(5) { shown().let { it != level && it is Level && it.javaClass.id == id } })
+        assertEquals(id.toString(), 1, falls)
+    }
+
+    private companion object {
+        /** Fewer than its twin on iPhone, which needs no real time to play them. */
+        const val TRIES = 5
+        const val NEEDED = 3
+        const val HASTE = 15f
+    }
+}

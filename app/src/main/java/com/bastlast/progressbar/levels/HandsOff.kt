@@ -3,7 +3,6 @@ package com.bastlast.progressbar.levels
 import android.os.Bundle
 import android.view.MotionEvent
 import com.bastlast.progressbar.Achievement
-import com.bastlast.progressbar.Achievements
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.Sound
 
@@ -23,7 +22,7 @@ class HandsOff : Level(R.layout.one_button) {
         every(80) {
             filled += 1
             if (filled == FULL && !touched) {
-                Achievements.earn(this, Achievement.COOL_HEAD)
+                earn(Achievement.COOL_HEAD)
             }
         }
     }

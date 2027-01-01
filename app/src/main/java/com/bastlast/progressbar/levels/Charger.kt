@@ -22,6 +22,8 @@ import kotlin.random.Random
  * socket. Once in, it only fills a half: the plug pulls to get out, and the other half waits.
  */
 class Charger : Level() {
+    override val whenLeft = WhenLeft.BURNS
+
     /** A charger, with its cable. */
     override val needsAnObject = true
 

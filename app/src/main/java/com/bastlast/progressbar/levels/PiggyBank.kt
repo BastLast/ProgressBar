@@ -27,6 +27,9 @@ import kotlin.random.Random
  * What fills the bar is in a piggy bank: turn the phone upside down, then tap or shake it, for the coins to fall out. Or
  * break it, as most would rather do: each blow of the finger cracks it a little more, until it bursts. But
  * then its coins lie on the floor: they are still to be poured, upside down, or carried up one by one.
+ *
+ * HARDCORE: there is a trouser button among the coins, which must not get into the bar. Once the pig is broken, it can
+ * be thrown out of the screen, by either side. See PiggyBankHard.kt.
  */
 class PiggyBank : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     override val isStepFelt = false
@@ -43,16 +46,31 @@ class PiggyBank : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private var taps = 0
 
     /** What falls to the bar, each on its way from 0 to 1, and what has reached it. */
-    private val coins = mutableListOf<Float>()
+    private class Falling(var way: Float, val isButton: Boolean)
+
+    private val coins = mutableListOf<Falling>()
+
+    /** Which of the things inside is the trouser button, if there is one: never the first to come. */
+    private val odd by lazy { hard(-1, Random.nextInt(1, 5)) }
+    private val inside by lazy { hard(TAPS, TAPS + 1) }
+    override val fuse = 40
 
     /** A coin left on the floor by the broken pig. */
-    private class Loose(var x: Float, var y: Float, var speedX: Float, var speedY: Float)
+    private class Loose(var x: Float, var y: Float, var speedX: Float, var speedY: Float, val isButton: Boolean)
 
     private val loose = mutableListOf<Loose>()
     private var held: Loose? = null
 
     @get:VisibleForTesting
     internal val coinsOnTheFloor get() = loose.map { it.x to it.y }
+
+    @get:VisibleForTesting
+    internal val buttonOnTheFloor get() = loose.firstOrNull { it.isButton }?.let { it.x to it.y }
+
+    /** Where the finger that holds something was an instant ago, and how fast it goes. */
+    private var lastX = 0f
+    private var thrown = 0f
+    private var movedAt = 0L
 
     private val grip = PointF()
     /** Where it stood: any lower, a finger taking a coin would call the bars of the system. */
@@ -95,9 +113,9 @@ class PiggyBank : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     /** The right way up, the coins only jump and fall back. */
     private fun tap() {
         jolt = 1f
-        if (upsideDown >= SETTLED_SECONDS && taps < TAPS) {
+        if (upsideDown >= SETTLED_SECONDS && taps < inside) {
+            coins += Falling(0f, isButton = taps == odd)
             taps++
-            coins += 0f
             out = 0f
         }
         // Shaken, those on the floor jump, and fall back
@@ -111,7 +129,7 @@ class PiggyBank : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         }
         if (action == MotionEvent.ACTION_DOWN && hypot(finger.x, finger.y - MIDDLE) < 100) {
             nudge = 1f
-            if (burst < 0 && upsideDown == 0f && taps == 0) hit()
+            if (burst < 0 && upsideDown == 0f && hard(taps == 0, true)) hit()
         }
     }
 
@@ -120,16 +138,27 @@ class PiggyBank : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
             MotionEvent.ACTION_DOWN -> {
                 held = loose.minByOrNull { hypot(it.x - finger.x, it.y - finger.y) }?.takeIf { hypot(it.x - finger.x, it.y - finger.y) < GRASP }
                 held?.let { grip.set(finger.x - it.x, finger.y - it.y) }
+                lastX = finger.x
+                thrown = 0f
+                movedAt = scene.touchedAt
             }
             MotionEvent.ACTION_MOVE -> held?.let {
                 it.x = finger.x - grip.x
                 it.y = finger.y - grip.y
+                val since = (scene.touchedAt - movedAt) / 1_000f
+                if (since > 0) {
+                    thrown += ((finger.x - lastX) / since - thrown) * (since / 0.05f).coerceAtMost(1f)
+                    lastX = finger.x
+                    movedAt = scene.touchedAt
+                }
             }
             MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                 // Only touched, it jumps
                 held?.run {
                     speedX = 0f
                     speedY = if (y > floor - 4) -190f else 0f
+                    // The button goes on the way it was thrown, or falls over the side it was brought to
+                    if (isButton) speedX = if (abs(x) > scene.reach) (if (x < 0) -420f else 420f) else if (abs(thrown) > 250) thrown.coerceIn(-1_200f, 1_200f) else 0f
                 }
                 held = null
             }
@@ -141,23 +170,27 @@ class PiggyBank : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         val isPouring = upsideDown > SETTLED_SECONDS
         loose.filter { it !== held }.forEach {
             it.speedY += (if (isPouring) -WEIGHT else WEIGHT) * seconds
-            it.x = (it.x + it.speedX * seconds).coerceIn(-scene.reach + 20, scene.reach - 20)
+            it.x += it.speedX * seconds
+            if (!it.isButton) it.x = it.x.coerceIn(-scene.reach + 20, scene.reach - 20)
             it.y += it.speedY * seconds
             if (it.y > floor) {
                 it.y = floor
                 val isLoud = it.speedY > 120
                 if (isLoud) play(Sound.KNOCK, 1.8f, 0.3f)
-                it.speedX *= 0.6f
+                it.speedX *= if (abs(it.speedX) > 300) 0.9f else 0.6f
                 it.speedY = if (isLoud) -it.speedY * 0.35f else 0f
             }
         }
+        // Out of the screen for good
+        if (loose.removeAll { it.isButton && it !== held && (it.x < scene.edges.left - 30 || it.x > scene.edges.right + 30) }) play(Sound.DROP)
         // Poured or carried, one that reaches the bar is in it
         val arrived = loose.filter { it.y < COIN + 8 && (it === held || isPouring) && abs(it.x) < scene.reach + 20 }
         if (arrived.isEmpty()) return
         scene.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
         if (held in arrived) held = null
         loose -= arrived.toSet()
-        landed += arrived.size
+        if (arrived.any { it.isButton }) fall()
+        landed += arrived.count { !it.isButton }
     }
 
     private fun hit() {
@@ -167,15 +200,17 @@ class PiggyBank : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         if (blows < BLOWS) return
         scene.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
         burst = 0f
-        taps = TAPS
+        // What came out before stays out; the button over the coins, for a finger to find it first
+        val left = (taps until inside).filter { it != odd } + (taps until inside).filter { it == odd }
+        taps = inside
         shards = List(SHARDS) {
             val angle = PI.toFloat() * (1.1f + 0.8f * it / (SHARDS - 1)) + (Random.nextFloat() - 0.5f) * 0.3f
             val speed = 170 + Random.nextFloat() * 190
             Shard(cos(angle) * speed * 1.5f, sin(angle) * speed, (Random.nextFloat() - 0.5f) * 900, 14 + Random.nextFloat() * 20)
         }
-        repeat(TAPS) {
-            val side = it - (TAPS - 1) / 2f
-            loose += Loose(side * 22, BASE - 70, side * 105, -230 - Random.nextFloat() * 90)
+        left.forEach {
+            val side = it - (inside - 1) / 2f
+            loose += Loose(side * 22, BASE - 70, side * 105, -230 - Random.nextFloat() * 90, isButton = it == odd)
         }
     }
 
@@ -192,20 +227,24 @@ class PiggyBank : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         out = out.towards(if (upsideDown > SETTLED_SECONDS) 1f else 0.35f, 5f, seconds)
         if (burst >= 0) burst += seconds
         roll(seconds)
-        for (i in coins.indices) coins[i] += seconds / FALL_SECONDS
-        landed += coins.count { it >= 1 }
-        coins.removeAll { it >= 1 }
-        filled = landed * FULL / TAPS
+        coins.forEach { it.way += seconds / FALL_SECONDS }
+        if (coins.any { it.way >= 1 && it.isButton }) fall()
+        landed += coins.count { it.way >= 1 && !it.isButton }
+        coins.removeAll { it.way >= 1 }
+        // The last coin does not save who tips the button along: it is on its way too
+        val isButtonComing = upsideDown > SETTLED_SECONDS && loose.any { it.isButton }
+        if (landed < TAPS || !isButtonComing) filled = landed * FULL / TAPS
     }
 
     private fun Canvas.paint() {
-        coins.forEach { way ->
+        coins.forEach { falling ->
+            val way = falling.way
             // From the slot to the bar, faster and faster, spinning
-            withTranslation(0f, (BASE - SLOT - COIN) * (1 - way * way)) { coin(cos(way * 9)) }
+            withTranslation(0f, (BASE - SLOT - COIN) * (1 - way * way)) { if (falling.isButton) trouserButton(scene) else coin(cos(way * 9)) }
         }
         if (burst >= 0) {
             pieces()
-            loose.forEach { withTranslation(it.x, it.y) { withRotation(it.x * 3) { coin(1f) } } }
+            loose.forEach { withTranslation(it.x, it.y) { withRotation(it.x * 3) { if (it.isButton) trouserButton(scene) else coin(1f) } } }
             return
         }
         withTranslation(0f, BASE - sin(jolt * PI.toFloat()) * if (upsideDown > 0) 0f else 10f) {
@@ -249,7 +288,7 @@ class PiggyBank : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     /** Its origin is between its feet, its slot is towards the bar. */
     private fun Canvas.pig() {
         // The next coin, half out: it says where they come from
-        if (taps < TAPS) withTranslation(0f, -SLOT + 6 - out * 15) { coin(1f) }
+        if (taps < inside) withTranslation(0f, -SLOT + 6 - out * 15) { if (taps == odd) trouserButton(scene) else coin(1f) }
         for (x in listOf(-46f, 24f)) drawRoundRect(x, -40f, x + 24, 0f, 8f, 8f, scene.solid(scene.fill))
         val tail = Path().apply {
             moveTo(-74f, -84f)

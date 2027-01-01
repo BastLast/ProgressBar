@@ -44,7 +44,7 @@ final class Menu: Screen {
         let workshop = card(symbol("hammer.fill", 24, paint.ink), text("w_make"), text("w_title") + " ›", paint.ink) { [game] in game.show(Workshop(game)) }.named("workshop")
         workshop.layer.borderWidth = 1
         workshop.layer.borderColor = paint.line.cgColor
-        let card = cards(y: y + 122, first: [workshop])
+        let card = cards(y: y + 122, first: game.hard.isUnlocked ? [workshop, challenges()] : [workshop])
         bar.fill(for: 0.7, to: game.progress.share * 100)
         // Only once, not each time the menu comes back
         guard !Menu.hasRisen else { return }
@@ -128,7 +128,16 @@ final class LevelChoice: Screen {
     struct Place { let share: CGFloat, current: Int? }
 
     private var scroll: UIScrollView!
-    private lazy var current = game.progress.current
+    private lazy var current = isPractice ? nil : game.progress.current
+    /// Those of the HARDCORE mode, to train for nothing.
+    private let isPractice: Bool
+
+    init(_ game: Game, isPractice: Bool = false) {
+        self.isPractice = isPractice
+        super.init(game, paint: isPractice ? Hardcore.paint(1, game.progress.look) : nil)
+    }
+
+    required init?(coder: NSCoder) { nil }
 
     override func opened() {
         _ = current
@@ -141,13 +150,14 @@ final class LevelChoice: Screen {
         let high = CGFloat(rows) * cell.height, top = max(12, (H - high) / 2)
         scroll.contentSize = CGSize(width: W, height: high + 2 * top)
         for (index, id) in Levels.order.enumerated() {
-            let own = game.progress.look.paint(index + 1), open = game.progress.isOpen(id)
+            let look = game.progress.look, own = isPractice ? Hardcore.paint(index + 1, look) : look.paint(index + 1)
+            let open = isPractice ? game.hard.canPractise(id) : game.progress.isOpen(id)
             let tile = Tile(String(index + 1), own.fill).sized(cell.width - 6, cell.height - 6).named("level\(index + 1)")
             // The ink of the full look is that of every level: the colour goes behind instead
-            if game.progress.look == .full { tile.backgroundColor = own.ground; tile.layer.cornerRadius = 16 }
+            if look == .full && !isPractice { tile.backgroundColor = own.ground; tile.layer.cornerRadius = 16 }
             tile.isEnabled = open
             if !open { tile.accessibilityTraits = [.button, .notEnabled] }
-            let isPassed = open && game.progress.skipped[id] != nil && !game.progress.won.contains(id)
+            let isPassed = open && !isPractice && game.progress.skipped[id] != nil && !game.progress.won.contains(id)
             tile.alpha = isPassed ? 0.7 : open ? 1 : 0.25
             if isPassed { tile.leaveEmpty(own.fill) }
             // Where the player is
@@ -156,23 +166,25 @@ final class LevelChoice: Screen {
                 tile.layer.borderWidth = 2
                 tile.layer.borderColor = (game.progress.look == .full ? paint.ink : own.fill).cgColor
             }
-            tile.onPress = { [game] in game.play(id) }
+            tile.onPress = { [game, isPractice] in game.play(id, mode: isPractice ? .practice : .base) }
             scroll.addSubview(tile)
             tile.at(W / 2 + (CGFloat(index % columns) - 4.5) * cell.width, top + (CGFloat(index / columns) + 0.5) * cell.height)
             tile.transform = CGAffineTransform(scaleX: 0.01, y: 0.01)
             UIView.animate(withDuration: 0.18, delay: Double(index % 50) * 0.01, options: .allowUserInteraction) { tile.transform = .identity }
         }
-        if let left = game.listLeft, left.current == current {
+        if !isPractice, let left = game.listLeft, left.current == current {
             scroll.contentOffset.y = left.share * max(0, scroll.contentSize.height - H)
         } else if let current, let place = Levels.order.firstIndex(of: current) {
             let y = top + (CGFloat(place / columns) + 0.5) * cell.height - H / 2
             scroll.contentOffset.y = y.clamped(0, max(0, scroll.contentSize.height - H))
         }
-        add(BackSign(self), 34, 34)
+        let back = add(BackSign(self), 34, 34)
+        if isPractice { back.onPress = { [game] in game.show(HardPage(game)) } }
     }
 
     override func closed() {
         super.closed()
+        if isPractice { return }
         let room = scroll.contentSize.height - H
         if room > 0 { game.listLeft = Place(share: (scroll.contentOffset.y / room).clamped(0, 1), current: current) }
     }
@@ -502,7 +514,7 @@ final class TheEnd: Screen {
             keys.append(key(text("rate"), "rate") { UIApplication.shared.open(url) })
         }
         row(keys, gap: 28, y: y + 32)
-        _ = cards(y: y + 64 + 22 + 27)
+        _ = cards(y: y + 64 + 22 + 27, first: [challenges()])
         add(BackSign(self), 34, 34)
         // Apple writes the question, and decides whether to ask it
         DispatchQueue.main.asyncAfter(deadline: .now() + Double(Levels.order.count) * 0.02 + 0.95) { [weak self] in

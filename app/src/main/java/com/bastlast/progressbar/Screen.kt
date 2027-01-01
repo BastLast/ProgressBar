@@ -34,12 +34,15 @@ abstract class Screen(@LayoutRes private val layout: Int) : AppCompatActivity() 
     /** The level whose colour this screen wears; 0 is the menu. */
     protected open val palette = 0
 
+    /** Puts on the colours of this screen. */
+    protected open fun dress() = look.dress(theme, palette)
+
     /** Opens a screen of the shop over this one. */
     internal val visit = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {}
 
     override fun onCreate(savedInstanceState: Bundle?) {
         look = lookNow()
-        look.dress(theme, palette)
+        dress()
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(layout)
@@ -143,6 +146,9 @@ abstract class Screen(@LayoutRes private val layout: Int) : AppCompatActivity() 
         }
         box.isVisible = true
     }
+
+    /** The card that leads to the modes for who knows all the levels. */
+    fun openChallenges(view: View) = startActivity(Intent(this, Challenges::class.java))
 
     /** The card of the menu and of the end screen. */
     fun openCrownicles(view: View) {

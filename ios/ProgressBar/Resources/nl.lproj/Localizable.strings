@@ -1,6 +1,8 @@
 /* Written by ios/scripts/strings.py: do not edit */
 "achievements" = "Prestaties ›";
 "back" = "Terug";
+"challenges" = "Uitdagingen";
+"challenges_open" = "Uitdagingen ›";
 "code" = "Een code?";
 "code_crownicles" = "O ja, topspel!";
 "code_good" = "Een munt erbij!";
@@ -15,6 +17,18 @@
 "game_center_silent" = "Geen verbinding met Game Center";
 "game_center_yes" = "Ja";
 "go_to_level" = "Level %1$d ›";
+"hard_falls" = "Vallen";
+"hard_falls_count" = "Vallen: %1$d";
+"hard_new_record" = "Nieuw record!";
+"hard_none" = "Ongedeerd";
+"hard_practice" = "Oefenen";
+"hard_record" = "Minste vallen: %1$d · %2$@";
+"hard_restart_sure" = "Opnieuw beginnen bij het eerste level? Deze klim gaat verloren.";
+"hard_rules" = "Dezelfde levels, maar erger. Eén fout en het level begint opnieuw. Wie het minst valt, wint.";
+"hard_share" = "Delen";
+"hard_short" = "Alle levels, maar erger";
+"hard_skip" = "Dit level overslaan?\nGetelde vallen: %1$d.";
+"hardcore" = "HARDCORE";
 "help" = "Een hint";
 "hint_100_1" = "Je weet alles al.";
 "hint_100_2" = "Doe dezelfde beweging als toen.";
@@ -332,6 +346,7 @@
 "slider" = "Een schuifregelaar";
 "sound" = "Geluid";
 "speedrun" = "Speedrun";
+"speedrun_short" = "Alle levels, tegen de klok";
 "stuck" = "Hé, zit je vast?";
 "swipe" = "Een bal in zijn gleuf";
 "the_end" = "Bravo, alle balken zijn vol!\nBedankt voor het spelen. Er komen meer levels.";

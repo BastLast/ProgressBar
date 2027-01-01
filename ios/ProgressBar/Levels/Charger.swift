@@ -3,6 +3,7 @@ import UIKit
 /// Plug the phone in, then unplug it. The bar is a battery, at the end of the cable of a plug that is looking for its
 /// socket. Once in, it only fills a half: the plug pulls to get out, and the other half waits.
 final class Charger: Level {
+    override var whenLeft: WhenLeft { .burns }
     /// A charger, with its cable.
     override var needsAnObject: Bool { true }
 

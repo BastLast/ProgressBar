@@ -74,14 +74,25 @@ object GooglePlayGames : Games {
         Achievement.MAIL -> R.string.achievement_you_have_mail
         Achievement.PARCEL -> R.string.achievement_special_delivery
         Achievement.AUDIENCE -> R.string.achievement_good_audience
+        Achievement.OUCH -> R.string.achievement_ouch
+        Achievement.WARMING_UP -> R.string.achievement_warming_up
+        Achievement.WHITE_HOT -> R.string.achievement_white_hot
+        Achievement.UNBREAKABLE -> R.string.achievement_unbreakable
+        Achievement.NOT_A_SCRATCH -> R.string.achievement_not_a_scratch
+        Achievement.TENTH_ROUND -> R.string.achievement_tenth_round
+        Achievement.MASTERSTROKE -> R.string.achievement_masterstroke
+        Achievement.CLOSE_CALL -> R.string.achievement_close_call
         Achievement.COOL_HEAD -> R.string.achievement_cool_head
         Achievement.STEADY_HAND -> R.string.achievement_steady_hand
         Achievement.PURR -> R.string.achievement_purr
         Achievement.GOOD_COMPANY -> R.string.achievement_in_good_company
     }
 
-    override fun rank(activity: Activity, time: Long, answer: (Boolean) -> Unit) {
-        val id = activity.getString(R.string.leaderboard_speedrun)
+    override fun rank(activity: Activity, time: Long, answer: (Boolean) -> Unit) = submit(activity, activity.getString(R.string.leaderboard_speedrun), time, answer)
+
+    override fun rankClimb(activity: Activity, climb: Long, answer: (Boolean) -> Unit) = submit(activity, Hardcore.RANKING, climb, answer)
+
+    private fun submit(activity: Activity, id: String, time: Long, answer: (Boolean) -> Unit) {
         if (id.isEmpty()) {
             answer(false)
             return
@@ -89,8 +100,11 @@ object GooglePlayGames : Games {
         PlayGames.getLeaderboardsClient(activity).submitScoreImmediate(id, time).addOnCompleteListener { answer(it.isSuccessful) }
     }
 
-    override fun ranking(activity: Activity, answer: (Intent?) -> Unit) {
-        val id = activity.getString(R.string.leaderboard_speedrun)
+    override fun ranking(activity: Activity, answer: (Intent?) -> Unit) = show(activity, activity.getString(R.string.leaderboard_speedrun), answer)
+
+    override fun rankingOfClimbs(activity: Activity, answer: (Intent?) -> Unit) = show(activity, Hardcore.RANKING, answer)
+
+    private fun show(activity: Activity, id: String, answer: (Intent?) -> Unit) {
         if (id.isEmpty()) {
             answer(null)
             return

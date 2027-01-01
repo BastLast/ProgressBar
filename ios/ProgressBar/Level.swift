@@ -11,6 +11,9 @@ class Level: Screen {
     private let colourWon: UIColor?
     private let curtain = UIView()
     private(set) var isWon = false
+    /// Whether it has just been lost, in the HARDCORE mode: it is about to start again.
+    private(set) var isFallen = false
+    var isEnded: Bool { isWon || isFallen }
     private var isFirstWin = true
     /// How long the level has been played, questions and naps apart.
     private(set) var time = 0.0
@@ -18,13 +21,19 @@ class Level: Screen {
     /// Whether it is played against the clock, as part of a run.
     private let inRun: Bool
     private let clock: Text
+    /// Whether it is the level of the game, or its version of the HARDCORE mode.
+    let mode: Mode
+    /// Whether it starts again after a fall: nothing then comes in, all is already there.
+    let startsOver: Bool
 
-    required init(_ game: Game, id: Int, from colour: UIColor? = nil) {
+    required init(_ game: Game, id: Int, from colour: UIColor? = nil, mode: Mode = .base, startsOver: Bool = false) {
         self.id = id
+        self.mode = mode
+        self.startsOver = startsOver
         place = (Levels.order.firstIndex(of: id) ?? 0) + 1
         colourWon = colour
-        let paint = game.progress.look.paint(place), size = Screen.canvas(for: game.size)
-        inRun = game.run.isPlaying(id)
+        let look = game.progress.look, paint = mode.isHard ? Hardcore.paint(place, look) : look.paint(place), size = Screen.canvas(for: game.size)
+        inRun = !mode.isHard && game.run.isPlaying(id)
         clock = Text("", .monospacedDigitSystemFont(ofSize: 13, weight: .heavy), paint.ink)
         bar = Bar(paint)
         number = Text(String(place), Fonts.heavy(100), paint.ink, kern: -4)
@@ -35,7 +44,7 @@ class Level: Screen {
         barLeft = size.width * 0.07
         barWidth = size.width * 0.86
         below = barY + (size.height - barY) / 2
-        super.init(game, place: place)
+        super.init(game, place: place, paint: paint)
         add(bar.sized(barWidth, 16), W / 2, barY)
         add(number.fit(), W / 2, barY / 2 + 2)
     }
@@ -79,12 +88,32 @@ class Level: Screen {
     /// What covers the screen once the level is won: the bar, unless it is hidden.
     var overflow: CGRect { bar.frame }
 
+    // MARK: Its hard version
+
+    var isHard: Bool { mode.isHard }
+    /// A number of the level, as it is in the game and as it is in the HARDCORE mode.
+    func hard<T>(_ base: T, _ hard: T) -> T { isHard ? hard : base }
+    /// Seconds to win the hard version, once its fuse is lit.
+    var fuse: Double { Hardcore.fuse }
+    /// What leaving the hard version does, once it was touched.
+    enum WhenLeft { case falls, burns, waits }
+    /// Leaving is a fall; but where leaving is the level or its tool, the fuse only burns meanwhile, or waits.
+    var whenLeft: WhenLeft { .falls }
+    /// Whether the phone trembles at a fall: not where the hand is listening to it.
+    var isFallFelt: Bool { true }
+    /// Where the level writes down what it has to remember: those of the two modes never mix.
+    var progress: Progress { isHard ? game.hard.progress : game.progress }
+
+    /// The fault of a hard level: it starts again at once. The level is over from here on: whatever else goes wrong in
+    /// the same instant does not count. Does nothing in the game itself.
+    func fall() { drop(counts: time > Hardcore.grace) }
+
     // MARK: The bar
 
     /// How full the bar is; reaching 100 wins the level.
     var filled: Double = 0 {
         didSet {
-            if isWon { filled = oldValue; return }
+            if isEnded { filled = oldValue; return }
             filled = filled.clamped(0, 100)
             if filled - oldValue >= 5 { swell() }
             sing(from: oldValue)
@@ -111,16 +140,17 @@ class Level: Screen {
 
     /// Empties the bar with a shake, so a mistake is felt as one.
     func fail() {
-        guard !isWon else { return }
+        guard !isEnded else { return }
+        if isHard { fall(); return }
         if filled > 0 { shake() }
         filled = 0
     }
 
     /// What a mistake is: every one shakes something, and counts once even when it shakes two.
     func shake(_ view: UIView? = nil) {
-        if !isWon && question == nil && time != lastMistake {
+        if !isEnded && question == nil && time != lastMistake {
             lastMistake = time
-            game.achievements.mistake()
+            if !isHard { game.achievements.mistake() }
             Sounds.shared.play(.fail)
         }
         (view ?? bar).shakeSideways()
@@ -165,22 +195,27 @@ class Level: Screen {
         if isWon {
             wonFor += dt
             if step == 0 && wonFor >= 0.26 { step = 1; overflowScreen() }
-            if step == 1 && wonFor >= ending + (isTokenBack ? 1 : 0) { step = 2; goOn(or: game.progress.afterWinning(id, isFirst: isFirstWin), from: paint.fill) }
+            if step == 1 && wonFor >= ending + (isTokenBack ? 1 : isHeatNew ? 0.55 : 0) { step = 2; goOn(or: isHard ? nil : game.progress.afterWinning(id, isFirst: isFirstWin), from: paint.fill) }
             return
         }
         if inRun {
             game.run.tick(dt)
             clock.set(Run.write(game.run.elapsed))
         }
-        if watchSearch(dt) || question != nil { return }
+        if mode == .climb { game.hard.tick(dt) }
+        if isFallen { rest(dt); return }
+        if !isHard && watchSearch(dt) || question != nil { return }
         time += dt
+        burn(dt)
+        if isFallen { return }
         // Early in the game, and never later on: the menu sees to it for who is further
-        if !inRun && (2...5).contains(place) && time > 0.5 { offerGameCentre(); if question != nil { return } }
+        if !isHard && !inRun && (2...5).contains(place) && time > 0.5 { offerGameCentre(); if question != nil { return } }
         if time > 0.35 { for idle in idles { idle.view.transform = idle.move(time - 0.35) } }
         let due = waiting.filter { $0.at <= time }
         waiting.removeAll { $0.at <= time }
-        for one in due where !isWon { one.action() }
-        if !isWon { tick(dt) }
+        for one in due where !isEnded { one.action() }
+        if !isEnded { tick(dt) }
+        if isHard { if !isEnded { showHardWayOut() }; return }
         if time > 0.5 { showCluesAgain() }
         if needsAnObject && time > 15 && helpSign == nil && clues == nil && !isWon { showWayOut() }
         if time > (inRun ? min(15, patience) : max(3, patience - searchedBefore)) && helpSign == nil && !isWon { offerHelp() }
@@ -188,15 +223,26 @@ class Level: Screen {
 
     /// The run goes on with its next level, whatever would follow otherwise.
     private func goOn(or id: Int?, from colour: UIColor? = nil) {
-        if inRun { game.playRun(from: colour) } else { game.play(id, from: colour) }
+        switch mode {
+        case .climb: game.climb(from: isHeatNew ? nextFill : colour)
+        case .practice:
+            game.show(LevelChoice(game, isPractice: true))
+            if let colour { game.screen.reveal(from: colour) }
+        case .base: if inRun { game.playRun(from: colour) } else { game.play(id, from: colour) }
+        }
     }
 
     // MARK: Coming and going
 
     override func opened() {
         Sounds.shared.level = { [weak self] in self?.loudness(of: $0) ?? 1 }
-        _ = searchedBefore
-        game.achievements.open(id)
+        Sounds.shared.isLow = isHard
+        if isHard {
+            layFuse()
+        } else {
+            _ = searchedBefore
+            game.achievements.open(id)
+        }
         // What the drawing shows, for who hears the screen rather than see it
         let scene = text("scene\(id)")
         if scene != "scene\(id)" {
@@ -214,7 +260,13 @@ class Level: Screen {
             let back = add(BackSign(self), 28, 32)
             back.layer.zPosition = 70
             // To the list, for who chose the level there
-            back.onPress = { [unowned self] in self.inRun ? self.game.menu() : self.game.back() }
+            back.onPress = { [unowned self] in
+                switch self.mode {
+                case .climb: self.game.show(HardPage(self.game))
+                case .practice: self.game.show(LevelChoice(self.game, isPractice: true))
+                case .base: self.inRun ? self.game.menu() : self.game.back()
+                }
+            }
         }
         if inRun {
             // Small, on the ground of the screen: whatever the level draws, it can be read
@@ -243,7 +295,7 @@ class Level: Screen {
                 self.clipsToBounds = true
             })
         }
-        for view in subviews where view !== curtain && view !== bar && !(view is BackSign) && view.alpha == 1 {
+        for view in subviews where !startsOver && view !== curtain && view !== bar && !(view is BackSign) && !(view is Fuse) && view.alpha == 1 {
             view.alpha = 0
             UIView.animate(withDuration: 0.32, delay: 0, options: .allowUserInteraction) { view.alpha = 1 }
         }
@@ -253,6 +305,8 @@ class Level: Screen {
     }
 
     override func closed() {
+        leftAlone()
+        Sounds.shared.isLow = false
         Sounds.shared.level = nil
         flushSearch()
         if inRun { game.run.save() }
@@ -270,15 +324,16 @@ class Level: Screen {
         clues?.removeFromSuperview()
         flushSearch()
         Sounds.shared.play(.win)
+        tap(.heavy)
+        bar.set(100)
+        number.beat(1.15, 0.26)
+        if isHard { winHard(); return }
         // Then the token comes back
         isTokenBack = game.progress.skipped[id] == .token
         if isTokenBack { DispatchQueue.main.asyncAfter(deadline: .now() + 0.55) { [weak self] in self?.showToken() } }
         game.achievements.win(id, hinted: isHinted, searched: game.progress.searched(id))
         isFirstWin = !game.progress.won.contains(id)
         game.progress.win(id)
-        tap(.heavy)
-        bar.set(100)
-        number.beat(1.15, 0.26)
     }
 
     private var isTokenBack = false
@@ -303,6 +358,7 @@ class Level: Screen {
             self.curtain.frame = self.whole
             self.curtain.layer.cornerRadius = 0
         }
+        if isHeatNew { showNextHeat() }
     }
 
     // MARK: Motion
@@ -317,7 +373,7 @@ class Level: Screen {
         lastForce = lastForce + change * 0.2
         if (change * change).sum() > 0.003 { still = 0 }
         faceDown = motion.up.z < -0.5
-        if usesMotion && !isWon && question == nil && time > 0.3 { moved(motion, dt) }
+        if usesMotion && !isEnded && question == nil && time > 0.3 { moved(motion, dt) }
     }
 
     // MARK: Fingers
@@ -327,25 +383,27 @@ class Level: Screen {
     override func felt(_ touches: Set<UITouch>) {
         still = 0
         calm = 0
-        guard !isWon, question == nil else { return }
+        guard !isEnded, question == nil else { return }
         for touch in touches where touch.phase == .began { touched(touch.location(in: self)) }
+        // Not the finger on the way back, nor one that the system takes away
+        if isHard, touches.contains(where: { $0.phase == .ended && !wayBack.contains($0.location(in: self)) }) { begin() }
     }
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
-        guard finger == nil, question == nil, !isWon, let touch = touches.first else { return }
+        guard finger == nil, question == nil, !isEnded, let touch = touches.first else { return }
         finger = touch
         down(touch.location(in: self))
     }
 
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
-        guard let finger, touches.contains(finger), !isWon else { return }
+        guard let finger, touches.contains(finger), !isEnded else { return }
         move(finger.location(in: self))
     }
 
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
         guard let finger, touches.contains(finger) else { return }
         self.finger = nil
-        if !isWon { up(finger.location(in: self)) }
+        if !isEnded { up(finger.location(in: self)) }
     }
 
     override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) { touchesEnded(touches, with: event) }
@@ -411,7 +469,7 @@ class Level: Screen {
 
     /// The player is teased before each clue; only a yes counts as having read it. One read already is shown again at once.
     private func askForClue() {
-        guard isClueHelp, rank >= game.progress.cluesRead(id) else { help(); return }
+        guard isClueHelp, rank >= progress.cluesRead(id) else { help(); return }
         endEditing(true)
         ask(text(rank == 0 ? "hint_sure" : "hint_sure_again"), [
             key(text("keep_searching"), "stay") { [unowned self] in self.dismissQuestion() },
@@ -423,8 +481,8 @@ class Level: Screen {
     func help() {
         rank += 1
         isHinted = isHinted || isClueHelp
-        if isClueHelp && !isQuiet { game.achievements.readHint() }
-        game.progress.read(rank, of: id)
+        if isClueHelp && !isQuiet && !isHard { game.achievements.readHint() }
+        progress.read(rank, of: id)
         if !isQuiet { Sounds.shared.play(.hint) }
         clues?.removeFromSuperview()
         helpSign?.isHidden = true
@@ -474,6 +532,10 @@ class Level: Screen {
 
     fileprivate func askSkip(_ sign: UIView) {
         let progress = game.progress
+        if isHard {
+            ask(String(format: text("hard_skip"), game.hard.cost(id, isMissing: isMissing)), skipKeys())
+            return
+        }
         if inRun {
             ask(String(format: text("run_skip"), String(Run.write(Run.penalty).dropLast(2))), skipKeys())
             return
@@ -505,12 +567,149 @@ class Level: Screen {
     }
 
     private func skip() {
+        if isHard {
+            isFallen = true
+            dismissQuestion()
+            Sounds.shared.play(.skip)
+            game.hard.passOver(id, isMissing: isMissing)
+            game.climb()
+            return
+        }
         let progress = game.progress
         guard progress.skip(id, isFree: needsAnObject) else { return }
         if inRun { game.run.leave(id, isPassedOver: true) }
         dismissQuestion()
         Sounds.shared.play(.skip)
         goOn(or: progress.after(id))
+    }
+
+    // MARK: The HARDCORE mode, whatever the level
+
+    private lazy var burner = Fuse(paint)
+    private lazy var fallSign = FallSign(paint)
+    /// Seconds burnt, and since the fall.
+    private var burnt = 0.0, restFor = 0.0
+    /// Whether it was touched, or moved: until then it can be left for nothing.
+    private var isBegun = false
+    private var wayBack: CGRect { id == 33 ? .null : CGRect(x: 0, y: 4, width: 56, height: 56) }
+    private lazy var fuseLasts = fuse * (UIAccessibility.isVoiceOverRunning || UIAccessibility.isSwitchControlRunning ? Hardcore.patient : 1)
+
+    /// An achievement won in the middle of a level; there is none in the HARDCORE mode.
+    func earn(_ achievement: Achievement) { if !isHard { game.achievements.earn(achievement) } }
+
+    private func layFuse() {
+        add(burner.sized(barWidth, 7), W / 2, 0).layer.zPosition = 65
+        // It was left without being lost: by now the rest may have burnt too
+        if mode == .climb { burnt = game.hard.takeBurnt(id, whileAway: whenLeft == .burns) }
+        burn(0)
+        guard mode == .climb else { return }
+        fallSign.layer.zPosition = 60
+        addSubview(fallSign)
+        fallSign.set(game.hard.total, left: 63, 17)
+        crack()
+    }
+
+    private func crack() { Cracks.draw(game.hard.falls[id] ?? 0, on: number, paint.ground) }
+
+    private func burn(_ dt: Double) {
+        guard isHard else { return }
+        if time > Hardcore.grace { burnt += dt }
+        // At the very top of the window, which a tablet has above its canvas
+        burner.center = CGPoint(x: W / 2, y: whole.minY + 6)
+        burner.set(1 - burnt / fuseLasts, dt)
+        if filled > 0 { begin() }
+        if burnt >= fuseLasts && dt > 0 { drop(counts: true) }
+    }
+
+    private func begin() {
+        guard !isBegun, time > Hardcore.grace else { return }
+        isBegun = true
+        if mode == .climb && whenLeft == .falls { game.hard.begin(id) }
+    }
+
+    private func drop(counts: Bool) {
+        guard isHard, !isEnded else { return }
+        isFallen = true
+        dismissQuestion()
+        bar.drain()
+        guard counts else { return }
+        Sounds.shared.playFall()
+        if isFallFelt { tap(.heavy) }
+        let sink = CAKeyframeAnimation(keyPath: "transform.translation.y")
+        sink.values = [0, 10, 10, 0]
+        sink.keyTimes = [0, 0.25, 0.5, 1]
+        sink.duration = 0.4
+        sink.isAdditive = true
+        if !UIAccessibility.isReduceMotionEnabled { number.layer.add(sink, forKey: "sink") }
+        guard mode == .climb else { return }
+        game.hard.fall(id)
+        fallSign.set(game.hard.total, left: 63, 17)
+        fallSign.beat(1.3, 0.3)
+        crack()
+        UIAccessibility.post(notification: .announcement, argument: fallSign.accessibilityLabel)
+    }
+
+    private func rest(_ dt: Double) {
+        restFor += dt
+        if restFor >= Hardcore.rest { game.play(id, mode: mode, startsOver: true) }
+    }
+
+    /// Off the screen, or the game off it.
+    func leftAlone() {
+        guard isHard, !isEnded, time > 0 else { return }
+        guard whenLeft == .falls else {
+            if mode == .climb { game.hard.keep(id, burnt: burnt) }
+            return
+        }
+        guard isBegun else { return }
+        isFallen = true
+        if mode == .climb { game.hard.fall(id) }
+    }
+
+    func cameBack() {
+        guard isHard, !isEnded, whenLeft != .falls else { return }
+        if mode == .climb { burnt = game.hard.takeBurnt(id, whileAway: whenLeft == .burns) }
+    }
+
+    /// Whether what it takes is not at hand, rather than too hard.
+    private var isMissing: Bool { needsAnObject && (game.hard.falls[id] ?? 0) < Hardcore.cap }
+
+    /// After too many falls, or soon where something may be lacking.
+    private func showHardWayOut() {
+        guard mode == .climb, clues == nil, (game.hard.falls[id] ?? 0) >= Hardcore.cap && time > 0.5 || needsAnObject && time > Hardcore.missingAfter else { return }
+        let skip = SkipSign(self, room: 172)
+        add(skip, barLeft + barWidth - skip.bounds.width / 2, 34).layer.zPosition = 80
+        clues = skip
+        skip.alpha = 0
+        UIView.animate(withDuration: 0.32, delay: 0, options: .allowUserInteraction) { skip.alpha = 1 }
+    }
+
+    private func winHard() {
+        burner.isHidden = true
+        if mode == .climb { game.hard.win(id, left: fuseLasts - burnt) }
+    }
+
+    /// Whether the next level of the climb burns hotter.
+    private var isHeatNew: Bool { mode == .climb && place < Levels.order.count && Hardcore.heat(place) != Hardcore.heat(place + 1) && game.progress.look != .mono }
+    private var nextFill: UIColor { Hardcore.paint(place + 1, game.progress.look).fill }
+
+    /// Over the colour of the win, that of the levels to come: the only reward on the way.
+    private func showNextHeat() {
+        let next = UIView(frame: CGRect(x: whole.minX, y: bar.center.y, width: whole.width, height: 0))
+        next.backgroundColor = nextFill
+        next.isUserInteractionEnabled = false
+        next.layer.zPosition = 91
+        next.layer.opacity = UIAccessibility.isReduceMotionEnabled ? 0 : 1
+        addSubview(next)
+        UIView.animate(withDuration: 0.4, delay: 0.3, options: .curveEaseInOut) {
+            next.frame = self.whole
+            next.layer.opacity = 1
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in
+            guard self?.window != nil else { return }
+            Sounds.shared.play(.token)
+            self?.tap(.heavy)
+        }
     }
 
     /// Since a touch or a movement, since a touch, and what is not saved yet.
@@ -533,7 +732,7 @@ class Level: Screen {
     }
 
     private func flushSearch() {
-        if unsaved > 0 { game.progress.search(id, for: unsaved) }
+        if unsaved > 0 && !isHard { game.progress.search(id, for: unsaved) }
         unsaved = 0
     }
 }

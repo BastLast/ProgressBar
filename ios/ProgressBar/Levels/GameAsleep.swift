@@ -3,6 +3,7 @@ import UIKit
 /// Let the game sleep: the bar only fills while nobody is looking at it. It is the quilt of someone in bed, who nods
 /// off but keeps an eye on the player. Turning the lamp off is not enough: the screen is still lit.
 final class GameAsleep: Level {
+    override var whenLeft: WhenLeft { .waits }
     private static let nap = 5.0
     /// From the place of a bar, down to the middle of the quilt, the head, the lamp and the floor.
     private static let quilt: CGFloat = 128, head: CGFloat = 72, lamp: CGFloat = 84, floor: CGFloat = 200
@@ -33,13 +34,13 @@ final class GameAsleep: Level {
         sleeper = Picture(self, CGRect(x: head - 66, y: -40, width: 220, height: 180)) { [unowned self] in self.sleeper($0); self.snore($0) }
         bedding = Picture(self, CGRect(x: start - 20, y: 56, width: end - start + 44, height: 116)) { [unowned self] in self.quilt($0) }
         // The phone may have closed the game while it was asleep
-        if let since = game.progress.asleepSince { after(0.4) { [unowned self] in self.woke(after: Date().timeIntervalSince(since)) } }
+        if let since = progress.asleepSince { after(0.4) { [unowned self] in self.woke(after: Date().timeIntervalSince(since)) } }
     }
 
-    override func slept() { game.progress.asleepSince = Date() }
+    override func slept() { progress.asleepSince = Date() }
 
     override func woke(after nap: TimeInterval) {
-        game.progress.asleepSince = nil
+        progress.asleepSince = nil
         // Found as it was while nobody looked
         asleep = 1
         watching = 0

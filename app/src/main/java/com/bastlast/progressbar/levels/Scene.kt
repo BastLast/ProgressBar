@@ -27,7 +27,7 @@ import kotlin.math.min
  */
 @SuppressLint("ViewConstructor")
 class Scene(
-    level: Level,
+    private val level: Level,
     /** What the drawing shows, for who cannot see it. */
     @StringRes description: Int,
     /** Under the number and the bar rather than over them. */
@@ -79,7 +79,8 @@ class Scene(
             last = now
             if (isLaidOut) {
                 time += seconds
-                step(seconds)
+                // Lost, all stands still until it starts again
+                if (!level.isFallen) step(seconds)
                 invalidate()
             }
             postOnAnimation(this)
@@ -88,8 +89,10 @@ class Scene(
 
     init {
         contentDescription = level.getString(description)
-        alpha = 0f
-        animate().alpha(1f).duration = ENTRANCE_MS
+        if (!level.startsOver) {
+            alpha = 0f
+            animate().alpha(1f).duration = ENTRANCE_MS
+        }
         val screen = level.findViewById<ViewGroup>(R.id.level)
         screen.addView(
             this, if (behind) 0 else screen.indexOfChild(level.findViewById(R.id.curtain)),

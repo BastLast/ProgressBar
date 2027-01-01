@@ -21,6 +21,9 @@ import kotlin.math.sqrt
 /**
  * A third padlock, larger still. Its code opens nothing: it was never locked, and its shackle comes when pulled.
  * It looks closed, but each digit turned makes the shackle jump, as only a loose one would.
+ *
+ * HARDCORE: this one is locked. Nothing jumps any more, whoever pulls falls, and the code is the number of the level,
+ * which nods once its two digits are there.
  */
 class UnlockedPadlock : Level() {
     private val scene: Scene by lazy { Scene(this, R.string.scene76, step = ::step, draw = { paint() }, touch = ::touch) }
@@ -41,6 +44,11 @@ class UnlockedPadlock : Level() {
     private var open = 0f
     private var isOpen = false
 
+    override val fuse = 40
+
+    /** How long the code has been the right one. */
+    private var rightFor = 0f
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Higher than usual, for a padlock this large
@@ -60,16 +68,18 @@ class UnlockedPadlock : Level() {
                     digits[digit] = (digits[digit] + 1) % 10
                     rolls[digit] = 1f
                     play(touchSound)
-                    jump(LOWEST + turns++)
+                    if (!isHard) jump(LOWEST + turns++)
                     if (!hasRefused && digits.takeLast(2).joinToString("") == number.text.toString()) refuse()
                 } else if (abs(finger.x) < LEG + 50 && finger.y < BODY_Y - BODY / 2 + 8 && finger.y > -10) {
                     from = finger.y
-                    jump(LOWEST)
+                    if (!isHard) jump(LOWEST)
                 }
             }
             MotionEvent.ACTION_MOVE -> from?.let {
                 pulled = ((it - finger.y) / PULL).coerceIn(0f, 1f)
-                if (pulled == 1f) {
+                if (isHard) {
+                    resist()
+                } else if (pulled == 1f) {
                     isOpen = true
                     lift = LIFT
                     from = null
@@ -85,8 +95,23 @@ class UnlockedPadlock : Level() {
     /** The number of the level opened the padlock before: not this one, it says so, once. */
     private fun refuse() {
         hasRefused = true
+        if (isHard) {
+            // Downwards: a nod
+            ObjectAnimator.ofFloat(number, View.TRANSLATION_Y, 0f, NOD * scene.unit, 0f, NOD / 3 * scene.unit, 0f).setDuration(500).start()
+            return
+        }
         ObjectAnimator.ofFloat(number, View.TRANSLATION_X, 0f, -40f, 40f, -26f, 26f, 0f).setDuration(450).start()
         jump(HIGHEST)
+    }
+
+    /** It gives a little, then it is too late. */
+    private fun resist() {
+        lift = pulled * 5
+        if (pulled <= 0.35f) return
+        from = null
+        pulled = 0f
+        play(Sound.KNOCK)
+        fall()
     }
 
     /** Just fast enough to reach this height, even when it is still in the air. */
@@ -99,6 +124,16 @@ class UnlockedPadlock : Level() {
         if (isOpen) {
             open = (open + seconds / OPENING_SECONDS).coerceAtMost(1f)
             if (open == 1f) filled = FULL
+            return
+        }
+        if (isHard) {
+            rightFor = if (digits.joinToString("") == number.text.toString().padStart(digits.size, '0')) rightFor + seconds else 0f
+            if (from == null) lift = 0f
+            if (rightFor > 0.2f) {
+                isOpen = true
+                lift = LIFT
+                play(Sound.CLICK)
+            }
             return
         }
         speed -= GRAVITY * seconds
@@ -166,6 +201,7 @@ class UnlockedPadlock : Level() {
         /** Falling slower than this makes no noise. */
         const val KNOCKING = 30f
         const val PULL = 56f
+        const val NOD = 12f
         const val LIFT = 26f
         const val OPEN_DEGREES = -38f
         const val OPENING_SECONDS = 0.45f

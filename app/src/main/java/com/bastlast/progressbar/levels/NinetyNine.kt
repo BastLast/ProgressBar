@@ -1,6 +1,5 @@
 package com.bastlast.progressbar.levels
 
-import android.content.Context
 import android.graphics.Canvas
 import android.graphics.PointF
 import android.os.Bundle
@@ -16,8 +15,10 @@ import java.text.NumberFormat
  * which closes the game, so all is written at once. A screen merely made again has not been left.
  */
 class NinetyNine : Level() {
+    override val whenLeft = WhenLeft.BURNS
+
     private val scene: Scene by lazy { Scene(this, R.string.scene99, step = ::step, draw = { paint() }, touch = ::touch) }
-    private val kept by lazy { getSharedPreferences("level99", Context.MODE_PRIVATE) }
+    private val kept by lazy { keptIn("level99") }
     private val percent = NumberFormat.getPercentInstance()
 
     /** Whether the player saw it stuck, then came back. */

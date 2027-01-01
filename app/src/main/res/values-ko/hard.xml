@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="challenges">도전</string>
+    <string name="speedrun_short">모든 레벨, 시간 도전</string>
+    <string name="hard_short">모든 레벨, 더 지독하게</string>
+    <string name="hard_rules">같은 레벨, 더 지독하게. 한 번 실수하면 레벨이 다시 시작돼요. 가장 적게 떨어지면 이겨요.</string>
+    <string name="hard_record">최소 추락: %1$d · %2$s</string>
+    <string name="hard_new_record">새 기록!</string>
+    <string name="hard_falls">추락</string>
+    <string name="hard_falls_count">추락: %1$d</string>
+    <string name="hard_none">무사 완주</string>
+    <string name="hard_skip">이 레벨을 건너뛸까요?\n더해지는 추락 횟수: %1$d</string>
+    <string name="hard_restart_sure">첫 레벨부터 다시 시작할까요? 이번 등반은 사라져요.</string>
+    <string name="hard_practice">연습</string>
+    <string name="hard_share">공유</string>
+    <string name="challenges_open">도전 ›</string>
+</resources>

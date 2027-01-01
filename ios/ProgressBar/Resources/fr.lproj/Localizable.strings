@@ -1,6 +1,8 @@
 /* Written by ios/scripts/strings.py: do not edit */
 "achievements" = "Succès ›";
 "back" = "Retour";
+"challenges" = "Défis";
+"challenges_open" = "Défis ›";
 "code" = "Un code ?";
 "code_crownicles" = "Ah ouais, super jeu !";
 "code_good" = "Un jeton de plus !";
@@ -15,6 +17,18 @@
 "game_center_silent" = "Game Center ne s’est pas connecté";
 "game_center_yes" = "Oui";
 "go_to_level" = "Niveau %1$d ›";
+"hard_falls" = "Chutes";
+"hard_falls_count" = "Chutes : %1$d";
+"hard_new_record" = "Nouveau record !";
+"hard_none" = "Indemne";
+"hard_practice" = "S’entraîner";
+"hard_record" = "Record de chutes : %1$d · %2$@";
+"hard_restart_sure" = "Recommencer au premier niveau ? Cette ascension sera oubliée.";
+"hard_rules" = "Les mêmes niveaux, en pire. Une faute et le niveau recommence. Le moins de chutes gagne.";
+"hard_share" = "Partager";
+"hard_short" = "Tous les niveaux, en pire";
+"hard_skip" = "Passer ce niveau ?\nChutes comptées : %1$d.";
+"hardcore" = "HARDCORE";
 "help" = "Un indice";
 "hint_100_1" = "Vous savez déjà tout.";
 "hint_100_2" = "Refaites le geste d'autrefois.";
@@ -332,6 +346,7 @@
 "slider" = "Un curseur";
 "sound" = "Son";
 "speedrun" = "Speedrun";
+"speedrun_short" = "Tous les niveaux, contre la montre";
 "stuck" = "Hé, ça coince ?";
 "swipe" = "Une bille dans sa glissière";
 "the_end" = "Bravo, toutes les barres sont pleines !\nMerci d'avoir joué. D'autres niveaux arriveront.";

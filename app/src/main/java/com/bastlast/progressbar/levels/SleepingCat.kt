@@ -12,7 +12,6 @@ import androidx.core.graphics.withScale
 import androidx.core.graphics.withTranslation
 import androidx.core.view.doOnLayout
 import com.bastlast.progressbar.Achievement
-import com.bastlast.progressbar.Achievements
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.Sound
 import com.bastlast.progressbar.Sounds
@@ -190,7 +189,7 @@ class SleepingCat : Level() {
         rolled = 0f
         stroked = 0f
         scene.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
-        Achievements.earn(this, Achievement.PURR)
+        earn(Achievement.PURR)
         TheShop.count(this)
     }
 

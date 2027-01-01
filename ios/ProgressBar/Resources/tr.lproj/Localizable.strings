@@ -1,6 +1,8 @@
 /* Written by ios/scripts/strings.py: do not edit */
 "achievements" = "Başarılar ›";
 "back" = "Geri";
+"challenges" = "Meydan okumalar";
+"challenges_open" = "Meydan okumalar ›";
 "code" = "Bir kod mu?";
 "code_crownicles" = "Ah evet, harika oyun!";
 "code_good" = "Bir jeton daha!";
@@ -15,6 +17,18 @@
 "game_center_silent" = "Game Center’a bağlanılamadı";
 "game_center_yes" = "Evet";
 "go_to_level" = "Bölüm %1$d ›";
+"hard_falls" = "Düşüş";
+"hard_falls_count" = "Düşüş: %1$d";
+"hard_new_record" = "Yeni rekor!";
+"hard_none" = "Yara almadan";
+"hard_practice" = "Alıştırma";
+"hard_record" = "En az düşüş: %1$d · %2$@";
+"hard_restart_sure" = "İlk bölümden yeniden başlansın mı? Bu tırmanış unutulacak.";
+"hard_rules" = "Aynı bölümler, daha beteri. Tek hatada bölüm baştan başlar. En az düşen kazanır.";
+"hard_share" = "Paylaş";
+"hard_short" = "Tüm bölümler, daha beteri";
+"hard_skip" = "Bu bölümü geçmek ister misin?\nSayılacak düşüş: %1$d.";
+"hardcore" = "HARDCORE";
 "help" = "Bir ipucu";
 "hint_100_1" = "Zaten hepsini biliyorsun.";
 "hint_100_2" = "O zamanki hareketi tekrarla.";
@@ -332,6 +346,7 @@
 "slider" = "Bir kaydırıcı";
 "sound" = "Ses";
 "speedrun" = "Speedrun";
+"speedrun_short" = "Tüm bölümler, zamana karşı";
 "stuck" = "Hey, takıldın mı?";
 "swipe" = "Yuvasında bir top";
 "the_end" = "Bravo, bütün çubuklar doldu!\nOynadığın için teşekkürler. Yeni bölümler gelecek.";

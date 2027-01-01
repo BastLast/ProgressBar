@@ -9,7 +9,7 @@ final class HandsOff: Level {
     private var wasTouched = false
 
     override func tick(_ dt: Double) {
-        if filled + dt * 12.5 >= 99.99 && !wasTouched { game.achievements.earn(.coolHead) }
+        if filled + dt * 12.5 >= 99.99 && !wasTouched { earn(.coolHead) }
         filled += dt * 12.5
     }
 

@@ -1,6 +1,8 @@
 /* Written by ios/scripts/strings.py: do not edit */
 "achievements" = "成就 ›";
 "back" = "返回";
+"challenges" = "挑战";
+"challenges_open" = "挑战 ›";
 "code" = "有代码吗？";
 "code_crownicles" = "哦对，那游戏超棒！";
 "code_good" = "多了一枚代币！";
@@ -15,6 +17,18 @@
 "game_center_silent" = "无法连接到 Game Center";
 "game_center_yes" = "好";
 "go_to_level" = "第%1$d关 ›";
+"hard_falls" = "跌倒";
+"hard_falls_count" = "跌倒：%1$d";
+"hard_new_record" = "新纪录！";
+"hard_none" = "毫发无伤";
+"hard_practice" = "练习";
+"hard_record" = "最少跌倒：%1$d · %2$@";
+"hard_restart_sure" = "从第一关重新开始？这次攀登将被清除。";
+"hard_rules" = "同样的关卡，更狠。一次失误，本关重来。跌倒最少者胜。";
+"hard_share" = "分享";
+"hard_short" = "所有关卡，更狠";
+"hard_skip" = "跳过这一关？\n计入跌倒次数：%1$d";
+"hardcore" = "HARDCORE";
 "help" = "提示";
 "hint_100_1" = "你早就全会了。";
 "hint_100_2" = "重复当初的那个动作。";
@@ -332,6 +346,7 @@
 "slider" = "滑块";
 "sound" = "声音";
 "speedrun" = "Speedrun";
+"speedrun_short" = "所有关卡，计时挑战";
 "stuck" = "嘿，卡住了吗？";
 "swipe" = "滑槽里的小球";
 "the_end" = "太棒了，所有进度条都满了！\n感谢游玩，还会有更多关卡。";

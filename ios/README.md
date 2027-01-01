@@ -35,15 +35,23 @@ L'iPhone reste en paysage. Un iPad, depuis iPadOS 26, ne tient plus compte de `U
 
 `Motion.up` suit l'écran tel qu'il est tourné. `Motion.held` garde les axes de l'ouverture du niveau : à prendre pour un niveau où l'on retourne ou redresse l'appareil, car la fenêtre peut tourner avec lui.
 
+## Le mode HARDCORE
+
+Les mêmes niveaux, en pire, pour le moins de chutes. Tout ce qui se règle à la main est dans `Hard/Hardcore.swift` (règles, couleurs, classement) ; sur Android, dans `Hardcore.kt` et `embers.xml`. `Hard` garde l’ascension, à part de la partie.
+
+Un niveau a sa version dure dans son propre fichier : `hard(base, dur)` pour un nombre, `if isHard` pour une règle, `fall()` pour une faute, `fuse` pour la longueur de la mèche. Au-delà d’une quarantaine de lignes, une extension dans `Levels/Hard`. Les jouer : `ProgressBarTests/Hard`. Voir que le jeu de base n’a pas bougé : `python3 scripts/hard-check.py`.
+
+Les versions de test ouvrent le mode tout de suite, et tous les niveaux à l’entraînement.
+
 ## Game Center
 
 Les succès sont ceux d'Android (`store/succes`), avec les mêmes règles, dans `Achievements.swift`. Le jeu les compte seul, sur l'appareil. Game Center est éteint au départ, et proposé une seule fois : aux places 2 à 5 une fois un niveau gagné, ou dans le menu pour qui est plus loin. Rien d'Apple ne démarre avant que le joueur dise oui, touche la carte du menu ou l'interrupteur des Réglages. Tout ce qui est dû part alors, même ancien.
 
 À créer dans App Store Connect, une fois Game Center activé pour l'identifiant du jeu :
 
-- 19 succès, d'identifiant `com.bastlast.progressbar.` suivi du nom de l'icône Android, tirets remplacés par `_` : `com.bastlast.progressbar.first_drop`, `…a_handful`, etc. La liste exacte est l'énumération `Achievement`.
-- Les noms, descriptions et points d'Android, sauf `full_to_the_brim` : 100 points au lieu de 150, le maximum d'Apple. Total : 470 sur 1 000.
-- Cachés : `cool_head`, `steady_hand`, `purr`, `in_good_company`.
+- 38 succès (19 du jeu, 11 de l’atelier, 8 du mode HARDCORE), d'identifiant `com.bastlast.progressbar.` suivi du nom de l'icône Android, tirets remplacés par `_` : `com.bastlast.progressbar.first_drop`, `…a_handful`, etc. La liste exacte est l'énumération `Achievement`.
+- Les noms, descriptions et points d'Android, sauf `full_to_the_brim` : 100 points au lieu de 150, le maximum d'Apple. Total : 945 sur 1 000.
+- Cachés : `own_trap`, `close_call`, `cool_head`, `steady_hand`, `purr`, `in_good_company`.
 - Une image de 1024 × 1024 par succès ; celles d'Android en font 512, à redessiner avec le même script.
 
 ## Textes

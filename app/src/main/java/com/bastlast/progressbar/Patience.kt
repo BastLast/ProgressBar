@@ -5,8 +5,8 @@ import android.os.SystemClock
 import androidx.core.content.edit
 
 /** How long a player has searched for the way of a level, all the times it was opened put together. */
-class Patience(context: Context, id: Int) {
-    private val kept = context.getSharedPreferences("patience", Context.MODE_PRIVATE)
+class Patience(context: Context, id: Int, isHard: Boolean = false) {
+    private val kept = context.getSharedPreferences(if (isHard) "${Hard.FILE}_patience" else "patience", Context.MODE_PRIVATE)
     private val key = id.toString()
     var seconds = kept.getInt(key, 0)
         private set

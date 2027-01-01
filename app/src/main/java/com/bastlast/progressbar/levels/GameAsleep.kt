@@ -26,6 +26,8 @@ import kotlin.math.sin
  * off but keeps an eye on the player. Turning the lamp off is not enough: the screen is still lit.
  */
 class GameAsleep : Level() {
+    override val whenLeft = WhenLeft.WAITS
+
     private val scene: Scene by lazy { Scene(this, R.string.scene29, step = ::step, draw = { paint() }, touch = ::touch) }
     private var leftAt = 0L
 

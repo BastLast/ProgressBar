@@ -9,7 +9,6 @@ import androidx.core.graphics.withTranslation
 import androidx.core.view.isInvisible
 import androidx.core.view.updateLayoutParams
 import com.bastlast.progressbar.Achievement
-import com.bastlast.progressbar.Achievements
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.Sound
 import kotlin.math.abs
@@ -81,7 +80,7 @@ class SliceBar : Level() {
             whole = place
             solved = place - FILLED < CLOSE_ENOUGH
             if (solved && cuts == 1) {
-                Achievements.earn(this, Achievement.STEADY_HAND)
+                earn(Achievement.STEADY_HAND)
             }
         } else {
             // Cut in what is full: it falls, and grows again

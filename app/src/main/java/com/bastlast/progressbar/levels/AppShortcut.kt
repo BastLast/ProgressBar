@@ -26,6 +26,8 @@ import kotlin.math.sin
  * drawn here only leaves like an app that is closed.
  */
 class AppShortcut : Level() {
+    override val whenLeft = WhenLeft.BURNS
+
     private val scene: Scene by lazy { Scene(this, R.string.scene83, step = ::step, draw = { paint() }, touch = ::touch) }
     private val icon by lazy {
         createBitmap(ICON_PIXELS, ICON_PIXELS).also {

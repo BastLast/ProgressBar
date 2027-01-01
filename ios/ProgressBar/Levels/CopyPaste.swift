@@ -4,6 +4,7 @@ import UIKit
 /// The piece of bar lies on the glass of a photocopier, and the frame is the sheet that comes out of it: copy the one
 /// and paste it in the other, with the menu of the phone, until it is long enough. Each copy flies up to the bar.
 final class CopyPaste: Level {
+    override var whenLeft: WhenLeft { .burns }
     private static let piece = "██████████", pieces = 2, lid: CGFloat = 26, lasts = 0.45
     private let frameToFill = UITextField()
     private let stage = UIView(), machine = UIView(), lid = Shape(), pad = Shape(), light = UIView(), start = UIView(), copy = UIView()

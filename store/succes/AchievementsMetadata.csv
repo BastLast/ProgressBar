@@ -24,7 +24,15 @@ One after another,Share a chain.,False,,Revealed,20,23
 You have mail,Receive a level thanks to a code.,False,,Revealed,10,24
 Special delivery,Receive a chain thanks to a code.,False,,Revealed,15,25
 Good audience,Win ten levels you received.,True,10,Revealed,40,26
-Cool Head,The button was tempting.,False,,Hidden,15,27
-Steady Hand,One move was enough.,False,,Hidden,20,28
-Purr,It was no use at all. It was kind.,False,,Hidden,10,29
-In Good Company,It came in handy after all.,False,,Hidden,10,30
+Ouch,Fall for the first time in a HARDCORE climb.,False,,Revealed,5,27
+Warming up,Get past the first 25 levels of a HARDCORE climb.,False,,Revealed,20,28
+White hot,Get past the first 75 levels of a HARDCORE climb.,False,,Revealed,40,29
+Unbreakable,Reach the end of a HARDCORE climb.,False,,Revealed,80,30
+Not a scratch,Win ten levels in a row without a fall in a HARDCORE climb.,False,,Revealed,25,31
+Tenth round,In a HARDCORE climb win a level that made you fall nine times or more.,False,,Revealed,15,32
+Masterstroke,Finish a HARDCORE climb with fewer than 50 falls.,False,,Revealed,50,33
+Close call,There was hardly a spark left.,False,,Hidden,15,34
+Cool Head,The button was tempting.,False,,Hidden,15,35
+Steady Hand,One move was enough.,False,,Hidden,20,36
+Purr,It was no use at all. It was kind.,False,,Hidden,10,37
+In Good Company,It came in handy after all.,False,,Hidden,10,38
