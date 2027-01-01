@@ -1,115 +1,40 @@
 {
  "id": 25,
- "verdict": "close",
- "lost": "The bar moves by eighths of a turn, not along with the hand.",
+ "verdict": "same",
+ "lost": "",
  "recipe": {
   "format": 1,
   "colour": 42,
-  "clue": "turn phone here",
+  "clue": "turn phone flat",
   "things": [
-   {
-    "id": 1,
-    "kind": "bar"
-   },
-   {
-    "id": 99,
-    "kind": "number",
-    "value": 42,
-    "tint": "ink",
-    "y": 220,
-    "w": 160,
-    "h": 100
-   },
-   {
-    "id": 2,
-    "kind": "box",
-    "w": 70,
-    "h": 10,
-    "y": 700
-   },
-   {
-    "id": 3,
-    "kind": "disc",
-    "w": 22,
-    "h": 22,
-    "y": 700,
-    "tint": "ink"
-   }
+   {"id":1,"kind":"bar","y":428,"w":654},
+   {"id":99,"kind":"number","value":42,"y":214},
+   {"id":2,"kind":"sign","words":"arrowshape.right","y":714},
+   {"id":3,"kind":"number","value":0,"words":"turn","x":80,"y":940,"w":50,"h":30,"isHidden":true},
+   {"id":4,"kind":"number","value":0,"words":"bar","x":140,"y":940,"w":50,"h":30,"isHidden":true},
+   {"id":5,"kind":"number","value":-7,"words":"bar less","x":200,"y":940,"w":50,"h":30,"isHidden":true}
   ],
   "rules": [
-   {
-    "when": {
-     "kind": "turnRight"
-    },
-    "then": [
-     {
-      "kind": "add",
-      "thing": 1,
-      "amount": 13
-     }
-    ]
-   },
-   {
-    "when": {
-     "kind": "turnLeft"
-    },
-    "then": [
-     {
-      "kind": "take",
-      "thing": 1,
-      "amount": 13
-     }
-    ]
-   },
-   {
-    "when": {
-     "kind": "after",
-     "amount": 0
-    },
-    "then": [
-     {
-      "kind": "turn",
-      "thing": 2,
-      "amount": 90
-     }
-    ],
-    "goesOn": true
-   },
-   {
-    "when": {
-     "kind": "atLeast",
-     "thing": 1,
-     "amount": 100
-    },
-    "then": [
-     {
-      "kind": "win"
-     }
-    ]
-   }
+   {"when":{"kind":"atMost","thing":3,"amount":0},"goesOn":true,"then":[{"kind":"set","thing":3,"amount":0}]},
+   {"when":{"kind":"after","amount":0},"goesOn":true,"then":[{"kind":"readTurn","thing":3},{"kind":"turn","thing":2,"amount":90}]},
+   {"when":{"kind":"more","thing":3,"other":4},"goesOn":true,"then":[{"kind":"add","thing":4,"amount":360},{"kind":"add","thing":5,"amount":360},{"kind":"add","thing":1,"amount":100}]},
+   {"when":{"kind":"more","thing":5,"other":3},"goesOn":true,"then":[{"kind":"take","thing":4,"amount":360},{"kind":"take","thing":5,"amount":360},{"kind":"take","thing":1,"amount":100}]},
+   {"when":{"kind":"atLeast","thing":1,"amount":100},"then":[{"kind":"win"}]}
   ]
  },
  "play": [
-  {
-   "times": 8,
-   "then": [
-    {
-     "event": "turnRight"
-    }
-   ]
-  }
+  {"turned":90},
+  {"turned":90},
+  {"turned":90},
+  {"turned":90},
+  {"wait":1}
  ],
  "wrong": [
-  {
-   "times": 12,
-   "then": [
-    {
-     "event": "turnRight"
-    },
-    {
-     "event": "turnLeft"
-    }
-   ]
-  }
+  {"turned":-400},
+  {"turned":300},
+  {"wait":1},
+  {"turned":-200},
+  {"turned":200},
+  {"wait":1}
  ]
 }

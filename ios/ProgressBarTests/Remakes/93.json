@@ -1,4 +1,4 @@
-{"id": 93, "verdict": "close", "lost": "No line under the finger, always the same pattern, and the trace depends on the slope itself rather than on a change of it.",
+{"id": 93, "verdict": "close", "lost": "No line under the finger, always the same pattern, and tipped forward or backward the phone only shows the trace once upright.",
  "recipe": {"format": 1, "colour": 97, "clue": "finger before here … bright",
   "things": [
    {"id": 1, "kind": "number", "x": 170, "y": 214, "w": 160, "h": 100, "value": 97, "tint": "ink"},
@@ -29,13 +29,18 @@
    {"id": 26, "kind": "disc", "x": 480, "y": 712, "w": 24, "h": 24, "tint": "ink"},
    {"id": 27, "kind": "disc", "x": 628, "y": 712, "w": 24, "h": 24, "tint": "ink"},
    {"id": 28, "kind": "number", "x": 40, "y": 950, "w": 40, "h": 30, "isHidden": true, "value": 0},
-   {"id": 29, "kind": "number", "x": 40, "y": 950, "w": 40, "h": 30, "isHidden": true, "value": 0}],
+   {"id": 29, "kind": "number", "x": 40, "y": 950, "w": 40, "h": 30, "isHidden": true, "value": 0},
+   {"id": 30, "kind": "number", "x": 40, "y": 950, "w": 40, "h": 30, "value": 0, "words": "tilt now", "isHidden": true},
+   {"id": 31, "kind": "number", "x": 40, "y": 950, "w": 40, "h": 30, "value": -99, "words": "tilt left", "isHidden": true},
+   {"id": 32, "kind": "number", "x": 40, "y": 950, "w": 40, "h": 30, "value": 99, "words": "tilt right", "isHidden": true}],
   "rules": [
-   {"when": {"kind": "tiltLeft"}, "then": [{"kind": "show", "thing": 4}, {"kind": "show", "thing": 5}, {"kind": "show", "thing": 6}, {"kind": "show", "thing": 7}, {"kind": "show", "thing": 8}, {"kind": "show", "thing": 9}, {"kind": "show", "thing": 10}, {"kind": "show", "thing": 11}]},
-   {"when": {"kind": "tiltRight"}, "then": [{"kind": "show", "thing": 4}, {"kind": "show", "thing": 5}, {"kind": "show", "thing": 6}, {"kind": "show", "thing": 7}, {"kind": "show", "thing": 8}, {"kind": "show", "thing": 9}, {"kind": "show", "thing": 10}, {"kind": "show", "thing": 11}]},
+   {"when": {"kind": "after", "amount": 0}, "goesOn": true, "then": [{"kind": "readTilt", "thing": 30}]},
+   {"when": {"kind": "start"}, "wait": 0.4, "then": [{"kind": "copy", "thing": 31, "other": 30}, {"kind": "take", "thing": 31, "amount": 8}, {"kind": "copy", "thing": 32, "other": 30}, {"kind": "add", "thing": 32, "amount": 8}]},
+   {"when": {"kind": "more", "thing": 30, "other": 32}, "then": [{"kind": "show", "thing": 4}, {"kind": "show", "thing": 5}, {"kind": "show", "thing": 6}, {"kind": "show", "thing": 7}, {"kind": "show", "thing": 8}, {"kind": "show", "thing": 9}, {"kind": "show", "thing": 10}, {"kind": "show", "thing": 11}]},
+   {"when": {"kind": "more", "thing": 31, "other": 30}, "then": [{"kind": "show", "thing": 4}, {"kind": "show", "thing": 5}, {"kind": "show", "thing": 6}, {"kind": "show", "thing": 7}, {"kind": "show", "thing": 8}, {"kind": "show", "thing": 9}, {"kind": "show", "thing": 10}, {"kind": "show", "thing": 11}]},
    {"when": {"kind": "upright"}, "then": [{"kind": "show", "thing": 4}, {"kind": "show", "thing": 5}, {"kind": "show", "thing": 6}, {"kind": "show", "thing": 7}, {"kind": "show", "thing": 8}, {"kind": "show", "thing": 9}, {"kind": "show", "thing": 10}, {"kind": "show", "thing": 11}]},
    {"when": {"kind": "visible", "thing": 4}, "then": [{"kind": "show", "thing": 12}, {"kind": "show", "thing": 13}, {"kind": "show", "thing": 14}, {"kind": "show", "thing": 15}, {"kind": "show", "thing": 16}, {"kind": "show", "thing": 17}, {"kind": "show", "thing": 18}]},
-   {"when": {"kind": "after", "amount": 0}, "ifs": [{"when": {"kind": "tiltLeft"}, "isNot": true}, {"when": {"kind": "tiltRight"}, "isNot": true}, {"when": {"kind": "upright"}, "isNot": true}], "then": [{"kind": "hide", "thing": 4}, {"kind": "hide", "thing": 5}, {"kind": "hide", "thing": 6}, {"kind": "hide", "thing": 7}, {"kind": "hide", "thing": 8}, {"kind": "hide", "thing": 9}, {"kind": "hide", "thing": 10}, {"kind": "hide", "thing": 11}]},
+   {"when": {"kind": "after", "amount": 0}, "ifs": [{"when": {"kind": "more", "thing": 30, "other": 32}, "isNot": true}, {"when": {"kind": "more", "thing": 31, "other": 30}, "isNot": true}, {"when": {"kind": "upright"}, "isNot": true}], "then": [{"kind": "hide", "thing": 4}, {"kind": "hide", "thing": 5}, {"kind": "hide", "thing": 6}, {"kind": "hide", "thing": 7}, {"kind": "hide", "thing": 8}, {"kind": "hide", "thing": 9}, {"kind": "hide", "thing": 10}, {"kind": "hide", "thing": 11}]},
    {"when": {"kind": "after", "amount": 0}, "ifs": [{"when": {"kind": "visible", "thing": 4}, "isNot": true}], "then": [{"kind": "hide", "thing": 12}, {"kind": "hide", "thing": 13}, {"kind": "hide", "thing": 14}, {"kind": "hide", "thing": 15}, {"kind": "hide", "thing": 16}, {"kind": "hide", "thing": 17}, {"kind": "hide", "thing": 18}]},
    {"when": {"kind": "over", "thing": 19}, "then": [{"kind": "paint", "thing": 19, "tint": "fill"}, {"kind": "buzz"}]},
    {"when": {"kind": "over", "thing": 19}, "ifs": [{"when": {"kind": "atLeast", "thing": 28, "amount": 0}}, {"when": {"kind": "atMost", "thing": 28, "amount": 0}}], "then": [{"kind": "set", "thing": 28, "amount": 1}]},
@@ -75,5 +80,16 @@
    {"when": {"kind": "after", "amount": 0}, "ifs": [{"when": {"kind": "over", "thing": 2}, "isNot": true}, {"when": {"kind": "atMost", "thing": 28, "amount": 5}}, {"when": {"kind": "atMost", "thing": 29, "amount": 5}}], "then": [{"kind": "set", "thing": 28, "amount": 0}, {"kind": "set", "thing": 29, "amount": 0}, {"kind": "paint", "thing": 19, "tint": "ink"}, {"kind": "paint", "thing": 20, "tint": "ink"}, {"kind": "paint", "thing": 21, "tint": "ink"}, {"kind": "paint", "thing": 22, "tint": "ink"}, {"kind": "paint", "thing": 23, "tint": "ink"}, {"kind": "paint", "thing": 24, "tint": "ink"}]},
    {"when": {"kind": "after", "amount": 0}, "ifs": [{"when": {"kind": "over", "thing": 2}, "isNot": true}, {"when": {"kind": "atMost", "thing": 28, "amount": 5}}, {"when": {"kind": "atMost", "thing": 29, "amount": 5}}], "then": [{"kind": "paint", "thing": 25, "tint": "ink"}, {"kind": "paint", "thing": 26, "tint": "ink"}, {"kind": "paint", "thing": 27, "tint": "ink"}]},
    {"when": {"kind": "atLeast", "thing": 3, "amount": 100}, "wait": 0.35, "then": [{"kind": "win"}]}]},
- "play": [{"up": [0.4, 0.45, 0.8], "wait": 0.5}, {"slide": [[332, 188], [480, 188], [628, 188], [628, 450], [628, 712]], "wait": 0.5}, {"slide": [[480, 712], [332, 712], [480, 450], [628, 188], [480, 188], [332, 188]], "wait": 0.5}],
- "wrong": [{"slide": [[332, 188], [480, 188], [628, 188], [628, 450], [628, 712]], "wait": 0.5}, {"slide": [[332, 188], [480, 188], [628, 188], [628, 450], [628, 712]], "wait": 0.5}, {"slide": [[332, 188], [480, 188], [628, 188], [628, 450], [628, 712]], "wait": 0.5}, {"slide": [[332, 188], [480, 188], [628, 188], [480, 450], [332, 712]], "wait": 0.5}, {"slide": [[332, 188], [480, 188], [480, 450], [628, 188], [480, 450], [332, 712], [480, 712]], "wait": 0.5}, {"slide": [[628, 188], [480, 450], [332, 712], [480, 712]], "wait": 0.5}]}
+ "play": [
+   {"wait": 0.5},
+   {"up": [0.4, 0.45, 0.8], "wait": 0.5},
+   {"slide": [[332, 188], [480, 188], [628, 188], [628, 450], [628, 712]], "wait": 0.5},
+   {"slide": [[480, 712], [332, 712], [480, 450], [628, 188], [480, 188], [332, 188]], "wait": 0.5}],
+ "wrong": [
+   {"wait": 0.5},
+   {"slide": [[332, 188], [480, 188], [628, 188], [628, 450], [628, 712]], "wait": 0.5},
+   {"slide": [[332, 188], [480, 188], [628, 188], [628, 450], [628, 712]], "wait": 0.5},
+   {"slide": [[332, 188], [480, 188], [628, 188], [628, 450], [628, 712]], "wait": 0.5},
+   {"slide": [[332, 188], [480, 188], [628, 188], [480, 450], [332, 712]], "wait": 0.5},
+   {"slide": [[332, 188], [480, 188], [480, 450], [628, 188], [480, 450], [332, 712], [480, 712]], "wait": 0.5},
+   {"slide": [[628, 188], [480, 450], [332, 712], [480, 712]], "wait": 0.5}]}

@@ -245,7 +245,7 @@ final class Machine {
             case .right: shift(step.thing, amount, 0)
             case .up: shift(step.thing, 0, -amount)
             case .down: shift(step.thing, 0, amount)
-            case .goTo: if let to = step.other.flatMap({ states[$0] }) { change(step.thing) { $0.x = to.x; $0.y = to.y } }
+            case .goTo: if let to = step.other.flatMap({ states[$0] }) { change(step.thing) { $0.x = to.x; $0.y = to.y; $0.vx = 0; $0.vy = 0 } }
             case .stick: stick(step.thing, step.other)
             case .toward: head(step.thing, step.other, amount)
             case .drift: shift(step.thing, pulled.dx * Double(step.amount) / 100, pulled.dy * Double(step.amount) / 100)
@@ -294,6 +294,9 @@ final class Machine {
                 $0.vx *= drag
                 $0.vy *= drag
                 if box.minX <= 0 && $0.vx < 0 || box.maxX >= canvas.width && $0.vx > 0 { $0.vx *= -0.45 }
+                // Never into the edge, where it would lie half hidden
+                if $0.w < canvas.width { $0.x = $0.x.clamped($0.w / 2 / canvas.width * 1000, 1000 - $0.w / 2 / canvas.width * 1000) }
+                if $0.h < canvas.height { $0.y = $0.y.clamped($0.h / 2 / canvas.height * 1000, 1000 - $0.h / 2 / canvas.height * 1000) }
                 if box.minY <= 0 && $0.vy < 0 || box.maxY >= canvas.height && $0.vy > 0 { $0.vy *= -0.45 }
                 if abs($0.vx) + abs($0.vy) < 1 { $0.vx = 0; $0.vy = 0 }
             }

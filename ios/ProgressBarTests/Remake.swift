@@ -55,6 +55,7 @@ struct Remake: Decodable {
         for size in [CGSize(width: 760, height: 428), CGSize(width: 867, height: 400), CGSize(width: 760, height: 570)] {
             let hand = Hand(recipe, size)
             hand.play(play)
+            if !hand.covered.isEmpty { found.append("\(id): covered when pressed: \(hand.covered.sorted())") }
             if !hand.machine.isWon { found.append("\(id): not won on \(Int(size.width))x\(Int(size.height)), values \(hand.values)") }
             if idle != true {
                 let idler = Hand(recipe, size)
@@ -91,7 +92,16 @@ final class Hand {
         }
     }
 
+    /// The things a finger could not reach by their middle when it was asked to: something lay on them.
+    private(set) var covered: Set<Int> = []
+
     private func down(_ id: Int) {
+        let middle = CGPoint(x: machine.frame(id).midX, y: machine.frame(id).midY)
+        let top = recipe.things.last { thing in
+            let box = machine.frame(thing.id)
+            return machine.states[thing.id]?.isHidden == false && box.insetBy(dx: min(0, (box.width - 44) / 2), dy: min(0, (box.height - 44) / 2)).contains(middle)
+        }
+        if let top, top.id != id { covered.insert(id) }
         // What cannot be seen cannot be touched
         guard machine.states[id]?.isHidden == false else { return }
         touch()

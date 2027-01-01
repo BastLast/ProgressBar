@@ -1,656 +1,78 @@
 {
  "id": 102,
  "verdict": "close",
- "lost": "The water does not move with the gaps, which is the whole picture; the boards follow by jerks and only their lath can be taken.",
+ "lost": "The water has a flat front: it makes no waves from gap to gap, which is the whole picture; the fence is taken by its two laths only.",
  "recipe": {
   "format": 1,
   "colour": 46,
-  "clue": "slow",
+  "clue": "drag slow",
   "things": [
-   {
-    "id": 1,
-    "kind": "bar",
-    "h": 50,
-    "y": 463
-   },
-   {
-    "id": 99,
-    "kind": "number",
-    "value": 46,
-    "tint": "ink",
-    "y": 220,
-    "w": 160,
-    "h": 100
-   },
-   {
-    "id": 10,
-    "kind": "box",
-    "w": 44,
-    "h": 230,
-    "x": 0,
-    "y": 620,
-    "tint": "mid"
-   },
-   {
-    "id": 11,
-    "kind": "box",
-    "w": 44,
-    "h": 230,
-    "x": 0,
-    "y": 620,
-    "tint": "mid"
-   },
-   {
-    "id": 12,
-    "kind": "box",
-    "w": 44,
-    "h": 230,
-    "x": 0,
-    "y": 620,
-    "tint": "mid"
-   },
-   {
-    "id": 13,
-    "kind": "box",
-    "w": 44,
-    "h": 230,
-    "x": 0,
-    "y": 620,
-    "tint": "mid"
-   },
-   {
-    "id": 14,
-    "kind": "box",
-    "w": 44,
-    "h": 230,
-    "x": 0,
-    "y": 620,
-    "tint": "mid"
-   },
-   {
-    "id": 15,
-    "kind": "box",
-    "w": 44,
-    "h": 230,
-    "x": 0,
-    "y": 620,
-    "tint": "mid"
-   },
-   {
-    "id": 16,
-    "kind": "box",
-    "w": 44,
-    "h": 230,
-    "x": 47,
-    "y": 620,
-    "tint": "mid"
-   },
-   {
-    "id": 17,
-    "kind": "box",
-    "w": 44,
-    "h": 230,
-    "x": 121,
-    "y": 620,
-    "tint": "mid"
-   },
-   {
-    "id": 18,
-    "kind": "box",
-    "w": 44,
-    "h": 230,
-    "x": 195,
-    "y": 620,
-    "tint": "mid"
-   },
-   {
-    "id": 19,
-    "kind": "box",
-    "w": 44,
-    "h": 230,
-    "x": 268,
-    "y": 620,
-    "tint": "mid"
-   },
-   {
-    "id": 20,
-    "kind": "box",
-    "w": 44,
-    "h": 230,
-    "x": 342,
-    "y": 620,
-    "tint": "mid"
-   },
-   {
-    "id": 21,
-    "kind": "box",
-    "w": 44,
-    "h": 230,
-    "x": 416,
-    "y": 620,
-    "tint": "mid"
-   },
-   {
-    "id": 22,
-    "kind": "box",
-    "w": 44,
-    "h": 230,
-    "x": 489,
-    "y": 620,
-    "tint": "mid"
-   },
-   {
-    "id": 23,
-    "kind": "box",
-    "w": 44,
-    "h": 230,
-    "x": 563,
-    "y": 620,
-    "tint": "mid"
-   },
-   {
-    "id": 24,
-    "kind": "box",
-    "w": 44,
-    "h": 230,
-    "x": 637,
-    "y": 620,
-    "tint": "mid"
-   },
-   {
-    "id": 25,
-    "kind": "box",
-    "w": 44,
-    "h": 230,
-    "x": 711,
-    "y": 620,
-    "tint": "mid"
-   },
-   {
-    "id": 26,
-    "kind": "box",
-    "w": 44,
-    "h": 230,
-    "x": 784,
-    "y": 620,
-    "tint": "mid"
-   },
-   {
-    "id": 27,
-    "kind": "box",
-    "w": 44,
-    "h": 230,
-    "x": 858,
-    "y": 620,
-    "tint": "mid"
-   },
-   {
-    "id": 2,
-    "kind": "box",
-    "w": 1000,
-    "h": 46,
-    "y": 620,
-    "tint": "ink",
-    "loose": "across"
-   },
-   {
-    "id": 3,
-    "kind": "bar",
-    "w": 268,
-    "isHidden": true
-   },
-   {
-    "id": 4,
-    "kind": "bar",
-    "w": 250,
-    "turn": 180,
-    "isHidden": true
-   },
-   {
-    "id": 5,
-    "kind": "number",
-    "value": 0,
-    "w": 60,
-    "h": 30,
-    "x": 940,
-    "y": 100,
-    "isHidden": true
-   }
+   {"id":1,"kind":"bar","y":463,"w":654,"h":50},
+   {"id":99,"kind":"number","value":46,"y":214},
+   {"id":10,"kind":"box","x":0,"y":620,"w":36,"h":230,"tint":"mid"},
+   {"id":11,"kind":"box","x":59,"y":620,"w":36,"h":230,"tint":"mid"},
+   {"id":12,"kind":"box","x":117,"y":620,"w":36,"h":230,"tint":"mid"},
+   {"id":13,"kind":"box","x":176,"y":620,"w":36,"h":230,"tint":"mid"},
+   {"id":14,"kind":"box","x":234,"y":620,"w":36,"h":230,"tint":"mid"},
+   {"id":15,"kind":"box","x":293,"y":620,"w":36,"h":230,"tint":"mid"},
+   {"id":16,"kind":"box","x":351,"y":620,"w":36,"h":230,"tint":"mid"},
+   {"id":17,"kind":"box","x":410,"y":620,"w":36,"h":230,"tint":"mid"},
+   {"id":18,"kind":"box","x":468,"y":620,"w":36,"h":230,"tint":"mid"},
+   {"id":19,"kind":"box","x":527,"y":620,"w":36,"h":230,"tint":"mid"},
+   {"id":20,"kind":"box","x":585,"y":620,"w":36,"h":230,"tint":"mid"},
+   {"id":21,"kind":"box","x":644,"y":620,"w":36,"h":230,"tint":"mid"},
+   {"id":22,"kind":"box","x":702,"y":620,"w":36,"h":230,"tint":"mid"},
+   {"id":23,"kind":"box","x":761,"y":620,"w":36,"h":230,"tint":"mid"},
+   {"id":24,"kind":"box","x":819,"y":620,"w":36,"h":230,"tint":"mid"},
+   {"id":25,"kind":"box","x":878,"y":620,"w":36,"h":230,"tint":"mid"},
+   {"id":26,"kind":"box","x":936,"y":620,"w":36,"h":230,"tint":"mid"},
+   {"id":27,"kind":"box","x":995,"y":620,"w":36,"h":230,"tint":"mid"},
+   {"id":28,"kind":"box","x":53,"y":620,"w":36,"h":230,"tint":"mid"},
+   {"id":29,"kind":"box","x":112,"y":620,"w":36,"h":230,"tint":"mid"},
+   {"id":30,"kind":"box","x":170,"y":620,"w":36,"h":230,"tint":"mid"},
+   {"id":31,"kind":"box","x":229,"y":620,"w":36,"h":230,"tint":"mid"},
+   {"id":32,"kind":"box","x":287,"y":620,"w":36,"h":230,"tint":"mid"},
+   {"id":33,"kind":"box","x":346,"y":620,"w":36,"h":230,"tint":"mid"},
+   {"id":34,"kind":"box","x":404,"y":620,"w":36,"h":230,"tint":"mid"},
+   {"id":35,"kind":"box","x":463,"y":620,"w":36,"h":230,"tint":"mid"},
+   {"id":36,"kind":"box","x":521,"y":620,"w":36,"h":230,"tint":"mid"},
+   {"id":2,"kind":"box","w":1000,"h":46,"y":555,"tint":"ink","loose":"across"},
+   {"id":8,"kind":"box","w":1000,"h":46,"y":760,"tint":"ink","loose":"across"},
+   {"id":6,"kind":"disc","x":1000,"y":555,"w":8,"h":8,"isHidden":true},
+   {"id":7,"kind":"disc","x":0,"y":555,"w":8,"h":8,"isHidden":true},
+   {"id":3,"kind":"bar","w":268,"isHidden":true},
+   {"id":4,"kind":"bar","w":250,"turn":180,"isHidden":true},
+   {"id":5,"kind":"number","value":0,"words":"full","x":940,"y":940,"w":50,"h":30,"isHidden":true}
   ],
   "rules": [
-   {
-    "when": {
-     "kind": "start"
-    },
-    "then": [
-     {
-      "kind": "goTo",
-      "thing": 3,
-      "other": 2
-     },
-     {
-      "kind": "right",
-      "thing": 3,
-      "amount": 91
-     },
-     {
-      "kind": "goTo",
-      "thing": 4,
-      "other": 2
-     },
-     {
-      "kind": "right",
-      "thing": 4,
-      "amount": 380
-     }
-    ]
-   },
-   {
-    "when": {
-     "kind": "every",
-     "amount": 1
-    },
-    "then": [
-     {
-      "kind": "goTo",
-      "thing": 10,
-      "other": 2
-     },
-     {
-      "kind": "left",
-      "thing": 10,
-      "amount": 680
-     },
-     {
-      "kind": "goTo",
-      "thing": 11,
-      "other": 2
-     },
-     {
-      "kind": "left",
-      "thing": 11,
-      "amount": 624
-     },
-     {
-      "kind": "goTo",
-      "thing": 12,
-      "other": 2
-     },
-     {
-      "kind": "left",
-      "thing": 12,
-      "amount": 568
-     },
-     {
-      "kind": "goTo",
-      "thing": 13,
-      "other": 2
-     },
-     {
-      "kind": "left",
-      "thing": 13,
-      "amount": 512
-     }
-    ]
-   },
-   {
-    "when": {
-     "kind": "every",
-     "amount": 1
-    },
-    "then": [
-     {
-      "kind": "goTo",
-      "thing": 14,
-      "other": 2
-     },
-     {
-      "kind": "left",
-      "thing": 14,
-      "amount": 456
-     },
-     {
-      "kind": "goTo",
-      "thing": 15,
-      "other": 2
-     },
-     {
-      "kind": "left",
-      "thing": 15,
-      "amount": 400
-     },
-     {
-      "kind": "goTo",
-      "thing": 16,
-      "other": 2
-     },
-     {
-      "kind": "left",
-      "thing": 16,
-      "amount": 344
-     },
-     {
-      "kind": "goTo",
-      "thing": 17,
-      "other": 2
-     },
-     {
-      "kind": "left",
-      "thing": 17,
-      "amount": 288
-     }
-    ]
-   },
-   {
-    "when": {
-     "kind": "every",
-     "amount": 1
-    },
-    "then": [
-     {
-      "kind": "goTo",
-      "thing": 18,
-      "other": 2
-     },
-     {
-      "kind": "left",
-      "thing": 18,
-      "amount": 232
-     },
-     {
-      "kind": "goTo",
-      "thing": 19,
-      "other": 2
-     },
-     {
-      "kind": "left",
-      "thing": 19,
-      "amount": 176
-     },
-     {
-      "kind": "goTo",
-      "thing": 20,
-      "other": 2
-     },
-     {
-      "kind": "left",
-      "thing": 20,
-      "amount": 120
-     },
-     {
-      "kind": "goTo",
-      "thing": 21,
-      "other": 2
-     },
-     {
-      "kind": "left",
-      "thing": 21,
-      "amount": 64
-     }
-    ]
-   },
-   {
-    "when": {
-     "kind": "every",
-     "amount": 1
-    },
-    "then": [
-     {
-      "kind": "goTo",
-      "thing": 22,
-      "other": 2
-     },
-     {
-      "kind": "left",
-      "thing": 22,
-      "amount": 8
-     },
-     {
-      "kind": "goTo",
-      "thing": 23,
-      "other": 2
-     },
-     {
-      "kind": "right",
-      "thing": 23,
-      "amount": 48
-     },
-     {
-      "kind": "goTo",
-      "thing": 24,
-      "other": 2
-     },
-     {
-      "kind": "right",
-      "thing": 24,
-      "amount": 104
-     },
-     {
-      "kind": "goTo",
-      "thing": 25,
-      "other": 2
-     },
-     {
-      "kind": "right",
-      "thing": 25,
-      "amount": 160
-     }
-    ]
-   },
-   {
-    "when": {
-     "kind": "every",
-     "amount": 1
-    },
-    "then": [
-     {
-      "kind": "goTo",
-      "thing": 26,
-      "other": 2
-     },
-     {
-      "kind": "right",
-      "thing": 26,
-      "amount": 216
-     },
-     {
-      "kind": "goTo",
-      "thing": 27,
-      "other": 2
-     },
-     {
-      "kind": "right",
-      "thing": 27,
-      "amount": 272
-     }
-    ]
-   },
-   {
-    "when": {
-     "kind": "after",
-     "amount": 0
-    },
-    "then": [
-     {
-      "kind": "measure",
-      "thing": 3,
-      "other": 2
-     },
-     {
-      "kind": "measure",
-      "thing": 4,
-      "other": 2
-     },
-     {
-      "kind": "copy",
-      "thing": 1,
-      "other": 3
-     }
-    ],
-    "goesOn": true
-   },
-   {
-    "when": {
-     "kind": "after",
-     "amount": 0
-    },
-    "then": [
-     {
-      "kind": "copy",
-      "thing": 1,
-      "other": 4
-     }
-    ],
-    "ifs": [
-     {
-      "when": {
-       "kind": "atLeast",
-       "thing": 4,
-       "amount": 100
-      },
-      "isNot": true
-     }
-    ],
-    "goesOn": true
-   },
-   {
-    "when": {
-     "kind": "atLeast",
-     "thing": 1,
-     "amount": 100
-    },
-    "then": [
-     {
-      "kind": "add",
-      "thing": 5,
-      "amount": 100
-     }
-    ],
-    "goesOn": true
-   },
-   {
-    "when": {
-     "kind": "after",
-     "amount": 0
-    },
-    "then": [
-     {
-      "kind": "set",
-      "thing": 5,
-      "amount": 0
-     }
-    ],
-    "ifs": [
-     {
-      "when": {
-       "kind": "atLeast",
-       "thing": 1,
-       "amount": 100
-      },
-      "isNot": true
-     }
-    ],
-    "goesOn": true
-   },
-   {
-    "when": {
-     "kind": "atLeast",
-     "thing": 5,
-     "amount": 60
-    },
-    "then": [
-     {
-      "kind": "hide",
-      "thing": 2
-     },
-     {
-      "kind": "sound"
-     },
-     {
-      "kind": "buzz"
-     },
-     {
-      "kind": "hide",
-      "thing": 16
-     },
-     {
-      "kind": "hide",
-      "thing": 17
-     },
-     {
-      "kind": "hide",
-      "thing": 18
-     },
-     {
-      "kind": "hide",
-      "thing": 19
-     },
-     {
-      "kind": "hide",
-      "thing": 20
-     }
-    ]
-   },
-   {
-    "when": {
-     "kind": "atLeast",
-     "thing": 5,
-     "amount": 60
-    },
-    "then": [
-     {
-      "kind": "win"
-     }
-    ],
-    "wait": 0.4
-   }
+   {"when":{"kind":"start"},"then":[{"kind":"goTo","thing":3,"other":2},{"kind":"right","thing":3,"amount":91},{"kind":"goTo","thing":4,"other":2},{"kind":"right","thing":4,"amount":380}]},
+   {"when":{"kind":"held","thing":8},"goesOn":true,"then":[{"kind":"stick","thing":2,"other":8}]},
+   {"when":{"kind":"atLeast","thing":5,"amount":60},"goesOn":true,"then":[{"kind":"down","thing":2,"amount":900}]},
+   {"when":{"kind":"after","amount":0},"goesOn":true,"ifs":[{"when":{"kind":"held","thing":8},"isNot":true}],"then":[{"kind":"stick","thing":8,"other":2},{"kind":"goTo","thing":6,"other":2},{"kind":"goTo","thing":7,"other":2}]},
+   {"when":{"kind":"held","thing":8},"goesOn":true,"then":[{"kind":"goTo","thing":6,"other":2},{"kind":"goTo","thing":7,"other":2}]},
+   {"when":{"kind":"after","amount":0},"goesOn":true,"then":[{"kind":"stick","thing":10,"other":6},{"kind":"stick","thing":11,"other":6},{"kind":"stick","thing":12,"other":6},{"kind":"stick","thing":13,"other":6},{"kind":"stick","thing":14,"other":6},{"kind":"stick","thing":15,"other":6},{"kind":"stick","thing":16,"other":6},{"kind":"stick","thing":17,"other":6}]},
+   {"when":{"kind":"after","amount":0},"goesOn":true,"then":[{"kind":"stick","thing":18,"other":6},{"kind":"stick","thing":19,"other":6},{"kind":"stick","thing":20,"other":6},{"kind":"stick","thing":21,"other":6},{"kind":"stick","thing":22,"other":6},{"kind":"stick","thing":23,"other":6},{"kind":"stick","thing":24,"other":6},{"kind":"stick","thing":25,"other":6}]},
+   {"when":{"kind":"after","amount":0},"goesOn":true,"then":[{"kind":"stick","thing":26,"other":6},{"kind":"stick","thing":27,"other":6},{"kind":"stick","thing":28,"other":7},{"kind":"stick","thing":29,"other":7},{"kind":"stick","thing":30,"other":7},{"kind":"stick","thing":31,"other":7},{"kind":"stick","thing":32,"other":7},{"kind":"stick","thing":33,"other":7}]},
+   {"when":{"kind":"after","amount":0},"goesOn":true,"then":[{"kind":"stick","thing":34,"other":7},{"kind":"stick","thing":35,"other":7},{"kind":"stick","thing":36,"other":7}]},
+   {"when":{"kind":"after","amount":0},"goesOn":true,"then":[{"kind":"measure","thing":3,"other":2},{"kind":"measure","thing":4,"other":2},{"kind":"copy","thing":1,"other":3}]},
+   {"when":{"kind":"after","amount":0},"goesOn":true,"ifs":[{"when":{"kind":"atLeast","thing":4,"amount":100},"isNot":true}],"then":[{"kind":"copy","thing":1,"other":4}]},
+   {"when":{"kind":"atLeast","thing":1,"amount":100},"goesOn":true,"then":[{"kind":"add","thing":5,"amount":100}]},
+   {"when":{"kind":"after","amount":0},"goesOn":true,"ifs":[{"when":{"kind":"atLeast","thing":1,"amount":100},"isNot":true},{"when":{"kind":"atLeast","thing":5,"amount":60},"isNot":true}],"then":[{"kind":"set","thing":5,"amount":0}]},
+   {"when":{"kind":"atLeast","thing":5,"amount":60},"then":[{"kind":"sound","tune":"knock"},{"kind":"buzz"}]},
+   {"when":{"kind":"atLeast","thing":5,"amount":60},"wait":0.5,"then":[{"kind":"win"}]}
   ]
  },
  "play": [
-  {
-   "wait": 0.3
-  },
-  {
-   "drag": 2,
-   "to": [
-    815.7894736842105,
-    620
-   ]
-  },
-  {
-   "wait": 1.2
-  },
-  {
-   "drag": 2,
-   "to": [
-    776.8166089965398,
-    620
-   ]
-  },
-  {
-   "wait": 1.2
-  }
+  {"wait":0.3},
+  {"drag":2,"to":[815.79,555]},
+  {"wait":1.2},
+  {"drag":8,"to":[776.82,760]},
+  {"wait":1.2}
  ],
  "wrong": [
-  {
-   "drag": 2,
-   "to": [
-    1000,
-    620
-   ]
-  },
-  {
-   "wait": 2
-  },
-  {
-   "drag": 2,
-   "to": [
-    300,
-    620
-   ]
-  },
-  {
-   "wait": 2
-  }
+  {"drag":2,"to":[1000,620]},
+  {"wait":2},
+  {"drag":8,"to":[300,620]},
+  {"wait":2}
  ]
 }

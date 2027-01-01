@@ -1,194 +1,41 @@
 {
  "id": 32,
- "verdict": "close",
- "lost": "There is no clock, and the bar knows the seconds only once a first minute has struck.",
+ "verdict": "same",
+ "lost": "",
  "recipe": {
   "format": 1,
   "colour": 48,
-  "clue": "press after 5 9",
+  "clue": "press now ?",
   "things": [
-   {
-    "id": 1,
-    "kind": "bar"
-   },
-   {
-    "id": 99,
-    "kind": "number",
-    "value": 48,
-    "tint": "ink",
-    "y": 220,
-    "w": 160,
-    "h": 100
-   },
-   {
-    "id": 2,
-    "kind": "button",
-    "words": "now"
-   },
-   {
-    "id": 3,
-    "kind": "number",
-    "value": 0,
-    "w": 60,
-    "h": 30,
-    "x": 940,
-    "y": 84,
-    "isHidden": true
-   },
-   {
-    "id": 4,
-    "kind": "number",
-    "value": 0,
-    "w": 60,
-    "h": 30,
-    "x": 940,
-    "y": 92,
-    "isHidden": true
-   }
+   {"id":1,"kind":"bar","y":428,"w":654},
+   {"id":99,"kind":"number","value":48,"y":214},
+   {"id":3,"kind":"number","words":"number now","value":0,"x":430,"y":714,"w":90,"h":48},
+   {"id":2,"kind":"button","words":"+","x":570,"y":714,"w":104},
+   {"id":4,"kind":"number","value":0,"words":"count","x":80,"y":940,"w":50,"h":30,"isHidden":true}
   ],
   "rules": [
-   {
-    "when": {
-     "kind": "minute"
-    },
-    "then": [
-     {
-      "kind": "set",
-      "thing": 3,
-      "amount": 1
-     },
-     {
-      "kind": "set",
-      "thing": 4,
-      "amount": 1
-     },
-     {
-      "kind": "set",
-      "thing": 1,
-      "amount": 100
-     }
-    ]
-   },
-   {
-    "when": {
-     "kind": "minute"
-    },
-    "then": [
-     {
-      "kind": "set",
-      "thing": 3,
-      "amount": 0
-     },
-     {
-      "kind": "set",
-      "thing": 1,
-      "amount": 3
-     }
-    ],
-    "wait": 2
-   },
-   {
-    "when": {
-     "kind": "every",
-     "amount": 6
-    },
-    "then": [
-     {
-      "kind": "add",
-      "thing": 1,
-      "amount": 1
-     }
-    ],
-    "ifs": [
-     {
-      "when": {
-       "kind": "atLeast",
-       "thing": 4,
-       "amount": 1
-      }
-     },
-     {
-      "when": {
-       "kind": "atMost",
-       "thing": 3,
-       "amount": 0
-      }
-     }
-    ]
-   },
-   {
-    "when": {
-     "kind": "press",
-     "thing": 2
-    },
-    "then": [
-     {
-      "kind": "win"
-     }
-    ],
-    "ifs": [
-     {
-      "when": {
-       "kind": "atLeast",
-       "thing": 3,
-       "amount": 1
-      }
-     }
-    ]
-   },
-   {
-    "when": {
-     "kind": "press",
-     "thing": 2
-    },
-    "then": [
-     {
-      "kind": "fail"
-     }
-    ],
-    "ifs": [
-     {
-      "when": {
-       "kind": "atMost",
-       "thing": 3,
-       "amount": 0
-      }
-     }
-    ]
-   }
+   {"when":{"kind":"after","amount":0},"goesOn":true,"then":[{"kind":"readSeconds","thing":3}]},
+   {"when":{"kind":"atLeast","thing":3,"amount":2},"then":[{"kind":"set","thing":4,"amount":0},{"kind":"set","thing":1,"amount":0}]},
+   {"when":{"kind":"more","thing":3,"other":4},"goesOn":true,"ifs":[{"when":{"kind":"atLeast","thing":3,"amount":2}}],"then":[{"kind":"add","thing":4,"amount":30},{"kind":"add","thing":1,"amount":50}]},
+   {"when":{"kind":"atMost","thing":3,"amount":1},"goesOn":true,"then":[{"kind":"set","thing":1,"amount":100}]},
+   {"when":{"kind":"press","thing":2},"ifs":[{"when":{"kind":"atMost","thing":3,"amount":1}}],"then":[{"kind":"win"}]},
+   {"when":{"kind":"press","thing":2},"ifs":[{"when":{"kind":"atLeast","thing":3,"amount":2}}],"then":[{"kind":"fail"}]}
   ]
  },
  "play": [
-  {
-   "wait": 2
-  },
-  {
-   "press": 2
-  },
-  {
-   "event": "minute"
-  },
-  {
-   "wait": 0.8
-  },
-  {
-   "press": 2
-  }
+  {"seconds":58},
+  {"wait":2.5},
+  {"press":2},
+  {"seconds":0},
+  {"wait":0.5},
+  {"press":2}
  ],
  "wrong": [
-  {
-   "event": "minute"
-  },
-  {
-   "wait": 3
-  },
-  {
-   "times": 5,
-   "then": [
-    {
-     "press": 2
-    }
-   ]
-  }
+  {"seconds":30},
+  {"wait":1},
+  {"press":2},
+  {"seconds":59},
+  {"wait":1},
+  {"times":5,"then":[{"press":2}]}
  ]
 }

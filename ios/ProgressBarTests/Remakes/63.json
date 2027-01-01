@@ -1,307 +1,60 @@
 {
  "id": 63,
  "verdict": "close",
- "lost": "The sheet does not fold under the finger: it goes all at once when its corner has been pulled far enough.",
+ "lost": "The corner rolls up instead of folding, and the button of the sheet goes at once instead of being cut by the fold.",
  "recipe": {
   "format": 1,
   "colour": 44,
   "clue": "look behind",
   "things": [
-   {
-    "id": 1,
-    "kind": "bar",
-    "value": 100
-   },
-   {
-    "id": 99,
-    "kind": "number",
-    "value": 44,
-    "tint": "ink",
-    "y": 220,
-    "w": 160,
-    "h": 100
-   },
-   {
-    "id": 2,
-    "kind": "box",
-    "w": 660,
-    "h": 370,
-    "y": 500,
-    "tint": "line"
-   },
-   {
-    "id": 3,
-    "kind": "bar"
-   },
-   {
-    "id": 4,
-    "kind": "number",
-    "value": 44,
-    "tint": "ink",
-    "y": 220
-   },
-   {
-    "id": 5,
-    "kind": "button",
-    "words": "more"
-   },
-   {
-    "id": 7,
-    "kind": "box",
-    "w": 60,
-    "h": 60,
-    "x": 900,
-    "y": 860,
-    "isHidden": true
-   },
-   {
-    "id": 8,
-    "kind": "bar",
-    "w": 600,
-    "x": 500,
-    "y": 950,
-    "isHidden": true
-   },
-   {
-    "id": 6,
-    "kind": "box",
-    "w": 70,
-    "h": 70,
-    "x": 900,
-    "y": 860,
-    "turn": 45,
-    "tint": "mid",
-    "loose": "free"
-   }
+   {"id":1,"kind":"bar","y":428,"w":560,"turn":180},
+   {"id":99,"kind":"number","value":44,"y":214},
+   {"id":5,"kind":"button","words":"+","y":714,"w":104},
+   {"id":10,"kind":"bar","y":500,"w":660,"h":8,"turn":0,"value":100,"tint":"line"},
+   {"id":11,"kind":"bar","y":500,"w":660,"h":8,"turn":0,"value":100,"tint":"line"},
+   {"id":12,"kind":"bar","y":500,"w":370,"h":8,"turn":90,"value":100,"tint":"line"},
+   {"id":13,"kind":"bar","y":500,"w":370,"h":8,"turn":90,"value":100,"tint":"line"},
+   {"id":7,"kind":"disc","y":500,"w":8,"h":8,"isHidden":true},
+   {"id":8,"kind":"bar","y":500,"w":728,"h":8,"turn":225,"isHidden":true},
+   {"id":14,"kind":"bar","y":500,"w":467,"h":8,"turn":45,"isHidden":true},
+   {"id":15,"kind":"bar","y":500,"w":467,"h":8,"turn":45,"isHidden":true},
+   {"id":16,"kind":"bar","y":500,"w":262,"h":8,"turn":45,"isHidden":true},
+   {"id":17,"kind":"bar","y":500,"w":262,"h":8,"turn":45,"isHidden":true},
+   {"id":18,"kind":"bar","y":500,"w":396,"h":8,"turn":225,"isHidden":true},
+   {"id":9,"kind":"number","value":0,"words":"up","x":80,"y":940,"w":50,"h":30,"isHidden":true},
+   {"id":19,"kind":"number","value":0,"words":"long","x":140,"y":940,"w":50,"h":30,"isHidden":true},
+   {"id":20,"kind":"number","value":-3,"words":"long less","x":200,"y":940,"w":50,"h":30,"isHidden":true},
+   {"id":6,"kind":"box","y":500,"w":80,"h":34,"turn":315,"tint":"mid","loose":"free"}
   ],
   "rules": [
-   {
-    "when": {
-     "kind": "after",
-     "amount": 0
-    },
-    "then": [
-     {
-      "kind": "measure",
-      "thing": 8,
-      "other": 6
-     }
-    ],
-    "goesOn": true
-   },
-   {
-    "when": {
-     "kind": "press",
-     "thing": 5
-    },
-    "then": [
-     {
-      "kind": "up",
-      "thing": 2,
-      "amount": 6
-     },
-     {
-      "kind": "up",
-      "thing": 3,
-      "amount": 6
-     },
-     {
-      "kind": "up",
-      "thing": 4,
-      "amount": 6
-     },
-     {
-      "kind": "up",
-      "thing": 5,
-      "amount": 6
-     }
-    ]
-   },
-   {
-    "when": {
-     "kind": "press",
-     "thing": 5
-    },
-    "then": [
-     {
-      "kind": "down",
-      "thing": 2,
-      "amount": 6
-     },
-     {
-      "kind": "down",
-      "thing": 3,
-      "amount": 6
-     },
-     {
-      "kind": "down",
-      "thing": 4,
-      "amount": 6
-     },
-     {
-      "kind": "down",
-      "thing": 5,
-      "amount": 6
-     }
-    ],
-    "wait": 0.12
-   },
-   {
-    "when": {
-     "kind": "every",
-     "amount": 12
-    },
-    "then": [
-     {
-      "kind": "widen",
-      "thing": 6,
-      "amount": 16
-     },
-     {
-      "kind": "heighten",
-      "thing": 6,
-      "amount": 16
-     }
-    ]
-   },
-   {
-    "when": {
-     "kind": "every",
-     "amount": 12
-    },
-    "then": [
-     {
-      "kind": "widen",
-      "thing": 6,
-      "amount": -16
-     },
-     {
-      "kind": "heighten",
-      "thing": 6,
-      "amount": -16
-     }
-    ],
-    "wait": 0.35
-   },
-   {
-    "when": {
-     "kind": "release",
-     "thing": 6
-    },
-    "then": [
-     {
-      "kind": "goTo",
-      "thing": 6,
-      "other": 7
-     }
-    ],
-    "ifs": [
-     {
-      "when": {
-       "kind": "atMost",
-       "thing": 8,
-       "amount": 45
-      },
-      "isNot": true
-     }
-    ]
-   },
-   {
-    "when": {
-     "kind": "release",
-     "thing": 6
-    },
-    "then": [
-     {
-      "kind": "hide",
-      "thing": 2
-     },
-     {
-      "kind": "hide",
-      "thing": 3
-     },
-     {
-      "kind": "hide",
-      "thing": 4
-     },
-     {
-      "kind": "hide",
-      "thing": 5
-     },
-     {
-      "kind": "hide",
-      "thing": 6
-     },
-     {
-      "kind": "sound"
-     },
-     {
-      "kind": "buzz"
-     }
-    ],
-    "ifs": [
-     {
-      "when": {
-       "kind": "atMost",
-       "thing": 8,
-       "amount": 45
-      }
-     }
-    ]
-   },
-   {
-    "when": {
-     "kind": "release",
-     "thing": 6
-    },
-    "then": [
-     {
-      "kind": "win"
-     }
-    ],
-    "ifs": [
-     {
-      "when": {
-       "kind": "atMost",
-       "thing": 8,
-       "amount": 45
-      }
-     }
-    ],
-    "wait": 0.4
-   }
+   {"when":{"kind":"start"},"then":[{"kind":"down","thing":10,"amount":185},{"kind":"up","thing":11,"amount":185},{"kind":"right","thing":12,"amount":330},{"kind":"left","thing":13,"amount":330},{"kind":"down","thing":7,"amount":171},{"kind":"right","thing":7,"amount":316},{"kind":"goTo","thing":6,"other":7}]},
+   {"when":{"kind":"start"},"then":[{"kind":"goTo","thing":14,"other":10},{"kind":"goTo","thing":15,"other":11},{"kind":"goTo","thing":16,"other":12},{"kind":"goTo","thing":17,"other":13},{"kind":"goTo","thing":18,"other":1}]},
+   {"when":{"kind":"start"},"then":[{"kind":"heighten","thing":10,"amount":-5},{"kind":"heighten","thing":11,"amount":-5},{"kind":"heighten","thing":12,"amount":-5},{"kind":"heighten","thing":13,"amount":-5}]},
+   {"when":{"kind":"atLeast","thing":9,"amount":1},"goesOn":true,"then":[{"kind":"left","thing":6,"amount":1500},{"kind":"up","thing":6,"amount":1500}]},
+   {"when":{"kind":"atMost","thing":9,"amount":0},"goesOn":true,"ifs":[{"when":{"kind":"held","thing":6},"isNot":true}],"then":[{"kind":"toward","thing":6,"other":7,"amount":500}]},
+   {"when":{"kind":"after","amount":0},"goesOn":true,"then":[{"kind":"measure","thing":8,"other":6},{"kind":"measure","thing":14,"other":6},{"kind":"measure","thing":15,"other":6},{"kind":"measure","thing":16,"other":6},{"kind":"measure","thing":17,"other":6},{"kind":"measure","thing":18,"other":6}]},
+   {"when":{"kind":"after","amount":0},"goesOn":true,"then":[{"kind":"copy","thing":10,"other":14},{"kind":"copy","thing":11,"other":15},{"kind":"copy","thing":12,"other":16},{"kind":"copy","thing":13,"other":17},{"kind":"copy","thing":1,"other":18}]},
+   {"when":{"kind":"more","thing":8,"other":19},"goesOn":true,"ifs":[{"when":{"kind":"atLeast","thing":19,"amount":34},"isNot":true}],"then":[{"kind":"add","thing":19,"amount":120},{"kind":"add","thing":20,"amount":120},{"kind":"widen","thing":6,"amount":1750}]},
+   {"when":{"kind":"more","thing":20,"other":8},"goesOn":true,"then":[{"kind":"take","thing":19,"amount":120},{"kind":"take","thing":20,"amount":120},{"kind":"widen","thing":6,"amount":-1750}]},
+   {"when":{"kind":"atLeast","thing":8,"amount":36},"then":[{"kind":"hide","thing":5}]},
+   {"when":{"kind":"atMost","thing":8,"amount":35},"then":[{"kind":"show","thing":5}]},
+   {"when":{"kind":"every","amount":26},"then":[{"kind":"left","thing":7,"amount":11},{"kind":"up","thing":7,"amount":11}]},
+   {"when":{"kind":"every","amount":26},"wait":1.1,"then":[{"kind":"right","thing":7,"amount":11},{"kind":"down","thing":7,"amount":11}]},
+   {"when":{"kind":"press","thing":5},"then":[{"kind":"up","thing":10,"amount":6},{"kind":"up","thing":11,"amount":6},{"kind":"up","thing":12,"amount":6},{"kind":"up","thing":13,"amount":6},{"kind":"up","thing":1,"amount":6},{"kind":"up","thing":99,"amount":6},{"kind":"up","thing":5,"amount":6}]},
+   {"when":{"kind":"press","thing":5},"wait":0.12,"then":[{"kind":"down","thing":10,"amount":6},{"kind":"down","thing":11,"amount":6},{"kind":"down","thing":12,"amount":6},{"kind":"down","thing":13,"amount":6},{"kind":"down","thing":1,"amount":6},{"kind":"down","thing":99,"amount":6},{"kind":"down","thing":5,"amount":6}]},
+   {"when":{"kind":"press","thing":5},"then":[{"kind":"left","thing":6,"amount":30},{"kind":"up","thing":6,"amount":30}]},
+   {"when":{"kind":"release","thing":6},"ifs":[{"when":{"kind":"atLeast","thing":8,"amount":42}}],"then":[{"kind":"set","thing":9,"amount":1},{"kind":"sound","tune":"peel"},{"kind":"buzz"}]},
+   {"when":{"kind":"atLeast","thing":8,"amount":99},"ifs":[{"when":{"kind":"atLeast","thing":9,"amount":1}}],"then":[{"kind":"hide","thing":6}]},
+   {"when":{"kind":"atLeast","thing":8,"amount":99},"ifs":[{"when":{"kind":"atLeast","thing":9,"amount":1}}],"wait":0.1,"then":[{"kind":"win"}]}
   ]
  },
  "play": [
-  {
-   "drag": 6,
-   "to": [
-    300,
-    300
-   ]
-  },
-  {
-   "wait": 1
-  }
+  {"drag":6,"to":[450,450]},
+  {"wait":1.5}
  ],
  "wrong": [
-  {
-   "times": 10,
-   "then": [
-    {
-     "press": 5
-    }
-   ]
-  },
-  {
-   "drag": 6,
-   "to": [
-    750,
-    700
-   ]
-  },
-  {
-   "wait": 1
-  }
+  {"times":10,"then":[{"press":5}]},
+  {"drag":6,"to":[750,700]},
+  {"wait":1}
  ]
 }
