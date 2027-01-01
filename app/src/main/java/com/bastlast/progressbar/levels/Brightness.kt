@@ -10,7 +10,8 @@ import kotlin.math.min
 /**
  * Turn the brightness of the screen well up; who already has it high first turns it down. Nobody can be asked for the
  * highest value Android knows: with their slider at its end, some phones only tell 100 out of 255, the rest being kept
- * for the sun, and the brighter the sun they are made for, the less they tell: about 64 on a Pixel 11 Pro. What counts is how much brighter it is than at its dimmest since the level opened.
+ * for the sun, and the brighter the sun they are made for, the less they tell: about 64 on a Pixel 11 Pro. What
+ * counts is how much brighter it is than at its dimmest since the level opened.
  */
 class Brightness : Level(sign = R.string.sign16) {
     private var dimmest = Int.MAX_VALUE
