@@ -44,6 +44,8 @@ final class Machine {
     private(set) var states: [Int: State] = [:]
     private(set) var time = 0.0
     private(set) var isWon = false
+    /// Where the win comes from: what the rule that gave it is about.
+    private(set) var winner: Int?
     /// What is to be heard and felt, for who shows the level to take.
     var effects: [Effect] = []
     private var lastEffects: [Effect: Double] = [:]
@@ -116,6 +118,7 @@ final class Machine {
         let allowed = recipe.rules.map { $0.when.kind.isState || allows($0) }
         for (index, rule) in recipe.rules.enumerated() where !isWon {
             let when = rule.when
+            defer { if isWon && winner == nil { winner = when.other ?? when.thing } }
             if when.kind.isState {
                 // Once both the thing and its conditions are so, whichever came last
                 let now = rule.goesOn ? holds(when) : (holds(when) || passed(when)) && allows(rule), before = was[index]

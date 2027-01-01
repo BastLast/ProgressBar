@@ -342,15 +342,26 @@ final class MadeLevel: Screen {
         for view in bars.isEmpty ? views.filter({ !$0.isHidden }) : bars { view.beat(1.12, 0.26) }
     }
 
-    /// The colour of the level covers the screen, from its bar if it has one.
+    /// The colour of the level covers the screen: from its bar, or else as a disc from what made it won.
     private func overflow() {
-        let curtain = UIView(), bar = views.first { $0.thing.kind == .bar && !$0.isHidden }
+        let curtain = UIView()
         curtain.backgroundColor = paint.fill
-        curtain.frame = bar?.frame ?? CGRect(x: W / 2, y: H / 2, width: 0, height: 0)
         curtain.layer.zPosition = 90
         addSubview(curtain)
         clipsToBounds = false
-        UIView.animate(withDuration: 0.26, delay: 0, options: .curveEaseIn) { curtain.frame = self.whole }
+        if let bar = views.first(where: { $0.thing.kind == .bar && !$0.isHidden }) {
+            curtain.frame = bar.frame
+            curtain.layer.cornerRadius = min(bar.bounds.height / 2, 8)
+            UIView.animate(withDuration: 0.26, delay: 0, options: .curveEaseIn) { curtain.frame = self.whole; curtain.layer.cornerRadius = 0 }
+        } else {
+            let from = views.first { $0.thing.id == machine.winner && !$0.isHidden }?.center ?? CGPoint(x: W / 2, y: H / 2)
+            // Wide enough for the furthest corner
+            let far = [CGPoint(x: whole.minX, y: whole.minY), CGPoint(x: whole.maxX, y: whole.minY), CGPoint(x: whole.minX, y: whole.maxY), CGPoint(x: whole.maxX, y: whole.maxY)].map(from.distance).max() ?? W
+            curtain.sized(2 * far, 2 * far).at(from.x, from.y)
+            curtain.layer.cornerRadius = far
+            curtain.transform = CGAffineTransform(scaleX: 0.01, y: 0.01)
+            UIView.animate(withDuration: 0.3, delay: 0, options: .curveEaseIn) { curtain.transform = .identity }
+        }
     }
 
     // MARK: Motion
