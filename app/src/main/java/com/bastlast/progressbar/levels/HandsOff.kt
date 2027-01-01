@@ -19,6 +19,9 @@ import kotlin.math.sin
 class HandsOff : Level(R.layout.one_button) {
     private var touched = false
 
+    /** Nobody is late at doing nothing: only a touch loses it. */
+    override val hasFuse = false
+
     /** How long nothing was touched, and how far the bar has got since. */
     private var calm = 0f
     private var reached = 0f

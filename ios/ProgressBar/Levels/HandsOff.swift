@@ -7,6 +7,8 @@ final class HandsOff: Level {
     /// The bar fills in silence: a button that answers would invite to press it again.
     override func loudness(of sound: Sounds.Name) -> Float { sound == .press || sound == .step ? 0 : 1 }
 
+    /// Nobody is late at doing nothing: only a touch loses it.
+    override var hasFuse: Bool { false }
     private lazy var button = key("+", "key") {}
     /// How long the bar has been stuck, in the hard version, and where it is; for how long.
     private var stuck = 0.0
