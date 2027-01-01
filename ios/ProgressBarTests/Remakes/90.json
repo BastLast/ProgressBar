@@ -1,7 +1,7 @@
 {
  "id": 90,
- "verdict": "same",
- "lost": "",
+ "verdict": "close",
+ "lost": "One run is enough: the cheese, which has to be brought home past the cat, twice, is gone.",
  "recipe": {
   "format": 1,
   "colour": 20,

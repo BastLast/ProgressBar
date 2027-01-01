@@ -18,7 +18,8 @@ import kotlin.math.sin
 
 /**
  * The bar follows the seconds of the clock: press when the minute strikes. A little man walks along with them to the
- * bell of the clock tower, and lifts his mallet as the time comes: it is for the player to have him strike.
+ * bell of the clock tower, gets there just in time and lifts his mallet: it is for the player to have him strike. Too
+ * early, his own blow knocks him over, and he sees stars for a moment.
  */
 class MinuteStrike : Level(R.layout.clock) {
     private val scene: Scene by lazy { Scene(this, R.string.scene32, behind = true, step = ::step, draw = { paint() }) }
@@ -35,6 +36,11 @@ class MinuteStrike : Level(R.layout.clock) {
     private var struck: Float? = null
     private var isRung = false
 
+    /** Seconds he is still dizzy, where that blow sent him, and how far he lies, from 0 to 1. */
+    private var stars = 0f
+    private var sent = 0f
+    private var fallen = 0f
+
     private val tower get() = scene.reach - 70
     private val bell get() = tower - 112
 
@@ -50,9 +56,16 @@ class MinuteStrike : Level(R.layout.clock) {
     }
 
     override fun press(view: View) {
+        if (stars > 0) return
         struck = 0f
         isRung = strikes()
-        if (isRung) filled = FULL else shake()
+        if (isRung) {
+            filled = FULL
+            return
+        }
+        stars = DIZZY
+        sent = maxOf(-scene.reach + 16, (if (x.isNaN()) 0f else x) - 60)
+        shake()
     }
 
     private fun second(): Int = (System.currentTimeMillis() / 1_000 % MINUTE).toInt()
@@ -66,14 +79,19 @@ class MinuteStrike : Level(R.layout.clock) {
         button.place(0f, BUTTON, 1f)
         val now = second()
         val ready = bell - 54
-        val goal = if (strikes()) ready else min(-scene.reach + 16 + now * 2 * scene.reach / MINUTE, ready)
+        stars = (stars - seconds).coerceAtLeast(0f)
+        button.alpha = if (stars > 0) 0.35f else 1f
+        fallen = fallen.towards(if (stars > 0.5f) 1f else 0f, 12f, seconds)
+        // He gets there when it is time, and not before
+        val start = -scene.reach + 16
+        val goal = if (stars > 0) sent else if (strikes()) ready else start + (ready - start) * now / (MINUTE - 1)
         if (x.isNaN()) x = goal
         val before = x
         // A step each second, and running when he has to start again
-        x = if (goal < x - 30) maxOf(goal, x - 620 * seconds) else x.towards(goal, 7f, seconds)
+        x = if (stars == 0f && goal < x - 30) maxOf(goal, x - 620 * seconds) else x.towards(goal, 7f, seconds)
         walked += abs(x - before)
-        face = face.towards(if (goal < x - 30) -1f else 1f, 16f, seconds)
-        lift = lift.towards(if (strikes()) 1f else ((now - 46) / 12f).coerceIn(0f, 0.9f), 6f, seconds)
+        face = face.towards(if (stars == 0f && goal < x - 30) -1f else 1f, 16f, seconds)
+        lift = lift.towards(if (stars > 0) 0f else if (strikes()) 1f else ((now - 54) / 5f).coerceIn(0f, 0.9f), 6f, seconds)
         struck = struck?.plus(seconds)?.takeIf { it < 0.9f || filled == FULL }
     }
 
@@ -94,6 +112,12 @@ class MinuteStrike : Level(R.layout.clock) {
         tower()
         withTranslation(x, FEET) {
             scale(if (abs(face) < 0.25f) 0.25f else face, 1f)
+            if (fallen > 0.5f) for (index in 0..2) {
+                val turn = scene.time * 5 + index * 2 * PI.toFloat() / 3
+                drawCircle(-56 + 24 * cos(turn), -34 + 7 * sin(turn), 3.5f, scene.solid(scene.fill))
+            }
+            translate(0f, -8 * fallen)
+            rotate(-82 * fallen)
             man()
         }
         if (isRung) struck?.let { rings(it) }
@@ -208,5 +232,8 @@ class MinuteStrike : Level(R.layout.clock) {
 
         /** Seconds the mallet takes to come down. */
         const val SWING = 0.1f
+
+        /** Seconds he sees stars: less than the bell leaves to ring it, so that one blow too early never costs a minute. */
+        const val DIZZY = 2.5f
     }
 }

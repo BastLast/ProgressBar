@@ -26,7 +26,7 @@ extension SolveTests {
                 for _ in 0..<best.1 { press("digit\(index)") }
             }
         case 19: for _ in 0..<5 { press("number") }
-        case 20: wait(4); tap(at(W / 2, H - 20)); XCTAssertEqual(l.filled, 0); wait(9)
+        case 20: wait(4); tap(at(W / 2, H - 20)); XCTAssertEqual(l.filled, 0); wait(0.9); XCTAssertEqual(l.filled, 0, "a second of calm first"); wait(10)
         case 24: (find("left") as! Key).isHighlighted = true; (find("right") as! Key).isHighlighted = true; wait(3)
         case 40:
             for _ in 0..<3 { press("bottom"); wait(0.2) }

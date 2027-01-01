@@ -127,15 +127,18 @@ class StrokeLevelsTest : LevelPlayer() {
     @Test fun zeroBasket_tappingTheZero() = mistake(60) { repeat(4) { press(at(R.id.number)); press(on(30f, -85f)) } }
 
     private fun Activity.breakThePig() {
-        repeat(8) {
-            press(on(0f, 120f))
-            rest(120)
+        // A busy machine loses a blow now and then
+        repeat(30) {
+            if (onScreen { (this as PiggyBank).coinsOnTheFloor.isEmpty() }) {
+                press(on(0f, 120f))
+                rest(120)
+            }
         }
         rest(1_800)
     }
 
-    /** Who would rather break it than turn it over may, but the coins are still to be picked up. */
-    @Test fun piggyBank_broken() = play(86) {
+    /** Who would rather break it than turn it over may, but no finger takes the coins: they are still to be poured. */
+    @Test fun piggyBank_broken() = mistake(86) {
         breakThePig()
         repeat(5) {
             val coin = onScreen { (this as PiggyBank).coinsOnTheFloor.first() }
@@ -151,7 +154,7 @@ class StrokeLevelsTest : LevelPlayer() {
     }
 
     @Test fun piggyBank_crackedOnly() = mistake(86) {
-        repeat(7) { press(on(0f, 120f)) }
+        repeat(19) { press(on(0f, 120f)) }
         repeat(6) { press(on(-300f, 150f)) }
     }
 
@@ -313,12 +316,33 @@ class StrokeLevelsTest : LevelPlayer() {
         rest(1_000)
     }
 
-    @Test fun aroundTheScreen() = winInItsTime(90) { drag(100f to 30f, -100f to 30f) }
+    /** To the cheese and back, twice: always away from the cat. */
+    @Test fun aroundTheScreen() = winInItsTime(90) {
+        for ((runs, side) in listOf(-1, 1, -1, 1).withIndex()) {
+            drag(-side * 100f to -50f, side * 100f to -50f)
+            live(1_800)
+            if (runs < 3) assertEquals(25 * (runs + 1), filled())
+        }
+    }
 
-    @Test fun aroundTheScreen_intoTheWall() = mistakeInItsTime(90) {
+    @Test fun aroundTheScreen_towardsTheCat() = mistakeInItsTime(90) {
         repeat(3) {
-            drag(-100f to 30f, 100f to 30f)
-            live(1_500)
+            drag(-100f to -50f, 100f to -50f)
+            live(3_400)
+        }
+    }
+
+    /** The cat, the cheese, the hole: something happens, and nothing more. */
+    @Test fun aroundTheScreen_touching() = mistakeInItsTime(90) {
+        for (x in listOf(0f, reach - 84, 50 - reach)) repeat(2) { press(on(x, 110f)) }
+        live(1_000)
+    }
+
+    /** Beside the cheese, the cat is on the other side. */
+    @Test fun aroundTheScreen_theSameWayAgain() = mistakeInItsTime(90, highest = 25) {
+        repeat(2) {
+            drag(100f to -50f, -100f to -50f)
+            live(3_400)
         }
     }
 

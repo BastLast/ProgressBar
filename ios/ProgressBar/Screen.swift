@@ -290,6 +290,20 @@ final class Game: UIViewController {
         let centre = NotificationCenter.default
         centre.addObserver(self, selector: #selector(slept), name: UIApplication.didEnterBackgroundNotification, object: nil)
         centre.addObserver(self, selector: #selector(woke), name: UIApplication.didBecomeActiveNotification, object: nil)
+        centre.addObserver(self, selector: #selector(keyboardCame), name: UIResponder.keyboardDidShowNotification, object: nil)
+    }
+
+    /// The system may bring its keyboard back with the game, for a field that left the screen since: over keys, it would stay.
+    /// Nobody having asked for it, it only goes with a field that takes it over, and lets it go.
+    @objc private func keyboardCame() {
+        guard presentedViewController == nil, let screen, !screen.isTyping else { return }
+        view.window?.endEditing(true)
+        let taker = UITextField()
+        taker.inputView = UIView()
+        view.addSubview(taker)
+        taker.becomeFirstResponder()
+        taker.resignFirstResponder()
+        taker.removeFromSuperview()
     }
 
     override func viewDidAppear(_ animated: Bool) {
@@ -343,6 +357,7 @@ final class Game: UIViewController {
     // MARK: Going from one screen to another
 
     func show(_ next: Screen) {
+        screen?.endEditing(true)
         screen?.closed()
         screen?.removeFromSuperview()
         screen = next
@@ -496,4 +511,9 @@ final class GameWindow: UIWindow {
         }
         super.sendEvent(event)
     }
+}
+
+private extension UIView {
+    /// Whether one of its fields has the keyboard.
+    var isTyping: Bool { isFirstResponder || subviews.contains { $0.isTyping } }
 }

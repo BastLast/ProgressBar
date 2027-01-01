@@ -84,6 +84,7 @@ class PiggyBank : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private class Shard(val speedX: Float, val speedY: Float, val spin: Float, val size: Float)
 
     private var blows = 0
+    private var struckAt = 0L
     private var shards = emptyList<Shard>()
 
     /** Seconds since it burst, or less than 0 while it holds. */
@@ -136,7 +137,8 @@ class PiggyBank : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private fun carry(action: Int, finger: PointF) {
         when (action) {
             MotionEvent.ACTION_DOWN -> {
-                held = loose.minByOrNull { hypot(it.x - finger.x, it.y - finger.y) }?.takeIf { hypot(it.x - finger.x, it.y - finger.y) < GRASP }
+                // Only what does not belong there can be taken away: the coins are to be poured
+                held = loose.firstOrNull { it.isButton }?.takeIf { hypot(it.x - finger.x, it.y - finger.y) < GRASP }
                 held?.let { grip.set(finger.x - it.x, finger.y - it.y) }
                 lastX = finger.x
                 thrown = 0f
@@ -155,10 +157,9 @@ class PiggyBank : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
             MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                 // Only touched, it jumps
                 held?.run {
-                    speedX = 0f
                     speedY = if (y > floor - 4) -190f else 0f
                     // The button goes on the way it was thrown, or falls over the side it was brought to
-                    if (isButton) speedX = if (abs(x) > scene.reach) (if (x < 0) -420f else 420f) else if (abs(thrown) > 250) thrown.coerceIn(-1_200f, 1_200f) else 0f
+                    speedX = if (abs(x) > scene.reach) (if (x < 0) -420f else 420f) else if (abs(thrown) > 250) thrown.coerceIn(-1_200f, 1_200f) else 0f
                 }
                 held = null
             }
@@ -183,7 +184,7 @@ class PiggyBank : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         }
         // Out of the screen for good
         if (loose.removeAll { it.isButton && it !== held && (it.x < scene.edges.left - 30 || it.x > scene.edges.right + 30) }) play(Sound.DROP)
-        // Poured or carried, one that reaches the bar is in it
+        // Poured, one that reaches the bar is in it; so is the button carried there
         val arrived = loose.filter { it.y < COIN + 8 && (it === held || isPouring) && abs(it.x) < scene.reach + 20 }
         if (arrived.isEmpty()) return
         scene.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
@@ -194,6 +195,9 @@ class PiggyBank : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     }
 
     private fun hit() {
+        val now = SystemClock.uptimeMillis()
+        if (now - struckAt < BLOWS_APART_MS) return
+        struckAt = now
         blows++
         jolt = 1f
         scene.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
@@ -271,7 +275,7 @@ class PiggyBank : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     /** One more piece of the crack for each blow, from the slot down its side. */
     private fun Canvas.crack() {
         val path = Path()
-        CRACKS.take(blows).forEach { (x1, y1, x2, y2) ->
+        CRACKS.take((blows * CRACKS.size + BLOWS - 1) / BLOWS).forEach { (x1, y1, x2, y2) ->
             path.moveTo(x1, y1)
             path.lineTo(x2, y2)
         }
@@ -328,7 +332,10 @@ class PiggyBank : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         const val TAP = 3f
         const val APART_MS = 180L
         const val TAPS = 5
-        const val BLOWS = 8
+
+        /** That many blows, no closer than that: longer than it takes to tap all the coins out. */
+        const val BLOWS = 20
+        const val BLOWS_APART_MS = 100L
         const val GRASP = 44f
         const val WEIGHT = 1_100f
         const val SHARDS = 13

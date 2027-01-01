@@ -172,7 +172,7 @@ extension SolveTests {
             86: {
                 // Not broken yet, and beside it is not on it
                 let pig = self.at(self.level.W / 2, self.level.H - 90)
-                for _ in 0..<7 { self.tap(pig); self.wait(0.1) }
+                for _ in 0..<19 { self.tap(pig); self.wait(0.12) }
                 for _ in 0..<12 { self.tap(self.at(60, self.level.H - 60)); self.wait(0.1) }
                 self.wait(5) { t in Motion(up: [0, 0.5, 0.87], force: SIMD3(0, 0.5, 0.87) * (Int(t * 8) % 2 == 0 ? 2.4 : 0.8)) }
                 self.hold = self.held(0, -0.95, 0.2)
@@ -244,18 +244,58 @@ extension SolveTests {
         XCTAssertFalse(game.progress.isJammed)
     }
 
+    /// Brought back by the system for a field that is no longer there, a keyboard would cover the keys for good.
+    func testAKeyboardThatBelongsToNothingGoes() {
+        open(1)
+        let stray = UITextField()
+        window.addSubview(stray)
+        XCTAssertTrue(stray.becomeFirstResponder())
+        NotificationCenter.default.post(name: UIResponder.keyboardDidShowNotification, object: nil)
+        XCTAssertFalse(stray.isFirstResponder)
+        // That of a field on the screen stays
+        level.addSubview(stray)
+        XCTAssertTrue(stray.becomeFirstResponder())
+        NotificationCenter.default.post(name: UIResponder.keyboardDidShowNotification, object: nil)
+        XCTAssertTrue(stray.isFirstResponder)
+    }
+
+    /// In a speedrun, turning it over at once must win over breaking it, even with ten blows a second.
+    func testBreakingThePiggyBankIsSlower() {
+        func seconds(_ first: () -> Void) -> Double {
+            open(86)
+            wait(0.5)
+            let start = level.time
+            first()
+            hold = held(0, -0.95, 0.2)
+            while !isWon && level.time - start < 20 {
+                wait(0.05) { _ in
+                    var now = self.hold
+                    if self.level.time.truncatingRemainder(dividingBy: 0.25) < 0.03 { now.force += [0, 0.1, 0.4]; now.up.y = 0.1 }
+                    return now
+                }
+            }
+            return level.time - start
+        }
+        let shaken = seconds {}
+        let broken = seconds {
+            let pig = at(level.W / 2, level.H - 90)
+            for _ in 0..<60 where (level as! PiggyBank).loose.isEmpty { tap(pig); wait(0.05) }
+        }
+        XCTAssertLessThan(shaken, 20)
+        XCTAssertGreaterThan(broken, shaken + 0.3)
+    }
+
     /// Who would rather break the piggy bank may.
     func testThePiggyBankBreaks() {
         open(86)
         wait(0.5)
         let pig = at(level.W / 2, level.H - 90)
-        for _ in 0..<8 { tap(pig); wait(0.12) }
+        for _ in 0..<20 { tap(pig); wait(0.12) }
         wait(6)
         XCTAssertEqual(level.filled, 0, "the coins lie on the floor")
         for index in 0..<2 { drag([middle("coin\(index)"), at(level.W / 2, level.barY)], in: 0.4); wait(0.3) }
-        XCTAssertEqual(level.filled, 40)
+        XCTAssertEqual(level.filled, 0, "no finger takes them")
         XCTAssertFalse(isWon)
-        // Or all at once
         hold = held(0, -0.95, 0.2)
         wait(2.5)
         XCTAssertTrue(isWon)

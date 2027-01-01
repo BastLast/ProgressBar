@@ -1,12 +1,15 @@
 import UIKit
 
 /// The bar follows the seconds of the clock: press when the minute strikes. A little man walks along with them to the
-/// bell of the clock tower, and lifts his mallet as the time comes: it is for the player to have him strike.
+/// bell of the clock tower, gets there just in time and lifts his mallet: it is for the player to have him strike. Too
+/// early, his own blow knocks him over, and he sees stars for a moment.
 final class MinuteStrike: Level {
     /// From the place of a bar, down to the one he walks on, his feet, and the parts of the tower.
     private static let ground: CGFloat = 158, feet: CGFloat = 149, panel: CGFloat = 40, dial: CGFloat = -24, button: CGFloat = 26
     /// Seconds the mallet takes to come down.
     private static let swing = 0.1
+    /// Seconds he sees stars: less than the bell leaves to ring it, so that one blow too early never costs a minute.
+    private static let dizzy = 2.5
 
     private let clock = Text("", .monospacedDigitSystemFont(ofSize: 26, weight: .heavy), .white)
     private let format = DateFormatter()
@@ -19,6 +22,9 @@ final class MinuteStrike: Level {
     private var x: CGFloat?, face: CGFloat = 1, walked: CGFloat = 0
     /// From 0 on the shoulder to 1 above the head; seconds since it came down, if it did, and on what.
     private var lift: CGFloat = 0, struck: Double?, isRung = false
+    /// Seconds he is still dizzy, where that blow sent him, and how far he lies, from 0 to 1.
+    private var stars = 0.0, sent: CGFloat = 0, fallen: CGFloat = 0
+    private var button: UIView!
 
     private var reach: CGFloat { barWidth / 2 }
     private var towerX: CGFloat { reach - 70 }
@@ -36,14 +42,18 @@ final class MinuteStrike: Level {
         clock.fit()
         clock.sized(clock.bounds.width + 20, clock.bounds.height)
         add(clock, W / 2 + towerX, barY + MinuteStrike.panel).transform = CGAffineTransform(scaleX: min(1, 118 / clock.bounds.width), y: min(1, 118 / clock.bounds.width))
-        add(key("+", "key") { [unowned self] in self.press() }, W / 2, barY + MinuteStrike.button)
+        button = add(key("+", "key") { [unowned self] in self.press() }, W / 2, barY + MinuteStrike.button)
         live(0)
     }
 
     private func press() {
+        guard stars == 0 else { return }
         struck = 0
         isRung = strikes
-        if strikes { filled = 100 } else { shake() }
+        if strikes { filled = 100; return }
+        stars = MinuteStrike.dizzy
+        sent = max(16 - reach, (x ?? 0) - 60)
+        shake()
     }
 
     private var second: Int { Int(now().timeIntervalSince1970) % 60 }
@@ -64,15 +74,19 @@ final class MinuteStrike: Level {
     private func live(_ dt: Double) {
         life += dt
         let now = second, ready = bell - 54
-        let goal = strikes ? ready : min(16 - reach + CGFloat(now) * barWidth / 60, ready)
+        stars = max(0, stars - dt)
+        button.alpha = stars > 0 ? 0.35 : 1
+        fallen = fallen.towards(stars > 0.5 ? 1 : 0, 12, dt)
+        // He gets there when it is time, and not before
+        let goal = stars > 0 ? sent : strikes ? ready : 16 - reach + (ready + reach - 16) * CGFloat(now) / 59
         let before = x ?? goal
         // A step each second, and running when he has to start again
-        let isLate = goal < before - 30
+        let isLate = stars == 0 && goal < before - 30
         let at = isLate ? max(goal, before - 620 * CGFloat(dt)) : before.towards(goal, 7, dt)
         x = at
         walked += abs(at - before)
         face = face.towards(isLate ? -1 : 1, 16, dt)
-        lift = lift.towards(strikes ? 1 : (CGFloat(now - 46) / 12).clamped(0, 0.9), 6, dt)
+        lift = lift.towards(stars > 0 ? 0 : strikes ? 1 : (CGFloat(now - 54) / 5).clamped(0, 0.9), 6, dt)
         struck = struck.map { $0 + dt }.flatMap { $0 < 0.9 || isWon ? $0 : nil }
         man.center.x = W / 2 + at
         man.transform = CGAffineTransform(scaleX: abs(face) < 0.25 ? 0.25 : face, y: 1)
@@ -145,7 +159,13 @@ final class MinuteStrike: Level {
     }
 
     private func man(_ on: Picture) {
-        on.at(0, MinuteStrike.feet) {
+        if fallen > 0.5 {
+            for index in 0..<3 {
+                let turn = CGFloat(life) * 5 + CGFloat(index) * 2 * .pi / 3
+                on.circle(-56 + 24 * cos(turn), MinuteStrike.feet - 34 + 7 * sin(turn), 3.5, paint.fill)
+            }
+        }
+        on.at(0, MinuteStrike.feet - 8 * fallen, turn: -82 * fallen) {
             let stride = sin(walked * 0.3) * 8, hop = abs(sin(walked * 0.3)) * 2, legs = on.shade(0.6)
             // How far down the mallet is: on the bell, or through the air and on with it
             let since = struck ?? 0, swing = MinuteStrike.swing

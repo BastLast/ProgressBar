@@ -387,7 +387,7 @@ final class SolveTests: XCTestCase {
 
     func testColdBloodSteadyHandAndPurr() {
         open(20)
-        wait(9)
+        wait(11)
         XCTAssertTrue(isWon)
         XCTAssertTrue(has(.coolHead))
         open(20)
@@ -571,7 +571,7 @@ final class SolveTests: XCTestCase {
         XCTAssertEqual(level.loudness(of: .win), 0.25)
         XCTAssertEqual(Set(heard(38) { solve(38) }), ["level_38_knock", "win"])
         XCTAssertFalse(heard(35) { solve(35) }.contains("press"))
-        XCTAssertEqual(heard(20) { wait(9) }, ["win"])
+        XCTAssertEqual(heard(20) { wait(11) }, ["win"])
     }
 
     func testWhatIsHeardInALevel() {

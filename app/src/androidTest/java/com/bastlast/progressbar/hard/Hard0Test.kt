@@ -67,7 +67,8 @@ class Hard0Test : HardPlayer() {
     private fun Activity.breakThePig() {
         rest(300)
         feel(0f, 5f, 8f)
-        repeat(8) { tapHard(on(0f, 110f)); rest(60) }
+        // A busy machine loses a blow now and then
+        repeat(30) { if (onScreen { (this as PiggyBank).coinsOnTheFloor.isEmpty() }) { tapHard(on(0f, 110f)); rest(110) } }
         rest(2_000)
     }
 
