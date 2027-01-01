@@ -5,6 +5,7 @@
 "code_crownicles" = "Oh ja, super Spiel!";
 "code_good" = "Eine Marke mehr!";
 "code_used" = "Schon benutzt";
+"code_wrong" = "Dieser Code bewirkt nichts";
 "crownicles" = "Crownicles, ein mittelalterliches Abenteuerspiel";
 "crownicles_url" = "https://crownicles.com/en/";
 "explain" = "Info";
@@ -230,7 +231,7 @@
 "play_again" = "Level wiederholen";
 "plug" = "Ein Netzstecker";
 "rate" = "Spiel bewerten";
-"rules" = "Fülle den Balken, um ins nächste Level zu kommen. Er füllt sich jedes Mal anders: Finde heraus wie, mit den Fingern oder mit dem Handy.\n\nHängst du fest? Irgendwann erscheint ein „?“.";
+"rules" = "Fülle den Balken, um ins nächste Level zu kommen. Er füllt sich jedes Mal anders: Finde heraus wie, mit den Fingern oder mit dem Handy.\n\nHängst du fest? Nach einer Weile erscheint ein „?“: Es gibt Tipps, und das Level lässt sich überspringen.";
 "run_go" = "Los geht’s";
 "run_new_record" = "Neue Bestzeit!";
 "run_passed" = "Übersprungene Level: %1$d";
@@ -308,7 +309,7 @@
 "scene99" = "99 Prozent und ein Rad, das sich endlos dreht";
 "settings" = "Optionen";
 "skip" = "Level überspringen ›";
-"skip_for_a_token" = "Dieses Level für eine Marke überspringen?\nMarken übrig: %1$d";
+"skip_for_a_token" = "Dieses Level für eine Marke überspringen?\nGewinne es später, dann bekommst du die Marke zurück.\nMarken übrig: %1$d";
 "skip_for_free" = "Dieses Level überspringen? Geht aufs Haus.";
 "skip_yes" = "Überspringen";
 "slider" = "Ein Schieberegler";
@@ -317,7 +318,7 @@
 "stuck" = "Na, hängst du fest?";
 "swipe" = "Eine Kugel in ihrer Bahn";
 "the_end" = "Bravo, alle Balken sind voll!\nDanke fürs Spielen. Weitere Level folgen.";
-"tokens" = "Marken: %1$d";
+"tokens" = "Marken: %1$d. Jede überspringt ein Level und kommt zurück, sobald du es gewinnst.";
 "w_add" = "Hinzufügen";
 "w_add_first" = "Füge zuerst etwas hinzu.";
 "w_and" = "Und";

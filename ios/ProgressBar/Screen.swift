@@ -184,6 +184,8 @@ class Screen: UIView {
     // MARK: A question drawn over the screen
 
     private(set) var question: UIView?
+    /// What the question says.
+    private(set) weak var questionText: Text?
 
     /// A card with a few words and keys. While it is there, nothing else on the screen reacts.
     func ask(_ words: String, field: UITextField? = nil, atTop: Bool = false, _ keys: [Key]) {
@@ -217,6 +219,7 @@ class Screen: UIView {
         card.transform = CGAffineTransform(translationX: 0, y: 24)
         UIView.animate(withDuration: 0.2) { veil.alpha = 1; card.transform = .identity }
         question = veil
+        questionText = label
         UIAccessibility.post(notification: .screenChanged, argument: label)
     }
 

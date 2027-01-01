@@ -5,6 +5,7 @@
 "code_crownicles" = "O ja, topspel!";
 "code_good" = "Een munt erbij!";
 "code_used" = "Al gebruikt";
+"code_wrong" = "Deze code doet niets";
 "crownicles" = "Crownicles, een middeleeuws avonturenspel";
 "crownicles_url" = "https://crownicles.com/en/";
 "explain" = "Info";
@@ -230,7 +231,7 @@
 "play_again" = "Level opnieuw spelen";
 "plug" = "Een stekker";
 "rate" = "Beoordeel het spel";
-"rules" = "Vul de balk om naar het volgende level te gaan. Hij vult zich elke keer anders: ontdek hoe, met je vingers of met de telefoon.\n\nZit je vast? Uiteindelijk verschijnt er een ‘?’.";
+"rules" = "Vul de balk om naar het volgende level te gaan. Hij vult zich elke keer anders: ontdek hoe, met je vingers of met de telefoon.\n\nZit je vast? Na een tijdje verschijnt er een ‘?’: die geeft hints, en laat je het level overslaan.";
 "run_go" = "Aan de slag";
 "run_new_record" = "Nieuw record!";
 "run_passed" = "Overgeslagen levels: %1$d";
@@ -308,7 +309,7 @@
 "scene99" = "99 procent, en een wieltje dat blijft draaien";
 "settings" = "Opties";
 "skip" = "Dit level overslaan ›";
-"skip_for_a_token" = "Dit level overslaan voor een munt?\nMunten over: %1$d";
+"skip_for_a_token" = "Dit level overslaan voor een munt?\nWin het later en je krijgt de munt terug.\nMunten over: %1$d";
 "skip_for_free" = "Dit level overslaan? Van het huis.";
 "skip_yes" = "Overslaan";
 "slider" = "Een schuifregelaar";
@@ -317,7 +318,7 @@
 "stuck" = "Hé, zit je vast?";
 "swipe" = "Een bal in zijn gleuf";
 "the_end" = "Bravo, alle balken zijn vol!\nBedankt voor het spelen. Er komen meer levels.";
-"tokens" = "Munten: %1$d";
+"tokens" = "Munten: %1$d. Elke munt slaat een level over, en komt terug zodra je het wint.";
 "w_add" = "Toevoegen";
 "w_add_first" = "Voeg eerst iets toe.";
 "w_and" = "En";

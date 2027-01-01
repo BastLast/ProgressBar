@@ -342,6 +342,8 @@ class Level: Screen {
         guard helpSign == nil else { return }
         let sign = HelpSign(paint)
         sign.onPress = { [unowned self] in self.askForClue() }
+        // Small and in a corner: it says that it has come
+        after(0.4) { [weak sign] in sign?.hop(12, 0.5) }
         add(sign, barLeft + barWidth - 28, 34)
         sign.layer.zPosition = 80
         helpSign = sign
@@ -393,13 +395,15 @@ class Level: Screen {
         clues?.removeFromSuperview()
         helpSign?.isHidden = true
         let box = Clues(), right = barLeft + barWidth, width: CGFloat = 232
-        // The ones before stay in sight, paler: each clue follows from the last
+        // The ones before stay in sight, paler: each clue follows from the last. Not where the bar is too high for both
         var y: CGFloat = 0
-        for one in 1...rank {
+        let texts = (1...rank).map { one in
             let clue = Text(text(hint(one)), Fonts.medium(14), paint.ink)
             clue.textAlignment = .right
-            clue.fit(width)
-            clue.named(one == rank ? "clue" : "clue_before")
+            return clue.fit(width).named(one == rank ? "clue" : "clue_before")
+        }
+        let high = texts.reduce(10 + 44) { $0 + $1.bounds.height + 4 }
+        for (one, clue) in zip(1...rank, texts) where one == rank || high < bar.frame.minY {
             if one < rank { clue.alpha = 0.55 }
             box.addSubview(clue)
             clue.at(width - clue.bounds.width / 2, y + clue.bounds.height / 2)
@@ -518,37 +522,24 @@ final class HelpSign: UIControl {
     override func accessibilityActivate() -> Bool { onPress?(); return true }
 }
 
-/// The way out, with the tokens left; dim when there is nothing to pay with.
+/// The way out. What it costs is told by the question that follows.
 private final class SkipSign: UIControl {
     private unowned let level: Level
 
     init(_ level: Level, room: CGFloat) {
         self.level = level
         super.init(frame: .zero)
-        let progress = level.game.progress, words = Text(text("skip"), Fonts.medium(14), level.paint.ink)
+        let words = Text(text("skip"), Fonts.medium(14), level.paint.ink)
         words.numberOfLines = 1
         words.adjustsFontSizeToFitWidth = true
         words.minimumScaleFactor = 0.6
-        words.fit(room - 30)
-        let count = Text(String(progress.tokens), Fonts.heavy(12), level.paint.ground).fit()
-        let coin = UIView().sized(22, 22)
-        coin.backgroundColor = level.paint.ink
-        coin.layer.cornerRadius = 11
-        coin.isUserInteractionEnabled = false
-        coin.addSubview(count)
-        // Nothing to pay with where it is free
-        coin.isHidden = level.needsAnObject
-        count.at(11, 11)
-        sized(words.bounds.width + 30, 44)
-        addSubview(coin)
+        words.fit(room)
+        sized(words.bounds.width, 44)
         addSubview(words)
-        coin.at(11, 22)
-        words.at(30 + words.bounds.width / 2, 22)
-        alpha = level.needsAnObject || progress.canSkip(level.id) ? 1 : 0.4
+        words.at(words.bounds.width / 2, 22)
         isAccessibilityElement = true
         accessibilityTraits = .button
         accessibilityLabel = text("skip")
-        accessibilityValue = String(format: text("tokens"), progress.tokens)
         named("skip")
         addTarget(self, action: #selector(pressed), for: .touchUpInside)
     }

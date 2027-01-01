@@ -5,6 +5,7 @@
 "code_crownicles" = "Ah evet, harika oyun!";
 "code_good" = "Bir jeton daha!";
 "code_used" = "Zaten kullanıldı";
+"code_wrong" = "Bu kod bir işe yaramıyor";
 "crownicles" = "Crownicles, bir Orta Çağ macera oyunu";
 "crownicles_url" = "https://crownicles.com/en/";
 "explain" = "Bilgi";
@@ -230,7 +231,7 @@
 "play_again" = "Bir bölümü yeniden oyna";
 "plug" = "Bir elektrik fişi";
 "rate" = "Oyunu değerlendir";
-"rules" = "Sonraki bölüme geçmek için çubuğu doldur. Her seferinde farklı dolar: nasıl olduğunu parmaklarınla ya da telefonla sen bul.\n\nTakıldın mı? Sonunda bir “?” belirir.";
+"rules" = "Sonraki bölüme geçmek için çubuğu doldur. Her seferinde farklı dolar: nasıl olduğunu parmaklarınla ya da telefonla sen bul.\n\nTakıldın mı? Bir süre sonra bir “?” belirir: ipucu verir ve bölümü atlamanı sağlar.";
 "run_go" = "Haydi";
 "run_new_record" = "Yeni rekor!";
 "run_passed" = "Geçilen bölümler: %1$d";
@@ -308,7 +309,7 @@
 "scene99" = "Yüzde 99 ve durmadan dönen bir çark";
 "settings" = "Ayarlar";
 "skip" = "Bu bölümü geç ›";
-"skip_for_a_token" = "Bu bölüm bir jetonla atlansın mı?\nKalan jeton: %1$d";
+"skip_for_a_token" = "Bu bölüm bir jetonla atlansın mı?\nSonra kazanırsan jetonun geri gelir.\nKalan jeton: %1$d";
 "skip_for_free" = "Bu bölüm atlansın mı? Bizden olsun.";
 "skip_yes" = "Atla";
 "slider" = "Bir kaydırıcı";
@@ -317,7 +318,7 @@
 "stuck" = "Hey, takıldın mı?";
 "swipe" = "Yuvasında bir top";
 "the_end" = "Bravo, bütün çubuklar doldu!\nOynadığın için teşekkürler. Yeni bölümler gelecek.";
-"tokens" = "Jeton: %1$d";
+"tokens" = "Jeton: %1$d. Her biri bir bölümü atlatır, bölümü kazanınca geri gelir.";
 "w_add" = "Ekle";
 "w_add_first" = "Başlamak için bir şey ekle.";
 "w_and" = "Ve";

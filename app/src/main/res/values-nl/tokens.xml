@@ -2,16 +2,17 @@
 <!-- Passing over a level, and starting over -->
 <resources>
     <string name="more_help">Nog een hint ›</string>
-    <string name="skip_for_a_token">Dit level overslaan voor een munt?\nMunten over: %1$d</string>
+    <string name="skip_for_a_token">Dit level overslaan voor een munt?\nWin het later en je krijgt de munt terug.\nMunten over: %1$d</string>
     <string name="skip_for_free">Dit level overslaan? Van het huis.</string>
     <string name="skip_yes">Overslaan</string>
     <string name="keep_searching">Ik zoek verder</string>
     <string name="no_token">Geen munten meer! Win een overgeslagen level: dan krijg je de munt terug.</string>
     <string name="stuck">Hé, zit je vast?</string>
-    <string name="tokens">Munten: %1$d</string>
+    <string name="tokens">Munten: %1$d. Elke munt slaat een level over, en komt terug zodra je het wint.</string>
     <string name="code">Een code?</string>
     <string name="code_good">Een munt erbij!</string>
     <string name="code_used">Al gebruikt</string>
+    <string name="code_wrong">Deze code doet niets</string>
     <string name="start_over_title">Alles is door elkaar geschud</string>
     <string name="start_over">Overal nieuwe levels, en de oude zo veranderd dat je voortgang niets meer betekende. Iedereen begint opnieuw!\n\nOm het goed te maken krijg je een extra munt om een level over te slaan.</string>
     <string name="start_over_go">Aan de slag</string>

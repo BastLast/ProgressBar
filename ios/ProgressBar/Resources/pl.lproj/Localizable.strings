@@ -5,6 +5,7 @@
 "code_crownicles" = "O tak, super gra!";
 "code_good" = "Dodatkowy żeton!";
 "code_used" = "Już użyty";
+"code_wrong" = "Ten kod nic nie daje";
 "crownicles" = "Crownicles, średniowieczna gra przygodowa";
 "crownicles_url" = "https://crownicles.com/en/";
 "explain" = "Info";
@@ -230,7 +231,7 @@
 "play_again" = "Zagraj poziom ponownie";
 "plug" = "Wtyczka";
 "rate" = "Oceń grę";
-"rules" = "Wypełnij pasek, aby przejść do następnego poziomu. Za każdym razem wypełnia się inaczej: odkryj jak, palcami albo telefonem.\n\nUtknęło? W końcu pojawi się „?”.";
+"rules" = "Wypełnij pasek, aby przejść do następnego poziomu. Za każdym razem wypełnia się inaczej: odkryj jak, palcami albo telefonem.\n\nUtknęło? Po chwili pojawi się „?”: daje wskazówki i pozwala pominąć poziom.";
 "run_go" = "Zaczynamy";
 "run_new_record" = "Nowy rekord!";
 "run_passed" = "Pominięte poziomy: %1$d";
@@ -308,7 +309,7 @@
 "scene99" = "99 procent i kółko, które kręci się bez końca";
 "settings" = "Opcje";
 "skip" = "Pomiń ten poziom ›";
-"skip_for_a_token" = "Pominąć ten poziom za żeton?\nPozostałe żetony: %1$d";
+"skip_for_a_token" = "Pominąć ten poziom za żeton?\nWygraj go później, a odzyskasz żeton.\nPozostałe żetony: %1$d";
 "skip_for_free" = "Pominąć ten poziom? Na koszt firmy.";
 "skip_yes" = "Pomiń";
 "slider" = "Suwak";
@@ -317,7 +318,7 @@
 "stuck" = "Hej, utknęło?";
 "swipe" = "Kulka w prowadnicy";
 "the_end" = "Brawo, wszystkie paski są pełne!\nDziękujemy za grę. Będzie więcej poziomów.";
-"tokens" = "Żetony: %1$d";
+"tokens" = "Żetony: %1$d. Każdy pomija jeden poziom i wraca, gdy go wygrasz.";
 "w_add" = "Dodaj";
 "w_add_first" = "Na początek coś dodaj.";
 "w_and" = "I";

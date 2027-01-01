@@ -5,6 +5,7 @@
 "code_crownicles" = "Eh sì, gran bel gioco!";
 "code_good" = "Un gettone in più!";
 "code_used" = "Già usato";
+"code_wrong" = "Questo codice non fa nulla";
 "crownicles" = "Crownicles, un gioco d’avventura medievale";
 "crownicles_url" = "https://crownicles.com/en/";
 "explain" = "Info";
@@ -230,7 +231,7 @@
 "play_again" = "Rigioca un livello";
 "plug" = "Una spina elettrica";
 "rate" = "Valuta il gioco";
-"rules" = "Riempi la barra per passare al livello successivo. Si riempie ogni volta in modo diverso: scopri come, con le dita o con il telefono.\n\nBloccato? Prima o poi appare un «?».";
+"rules" = "Riempi la barra per passare al livello successivo. Si riempie ogni volta in modo diverso: scopri come, con le dita o con il telefono.\n\nBloccato? Dopo un po' appare un «?»: dà indizi e permette di saltare il livello.";
 "run_go" = "Andiamo";
 "run_new_record" = "Nuovo record!";
 "run_passed" = "Livelli saltati: %1$d";
@@ -308,7 +309,7 @@
 "scene99" = "99 per cento, e una rotella che gira senza fine";
 "settings" = "Opzioni";
 "skip" = "Salta questo livello ›";
-"skip_for_a_token" = "Saltare questo livello per un gettone?\nGettoni rimasti: %1$d";
+"skip_for_a_token" = "Saltare questo livello per un gettone?\nVincilo più tardi per riavere il gettone.\nGettoni rimasti: %1$d";
 "skip_for_free" = "Saltare questo livello? Offre la casa.";
 "skip_yes" = "Salta";
 "slider" = "Un cursore";
@@ -317,7 +318,7 @@
 "stuck" = "Ehi, bloccato?";
 "swipe" = "Una pallina nella sua guida";
 "the_end" = "Bravo, tutte le barre sono piene!\nGrazie per aver giocato. Arriveranno altri livelli.";
-"tokens" = "Gettoni: %1$d";
+"tokens" = "Gettoni: %1$d. Ognuno salta un livello, e torna quando lo vinci.";
 "w_add" = "Aggiungi";
 "w_add_first" = "Aggiungi qualcosa per iniziare.";
 "w_and" = "E";

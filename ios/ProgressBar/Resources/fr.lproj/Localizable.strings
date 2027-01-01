@@ -5,6 +5,7 @@
 "code_crownicles" = "Ah ouais, super jeu !";
 "code_good" = "Un jeton de plus !";
 "code_used" = "Déjà utilisé";
+"code_wrong" = "Ce code ne donne rien";
 "crownicles" = "Crownicles, un jeu d'aventure médiéval";
 "crownicles_url" = "https://crownicles.com/";
 "explain" = "Tuto";
@@ -192,7 +193,7 @@
 "hint_89_2" = "Tournez-le doucement, comme un volant. Le bon endroit se sent.";
 "hint_8_1" = "Glissez, et gardez un œil sur la barre du haut.";
 "hint_8_2" = "Le bout du curseur n'est pas le bon endroit.";
-"hint_90_1" = "Ça ne passe pas par là. Et par là ?";
+"hint_90_1" = "Ça ne passe pas par là. Et par l'autre côté ?";
 "hint_90_2" = "On sort par un bord, on revient par l'autre.";
 "hint_91_1" = "Plus on tire dessus, plus il serre.";
 "hint_91_2" = "Un nœud se défait par les bouts.";
@@ -230,7 +231,7 @@
 "play_again" = "Rejouer un niveau";
 "plug" = "Une prise électrique";
 "rate" = "Noter le jeu";
-"rules" = "Remplissez la barre pour passer au niveau suivant. Elle se remplit chaque fois autrement : à vous de trouver comment, avec les doigts ou avec le téléphone.\n\nVous séchez ? Un « ? » finit par apparaître.";
+"rules" = "Remplissez la barre pour passer au niveau suivant. Elle se remplit chaque fois autrement : à vous de trouver comment, avec les doigts ou avec le téléphone.\n\nVous séchez ? Au bout d'un moment, un « ? » apparaît : il donne des indices, et permet de passer le niveau.";
 "run_go" = "C'est parti";
 "run_new_record" = "Nouveau record !";
 "run_passed" = "Niveaux passés : %1$d";
@@ -308,7 +309,7 @@
 "scene99" = "99 pour cent, et une roue qui tourne sans fin";
 "settings" = "Réglages";
 "skip" = "Passer ce niveau ›";
-"skip_for_a_token" = "Passer ce niveau contre un jeton ?\nJetons restants : %1$d";
+"skip_for_a_token" = "Passer ce niveau contre un jeton ?\nGagnez-le plus tard pour récupérer le jeton.\nJetons restants : %1$d";
 "skip_for_free" = "Passer ce niveau ? C'est cadeau.";
 "skip_yes" = "Passer";
 "slider" = "Un curseur";
@@ -317,7 +318,7 @@
 "stuck" = "Hé, ça coince ?";
 "swipe" = "Une bille dans sa glissière";
 "the_end" = "Bravo, toutes les barres sont pleines !\nMerci d'avoir joué. D'autres niveaux arriveront.";
-"tokens" = "Jetons : %1$d";
+"tokens" = "Jetons : %1$d. Chacun permet de passer un niveau, et revient quand vous le gagnez.";
 "w_add" = "Ajouter";
 "w_add_first" = "Ajoutez un objet pour commencer.";
 "w_and" = "Et";

@@ -5,6 +5,7 @@
 "code_crownicles" = "Oh yeah, great game!";
 "code_good" = "One more token!";
 "code_used" = "Already used";
+"code_wrong" = "This code does nothing";
 "crownicles" = "Crownicles, a medieval adventure game";
 "crownicles_url" = "https://crownicles.com/en/";
 "explain" = "Info";
@@ -230,7 +231,7 @@
 "play_again" = "Play a level again";
 "plug" = "A power plug";
 "rate" = "Rate the game";
-"rules" = "Fill the bar to reach the next level. It fills differently every time: it is up to you to find out how, with your fingers or with the phone.\n\nStuck? A “?” shows up in the end.";
+"rules" = "Fill the bar to reach the next level. It fills differently every time: it is up to you to find out how, with your fingers or with the phone.\n\nStuck? After a while, a “?” shows up: it gives hints, and a way to skip the level.";
 "run_go" = "Let's go";
 "run_new_record" = "A new best time!";
 "run_passed" = "Levels skipped: %1$d";
@@ -308,7 +309,7 @@
 "scene99" = "99 percent, and a wheel that keeps turning";
 "settings" = "Settings";
 "skip" = "Skip this level ›";
-"skip_for_a_token" = "Skip this level for a token?\nTokens left: %1$d";
+"skip_for_a_token" = "Skip this level for a token?\nWin it later to get the token back.\nTokens left: %1$d";
 "skip_for_free" = "Skip this level? It is on the house.";
 "skip_yes" = "Skip";
 "slider" = "A slider";
@@ -317,7 +318,7 @@
 "stuck" = "Hey, stuck?";
 "swipe" = "A ball in its slide";
 "the_end" = "Well done, every bar is full!\nThank you for playing. More levels will come.";
-"tokens" = "Tokens: %1$d";
+"tokens" = "Tokens: %1$d. Each one skips a level, and comes back once you win it.";
 "w_add" = "Add";
 "w_add_first" = "Add something to begin with.";
 "w_and" = "And";

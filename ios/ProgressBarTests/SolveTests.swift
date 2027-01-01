@@ -604,7 +604,7 @@ final class SolveTests: XCTestCase {
             level.offerHelp()
             level.help()
             level.help()
-            XCTAssertLessThan(level.clues!.frame.maxY, level.barY - 8, "\(id)")
+            XCTAssertLessThan(level.clues!.frame.maxY, level.bar.isHidden ? level.barY : max(level.bar.frame.minY + 4, 92), "\(id)")
         }
     }
 

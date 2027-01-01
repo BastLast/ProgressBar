@@ -25,6 +25,7 @@ import androidx.core.content.getSystemService
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnLayout
+import androidx.core.view.doOnNextLayout
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import com.bastlast.progressbar.Achievements
@@ -232,7 +233,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
             findViewById<View>(R.id.level).doOnLayout { placeClock() }
         }
         if (needsAnObject) after(WAY_OUT_MS, ::showWayOut)
-        after(if (inRun) HELP_IN_RUN_MS else helpDelay()) { if (clues == 0 && !needsAnObject) appear(findViewById(R.id.help)) }
+        after(if (inRun) HELP_IN_RUN_MS else helpDelay()) { if (clues == 0 && !needsAnObject) callAttention(findViewById(R.id.help)) }
         patience.stir()
         after(SECOND_MS, ::waitWithThem)
         listenToMoves()
@@ -342,6 +343,12 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         }
         findViewById<View>(R.id.help).isVisible = false
         appear(findViewById(R.id.hints))
+        findViewById<View>(R.id.hints).doOnNextLayout { hints ->
+            // Both clues do not fit where the bar is higher than elsewhere
+            if (hints.bottom > bar.top && bar.top < hints.rootView.height / 3) {
+                hints.post { findViewById<View>(R.id.hint_before).isVisible = false }
+            }
+        }
         play(Sound.HINT)
     }
 
@@ -353,6 +360,15 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         findViewById<View>(R.id.hint).isVisible = false
         findViewById<TextView>(R.id.more).setText(R.string.help)
         appear(findViewById(R.id.hints))
+    }
+
+    /** Small and in a corner, the "?" says that it has come. */
+    private fun callAttention(help: View) {
+        if (help.isVisible) {
+            return
+        }
+        appear(help)
+        after(ENTRANCE_MS + 80) { ObjectAnimator.ofFloat(help, View.TRANSLATION_Y, 0f, -ENTRANCE_PX, 0f, -ENTRANCE_PX / 3, 0f).setDuration(CALL_MS).start() }
     }
 
     private fun appear(view: View) {
@@ -477,6 +493,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         private const val CURTAIN_MS = 260L
         private const val ENTRANCE_MS = 320L
         private const val ENTRANCE_PX = 36f
+        private const val CALL_MS = 500L
         private const val SHAKE_PX = 24f
         private const val SHAKE_MS = 280L
         private const val SWOLLEN = 2.2f

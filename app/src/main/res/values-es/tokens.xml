@@ -2,16 +2,17 @@
 <!-- Passing over a level, and starting over -->
 <resources>
     <string name="more_help">Otra pista ›</string>
-    <string name="skip_for_a_token">¿Saltar este nivel por una ficha?\nFichas restantes: %1$d</string>
+    <string name="skip_for_a_token">¿Saltar este nivel por una ficha?\nGánalo más tarde y recuperarás la ficha.\nFichas restantes: %1$d</string>
     <string name="skip_for_free">¿Saltar este nivel? Invita la casa.</string>
     <string name="skip_yes">Saltar</string>
     <string name="keep_searching">Sigo buscando</string>
     <string name="no_token">¡No quedan fichas! Vuelve y gana un nivel saltado: te devolverá la suya.</string>
     <string name="stuck">Eh, ¿te has atascado?</string>
-    <string name="tokens">Fichas: %1$d</string>
+    <string name="tokens">Fichas: %1$d. Cada una salta un nivel y vuelve cuando lo ganas.</string>
     <string name="code">¿Un código?</string>
     <string name="code_good">¡Una ficha más!</string>
     <string name="code_used">Ya usado</string>
+    <string name="code_wrong">Este código no hace nada</string>
     <string name="start_over_title">Lo hemos revuelto todo</string>
     <string name="start_over">Niveles nuevos por todas partes, y los antiguos tan cambiados que tu progreso ya no significaba nada. ¡Todos empezamos de cero!\n\nPara que nos perdones, aquí tienes una ficha más para saltar un nivel.</string>
     <string name="start_over_go">¡Vamos!</string>

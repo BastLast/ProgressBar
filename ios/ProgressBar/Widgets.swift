@@ -239,7 +239,7 @@ final class Key: UIControl {
 
     override var isEnabled: Bool {
         didSet {
-            alpha = isEnabled ? 1 : 0.3
+            alpha = isEnabled ? 1 : 0.45
             accessibilityTraits = isEnabled ? .button : [.button, .notEnabled]
         }
     }

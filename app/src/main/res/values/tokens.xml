@@ -2,16 +2,17 @@
 <!-- Passing over a level, and starting over -->
 <resources>
     <string name="more_help">Another clue ›</string>
-    <string name="skip_for_a_token">Skip this level for a token?\nTokens left: %1$d</string>
+    <string name="skip_for_a_token">Skip this level for a token?\nWin it later to get the token back.\nTokens left: %1$d</string>
     <string name="skip_for_free">Skip this level? It is on the house.</string>
     <string name="skip_yes">Skip</string>
     <string name="keep_searching">Keep looking</string>
     <string name="no_token">No tokens left! Go back and win a level you skipped: it will give its token back.</string>
     <string name="stuck">Hey, stuck?</string>
-    <string name="tokens">Tokens: %1$d</string>
+    <string name="tokens">Tokens: %1$d. Each one skips a level, and comes back once you win it.</string>
     <string name="code">A code?</string>
     <string name="code_good">One more token!</string>
     <string name="code_used">Already used</string>
+    <string name="code_wrong">This code does nothing</string>
     <string name="start_over_title">We shook everything up</string>
     <string name="start_over">New levels everywhere, and the old ones so reworked that your progress no longer meant anything. So everyone starts over!\n\nTo make up for it, here is one more token to skip a level.</string>
     <string name="start_over_go">Let\'s go</string>

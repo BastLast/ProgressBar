@@ -2,16 +2,17 @@
 <!-- Passing over a level, and starting over -->
 <resources>
     <string name="more_help">Un autre indice ›</string>
-    <string name="skip_for_a_token">Passer ce niveau contre un jeton ?\nJetons restants : %1$d</string>
+    <string name="skip_for_a_token">Passer ce niveau contre un jeton ?\nGagnez-le plus tard pour récupérer le jeton.\nJetons restants : %1$d</string>
     <string name="skip_for_free">Passer ce niveau ? C\'est cadeau.</string>
     <string name="skip_yes">Passer</string>
     <string name="keep_searching">Je cherche encore</string>
     <string name="no_token">Plus de jeton ! Revenez gagner un niveau passé : il vous rendra le sien.</string>
     <string name="stuck">Hé, ça coince ?</string>
-    <string name="tokens">Jetons : %1$d</string>
+    <string name="tokens">Jetons : %1$d. Chacun permet de passer un niveau, et revient quand vous le gagnez.</string>
     <string name="code">Un code ?</string>
     <string name="code_good">Un jeton de plus !</string>
     <string name="code_used">Déjà utilisé</string>
+    <string name="code_wrong">Ce code ne donne rien</string>
     <string name="start_over_title">On a tout chamboulé</string>
     <string name="start_over">Des nouveaux niveaux partout, et les anciens tellement remaniés que votre progression ne voulait plus rien dire. On repart de zéro !\n\nPour se faire pardonner, voici un jeton de plus pour passer un niveau.</string>
     <string name="start_over_go">C\'est parti</string>

@@ -78,6 +78,6 @@ class MainActivity : Screen(R.layout.activity_main) {
         const val RISE_PX = 36f
         const val RISE_MS = 280L
         const val CASCADE_MS = 70L
-        const val DIM = 0.3f
+        const val DIM = 0.45f
     }
 }

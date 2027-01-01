@@ -5,6 +5,7 @@
 "code_crownicles" = "Oh iya, gim keren!";
 "code_good" = "Dapat satu token!";
 "code_used" = "Sudah dipakai";
+"code_wrong" = "Kode ini tidak berfungsi";
 "crownicles" = "Crownicles, gim petualangan abad pertengahan";
 "crownicles_url" = "https://crownicles.com/en/";
 "explain" = "Info";
@@ -230,7 +231,7 @@
 "play_again" = "Main ulang satu level";
 "plug" = "Colokan listrik";
 "rate" = "Beri nilai";
-"rules" = "Isi bilahnya untuk lanjut ke level berikutnya. Cara mengisinya selalu berbeda: temukan caranya, dengan jari atau dengan ponsel.\n\nBuntu? Nanti “?” akan muncul.";
+"rules" = "Isi bilahnya untuk lanjut ke level berikutnya. Cara mengisinya selalu berbeda: temukan caranya, dengan jari atau dengan ponsel.\n\nBuntu? Setelah beberapa saat, “?” akan muncul: isinya petunjuk, dan jalan untuk melewati level.";
 "run_go" = "Ayo mulai";
 "run_new_record" = "Rekor baru!";
 "run_passed" = "Level dilewati: %1$d";
@@ -308,7 +309,7 @@
 "scene99" = "99 persen, dan roda yang terus berputar";
 "settings" = "Setelan";
 "skip" = "Lewati level ini ›";
-"skip_for_a_token" = "Lewati level ini dengan satu token?\nSisa token: %1$d";
+"skip_for_a_token" = "Lewati level ini dengan satu token?\nMenangkan nanti, dan tokennya akan kembali.\nSisa token: %1$d";
 "skip_for_free" = "Lewati level ini? Gratis dari kami.";
 "skip_yes" = "Lewati";
 "slider" = "Penggeser";
@@ -317,7 +318,7 @@
 "stuck" = "Hei, buntu?";
 "swipe" = "Bola di relnya";
 "the_end" = "Hebat, semua bilah sudah penuh!\nTerima kasih sudah bermain. Akan ada level baru.";
-"tokens" = "Token: %1$d";
+"tokens" = "Token: %1$d. Satu token melewati satu level, dan kembali setelah level itu dimenangkan.";
 "w_add" = "Tambah";
 "w_add_first" = "Tambahkan sesuatu dulu.";
 "w_and" = "Dan";

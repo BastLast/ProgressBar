@@ -6,10 +6,11 @@ import android.widget.GridLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.core.view.doOnLayout
+import androidx.core.widget.TextViewCompat
 import com.bastlast.progressbar.levels.LEVELS
 import com.bastlast.progressbar.levels.id
 
-/** Every level, to play one again; those passed over are paler, those not reached yet dim. */
+/** Every level, to play one again; those passed over are paler, over a bar still to fill, those not reached yet dim. */
 class LevelChoice : Screen(R.layout.activity_level_choice) {
     private var current: Class<*>? = null
 
@@ -36,9 +37,12 @@ class LevelChoice : Screen(R.layout.activity_level_choice) {
                 isEnabled = Progress.isOpen(this@LevelChoice, screen)
                 alpha = when {
                     !isEnabled -> 0.25f
-                    screen.id in skipped -> 0.6f
+                    screen.id in skipped -> 0.7f
                     else -> 1f
                 }
+                val isPassed = isEnabled && screen.id in skipped
+                (this as TextView).setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, 0, if (isPassed) R.drawable.still_empty else 0)
+                TextViewCompat.setCompoundDrawableTintList(this, textColors)
                 setOnClickListener { startActivity(Intent(this@LevelChoice, screen)) }
             }
         }
