@@ -57,6 +57,12 @@ class WordPad(page: Page, now: String, private val done: (String) -> Unit) : Lin
         change(keys)
     }
 
+    /** Those of the screen were given before it came. */
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        ViewCompat.requestApplyInsets(this)
+    }
+
     private fun change(new: List<String>) {
         keys = new
         line.alpha = if (keys.isEmpty()) 0.5f else 1f

@@ -2,7 +2,7 @@ package com.bastlast.progressbar.workshop
 
 import android.annotation.SuppressLint
 import android.graphics.drawable.GradientDrawable
-import android.text.TextUtils
+import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -14,6 +14,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
+import androidx.core.widget.TextViewCompat
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.paint
 import kotlin.math.min
@@ -55,8 +56,9 @@ class Tile(private val page: Page, private val wide: Int, private val high: Int)
         setTextColor(colour)
         gravity = Gravity.CENTER
         maxLines = 1
-        ellipsize = TextUtils.TruncateAt.END
-        setPadding(page.dp(8), 0, page.dp(8), page.dp(6))
+        // A long name is written smaller
+        TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(this, 8, 13, 1, TypedValue.COMPLEX_UNIT_SP)
+        setPadding(page.dp(8), 0, page.dp(8), page.dp(5))
     }
 
     fun named(name: String, act: () -> Unit) = apply {
@@ -70,7 +72,7 @@ class Tile(private val page: Page, private val wide: Int, private val high: Int)
         ground(page.paint(R.attr.fill))
         foreground = null
         put(sign(name, 30, onFill), Gravity.CENTER, bottom = page.dp(12))
-        put(caption(title, onFill), Gravity.BOTTOM, LayoutParams.MATCH_PARENT)
+        put(caption(title, onFill), Gravity.BOTTOM, LayoutParams.MATCH_PARENT, page.dp(25))
         contentDescription = title
     }
 
@@ -85,7 +87,7 @@ class Tile(private val page: Page, private val wide: Int, private val high: Int)
             val share = if (caption == null) 1f else 0.76f
             put(picture, Gravity.TOP or Gravity.CENTER_HORIZONTAL, (wide * share).roundToInt(), (high * share).roundToInt())
         }
-        if (caption != null) put(caption(caption, inks.ink), Gravity.BOTTOM, LayoutParams.MATCH_PARENT)
+        if (caption != null) put(caption(caption, inks.ink), Gravity.BOTTOM, LayoutParams.MATCH_PARENT, page.dp(25))
         if (rank != null) badge("$rank", null, inks)
         contentDescription = caption ?: ((if (rank == null) "" else "$rank. ") + (recipe?.clue?.takeIf { it.isNotEmpty() }?.let(page::read) ?: page.words("w_one_level")))
     }

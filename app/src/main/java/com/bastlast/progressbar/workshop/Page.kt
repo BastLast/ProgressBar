@@ -101,7 +101,10 @@ abstract class Page : Screen(R.layout.workshop) {
     private fun write(hint: String, kind: Int, now: String, done: (EditText) -> Unit): (EditText) -> Unit = { field ->
         field.isVisible = true
         field.hint = hint
+        val font = field.typeface
         field.inputType = kind
+        // Android writes what looks like a password with letters of its own
+        field.typeface = font
         field.setText(now)
         field.selectAll()
         field.setOnEditorActionListener { _, action, _ -> (action == EditorInfo.IME_ACTION_DONE || action == EditorInfo.IME_NULL).also { if (it) done(field) } }
@@ -130,8 +133,15 @@ abstract class Page : Screen(R.layout.workshop) {
         if (field != null) {
             // Above the keyboard, which covers more than half of the screen
             (card.layoutParams as FrameLayout.LayoutParams).gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
-            card.updatePadding(top = dp(14), bottom = dp(14))
-            field(veil.findViewById(R.id.field))
+            card.updatePadding(top = dp(12), bottom = dp(14))
+            // Between its two keys, for them to be seen on the smallest screen
+            val place = veil.findViewById<EditText>(R.id.field)
+            (place.parent as ViewGroup).removeView(place)
+            row.addView(place, 1)
+            (place.layoutParams as LinearLayout.LayoutParams).topMargin = 0
+            (row.layoutParams as LinearLayout.LayoutParams).topMargin = dp(10)
+            row.gravity = Gravity.CENTER_VERTICAL
+            field(place)
         }
         veil.alpha = 0f
         card.translationY = dp(24).toFloat()

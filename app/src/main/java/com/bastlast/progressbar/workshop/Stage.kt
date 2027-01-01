@@ -336,6 +336,9 @@ class Curtain(context: Context, private val colour: Int) : View(context) {
 
     init {
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
+        // Over whatever is asked meanwhile
+        elevation = 100f
+        outlineProvider = null
     }
 
     private fun move(milliseconds: Long, end: () -> Unit, shape: Canvas.(Float) -> Unit) {

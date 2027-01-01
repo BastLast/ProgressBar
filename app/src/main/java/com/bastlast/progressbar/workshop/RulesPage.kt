@@ -125,7 +125,7 @@ class RulesPage : DraftPage() {
         fun set(how: (Rule) -> Rule) = change { it.changeRule(index, how) }
         val sentence = Sentence(this).apply {
             setPadding(dp(14), dp(5), dp(12), dp(7))
-            kept = dp(96)
+            kept = dp(108)
             indent = dp(26)
         }
         card.addView(sentence)

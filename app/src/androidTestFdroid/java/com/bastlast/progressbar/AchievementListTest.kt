@@ -42,6 +42,15 @@ class AchievementListTest : Player() {
 
     private fun name(achievement: Achievement) = Trophies.name(context, achievement)
 
+    /** What is said of one in the list, where those out of reach are not. */
+    private fun List<String>.of(achievement: Achievement) = this[Achievements.all(context).indexOf(achievement)]
+
+    /** Nobody can share a level from here yet: what rewards it is not told of. */
+    @Test fun whatIsOutOfReachIsNotListed() {
+        val ofCodes = listOf(Achievement.YOUR_TURN, Achievement.ONE_AFTER_ANOTHER, Achievement.MAIL, Achievement.PARCEL, Achievement.AUDIENCE)
+        assertEquals(if (TheMail.isHere(context)) emptyList() else ofCodes, Achievement.entries - Achievements.all(context).toSet())
+    }
+
     @Test fun oneEarnedIsToldOnceWithItsSound() {
         val heard = mutableListOf<Sound>()
         Sounds.listener = { sound, _ -> heard += sound }
@@ -107,7 +116,7 @@ class AchievementListTest : Player() {
         tellAll()
         context.deleteFile("done")
         assertEquals(3, Trophies.countEarned(context))
-        assertTrue(said()[Achievement.RISING.ordinal].endsWith(context.getString(R.string.achievement_earned)))
+        assertTrue(said().of(Achievement.RISING).endsWith(context.getString(R.string.achievement_earned)))
     }
 
     @Test fun theListTellsHowFarEachIs() {
@@ -115,26 +124,26 @@ class AchievementListTest : Player() {
         tellAll()
         Achievements.mistake(context)
         val said = said()
-        assertEquals(Achievement.entries.size, said.size)
+        assertEquals(Achievements.all(context).size, said.size)
         val earned = context.getString(R.string.achievement_earned)
-        assertEquals("${name(Achievement.HANDFUL)}\n${Trophies.text(context, Achievement.HANDFUL)}\n$earned", said[Achievement.HANDFUL.ordinal])
-        assertTrue(said[Achievement.RISING.ordinal].endsWith("7/10"))
-        assertTrue(said[Achievement.HALF.ordinal].endsWith("7/50"))
-        assertTrue(said[Achievement.MISTAKES.ordinal].endsWith("1/100"))
-        assertEquals("no progress for what is done at once", "${name(Achievement.NO_NET)}\n${Trophies.text(context, Achievement.NO_NET)}", said[Achievement.NO_NET.ordinal])
-        assertEquals(context.getString(R.string.achievements_title, 2, 19), shown()!!.let { list -> onScreen { list.findViewById<TextView>(R.id.achievements_title).text.toString() } })
+        assertEquals("${name(Achievement.HANDFUL)}\n${Trophies.text(context, Achievement.HANDFUL)}\n$earned", said.of(Achievement.HANDFUL))
+        assertTrue(said.of(Achievement.RISING).endsWith("7/10"))
+        assertTrue(said.of(Achievement.HALF).endsWith("7/50"))
+        assertTrue(said.of(Achievement.MISTAKES).endsWith("1/100"))
+        assertEquals("no progress for what is done at once", "${name(Achievement.NO_NET)}\n${Trophies.text(context, Achievement.NO_NET)}", said.of(Achievement.NO_NET))
+        assertEquals(context.getString(R.string.achievements_title, 2, Achievements.all(context).size), shown()!!.let { list -> onScreen { list.findViewById<TextView>(R.id.achievements_title).text.toString() } })
     }
 
     @Test fun theSecretOnesShowOnlyOnceEarned() {
-        val secrets = listOf(Achievement.COOL_HEAD, Achievement.STEADY_HAND, Achievement.PURR, Achievement.GOOD_COMPANY)
+        val secrets = listOf(Achievement.OWN_TRAP, Achievement.COOL_HEAD, Achievement.STEADY_HAND, Achievement.PURR, Achievement.GOOD_COMPANY)
         assertEquals(secrets, Achievement.entries.filter { Trophies.isSecret(context, it) })
         val secret = context.getString(R.string.achievement_secret)
-        said().let { said -> secrets.forEach { assertEquals(secret, said[it.ordinal]) } }
+        said().let { said -> secrets.forEach { assertEquals(secret, said.of(it)) } }
         Achievements.earn(context, Achievement.PURR)
         val said = said()
-        assertTrue(name(Achievement.PURR) in said[Achievement.PURR.ordinal])
-        assertTrue(Trophies.text(context, Achievement.PURR) in said[Achievement.PURR.ordinal])
-        (secrets - Achievement.PURR).forEach { assertEquals(secret, said[it.ordinal]) }
+        assertTrue(name(Achievement.PURR) in said.of(Achievement.PURR))
+        assertTrue(Trophies.text(context, Achievement.PURR) in said.of(Achievement.PURR))
+        (secrets - Achievement.PURR).forEach { assertEquals(secret, said.of(it)) }
     }
 
     @Test fun theCardsLeadToTheListAndTheListBack() {

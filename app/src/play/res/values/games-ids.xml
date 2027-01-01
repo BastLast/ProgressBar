@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   The identifiers of Google Play Games, in the format the Play Console gives them (Achievements, "Get resources"):
-  once store/succes is imported, copy here the 19 values starting with "Cgk". The names are those the console
+  once store/succes is imported, copy here the 30 values starting with "Cgk". The names are those the console
   makes from the English names of the achievements. An empty one is simply not sent.
 -->
 <resources>

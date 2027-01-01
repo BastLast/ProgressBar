@@ -15,19 +15,23 @@ YELLOW, CORAL, BLUE, GREEN, VIOLET, ORANGE, PINK = '#FFD23F', '#FF6B5E', '#4CC9F
 INK = '#0B0B0C'
 
 # icon, steps (0: all at once), hidden, points
-ACHIEVEMENTS = [
+GAME = [
     ('first-drop', 0, False, 5), ('a-handful', 5, False, 5), ('on-the-rise', 10, False, 10), ('a-little-nudge', 0, False, 5),
     ('change-of-outfit', 3, False, 10), ('a-quarter-full', 25, False, 25), ('half-full', 50, False, 50), ('full-to-the-brim', 0, False, 150),
     ('no-safety-net', 0, False, 25), ('high-wire', 0, False, 60), ('against-the-clock', 0, False, 30), ('stubborn', 0, False, 30),
     ('rematch', 0, False, 25), ('practice-makes-perfect', 100, False, 20), ('just-for-fun', 10, False, 15),
     ('cool-head', 0, True, 15), ('steady-hand', 0, True, 20), ('purr', 0, True, 10), ('in-good-company', 0, True, 10),
 ]
-# Those of the workshop, which only the iPhone game has: drawn here, and out of the file for Google until Android has it
+# Those of the workshop, whose texts are in atelier/
 WORKSHOP = [
     ('home-made', 0, False, 10), ('foreman', 5, False, 25), ('not-a-bar-in-sight', 0, False, 20), ('mad-scientist', 0, False, 30),
     ('own-trap', 0, True, 15), ('chain-reaction', 0, False, 25), ('your-turn', 0, False, 15), ('one-after-another', 0, False, 20),
     ('you-have-mail', 0, False, 10), ('special-delivery', 0, False, 15), ('good-audience', 10, False, 40),
 ]
+# In the order of both games: the secret ones come last
+SECRETS = 4
+def ordered(game, workshop): return game[:-SECRETS] + workshop + game[-SECRETS:]
+ACHIEVEMENTS = ordered(GAME, WORKSHOP)
 
 # The drawings, on a square of 512 whose corners Android hides under a circle
 LINE = f'fill="none" stroke="{INK}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"'
@@ -68,10 +72,6 @@ DRAWINGS = {
     'good-audience': (VIOLET, ''.join(f'<circle cx="{x}" cy="{y}" r="{s}" fill="{INK}"/><path d="M{x - 1.6 * s} {y + 3 * s}a{1.6 * s} {1.6 * s} 0 0 1 {3.2 * s} 0Z" fill="{INK}"/>' for x, y, s in ((150, 216, 36), (362, 216, 36), (256, 250, 48)))),
 }
 
-def workshop():
-    """The same for the workshop, for who sets them up in App Store Connect."""
-    return {file.removesuffix('.txt'): read(f'{HERE}/atelier/{file}', WORKSHOP) for file in sorted(os.listdir(f'{HERE}/atelier'))}
-
 def read(file, achievements):
     with open(file, encoding='utf8') as lines:
         rows = [line.rstrip('\n').split(' | ') for line in lines if line.strip()]
@@ -87,8 +87,7 @@ def texts():
     found = {}
     for file in sorted(os.listdir(f'{HERE}/textes')):
         locale = file.removesuffix('.txt')
-        rows = read(f'{HERE}/textes/{file}', ACHIEVEMENTS)
-        found[locale] = rows
+        found[locale] = ordered(read(f'{HERE}/textes/{file}', GAME), read(f'{HERE}/atelier/{file}', WORKSHOP))
     assert set(found) == {folder for folder in os.listdir(f'{HERE}/..') if os.path.exists(f'{HERE}/../{folder}/fiche.txt')}, 'the languages of the store'
     return found
 
@@ -107,13 +106,11 @@ def write(name, rows):
 if __name__ == '__main__':
     languages = texts()
     english = languages[DEFAULT]
-    assert all(points % 5 == 0 and 5 <= points <= 200 for *_, points in ACHIEVEMENTS + WORKSHOP)
-    made = workshop()
-    assert set(made) == set(languages), 'the workshop in every language'
+    assert all(points % 5 == 0 and 5 <= points <= 200 for *_, points in ACHIEVEMENTS)
     if '--csv' not in sys.argv:
         os.makedirs(f'{HERE}/icones', exist_ok=True)
         with ThreadPoolExecutor(4) as pool:
-            list(pool.map(draw, [icon for icon, *_ in ACHIEVEMENTS + WORKSHOP]))
+            list(pool.map(draw, [icon for icon, *_ in ACHIEVEMENTS]))
     write('AchievementsMetadata.csv', [(name, description, bool(steps), steps or '', 'Hidden' if hidden else 'Revealed', points, order)
           for order, ((name, description), (_, steps, hidden, points)) in enumerate(zip(english, ACHIEVEMENTS), 1)])
     write('AchievementsLocalizations.csv', [(name, *rows[index], locale) for index, (name, _) in enumerate(english) for locale, rows in languages.items() if locale != DEFAULT])
