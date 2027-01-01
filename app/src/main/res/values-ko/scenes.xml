@@ -21,13 +21,13 @@
     <string name="scene41">막대는 저절로 차오르는 관이고, 물이 약한 곳에 닿으면 터짐. 아래 웅덩이에는 오리가 떠 있음</string>
     <string name="scene42">막대 자리에 점선, 그리고 위쪽 끝에서 화살표가 내려오는 화면</string>
     <string name="scene43">더 이상 차지 않는 두꺼운 막대와 가위</string>
-    <string name="scene44">숫자가 막대 왼쪽 끝에 서 있고, 막대는 시소처럼 기울어 있음</string>
+    <string name="scene44">놀이터의 시소가 막대임. 숫자가 왼쪽 끝에 서서 내리누르고, 반대쪽 끝에는 아이가 공중에 떠 있음</string>
     <string name="scene45">피아노 건반 일곱 개. 물결이 왼쪽에서 오른쪽으로 지나감</string>
     <string name="scene46">졸린 눈을 한 숫자와 천천히 흔들리는 요람</string>
     <string name="scene47">막대가 다섯 칸으로 되어 있음. 가운데 세 칸은 차 있고 양 끝 두 칸은 비어 있음</string>
     <string name="scene48">긁어낼 수 있는 막이 전체를 덮고 있고, 긁힌 모서리로 위가 열린 빈 막대의 끝이 보임</string>
     <string name="scene49">자물쇠와 비밀번호 입력란</string>
-    <string name="scene50">모래가 모두 아래에 있는 모래시계</string>
+    <string name="scene50">사막에 있는 모래시계. 모래가 모두 아래에 있고, 그 위에 아주 작은 사람이 파라솔 아래 누워 있음</string>
     <string name="scene51">막대는 없고, 시작과 끝이 있어야 할 곳에 점 두 개만 있음. 첫 번째 점이 뛰고 있음</string>
     <string name="scene53">비가 내리고, 뾰로통한 꼬마가 커다란 우산으로 막대를 젖지 않게 지키고 있음. 바람에 우산 가장자리가 들림</string>
     <string name="scene54">굴러가는 구슬과 화면 가장자리 구멍 둘레에서 뛰는 고리</string>
@@ -35,7 +35,7 @@
     <string name="scene56">옥수수 알 아홉 개가 든 프라이팬</string>
     <string name="scene57">막대 시작점의 달팽이</string>
     <string name="scene58">바늘이 있는 시계</string>
-    <string name="scene59">손가락을 피해 달아나는 구슬 세 개와 오른쪽이 열린 우리</string>
+    <string name="scene59">빨래하는 날. 공처럼 말아 놓은 양말 세 켤레가 손가락을 피해 굴러감. 옆에는 문이 열린 세탁기가 있음</string>
     <string name="scene60">막대 아래 바닥에는 농구공, 백보드에 적힌 0 아래에는 그물. 관중이 막대에 기대어 있음</string>
     <string name="scene61">울리는 전화기</string>
     <string name="scene62">막대 아래에 연못이 있고 옆에는 유령의 집이 있음. 모든 것이 물에 비치고, 물 위에서는 보이지 않는 유령까지 비침</string>
@@ -56,7 +56,7 @@
     <string name="scene78">바 대신 열린 지퍼가 있고, 손잡이는 왼쪽 끝에 있음</string>
     <string name="scene79">서커스의 두 기둥 사이에 밧줄처럼 매인 막대 위에서 곡예사가 균형을 잡고 있음. 발밑이 출렁임</string>
     <string name="scene80">서로 다른 깊이에 떠 있는 막대 조각 여섯 개</string>
-    <string name="scene81">단자 앞의 USB 메모리</string>
+    <string name="scene81">USB 메모리와 로봇 옆구리에 있는 단자. 로봇은 잠들어 있음. 막대가 배터리인데 방전됨</string>
     <string name="scene82">나무가 늘어선 지평선까지 뻗은 길, 그 끝의 아주 작은 막대, 그리고 앞쪽의 넓은 점선</string>
     <string name="scene83">게임 아이콘과 그것을 길게 누르는 손가락</string>
     <string name="scene84">야자수가 있는 작은 섬에서 아무렇지 않은 듯 휘파람을 부는 조난자. 막대는 수평선이고 반대쪽 끝에 아주 작은 배가 있음</string>

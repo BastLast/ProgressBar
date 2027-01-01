@@ -21,13 +21,13 @@
     <string name="scene41">Der Balken ist ein Rohr, das sich von selbst füllt und platzt, wenn das Wasser eine schwache Stelle erreicht; auf der Pfütze darunter schwimmt eine Ente</string>
     <string name="scene42">Striche statt des Balkens und ein Bildschirm mit einem Pfeil, der vom oberen Rand kommt</string>
     <string name="scene43">Ein dicker Balken, der sich nicht weiter füllt, und eine Schere</string>
-    <string name="scene44">Die Zahl steht am linken Ende des Balkens, der sich wie eine Wippe neigt</string>
+    <string name="scene44">Eine Wippe auf einem Spielplatz: Das ist der Balken. Die Zahl steht am linken Ende und drückt es hinunter; am anderen Ende sitzt ein Kind hoch in der Luft fest</string>
     <string name="scene45">Sieben Klaviertasten; eine Welle läuft von links nach rechts hindurch</string>
     <string name="scene46">Die Zahl hat müde Augen, darunter schaukelt langsam eine Wiege</string>
     <string name="scene47">Der Balken besteht aus fünf Feldern: Die drei mittleren sind voll, die zwei äußeren leer</string>
     <string name="scene48">Eine Schicht zum Rubbeln bedeckt alles; eine freigekratzte Ecke zeigt das Ende eines leeren, oben offenen Balkens</string>
     <string name="scene49">Ein Vorhängeschloss und ein Feld für ein Passwort</string>
-    <string name="scene50">Eine Sanduhr, deren Sand ganz unten liegt</string>
+    <string name="scene50">Eine Sanduhr in der Wüste, der ganze Sand ist unten. Darauf liegt jemand Winziges unter einem Sonnenschirm</string>
     <string name="scene51">Kein Balken, nur zwei Punkte, wo er anfangen und enden sollte; der erste pulsiert</string>
     <string name="scene53">Es regnet; jemand Kleines und Mürrisches hält den Balken unter einem großen Schirm trocken, und der Wind hebt dessen Ränder</string>
     <string name="scene54">Eine rollende Murmel und ein pulsierender Ring um ein Loch am Bildschirmrand</string>
@@ -35,7 +35,7 @@
     <string name="scene56">Eine Pfanne mit neun Maiskörnern</string>
     <string name="scene57">Eine Schnecke am Anfang des Balkens</string>
     <string name="scene58">Eine Uhr mit Zeigern</string>
-    <string name="scene59">Drei Murmeln, die vor dem Finger fliehen, und ein Gehege, das rechts offen ist</string>
+    <string name="scene59">Waschtag: Drei Paar Socken, zu Kugeln gerollt, kullern vor dem Finger davon. Daneben steht eine Waschmaschine mit offener Tür</string>
     <string name="scene60">Ein Basketball auf dem Boden unter dem Balken und ein Netz unter der Null, die auf einem Korbbrett steht; das Publikum lehnt am Balken</string>
     <string name="scene61">Ein klingelndes Telefon</string>
     <string name="scene62">Ein Teich unter dem Balken, neben einem Spukhaus. Alles spiegelt sich darin, auch ein Gespenst, das über dem Wasser nirgends zu sehen ist</string>
@@ -56,7 +56,7 @@
     <string name="scene78">Ein offener Reißverschluss anstelle des Balkens, der Schieber am linken Ende</string>
     <string name="scene79">Ein Akrobat balanciert auf dem Balken, der wie ein Seil zwischen zwei Zirkusmasten gespannt ist. Er federt unter seinen Füßen</string>
     <string name="scene80">Sechs Balkenstücke, die in unterschiedlicher Tiefe schweben</string>
-    <string name="scene81">Ein USB-Stecker vor seiner Buchse</string>
+    <string name="scene81">Ein USB-Stick vor seiner Buchse, und die sitzt in der Seite eines Roboters. Der Roboter schläft: Der Balken ist sein Akku, und der ist leer</string>
     <string name="scene82">Eine von Bäumen gesäumte Straße bis zum Horizont, ganz hinten ein winziger Balken und vorne breite Striche</string>
     <string name="scene83">Das Symbol des Spiels und ein Finger, der lange darauf drückt</string>
     <string name="scene84">Eine gestrandete Person auf einer winzigen Insel mit Palme pfeift, als wäre alles in Ordnung; der Balken ist der Horizont, an seinem anderen Ende ein winziges Schiff</string>

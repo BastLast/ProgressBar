@@ -21,13 +21,13 @@
     <string name="scene41">バーはひとりでに満ちていく管で、水が弱いところに届くと破れる。下の水たまりにはアヒルが浮かんでいる</string>
     <string name="scene42">バーの場所に点線、そして上端から矢印が下りてくる画面</string>
     <string name="scene43">増えるのが止まった太いバーと、はさみ</string>
-    <string name="scene44">バーの左端に数字がのり、シーソーのように傾いている</string>
+    <string name="scene44">公園のシーソーがバーになっている。数字が左端に乗って重みで沈み、反対の端では子どもが宙に浮いたまま</string>
     <string name="scene45">ピアノの鍵盤が7つ。左から右へ波が通りぬける</string>
     <string name="scene46">眠そうな目をした数字と、ゆっくりゆれるゆりかご</string>
     <string name="scene47">バーは5つのマスでできている。真ん中の3つはいっぱいで、両端の2つは空</string>
     <string name="scene48">全体がけずれる膜でおおわれ、けずれた角から、上が開いた空のバーの端が見えている</string>
     <string name="scene49">南京錠と、パスワードの入力欄</string>
-    <string name="scene50">砂がすべて下に落ちた砂時計</string>
+    <string name="scene50">砂漠に置かれた砂時計。砂はすべて下にあり、その上で小さな人がパラソルの下に寝そべっている</string>
     <string name="scene51">バーはなく、始まりと終わりの場所に点が二つだけ。最初の点が脈打っている</string>
     <string name="scene53">雨の中、むっつりした小さな人が大きな傘でバーを濡れないように守っている。風が傘のふちを持ち上げる</string>
     <string name="scene54">転がる玉と、画面の端の穴のまわりで脈打つ輪</string>
@@ -35,7 +35,7 @@
     <string name="scene56">トウモロコシの粒が9つ入ったフライパン</string>
     <string name="scene57">バーの始まりにいるカタツムリ</string>
     <string name="scene58">針のある時計</string>
-    <string name="scene59">指から逃げる3つの玉と、右側が開いた囲い</string>
+    <string name="scene59">洗濯の日。丸めた靴下が3組、指から転がって逃げる。そばには扉の開いた洗濯機がある</string>
     <string name="scene60">バーの下の床にバスケットボール、ボードに書かれたゼロの下にネット。観客がバーにもたれている</string>
     <string name="scene61">鳴っている電話</string>
     <string name="scene62">バーの下に池があり、そばにお化け屋敷が建っている。すべてが水面に映り、水の上には見えないお化けまで映っている</string>
@@ -56,7 +56,7 @@
     <string name="scene78">バーの代わりに開いたファスナー。スライダーは左端にある</string>
     <string name="scene79">サーカスの2本の柱の間に、綱のように張られたバー。その上で軽業師がバランスを取っている。足元がしなる</string>
     <string name="scene80">ちがう深さに浮かぶ、バーの6つのかけら</string>
-    <string name="scene81">差し込み口の前のUSBメモリ</string>
+    <string name="scene81">USBメモリと、その差し込み口。差し込み口はロボットの脇腹にある。ロボットは眠っている。バーは電池で、空っぽ</string>
     <string name="scene82">地平線まで続く並木道と、その果てにある小さなバー、そして手前の太い破線</string>
     <string name="scene83">ゲームのアイコンと、それを長く押す指</string>
     <string name="scene84">ヤシの木が生えた小さな島で、平気なふりをして口笛を吹く漂流者。バーは水平線で、反対の端に小さな船が見える</string>

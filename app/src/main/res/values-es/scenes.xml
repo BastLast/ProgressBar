@@ -21,13 +21,13 @@
     <string name="scene41">La barra es una tubería que se llena sola y revienta cuando el agua llega a un punto débil; un pato flota en el charco de abajo</string>
     <string name="scene42">Una línea de puntos en lugar de la barra, y una pantalla con una flecha que baja desde el borde superior</string>
     <string name="scene43">Una barra gruesa que deja de llenarse, y unas tijeras</string>
-    <string name="scene44">El número está sobre el extremo izquierdo de la barra, que se inclina como un balancín</string>
+    <string name="scene44">Un balancín en un parque infantil: es la barra. El número está en el extremo izquierdo y lo hunde; en el otro, un niño se ha quedado en el aire</string>
     <string name="scene45">Siete teclas de piano; una ola las recorre de izquierda a derecha</string>
     <string name="scene46">El número tiene los ojos medio cerrados, sobre una cuna que se mece despacio</string>
     <string name="scene47">La barra está hecha de cinco casillas: las tres del medio están llenas, las dos de los extremos están vacías</string>
     <string name="scene48">Una capa para rascar lo cubre todo; una esquina rascada deja ver el extremo de una barra vacía, abierta por arriba</string>
     <string name="scene49">Un candado, y un campo donde escribir una contraseña</string>
-    <string name="scene50">Un reloj de arena con toda la arena abajo</string>
+    <string name="scene50">Un reloj de arena en el desierto, con toda la arena abajo. Encima hay alguien diminuto tumbado bajo una sombrilla</string>
     <string name="scene51">No hay barra, solo dos puntos donde debería empezar y acabar; el primero late</string>
     <string name="scene53">Llueve; alguien pequeño y gruñón mantiene la barra seca bajo un gran paraguas, y el viento le levanta los bordes</string>
     <string name="scene54">Una canica que rueda, y un anillo que late alrededor de un agujero en el borde de la pantalla</string>
@@ -35,7 +35,7 @@
     <string name="scene56">Una sartén con nueve granos de maíz</string>
     <string name="scene57">Un caracol al principio de la barra</string>
     <string name="scene58">Un reloj de agujas</string>
-    <string name="scene59">Tres canicas que huyen del dedo, y un cercado abierto por la derecha</string>
+    <string name="scene59">Día de colada: tres pares de calcetines hechos una bola huyen rodando del dedo. Al lado, una lavadora con la puerta abierta</string>
     <string name="scene60">Un balón de baloncesto en el suelo, bajo la barra, y una red bajo el cero, pintado en un tablero; el público se apoya en la barra</string>
     <string name="scene61">Un teléfono que suena</string>
     <string name="scene62">Un estanque bajo la barra, junto a una casa encantada. Todo se refleja en él, incluso un fantasma que no se ve por ninguna parte sobre el agua</string>
@@ -56,7 +56,7 @@
     <string name="scene78">Una cremallera abierta en lugar de la barra, con el cursor en el extremo izquierdo</string>
     <string name="scene79">Un acróbata hace equilibrio sobre la barra, tendida como una cuerda entre dos postes de circo. Cede bajo sus pies</string>
     <string name="scene80">Seis trozos de barra que flotan a distintas profundidades</string>
-    <string name="scene81">Una llave USB delante de su puerto</string>
+    <string name="scene81">Una memoria USB frente a su puerto, que está en el costado de un robot. El robot duerme: la barra es su batería, y está descargada</string>
     <string name="scene82">Una carretera bordeada de árboles hasta el horizonte, una barra diminuta al fondo, y rayas anchas en primer plano</string>
     <string name="scene83">El icono del juego, y un dedo que lo mantiene pulsado</string>
     <string name="scene84">Un náufrago en una isla diminuta con una palmera silba como si nada; la barra es el horizonte, y en la otra punta hay un barco diminuto</string>

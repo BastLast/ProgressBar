@@ -21,13 +21,13 @@
     <string name="scene41">Pasek to rura, która napełnia się sama i pęka, gdy woda dojdzie do słabego miejsca; na kałuży poniżej pływa kaczka</string>
     <string name="scene42">Kreski zamiast paska i ekran ze strzałką schodzącą z górnej krawędzi</string>
     <string name="scene43">Gruby pasek, który przestał się napełniać, i nożyczki</string>
-    <string name="scene44">Liczba stoi na lewym końcu paska, który przechyla się jak huśtawka</string>
+    <string name="scene44">Huśtawka równoważna na placu zabaw: to pasek. Liczba stoi na lewym końcu i go przeważa; na drugim końcu dziecko zostało w powietrzu</string>
     <string name="scene45">Siedem klawiszy pianina; fala przebiega po nich od lewej do prawej</string>
     <string name="scene46">Liczba ma senne oczy, a pod nią powoli kołysze się kołyska</string>
     <string name="scene47">Pasek składa się z pięciu pól: trzy środkowe są pełne, dwa skrajne są puste</string>
     <string name="scene48">Warstwa do zdrapania zakrywa wszystko; w zdrapanym rogu widać koniec pustego paska, otwartego od góry</string>
     <string name="scene49">Kłódka i pole do wpisania hasła</string>
-    <string name="scene50">Klepsydra z całym piaskiem na dole</string>
+    <string name="scene50">Klepsydra na pustyni, cały piasek jest na dole. Leży na nim ktoś malutki, pod parasolem</string>
     <string name="scene51">Nie ma paska, tylko dwie kropki tam, gdzie powinien się zaczynać i kończyć; pierwsza pulsuje</string>
     <string name="scene53">Pada; ktoś mały i nadąsany osłania pasek dużym parasolem, a wiatr unosi jego brzegi</string>
     <string name="scene54">Tocząca się kulka i pulsujący pierścień wokół dziury przy krawędzi ekranu</string>
@@ -35,7 +35,7 @@
     <string name="scene56">Patelnia z dziewięcioma ziarnami kukurydzy</string>
     <string name="scene57">Ślimak na początku paska</string>
     <string name="scene58">Zegar ze wskazówkami</string>
-    <string name="scene59">Trzy kulki, które uciekają przed palcem, i zagroda otwarta z prawej strony</string>
+    <string name="scene59">Dzień prania: trzy pary skarpet zwinięte w kulki uciekają przed palcem. Obok stoi pralka z otwartymi drzwiczkami</string>
     <string name="scene60">Piłka do koszykówki na podłodze pod paskiem i siatka pod zerem namalowanym na tablicy; publiczność opiera się o pasek</string>
     <string name="scene61">Dzwoniący telefon</string>
     <string name="scene62">Staw pod paskiem, obok nawiedzonego domu. Wszystko się w nim odbija, nawet duch, którego nad wodą nigdzie nie widać</string>
@@ -56,7 +56,7 @@
     <string name="scene78">Otwarty zamek błyskawiczny zamiast paska, z suwakiem na lewym końcu</string>
     <string name="scene79">Akrobata balansuje na pasku rozpiętym jak lina między dwoma masztami cyrku. Pasek ugina się pod jego stopami</string>
     <string name="scene80">Sześć kawałków paska unoszących się na różnych głębokościach</string>
-    <string name="scene81">Wtyczka USB przed gniazdem</string>
+    <string name="scene81">Pendrive przed gniazdem USB, które jest w boku robota. Robot śpi: pasek to jego bateria, całkiem rozładowana</string>
     <string name="scene82">Droga wysadzana drzewami po horyzont, maleńki pasek na samym jej końcu i szerokie kreski na pierwszym planie</string>
     <string name="scene83">Ikona gry i palec, który długo ją przyciska</string>
     <string name="scene84">Rozbitek na maleńkiej wyspie z palmą pogwizduje, jakby nigdy nic; pasek to horyzont, a na jego drugim końcu widać maleńki statek</string>

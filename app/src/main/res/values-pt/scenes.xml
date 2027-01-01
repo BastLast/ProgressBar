@@ -21,13 +21,13 @@
     <string name="scene41">A barra é um cano que se enche sozinho e estoura quando a água chega a um ponto fraco; um pato boia na poça embaixo</string>
     <string name="scene42">Um tracejado no lugar da barra, e uma tela com uma seta que desce da borda de cima</string>
     <string name="scene43">Uma barra grossa que para de encher, e uma tesoura</string>
-    <string name="scene44">O número está na ponta esquerda da barra, que se inclina como uma gangorra</string>
+    <string name="scene44">Uma gangorra em um parquinho: é a barra. O número está na ponta esquerda e a faz descer; na outra ponta, uma criança ficou no ar</string>
     <string name="scene45">Sete teclas de piano; uma onda passa por elas da esquerda para a direita</string>
     <string name="scene46">O número tem olhos sonolentos, acima de um berço que balança devagar</string>
     <string name="scene47">A barra é feita de cinco quadrados: os três do meio estão cheios, os dois das pontas estão vazios</string>
     <string name="scene48">Uma camada para raspar cobre tudo; um canto raspado deixa ver a ponta de uma barra vazia, aberta em cima</string>
     <string name="scene49">Um cadeado, e um campo para escrever uma senha</string>
-    <string name="scene50">Uma ampulheta com toda a areia embaixo</string>
+    <string name="scene50">Uma ampulheta no deserto, com toda a areia embaixo. Alguém minúsculo está deitado nela, debaixo de um guarda-sol</string>
     <string name="scene51">Nenhuma barra, só dois pontos onde ela deveria começar e terminar; o primeiro pulsa</string>
     <string name="scene53">Está chovendo; alguém pequeno e rabugento mantém a barra seca sob um grande guarda-chuva, e o vento levanta as bordas</string>
     <string name="scene54">Uma bolinha que rola, e um anel que pulsa em volta de um buraco na borda da tela</string>
@@ -35,7 +35,7 @@
     <string name="scene56">Uma frigideira com nove grãos de milho</string>
     <string name="scene57">Um caracol no começo da barra</string>
     <string name="scene58">Um relógio de ponteiros</string>
-    <string name="scene59">Três bolinhas que fogem do dedo, e um cercado aberto à direita</string>
+    <string name="scene59">Dia de lavar roupa: três pares de meias enroladas em bola fogem do dedo. Ao lado, uma máquina de lavar com a porta aberta</string>
     <string name="scene60">Uma bola de basquete no chão, embaixo da barra, e uma rede embaixo do zero, pintado em uma tabela; a torcida se apoia na barra</string>
     <string name="scene61">Um telefone tocando</string>
     <string name="scene62">Um lago embaixo da barra, ao lado de uma casa mal-assombrada. Tudo se reflete nele, até um fantasma que não se vê em lugar nenhum acima da água</string>
@@ -56,7 +56,7 @@
     <string name="scene78">Um zíper aberto no lugar da barra, com o cursor na ponta esquerda</string>
     <string name="scene79">Um acrobata se equilibra na barra, esticada como uma corda entre os dois mastros de um circo. Ela cede sob os pés dele</string>
     <string name="scene80">Seis pedaços de barra flutuando em profundidades diferentes</string>
-    <string name="scene81">Um pen drive diante da entrada</string>
+    <string name="scene81">Um pen drive em frente à entrada USB, que fica na lateral de um robô. O robô está dormindo: a barra é a bateria dele, e está descarregada</string>
     <string name="scene82">Uma estrada ladeada de árvores até o horizonte, uma barra minúscula lá no fim, e faixas largas em primeiro plano</string>
     <string name="scene83">O ícone do jogo, e um dedo que o mantém pressionado</string>
     <string name="scene84">Um náufrago em uma ilha minúscula com uma palmeira assobia como se estivesse tudo bem; a barra é o horizonte, e na outra ponta há um navio minúsculo</string>

@@ -21,13 +21,13 @@
     <string name="scene41">Çubuk kendi kendine dolan bir boru, su zayıf bir yere gelince patlıyor; alttaki su birikintisinde bir ördek yüzüyor</string>
     <string name="scene42">Çubuğun yerinde kesik çizgiler ve üst kenarından aşağı ok inen bir ekran</string>
     <string name="scene43">Dolması duran kalın bir çubuk ve bir makas</string>
-    <string name="scene44">Sayı, tahterevalli gibi eğilen çubuğun sol ucunda duruyor</string>
+    <string name="scene44">Oyun parkında bir tahterevalli: çubuk işte bu. Sayı sol ucunda duruyor ve onu aşağı çekiyor; öbür uçta bir çocuk havada kalmış</string>
     <string name="scene45">Yedi piyano tuşu; üzerlerinden soldan sağa bir dalga geçiyor</string>
     <string name="scene46">Sayının gözleri uykulu, altında yavaşça sallanan bir beşik var</string>
     <string name="scene47">Çubuk beş kareden oluşuyor: ortadaki üçü dolu, uçlardaki ikisi boş</string>
     <string name="scene48">Kazınacak bir katman her şeyi kaplıyor; kazınmış bir köşeden, üstü açık boş bir çubuğun ucu görünüyor</string>
     <string name="scene49">Bir asma kilit ve parola yazılacak bir alan</string>
-    <string name="scene50">Tüm kumu altta olan bir kum saati</string>
+    <string name="scene50">Çölde bir kum saati, bütün kumu altta. Üstünde minicik biri güneş şemsiyesinin altında uzanıyor</string>
     <string name="scene51">Çubuk yok, yalnızca başlaması ve bitmesi gereken yerlerde iki nokta var; ilki atıyor</string>
     <string name="scene53">Yağmur yağıyor; küçük ve asık suratlı biri çubuğu büyük bir şemsiyenin altında kuru tutuyor, rüzgâr da kenarlarını kaldırıyor</string>
     <string name="scene54">Yuvarlanan bir bilye ve ekranın kenarındaki deliğin çevresinde atan bir halka</string>
@@ -35,7 +35,7 @@
     <string name="scene56">İçinde dokuz mısır tanesi olan bir tava</string>
     <string name="scene57">Çubuğun başında bir salyangoz</string>
     <string name="scene58">Akrep ve yelkovanı olan bir saat</string>
-    <string name="scene59">Parmaktan kaçan üç bilye ve sağ tarafı açık bir ağıl</string>
+    <string name="scene59">Çamaşır günü: top hâline getirilmiş üç çift çorap parmaktan kaçıp yuvarlanıyor. Yanlarında kapağı açık bir çamaşır makinesi var</string>
     <string name="scene60">Çubuğun altında, yerde bir basketbol topu; panoya yazılmış sıfırın altında bir file; seyirciler çubuğa yaslanmış</string>
     <string name="scene61">Çalan bir telefon</string>
     <string name="scene62">Çubuğun altında, perili bir evin yanında bir gölet. Her şey suya yansıyor; suyun üstünde hiçbir yerde görünmeyen bir hayalet bile</string>
@@ -56,7 +56,7 @@
     <string name="scene78">Çubuğun yerinde açık bir fermuar, sürgüsü sol uçta</string>
     <string name="scene79">Bir akrobat, sirkin iki direği arasına ip gibi gerilmiş çubuğun üstünde dengede duruyor. Çubuk ayaklarının altında esniyor</string>
     <string name="scene80">Farklı derinliklerde süzülen altı çubuk parçası</string>
-    <string name="scene81">Yuvasının önünde bir USB bellek</string>
+    <string name="scene81">Bir USB bellek ve karşısında yuvası; yuva bir robotun yanında. Robot uyuyor: çubuk onun pili ve bitmiş</string>
     <string name="scene82">Ufka uzanan ağaçlı bir yol, en ucunda minicik bir çubuk ve ön planda geniş kesik çizgiler</string>
     <string name="scene83">Oyunun simgesi ve ona uzun süre basan bir parmak</string>
     <string name="scene84">Palmiyeli minik bir adada kazazede, her şey yolundaymış gibi ıslık çalıyor; çubuk ufuk çizgisi, öbür ucunda minik bir gemi var</string>

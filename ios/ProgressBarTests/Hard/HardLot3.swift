@@ -4,7 +4,10 @@ import XCTest
 /// The third lot of the great redraw: 79 62 63 44 81 50 59, and 23 34 28 22 14. See HardHarness, and Hard0 for examples.
 extension SolveTests {
     /// The way of the game still wins these, and why.
-    static let oldStillWins3: [Int: String] = [:]
+    static let oldStillWins3 = [
+        14: "nothing harder there: a charger is told late, and is no toy",
+        22: "two fingers, which only the interface tests have: here the bar is filled by hand"
+    ]
 
     var hard3: [Int: () -> Void] {
         [
@@ -44,6 +47,100 @@ extension SolveTests {
                     self.dragHard([self.middle("corner"), self.at(self.level.W / 2, self.level.H / 2)], in: 0.5)
                     self.wait(0.8)
                 }
+            },
+            44: {
+                self.wait(0.6)
+                self.dragHard([self.middle("weight"), self.at(self.level.W - 90, 100)], in: 0.5)
+                // It is full, and runs over
+                self.waitFor(8) { (self.level as! Seesaw).brim.isFull }
+                let from = self.middle("weight")
+                self.dragHard([from, self.at(self.level.W / 2, from.y)], in: 0.5)
+                self.wait(2.5)
+            },
+            81: {
+                self.wait(0.6)
+                for _ in 0..<5 where !self.isOver {
+                    self.react()
+                    self.dragHard([self.middle("plug"), self.at(self.level.W * 0.52, self.level.barY + 46)])
+                    self.wait(0.7)
+                    self.pressHard("plug")
+                    self.wait(0.4)
+                }
+            },
+            50: {
+                let glass = self.level as! Hourglass
+                self.wait(0.6)
+                while !self.isOver {
+                    self.hold = self.held(0, -0.9, 0.3)
+                    self.waitFor(10) { glass.plug.isStuck }
+                    self.hold = Motion()
+                    self.waitFor(3) { !glass.plug.isStuck }
+                }
+            },
+            59: {
+                let room = self.level as! MarbleHerding, door = room.door
+                var isDown = false
+                self.wait(0.5)
+                while !self.isOver {
+                    let dyed = room.dyed!, isInTheWay = dyed.x > door.x - 190 && abs(dyed.y - door.y) < 110
+                    guard let white = room.whites.max(by: { $0.x < $1.x }) else { self.wait(0.5); continue }
+                    // The one that is not white is sent away first
+                    let ball = isInTheWay ? dyed : white
+                    let isBeside = ball.x > door.x - 110 && abs(ball.y - door.y) > 40
+                    let goal = isInTheWay ? self.at(0, door.y) : isBeside ? self.at(door.x - 160, door.y) : self.at(door.x + 40, door.y)
+                    let way = self.at(goal.x - ball.x, goal.y - ball.y), far = max(1, hypot(way.x, way.y))
+                    let finger = self.near(self.at(ball.x - way.x / far * 90, ball.y - way.y / far * 90))
+                    if isDown { room.move(finger) } else { room.down(finger); isDown = true }
+                    self.wait(1.0 / 30)
+                }
+            },
+            14: { self.wait(1); self.sensors.plugged = true; self.wait(0.5); self.sensors.plugged = false; self.wait(0.5) },
+            22: {
+                let accordion = self.level as! StretchBar
+                self.wait(0.6)
+                var far = 0.0
+                while !self.isOver {
+                    self.react()
+                    let goal = accordion.played % 2 == 0 ? 100.0 : 20
+                    while abs(far - goal) > 1, !self.isOver { far += (goal > far ? 1 : -1) * min(6, abs(goal - far)); accordion.stretched(far); self.wait(1.0 / 60) }
+                }
+            },
+            23: {
+                let compass = self.level as! Compass
+                var heading = 20.0
+                self.hold = Motion(heading: heading)
+                self.wait(0.8)
+                while !self.isOver {
+                    self.react()
+                    // Turns the shorter way round, as far as it takes
+                    for _ in 0..<400 where !self.isOver {
+                        let away = ((compass.target ?? heading) - heading + 540).truncatingRemainder(dividingBy: 360) - 180
+                        guard abs(away) > 4 else { break }
+                        heading = (heading + (away > 0 ? 2 : -2) + 360).truncatingRemainder(dividingBy: 360)
+                        self.hold = Motion(heading: heading)
+                        self.wait(1.0 / 60)
+                    }
+                    self.wait(0.9)
+                }
+            },
+            28: {
+                let bubble = self.level as! SpiritLevel
+                self.wait(0.4)
+                while !self.isOver {
+                    // Follows the ring, late, and not quite in the middle
+                    let to = bubble.aim, hand = self.near(.zero)
+                    self.react()
+                    for _ in 0..<12 where !self.isOver { self.hold = self.held(to.x + hand.x * 0.001, to.y + hand.y * 0.001, 1); self.wait(1.0 / 60) }
+                }
+            },
+            34: {
+                let W = self.level.W, wide = self.level.barWidth, y = self.level.barY
+                self.wait(0.6)
+                for side in [1, -1] as [CGFloat] where !self.isOver {
+                    self.react()
+                    self.dragHard([self.at(W / 2 + side * wide / 2, y), self.at(W / 2 - side * (wide / 2 + 20), y)], in: 0.8)
+                    self.wait(0.3)
+                }
             }
         ]
     }
@@ -82,6 +179,83 @@ extension SolveTests {
         drag([at(W - corner.x, H - corner.y), at(W - corner.x, H - corner.y + 8)])
         XCTAssertEqual(falls, 0)
         drag([at(W - corner.x, H - corner.y), at(W / 2, H / 2)])
+        XCTAssertEqual(falls, 1)
+    }
+
+    func testTheSeesawRunsOver() {
+        openHard(44)
+        wait(1)
+        drag([middle("weight"), at(level.W - 90, 100)], in: 0.5)
+        waitFor(8) { (self.level as! Seesaw).brim.isFull }
+        wait(1.5)
+        XCTAssertEqual(falls, 0, "it is seen first")
+        wait(1)
+        XCTAssertEqual(falls, 1)
+    }
+
+    func testTheRobotIsNotPushedTwice() {
+        openHard(81)
+        wait(2)
+        for push in 0...1 {
+            drag([middle("plug"), at(level.W * 0.52, level.barY + 46)])
+            wait(0.4)
+            XCTAssertEqual(falls, push)
+            wait(0.2)
+        }
+    }
+
+    func testTheGlassBreaks() {
+        openHard(50)
+        wait(1)
+        let glass = level as! Hourglass
+        hold = held(0, -0.9, 0.3)
+        waitFor(4) { glass.plug.isStuck }
+        let filled = level.filled
+        wait(2)
+        XCTAssertEqual(level.filled, filled, "no sand goes by")
+        XCTAssertEqual(falls, 0)
+        wait(0.6)
+        XCTAssertEqual(falls, 1)
+    }
+
+    func testTheWashIsDyed() {
+        openHard(59)
+        let room = level as! MarbleHerding, door = room.door
+        wait(2)
+        room.down(at(0, 0))
+        for _ in 0..<1200 where falls == 0 {
+            let ball = room.dyed!, isBeside = ball.x > door.x - 110 && abs(ball.y - door.y) > 40
+            let goal = isBeside ? at(door.x - 160, door.y) : at(door.x + 40, door.y), way = at(goal.x - ball.x, goal.y - ball.y), far = max(1, hypot(way.x, way.y))
+            room.move(at(ball.x - way.x / far * 90, ball.y - way.y / far * 90))
+            wait(1.0 / 60)
+        }
+        XCTAssertEqual(falls, 1)
+    }
+
+    func testTheLyingBarPushesBack() {
+        openHard(34)
+        wait(2)
+        let end = at(level.barLeft + level.barWidth, level.barY), half = at(level.W / 2, level.barY)
+        drag([end, half], in: 0.5, up: false)
+        wait(0.4)
+        XCTAssertEqual(falls, 0, "it is seen first")
+        wait(0.5)
+        XCTAssertEqual(falls, 1, "slipped")
+        openHard(34)
+        wait(2)
+        drag([at(level.barLeft + level.barWidth, level.barY), half], in: 0.5)
+        XCTAssertEqual(falls, 1, "let go")
+    }
+
+    func testTheTuneIsPlayedInOneGo() {
+        openHard(22)
+        wait(2)
+        let accordion = level as! StretchBar
+        accordion.released()
+        XCTAssertEqual(falls, 0)
+        for far in [100.0, 20, 100] { accordion.stretched(far) }
+        XCTAssertEqual(level.filled, 60)
+        accordion.released()
         XCTAssertEqual(falls, 1)
     }
 }
