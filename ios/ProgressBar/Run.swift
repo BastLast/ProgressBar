@@ -16,6 +16,8 @@ final class Run {
     }
 
     var isUnlocked: Bool { progress.current == nil }
+    /// Whether a run was ever brought to its end, even with fewer levels than there are now.
+    var wasFinished: Bool { store.double(forKey: "run.record") > 0 }
 
     /// The level a run left halfway goes on with, by its id; nil when none is under way.
     var next: Int? {

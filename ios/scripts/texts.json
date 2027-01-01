@@ -424,9 +424,73 @@
     "en": "Clue",
     "fr": "Indice"
   },
-  "w_loose": {
+  "w_loose_no": {
+    "en": "Cannot be dragged",
+    "fr": "Fixe"
+  },
+  "w_loose_free": {
     "en": "Can be dragged",
     "fr": "Déplaçable"
+  },
+  "w_loose_across": {
+    "en": "Dragged sideways",
+    "fr": "Déplaçable en largeur"
+  },
+  "w_loose_upAndDown": {
+    "en": "Dragged up and down",
+    "fr": "Déplaçable en hauteur"
+  },
+  "w_when_over": {
+    "en": "the finger slides over",
+    "fr": "le doigt passe sur"
+  },
+  "w_when_swipeUp": {
+    "en": "swiped up",
+    "fr": "on glisse vers le haut"
+  },
+  "w_when_swipeDown": {
+    "en": "swiped down",
+    "fr": "on glisse vers le bas"
+  },
+  "w_when_minute": {
+    "en": "the clock changes minute",
+    "fr": "l’horloge change de minute"
+  },
+  "w_when_same": {
+    "en": "is the same as",
+    "fr": "est égal à"
+  },
+  "w_do_copy": {
+    "en": "takes the value of",
+    "fr": "prend la valeur de"
+  },
+  "w_do_measure": {
+    "en": "fills up to",
+    "fr": "se remplit jusqu’à"
+  },
+  "w_do_random": {
+    "en": "Draw a number in",
+    "fr": "Tirer un nombre dans"
+  },
+  "w_do_follow": {
+    "en": "Put under the finger",
+    "fr": "Mettre sous le doigt"
+  },
+  "w_do_roll": {
+    "en": "Roll down the slope",
+    "fr": "Rouler selon la pente"
+  },
+  "w_do_turn": {
+    "en": "Turn",
+    "fr": "Tourner"
+  },
+  "w_do_widen": {
+    "en": "Widen",
+    "fr": "Élargir"
+  },
+  "w_do_heighten": {
+    "en": "Heighten",
+    "fr": "Agrandir en hauteur"
   },
   "w_hidden": {
     "en": "Hidden",
@@ -460,13 +524,13 @@
     "en": "Other…",
     "fr": "Autre…"
   },
+  "w_narrow": {
+    "en": "Narrow",
+    "fr": "Rétrécir"
+  },
   "w_erase": {
     "en": "Erase the last word",
     "fr": "Effacer le dernier mot"
-  },
-  "w_full": {
-    "en": "No more room for words",
-    "fr": "Plus de place pour des mots"
   },
   "w_bar": {
     "en": "Bar",
@@ -537,20 +601,12 @@
     "fr": "Et"
   },
   "w_once": {
-    "en": "once",
-    "fr": "une fois"
+    "en": "each time",
+    "fr": "à chaque fois"
   },
   "w_as_long": {
     "en": "as long as it lasts",
     "fr": "tant que ça dure"
-  },
-  "w_at_once": {
-    "en": "At once",
-    "fr": "Tout de suite"
-  },
-  "w_wait": {
-    "en": "After",
-    "fr": "Après"
   },
   "w_group_finger": {
     "en": "Fingers",
@@ -605,48 +661,48 @@
     "fr": "on toque sur le téléphone"
   },
   "w_when_drop": {
-    "en": "the phone is lowered at once",
-    "fr": "on baisse le téléphone d’un coup"
+    "en": "the phone drops suddenly",
+    "fr": "le téléphone descend d’un coup"
   },
   "w_when_turnLeft": {
-    "en": "turned flat to the left (1/8)",
-    "fr": "on le tourne à plat à gauche (1/8)"
+    "en": "the phone turns flat to the left (1/8)",
+    "fr": "le téléphone tourne à plat vers la gauche (1/8)"
   },
   "w_when_turnRight": {
-    "en": "turned flat to the right (1/8)",
-    "fr": "on le tourne à plat à droite (1/8)"
+    "en": "the phone turns flat to the right (1/8)",
+    "fr": "le téléphone tourne à plat vers la droite (1/8)"
   },
   "w_when_tiltLeft": {
-    "en": "tilted to the left",
-    "fr": "il penche à gauche"
+    "en": "the phone is tilted to the left",
+    "fr": "le téléphone penche à gauche"
   },
   "w_when_tiltRight": {
-    "en": "tilted to the right",
-    "fr": "il penche à droite"
+    "en": "the phone is tilted to the right",
+    "fr": "le téléphone penche à droite"
   },
   "w_when_flat": {
-    "en": "lying flat",
-    "fr": "il est à plat"
+    "en": "the phone lies flat",
+    "fr": "le téléphone est à plat"
   },
   "w_when_faceDown": {
-    "en": "lying on its face",
-    "fr": "il est face contre table"
+    "en": "the phone lies on its face",
+    "fr": "le téléphone est face contre table"
   },
   "w_when_upright": {
-    "en": "held upright",
-    "fr": "il est bien redressé"
+    "en": "the phone is held upright",
+    "fr": "le téléphone est bien redressé"
   },
   "w_when_onEnd": {
-    "en": "standing on its end",
-    "fr": "il est debout sur un côté"
+    "en": "the phone stands on its end",
+    "fr": "le téléphone est debout sur un côté"
   },
   "w_when_upsideDown": {
-    "en": "upside down",
-    "fr": "il est tête en bas"
+    "en": "the phone is upside down",
+    "fr": "le téléphone est tête en bas"
   },
   "w_when_north": {
-    "en": "pointing north",
-    "fr": "il vise le nord"
+    "en": "the phone points north",
+    "fr": "le téléphone vise le nord"
   },
   "w_when_volumeUp": {
     "en": "volume up is pressed",
@@ -701,20 +757,20 @@
     "fr": "toutes les"
   },
   "w_when_after": {
-    "en": "since the start, it has been",
-    "fr": "depuis le début, il s’est passé"
+    "en": "the level has lasted",
+    "fr": "le niveau dure depuis"
   },
   "w_when_still": {
     "en": "nobody touches anything for",
     "fr": "on ne touche à rien pendant"
   },
   "w_when_atLeast": {
-    "en": "reaches",
-    "fr": "atteint"
+    "en": "is at least",
+    "fr": "est au moins à"
   },
   "w_when_atMost": {
-    "en": "is down to",
-    "fr": "descend à"
+    "en": "is at most",
+    "fr": "est au plus à"
   },
   "w_when_touching": {
     "en": "touches",
@@ -738,27 +794,27 @@
   },
   "w_do_left": {
     "en": "Move left",
-    "fr": "Aller à gauche"
+    "fr": "Déplacer à gauche"
   },
   "w_do_right": {
     "en": "Move right",
-    "fr": "Aller à droite"
+    "fr": "Déplacer à droite"
   },
   "w_do_up": {
     "en": "Move up",
-    "fr": "Monter"
+    "fr": "Déplacer vers le haut"
   },
   "w_do_down": {
     "en": "Move down",
-    "fr": "Descendre"
+    "fr": "Déplacer vers le bas"
   },
   "w_do_goTo": {
-    "en": "Send onto",
-    "fr": "Envoyer sur"
+    "en": "goes onto",
+    "fr": "va sur"
   },
   "w_do_jump": {
-    "en": "Jump anywhere",
-    "fr": "Sauter n’importe où"
+    "en": "Move anywhere",
+    "fr": "Déplacer au hasard"
   },
   "w_do_show": {
     "en": "Show",
@@ -1211,5 +1267,61 @@
   "word_maybe": {
     "en": "maybe",
     "fr": "peut-être"
+  },
+  "w_chain": {
+    "en": "Chain",
+    "fr": "Chaîne"
+  },
+  "w_chains": {
+    "en": "My chains",
+    "fr": "Mes chaînes"
+  },
+  "w_new_chain": {
+    "en": "New chain",
+    "fr": "Nouvelle chaîne"
+  },
+  "w_chains_later": {
+    "en": "Win two of your levels to play them in a row, as a chain.",
+    "fr": "Réussissez deux de vos niveaux pour les jouer à la suite, en chaîne."
+  },
+  "w_chain_empty": {
+    "en": "Choose the levels to play in a row.",
+    "fr": "Choisissez les niveaux à jouer à la suite."
+  },
+  "w_chain_won": {
+    "en": "Chain finished: %d levels in a row!",
+    "fr": "Chaîne terminée : %d niveaux à la suite !"
+  },
+  "w_in_order": {
+    "en": "In this order",
+    "fr": "Dans cet ordre"
+  },
+  "w_sooner": {
+    "en": "Sooner",
+    "fr": "Plus tôt"
+  },
+  "w_later": {
+    "en": "Later",
+    "fr": "Plus tard"
+  },
+  "w_take_out": {
+    "en": "Take out",
+    "fr": "Retirer"
+  },
+  "w_only_won": {
+    "en": "Your other levels can be added once you have won them.",
+    "fr": "Vos autres niveaux pourront être ajoutés une fois réussis."
+  },
+  "w_locked": {
+    "en": "Finish a speedrun to make your own levels.",
+    "fr": "Terminez un speedrun pour fabriquer vos propres niveaux."
+  },
+  "w_locked_far": {
+    "en": "Finish the game, then a speedrun, to make your own levels.",
+    "fr": "Finissez le jeu, puis un speedrun, pour fabriquer vos propres niveaux."
+  },
+  "w_delete_chain_sure": {
+    "en": "Delete this chain for good? Its levels stay.",
+    "fr": "Supprimer cette chaîne pour de bon ? Ses niveaux restent."
   }
 }

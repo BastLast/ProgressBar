@@ -113,6 +113,51 @@ final class WorkshopTests: XCTestCase {
         XCTAssertTrue(machine.isWon)
     }
 
+    /// Two rules on one button: on, then off.
+    func testAButtonCanSwitchOnAndOff() {
+        let shown = Condition(when: When(kind: .visible, thing: 1)), hidden = Condition(when: When(kind: .visible, thing: 1), isNot: true)
+        let machine = machine([
+            Rule(when: When(kind: .press, thing: 2), ifs: [hidden], then: [Step(kind: .show, thing: 1)]),
+            Rule(when: When(kind: .press, thing: 2), ifs: [shown], then: [Step(kind: .hide, thing: 1)])
+        ])
+        for isHidden in [true, false, true, false] {
+            machine.post(.press, 2)
+            machine.tick(1 / 60)
+            XCTAssertEqual(machine.states[1]!.isHidden, isHidden)
+        }
+    }
+
+    /// Whichever of the two comes last.
+    func testAConditionMayComeAfter() {
+        let machine = machine([Rule(when: When(kind: .faceDown), ifs: [Condition(when: When(kind: .plugged))], then: [Step(kind: .win)])])
+        machine.world.up = [0, 0, -1]
+        wait(machine, 0.5)
+        XCTAssertFalse(machine.isWon)
+        machine.world.isPlugged = true
+        machine.tick(1 / 60)
+        XCTAssertTrue(machine.isWon)
+    }
+
+    func testStartingOverStartsTimeOver() {
+        let machine = machine([
+            Rule(when: When(kind: .after, amount: 10), then: [Step(kind: .add, thing: 1, amount: 50), Step(kind: .reset)]),
+            Rule(when: When(kind: .start), then: [Step(kind: .add, thing: 1, amount: 7)])
+        ])
+        wait(machine, 0.5)
+        XCTAssertEqual(machine.states[1]!.value, 7)
+        wait(machine, 2.2)
+        XCTAssertEqual(machine.states[1]!.value, 7)
+        XCTAssertEqual(machine.states[2]!.value, 0)
+    }
+
+    func testABarMeasuresWhereSomethingIs() {
+        let machine = machine([Rule(when: When(kind: .after), goesOn: true, then: [Step(kind: .measure, thing: 1, other: 2)])])
+        // The bar is 560 wide, in the middle of 800
+        machine.move(2, to: CGPoint(x: 120 + 140, y: 300))
+        machine.tick(1 / 60)
+        XCTAssertEqual(machine.states[1]!.value, 25, accuracy: 0.1)
+    }
+
     func testStartingOverPutsEverythingBack() {
         let machine = machine([
             Rule(when: When(kind: .press, thing: 2), then: [Step(kind: .add, thing: 1, amount: 40), Step(kind: .hide, thing: 2)]),
@@ -161,12 +206,15 @@ final class WorkshopTests: XCTestCase {
         XCTAssertTrue(spoilt { $0.rules[0].ifs = [Condition(when: When(kind: .tap))] })
         XCTAssertTrue(spoilt { $0.rules = Array(repeating: $0.rules[0], count: 61) })
         XCTAssertTrue(spoilt { $0.format = 2 })
+        XCTAssertTrue(spoilt { $0.things[0].value = 9999 })
+        XCTAssertTrue(spoilt { $0.clue = "hello" + String(repeating: " ", count: 500) })
+        XCTAssertTrue(spoilt { recipe in for _ in 0..<20 { let id = recipe.add(.words); recipe.things[id - 1].w = 1000; recipe.things[id - 1].h = 1000 } })
     }
 
     func testEveryNameHasItsText() {
         var keys = Words.groups.dropLast().flatMap(\.keys).map { "word_\($0)" } + Words.groups.map { "w_words_\($0.name)" }
         keys += When.Kind.allCases.map { "w_when_\($0.rawValue)" } + Step.Kind.allCases.map { "w_do_\($0.rawValue)" }
-        keys += Thing.Kind.allCases.map { "w_\($0.rawValue)" } + Thing.Tint.allCases.map { "w_tint_\($0.rawValue)" } + When.groups.map { "w_group_\($0.name)" }
+        keys += Thing.Kind.allCases.map { "w_\($0.rawValue)" } + Thing.Tint.allCases.map { "w_tint_\($0.rawValue)" } + Thing.Loose.allCases.map { "w_loose_\($0.rawValue)" } + When.groups.map { "w_group_\($0.name)" }
         keys += When.rare.map { "w_rare_\($0.rawValue)" }
         for key in keys { XCTAssertNotEqual(text(key), key) }
         for sign in Thing.signs { XCTAssertNotNil(UIImage(systemName: sign + ".fill"), sign) }
@@ -187,19 +235,93 @@ final class WorkshopTests: XCTestCase {
         let shelf = Shelf(file)
         XCTAssertEqual(shelf.received.count, Samples.all.count)
         XCTAssertTrue(shelf.mine.isEmpty)
-        let draft = Draft(Shelf.Item(recipe: .first()), on: shelf)
+        let draft = Draft(Shelf.Item([.first()]), on: shelf)
         draft.won()
         XCTAssertTrue(Shelf(file).mine[0].isWon)
         draft.change { $0.colour = 3 }
+        XCTAssertTrue(Shelf(file).mine[0].isWon)
+        draft.undo()
+        draft.change { $0.rules[0].then[0].amount = 1 }
         XCTAssertFalse(Shelf(file).mine[0].isWon)
         draft.undo()
-        XCTAssertEqual(Shelf(file).mine[0].recipe, .first())
+        XCTAssertEqual(Shelf(file).mine[0].recipes, [.first()])
         draft.delete()
         XCTAssertTrue(Shelf(file).mine.isEmpty)
     }
 
+    /// What this version cannot read is for the one that could.
+    func testTheShelfKeepsWhatItCannotRead() throws {
+        let json = """
+        [{"id":"00000000-0000-0000-0000-000000000001","recipes":[{"format":1,"things":[{"id":1,"kind":"bar"}]}]},
+         {"id":"00000000-0000-0000-0000-000000000002","recipes":[{"format":9}],"more":[1,2]}, "nonsense"]
+        """
+        try Data(json.utf8).write(to: file)
+        let shelf = Shelf(file)
+        // Only its bar is told, all the rest being as usual
+        XCTAssertEqual(shelf.mine.map(\.recipes), [[{ var recipe = Recipe(); recipe.add(.bar); return recipe }()]])
+        shelf.save(Shelf.Item([.first()]))
+        let after = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [Any])
+        XCTAssertEqual(after.count, 4)
+        XCTAssertTrue(after.contains { (($0 as? [String: Any])?["more"] as? [Int]) == [1, 2] })
+        try Data("{".utf8).write(to: file)
+        XCTAssertTrue(Shelf(file).items.isEmpty)
+        let aside = try FileManager.default.contentsOfDirectory(atPath: file.deletingLastPathComponent().path).filter { $0.hasPrefix(file.lastPathComponent + ".") }
+        XCTAssertEqual(aside.count, 1)
+    }
+
+    func testAChainIsPlayedInARow() {
+        func level(_ colour: Int) -> Recipe { var recipe = Recipe(); recipe.colour = colour; recipe.rules = [Rule(when: When(kind: .start), then: [Step(kind: .win)])]; return recipe }
+        let shelf = Shelf(file), item = Shelf.Item([level(1), level(2), level(3)], isChain: true)
+        shelf.save(item)
+        var isBack = false
+        Workshop.play(item, from: Workshop(game), on: shelf) { [game] in isBack = true; game!.show(Workshop(game!)) }
+        for colour in 1...3 {
+            XCTAssertEqual((game.screen as? MadeLevel)?.recipe.colour, colour)
+            XCTAssertEqual(Shelf(file).chains[0].reached, colour - 1)
+            let now = game.screen!
+            sensors.stopMotion()
+            for _ in 0..<60 where game.screen === now { now.advance(1 / 60) }
+        }
+        XCTAssertTrue(isBack)
+        XCTAssertTrue(Shelf(file).chains[0].isWon)
+        XCTAssertNotNil(game.screen.question)
+    }
+
+    /// Who leaves halfway finds the chain where it was.
+    func testAChainGoesOnWhereItWasLeft() {
+        var item = Shelf.Item([.first(), Samples.all[0]], isChain: true)
+        XCTAssertFalse(item.win())
+        XCTAssertEqual(item.next, Samples.all[0])
+        XCTAssertTrue(item.win())
+        XCTAssertEqual(item.next, .first())
+    }
+
+    func testWhatIsTurnedTouchesAsItLooks() {
+        for (turn, touches) in [(0, false), (90, true), (30, false)] {
+            var recipe = Recipe()
+            recipe.add(.bar)
+            recipe.add(.disc)
+            (recipe.things[0].turn, recipe.things[0].y, recipe.things[1].x, recipe.things[1].y) = (turn, 500, 500, 950)
+            recipe.rules = [Rule(when: When(kind: .touching, thing: 1, other: 2), then: [Step(kind: .win)])]
+            let machine = Machine(recipe, canvas: canvas)
+            machine.tick(1 / 60)
+            XCTAssertEqual(machine.isWon, touches, "\(turn)")
+        }
+    }
+
+    /// Each view of the editor is made again at every movement.
+    func testTheEditorLetsItsViewsGo() {
+        let stage = EditorStage(Draft(Shelf.Item([.first()]), on: Shelf(file)), Look.colour.paint(1), canvas)
+        stage.refresh()
+        weak var old: ThingView?
+        old = stage.subviews.compactMap { $0 as? ThingView }.first
+        XCTAssertNotNil(old)
+        autoreleasepool { stage.refresh() }
+        XCTAssertNil(old)
+    }
+
     func testAThingLeavesWithItsRules() {
-        let draft = Draft(Shelf.Item(recipe: .first()), on: Shelf(file))
+        let draft = Draft(Shelf.Item([.first()]), on: Shelf(file))
         draft.change { $0.remove(2) }
         XCTAssertEqual(draft.recipe.rules.count, 1)
         draft.change { $0.remove(1) }
@@ -280,7 +402,7 @@ final class WorkshopTests: XCTestCase {
     }
 
     func testTheEditorMovesAndResizes() {
-        let draft = Draft(Shelf.Item(recipe: .first()), on: Shelf(file))
+        let draft = Draft(Shelf.Item([.first()]), on: Shelf(file))
         let stage = EditorStage(draft, Look.colour.paint(1), canvas)
         stage.refresh()
         stage.begin(CGPoint(x: 400, y: 288))
@@ -306,24 +428,30 @@ final class WorkshopTests: XCTestCase {
     }
 
     func testEveryScreenOpensWithEveryRule() {
-        let draft = Draft(Shelf.Item(recipe: .first()), on: Shelf(file))
+        let draft = Draft(Shelf.Item([.first()]), on: Shelf(file))
+        for half in 0...1 {
         draft.change { recipe in
-            Thing.Kind.allCases.forEach { recipe.add($0) }
-            recipe.rules = When.Kind.allCases.map { kind in
+            if half == 0 { Thing.Kind.allCases.forEach { recipe.add($0) } }
+            recipe.rules = half == 1 ? [] : When.Kind.allCases.map { kind in
                 Rule(when: When(kind: kind, thing: kind.takesThing ? 1 : nil, other: kind.takesOther ? 2 : nil, amount: 5),
                      ifs: kind.isState ? [Condition(when: When(kind: kind, thing: kind.takesThing ? 1 : nil, other: kind.takesOther ? 2 : nil, amount: 5), isNot: true)] : [],
                      then: [Step(kind: .add, thing: 1, amount: 5), Step(kind: .win)])
             }
-            recipe.rules += Step.Kind.allCases.map { kind in
-                Rule(when: When(kind: .tap), then: [Step(kind: kind, thing: kind.takesThing ? 1 : nil, other: kind.takesOther ? 2 : nil, amount: 5)])
+            if half == 1 {
+                recipe.rules = Step.Kind.allCases.map { kind in
+                    Rule(when: When(kind: .tap), then: [Step(kind: kind, thing: kind.takesThing ? 1 : nil, other: kind.takesOther ? 2 : nil, amount: 5)])
+                }
             }
         }
-        XCTAssertGreaterThan(draft.recipe.rules.count, 40)
+        XCTAssertEqual(draft.recipe.rules.count, half == 0 ? When.Kind.allCases.count : Step.Kind.allCases.count)
         for thing in draft.recipe.things {
             draft.selected = thing.id
             game.show(Editor(game, draft))
         }
         game.show(RulesPage(game, draft))
+        WordPad.open(on: game.screen, "hello") { _ in }
+        }
         game.show(Workshop(game))
+        game.show(ChainPage(game, Shelf.Item(Samples.all, isChain: true)))
     }
 }

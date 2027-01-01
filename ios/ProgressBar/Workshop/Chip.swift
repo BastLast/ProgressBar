@@ -20,6 +20,7 @@ final class Chip: UIButton {
             width += title.isEmpty ? 20 : 26
         }
         sized(min(widest, max(44, width)), Chip.high)
+        accessibilityLabel = title
         if let menu { self.menu = menu; showsMenuAsPrimaryAction = true }
         if let action { addAction(UIAction { _ in action() }, for: .touchUpInside) }
         addTarget(Sounds.shared, action: #selector(Sounds.touched), for: .touchDown)
@@ -65,15 +66,4 @@ enum Choose {
         game.present(alert, animated: true)
     }
 
-    /// Adds words one after the other to those already there.
-    static func words(_ now: String, _ done: @escaping (String) -> Void) -> UIMenu {
-        let keys = Words.split(now), isFull = keys.count >= Words.most
-        let groups = Words.groups.map { group in
-            UIMenu(title: text("w_words_\(group.name)"), children: group.keys.map { key in
-                item(Words.one(key), isOff: isFull) { done((keys + [key]).joined(separator: " ")) }
-            })
-        }
-        let back = item(text("w_erase"), sign: "delete.left", isOff: keys.isEmpty) { done(keys.dropLast().joined(separator: " ")) }
-        return UIMenu(title: isFull ? text("w_full") : "", children: [apart([back])] + groups)
-    }
 }

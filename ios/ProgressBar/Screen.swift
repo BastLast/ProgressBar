@@ -12,9 +12,9 @@ class Screen: UIView {
     unowned let game: Game
 
     /// The place of the level whose colour this screen wears; 0 is the menu.
-    init(_ game: Game, place: Int = 0) {
+    init(_ game: Game, place: Int = 0, look: Look? = nil) {
         self.game = game
-        paint = game.progress.look.paint(place)
+        paint = (look ?? game.progress.look).paint(place)
         let canvas = Screen.canvas(for: game.size)
         W = canvas.width
         H = canvas.height
@@ -35,6 +35,12 @@ class Screen: UIView {
 
     /// The whole window, seen from the canvas.
     var whole: CGRect { superview.map { convert($0.bounds, from: $0) } ?? bounds }
+
+    /// What to leave free on each side for a camera in the screen: on both, as the phone may be turned round.
+    var margin: CGFloat {
+        let insets = game.view.safeAreaInsets
+        return max(8, max(insets.left, insets.right) / max(0.1, game.size.width / W) - 4)
+    }
 
     /// A finger beside the canvas is on the level too: some are played from the edges of the screen.
     override func point(inside point: CGPoint, with event: UIEvent?) -> Bool { true }

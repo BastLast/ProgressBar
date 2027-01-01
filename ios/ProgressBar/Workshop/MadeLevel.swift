@@ -25,7 +25,6 @@ final class ThingView: UIView {
         super.init(frame: .zero)
         sized(CGFloat(thing.w), CGFloat(thing.h))
         isUserInteractionEnabled = false
-        transform = CGAffineTransform(rotationAngle: CGFloat(thing.turn) * .pi / 180)
         isAccessibilityElement = true
         accessibilityTraits = thing.kind == .button ? .button : thing.kind == .sign ? .image : .staticText
         named("thing\(thing.id)")
@@ -37,19 +36,14 @@ final class ThingView: UIView {
             label.adjustsFontSizeToFitWidth = true
             label.minimumScaleFactor = 0.2
             label.baselineAdjustment = .alignCenters
-            label.font = label.font.withSize(CGFloat(thing.h) * (thing.kind == .button ? 0.36 : 0.86))
             content = label
         case .sign:
             let image = UIImageView()
             image.contentMode = .scaleAspectFit
-            image.preferredSymbolConfiguration = .init(pointSize: CGFloat(thing.h) * 0.8, weight: .bold)
             content = image
         case .box, .disc: break
         }
-        if let content { content.isAccessibilityElement = false; addSubview(content); content.frame = bounds.insetBy(dx: thing.kind == .button ? 10 : 0, dy: 0) }
-        if thing.kind == .button { layer.cornerRadius = min(20, CGFloat(min(thing.h, thing.w)) / 2) }
-        if thing.kind == .box { layer.cornerRadius = min(8, CGFloat(min(thing.h, thing.w)) / 2) }
-        if thing.kind == .disc { layer.cornerRadius = CGFloat(thing.w) / 2 }
+        if let content { content.isAccessibilityElement = false; addSubview(content) }
     }
 
     required init?(coder: NSCoder) { nil }
@@ -58,7 +52,17 @@ final class ThingView: UIView {
 
     func show(_ state: Machine.State, on canvas: CGSize, ghost: Bool = false) {
         guard state != shown else { return }
+        let isResized = shown?.w != state.w || shown?.h != state.h
         shown = state
+        if isResized {
+            sized(CGFloat(state.w), CGFloat(state.h))
+            content?.frame = bounds.insetBy(dx: thing.kind == .button ? 10 : 0, dy: 0)
+            let least = CGFloat(min(state.w, state.h))
+            layer.cornerRadius = thing.kind == .button ? min(20, least / 2) : thing.kind == .box ? min(8, least / 2) : thing.kind == .disc ? least / 2 : 0
+            if let label = content as? Text { label.font = label.font.withSize(CGFloat(state.h) * (thing.kind == .button ? 0.36 : 0.86)) }
+            (content as? UIImageView)?.preferredSymbolConfiguration = .init(pointSize: CGFloat(state.h) * 0.8, weight: .bold)
+        }
+        transform = CGAffineTransform(rotationAngle: CGFloat(state.turn) * .pi / 180)
         at(CGFloat(state.x) / 1000 * canvas.width, CGFloat(state.y) / 1000 * canvas.height)
         isHidden = state.isHidden && !ghost
         alpha = state.isHidden ? 0.3 : 1
@@ -103,10 +107,11 @@ final class MadeLevel: Screen {
     let machine: Machine
     private let onEnd: (Bool) -> Void
     private var views: [ThingView] = []
-    private var isOver = false, wonFor = 0.0
+    private var isOver = false, wonFor = 0.0, waited = 0.0
     private var ear = KnockEar()
     private var lastShake = -1.0, lastTouch = -1.0, turned = 0.0, falling = 0.0, darkFor = 0.0
     private var lastMotion: TimeInterval?
+    private var lastMinute: Int?
     private var lastForce = SIMD3<Double>()
     private var fingers: [UITouch: (thing: Int?, from: CGPoint, grip: CGPoint)] = [:]
 
@@ -115,12 +120,13 @@ final class MadeLevel: Screen {
         self.recipe = recipe
         self.onEnd = onEnd
         machine = Machine(recipe, canvas: Screen.canvas(for: game.size))
-        super.init(game, place: recipe.colour)
+        // Always in colour: in the other looks two of its tints are the same, and a level may play with them
+        super.init(game, place: recipe.colour, look: .colour)
     }
 
     required init?(coder: NSCoder) { nil }
 
-    override var usesMotion: Bool { recipe.uses(When.ofMotion) }
+    override var usesMotion: Bool { recipe.uses(When.ofMotion) || recipe.rolls }
 
     /// What a level needs and this device lacks, for a word of warning.
     static func lacks(_ recipe: Recipe, on sensors: Sensors) -> [When.Kind] {
@@ -137,11 +143,16 @@ final class MadeLevel: Screen {
         views = ThingView.picture(recipe, paint, CGSize(width: W, height: H))
         for view in views {
             addSubview(view)
-            view.onActivate = { [unowned self] in self.press(view.thing.id); self.release(view.thing.id) }
+            let id = view.thing.id
+            view.onActivate = { [unowned self] in
+                // Who cannot hold a finger down presses once to hold, and once more to let go
+                let holds = self.recipe.uses([.held])
+                if self.machine.world.held.contains(id) { self.release(id) } else { self.press(id); if !holds { self.release(id) } }
+            }
         }
         let back = add(BackSign(self), 28, 32)
         back.layer.zPosition = 70
-        back.onPress = { [unowned self] in self.onEnd(false) }
+        back.onPress = { [unowned self] in self.onEnd(self.isOver) }
         if !recipe.clue.isEmpty {
             let sign = HelpSign(paint)
             sign.onPress = { [unowned self] in
@@ -157,7 +168,7 @@ final class MadeLevel: Screen {
             game.sensors.startMotion(compass: recipe.uses([.north]))
             UIApplication.shared.isIdleTimerDisabled = true
         }
-        game.sensors.onVolume = { [weak self] step, _ in self?.machine.post(step > 0 ? .volumeUp : .volumeDown) }
+        game.sensors.onVolume = { [weak self] step, _ in if self?.question == nil { self?.machine.post(step > 0 ? .volumeUp : .volumeDown) } }
         if recipe.uses([.volumeUp, .volumeDown]) { game.sensors.watchVolume(true) }
         if recipe.uses([.plugged]) { game.sensors.watchBattery(true) }
         if recipe.uses([.near]) { game.sensors.watchProximity(true) }
@@ -190,6 +201,9 @@ final class MadeLevel: Screen {
             return
         }
         guard question == nil else { return }
+        // How the phone is held is to be known before the level opens
+        waited += dt
+        if usesMotion, game.sensors.hasMotion, lastMotion == nil, waited < 0.5 { return }
         machine.world.still += dt
         machine.world.isPlugged = game.sensors.isPlugged
         machine.world.isNear = game.sensors.isNear
@@ -198,6 +212,9 @@ final class MadeLevel: Screen {
         let isDark = window?.traitCollection.userInterfaceStyle == .dark
         darkFor = isDark == machine.world.isDark ? 0 : darkFor + dt
         if darkFor > 0.15 || machine.time == 0 { machine.world.isDark = isDark }
+        let minute = Calendar.current.component(.minute, from: Date())
+        if let last = lastMinute, last != minute { machine.post(.minute) }
+        lastMinute = minute
         let before = machine.states
         machine.tick(dt)
         sing(before)
@@ -236,6 +253,7 @@ final class MadeLevel: Screen {
 
     private func win() {
         isOver = true
+        dismissQuestion()
         Sounds.shared.play(.win)
         buzz(.heavy)
     }
@@ -279,11 +297,12 @@ final class MadeLevel: Screen {
 
     /// What lies on top at this point; the small ones are as easy to touch as the others.
     func thing(at p: CGPoint) -> Int? {
-        views.last { view in
-            guard !view.isHidden else { return false }
-            let local = view.convert(p, from: self), room = view.bounds
-            return room.insetBy(dx: min(0, (room.width - 44) / 2), dy: min(0, (room.height - 44) / 2)).contains(local)
-        }?.thing.id
+        views.last { !$0.isHidden && isOn($0, p) }?.thing.id
+    }
+
+    private func isOn(_ view: ThingView, _ p: CGPoint) -> Bool {
+        let room = view.bounds
+        return room.insetBy(dx: min(0, (room.width - 44) / 2), dy: min(0, (room.height - 44) / 2)).contains(view.convert(p, from: self))
     }
 
     func press(_ id: Int?) {
@@ -304,38 +323,63 @@ final class MadeLevel: Screen {
         machine.post(.release, id)
     }
 
+    /// One finger less on it: it is let go with the last one.
+    private func lift(_ id: Int?) {
+        if !fingers.values.contains(where: { $0.thing == id }) { release(id) }
+    }
+
     func drag(_ id: Int?, to centre: CGPoint) {
-        guard let id, !isOver, question == nil, recipe.thing(id)?.isLoose == true else { return }
-        machine.move(id, to: centre)
+        guard let id, !isOver, question == nil, let way = recipe.thing(id)?.loose, way != .no else { return }
+        let now = machine.frame(id)
+        machine.move(id, to: CGPoint(x: way == .upAndDown ? now.midX : centre.x, y: way == .across ? now.midY : centre.y))
+    }
+
+    /// Where the finger is, nil once it is lifted.
+    func point(_ p: CGPoint?) {
+        machine.world.finger = p
+        machine.world.over = p.map { p in Set(views.filter { !$0.isHidden && isOn($0, p) }.map(\.thing.id)) } ?? []
+        // Something small may be crossed between two frames
+        for id in machine.world.over { machine.crossed(id) }
     }
 
     func swipe(_ from: CGPoint, _ to: CGPoint) {
-        let x = to.x - from.x
-        if abs(x) > abs(to.y - from.y), abs(x) > 40 { machine.post(x > 0 ? .swipeRight : .swipeLeft) }
+        guard question == nil else { return }
+        let x = to.x - from.x, y = to.y - from.y
+        guard max(abs(x), abs(y)) > 40 else { return }
+        machine.post(abs(x) > abs(y) ? (x > 0 ? .swipeRight : .swipeLeft) : y > 0 ? .swipeDown : .swipeUp)
     }
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        // Those that fall on a question end here too
+        guard question == nil, !isOver else { return }
         for touch in touches {
             let p = touch.location(in: self), id = thing(at: p), frame = id.map(machine.frame) ?? .zero
             fingers[touch] = (id, p, CGPoint(x: p.x - frame.midX, y: p.y - frame.midY))
             press(id)
+            point(p)
         }
     }
 
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
-        for touch in touches { if let one = fingers[touch] { drag(one.thing, to: touch.location(in: self) - one.grip) } }
+        for touch in touches {
+            guard let one = fingers[touch] else { continue }
+            drag(one.thing, to: touch.location(in: self) - one.grip)
+            point(touch.location(in: self))
+        }
     }
 
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
         for touch in touches {
             guard let one = fingers.removeValue(forKey: touch) else { continue }
-            release(one.thing)
+            lift(one.thing)
             // Dragging something is no swipe
-            if recipe.thing(one.thing)?.isLoose != true { swipe(one.from, touch.location(in: self)) }
+            if (recipe.thing(one.thing)?.loose ?? .no) == .no { swipe(one.from, touch.location(in: self)) }
         }
+        if fingers.isEmpty { point(nil) }
     }
 
     override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
-        for touch in touches { release(fingers.removeValue(forKey: touch)?.thing) }
+        for touch in touches { lift(fingers.removeValue(forKey: touch)?.thing) }
+        if fingers.isEmpty { point(nil) }
     }
 }

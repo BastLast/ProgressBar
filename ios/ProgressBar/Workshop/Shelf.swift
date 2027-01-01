@@ -1,40 +1,79 @@
 import Foundation
 
-/// The levels made on this phone and those received, in one file.
+/// The levels and the chains made on this phone and those received, in one file.
 final class Shelf {
+    /// A level, or several to be played in a row.
     struct Item: Codable, Equatable, Identifiable {
+        static let longest = 20
+
         var id = UUID()
-        var recipe: Recipe
+        var recipes: [Recipe]
+        var isChain = false
         /// Received from somebody else, and so not to be changed.
         var isReceived = false
         /// Won as it is now: only then can one's own be shared.
         var isWon = false
+        /// How many of its levels are behind.
+        var reached = 0
+
+        init(_ recipes: [Recipe], isChain: Bool = false, isReceived: Bool = false) {
+            (self.recipes, self.isChain, self.isReceived) = (recipes, isChain, isReceived)
+        }
+
+        init(from decoder: Decoder) throws {
+            let c = try decoder.container(keyedBy: CodingKeys.self)
+            id = try c.decode(UUID.self, forKey: .id)
+            recipes = try c.decode([Recipe].self, forKey: .recipes)
+            isChain = try c.decodeIfPresent(Bool.self, forKey: .isChain) ?? false
+            isReceived = try c.decodeIfPresent(Bool.self, forKey: .isReceived) ?? false
+            isWon = try c.decodeIfPresent(Bool.self, forKey: .isWon) ?? false
+            reached = try c.decodeIfPresent(Int.self, forKey: .reached) ?? 0
+        }
+
+        var isSound: Bool { recipes.count <= Item.longest && (isChain || recipes.count == 1) && reached >= 0 && recipes.allSatisfy(\.isSound) }
+        /// The one to play now.
+        var next: Recipe? { recipes.isEmpty ? nil : recipes[reached < recipes.count ? reached : 0] }
+
+        /// One more of its levels is won; whether it was the last one.
+        mutating func win() -> Bool {
+            reached += 1
+            guard reached >= recipes.count else { return false }
+            reached = 0
+            isWon = true
+            return true
+        }
     }
 
     static let shared = Shelf(FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("levels.json"))
 
     private let file: URL
-    private(set) var items: [Item]
+    private(set) var items: [Item] = []
+    /// What this version cannot read, kept as it is for the one that can.
+    private var unread: [Any] = []
 
     init(_ file: URL) {
         self.file = file
-        if let data = try? Data(contentsOf: file) {
-            // One that cannot be read, from a later version, does not take the others with it
-            items = (try? JSONDecoder().decode([Maybe].self, from: data))?.compactMap(\.item).filter(\.recipe.isSound) ?? []
-        } else {
-            items = Samples.all.map { Item(recipe: $0, isReceived: true) }
+        guard FileManager.default.fileExists(atPath: file.path) else {
+            items = Samples.all.map { Item([$0], isReceived: true) }
+            return
+        }
+        guard let data = try? Data(contentsOf: file), let all = try? JSONSerialization.jsonObject(with: data) as? [Any] else {
+            // Put aside rather than written over
+            try? FileManager.default.moveItem(at: file, to: file.appendingPathExtension("\(Int(Date().timeIntervalSince1970))"))
+            return
+        }
+        for one in all {
+            let item = (one as? [String: Any]).flatMap { try? JSONSerialization.data(withJSONObject: $0) }.flatMap { try? JSONDecoder().decode(Item.self, from: $0) }
+            if let item, item.isSound, !items.contains(where: { $0.id == item.id }) { items.append(item) } else { unread.append(one) }
         }
     }
 
-    private struct Maybe: Decodable {
-        let item: Item?
-        init(from decoder: Decoder) { item = try? Item(from: decoder) }
-    }
-
-    var mine: [Item] { items.filter { !$0.isReceived } }
+    var mine: [Item] { items.filter { !$0.isReceived && !$0.isChain } }
+    var chains: [Item] { items.filter { !$0.isReceived && $0.isChain } }
     var received: [Item] { items.filter(\.isReceived) }
 
     func save(_ item: Item) {
+        guard item.isSound else { return }
         if let index = items.firstIndex(where: { $0.id == item.id }) {
             guard items[index] != item else { return }
             items[index] = item
@@ -51,7 +90,8 @@ final class Shelf {
 
     private func write() {
         try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
-        try? JSONEncoder().encode(items).write(to: file, options: .atomic)
+        guard let data = try? JSONEncoder().encode(items), let known = try? JSONSerialization.jsonObject(with: data) as? [Any] else { return }
+        try? JSONSerialization.data(withJSONObject: known + unread).write(to: file, options: .atomic)
     }
 }
 
@@ -96,7 +136,7 @@ enum Samples {
         recipe.clue = "together"
         let sun = recipe.add(.sign), moon = recipe.add(.sign)
         recipe.things[0].words = "sun.max"
-        (recipe.things[0].x, recipe.things[0].y, recipe.things[0].isLoose) = (200, 500, true)
+        (recipe.things[0].x, recipe.things[0].y, recipe.things[0].loose) = (200, 500, .free)
         recipe.things[1].words = "moon"
         (recipe.things[1].x, recipe.things[1].y, recipe.things[1].tint) = (800, 500, .ink)
         recipe.rules = [Rule(when: When(kind: .touching, thing: sun, other: moon), then: [Step(kind: .win)])]

@@ -4,10 +4,11 @@ import UIKit
 final class RulesPage: Screen {
     private let draft: Draft
     private let scroll = UIScrollView()
+    private var undo: Chip!
 
     init(_ game: Game, _ draft: Draft) {
         self.draft = draft
-        super.init(game, place: draft.recipe.colour)
+        super.init(game, place: draft.recipe.colour, look: .colour)
     }
 
     required init?(coder: NSCoder) { nil }
@@ -17,11 +18,13 @@ final class RulesPage: Screen {
         scroll.contentInsetAdjustmentBehavior = .never
         scroll.named("rules_list")
         addSubview(scroll)
-        let back = add(Chip("", paint, sign: "chevron.left") { [unowned self] in self.game.show(Editor(self.game, self.draft)) }.named("back"), 30, 28)
+        let back = add(Chip("", paint, sign: "chevron.left") { [unowned self] in self.game.show(Editor(self.game, self.draft)) }.named("back"), margin + 22, 28)
         back.accessibilityLabel = text("back")
         title(text("w_rules"), 24, W / 2, 28)
+        undo = add(Chip(text("w_undo"), paint, sign: "arrow.uturn.backward") { [unowned self] in self.draft.undo(); self.refresh() }.named("undo"), 0, 28)
+        undo.at(margin + 52 + undo.bounds.width / 2, 28)
         let new = Chip(text("w_new_rule"), paint, sign: "plus", isStrong: true) { [unowned self] in self.addRule() }.named("new_rule")
-        add(new, W - 8 - new.bounds.width / 2, 28)
+        add(new, W - margin - new.bounds.width / 2, 28)
         refresh()
     }
 
@@ -37,6 +40,7 @@ final class RulesPage: Screen {
     }
 
     private func refresh() {
+        undo.isEnabled = draft.canUndo
         let left = scroll.contentOffset
         scroll.subviews.forEach { $0.removeFromSuperview() }
         var y: CGFloat = 4
@@ -53,7 +57,7 @@ final class RulesPage: Screen {
     // MARK: A rule
 
     private func card(_ index: Int) -> UIView {
-        let rule = draft.recipe.rules[index], width = W - 16
+        let rule = draft.recipe.rules[index], width = W - 2 * margin
         let card = UIView().named("rule\(index + 1)")
         card.layer.borderColor = paint.line.cgColor
         card.layer.borderWidth = 1
@@ -84,21 +88,21 @@ final class RulesPage: Screen {
             ]))
             lines.append([sign] + chips(condition.when, onlyStates: true) { new in set { $0.ifs[place].when = new } })
         }
-        // Then
+        // Then, which may be later: all of it
+        func delay() -> Chip {
+            let tenths = Int((rule.wait * 10).rounded())
+            return Chip(tenths == 0 ? "" : Choose.write(tenths, " s", true), paint, sign: "clock",
+                        menu: Choose.amount(tenths, [0, 2, 5, 10, 20, 30, 50], unit: " s", tenths: true, on: game) { new in set { $0.wait = Double(new.clamped(0, 600)) / 10 } }).named("delay")
+        }
         for (place, step) in rule.then.enumerated() {
             let start: UIView = place == 0 ? say("w_then") : say("w_and")
             let remove = rule.then.count > 1 ? { set { $0.then.remove(at: place) } } : nil
-            lines.append([start] + chips(step, goesOn: rule.goesOn, remove: remove) { new in set { $0.then[place] = new } })
+            lines.append((place == 0 && !rule.goesOn ? [start, delay()] : [start]) + chips(step, goesOn: rule.goesOn, remove: remove) { new in set { $0.then[place] = new } })
         }
         var last: [UIView] = []
         if rule.then.count < Recipe.mostSteps {
             last.append(Chip("", paint, sign: "plus", menu: steps(nil) { new in set { $0.then.append(new) } }).named("add_step"))
             last[0].accessibilityLabel = text("w_add")
-        }
-        if !rule.goesOn {
-            let tenths = Int((rule.wait * 10).rounded())
-            last.append(Chip(tenths == 0 ? text("w_at_once") : "\(text("w_wait")) \(Choose.write(tenths, " s", true))", paint, sign: "clock",
-                             menu: Choose.amount(tenths, [0, 2, 5, 10, 20, 30, 50], unit: " s", tenths: true, on: game) { new in set { $0.wait = Double(new.clamped(0, 600)) / 10 } }))
         }
         let twin = Chip("", paint, sign: "plus.square.on.square") { [unowned self] in self.change { $0.rules.insert(rule, at: index + 1) } }
         twin.accessibilityLabel = text("w_twin")
@@ -147,6 +151,19 @@ final class RulesPage: Screen {
         return (fitting.first { $0.id == draft.selected } ?? fitting.first)?.id
     }
 
+    private func other(than id: Int?, needsCount: Bool) -> Int? { draft.recipe.things.first { $0.id != id && (!needsCount || $0.counts) }?.id ?? id }
+
+    private static func usual(_ kind: Step.Kind) -> Int {
+        switch kind {
+        case .add, .take, .widen, .heighten: return 10
+        case .set: return 0
+        case .random: return 6
+        case .turn: return 90
+        case .roll: return 300
+        default: return 50
+        }
+    }
+
     private func things(_ now: Int?, needsCount: Bool, _ done: @escaping (Int) -> Void) -> Chip {
         Chip(draft.name(now), paint, menu: UIMenu(children: draft.recipe.things.filter { !needsCount || $0.counts }.map { thing in
             Choose.item(draft.name(thing.id), sign: Editor.sign(thing.kind), isOn: thing.id == now) { done(thing.id) }
@@ -159,13 +176,13 @@ final class RulesPage: Screen {
             guard !kinds.isEmpty else { return nil }
             return UIMenu(title: text("w_group_\(group.name)"), children: kinds.map { kind in
                 let thing = can(kind.needsCount)
-                return Choose.item(text("w_when_\(kind.rawValue)"), subtitle: When.rare.contains(kind) ? text("w_not_all") : nil, isOn: kind == now?.kind, isOff: kind.takesThing && thing == nil) { [unowned self] in
+                return Choose.item(text("w_when_\(kind.rawValue)"), subtitle: When.onlyAndroid.contains(kind) ? text("w_only_android") : When.rare.contains(kind) ? text("w_not_all") : nil, isOn: kind == now?.kind, isOff: kind.takesThing && thing == nil || When.onlyAndroid.contains(kind)) { [unowned self] in
                     var new = When(kind: kind)
                     if kind.takesThing {
                         let kept = now?.thing.flatMap(self.draft.recipe.thing)
                         new.thing = kept.map { $0.counts || !kind.needsCount } == true ? kept?.id : thing
                     }
-                    if kind.takesOther { new.other = self.draft.recipe.things.first { $0.id != new.thing }?.id ?? new.thing }
+                    if kind.takesOther { new.other = self.other(than: new.thing, needsCount: kind.needsCount) }
                     if kind.takesAmount { new.amount = kind.isInSeconds ? 20 : kind == .atLeast ? 100 : 0 }
                     done(new)
                 }
@@ -179,9 +196,9 @@ final class RulesPage: Screen {
         if when.kind.takesThing {
             // "The bar reaches", but "the finger presses the button"
             let thing = things(when.thing, needsCount: when.kind.needsCount) { id in set { $0.thing = id } }
-            all.insert(thing, at: [.press, .release, .held].contains(when.kind) ? 1 : 0)
+            all.insert(thing, at: [.press, .release, .held, .over].contains(when.kind) ? 1 : 0)
         }
-        if when.kind.takesOther { all.append(things(when.other, needsCount: false) { id in set { $0.other = id } }) }
+        if when.kind.takesOther { all.append(things(when.other, needsCount: when.kind.needsCount) { id in set { $0.other = id } }) }
         if when.kind.isInSeconds {
             all.append(Chip(Choose.write(when.amount, " s", true), paint, menu: Choose.amount(when.amount, [5, 10, 20, 30, 50, 100], unit: " s", tenths: true, on: game) { new in set { $0.amount = new.clamped(0, 1000) } }))
         } else if when.kind.takesAmount {
@@ -191,7 +208,7 @@ final class RulesPage: Screen {
     }
 
     private func steps(_ now: Step?, remove: (() -> Void)? = nil, _ done: @escaping (Step) -> Void) -> UIMenu {
-        let groups: [[Step.Kind]] = [[.add, .take, .set], [.left, .right, .up, .down, .goTo, .jump], [.show, .hide, .write, .paint], [.fail, .sound, .buzz], [.reset, .win]]
+        let groups: [[Step.Kind]] = [[.add, .take, .set, .copy, .measure, .random], [.left, .right, .up, .down, .goTo, .follow, .roll, .jump], [.turn, .widen, .heighten], [.show, .hide, .write, .paint], [.fail, .sound, .buzz], [.reset, .win]]
         var all: [UIMenuElement] = groups.map { kinds in
             Choose.apart(kinds.map { kind in
                 let writes = kind == .write, thing = writes ? draft.recipe.things.first { $0.kind == .words || $0.kind == .button }?.id : can(kind.needsCount)
@@ -201,8 +218,8 @@ final class RulesPage: Screen {
                         let kept = now?.thing.flatMap(self.draft.recipe.thing)
                         new.thing = !writes && kept.map { $0.counts || !kind.needsCount } == true ? kept?.id : thing
                     }
-                    if kind.takesOther { new.other = self.draft.recipe.things.first { $0.id != new.thing }?.id ?? new.thing }
-                    if kind.takesAmount { new.amount = kind == .set ? 0 : kind.needsCount ? 10 : 50 }
+                    if kind.takesOther { new.other = self.other(than: new.thing, needsCount: kind == .copy) }
+                    if kind.takesAmount { new.amount = Self.usual(kind) }
                     if writes { new.words = "bravo" }
                     done(new)
                 }
@@ -215,15 +232,17 @@ final class RulesPage: Screen {
     private func chips(_ step: Step, goesOn: Bool, remove: (() -> Void)?, _ done: @escaping (Step) -> Void) -> [UIView] {
         func set(_ how: (inout Step) -> Void) { var new = step; how(&new); done(new) }
         var all: [UIView] = [Chip(text("w_do_\(step.kind.rawValue)"), paint, menu: steps(step, remove: remove, done))]
-        if step.kind.takesThing { all.append(things(step.thing, needsCount: step.kind.needsCount) { id in set { $0.thing = id } }) }
-        if step.kind.takesOther { all.append(things(step.other, needsCount: false) { id in set { $0.other = id } }) }
+        if step.kind.takesThing { all.insert(things(step.thing, needsCount: step.kind.needsCount) { id in set { $0.thing = id } }, at: step.kind.comesAfter ? 0 : 1) }
+        if step.kind.takesOther { all.append(things(step.other, needsCount: step.kind == .copy) { id in set { $0.other = id } }) }
         if step.kind.takesAmount {
-            let unit = goesOn && step.kind != .set ? " /s" : "", some = step.kind.needsCount ? [0, 1, 2, 5, 10, 20, 50, 100] : [10, 20, 50, 100, 200, 400]
+            let unit = goesOn && ![.set, .random].contains(step.kind) ? " /s" : "", some = step.kind.needsCount ? [0, 1, 2, 5, 10, 20, 50, 100] : [10, 20, 50, 100, 200, 400]
             let sign = step.kind == .add && step.amount >= 0 ? "+" : step.kind == .take ? "−" : ""
             all.append(Chip("\(sign)\(step.amount)\(unit)", paint, menu: Choose.amount(step.amount, some, unit: unit, on: game) { new in set { $0.amount = new } }))
         }
         if step.kind == .write {
-            all.append(Chip(step.words.isEmpty ? "…" : Words.read(step.words), paint, sign: "textformat", menu: Choose.words(step.words) { new in set { $0.words = new } }))
+            all.append(Chip(step.words.isEmpty ? "…" : Words.read(step.words), paint, sign: "textformat") { [unowned self] in
+                WordPad.open(on: self, step.words) { new in set { $0.words = new } }
+            })
         }
         if step.kind == .paint { all.append(Chip(text("w_tint_\(step.tint.rawValue)"), paint, menu: Editor.tints(step.tint) { new in set { $0.tint = new } })) }
         return all

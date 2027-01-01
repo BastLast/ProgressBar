@@ -1,14 +1,27 @@
 import UIKit
 
-/// The levels one made, and those one received, won or not.
+/// The levels and the chains one made, and those one received, won or not.
 final class Workshop: Screen {
     private let scroll = UIScrollView()
     private var shelf: Shelf { .shared }
+
+    /// Making levels is for who knows them all: a run has to be finished first. Playing those of others is for everyone.
+    static func isOpen(_ game: Game) -> Bool { game.run.wasFinished || isTested }
+
+    /// On TestFlight, and in the simulator.
+    private static let isTested: Bool = {
+        #if DEBUG
+        return true
+        #else
+        return Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt"
+        #endif
+    }()
 
     override func opened() {
         scroll.frame = bounds
         scroll.contentInsetAdjustmentBehavior = .never
         scroll.showsVerticalScrollIndicator = false
+        scroll.delaysContentTouches = true
         addSubview(scroll)
         add(BackSign(self), 34, 34)
         refresh()
@@ -16,76 +29,124 @@ final class Workshop: Screen {
 
     private func refresh() {
         scroll.subviews.forEach { $0.removeFromSuperview() }
-        let columns = 4, gap: CGFloat = 12, wide: CGFloat = 156, high = (wide * H / W).rounded()
-        let left = (W - CGFloat(columns) * wide - CGFloat(columns - 1) * gap) / 2
-        var y: CGFloat = 14
-        func section(_ name: String, _ tiles: [UIView]) {
-            let words = Text(name, Fonts.heavy(22), paint.ink).fit()
-            words.accessibilityTraits = .header
-            scroll.addSubview(words)
-            words.at(left + words.bounds.width / 2, y + 16)
-            y += 40
-            for (index, tile) in tiles.enumerated() {
-                scroll.addSubview(tile)
-                tile.at(left + wide / 2 + CGFloat(index % columns) * (wide + gap), y + high / 2 + CGFloat(index / columns) * (high + gap))
+        let grid = TileGrid(self), wins = shelf.mine.filter(\.isWon).count
+        if Workshop.isOpen(game) {
+            let new = LevelTile(sign: "plus", text("w_new"), self, grid.size).named("new_level")
+            new.onPress = { [game] in game.show(Editor(game, Draft(Shelf.Item([.first()])))) }
+            grid.section(text("w_mine"), [new] + shelf.mine.reversed().enumerated().map { index, item in
+                tile(item, grid.size, "mine\(index + 1)") { [game] in game.show(Editor(game, Draft(item))) }
+            }, on: scroll)
+            // Nothing to put in a chain before that
+            if wins >= 2 || !shelf.chains.isEmpty {
+                let link = LevelTile(sign: "link", text("w_new_chain"), self, grid.size).named("new_chain")
+                link.onPress = { [game] in game.show(ChainPage(game, Shelf.Item([], isChain: true))) }
+                grid.section(text("w_chains"), [link] + shelf.chains.reversed().enumerated().map { index, item in
+                    tile(item, grid.size, "chain\(index + 1)") { [game] in game.show(ChainPage(game, item)) }
+                }, on: scroll)
+            } else {
+                grid.note(text("w_chains_later"), on: scroll)
             }
-            y += CGFloat((tiles.count + columns - 1) / columns) * (high + gap) + 14
+        } else {
+            grid.section(text("w_title"), [], on: scroll)
+            grid.note(text(game.run.isUnlocked ? "w_locked" : "w_locked_far"), on: scroll)
         }
-        let size = CGSize(width: wide, height: high), mine = shelf.mine, received = shelf.received
-        let new = LevelTile(nil, self, size).named("new_level")
-        new.onPress = { [game] in game.show(Editor(game, Draft(Shelf.Item(recipe: .first())))) }
-        section(text("w_mine"), [new] + mine.reversed().enumerated().map { index, item in
-            let tile = LevelTile(item, self, size).named("mine\(index + 1)")
-            tile.onPress = { [game] in game.show(Editor(game, Draft(item))) }
-            tile.menu = menu(item)
-            return tile
-        })
+        let received = shelf.received
         if !received.isEmpty {
-            section("\(text("w_received"))  \(received.filter(\.isWon).count)/\(received.count)", received.enumerated().map { index, item in
-                let tile = LevelTile(item, self, size).named("received\(index + 1)")
-                tile.onPress = { [unowned self] in self.play(item) }
-                tile.menu = menu(item)
-                return tile
-            })
+            grid.section("\(text("w_received"))  \(received.filter(\.isWon).count)/\(received.count)", received.enumerated().map { index, item in
+                tile(item, grid.size, "received\(index + 1)") { [unowned self] in self.play(item) }
+            }, on: scroll)
         }
-        scroll.contentSize = CGSize(width: W, height: y)
+        scroll.contentSize = CGSize(width: W, height: grid.y)
     }
 
-    /// Under a finger that stays.
-    private func menu(_ item: Shelf.Item) -> UIMenu {
-        UIMenu(children: [
-            Choose.item(text("play"), sign: "play.fill") { [unowned self] in self.play(item) },
-            Choose.item(text("w_delete"), sign: "trash", isBad: true) { [unowned self] in self.shelf.remove(item.id); self.refresh() }
+    private func tile(_ item: Shelf.Item, _ size: CGSize, _ name: String, _ action: @escaping () -> Void) -> LevelTile {
+        let tile = LevelTile(item, self, size).named(name)
+        tile.onPress = action
+        // Under a finger that stays
+        tile.menu = UIMenu(children: [
+            Choose.item(text("play"), sign: "play.fill", isOff: item.recipes.isEmpty) { [unowned self] in self.play(item) },
+            Choose.item(text("w_delete"), sign: "trash", isBad: true) { [unowned self] in
+                self.ask(text(item.isChain ? "w_delete_chain_sure" : "w_delete_sure"), [
+                    self.key(text("back"), "stay") { [unowned self] in self.dismissQuestion() },
+                    self.key(text("w_delete"), "delete") { [unowned self] in self.dismissQuestion(); self.shelf.remove(item.id); self.refresh() }
+                ])
+            }
         ])
+        return tile
     }
 
     private func play(_ item: Shelf.Item) {
-        let lacks = MadeLevel.lacks(item.recipe, on: game.sensors)
-        guard lacks.isEmpty else {
-            let isAndroid = lacks.contains(where: When.onlyAndroid.contains), names = lacks.map { text("w_when_\($0.rawValue)") }.joined(separator: ", ")
-            ask("\(text(isAndroid ? "w_only_android" : "w_lacks")) (\(names))", [
-                key(text("back"), "stay") { [unowned self] in self.dismissQuestion() },
-                key(text("w_play_anyway"), "anyway") { [unowned self] in self.start(item) }
-            ])
-            return
-        }
-        start(item)
+        Workshop.play(item, from: self, on: shelf) { [game] in game.show(Workshop(game)) }
     }
 
-    private func start(_ item: Shelf.Item) {
-        let game = game, shelf = shelf
-        game.show(MadeLevel(game, item.recipe) { isWon in
-            if isWon { var item = item; item.isWon = true; shelf.save(item) }
-            game.show(Workshop(game))
+    /// Plays a level, or a chain from where it was left, then goes back; whoever lacks a sensor is told first.
+    static func play(_ item: Shelf.Item, from screen: Screen, on shelf: Shelf, _ back: @escaping () -> Void) {
+        let game = screen.game
+        var lacks: [When.Kind] = []
+        for kind in item.recipes.flatMap({ MadeLevel.lacks($0, on: game.sensors) }) where !lacks.contains(kind) { lacks.append(kind) }
+        guard !lacks.isEmpty else { start(item, game, shelf, back); return }
+        let isAndroid = lacks.contains(where: When.onlyAndroid.contains), names = lacks.map { text("w_when_\($0.rawValue)") }.joined(separator: ", ")
+        screen.ask("\(text(isAndroid ? "w_only_android" : "w_lacks")) (\(names))", [
+            screen.key(text("back"), "stay") { [unowned screen] in screen.dismissQuestion() },
+            screen.key(text("w_play_anyway"), "anyway") { start(item, game, shelf, back) }
+        ])
+    }
+
+    private static func start(_ item: Shelf.Item, _ game: Game, _ shelf: Shelf, _ back: @escaping () -> Void) {
+        guard let recipe = item.next else { return }
+        game.show(MadeLevel(game, recipe) { isWon in
+            guard isWon else { back(); return }
+            var item = item
+            let isOver = item.win()
+            shelf.save(item)
+            guard isOver else { start(item, game, shelf, back); return }
+            back()
+            guard item.isChain, let screen = game.screen else { return }
+            screen.ask(String(format: text("w_chain_won"), item.recipes.count), [screen.key("OK", "ok") { [unowned screen] in screen.dismissQuestion() }])
         })
     }
 }
 
-/// A level in small, with whether it is won; or the key to make a new one.
-private final class LevelTile: UIButton {
+/// Lays tiles four by four, under titles.
+final class TileGrid {
+    let size: CGSize
+    private(set) var y: CGFloat = 14
+    private let columns = 4, gap: CGFloat = 12, left: CGFloat, screen: Screen
+
+    init(_ screen: Screen) {
+        self.screen = screen
+        let wide = min(170, (screen.W - 2 * max(64, screen.margin) - 36) / 4)
+        size = CGSize(width: wide, height: (wide * screen.H / screen.W).rounded())
+        left = (screen.W - 4 * wide - 36) / 2
+    }
+
+    func section(_ name: String, _ tiles: [UIView], on view: UIView) {
+        let words = Text(name, Fonts.heavy(22), screen.paint.ink).fit()
+        words.accessibilityTraits = .header
+        view.addSubview(words)
+        words.at(left + words.bounds.width / 2, y + 16)
+        y += 40
+        for (index, tile) in tiles.enumerated() {
+            view.addSubview(tile)
+            tile.at(left + size.width / 2 + CGFloat(index % columns) * (size.width + gap), y + size.height / 2 + CGFloat(index / columns) * (size.height + gap))
+        }
+        y += CGFloat((tiles.count + columns - 1) / columns) * (size.height + gap) + (tiles.isEmpty ? 0 : 14)
+    }
+
+    func note(_ string: String, on view: UIView) {
+        let words = Text(string, Fonts.medium(15), screen.paint.ink).fit(screen.W - 2 * left)
+        words.textAlignment = .left
+        view.addSubview(words)
+        words.at(left + words.bounds.width / 2, y + words.bounds.height / 2)
+        y += words.bounds.height + 20
+    }
+}
+
+/// A level in small, with whether it is won; or a key as large.
+final class LevelTile: UIButton {
     var onPress: (() -> Void)?
 
-    init(_ item: Shelf.Item?, _ screen: Screen, _ size: CGSize) {
+    private init(_ screen: Screen, _ size: CGSize) {
         super.init(frame: .zero)
         sized(size.width, size.height)
         layer.cornerRadius = 14
@@ -94,29 +155,73 @@ private final class LevelTile: UIButton {
         clipsToBounds = true
         addAction(UIAction { [unowned self] _ in self.onPress?() }, for: .touchUpInside)
         addTarget(Sounds.shared, action: #selector(Sounds.touched), for: .touchDown)
-        guard let item else {
-            backgroundColor = screen.paint.fill
-            let plus = symbol("plus", 30, screen.paint.onFill)
-            addSubview(plus)
-            plus.at(size.width / 2, size.height / 2)
-            accessibilityLabel = text("w_new")
-            return
-        }
-        let paint = screen.game.progress.look.paint(item.recipe.colour), canvas = CGSize(width: screen.W, height: screen.H)
-        backgroundColor = paint.ground
-        let small = UIView(frame: CGRect(origin: .zero, size: canvas))
-        small.isUserInteractionEnabled = false
-        small.isAccessibilityElement = false
-        small.accessibilityElementsHidden = true
-        ThingView.picture(item.recipe, paint, canvas).forEach(small.addSubview)
-        small.transform = CGAffineTransform(scaleX: size.width / canvas.width, y: size.width / canvas.width)
-        addSubview(small)
-        small.at(size.width / 2, size.height / 2)
+    }
+
+    convenience init(sign: String, _ name: String, _ screen: Screen, _ size: CGSize) {
+        self.init(screen, size)
+        backgroundColor = screen.paint.fill
+        let image = symbol(sign, 26, screen.paint.onFill), words = Text(name, Fonts.heavy(13), screen.paint.onFill)
+        words.numberOfLines = 1
+        words.adjustsFontSizeToFitWidth = true
+        words.fit(size.width - 16)
+        addSubview(image)
+        addSubview(words)
+        image.at(size.width / 2, size.height / 2 - 11)
+        words.at(size.width / 2, size.height - 16)
+        accessibilityLabel = name
+    }
+
+    convenience init(_ item: Shelf.Item, _ screen: Screen, _ size: CGSize) {
+        self.init(item.next, screen, size)
+        let paint = Look.colour.paint(item.next?.colour ?? 1)
         let sign = symbol(item.isWon ? "checkmark.circle.fill" : "circle", 16, item.isWon ? paint.fill : paint.mid)
         addSubview(sign)
         sign.at(size.width - 15, 15)
-        accessibilityLabel = item.recipe.clue.isEmpty ? text("w_level") : Words.read(item.recipe.clue)
         accessibilityValue = text(item.isWon ? "w_is_won" : "w_not_won")
+        guard item.isChain else { return }
+        badge("\(item.reached > 0 ? "\(item.reached)/" : "")\(item.recipes.count)", "link", paint)
+        accessibilityLabel = "\(text("w_chain")) \(item.recipes.count)"
+    }
+
+    /// Drawn once, as a picture: a level may hold forty things.
+    convenience init(_ recipe: Recipe?, _ screen: Screen, _ size: CGSize, rank: Int? = nil) {
+        self.init(screen, size)
+        let paint = Look.colour.paint(recipe?.colour ?? 1)
+        backgroundColor = paint.ground
+        if let recipe {
+            let canvas = CGSize(width: screen.W, height: screen.H), scale = size.width / canvas.width
+            let picture = UIGraphicsImageRenderer(size: size).image { context in
+                context.cgContext.scaleBy(x: scale, y: scale)
+                for view in ThingView.picture(recipe, paint, canvas) where !view.isHidden {
+                    context.cgContext.saveGState()
+                    context.cgContext.translateBy(x: view.center.x, y: view.center.y)
+                    context.cgContext.concatenate(view.transform)
+                    context.cgContext.translateBy(x: -view.bounds.width / 2, y: -view.bounds.height / 2)
+                    view.layoutIfNeeded()
+                    view.layer.render(in: context.cgContext)
+                    context.cgContext.restoreGState()
+                }
+            }
+            let image = UIImageView(image: picture)
+            image.frame = CGRect(origin: .zero, size: size)
+            addSubview(image)
+        }
+        if let rank { badge("\(rank)", nil, paint) }
+        accessibilityLabel = (rank.map { "\($0). " } ?? "") + (recipe.map { $0.clue.isEmpty ? text("w_level") : Words.read($0.clue) } ?? text("w_level"))
+    }
+
+    private func badge(_ words: String, _ sign: String?, _ paint: Paint) {
+        let label = Text(words, Fonts.heavy(13), paint.onFill).fit(), box = UIView(), image = sign.map { symbol($0, 11, paint.onFill) }
+        let wide = label.bounds.width + (image.map { $0.bounds.width + 4 } ?? 0) + 14
+        box.isUserInteractionEnabled = false
+        box.backgroundColor = paint.fill
+        box.layer.cornerRadius = 10
+        box.sized(max(20, wide), 20)
+        addSubview(box)
+        box.at(6 + box.bounds.width / 2, 16)
+        box.addSubview(label)
+        label.at(box.bounds.width - 7 - label.bounds.width / 2, 10)
+        if let image { box.addSubview(image); image.at(7 + image.bounds.width / 2, 10) } else { label.at(box.bounds.midX, 10) }
     }
 
     required init?(coder: NSCoder) { nil }

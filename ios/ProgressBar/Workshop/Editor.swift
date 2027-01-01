@@ -6,7 +6,7 @@ final class Draft {
     private let shelf: Shelf
     private var past: [Recipe] = []
     var selected: Int?
-    var recipe: Recipe { item.recipe }
+    var recipe: Recipe { item.recipes[0] }
     var canUndo: Bool { !past.isEmpty }
 
     init(_ item: Shelf.Item, on shelf: Shelf = .shared) {
@@ -16,18 +16,19 @@ final class Draft {
 
     /// A level changed has to be won again.
     func change(_ how: (inout Recipe) -> Void) {
-        var recipe = item.recipe
+        var recipe = recipe
         how(&recipe)
-        guard recipe != item.recipe, recipe.isSound else { return }
-        past = past.suffix(99) + [item.recipe]
+        guard recipe != self.recipe, recipe.isSound else { return }
+        past = past.suffix(99) + [self.recipe]
         set(recipe)
     }
 
     func undo() { if let last = past.popLast() { set(last) } }
 
     private func set(_ recipe: Recipe) {
-        item.recipe = recipe
-        item.isWon = false
+        // Its colour and its clue change nothing to how it is won
+        if recipe.things != self.recipe.things || recipe.rules != self.recipe.rules { item.isWon = false }
+        item.recipes = [recipe]
         if recipe.thing(selected) == nil { selected = nil }
         shelf.save(item)
     }
@@ -57,21 +58,23 @@ final class Editor: Screen {
     private var stage: EditorStage!
     private var tools: [UIView] = []
     private let details = UIScrollView()
+    /// Whose details were last shown.
+    private var shown: Int?
 
     init(_ game: Game, _ draft: Draft) {
         self.draft = draft
-        super.init(game, place: draft.recipe.colour)
+        super.init(game, place: draft.recipe.colour, look: .colour)
     }
 
     required init?(coder: NSCoder) { nil }
 
     override func opened() {
         stage = EditorStage(draft, paint, CGSize(width: W, height: H))
-        let scale = min((W - 148) / W, (H - 76) / H)
+        let side = margin, scale = min((W - 2 * side - 132) / W, (H - 76) / H)
         stage.transform = CGAffineTransform(scaleX: scale, y: scale)
-        add(stage, W - 8 - W * scale / 2, 8 + H * scale / 2)
+        add(stage, W - side - W * scale / 2, 8 + H * scale / 2)
         stage.onChange = { [unowned self] in self.refresh() }
-        details.frame = CGRect(x: 132, y: H - 60, width: W - 140, height: 52)
+        details.frame = CGRect(x: side + 128, y: H - 58, width: W - 2 * side - 128, height: 52)
         details.showsHorizontalScrollIndicator = false
         details.contentInsetAdjustmentBehavior = .never
         addSubview(details)
@@ -102,7 +105,7 @@ final class Editor: Screen {
         chips[4].isEnabled = draft.canUndo
         let gap = (H - 16 - Chip.high) / CGFloat(chips.count - 1)
         for (index, chip) in chips.enumerated() {
-            self.add(chip.sized(116, Chip.high), 8 + 58, 8 + Chip.high / 2 + CGFloat(index) * gap)
+            self.add(chip.sized(116, Chip.high), margin + 58, 8 + Chip.high / 2 + CGFloat(index) * gap)
         }
         tools = chips
         showDetails()
@@ -143,15 +146,15 @@ final class Editor: Screen {
     private func levelMenu() -> UIMenu {
         let recipe = draft.recipe
         let colours = UIMenu(title: text("w_colour"), image: UIImage(systemName: "paintpalette"), children: (1...7).map { place in
-            let colour = game.progress.look.paint(place)
-            let swatch = UIImage(systemName: "circle.fill")?.withTintColor(game.progress.look == .full ? colour.ground : colour.fill, renderingMode: .alwaysOriginal)
+            let swatch = UIImage(systemName: "circle.fill")?.withTintColor(Look.colour.paint(place).fill, renderingMode: .alwaysOriginal)
             return UIAction(title: "\(place)", image: swatch, state: recipe.colour == place ? .on : .off) { [unowned self] _ in
                 self.draft.change { $0.colour = place }
                 self.game.show(Editor(self.game, self.draft))
             }
         })
-        let words = Choose.words(recipe.clue) { [unowned self] clue in self.draft.change { $0.clue = clue }; self.refresh() }
-        let clue = UIMenu(title: recipe.clue.isEmpty ? text("w_clue") : "\(text("w_clue")) : \(Words.read(recipe.clue))", image: UIImage(systemName: "questionmark"), children: words.children)
+        let clue = Choose.item(text("w_clue"), sign: "questionmark", subtitle: recipe.clue.isEmpty ? nil : Words.read(recipe.clue)) { [unowned self] in
+            WordPad.open(on: self, recipe.clue) { [unowned self] clue in self.draft.change { $0.clue = clue }; self.refresh() }
+        }
         let delete = Choose.item(text("w_delete_level"), sign: "trash", isBad: true) { [unowned self] in
             self.ask(text("w_delete_sure"), [
                 self.key(text("back"), "stay") { [unowned self] in self.dismissQuestion() },
@@ -171,40 +174,24 @@ final class Editor: Screen {
             view.at(x + view.bounds.width / 2, 26)
             x += view.bounds.width + 8
         }
-        defer { details.contentSize = CGSize(width: x, height: 52) }
+        defer {
+            details.contentSize = CGSize(width: x, height: 52)
+            if shown != draft.selected { details.contentOffset = .zero }
+            shown = draft.selected
+        }
         guard let id = draft.selected, let thing = draft.recipe.thing(id) else {
             put(Text(text("w_select"), Fonts.medium(14), paint.ink).fit())
             return
         }
         func change(_ how: @escaping (inout Thing) -> Void) { draft.change(thing: id, how); refresh() }
         put(Text(draft.name(id), Fonts.heavy(16), paint.ink).fit())
-        if thing.counts {
-            let some = thing.kind == .bar ? [0, 10, 25, 50, 75, 100] : [0, 1, 5, 10, 50, 100]
-            put(Chip("\(text("w_start")) \(thing.value)", paint, menu: Choose.amount(thing.value, some, on: game) { new in
-                change { $0.value = thing.kind == .bar ? new.clamped(0, 100) : new }
-            }).named("value"))
-        }
-        if thing.kind == .words || thing.kind == .button {
-            put(Chip(thing.words.isEmpty ? text("w_write") : Words.read(thing.words), paint, sign: "textformat", menu: Choose.words(thing.words) { new in change { $0.words = new } }).named("words"))
-        }
-        if thing.kind == .sign {
-            put(Chip(text("w_sign_which"), paint, menu: UIMenu(children: Thing.signs.map { sign in
-                Choose.item("", sign: sign + ".fill", isOn: sign == thing.words) { change { $0.words = sign } }
-            })).named("sign"))
-        }
-        put(Chip(text("w_colour"), paint, menu: Editor.tints(thing.tint) { tint in change { $0.tint = tint } }).named("tint"))
-        put(Chip("\(thing.turn)°", paint, sign: "rotate.right", menu: UIMenu(children: [0, 15, 30, 45, 90, 135, 180, 270].map { turn in
-            Choose.item("\(turn)°", isOn: turn == thing.turn) { change { $0.turn = turn } }
-        })).named("turn"))
-        put(toggle(text("w_loose"), "hand.draw", thing.isLoose) { change { $0.isLoose.toggle() } }.named("loose"))
-        put(toggle(text("w_hidden"), "eye.slash", thing.isHidden) { change { $0.isHidden.toggle() } }.named("hidden"))
         let twin = Chip("", paint, sign: "plus.square.on.square") { [unowned self] in
             self.draft.change { recipe in
                 let new = recipe.add(thing.kind)
                 var copy = Thing(id: new, kind: thing.kind)
                 (copy.x, copy.y, copy.w, copy.h) = (min(1000, thing.x + 30), min(1000, thing.y + 50), thing.w, thing.h)
                 (copy.turn, copy.value, copy.words, copy.tint) = (thing.turn, thing.value, thing.words, thing.tint)
-                (copy.isHidden, copy.isLoose) = (thing.isHidden, thing.isLoose)
+                (copy.isHidden, copy.loose) = (thing.isHidden, thing.loose)
                 recipe.things[recipe.things.count - 1] = copy
                 self.draft.selected = new
             }
@@ -216,6 +203,29 @@ final class Editor: Screen {
         let bin = Chip("", paint, sign: "trash") { [unowned self] in self.draft.change { $0.remove(id) }; self.refresh() }.named("remove")
         bin.accessibilityLabel = text("w_delete")
         put(bin)
+        if thing.counts {
+            let some = thing.kind == .bar ? [0, 10, 25, 50, 75, 100] : [0, 1, 5, 10, 50, 100]
+            put(Chip("\(text("w_start")) \(thing.value)", paint, menu: Choose.amount(thing.value, some, on: game) { new in
+                change { $0.value = thing.kind == .bar ? new.clamped(0, 100) : new }
+            }).named("value"))
+        }
+        if thing.kind == .words || thing.kind == .button {
+            put(Chip(thing.words.isEmpty ? text("w_write") : Words.read(thing.words), paint, sign: "textformat") { [unowned self] in
+                WordPad.open(on: self, thing.words) { new in change { $0.words = new } }
+            }.named("words"))
+        }
+        if thing.kind == .sign {
+            put(Chip(text("w_sign_which"), paint, menu: UIMenu(children: Thing.signs.map { sign in
+                Choose.item("", sign: sign + ".fill", isOn: sign == thing.words) { change { $0.words = sign } }
+            })).named("sign"))
+        }
+        put(Chip(text("w_colour"), paint, menu: Editor.tints(thing.tint) { tint in change { $0.tint = tint } }).named("tint"))
+        put(Chip("\(thing.turn)°", paint, sign: "rotate.right", menu: UIMenu(children: [0, 15, 30, 45, 90, 135, 180, 270].map { turn in
+            Choose.item("\(turn)°", isOn: turn == thing.turn) { change { $0.turn = turn } }
+        })).named("turn"))
+        let loose = UIMenu(children: Thing.Loose.allCases.map { way in Choose.item(text("w_loose_\(way.rawValue)"), isOn: way == thing.loose) { change { $0.loose = way } } })
+        put(Chip(text("w_loose_\(thing.loose.rawValue)"), paint, sign: thing.loose == .no ? "hand.raised.slash" : "hand.draw", isStrong: thing.loose != .no, menu: loose).named("loose"))
+        put(toggle(text("w_hidden"), "eye.slash", thing.isHidden) { change { $0.isHidden.toggle() } }.named("hidden"))
     }
 
     private func toggle(_ title: String, _ sign: String, _ isOn: Bool, _ action: @escaping () -> Void) -> Chip {
@@ -235,7 +245,7 @@ final class EditorStage: UIView {
     private let draft: Draft, paint: Paint, canvas: CGSize
     private var views: [ThingView] = []
     private let frameSign = UIView(), corner = UIView(), middle = UIView()
-    private enum Hold { case moving(CGPoint), sizing }
+    private enum Hold { case moving(CGPoint), sizing(CGPoint) }
     private var hold: Hold?
     /// As it is under the finger, before it is let go.
     private var live: Thing?
@@ -258,6 +268,12 @@ final class EditorStage: UIView {
         middle.backgroundColor = paint.line
         middle.sized(2, canvas.height).at(canvas.width / 2, canvas.height / 2)
         for view in [frameSign, corner, middle] { view.isUserInteractionEnabled = false }
+        // What the game itself puts in the corners
+        for (sign, x) in [("chevron.left", 28), ("questionmark", canvas.width - 34)] as [(String, CGFloat)] {
+            let view = symbol(sign, 22, paint.line)
+            addSubview(view)
+            view.at(x, 33)
+        }
         named("stage")
     }
 
@@ -269,7 +285,25 @@ final class EditorStage: UIView {
         if let live, let index = recipe.things.firstIndex(where: { $0.id == live.id }) { recipe.things[index] = live }
         views = ThingView.picture(recipe, paint, canvas, ghost: true)
         views.forEach(addSubview)
-        for view in views { view.onActivate = { [unowned self] in self.draft.selected = view.thing.id; self.onChange?() } }
+        for view in views {
+            // Its number alone: a view that holds itself is never freed, and these are made again at each movement
+            let id = view.thing.id
+            view.onActivate = { [unowned self] in self.draft.selected = id; self.onChange?() }
+            view.accessibilityLabel = draft.name(id)
+            // For who cannot drag
+            view.accessibilityCustomActions = [("w_do_left", -30, 0, 0), ("w_do_right", 30, 0, 0), ("w_do_up", 0, -50, 0), ("w_do_down", 0, 50, 0), ("w_do_widen", 0, 0, 20), ("w_narrow", 0, 0, -20)].map { name, x, y, w in
+                UIAccessibilityCustomAction(name: text(name)) { [unowned self] _ in
+                    self.draft.change(thing: id) {
+                        $0.x = ($0.x + x).clamped(0, 1000)
+                        $0.y = ($0.y + y).clamped(0, 1000)
+                        $0.w = ($0.w + w).clamped(16, Int(self.canvas.width))
+                        if $0.isSquare { $0.h = $0.w }
+                    }
+                    self.onChange?()
+                    return true
+                }
+            }
+        }
         let selected = views.first { $0.thing.id == draft.selected }
         for view in [frameSign, corner] { view.isHidden = selected == nil; addSubview(view) }
         guard let selected else { return }
@@ -291,9 +325,10 @@ final class EditorStage: UIView {
     }
 
     func begin(_ p: CGPoint) {
-        if draft.selected != nil, p.distance(to: corner.center) < 34 {
-            hold = .sizing
-            live = draft.recipe.thing(draft.selected)
+        // The corner of something small is close to its middle, which moves it
+        if let now = draft.recipe.thing(draft.selected), p.distance(to: corner.center) < min(34, p.distance(to: centre(now))) {
+            hold = .sizing(p - corner.center)
+            live = now
             return
         }
         draft.selected = thing(at: p)
@@ -315,8 +350,8 @@ final class EditorStage: UIView {
             let isMiddle = abs(thing.x - 500) < 12
             if isMiddle { thing.x = 500 }
             if isMiddle { if middle.superview == nil { insertSubview(middle, at: 0) } } else { middle.removeFromSuperview() }
-        case .sizing:
-            let from = p - centre(thing), turn = -CGFloat(thing.turn) * .pi / 180
+        case .sizing(let grip):
+            let from = p - grip - centre(thing), turn = -CGFloat(thing.turn) * .pi / 180
             let x = from.x * cos(turn) - from.y * sin(turn), y = from.x * sin(turn) + from.y * cos(turn)
             thing.w = Int((2 * x - 12).rounded()).clamped(16, Int(canvas.width))
             thing.h = Int((2 * y - 12).rounded()).clamped(8, Int(canvas.height))

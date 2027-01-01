@@ -5,7 +5,7 @@ import Foundation
 /// written there is for ever, and the Android game reads the same ones.
 struct Recipe: Codable, Equatable {
     static let format = 1
-    static let mostThings = 40, mostRules = 60, mostSteps = 8
+    static let mostThings = 40, mostRules = 60, mostSteps = 8, mostRoom = 1_500_000
 
     var format = Recipe.format
     /// Words of `Words`, as every text of a level.
@@ -29,7 +29,10 @@ struct Recipe: Codable, Equatable {
     @discardableResult
     mutating func add(_ kind: Thing.Kind) -> Int {
         let id = (things.map(\.id).max() ?? 0) + 1
-        things.append(Thing(id: id, kind: kind))
+        var new = Thing(id: id, kind: kind)
+        // Beside those already there, not over them
+        while things.contains(where: { abs($0.x - new.x) < 20 && abs($0.y - new.y) < 40 }), new.x < 900 { new.x += 60; new.y = min(940, new.y + 90) }
+        things.append(new)
         return id
     }
 
@@ -56,9 +59,12 @@ struct Recipe: Codable, Equatable {
         }
         return format == Recipe.format && ids.count == things.count && things.count <= Recipe.mostThings && rules.count <= Recipe.mostRules
             && Words.areKnown(clue) && (0...1000).contains(colour)
+            && ids.allSatisfy((1...9999).contains)
+            // Text as large as the screen, forty times over, would take all the memory
+            && things.reduce(0) { $0 + $1.w.clamped(0, 1000) * $1.h.clamped(0, 1000) } <= Recipe.mostRoom
             && things.allSatisfy { thing in
                 (0...1000).contains(thing.x) && (0...1000).contains(thing.y) && (8...1000).contains(thing.w) && (8...1000).contains(thing.h)
-                    && (thing.kind == .sign ? Thing.signs.contains(thing.words) : Words.areKnown(thing.words)) && (-9999...9999).contains(thing.value) && (0..<360).contains(thing.turn)
+                    && (thing.kind == .sign ? Thing.signs.contains(thing.words) : Words.areKnown(thing.words)) && (thing.kind == .bar ? 0...100 : -9999...9999).contains(thing.value) && (0..<360).contains(thing.turn)
             }
             && rules.allSatisfy { rule in
                 holds(rule.when) && rule.ifs.count <= Recipe.mostSteps && rule.ifs.allSatisfy { $0.when.kind.isState && holds($0.when) }
@@ -70,6 +76,9 @@ struct Recipe: Codable, Equatable {
             }
     }
 
+    /// Whether something goes down the slope of the phone.
+    var rolls: Bool { rules.contains { $0.then.contains { $0.kind == .roll } } }
+
     /// Whether anything in it asks for one of these.
     func uses(_ kinds: Set<When.Kind>) -> Bool {
         rules.contains { kinds.contains($0.when.kind) || $0.ifs.contains { kinds.contains($0.when.kind) } }
@@ -79,6 +88,7 @@ struct Recipe: Codable, Equatable {
 /// Something on the screen. Its centre is in thousandths of the screen, its size in points of the canvas.
 struct Thing: Codable, Equatable {
     enum Kind: String, Codable, CaseIterable { case bar, number, words, button, box, disc, sign }
+    enum Loose: String, Codable, CaseIterable { case no, free, across, upAndDown }
     enum Tint: String, Codable, CaseIterable { case fill, ink, mid, line }
 
     /// Drawn on both games: a sign that one lacks cannot be offered by the other.
@@ -94,8 +104,8 @@ struct Thing: Codable, Equatable {
     var words = ""
     var tint = Tint.fill
     var isHidden = false
-    /// Whether the finger can take it along.
-    var isLoose = false
+    /// Whether the finger can take it along, and which way.
+    var loose = Loose.no
 
     init(id: Int, kind: Kind) {
         self.id = id
@@ -121,7 +131,7 @@ struct Thing: Codable, Equatable {
 struct When: Codable, Equatable {
     enum Kind: String, Codable, CaseIterable {
         // The finger
-        case press, release, tap, swipeLeft, swipeRight, held
+        case press, release, tap, swipeLeft, swipeRight, swipeUp, swipeDown, held, over
         // The phone in the hand
         case shake, knock, drop, turnLeft, turnRight, tiltLeft, tiltRight, flat, faceDown, upright, onEnd, upsideDown, north
         // Its sides and its settings
@@ -129,31 +139,31 @@ struct When: Codable, Equatable {
         // Only an Android game can tell
         case airplane, lamp, night
         // Time
-        case start, every, after, still
+        case start, every, after, still, minute
         // The screen
-        case atLeast, atMost, touching, visible
+        case atLeast, atMost, same, touching, visible
 
         /// Whether it lasts: only then can it be a condition, or go on and on.
         var isState: Bool {
             switch self {
-            case .press, .release, .tap, .swipeLeft, .swipeRight, .shake, .knock, .drop, .turnLeft, .turnRight, .volumeUp, .volumeDown, .comeBack, .start, .every: return false
+            case .press, .release, .tap, .swipeLeft, .swipeRight, .swipeUp, .swipeDown, .shake, .knock, .drop, .turnLeft, .turnRight, .volumeUp, .volumeDown, .comeBack, .start, .every, .minute: return false
             default: return true
             }
         }
-        var takesThing: Bool { [.press, .release, .held, .atLeast, .atMost, .touching, .visible].contains(self) }
-        var takesOther: Bool { self == .touching }
+        var takesThing: Bool { [.press, .release, .held, .over, .atLeast, .atMost, .same, .touching, .visible].contains(self) }
+        var takesOther: Bool { self == .touching || self == .same }
         /// Whether what it speaks of has to count something.
-        var needsCount: Bool { self == .atLeast || self == .atMost }
-        var takesAmount: Bool { needsCount || isInSeconds }
+        var needsCount: Bool { self == .atLeast || self == .atMost || self == .same }
+        var takesAmount: Bool { self == .atLeast || self == .atMost || isInSeconds }
         var isInSeconds: Bool { [.every, .after, .still].contains(self) }
     }
 
     static let groups: [(name: String, kinds: [Kind])] = [
-        ("finger", [.press, .release, .held, .tap, .swipeLeft, .swipeRight]),
+        ("finger", [.press, .release, .held, .over, .tap, .swipeLeft, .swipeRight, .swipeUp, .swipeDown]),
         ("hand", [.shake, .knock, .drop, .turnLeft, .turnRight, .tiltLeft, .tiltRight, .flat, .faceDown, .upright, .onEnd, .upsideDown, .north]),
-        ("phone", [.volumeUp, .volumeDown, .plugged, .near, .bright, .dim, .dark, .comeBack]),
-        ("time", [.start, .every, .after, .still]),
-        ("screen", [.atLeast, .atMost, .touching, .visible])
+        ("phone", [.volumeUp, .volumeDown, .plugged, .near, .bright, .dim, .dark, .comeBack, .airplane, .lamp, .night]),
+        ("time", [.start, .every, .after, .still, .minute]),
+        ("screen", [.atLeast, .atMost, .same, .touching, .visible])
     ]
     /// What only one of the two games can feel: a level that needs it cannot be won on the other.
     static let onlyAndroid: Set<Kind> = [.airplane, .lamp, .night]
@@ -178,12 +188,14 @@ struct Condition: Codable, Equatable {
 /// What a rule does. While it goes on and on, its amount is for one second.
 struct Step: Codable, Equatable {
     enum Kind: String, Codable, CaseIterable {
-        case add, take, set, left, right, up, down, goTo, jump, show, hide, write, paint, fail, sound, buzz, reset, win
+        case add, take, set, copy, measure, random, left, right, up, down, goTo, follow, roll, jump, turn, widen, heighten, show, hide, write, paint, fail, sound, buzz, reset, win
 
         var takesThing: Bool { ![.fail, .sound, .buzz, .reset, .win].contains(self) }
-        var takesOther: Bool { self == .goTo }
-        var needsCount: Bool { [.add, .take, .set].contains(self) }
-        var takesAmount: Bool { needsCount || [.left, .right, .up, .down].contains(self) }
+        var takesOther: Bool { self == .goTo || self == .copy || self == .measure }
+        /// What reads better after the thing: "the button goes onto the bar".
+        var comesAfter: Bool { takesOther }
+        var needsCount: Bool { [.add, .take, .set, .copy, .measure, .random].contains(self) }
+        var takesAmount: Bool { [.add, .take, .set, .random, .left, .right, .up, .down, .roll, .turn, .widen, .heighten].contains(self) }
     }
 
     var kind: Kind
@@ -204,4 +216,62 @@ struct Rule: Codable, Equatable {
     /// In seconds.
     var wait = 0.0
     var then: [Step]
+}
+
+// What is missing is as it is by default: a later version may add to a level without losing those already made.
+private extension KeyedDecodingContainer {
+    func get<T: Decodable>(_ key: Key, _ fallback: T) throws -> T { try decodeIfPresent(T.self, forKey: key) ?? fallback }
+}
+
+extension Recipe {
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        format = try c.decode(Int.self, forKey: .format)
+        clue = try c.get(.clue, "")
+        colour = try c.get(.colour, 1)
+        things = try c.get(.things, [])
+        rules = try c.get(.rules, [])
+    }
+}
+
+extension Thing {
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(id: try c.decode(Int.self, forKey: .id), kind: try c.decode(Kind.self, forKey: .kind))
+        (x, y, w, h) = (try c.get(.x, x), try c.get(.y, y), try c.get(.w, w), try c.get(.h, h))
+        (turn, value, words) = (try c.get(.turn, turn), try c.get(.value, value), try c.get(.words, words))
+        (tint, isHidden, loose) = (try c.get(.tint, tint), try c.get(.isHidden, false), try c.get(.loose, .no))
+    }
+}
+
+extension When {
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(kind: try c.decode(Kind.self, forKey: .kind), thing: try c.decodeIfPresent(Int.self, forKey: .thing),
+                  other: try c.decodeIfPresent(Int.self, forKey: .other), amount: try c.get(.amount, 0))
+    }
+}
+
+extension Condition {
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(when: try c.decode(When.self, forKey: .when), isNot: try c.get(.isNot, false))
+    }
+}
+
+extension Step {
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(kind: try c.decode(Kind.self, forKey: .kind), thing: try c.decodeIfPresent(Int.self, forKey: .thing),
+                  other: try c.decodeIfPresent(Int.self, forKey: .other), amount: try c.get(.amount, 0),
+                  words: try c.get(.words, ""), tint: try c.get(.tint, .fill))
+    }
+}
+
+extension Rule {
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(when: try c.decode(When.self, forKey: .when), goesOn: try c.get(.goesOn, false), ifs: try c.get(.ifs, []),
+                  wait: try c.get(.wait, 0), then: try c.decode([Step].self, forKey: .then))
+    }
 }

@@ -18,7 +18,7 @@ enum Words {
     private static let asTheyAre = Set(groups.last!.keys)
 
     static func split(_ words: String) -> [String] { words.split(separator: " ").map(String.init) }
-    static func areKnown(_ words: String) -> Bool { let keys = split(words); return keys.count <= most && keys.allSatisfy(known.contains) }
+    static func areKnown(_ words: String) -> Bool { guard words.utf8.count <= 120 else { return false }; let keys = split(words); return keys.count <= most && keys.allSatisfy(known.contains) }
     static func one(_ key: String) -> String { asTheyAre.contains(key) ? key : text("word_\(key)") }
 
     /// As it is read: a capital first, and figures side by side.
