@@ -127,7 +127,7 @@ class UnlockedPadlock : Level() {
             return
         }
         if (isHard) {
-            rightFor = if (digits.joinToString("") == number.text.padStart(digits.size, '0')) rightFor + seconds else 0f
+            rightFor = if (digits.joinToString("") == number.text.toString().padStart(digits.size, '0')) rightFor + seconds else 0f
             if (from == null) lift = 0f
             if (rightFor > 0.2f) {
                 isOpen = true
