@@ -32,14 +32,14 @@ class HardLot5Test : HardPlayer() {
     private fun trembles() = (near(0f to 0f).first / (6 * context.resources.displayMetrics.density)).coerceIn(-1f, 1f)
 
     override val ways = mapOf<Int, Activity.() -> Unit>(
-        // One turn, then back as soon as the arrow says so
+        // One turn, then back as soon as the arrow says so; gently, for what a slow emulator sees late not to count
         25 to {
             val table = this as SpinPhone
             rest(1_500)
-            while (!isOver && !onScreen { table.isComingBack }) spin(-2.4f)
+            while (!isOver && !onScreen { table.isComingBack }) spin(-1.5f)
             val seen = SystemClock.uptimeMillis() + if (trembles() == 0f) 0 else 250
-            while (!isOver && SystemClock.uptimeMillis() < seen) spin(-2.4f)
-            while (!isOver) spin(2.4f)
+            while (!isOver && SystemClock.uptimeMillis() < seen) spin(-1.5f)
+            while (!isOver) spin(1.5f)
         },
         // Ten seconds, more or less
         29 to {
@@ -96,7 +96,8 @@ class HardLot5Test : HardPlayer() {
                 onScreen { findViewById<EditText>(R.id.secret).append(sign.toString()) }
                 rest(150)
             }
-            rest(600)
+            // Won, the next level opens by itself: not over the next try
+            waitUntil(6) { falls > 0 || shown().let { it != null && it !== this } }
         },
         // Two touches to skip, then one each time enough has come
         64 to {
