@@ -3,6 +3,9 @@ import UIKit
 /// The fire roars as long as a finger is down, and only then: the knob turns by itself now and then, and the fire with
 /// it, for who would believe that there is nothing to do. Every grain in the pan can be counted, and so can those left to
 /// pop. Let go once the last one has popped: neither before, nor long after, when all goes brown, smokes, and burns.
+///
+/// HARDCORE: the fire is too strong for the pan. A dial tells how hot it is: under its mark nothing pops, over it all goes
+/// brown at once, popped or not. The fire has to be fed by small touches, until the last grain. See PopcornHard.
 final class Popcorn: Level {
     /// A grain at the bottom of the pan, then a white one on the heap.
     private struct Grain {
@@ -13,7 +16,9 @@ final class Popcorn: Level {
     private static let grains = 26
     /// Those of them that touch the bottom, and how many white ones in each row of the heap.
     private static let under = 14, rows = [7, 7, 7, 5]
-    private static let leap = 0.34, margin = 1.7
+    private static let leap = 0.34, hottest = 1.4, pops = 0.55 // once for all, hard-check: 0.55
+    /// In the HARDCORE mode, how hot all starts to go brown.
+    private static let tooHot = 1.0
     static let rim: CGFloat = 92, floor: CGFloat = 154, fireplace: CGFloat = 188, lidHigh: CGFloat = 44
     /// The fire nobody asked for.
     private static let pilot: CGFloat = 0.05
@@ -23,7 +28,12 @@ final class Popcorn: Level {
     private let fireShape = Shape(), core = Shape(), heap = UIView(), seeds = UIView(), lid = UIView(), shower = UIView(), air = UIView(), cloud = UIView()
     private var corns: [Grain] = [], heapPlaces: [CGPoint] = [], ripe = 0, popped = 0, fumes: [(steam: Shape, smoke: Shape)] = []
     private var isHeld = false
-    private var heat = 0.0, pause = 0.0
+    private(set) var heat = 0.0
+    private var pause = 0.0
+    private lazy var tooHot = hard(9, Popcorn.tooHot)
+    private lazy var forgiven = hard(1.7, 1.1)
+    private lazy var dial: Dial? = isHard ? Dial(stage, paint, pops: Popcorn.pops / Popcorn.hottest, burns: Popcorn.tooHot / Popcorn.hottest) : nil
+    override var fuse: Double { 30 }
     /// How high the fire is, which answers the finger at once, and how far the knob is turned.
     private var fire = Popcorn.pilot, knob: CGFloat = 0
     /// How high the lid is over its place, and how fast it goes.
@@ -35,6 +45,7 @@ final class Popcorn: Level {
 
     override func build() {
         _ = kitchen
+        _ = dial
         fireShape.shape.fillColor = paint.fill.cgColor
         core.shape.fillColor = paint.ground.withAlphaComponent(0.55).cgColor
         for shape in [fireShape, core] { stage.addSubview(shape) }
@@ -130,7 +141,7 @@ final class Popcorn: Level {
         }
         let seed = seeds.group()
         seed.piece(stroke: paint.ground, width: 4, outline)
-        seed.piece(fill: paint.fill, outline)
+        seed.piece(fill: paint.corn, outline)
         seed.piece(fill: paint.ink) { path in
             path.move(to: CGPoint(x: 0, y: -10))
             path.addQuadCurve(to: CGPoint(x: 4.6, y: -4.5), controlPoint: CGPoint(x: 3, y: -8))
@@ -146,22 +157,25 @@ final class Popcorn: Level {
 
     override func tick(_ dt: Double) {
         // It cools down fast: letting go too soon has to be seen, and the pan does not finish by itself
-        heat = (heat + (isHeld ? dt * 0.5 : -dt * 1.4)).clamped(0, 1.4)
+        heat = (heat + (isHeld ? dt * 0.5 : -dt * 1.4)).clamped(0, Popcorn.hottest)
         poured += dt
+        if burnt == nil && served == nil {
+            let isBurning = isHeld && isQuiet || heat > tooHot
+            scorched = isBurning ? scorched + dt : max(0, scorched - dt / 2)
+        }
         if let burnt {
             self.burnt = burnt + dt
             if burnt > 1.2 { pour() }
         } else if let served {
             if served > 0.5 { filled = 100 }
+        } else if scorched > forgiven {
+            blacken()
         } else if !isQuiet {
-            if heat > 0.55 {
+            if heat > Popcorn.pops {
                 pause -= dt
                 if pause <= 0 { burst() }
             }
-        } else if isHeld {
-            scorched += dt
-            if scorched > Popcorn.margin { blacken() }
-        } else {
+        } else if !isHeld {
             serve()
         }
         lay(dt)
@@ -213,6 +227,7 @@ final class Popcorn: Level {
         let dt = CGFloat(dt), t = CGFloat(time)
         layFire(dt)
         kitchen.swing(t)
+        dial?.show(heat / Popcorn.hottest, t)
         if let served { self.served = served + Double(dt) }
         for index in corns.indices { corns[index].puff == nil ? laySeed(index, t) : fly(index, dt) }
         layLid(dt, t)
@@ -250,7 +265,7 @@ final class Popcorn: Level {
 
     /// It trembles as it gets hot, the next one to pop more than the others.
     private func laySeed(_ index: Int, _ t: CGFloat) {
-        let grain = corns[index], isNext = index == ripe && heat > 0.55 && burnt == nil
+        let grain = corns[index], isNext = index == ripe && heat > Popcorn.pops && burnt == nil
         let falling = (CGFloat(poured) * 2.6 - CGFloat(index % Popcorn.under) * 0.07 - CGFloat(index / Popcorn.under) * 0.25).clamped(0, 1)
         let shiver = heat > 0.12 ? sin(t * 60 + CGFloat(index) * 2) * CGFloat(min(1, heat)) * (isNext ? 2.6 : 1.3) : 0
         let isFilledAgain = time > poured + 0.1
@@ -272,7 +287,7 @@ final class Popcorn: Level {
         let turned = grain.turn + CGFloat(served == nil ? min(grain.age, Popcorn.leap) : grain.age) * 7.3
         // Those of the bottom go brown first
         let deep = ((grain.rest.y - Popcorn.floor + 110) / 90).clamped(0, 1)
-        let brown = served != nil ? 0 : (CGFloat(scorched / Popcorn.margin) * 1.5 - 0.5 * (1 - deep)).clamped(0, 1)
+        let brown = served != nil ? 0 : (CGFloat(scorched / forgiven) * 1.5 - 0.5 * (1 - deep)).clamped(0, 1)
         grain.puff?.center = grain.place
         grain.puff?.lay(turned: turned, size: min(1, CGFloat(grain.age) * 7 + 0.35) * (burnt == nil ? 1 : 0.84), brown: brown)
         corns[index] = grain
@@ -300,7 +315,7 @@ final class Popcorn: Level {
 
     /// White steam while it pops; then smoke, darker and thicker, well before it burns.
     private func layFumes(_ t: CGFloat) {
-        let smoke = CGFloat(scorched / Popcorn.margin).clamped(0, 1), steam = (CGFloat(heat - 0.45) * 3).clamped(0, 1) * (1 - smoke)
+        let smoke = CGFloat(scorched / forgiven).clamped(0, 1), steam = (CGFloat(heat - 0.45) * 3).clamped(0, 1) * (1 - smoke)
         air.isHidden = burnt != nil || served != nil || max(steam, smoke) < 0.02
         guard !air.isHidden else { return }
         for (index, one) in fumes.enumerated() {
@@ -335,7 +350,7 @@ private final class Puff: UIView {
         (self.paint, self.brown, self.black) = (paint, brown, black)
         body = Shape(fill: paint.ink)
         front = Shape(fill: paint.ink)
-        skin = Shape(stroke: paint.fill, width: 3)
+        skin = Shape(stroke: paint.corn, width: 3)
         super.init(frame: .zero)
         isUserInteractionEnabled = false
         spun.piece(fill: paint.ground, stroke: paint.ground, width: 5, Puff.outline)

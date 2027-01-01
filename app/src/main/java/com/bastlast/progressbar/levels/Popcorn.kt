@@ -6,6 +6,7 @@ import android.graphics.PointF
 import android.os.Bundle
 import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
+import androidx.annotation.VisibleForTesting
 import androidx.core.graphics.withRotation
 import androidx.core.graphics.withScale
 import androidx.core.graphics.withTranslation
@@ -22,6 +23,9 @@ import kotlin.random.Random
  * The fire roars as long as a finger is down, and only then: the knob turns by itself now and then, and the fire with it,
  * for who would believe that there is nothing to do. Every grain in the pan can be counted, and so can those left to pop.
  * Let go once the last one has popped: neither before, nor long after, when all goes brown, smokes, and burns.
+ *
+ * HARDCORE: the fire is too strong for the pan. A dial tells how hot it is: under its mark nothing pops, over it all goes
+ * brown at once, popped or not. The fire has to be fed by small touches, until the last grain. See PopcornHard.
  */
 class Popcorn : Level() {
     /** A grain at the bottom of the pan, then a white one on the heap. */
@@ -42,7 +46,13 @@ class Popcorn : Level() {
     private var next = grains.random()
     private val popped get() = grains.count { it.isPopped }
     private var holding = false
-    private var heat = 0f
+
+    @VisibleForTesting
+    internal var heat = 0f
+        private set
+    private val tooHot get() = hard(NEVER_TOO_HOT, TOO_HOT)
+    private val margin get() = hard(MARGIN_SECONDS, 1.1f)
+    override val fuse = 30
     private var nextPop = 0f
 
     /** How high the fire is, which answers the finger at once, and how far the knob is turned. */
@@ -78,26 +88,27 @@ class Popcorn : Level() {
 
     private fun step(seconds: Float) {
         // It cools down fast: letting go too soon has to be seen
-        heat = (heat + if (holding) seconds * 0.5f else -seconds * 1.4f).coerceIn(0f, 1.4f)
+        heat = (heat + if (holding) seconds * 0.5f else -seconds * 1.4f).coerceIn(0f, HOTTEST)
         burn(seconds)
         poured += seconds
         grains.forEach { if (it.isPopped) fly(it, seconds) }
         moveLid(seconds)
+        if (burntAt == NEVER && served == 0f) {
+            val isBurning = holding && popped == GRAINS || heat > tooHot
+            scorched = if (isBurning) scorched + seconds else max(0f, scorched - seconds / 2)
+        }
         when {
             burntAt != NEVER -> if (scene.time - burntAt > BURNT_SECONDS) startAgain()
             served > 0 -> {
                 served += seconds
                 if (served > SERVED_SECONDS) filled = FULL
             }
+            scorched > margin -> blacken()
             popped < GRAINS -> if (heat > POPPING) {
                 nextPop -= seconds
                 if (nextPop <= 0) pop()
             }
-            holding -> {
-                scorched += seconds
-                if (scorched > MARGIN_SECONDS) blacken()
-            }
-            else -> serve()
+            !holding -> serve()
         }
     }
 
@@ -187,7 +198,8 @@ class Popcorn : Level() {
     }
 
     private fun Canvas.paint() {
-        kitchen(scene, knob)
+        kitchen.draw(this, knob)
+        if (isHard) dial(scene, heat / HOTTEST, POPPING / HOTTEST, TOO_HOT / HOTTEST)
         flames()
         pan()
         steam()
@@ -214,11 +226,7 @@ class Popcorn : Level() {
         withTranslation(grain.x + shiver, grain.y - if (burntAt == NEVER && scene.time > poured + 0.1f) (1 - falling * falling) * 70 else 0f) {
             val size = if (isNext) 1.22f else 1f
             withScale(size, size) {
-                withRotation(grain.lean) {
-                    drawPath(SEED, scene.line(scene.ground, 4f))
-                    drawPath(SEED, scene.solid(scene.fill))
-                    drawPath(SEED_TIP, scene.solid(scene.ink))
-                }
+                withRotation(grain.lean) { seed.lay(this) }
             }
         }
     }
@@ -228,22 +236,36 @@ class Popcorn : Level() {
         val isBurnt = burntAt != NEVER
         val size = (one.age * 7 + 0.35f).coerceAtMost(1f) * if (isBurnt) 0.84f else 1f
         val deep = ((one.rest.y - FLOOR + 110) / 90).coerceIn(0f, 1f)
-        val brown = if (served > 0) 0f else (scorched / MARGIN_SECONDS * 1.5f - 0.5f * (1 - deep)).coerceIn(0f, 1f)
+        val brown = if (served > 0) 0f else (scorched / margin * 1.5f - 0.5f * (1 - deep)).coerceIn(0f, 1f)
         withScale(size, size) {
-            withRotation(one.turn + if (one.age < LEAP_SECONDS || served > 0) one.age * 420 else LEAP_SECONDS * 420) {
-                drawPath(PUFF, scene.line(scene.ground, 5f))
-                drawPath(PUFF, scene.solid(if (isBurnt) scene.shade(0.3f) else if (brown > 0) scene.shade(0.45f) else scene.ink))
-            }
+            // Said once for all its layers, hard-check: 420, 420, 420
+            val turn = one.turn + if (one.age < LEAP_SECONDS || served > 0) one.age * 420 else LEAP_SECONDS * 420
+            withRotation(turn) { (if (isBurnt) burnt else if (brown > 0) toasted else white).lay(this) }
             if (!isBurnt && brown > 0 && brown < 1) withTranslation(0f, -7 * brown) {
                 withScale(1 - 0.35f * brown, 1 - 0.35f * brown) {
-                    withRotation(one.turn + LEAP_SECONDS * 420) { drawPath(PUFF, scene.solid(scene.ink)) }
+                    withRotation(turn) { white.lay(this) }
                 }
             }
-            withRotation(one.turn + if (one.age < LEAP_SECONDS || served > 0) one.age * 420 else LEAP_SECONDS * 420) {
-                drawPath(FOLDS, scene.line(scene.ground.faded(0.75f), 2f))
-                drawPath(SKIN, scene.line(if (isBurnt) scene.ground else scene.fill, 3f))
-            }
         }
+    }
+
+    private val kitchen by lazy { Kitchen(scene) }
+    private val seed by lazy {
+        Stamp(scene, 14f) {
+            drawPath(SEED, scene.line(scene.ground, 4f))
+            drawPath(SEED, scene.solid(scene.corn))
+            drawPath(SEED_TIP, scene.solid(scene.ink))
+        }
+    }
+    private val white by lazy { puff(scene.ink, scene.corn) }
+    private val toasted by lazy { puff(scene.shade(0.45f), scene.corn) }
+    private val burnt by lazy { puff(scene.shade(0.3f), scene.ground) }
+
+    private fun puff(colour: Int, skin: Int) = Stamp(scene, 26f) {
+        drawPath(PUFF, scene.line(scene.ground, 5f))
+        drawPath(PUFF, scene.solid(colour))
+        drawPath(FOLDS, scene.line(scene.ground.faded(0.75f), 2f))
+        drawPath(SKIN, scene.line(skin, 3f))
     }
 
     /** Of glass, it is lifted by the heap, and rings at every pop. */
@@ -262,30 +284,30 @@ class Popcorn : Level() {
 
     private fun Canvas.flames() {
         val high = fire.coerceIn(0f, 1.1f)
-        for (index in 0 until FLAMES) {
-            val place = index - (FLAMES - 1) / 2f
-            val outer = abs(place) / ((FLAMES - 1) / 2f)
-            val dance = sin(scene.time * 13 + index * 1.7f) * 0.13f + sin(scene.time * 21 + index * 2.9f) * 0.08f
-            // Those of the sides go round the pan when it roars
-            flame(place * 27, (9 + 30 * high + 26 * outer * outer * high * high) * (1 + dance), place * outer * 7 * high, 6 + 8 * high)
+        for ((size, isCore) in TONGUES) {
+            flame.rewind()
+            for (index in 0 until FLAMES) {
+                val place = index - (FLAMES - 1) / 2f
+                val outer = abs(place) / ((FLAMES - 1) / 2f)
+                val dance = sin(scene.time * 13 + index * 1.7f) * 0.13f + sin(scene.time * 21 + index * 2.9f) * 0.08f
+                // Those of the sides go round the pan when it roars
+                flame.tongue(place * 27, (9 + 30 * high + 26 * outer * outer * high * high) * (1 + dance) * size, place * outer * 7 * high, (6 + 8 * high) * size, size)
+            }
+            drawPath(flame, scene.solid(if (isCore) scene.ground.faded(0.55f) else scene.fill))
         }
     }
 
-    private fun Canvas.flame(x: Float, high: Float, lean: Float, wide: Float) {
-        for ((size, colour) in TONGUES) {
-            flame.rewind()
-            flame.moveTo(x, FIRE)
-            flame.cubicTo(x - wide * 1.3f * size, FIRE, x - wide * size + lean * 0.3f, FIRE - high * size * 0.5f, x + lean * size, FIRE - high * size)
-            flame.cubicTo(x + wide * size + lean * 0.3f, FIRE - high * size * 0.5f, x + wide * 1.3f * size, FIRE, x, FIRE)
-            drawPath(flame, scene.solid(if (colour) scene.fill else scene.ground.faded(0.55f)))
-        }
+    private fun Path.tongue(x: Float, high: Float, lean: Float, wide: Float, size: Float) {
+        moveTo(x, FIRE)
+        cubicTo(x - wide * 1.3f, FIRE, x - wide + lean * 0.3f, FIRE - high * 0.5f, x + lean * size, FIRE - high)
+        cubicTo(x + wide + lean * 0.3f, FIRE - high * 0.5f, x + wide * 1.3f, FIRE, x, FIRE)
     }
 
     private val flame = Path()
 
     /** White steam while it pops; then smoke, darker and thicker, well before it burns. */
     private fun Canvas.steam() {
-        val smoke = (scorched / MARGIN_SECONDS).coerceIn(0f, 1f)
+        val smoke = (scorched / margin).coerceIn(0f, 1f)
         val steam = ((heat - 0.45f) * 3).coerceIn(0f, 1f) * (1 - smoke)
         if (burntAt != NEVER || served > 0 || max(steam, smoke) < 0.02f) return
         for (puff in 0 until 8) {
@@ -328,6 +350,11 @@ class Popcorn : Level() {
         const val BELOW = 14
         val ROWS = listOf(7, 7, 7, 5)
         const val POPPING = 0.55f
+        const val HOTTEST = 1.4f
+
+        /** In the HARDCORE mode, how hot all starts to go brown. */
+        const val TOO_HOT = 1f
+        const val NEVER_TOO_HOT = 9f
         const val MARGIN_SECONDS = 1.7f
         const val BURNT_SECONDS = 1.2f
         const val SERVED_SECONDS = 0.5f
@@ -339,7 +366,7 @@ class Popcorn : Level() {
         const val CALL_SECONDS = 2.2f
         const val CALL_LASTS = 0.5f
         const val FLAMES = 9
-        val TONGUES = listOf(1f to true, 0.45f to false)
+        val TONGUES = listOf(1f to false, 0.45f to true)
 
         const val RIM = 92f
         const val FLOOR = 154f

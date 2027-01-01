@@ -11,8 +11,27 @@ import kotlin.math.sin
 
 private const val TOP = 192f
 
-/** Around the pan of [Popcorn]: the bar is the rail its tools hang from; below, the stove, and its knob [turned] from 0 to 1. */
-internal fun Canvas.kitchen(scene: Scene, turned: Float) {
+/** Around the pan of [Popcorn]: the bar is the rail its tools hang from; below, the stove, and the knob of its fire. */
+internal class Kitchen(private val scene: Scene) {
+    /** All that never moves. */
+    private val still = Stamp(scene, { scene.edges.apply { top = TOP - 86 } }) {
+        stove(scene)
+        tub(scene)
+        cob(scene)
+    }
+
+    /** With its knob [turned] from 0, shut, to 1, towards the flame. */
+    fun draw(canvas: Canvas, turned: Float) {
+        still.lay(canvas)
+        canvas.knob(scene, 0f, 14f, turned, scene.ink)
+        canvas.tools(scene)
+    }
+}
+
+/** The colour of a hard grain: never that of a white one, even in the looks that have a single colour. */
+internal val Scene.corn get() = if (fill == ink) shade(0.5f) else fill
+
+private fun Canvas.stove(scene: Scene) {
     val edges = scene.edges
     // The worktop, and the cupboards
     drawRect(edges.left, TOP, edges.right, edges.bottom, scene.solid(scene.shade(0.1f)))
@@ -26,14 +45,10 @@ internal fun Canvas.kitchen(scene: Scene, turned: Float) {
     }
     for (x in listOf(-132f, -84f, 84f, 132f)) knob(scene, x, 9f, 0f, scene.shade(0.38f))
     drawCircle(-34f, TOP + 30, 2.5f, scene.solid(scene.shade(0.5f)))
-    knob(scene, 0f, 14f, turned, scene.ink)
     withTranslation(36f, TOP + 21) { drawPath(FLAME, scene.solid(scene.fill)) }
     // The burner, and what the pan stands on
     drawRoundRect(-118f, TOP - 7, 118f, TOP + 1, 4f, 4f, scene.solid(scene.shade(0.45f)))
     for (x in listOf(-128f, 128f)) drawPath(through(x, TOP, x, 161f, x * 0.84f, 161f, isClosed = false), scene.line(scene.shade(0.3f), 6f))
-    tools(scene)
-    tub(scene)
-    cob(scene)
 }
 
 private fun Canvas.knob(scene: Scene, x: Float, radius: Float, turned: Float, colour: Int) = withTranslation(x, TOP + 22) {
@@ -71,7 +86,7 @@ private fun Canvas.tools(scene: Scene) {
 /** What it is all for: a striped tub, still empty. */
 private fun Canvas.tub(scene: Scene) = withTranslation(-252f, TOP) {
     drawPath(TUB, scene.line(scene.ground, 8f))
-    drawPath(TUB, scene.solid(scene.ink))
+    drawPath(TUB, scene.solid(if (scene.fill == scene.ink) scene.shade(0.3f) else scene.ink))
     withClip(TUB) {
         for (stripe in -1..1) drawPath(through(stripe * 21f - 5.5f, -72f, stripe * 21f + 5.5f, -72f, stripe * 15f + 4f, 0f, stripe * 15f - 4f, 0f), scene.solid(scene.fill))
     }
@@ -82,7 +97,7 @@ private fun Canvas.tub(scene: Scene) = withTranslation(-252f, TOP) {
 /** Where the grains come from. */
 private fun Canvas.cob(scene: Scene) = withTranslation(272f, TOP) {
     withRotation(14f) {
-        drawPath(COB, scene.solid(scene.fill))
+        drawPath(COB, scene.solid(scene.corn))
         withClip(COB) {
             for (row in 0..5) drawLine(-20f, -66f + row * 11, 20f, -66f + row * 11, scene.line(scene.ground, 2f))
             for (row in -1..1) drawLine(row * 9f, -80f, row * 9f, 0f, scene.line(scene.ground, 2f))

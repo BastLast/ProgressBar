@@ -26,8 +26,8 @@ Il faut `numpy`. Le script refuse un son trop fort, trop faible, décalé ou qui
 | `level_53_drop` | 53 : l'eau monte, à la place de `step`, à la même hauteur que lui | 0.4 | 100 ms | -11.1 dB |
 | `level_60_net` | 60 : la balle passe dans le panier, à la place de `step` | 0.55 | 170 ms | -10.7 dB |
 | `level_61_ring` | 61 : le téléphone sonne ; coupé dès que le capteur est couvert | 0.45 | 280 ms | -11.5 dB |
-| `level_63_peel` | 63 : l'autocollant se décolle | 0.45 | 170 ms | -7.3 dB |
-| `level_65_click` | 65 : la souris clique | 0.5 | 45 ms | -6.5 dB |
+| `level_63_peel` | 63 : l'autocollant se décolle ; 51 : le feutre à sec grince | 0.45 | 170 ms | -7.3 dB |
+| `level_65_click` | 65 : la souris clique ; 56 : un grain éclate | 0.5 | 45 ms | -6.5 dB |
 | `level_97_purr_sleepy` | 97 : le chat endormi ronronne sous la caresse, en boucle | 1 | 5654 ms | -2.5 dB |
 | `level_97_purr_active` | 97 : il ronronne de plus belle avant de rouler sur le dos, en boucle | 0.7 | 8313 ms | -2.1 dB |
 <!-- /table -->

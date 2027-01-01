@@ -1,5 +1,10 @@
 import UIKit
 
+extension Paint {
+    /// The colour of a hard grain: never that of a white one, even in the looks that have a single colour.
+    var corn: UIColor { fill == ink ? ink.over(ground, 0.5) : fill }
+}
+
 /// Around the pan of `Popcorn`: the bar is the rail its tools hang from; below, the stove, and the knob of its fire.
 final class Kitchen {
     private let stage: Scenery, paint: Paint, pointer = UIView()
@@ -80,7 +85,7 @@ final class Kitchen {
     private func buildTub() {
         let tub = stage.group(-252, Kitchen.top)
         tub.piece(fill: ink, stroke: ground, width: 8) { $0.chain([(-30, -72), (30, -72), (21, 0), (-21, 0)], closed: true) }
-        tub.facet(ink, (-30, -72), (30, -72), (21, 0), (-21, 0))
+        tub.facet(paint.fill == paint.ink ? stage.shade(0.3) : ink, (-30, -72), (30, -72), (21, 0), (-21, 0))
         for stripe in [-1, 0, 1] as [CGFloat] { tub.facet(paint.fill, (stripe * 21 - 5.5, -72), (stripe * 21 + 5.5, -72), (stripe * 15 + 4, 0), (stripe * 15 - 4, 0)) }
         tub.line(-31, -72, 31, -72, ground, 7)
         tub.line(-31, -72, 31, -72, stage.shade(0.8), 4)
@@ -91,7 +96,7 @@ final class Kitchen {
         let cob = stage.group(272, Kitchen.top)
         cob.transform = .init(rotationAngle: 14 * .pi / 180)
         let grains = cob.window(-15, -78, 15, 2, round: 15)
-        grains.box(-15, -78, 15, 2, paint.fill)
+        grains.box(-15, -78, 15, 2, paint.corn)
         for row in 0...5 { grains.line(-20, CGFloat(row) * 11 - 66, 20, CGFloat(row) * 11 - 66, ground, 2) }
         for row in [-9, 0, 9] as [CGFloat] { grains.line(row, -80, row, 0, ground, 2) }
         func leaves(_ path: UIBezierPath) {
