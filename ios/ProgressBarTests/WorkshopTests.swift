@@ -233,7 +233,15 @@ final class WorkshopTests: XCTestCase {
         let ways: [String: (Hand) -> Void] = [
             "button": { for _ in 0..<10 { $0.play([.init(press: 2)]) } }, "shake": { for _ in 0..<13 { $0.play([.init(event: "shake")]) } },
             "hold": { $0.play([.init(hold: 2), .init(wait: 4)]) }, "runaway": { for _ in 0..<5 { $0.play([.init(press: 2)]) } },
-            "still": { $0.pass(9) }, "marble": { $0.play([.init(wait: 0.9, up: [-0.45, -0.1, 0.9]), .init(wait: 4, up: [-0.25, -0.04, 0.95])]) },
+            "still": { $0.pass(9) }, "marble": { hand in
+                // Steered as a hand would: towards the hole, and not too fast
+                for _ in 0..<600 where !hand.machine.isWon {
+                    let hole = hand.machine.states[1]!, ball = hand.machine.states[2]!
+                    let x = ((hole.x - ball.x) * 0.002 - ball.vx * 0.003).clamped(-0.5, 0.5), y = ((hole.y - ball.y) * 0.002 - ball.vy * 0.003).clamped(-0.5, 0.5)
+                    hand.machine.world.up = [-x, y, 0.85]
+                    hand.pass(1 / 60)
+                }
+            },
             "drag": { $0.play([.init(drag: 1, to: [800, 400])]) }, "flip": { $0.play([.init(wait: 3, up: [0, 0, -1])]) },
             "count": { for _ in 0..<5 { $0.play([.init(press: 2)]) } }, "trap": { for _ in 0..<4 { $0.play([.init(press: 3)]) } },
             "charger": { $0.play([.init(wait: 3, plugged: true)]) }
