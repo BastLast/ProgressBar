@@ -4,8 +4,7 @@ import UIKit
 /// bell of the clock tower, gets there just in time and lifts his mallet: it is for the player to have him strike. Too
 /// early, his own blow knocks him over, and he sees stars for a moment.
 ///
-/// HARDCORE: it strikes every twenty seconds, but fog hides the clock for the last ones: they are to be counted. Too early
-/// or too late is a fall.
+/// HARDCORE: it strikes every twenty seconds, and is to be rung right then. Too early or too late is a fall.
 final class MinuteStrike: Level {
     /// From the place of a bar, down to the one he walks on, his feet, and the parts of the tower.
     private static let ground: CGFloat = 158, feet: CGFloat = 149, panel: CGFloat = 40, dial: CGFloat = -24, button: CGFloat = 26
@@ -28,13 +27,12 @@ final class MinuteStrike: Level {
     /// Seconds he is still dizzy, where that blow sent him, and how far he lies, from 0 to 1.
     private var stars = 0.0, sent: CGFloat = 0, fallen: CGFloat = 0
     private var button: UIView!
-    /// The second of each twenty from which the fog hides everything, and how far it is over the tower, in the HARDCORE mode.
-    private static let hiddenFrom = 11
-    private var fog: CGFloat = 0, fogPicture: Picture?
+    /// How long before and after it strikes the bell can be rung, in the HARDCORE mode.
+    private static let early = 0.2, late = 0.35
     private var period: Int { hard(60, 20) }
     override var hasFuse: Bool { false }
-    /// Whether the clock was seen for long enough to count from it, and then hidden.
-    private var isCounting = false, wasFoggy = false
+    /// Whether he was seen coming, for who begins as it strikes.
+    private var isComing = false
 
     private var reach: CGFloat { barWidth / 2 }
     private var towerX: CGFloat { reach - 70 }
@@ -53,7 +51,6 @@ final class MinuteStrike: Level {
         clock.sized(clock.bounds.width + 20, clock.bounds.height)
         add(clock, W / 2 + towerX, barY + MinuteStrike.panel).transform = CGAffineTransform(scaleX: min(1, 118 / clock.bounds.width), y: min(1, 118 / clock.bounds.width))
         button = add(key("+", "key") { [unowned self] in self.press() }, W / 2, barY + MinuteStrike.button)
-        if isHard { fogPicture = Picture(self, CGRect(x: bell - 110, y: -barY, width: W / 2 - bell + 110, height: barY + 190)) { [unowned self] in Crayon(on: $0, time: CGFloat(self.life)).fog(self.bell - 40, self.towerX + 74, self.fog) } }
         live(0)
     }
 
@@ -62,7 +59,7 @@ final class MinuteStrike: Level {
         struck = 0
         isRung = strikes
         if strikes {
-            // Out of the fog, he is there
+            // He is there, were it a little early
             if isHard { x = bell - 54 }
             filled = 100
             return
@@ -75,23 +72,23 @@ final class MinuteStrike: Level {
 
     private var second: Int { Int(now().timeIntervalSince1970) % hard(60, 20) }
     /// One second more than what the clock shows, and one less: who misses it waits for a whole minute.
-    private var strikes: Bool { second <= 1 || second >= hard(59, 19) }
-    /// Whether the fog is there, which lifts once it is too late.
-    private var isFoggy: Bool { isHard && !isWon && (second <= 1 || second >= MinuteStrike.hiddenFrom) }
-
-    /// The fog lifts on a bell nobody rang: that is a fall, for who had the time to count.
+    private var strikes: Bool {
+        if isHard { return exact <= MinuteStrike.late || exact >= Double(period) - MinuteStrike.early }
+        return second <= 1 || second >= 59
+    }
+    /// Seconds since it struck last, and not only whole ones.
+    private var exact: Double { now().timeIntervalSince1970.truncatingRemainder(dividingBy: Double(period)) }
+    /// A bell nobody rang is a fall.
     private func watchTheBell() {
-        guard isHard, !isEnded else { return }
-        if isFoggy { wasFoggy = true; return }
-        if wasFoggy && isCounting { fall() }
-        wasFoggy = false
-        if second <= MinuteStrike.hiddenFrom - 3 { isCounting = true }
+        guard isHard, !isEnded, !strikes else { return }
+        if isComing && exact < 3 { fall() }
+        isComing = exact > 3
     }
 
     override func tick(_ dt: Double) {
         clock.set(format.string(from: now()))
         watchTheBell()
-        bar.set(isFoggy ? Double(MinuteStrike.hiddenFrom) / Double(period) * 100 : strikes ? 100 : Double(second) / Double(period) * 100)
+        bar.set(strikes ? 100 : (isHard ? exact : Double(second)) / Double(period) * 100)
         live(dt)
     }
 
@@ -102,32 +99,26 @@ final class MinuteStrike: Level {
 
     private func live(_ dt: Double) {
         life += dt
-        let isFoggy = isFoggy
-        // Its first wisps come before it
-        fog = fog.towards(isFoggy ? 1 : isHard && second >= MinuteStrike.hiddenFrom - 2 && !isWon ? 0.25 : 0, isWon ? 12 : 3, dt)
-        clock.alpha = fog > 0.6 ? 0 : 1
-        fogPicture?.isHidden = fog < 0.01
-        if fog >= 0.01 { fogPicture?.redraw() }
-        let now = isFoggy ? MinuteStrike.hiddenFrom : second, ready = bell - 54
+        let now = isHard ? CGFloat(exact) : CGFloat(second), ready = bell - 54
         stars = max(0, stars - dt)
         button.alpha = stars > 0 ? 0.35 : 1
         fallen = fallen.towards(stars > 0.5 ? 1 : 0, 12, dt)
         // He gets there when it is time, and not before
-        let goal = stars > 0 ? sent : strikes && !isFoggy ? ready : 16 - reach + (ready + reach - 16) * CGFloat(now) / CGFloat(period - 1)
+        let goal = stars > 0 ? sent : strikes ? ready : 16 - reach + (ready + reach - 16) * now / CGFloat(hard(period - 1, period))
         let before = x ?? goal
         // A step each second, and running when he has to start again
         let isLate = stars == 0 && goal < before - 30
-        let at = isLate ? max(goal, before - 620 * CGFloat(dt)) : before.towards(goal, 7, dt)
+        let at = isLate ? max(goal, before - 620 * CGFloat(dt)) : before.towards(goal, hard(7, 20), dt)
         x = at
         walked += abs(at - before)
         face = face.towards(isLate ? -1 : 1, 16, dt)
-        lift = lift.towards(stars > 0 ? 0 : strikes && !isFoggy ? 1 : (CGFloat(now - period + 6) / 5).clamped(0, 0.9), 6, dt)
+        lift = lift.towards(stars > 0 ? 0 : strikes ? 1 : ((now - CGFloat(period) + 6) / 5).clamped(0, 0.9), 6, dt)
         struck = struck.map { $0 + dt }.flatMap { $0 < 0.9 || isWon ? $0 : nil }
         man.center.x = W / 2 + at
         man.transform = CGAffineTransform(scaleX: abs(face) < 0.25 ? 0.25 : face, y: 1)
         man.redraw()
         bellPicture.redraw()
-        if shown != now { shown = now; hands.redraw() }
+        if shown != second { shown = second; hands.redraw() }
     }
 
     private func tower(_ on: Picture) {

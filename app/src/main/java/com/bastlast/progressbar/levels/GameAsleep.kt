@@ -25,13 +25,16 @@ import kotlin.math.sin
  * Let the game sleep: the bar only fills while nobody is looking at it. It is the quilt of someone in bed, who nods
  * off but keeps an eye on the player. Turning the lamp off is not enough: the screen is still lit.
  *
- * HARDCORE: ten seconds of sleep, no more and no less: the clock on the wall shows how long that is.
+ * HARDCORE: ten seconds of sleep, no more and no less: the alarm clock asks for them, and tells how many there were.
  */
 class GameAsleep : Level() {
     override val whenLeft = WhenLeft.WAITS
 
     private val scene: Scene by lazy { Scene(this, R.string.scene29, step = ::step, draw = { paint() }, touch = ::touch) }
     private var leftAt = 0L
+
+    /** How many seconds it slept in the HARDCORE mode, once it has. */
+    private var slept: Int? = null
 
     private var isLampOn = true
     private var light = 1f
@@ -78,7 +81,7 @@ class GameAsleep : Level() {
 
     override fun onStart() {
         super.onStart()
-        if (leftAt > 0) {
+        if (leftAt > 0 && slept == null) {
             // Found as it was while nobody looked
             asleep = 1f
             watching = 0f
@@ -86,8 +89,17 @@ class GameAsleep : Level() {
             val nap = SystemClock.elapsedRealtime() - leftAt
             leftAt = 0
             if (isHard) {
-                // Told once its screen is there again
-                after(200) { if (nap in SHORTEST_MS..LONGEST_MS) filled = FULL else fall() }
+                val whole = (nap / 1_000).coerceAtMost(99).toInt()
+                val isRight = whole in SHORTEST..LONGEST
+                slept = if (isRight) 10 else whole
+                if (isRight) {
+                    // Told once its screen is there again
+                    after(200) { filled = FULL }
+                } else {
+                    // The time to read how long it was
+                    filled = whole.coerceAtMost(9) * FULL / 10
+                    after(1_500) { fall() }
+                }
             } else {
                 filled = (nap * FULL / NAP_MS).coerceIn(0, FULL.toLong()).toInt()
             }
@@ -135,7 +147,7 @@ class GameAsleep : Level() {
         snore()
         if (isHard) crayon.run {
             canvas = this@paint
-            tenSeconds(scene.reach * 0.52f, 8f)
+            tenSeconds(scene.reach * 0.52f, 8f, (slept ?: -1).toFloat())
         }
     }
 
@@ -284,9 +296,13 @@ class GameAsleep : Level() {
 
     private companion object {
         const val LEFT_AT = "leftAt"
-        /** What a nap of ten seconds may last in the HARDCORE mode, counted in one's head. */
-        const val SHORTEST_MS = 8_000L
-        const val LONGEST_MS = 12_000L
+
+        /**
+         * What a nap of ten seconds may last in the HARDCORE mode, counted in one's head: unlocking the phone, which takes
+         * a few seconds, is part of it.
+         */
+        const val SHORTEST = 8
+        const val LONGEST = 17
         const val NAP_MS = 5_000L
 
         /** From the place of a bar, down to the middle of the quilt, the head, the lamp and the floor. */

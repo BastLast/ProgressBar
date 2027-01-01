@@ -3,13 +3,14 @@ import UIKit
 /// Let the game sleep: the bar only fills while nobody is looking at it. It is the quilt of someone in bed, who nods
 /// off but keeps an eye on the player. Turning the lamp off is not enough: the screen is still lit.
 ///
-/// HARDCORE: ten seconds of sleep, no more and no less: the clock on the wall shows how long that is.
+/// HARDCORE: ten seconds of sleep, no more and no less: the alarm clock asks for them, and tells how many there were.
 final class GameAsleep: Level {
     override var whenLeft: WhenLeft { .waits }
     private static let nap = 5.0
-    /// What a nap of ten seconds may last in the HARDCORE mode, counted in one's head.
-    private static let tenOrSo = 8.0...12.0
-    private var timer: Picture?
+    /// What a nap of ten seconds may last in the HARDCORE mode, counted in one's head: unlocking the phone, which takes a
+    /// few seconds, is part of it. And how long it lasted, once it has.
+    private static let tenOrSo = 8...17
+    private var timer: Picture?, lasted: Int?
     override var fuse: Double { 60 }
     /// From the place of a bar, down to the middle of the quilt, the head, the lamp and the floor.
     private static let quilt: CGFloat = 128, head: CGFloat = 72, lamp: CGFloat = 84, floor: CGFloat = 200
@@ -39,21 +40,29 @@ final class GameAsleep: Level {
         _ = Picture(self, CGRect(x: 110 - reach, y: 10, width: barWidth - 110, height: 200)) { [unowned self] in self.bed($0) }
         sleeper = Picture(self, CGRect(x: head - 66, y: -40, width: 220, height: 180)) { [unowned self] in self.sleeper($0); self.snore($0) }
         bedding = Picture(self, CGRect(x: start - 20, y: 56, width: end - start + 44, height: 116)) { [unowned self] in self.quilt($0) }
-        if isHard { timer = Picture(self, CGRect(x: reach * 0.52 - 46, y: -42, width: 92, height: 98)) { [unowned self] in Crayon(on: $0, time: CGFloat(self.life)).tenSeconds(self.reach * 0.52, 8) } }
+        if isHard { timer = Picture(self, CGRect(x: reach * 0.52 - 46, y: -42, width: 92, height: 98)) { [unowned self] in Crayon(on: $0, time: CGFloat(self.life)).tenSeconds(self.reach * 0.52, 8, CGFloat(self.lasted ?? -1)) } }
         // The phone may have closed the game while it was asleep
         if let since = progress.asleepSince { after(0.4) { [unowned self] in self.woke(after: Date().timeIntervalSince(since)) } }
     }
 
-    override func slept() { progress.asleepSince = Date() }
+    override func slept() { if lasted == nil { progress.asleepSince = Date() } }
 
     override func woke(after nap: TimeInterval) {
+        guard lasted == nil else { return }
         progress.asleepSince = nil
         // Found as it was while nobody looked
         asleep = 1
         watching = 0
         other = 0
         if isHard {
-            if GameAsleep.tenOrSo.contains(nap) { filled = 100 } else { fall() }
+            let whole = Int(min(nap, 99))
+            let isRight = GameAsleep.tenOrSo.contains(whole)
+            lasted = isRight ? 10 : whole
+            timer?.redraw()
+            if isRight { filled = 100; return }
+            // The time to read how long it was
+            filled = Double(min(whole, 9)) * 10
+            after(1.5) { [weak self] in self?.fall() }
         } else {
             filled = nap / GameAsleep.nap * 100
         }

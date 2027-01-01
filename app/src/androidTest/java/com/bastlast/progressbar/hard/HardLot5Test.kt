@@ -52,7 +52,7 @@ class HardLot5Test : HardPlayer() {
             fun second() = System.currentTimeMillis() % 20_000
             rest(1_600)
             waitFor(25) { second() in 3_000L..10_000L }
-            val left = 20_000 - second() + (trembles() * 800).toLong()
+            val left = 20_000 - second() + (trembles() * 150).toLong()
             rest(left)
             tapHard(at(R.id.button))
             rest(1_000)

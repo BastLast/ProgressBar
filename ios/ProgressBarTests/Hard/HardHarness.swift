@@ -84,7 +84,7 @@ extension SolveTests {
             openHard(id)
             if let tower = level as? MinuteStrike {
                 tower.now = { [unowned tower] in Date(timeIntervalSince1970: 1_800_000_003 + tower.time) }
-                wait(18)
+                wait(17.2)
                 XCTAssertEqual(falls, 0, "the bell can still be rung")
                 wait(3)
                 XCTAssertEqual(falls, 1, "nobody rang it")

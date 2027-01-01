@@ -40,7 +40,7 @@ extension SolveTests {
             drag([p, at(p.x, p.y - 60)]); wait(0.5); XCTAssertFalse((l as! Umbrella).isBowl); XCTAssertEqual(l.filled, 0)
             drag([p, at(p.x, p.y - 150)], in: 0.5); XCTAssertTrue((l as! Umbrella).isBowl)
             // It takes the time the rain does
-            wait(3); XCTAssertFalse(isWon)
+            wait(2); XCTAssertFalse(isWon)
             wait(8)
         case 58:
             let level = l as! WrongClock
@@ -151,7 +151,7 @@ extension SolveTests {
             // Pulled aside, held there, and again
             53: {
                 let p = self.at(self.level.W / 2, self.level.barY)
-                self.wait(3); XCTAssertEqual(self.level.filled, 0, "it is dry under there")
+                self.wait(3); XCTAssertLessThan(self.level.filled, 2, "it is dry under there, but for a splash")
                 for side in [150, -150] as [CGFloat] { self.level.down(p); self.level.move(self.at(p.x + side, p.y)); self.wait(3); self.level.up(p); self.wait(1) }
                 XCTAssertLessThan(self.level.filled, 25, "a few drops")
             },

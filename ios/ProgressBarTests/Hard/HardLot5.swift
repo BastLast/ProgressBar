@@ -48,8 +48,8 @@ extension SolveTests {
             32: {
                 let tower = self.level as! MinuteStrike
                 tower.now = { [unowned tower] in Date(timeIntervalSince1970: 1_800_000_003 + tower.time) }
-                let late = self.trembles
-                self.waitFor(30) { tower.time > 16.9 + late }
+                let late = self.trembles * 0.25
+                self.waitFor(30) { tower.time > 16.95 + late }
                 self.pressHard("key")
                 self.wait(0.6)
             },
@@ -130,15 +130,40 @@ extension SolveTests {
     /// How far a hand of flesh is from what it means to do, from -1 to 1; 0 for the sure one.
     private var trembles: Double { Double(near(.zero).x) / 6 }
 
-    /// As in the game, when the minute is half over, and when it is seen on the clock: too early both times.
-    func testTheBellIsCounted() {
-        for second in [10, 15] as [Double] {
+    /// When the minute is half over, and hardly before it strikes: too early both times.
+    func testTheBellIsRungTooSoon() {
+        for second in [10, 19.6] as [Double] {
             openHard(32)
             (level as! MinuteStrike).now = { Date(timeIntervalSince1970: 1_800_000_000 + second) }
             wait(1.6)
             press("key")
             XCTAssertEqual(falls, 1)
             XCTAssertFalse(isWon)
+        }
+    }
+
+    /// Ten seconds in the dark, then the time to unlock the phone.
+    func testTheNapAndTheUnlocking() {
+        openHard(29)
+        wait(2)
+        level.slept()
+        level.woke(after: 15)
+        wait(0.5)
+        XCTAssertTrue(isWon)
+    }
+
+    /// A nap too short or too long is told, then costs a fall.
+    func testTheNapIsTold() {
+        for nap in [4, 20] as [Double] {
+            openHard(29)
+            wait(2)
+            level.slept()
+            level.woke(after: nap)
+            wait(1)
+            XCTAssertEqual(falls, 0, "the time to read it")
+            XCTAssertEqual(level.filled, min(nap, 9) * 10, accuracy: 0.1)
+            wait(1)
+            XCTAssertEqual(falls, 1)
         }
     }
 
