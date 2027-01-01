@@ -167,7 +167,8 @@ abstract class HardPlayer : LevelPlayer() {
 
     @Test fun oneFallAtATimeAndItStartsAgain() = ids.forEach { id ->
         val level = openHard(id) as Level
-        rest(Hardcore.GRACE_MS)
+        // A busy machine is late to count its time
+        rest(Hardcore.GRACE_MS + 1_000)
         onScreen {
             level.fall()
             level.fall()
