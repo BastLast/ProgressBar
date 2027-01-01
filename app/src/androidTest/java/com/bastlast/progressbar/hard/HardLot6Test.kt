@@ -99,7 +99,7 @@ class HardLot6Test : HardPlayer() {
                 if (isOver) break
                 val start = near(from)
                 val goal = near(to)
-                glide(start, start.first + (goal.first - start.first) * 0.3f to start.second + (goal.second - start.second) * 0.3f, during = 90)
+                toss(start, goal)
                 live(1_200)
             }
         },
@@ -185,6 +185,18 @@ class HardLot6Test : HardPlayer() {
         75 to "a robot is told which bar is short; the eye has to look for it again",
         60 to "a good throw stays one: the basket only has to be followed, and a miss costs"
     )
+
+    /** In a tenth of a second, as the events say it even where they come late. */
+    private fun Activity.toss(from: Pair<Float, Float>, goal: Pair<Float, Float>) {
+        val down = SystemClock.uptimeMillis()
+        fun place(time: Long) = (0.35f * time / 100).let { on(from.first + (goal.first - from.first) * it, from.second + (goal.second - from.second) * it) }
+        send(MotionEvent.ACTION_DOWN, down, down, place(0))
+        for (time in 10L..100L step 10) {
+            rest((down + time - SystemClock.uptimeMillis()).coerceAtLeast(0))
+            send(MotionEvent.ACTION_MOVE, down, down + time, place(time))
+        }
+        send(MotionEvent.ACTION_UP, down, down + 101, place(101))
+    }
 
     private fun Activity.shortBar(): Pair<Float, Float> = onScreen {
         val bar = (this as FakeEnding).short

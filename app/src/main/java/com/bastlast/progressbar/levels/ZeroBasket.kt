@@ -278,8 +278,10 @@ class ZeroBasket : Level() {
         if (x.isNaN()) return
         val far = far()
         floor(far)
+        // Where the board goes by, it hides them, and not the other way round
+        if (isHard) crowd.forEach { fan(it) }
         withTranslation(sin(scene.time * 30) * sway * sway * 3) { board() }
-        crowd.forEach { fan(it) }
+        if (!isHard) crowd.forEach { fan(it) }
         confetti.forEach { drawRect(it.x - 3, it.y - 2, it.x + 3, it.y + 2 + sin(it.y / 9) * 2, scene.solid(if (it.isPainted) scene.fill else scene.ink)) }
         if (ball == Ball.IN_THE_NET) {
             ball(far)
