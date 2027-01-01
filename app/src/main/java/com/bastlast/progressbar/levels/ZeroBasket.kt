@@ -4,9 +4,11 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.PointF
+import android.graphics.RectF
 import android.os.Bundle
 import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
+import androidx.annotation.VisibleForTesting
 import androidx.core.graphics.withRotation
 import androidx.core.graphics.withTranslation
 import com.bastlast.progressbar.R
@@ -26,6 +28,9 @@ import kotlin.random.Random
  * The zero of the number is a basket: throw the ball into it, three times. The level is to think of it, not to aim: a
  * throw that goes roughly that way goes in, however a hand throws, straight at the hoop or over it. Each miss makes the
  * next throw easier. The crowd leans on the bar, follows the ball with its eyes, and has feelings. As on iPhone.
+ *
+ * HARDCORE: the basket goes from side to side. A throw meant for where it is, or for where it will be, goes in; another one
+ * is a fall.
  */
 class ZeroBasket : Level() {
     private enum class Ball { WAITING, HELD, FLYING, IN_THE_NET, LOOSE }
@@ -37,8 +42,25 @@ class ZeroBasket : Level() {
     private class Confetti(var x: Float, var y: Float, var speedX: Float, var speedY: Float, val isPainted: Boolean)
 
     private val scene: Scene by lazy { Scene(this, R.string.scene60, step = ::step, draw = { paint() }, touch = ::touch) }
-    private val zero by lazy { scene.digit(number.text.lastIndexOf('0').coerceAtLeast(0)) }
-    private val eight by lazy { scene.digit(0) }
+    private val stillZero by lazy { scene.digit(number.text.lastIndexOf('0').coerceAtLeast(0)) }
+    private val stillEight by lazy { scene.digit(0) }
+
+    /** They go from side to side in the hard version. */
+    private val zero get() = RectF(stillZero).apply { offset(drift, 0f) }
+    private val eight get() = RectF(stillEight).apply { offset(drift, 0f) }
+    private fun drift(time: Float) = if (isHard) sin(time * GOES_PACE) * GOES else 0f
+    private val drift get() = drift(scene.time)
+
+    /** Where the hoop is, and the ball, for a hand that cannot see. */
+    @VisibleForTesting
+    internal val hoop get() = zero.centerX() to zero.centerY()
+
+    @VisibleForTesting
+    internal val isWaiting get() = ball == Ball.WAITING
+
+    @VisibleForTesting
+    internal val rest get() = home.x to home.y
+    override val fuse = 40
 
     /** Where the ball lies on the floor, far enough to the left for the throw to go up and along. */
     private val floor get() = scene.edges.bottom - 22
@@ -136,8 +158,10 @@ class ZeroBasket : Level() {
         val needed = sqrt(2 * GRAVITY * (rise + ABOVE))
         val up = (upwards * STRENGTH).coerceIn(needed, needed * 1.2f)
         val flight = (up + sqrt(up * up - 2 * GRAVITY * rise)) / GRAVITY
-        val askew = abs(atan2(sideways, upwards) - atan2(across, rise)) * DEGREES
-        val aim = if (askew < FORGIVEN + misses * FORGIVEN_MORE) across else sideways / upwards * rise
+        // Where it will be by then
+        val meets = across + drift(scene.time + flight) - drift
+        val askew = min(abs(atan2(sideways, upwards) - atan2(across, rise)), abs(atan2(sideways, upwards) - atan2(meets, rise))) * DEGREES
+        val aim = if (askew < FORGIVEN + misses * FORGIVEN_MORE) meets else sideways / upwards * rise
         speedX = aim.coerceIn(-3 * abs(across), 3 * abs(across)) / flight
         speedY = -up
         ball = Ball.FLYING
@@ -170,6 +194,7 @@ class ZeroBasket : Level() {
             Ball.IN_THE_NET -> {
                 speedY += GRAVITY * seconds
                 y += speedY * seconds
+                x = zero.centerX()
                 if (y > zero.bottom + LONGEST_NET) ball = Ball.LOOSE
             }
             Ball.LOOSE -> roll(seconds)
@@ -206,6 +231,7 @@ class ZeroBasket : Level() {
             misses++
             gloom = 1f
             ball = Ball.LOOSE
+            fall()
         }
     }
 
@@ -302,7 +328,7 @@ class ZeroBasket : Level() {
         for (side in listOf(left + 26, right - 26)) drawLine(side, top, side, scene.edges.top - 4, scene.line(scene.shade(0.3f), 6f))
         drawRoundRect(left, top, right, bottom, 9f, 9f, scene.solid(scene.shade(0.13f)))
         drawRoundRect(left, top, right, bottom, 9f, 9f, scene.line(scene.shade(0.5f), 3.5f))
-        drawText(number.text.toString(), scene.numberX, scene.baseline, writing)
+        drawText(number.text.toString(), scene.numberX + drift, scene.baseline, writing)
     }
 
     private val writing: Paint by lazy { scene.lettering(scene.ink) }
@@ -359,6 +385,10 @@ class ZeroBasket : Level() {
 
     private companion object {
         const val RADIUS = 24f
+
+        /** How far the basket goes, and how fast, in the hard version. */
+        const val GOES = 105f
+        const val GOES_PACE = 0.55f
         const val LONGEST_NET = 48f
         const val GRIP = 56f
         const val LEASH = 80f
