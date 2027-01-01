@@ -259,6 +259,8 @@
 "scene101" = "Kulka i otwór po każdej stronie lustra";
 "scene102" = "Pasek za płotem, widoczny tylko między deskami";
 "scene11" = "Cała scena leżąca na boku: rakieta na wyrzutni i wieża, która jest paskiem";
+"scene12" = "Przycisk drży w śniegu pod paskiem pełnym sopli";
+"scene13" = "Zbyt pełna walizka na taśmie, którą jest pasek; zamykają ją trzy cyfry";
 "scene14" = "Wtyczka na końcu kabla szuka gniazdka w ścianie; na drugim końcu kabla jest bateria, czyli pasek";
 "scene16" = "Krajobraz, którego horyzontem jest pasek: słońce wschodzi zza niego, nad wodą i małą łódką";
 "scene17" = "Stare radio, którego skalą jest pasek, z dwoma głośnikami, kasetą i pokrętłem; wyskakuje z niego nuta";
@@ -330,6 +332,7 @@
 "scene87" = "Pełny, bardzo cienki pasek, który co jakiś czas pęcznieje";
 "scene88" = "Noc. Ósemka w szlafmycy siedzi na łóżku, obok przycisku: plus. Liczy owce, do miliona, i co jakiś czas przysypia";
 "scene89" = "Sejf; jego pokrętło wygląda jak kierownica, a drzwi trzymają trzy rygle. Szop pracz wisi na pasku za ogon, ze stetoskopem na drzwiach";
+"scene9" = "Przycisk z dwojgiem oczu i dwiema nogami na jednej z pięciu półek pod paskiem; dotknięty, skacze na inną";
 "scene90" = "Mysz przed swoją norką, ser na drugim końcu paska, a między nimi gruby kot śpiący na grzbiecie";
 "scene91" = "Sznurowadło zawiązane na kokardę";
 "scene92" = "Ktoś w kapeluszu rozwija dywan wzdłuż ulicy, a potem idzie dalej za domem z drzwiami na końcu; przycisk je otwiera";

@@ -259,6 +259,8 @@
 "scene101" = "A ball and a hole on each side of a mirror";
 "scene102" = "A bar behind a fence, seen only through the gaps between the boards";
 "scene11" = "A whole scene lying on its side: a rocket on its launch pad, and a tower that is the bar";
+"scene12" = "A button with closed eyes shivers in the snow, under a bar full of icicles";
+"scene13" = "A suitcase packed too full, on a moving belt which is the bar; three digits lock it";
 "scene14" = "A plug at the end of a cable, looking for a wall socket; the other end of the cable holds a battery, which is the bar";
 "scene16" = "A landscape whose horizon is the bar: the sun comes up from behind it, above the water and a small boat";
 "scene17" = "An old radio whose dial is the bar, with two loudspeakers, a cassette and a knob; a note jumps out of it";
@@ -330,6 +332,7 @@
 "scene87" = "A full bar, very thin, that swells now and then";
 "scene88" = "Night. An 8 in a nightcap sits up on its bed, beside a button: plus. It counts sheep, up to a million, and nods off now and then";
 "scene89" = "A safe; its dial looks like a steering wheel, and three bolts hold the door. A raccoon hangs by its tail from the bar, a stethoscope on the door";
+"scene9" = "A button with two eyes and two legs, on one of five ledges under the bar; it jumps to another one when it is touched";
 "scene90" = "A mouse in front of its hole, a cheese at the other end of the bar, and between them a fat cat asleep on its back";
 "scene91" = "A lace tied in a bow";
 "scene92" = "Somebody in a hat unrolls a carpet along a street, then goes on behind a house with a door at its end; the button opens it";
