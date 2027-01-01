@@ -6,6 +6,7 @@ import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -514,6 +515,10 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         val next = if (inRun) Run.after(this) else Progress.after(this, javaClass, isNew)
         startActivity(next.putExtra(FROM_A_WIN, true).putExtra(COLOUR_WON, paint(R.attr.fill)))
         finish()
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            @Suppress("DEPRECATION")
+            overridePendingTransition(0, 0)
+        }
     }
 
     companion object {

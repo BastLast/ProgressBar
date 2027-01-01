@@ -6,7 +6,6 @@ import android.widget.GridLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.core.view.doOnLayout
-import androidx.core.widget.TextViewCompat
 import com.bastlast.progressbar.levels.LEVELS
 import com.bastlast.progressbar.levels.id
 
@@ -41,11 +40,15 @@ class LevelChoice : Screen(R.layout.activity_level_choice) {
                     screen.id in skipped -> 0.7f
                     else -> 1f
                 }
-                val isPassed = isEnabled && screen.id in skipped
-                (this as TextView).setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, 0, if (isPassed) R.drawable.still_empty else 0)
-                TextViewCompat.setCompoundDrawableTintList(this, textColors)
-                // Where the player is
-                setBackgroundResource(if (screen == here) R.drawable.here else 0)
+                setBackgroundResource(
+                    when {
+                        screen == here -> R.drawable.here
+                        isEnabled && screen.id in skipped -> R.drawable.still_empty
+                        else -> 0
+                    }
+                )
+                // The number stays in the middle, whatever is drawn behind
+                setPadding(0, 0, 0, 0)
                 setOnClickListener { startActivity(Intent(this@LevelChoice, screen)) }
             }
         }
