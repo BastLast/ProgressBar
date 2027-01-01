@@ -5,10 +5,13 @@ import UIKit
 ///
 /// The bar is the branch of a tree; the owl that lives there sleeps until then, and the moon is the sign the phone
 /// itself gives to its dark mode.
+///
+/// HARDCORE: the owl goes out at night, and comes home with the day: the phone has to come back to its own mode.
 final class InTheDark: Level {
     override var whenLeft: WhenLeft { .burns }
-    /// Nothing harder: twice into the settings of the phone would be a chore.
     override var fuse: Double { 90 }
+    /// Whether the owl has gone out, in the HARDCORE mode.
+    private var isOut = false
     private struct Leaf { var x: CGFloat, y: CGFloat, age = 0.0 }
 
     /// From the place of a bar, down to the branch, the middle of the hole, and the moon above it.
@@ -49,8 +52,14 @@ final class InTheDark: Level {
         let now = window.traitCollection.userInterfaceStyle
         before = before ?? now
         // Going to the background, the phone tries both modes to take its pictures: only a lasting change counts
-        change = now == before ? 0 : change + dt
-        if change > 0.15 { filled += dt * 250 }
+        change = (now == before) != isOut ? 0 : change + dt
+        guard change > 0.15 else { return }
+        if isHard && !isOut {
+            filled = min(50, filled + dt * 125)
+            if filled == 50 { isOut = true; change = 0 }
+        } else {
+            filled += dt * 250
+        }
     }
 
     override func slept() { change = 0 }
@@ -79,11 +88,12 @@ final class InTheDark: Level {
 
     private func live(_ dt: Double) {
         life += dt
-        dark = dark.towards(CGFloat(filled) / 100, 9, dt)
+        dark = dark.towards(isHard ? (isOut && !isWon ? 1 : CGFloat(filled) / 50).clamped(0, isWon ? 0 : 1) : CGFloat(filled) / 100, 9, dt)
         sulking = max(0, sulking - dt)
         shiver = shiver.towards(0, 4, dt)
         nudge = nudge.towards(0, 2.4, dt)
-        if isWon { flown += CGFloat(dt) }
+        // Gone when the night has come, and home again with the day
+        flown = (isHard ? isOut && !isWon : isWon) ? flown + CGFloat(dt) : 0
         for index in leaves.indices {
             leaves[index].age += dt
             leaves[index].y += 46 * CGFloat(dt)

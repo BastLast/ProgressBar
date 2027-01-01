@@ -1,9 +1,16 @@
 import UIKit
 
 /// The bar is a knotted lace: pulling on a loop tightens it, pulling on an end undoes it.
+///
+/// HARDCORE: a double knot. An end undoes the first one and is used up; only the other end undoes the second. Anything
+/// else is a fall.
 final class ShoeLace: Level {
     private enum Part { case leftEnd, rightEnd, leftLoop, rightLoop }
 
+    override var fuse: Double { 20 }
+    /// The end that undid the first knot of two, in the HARDCORE mode, and how undone that one is.
+    private var used: Part?, second: CGFloat = 1
+    private let other = Shape()
     private let bow = UIView(), knot = Shape(), folds = Shape(), strain = Shape()
     /// The ends then the loops, from the left: each is edged with the ground, to tell what passes over from what passes under.
     private var laces: [(edge: Shape, inside: Shape)] = [], tips: [Shape] = []
@@ -30,14 +37,17 @@ final class ShoeLace: Level {
             tips.append(tip)
             bow.addSubview(tip)
         }
-        knot.shape.fillColor = paint.fill.cgColor
-        knot.shape.strokeColor = paint.ground.cgColor
-        knot.shape.lineWidth = 4
+        for one in [knot, other] {
+            one.shape.fillColor = paint.fill.cgColor
+            one.shape.strokeColor = paint.ground.cgColor
+            one.shape.lineWidth = 4
+        }
+        other.isHidden = !isHard
         folds.shape.strokeColor = paint.onFill.cgColor
         folds.shape.lineWidth = 2.5
         strain.shape.strokeColor = paint.ink.cgColor
         strain.shape.lineWidth = 4
-        for part in [knot, folds, strain] { bow.addSubview(part) }
+        for part in [other, knot, folds, strain] { bow.addSubview(part) }
         lay()
     }
 
@@ -55,12 +65,24 @@ final class ShoeLace: Level {
         guard let held, !isOpen else { return }
         let isEnd = held == .leftEnd || held == .rightEnd, length = p.distance(to: from)
         pull = p - from
-        if isEnd && length > 60 { isOpen = true; tap(.medium) }
+        if isEnd && length > 60 {
+            if isHard && used == nil {
+                used = held
+                self.held = nil
+                squeeze = 1
+                laces[used == .leftEnd ? 0 : 1].inside.shape.strokeColor = paint.ink.over(paint.ground, 0.45).cgColor
+                tap(.medium)
+                return
+            }
+            if used == held { self.held = nil; fall(); return }
+            isOpen = true
+            tap(.medium)
+        }
         if !isEnd && length > 40 {
             tight = min(1, tight + 0.34)
             squeeze = 1
             self.held = nil
-            shake(bow)
+            if isHard { fall() } else { shake(bow) }
         }
     }
 
@@ -68,6 +90,7 @@ final class ShoeLace: Level {
 
     override func tick(_ dt: Double) {
         drawnTight += (tight - drawnTight) * CGFloat(1 - exp(-dt * 14))
+        if used != nil { second = second.towards(0, 9, CGFloat(dt)) }
         squeeze = max(0, squeeze - CGFloat(dt) * 2.5)
         if isOpen { free = min(1, free + CGFloat(dt) * 2.4) }
         // What was pulled springs back
@@ -113,6 +136,12 @@ final class ShoeLace: Level {
     private func drawKnot(_ at: CGPoint, _ tied: CGFloat) {
         let wide = (24 - drawnTight * 7) * tied, high = (21 - drawnTight * 6) * tied
         for part in [knot, folds, strain] { part.isHidden = tied < 0.05; part.center = at }
+        if isHard {
+            let size = 0.5 + 0.4 * second
+            other.isHidden = tied < 0.05 || second < 0.02
+            other.center = CGPoint(x: at.x, y: at.y - 34 * second)
+            other.draw { $0.append(UIBezierPath(roundedRect: CGRect(x: -wide * size - 2, y: -high * size - 2, width: wide * size * 2 + 4, height: high * size * 2 + 4), cornerRadius: 11)) }
+        }
         // Its edge is half inside
         knot.draw { $0.append(UIBezierPath(roundedRect: CGRect(x: -wide - 2, y: -high - 2, width: wide * 2 + 4, height: high * 2 + 4), cornerRadius: min(14, high * 0.75))) }
         // Closer together when it is tight

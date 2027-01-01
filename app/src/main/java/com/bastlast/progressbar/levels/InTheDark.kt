@@ -24,12 +24,19 @@ import kotlin.math.sin
 /**
  * Put the phone in the dark. The bar is the branch of a tree; the owl that lives there sleeps as long as there is light,
  * and opens its eyes as it goes.
+ *
+ * HARDCORE: the owl goes out at night, and comes home with the day: the light has to come back.
  */
 class InTheDark : SensorLevel(Sensor.TYPE_LIGHT) {
     override val whenLeft = WhenLeft.BURNS
 
-    /** Nothing harder: no two phones measure light alike. */
+    /** Long: no two phones measure light alike. */
     override val fuse = 90
+
+    /** In the HARDCORE mode: how dark the phone is, in percent, for how long, and whether the owl has gone out. */
+    private var night = 0
+    private var nightFor = 0f
+    private var isOut = false
 
     private class Leaf(var x: Float, var y: Float, var age: Float = 0f)
 
@@ -61,7 +68,13 @@ class InTheDark : SensorLevel(Sensor.TYPE_LIGHT) {
         brightest = maxOf(brightest, (now * 1.2).toInt())
 
         // Someone already in the dark has to see the light first
-        filled = if (brightest < SOME_LIGHT) 0 else FULL - FULL * now / brightest
+        night = if (brightest < SOME_LIGHT) 0 else FULL - FULL * now / brightest
+        filled = when {
+            !isHard -> night
+            !isOut -> night / 2
+            night <= DAY -> FULL
+            else -> FULL - night / 2
+        }
     }
 
     override fun onResume() {
@@ -90,11 +103,14 @@ class InTheDark : SensorLevel(Sensor.TYPE_LIGHT) {
 
     private fun step(seconds: Float) {
         // In the light it was opened in, a bar is never quite empty
-        dark = dark.towards(((filled - 17) / 83f).coerceIn(0f, 1f), 9f, seconds)
+        dark = dark.towards(((night - 17) / 83f).coerceIn(0f, 1f), 9f, seconds)
         sulking = max(0f, sulking - seconds)
         shiver = shiver.towards(0f, 4f, seconds)
         nudge = nudge.towards(0f, 2.4f, seconds)
-        if (filled == FULL) flown += seconds
+        nightFor = if (night >= NIGHT) nightFor + seconds else 0f
+        if (isHard && nightFor > 1) isOut = true
+        // Gone when the night has come, and home again with the day
+        flown = if (if (isHard) isOut && filled < FULL else filled == FULL) flown + seconds else 0f
         leaves.removeAll {
             it.age += seconds
             it.y += 46 * seconds
@@ -256,6 +272,9 @@ class InTheDark : SensorLevel(Sensor.TYPE_LIGHT) {
     }
 
     private companion object {
+        /** From how dark it is night, and under what it is day again, in the HARDCORE mode. */
+        const val NIGHT = 95
+        const val DAY = 30
         const val SOME_LIGHT = 4
 
         /** From the place of a bar, down to the branch, the middle of the hole, and the moon above it. */
