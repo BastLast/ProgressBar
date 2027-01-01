@@ -144,10 +144,10 @@ internal class CatNap(private val scene: Scene) {
             return
         }
         val eats = if (isCalm) 0f else sin(scene.time * 17)
+        if (stored == 2) withTranslation(-4f, -24 + eats) { scale(0.9f, 0.9f); mouse() }
         for ((index, child) in listOf(-20f, 20f).withIndex()) withTranslation(child, -11 + (if (index == 0) eats else -eats) * 1.2f) { child() }
         val pieces = if (stored == 2) listOf(-12f, 12f) else listOf(0f)
         pieces.forEach { withTranslation(it, -3f) { piece(0.9f) } }
-        if (stored == 2) withTranslation(-4f, -18 + eats) { scale(0.95f, 0.95f); mouse() }
     }
 
     private fun Canvas.child() {

@@ -17,7 +17,7 @@ final class CatNap {
     let home: CGFloat, table: CGFloat
     private let scene: Scenery, paint: Paint, hole: CGFloat, cheese: CGFloat
     private let wedge = UIView(), cut = Shape(), rind = Shape(), family = UIView(), eyes = UIView(), cat: FatCat
-    private var gaps: [(view: Shape, right: CGFloat)] = [], children: [UIView] = [], mice: [Mouse] = [], guest: Mouse
+    private var gaps: [(view: Shape, right: CGFloat)] = [], children: [UIView] = [], pieces: [UIView] = [], mice: [Mouse] = [], guest: Mouse
     private var crumbs: [(view: UIView, speed: CGPoint)] = [], dust: [(view: UIView, age: Double)] = []
     private var clock = 0.0, wobble = 9.0, blink = 9.0, nextDust = 0.0, steps: CGFloat = 0, cutFor = -1, storedFor = -1
     private let isCalm = UIAccessibility.isReduceMotionEnabled
@@ -76,6 +76,7 @@ final class CatNap {
         door.addSubview(eyes)
         for child in [-15, 11] as [CGFloat] { for side in [-4, 4] as [CGFloat] { eyes.disc(child + side, -15 - child * 0.1, 2.4, paint.ink) } }
         door.addSubview(family)
+        family.addSubview(guest)
         for x in [-20, 20] as [CGFloat] {
             let child = family.group(x, -11)
             for side in [-8, 8] as [CGFloat] { child.disc(side, -8, 6, paint.ink); child.disc(side, -8, 3.4, paint.fill) }
@@ -84,8 +85,8 @@ final class CatNap {
             child.disc(0, 4, 2, paint.fill)
             children.append(child)
         }
-        for _ in 0..<2 { CatNap.piece(family.group(0, -3), 0.9, paint) }
-        family.addSubview(guest)
+        pieces = [family.group(0, -3), family.group(0, -3)]
+        for piece in pieces { CatNap.piece(piece, 0.9, paint) }
     }
 
     static func piece(_ view: UIView, _ size: CGFloat, _ paint: Paint) {
@@ -168,14 +169,13 @@ final class CatNap {
         let eats = isCalm ? 0 : CGFloat(sin(clock * 17))
         for (index, child) in children.enumerated() { child.transform = .init(translationX: 0, y: index == 0 ? eats * 1.2 : -eats * 1.2) }
         guest.isHidden = stored < 2
-        guest.center = CGPoint(x: -4, y: -18 + eats)
+        guest.center = CGPoint(x: -4, y: -24 + eats)
         if stored == 2 {
             guest.lay(self, clock, 0, isCalm)
-            guest.transform = .init(scaleX: 0.95, y: 0.95)
+            guest.transform = .init(scaleX: 0.9, y: 0.9)
         }
         guard storedFor != stored else { return }
         storedFor = stored
-        let pieces = family.subviews[2...3]
         for (piece, place) in zip(pieces, stored == 2 ? [-12, 12] : [0, 0] as [CGFloat]) { piece.center.x = place }
         pieces.last?.isHidden = stored < 2
     }
