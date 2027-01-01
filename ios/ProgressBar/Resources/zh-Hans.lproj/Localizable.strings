@@ -309,6 +309,7 @@
 "w_colour_5" = "橙色";
 "w_colour_6" = "粉色";
 "w_colour_7" = "黄色";
+"w_copied" = "已复制！";
 "w_copy" = "复制";
 "w_count_times" = "计算次数";
 "w_delete" = "删除";

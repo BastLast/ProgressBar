@@ -32,8 +32,9 @@ final class Workshop: Screen {
     }
 
     private func refresh() {
+        let isFirst = scroll.subviews.isEmpty
         scroll.subviews.forEach { $0.removeFromSuperview() }
-        let grid = TileGrid(self), wins = shelf.items.filter { $0.isWon && !$0.isChain }.count
+        let grid = TileGrid(self, pops: isFirst && Workshop.justWon == nil), wins = shelf.items.filter { $0.isWon && !$0.isChain }.count
         if Workshop.isOpen(game) {
             let new = LevelTile(sign: "plus", text("w_new"), self, grid.size).named("new_level")
             new.onPress = { [game] in game.show(TemplatesPage(game)) }
@@ -76,6 +77,7 @@ final class Workshop: Screen {
         func go() {
             guard let code = Post.read(field.text ?? "") else { field.shakeSideways(); Sounds.shared.play(.fail); return }
             receive(code) { [unowned self] item in
+                Workshop.justWon = item.id
                 self.refresh()
                 item.isReceived ? self.play(item) : self.ask(text("w_is_yours"), [self.key("OK", "ok") { [unowned self] in self.dismissQuestion() }])
             }
@@ -154,7 +156,7 @@ final class Workshop: Screen {
     private static func start(_ item: Shelf.Item, _ game: Game, _ shelf: Shelf, from colour: UIColor? = nil, _ back: @escaping () -> Void) {
         guard let recipe = item.next else { return }
         let own = Look.colour.paint(recipe.colour).fill
-        game.show(MadeLevel(game, recipe, from: colour) { isWon in
+        game.show(MadeLevel(game, recipe, from: colour, rank: item.isChain ? (item.reached + 1, item.recipes.count) : nil) { isWon in
             guard isWon else { back(); return }
             var item = item
             let isOver = item.win()
@@ -192,10 +194,14 @@ final class TemplatesPage: Screen {
 final class TileGrid {
     let size: CGSize
     private(set) var y: CGFloat = 14
+    /// Whether its tiles come out one after the other, as the numbers of the levels do: when the screen opens only.
+    private let pops: Bool
+    private var popped = 0
     private let columns = 4, gap: CGFloat = 12, left: CGFloat, screen: Screen
 
-    init(_ screen: Screen) {
+    init(_ screen: Screen, pops: Bool = true) {
         self.screen = screen
+        self.pops = pops
         let wide = min(170, (screen.W - 2 * max(64, screen.margin) - 36) / 4)
         size = CGSize(width: wide, height: (wide * screen.H / screen.W).rounded())
         left = (screen.W - 4 * wide - 36) / 2
@@ -209,6 +215,7 @@ final class TileGrid {
         y += 40
         for (index, tile) in tiles.enumerated() {
             view.addSubview(tile)
+            if pops { tile.pop(after: Double(min(popped, 16)) * 0.015); popped += 1 }
             tile.at(left + size.width / 2 + CGFloat(index % columns) * (size.width + gap), y + size.height / 2 + CGFloat(index / columns) * (size.height + gap))
         }
         y += CGFloat((tiles.count + columns - 1) / columns) * (size.height + gap) + (tiles.isEmpty ? 0 : 14)

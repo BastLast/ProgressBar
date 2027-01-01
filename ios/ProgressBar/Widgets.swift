@@ -48,6 +48,17 @@ extension UIView {
         layer.add(beat, forKey: "beat")
     }
 
+    /// Comes out of nothing, a little too large at first.
+    func pop(after delay: Double = 0) {
+        let pop = CAKeyframeAnimation(keyPath: "transform.scale")
+        pop.values = [0.01, 1.12, 1]
+        pop.keyTimes = [0, 0.65, 1]
+        pop.duration = 0.24
+        pop.beginTime = CACurrentMediaTime() + delay
+        pop.fillMode = .backwards
+        layer.add(pop, forKey: "pop")
+    }
+
     /// As sharp as the screen allows, although the whole game is drawn on a small canvas then enlarged.
     func sharpenAll() {
         if self is Text || self is Shape || self is Cat || self is Zip || self is Smear {

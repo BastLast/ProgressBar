@@ -115,6 +115,8 @@ final class MadeLevel: Screen {
     let machine: Machine
     private let onEnd: (Bool) -> Void
     private let colourWon: UIColor?
+    /// Which one of a chain.
+    private let rank: (now: Int, of: Int)?
     private var views: [ThingView] = []
     private var isOver = false, wonFor = 0.0, waited = 0.0
     private var ear = KnockEar()
@@ -128,8 +130,9 @@ final class MadeLevel: Screen {
     private var fingers: [UITouch: (thing: Int?, from: CGPoint, grip: CGPoint)] = [:]
 
     /// `onEnd` is told whether it was won.
-    init(_ game: Game, _ recipe: Recipe, from colour: UIColor? = nil, onEnd: @escaping (Bool) -> Void) {
+    init(_ game: Game, _ recipe: Recipe, from colour: UIColor? = nil, rank: (now: Int, of: Int)? = nil, onEnd: @escaping (Bool) -> Void) {
         colourWon = colour
+        self.rank = rank
         self.recipe = recipe
         self.onEnd = onEnd
         machine = Machine(recipe, canvas: Screen.canvas(for: game.size))
@@ -186,6 +189,22 @@ final class MadeLevel: Screen {
             }
             add(sign, W - 34, 34).layer.zPosition = 70
         }
+        // A level may be spoilt for good, by who made it or by who plays it
+        let again = add(AgainSign(paint), 76, 32)
+        again.layer.zPosition = 70
+        again.onPress = { [unowned self] in self.restart() }
+        if let rank {
+            let words = Text("\(rank.now)/\(rank.of)", .monospacedDigitSystemFont(ofSize: 13, weight: .heavy), paint.ink).fit()
+            words.alpha = 0.6
+            words.isUserInteractionEnabled = false
+            add(words, W / 2, 14).layer.zPosition = 60
+        }
+        // Comes in as the levels of the game do
+        for view in views where !view.isHidden {
+            let shown = view.alpha
+            view.alpha = 0
+            UIView.animate(withDuration: 0.32, delay: 0, options: .allowUserInteraction) { view.alpha = shown }
+        }
         // What the speaker plays, the phone would feel as a knock; and nobody wants a win at full volume
         let isQuiet = recipe.uses([.knock]), isLoud = recipe.uses([.volumeUp, .loudest])
         Sounds.shared.level = { [weak self] in isQuiet && self?.isOver != true ? 0 : isLoud ? ($0 == .win ? 0.25 : 0) : 1 }
@@ -212,6 +231,15 @@ final class MadeLevel: Screen {
         game.sensors.watchBattery(false)
         game.sensors.watchProximity(false)
         UIApplication.shared.isIdleTimerDisabled = false
+    }
+
+    /// The same level from its beginning, without leaving it.
+    private func restart() {
+        guard !isOver, question == nil else { return }
+        fingers = [:]
+        machine.startAgain()
+        for view in views where !view.isHidden { view.beat(1.06, 0.2) }
+        buzz(.light)
     }
 
     override func woke(after nap: TimeInterval) {

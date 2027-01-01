@@ -119,10 +119,16 @@ extension Screen {
     }
 
     private func show(_ code: String) {
-        let code = Post.write(code)
+        let code = Post.write(code), copy = key(text("w_copy"), "copy") {}
+        copy.onPress = { [unowned copy] in
+            UIPasteboard.general.string = code
+            copy.title = text("w_copied")
+            copy.beat(1.1, 0.2)
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
+        }
         ask("\(text("w_code_is"))\n\(code)", [
             key(text("back"), "close") { [unowned self] in self.dismissQuestion() },
-            key(text("w_copy"), "copy") { [unowned self] in UIPasteboard.general.string = code; self.dismissQuestion() },
+            copy,
             key(text("w_send"), "send") { [unowned self] in
                 self.dismissQuestion()
                 let sheet = UIActivityViewController(activityItems: [String(format: text("w_send_words"), code)], applicationActivities: nil)

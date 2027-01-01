@@ -37,9 +37,10 @@ final class ChainPage: Screen {
     }
 
     private func refresh() {
+        let isFirst = scroll.subviews.isEmpty
         scroll.subviews.forEach { $0.removeFromSuperview() }
         start.isEnabled = item.recipes.count > 1
-        let grid = TileGrid(self), count = item.recipes.count
+        let grid = TileGrid(self, pops: isFirst), count = item.recipes.count
         grid.section(text("w_in_order"), item.recipes.enumerated().map { index, recipe in
             let tile = LevelTile(recipe, self, grid.size, rank: index + 1).named("link\(index + 1)")
             tile.showsMenuAsPrimaryAction = true
@@ -57,7 +58,11 @@ final class ChainPage: Screen {
             grid.section(text("w_add"), won.enumerated().map { index, level in
                 // Without the tick of what is won: it would look chosen already
                 let tile = LevelTile(level.recipes[0], self, grid.size).named("choice\(index + 1)")
-                tile.onPress = { [unowned self] in self.change { $0.append(level.recipes[0]) } }
+                tile.onPress = { [unowned self] in
+                    self.change { $0.append(level.recipes[0]) }
+                    // Seen arriving at the end of the row
+                    self.scroll.subviews.first { $0.accessibilityIdentifier == "link\(self.item.recipes.count)" }?.pop()
+                }
                 return tile
             }, on: scroll)
             if won.count < all.count { grid.note(text("w_only_won"), on: scroll) }

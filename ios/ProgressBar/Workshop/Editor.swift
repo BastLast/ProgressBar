@@ -111,6 +111,7 @@ final class Editor: Screen {
             Choose.item(text("w_\(kind.rawValue)"), sign: Editor.sign(kind)) { [unowned self] in
                 self.draft.change { self.draft.selected = $0.add(kind) }
                 self.refresh()
+                self.stage.arrive()
             }
         })
         let count = draft.recipe.rules.count
@@ -280,6 +281,7 @@ final class Editor: Screen {
                 self.draft.selected = new
             }
             self.refresh()
+            self.stage.arrive()
         }.named("twin")
         twin.accessibilityLabel = text("w_twin")
         twin.isEnabled = draft.recipe.things.count < Recipe.mostThings
@@ -352,7 +354,7 @@ final class EditorStage: UIView {
         middle.sized(2, canvas.height).at(canvas.width / 2, canvas.height / 2)
         for view in [frameSign, corner, middle] { view.isUserInteractionEnabled = false }
         // What the game itself puts in the corners
-        for (sign, x) in [("chevron.left", 28), ("questionmark", canvas.width - 34)] as [(String, CGFloat)] {
+        for (sign, x) in [("chevron.left", 28), ("arrow.counterclockwise", 76), ("questionmark", canvas.width - 34)] as [(String, CGFloat)] {
             let view = symbol(sign, 22, paint.track)
             addSubview(view)
             view.at(x, 33)
@@ -420,6 +422,12 @@ final class EditorStage: UIView {
     /// How far from its place what goes about is seen just now.
     private func drift(_ view: UIView?) -> CGPoint { view.map { ($0.layer.presentation()?.position ?? $0.layer.position) - $0.layer.position } ?? .zero }
 
+    /// What was just added comes out of nothing.
+    func arrive() {
+        views.first { $0.thing.id == draft.selected }?.pop()
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+    }
+
     private func thing(at p: CGPoint) -> Int? {
         func has(_ view: ThingView) -> Bool {
             let p = p - drift(view)
@@ -459,6 +467,8 @@ final class EditorStage: UIView {
             // The middle holds it a little
             let isMiddle = abs(thing.x - 500) < 12
             if isMiddle { thing.x = 500 }
+            // Felt, when it falls into place
+            if isMiddle && live?.x != 500 { UISelectionFeedbackGenerator().selectionChanged() }
             if isMiddle { if middle.superview == nil { insertSubview(middle, at: 0) } } else { middle.removeFromSuperview() }
         case .sizing(let grip):
             let from = p - grip - centre(thing), turn = -CGFloat(thing.turn) * .pi / 180

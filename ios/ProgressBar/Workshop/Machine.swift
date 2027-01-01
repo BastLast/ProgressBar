@@ -308,6 +308,15 @@ final class Machine {
         }
     }
 
+    /// Asked for by the player, and not by a rule.
+    func startAgain() {
+        world.held = []
+        world.over = []
+        world.finger = nil
+        events = []
+        startOver()
+    }
+
     /// Everything as it was, time included.
     private func startOver() {
         layOut()

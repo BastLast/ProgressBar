@@ -309,6 +309,7 @@
 "w_colour_5" = "Orange";
 "w_colour_6" = "Rosa";
 "w_colour_7" = "Gelb";
+"w_copied" = "Kopiert!";
 "w_copy" = "Kopieren";
 "w_count_times" = "Die Male zählen";
 "w_delete" = "Löschen";

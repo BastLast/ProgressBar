@@ -309,6 +309,7 @@
 "w_colour_5" = "주황";
 "w_colour_6" = "분홍";
 "w_colour_7" = "노랑";
+"w_copied" = "복사했어요!";
 "w_copy" = "복사";
 "w_count_times" = "횟수 세기";
 "w_delete" = "삭제";

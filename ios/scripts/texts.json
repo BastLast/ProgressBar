@@ -6927,5 +6927,21 @@
     "ru": "Корона",
     "tr": "Taç",
     "zh-Hans": "皇冠"
+  },
+  "w_copied": {
+    "en": "Copied!",
+    "fr": "Copié !",
+    "de": "Kopiert!",
+    "es": "¡Copiado!",
+    "it": "Copiato!",
+    "nl": "Gekopieerd!",
+    "pl": "Skopiowano!",
+    "pt": "Copiado!",
+    "id": "Disalin!",
+    "ja": "コピーしました！",
+    "ko": "복사했어요!",
+    "ru": "Скопировано!",
+    "tr": "Kopyalandı!",
+    "zh-Hans": "已复制！"
   }
 }

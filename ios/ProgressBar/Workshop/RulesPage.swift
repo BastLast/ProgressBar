@@ -151,7 +151,14 @@ final class RulesPage: Screen {
         let twin = Chip("", paint, sign: "plus.square.on.square") { [unowned self] in self.change { $0.rules.insert(rule, at: index + 1) }; self.show(rule: index + 1) }
         twin.accessibilityLabel = text("w_twin")
         twin.isEnabled = draft.recipe.rules.count < Recipe.mostRules
-        let bin = Chip("", paint, sign: "trash") { [unowned self] in self.change { $0.rules.remove(at: index) } }.named("remove_rule")
+        let bin = Chip("", paint, sign: "trash") { [unowned self] in
+            // Shrinks away, before those below come up
+            self.scroll.isUserInteractionEnabled = false
+            UIView.animate(withDuration: 0.16, animations: { card.alpha = 0; card.transform = CGAffineTransform(scaleX: 0.94, y: 0.94) }, completion: { [weak self] _ in
+                self?.scroll.isUserInteractionEnabled = true
+                self?.change { $0.rules.remove(at: index) }
+            })
+        }.named("remove_rule")
         bin.accessibilityLabel = text("w_delete")
         lines[lines.count - 1] += last
         // Otherwise

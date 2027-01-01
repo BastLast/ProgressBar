@@ -200,6 +200,31 @@ final class BackSign: UIControl {
     @objc private func pressed() { onPress?() }
 }
 
+/// Starts a made level over.
+final class AgainSign: UIControl {
+    var onPress: (() -> Void)?
+
+    init(_ paint: Paint) {
+        super.init(frame: .zero)
+        sized(44, 56)
+        let sign = symbol("arrow.counterclockwise", 17, paint.ink)
+        addSubview(sign)
+        sign.at(22, 28)
+        alpha = 0.6
+        isAccessibilityElement = true
+        accessibilityTraits = .button
+        accessibilityLabel = text("run_restart")
+        named("again")
+        addTarget(self, action: #selector(pressed), for: .touchUpInside)
+        addTarget(Sounds.shared, action: #selector(Sounds.touched), for: .touchDown)
+    }
+
+    required init?(coder: NSCoder) { nil }
+
+    @objc private func pressed() { onPress?() }
+    override func accessibilityActivate() -> Bool { onPress?(); return true }
+}
+
 private final class Tile: UIControl {
     var onPress: (() -> Void)?
     private let label: Text
