@@ -37,23 +37,23 @@
     <string name="scene58">Une horloge à aiguilles</string>
     <string name="scene59">Trois billes qui fuient le doigt, et un enclos ouvert à droite</string>
     <string name="scene60">Un ballon de basket au sol, sous la barre, et un filet sous le zéro, peint sur un panneau ; le public est accoudé à la barre</string>
-    <string name="scene61">Un téléphone qui sonne</string>
+    <string name="scene61">Un téléphone sonne sur la barre ; le perroquet d\'à côté se bouche les oreilles, et un vase tremble</string>
     <string name="scene62">Un étang sous la barre : le nombre et un bouton s\'y reflètent</string>
     <string name="scene63">Tout le niveau est imprimé sur une feuille, dont un coin rebique</string>
     <string name="scene64">Une télévision : une graine dans un pot, un bouton pause, et un compteur qui va jusqu\'à 1:40 ; une coccinelle attend</string>
     <string name="scene65">Un ordinateur sur un bureau : une flèche et une fenêtre avec un bouton à l\'écran, et une souris qui bouge comme le doigt</string>
-    <string name="scene66">Un dé déplié en six faces, et un téléphone à points de dé qui tourne comme le vôtre</string>
+    <string name="scene66">La barre, ce sont les six faces d\'un dé ; au-dessus, un téléphone à points de dé tourne comme le vôtre, et un acrobate court pour rester dessus</string>
     <string name="scene67">Un pansement collé sur la barre, dont un coin se décolle</string>
     <string name="scene68">Une feuille de dix-neuf bulles à éclater, et un nombre dont les boucles brillent comme elles</string>
     <string name="scene69">Le noir, et le contour d\'une lampe de poche</string>
     <string name="scene70">Quatre lignes de briques avec une colonne vide, et une longue pièce couchée au-dessus</string>
     <string name="scene71">Un nombre à deux chiffres, et une barre remplie d\'autant</string>
-    <string name="scene72">Une bille au début de la barre, et un œil qui la regarde</string>
+    <string name="scene72">Un voleur derrière une plante au début de la barre, un diamant au bout ; entre les deux, un monstre dont l\'œil unique s\'ouvre et se ferme</string>
     <string name="scene74">Une pièce qui bouge avec le téléphone ; un ours en peluche, sur une étagère, regarde une ficelle dont on ne voit pas le bout</string>
     <string name="scene75">On dirait la fin du jeu, mais une des petites barres n\'est pas pleine</string>
     <string name="scene76">Un gros cadenas à quatre chiffres</string>
     <string name="scene77">Rien sous la barre, qui bat une fois comme un cœur</string>
-    <string name="scene78">Une fermeture éclair à la place de la barre, ouverte, son curseur au bout gauche</string>
+    <string name="scene78">Une valise bien trop pleine, sa fermeture éclair ouverte : la barre. Une chaussette et une cravate dépassent en chemin</string>
     <string name="scene79">Une barre qui vibre comme une corde</string>
     <string name="scene80">Six morceaux de barre qui flottent à des profondeurs différentes</string>
     <string name="scene81">Une clé USB devant sa prise</string>
@@ -75,7 +75,7 @@
     <string name="scene95">Un tube de dentifrice plein, couché, avec son bouchon</string>
     <string name="scene96">Une barre de cinq parts, un verre de cinq et un verre de trois</string>
     <string name="scene97">Un chat qui dort sur la barre</string>
-    <string name="scene98">Un bouton déjà enfoncé, coincé dans son logement</string>
+    <string name="scene98">Un robot tient la barre au-dessus de sa tête ; un bouton déjà enfoncé est coincé dans sa bouche, et le fait tousser</string>
     <string name="scene99">99 pour cent, et une roue qui tourne sans fin</string>
     <string name="scene100">Une barre en dix morceaux et, dessous, un petit dessin repris d\'un ancien niveau</string>
     <!-- The shortcut on the icon of the game, on the home screen -->

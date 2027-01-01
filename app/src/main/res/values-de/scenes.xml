@@ -37,23 +37,23 @@
     <string name="scene58">Eine Uhr mit Zeigern</string>
     <string name="scene59">Drei Murmeln, die vor dem Finger fliehen, und ein Gehege, das rechts offen ist</string>
     <string name="scene60">Ein Basketball auf dem Boden unter dem Balken und ein Netz unter der Null, die auf einem Korbbrett steht; das Publikum lehnt am Balken</string>
-    <string name="scene61">Ein klingelndes Telefon</string>
+    <string name="scene61">Auf dem Balken klingelt ein Telefon; der Papagei daneben hält sich die Ohren zu, und eine Vase wackelt</string>
     <string name="scene62">Ein Teich unter dem Balken: Die Zahl und ein Knopf spiegeln sich darin</string>
     <string name="scene63">Das ganze Level ist auf ein Blatt gedruckt, eine Ecke steht ab</string>
     <string name="scene64">Ein Fernseher: ein Samen in einem Topf, eine Pausentaste und eine Zeit, die bis 1:40 läuft; ein Marienkäfer wartet</string>
     <string name="scene65">Ein Computer auf einem Tisch: ein Pfeil und ein Fenster mit einem Knopf auf dem Bildschirm, und eine Maus, die sich wie der Finger bewegt</string>
-    <string name="scene66">Ein in sechs Flächen aufgeklappter Würfel und ein Handy mit Würfelaugen, das sich wie deins dreht</string>
+    <string name="scene66">Der Balken besteht aus den sechs Seiten eines Würfels; darüber dreht sich ein Handy mit Würfelaugen wie deins, und ein Akrobat rennt, um oben zu bleiben</string>
     <string name="scene67">Ein Pflaster klebt auf dem Balken, eine Ecke löst sich</string>
     <string name="scene68">Eine Folie mit neunzehn Blasen zum Zerdrücken und eine Zahl, deren Schlaufen wie sie glänzen</string>
     <string name="scene69">Dunkelheit und der Umriss einer Taschenlampe</string>
     <string name="scene70">Vier Reihen Steine mit einer leeren Spalte und darüber ein langes, liegendes Teil</string>
     <string name="scene71">Eine zweistellige Zahl und ein Balken, der genau so voll ist</string>
-    <string name="scene72">Eine Murmel am Anfang des Balkens und ein Auge, das sie beobachtet</string>
+    <string name="scene72">Ein Dieb hinter einer Pflanze am Anfang des Balkens, ein Edelstein am Ende; dazwischen ein Monster, dessen einziges Auge auf- und zugeht</string>
     <string name="scene74">Ein Zimmer, das sich mit dem Handy bewegt; ein Teddybär auf einem Regal schaut auf eine Schnur, deren Ende man nicht sieht</string>
     <string name="scene75">Es sieht aus wie das Ende des Spiels, aber einer der kleinen Balken ist nicht voll</string>
     <string name="scene76">Ein großes Vorhängeschloss mit vier Ziffern</string>
     <string name="scene77">Nichts unter dem Balken, der einmal schlägt wie ein Herz</string>
-    <string name="scene78">Ein offener Reißverschluss anstelle des Balkens, der Schieber am linken Ende</string>
+    <string name="scene78">Ein viel zu voller Koffer mit offenem Reißverschluss: dem Balken. Unterwegs hängen eine Socke und eine Krawatte heraus</string>
     <string name="scene79">Ein Balken, der wie eine Saite schwingt</string>
     <string name="scene80">Sechs Balkenstücke, die in unterschiedlicher Tiefe schweben</string>
     <string name="scene81">Ein USB-Stecker vor seiner Buchse</string>
@@ -75,7 +75,7 @@
     <string name="scene95">Eine volle Zahnpastatube, liegend, mit Deckel</string>
     <string name="scene96">Ein Balken mit fünf Teilen, ein Glas mit fünf und ein Glas mit drei</string>
     <string name="scene97">Eine Katze schläft auf dem Balken</string>
-    <string name="scene98">Ein schon gedrückter Knopf, der in seiner Fassung klemmt</string>
+    <string name="scene98">Ein Roboter hält den Balken über seinen Kopf; ein schon gedrückter Knopf steckt in seinem Mund fest und lässt ihn husten</string>
     <string name="scene99">99 Prozent und ein Rad, das sich endlos dreht</string>
     <string name="scene100">Ein Balken in zehn Stücken und darunter eine kleine Zeichnung aus einem früheren Level</string>
     <!-- The shortcut on the icon of the game, on the home screen -->
