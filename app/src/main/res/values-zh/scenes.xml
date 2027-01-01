@@ -38,8 +38,8 @@
     <string name="scene59">三颗躲避手指的弹珠，和一个右边开口的围栏</string>
     <string name="scene60">进度条下面的地板上有一个篮球，写在篮板上的零下面挂着球网；观众靠在进度条上</string>
     <string name="scene61">一部正在响的电话</string>
-    <string name="scene62">进度条下面是池塘，倒映着数字和一个按钮</string>
-    <string name="scene63">整个关卡印在一张纸上，一个角翘了起来</string>
+    <string name="scene62">进度条下面是一片池塘，旁边有一座鬼屋。一切都倒映在水里，连水面上根本看不见的幽灵也在其中</string>
+    <string name="scene63">一张用图钉钉在砖墙上的海报，整个关卡都印在上面，还有一位先生指着按钮。有一角掉了图钉，卷了起来</string>
     <string name="scene64">一段正在播放的视频：一个暂停按钮，和一直走到 1:40 的时间</string>
     <string name="scene65">电脑鼠标的箭头和一个按钮</string>
     <string name="scene66">一个展开成六个面的骰子，和一部带骰子点数、跟着你的手机转动的手机</string>
@@ -54,7 +54,7 @@
     <string name="scene76">一把四位数字的大挂锁</string>
     <string name="scene77">进度条下面什么都没有，它像心脏一样跳了一下</string>
     <string name="scene78">一条拉开的拉链代替了进度条，拉头在左端</string>
-    <string name="scene79">一根像琴弦一样颤动的进度条</string>
+    <string name="scene79">进度条像绳索一样拉在马戏团的两根柱子之间，一位杂技演员正在上面保持平衡，脚下微微弹动</string>
     <string name="scene80">六段进度条，漂浮在不同的深度</string>
     <string name="scene81">插口前的 U 盘</string>
     <string name="scene82">一条两旁种着树、通向地平线的路，尽头有一根极小的进度条，近处是宽宽的虚线</string>

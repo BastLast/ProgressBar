@@ -145,8 +145,8 @@
 "hint_60_2" = "Das Netz hängt weiter oben, in der Zahl.";
 "hint_61_1" = "Es ist für dich.";
 "hint_61_2" = "Geh ran wie früher, ohne Lautsprecher.";
-"hint_62_1" = "Der Knopf ist im Wasser. Wirklich?";
-"hint_62_2" = "Das ist nur sein Spiegelbild. Wo wäre wohl der echte?";
+"hint_62_1" = "Es ist im Wasser. Wirklich?";
+"hint_62_2" = "Das ist nur sein Spiegelbild. Wo wäre das echte?";
 "hint_63_1" = "Schau in die Ecken.";
 "hint_63_2" = "Eine davon löst sich schon.";
 "hint_64_1" = "Das dauert. Was machst du sonst immer?";
@@ -296,8 +296,8 @@
 "scene6" = "Ein halb dunkler Mond und eine Eule, die in einer Baumhöhle schläft; der Balken ist ein Ast des Baums";
 "scene60" = "Ein Basketball auf dem Boden unter dem Balken und ein Netz unter der Null, die auf einem Korbbrett steht; das Publikum lehnt am Balken";
 "scene61" = "Ein klingelndes Telefon";
-"scene62" = "Ein Teich unter dem Balken: Die Zahl und ein Knopf spiegeln sich darin";
-"scene63" = "Das ganze Level ist auf ein Blatt gedruckt, eine Ecke steht ab";
+"scene62" = "Ein Teich unter dem Balken, neben einem Spukhaus. Alles spiegelt sich darin, auch ein Gespenst, das über dem Wasser nirgends zu sehen ist";
+"scene63" = "Ein Plakat an einer Ziegelwand. Das ganze Level ist darauf gedruckt, samt einem Herrn, der auf den Knopf zeigt. An einer Ecke fehlt die Reißzwecke, und sie rollt sich auf";
 "scene64" = "Ein laufendes Video: eine Pausetaste und eine Zeit, die bis 1:40 geht";
 "scene65" = "Der Pfeil einer Computermaus und ein Knopf";
 "scene66" = "Ein in sechs Flächen aufgeklappter Würfel und ein Handy mit Würfelaugen, das sich wie deins dreht";
@@ -312,7 +312,7 @@
 "scene76" = "Ein großes Vorhängeschloss mit vier Ziffern";
 "scene77" = "Nichts unter dem Balken, der einmal schlägt wie ein Herz";
 "scene78" = "Ein offener Reißverschluss anstelle des Balkens, der Schieber am linken Ende";
-"scene79" = "Ein Balken, der wie eine Saite schwingt";
+"scene79" = "Ein Akrobat balanciert auf dem Balken, der wie ein Seil zwischen zwei Zirkusmasten gespannt ist. Er federt unter seinen Füßen";
 "scene80" = "Sechs Balkenstücke, die in unterschiedlicher Tiefe schweben";
 "scene81" = "Ein USB-Stecker vor seiner Buchse";
 "scene82" = "Eine von Bäumen gesäumte Straße bis zum Horizont, ganz hinten ein winziger Balken und vorne breite Striche";

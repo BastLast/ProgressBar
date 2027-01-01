@@ -145,8 +145,8 @@
 "hint_60_2" = "File daha yukarıda, sayının içinde.";
 "hint_61_1" = "Sana geliyor.";
 "hint_61_2" = "Eskiden olduğu gibi cevap ver, hoparlörsüz.";
-"hint_62_1" = "Düğme suyun içinde. Gerçekten mi?";
-"hint_62_2" = "Bu sadece yansıması. Gerçeği nerede olabilir?";
+"hint_62_1" = "Suyun içinde. Gerçekten mi?";
+"hint_62_2" = "O yalnızca yansıması. Gerçeği nerede olurdu?";
 "hint_63_1" = "Köşelere bak.";
 "hint_63_2" = "Biri yerinden kalkıyor.";
 "hint_64_1" = "Uzun sürüyor. Normalde ne yaparsın?";
@@ -296,8 +296,8 @@
 "scene6" = "Yarısı karanlık bir ay ve ağaç kovuğunda uyuyan bir baykuş; çubuk ağacın bir dalı";
 "scene60" = "Çubuğun altında, yerde bir basketbol topu; panoya yazılmış sıfırın altında bir file; seyirciler çubuğa yaslanmış";
 "scene61" = "Çalan bir telefon";
-"scene62" = "Çubuğun altında bir gölet: sayı ve bir düğme suya yansıyor";
-"scene63" = "Bölümün tamamı, bir köşesi kalkmış bir kâğıda basılı";
+"scene62" = "Çubuğun altında, perili bir evin yanında bir gölet. Her şey suya yansıyor; suyun üstünde hiçbir yerde görünmeyen bir hayalet bile";
+"scene63" = "Tuğla duvara raptiyelenmiş bir afiş. Bütün bölüm, düğmeyi gösteren bir beyefendiyle birlikte üstüne basılmış. Bir köşesinin raptiyesi düşmüş, kıvrılıyor";
 "scene64" = "Oynayan bir video: bir duraklatma düğmesi ve 1:40'a kadar giden bir süre";
 "scene65" = "Bir bilgisayar faresi oku ve bir düğme";
 "scene66" = "Altı yüzüne açılmış bir zar ve seninki gibi dönen, üstünde zar noktaları olan bir telefon";
@@ -312,7 +312,7 @@
 "scene76" = "Dört rakamlı büyük bir asma kilit";
 "scene77" = "Çubuğun altında hiçbir şey yok; çubuk bir kez kalp gibi atıyor";
 "scene78" = "Çubuğun yerinde açık bir fermuar, sürgüsü sol uçta";
-"scene79" = "Tel gibi titreşen bir çubuk";
+"scene79" = "Bir akrobat, sirkin iki direği arasına ip gibi gerilmiş çubuğun üstünde dengede duruyor. Çubuk ayaklarının altında esniyor";
 "scene80" = "Farklı derinliklerde süzülen altı çubuk parçası";
 "scene81" = "Yuvasının önünde bir USB bellek";
 "scene82" = "Ufka uzanan ağaçlı bir yol, en ucunda minicik bir çubuk ve ön planda geniş kesik çizgiler";

@@ -145,8 +145,8 @@
 "hint_60_2" = "Jaringnya lebih ke atas, di dalam angka.";
 "hint_61_1" = "Ini untukmu.";
 "hint_61_2" = "Jawab seperti zaman dulu, tanpa pengeras suara.";
-"hint_62_1" = "Tombolnya di dalam air. Yakin?";
-"hint_62_2" = "Itu hanya pantulannya. Yang asli di mana, ya?";
+"hint_62_1" = "Dia ada di dalam air. Benarkah?";
+"hint_62_2" = "Itu cuma pantulannya. Di mana yang asli?";
 "hint_63_1" = "Lihat di sudut-sudutnya.";
 "hint_63_2" = "Salah satunya mulai terkelupas.";
 "hint_64_1" = "Lama, ya. Biasanya kamu bagaimana?";
@@ -296,8 +296,8 @@
 "scene6" = "Bulan setengah gelap, dan burung hantu tidur di lubang pohon; bilahnya adalah dahan pohon itu";
 "scene60" = "Bola basket di lantai, di bawah bar, dan jaring di bawah angka nol yang tertulis di papan; penonton bersandar pada bar";
 "scene61" = "Telepon yang berdering";
-"scene62" = "Kolam di bawah bar: angka dan sebuah tombol terpantul di dalamnya";
-"scene63" = "Seluruh level tercetak di selembar kertas yang satu sudutnya terangkat";
+"scene62" = "Sebuah kolam di bawah bilah, di dekat rumah berhantu. Semuanya terpantul di sana, termasuk hantu yang tidak terlihat di mana pun di atas air";
+"scene63" = "Sebuah poster dipaku di dinding bata. Seluruh level tercetak di atasnya, bersama seorang pria yang menunjuk tombol. Satu sudutnya kehilangan paku dan menggulung";
 "scene64" = "Video yang sedang diputar: tombol jeda, dan waktu yang berjalan sampai 1:40";
 "scene65" = "Panah tetikus komputer, dan sebuah tombol";
 "scene66" = "Dadu yang dibuka menjadi enam sisi, dan ponsel bertitik dadu yang berputar seperti ponselmu";
@@ -312,7 +312,7 @@
 "scene76" = "Gembok besar dengan empat digit";
 "scene77" = "Tidak ada apa-apa di bawah bar, yang berdetak sekali seperti jantung";
 "scene78" = "Ritsleting terbuka sebagai ganti bilah, dengan kepalanya di ujung kiri";
-"scene79" = "Bar yang bergetar seperti senar";
+"scene79" = "Seorang akrobat menjaga keseimbangan di atas bilah, yang terbentang seperti tali di antara dua tiang sirkus. Bilah itu melentur di bawah kakinya";
 "scene80" = "Enam potongan bar yang melayang di kedalaman berbeda";
 "scene81" = "Diska USB di depan colokannya";
 "scene82" = "Jalan yang diapit pepohonan sampai ke cakrawala, bar mungil di ujungnya, dan garis putus-putus lebar di latar depan";

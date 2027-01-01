@@ -247,8 +247,8 @@
         <item>Eskiden olduğu gibi cevap ver, hoparlörsüz.</item>
     </string-array>
     <string-array name="hints_62">
-        <item>Düğme suyun içinde. Gerçekten mi?</item>
-        <item>Bu sadece yansıması. Gerçeği nerede olabilir?</item>
+        <item>Suyun içinde. Gerçekten mi?</item>
+        <item>O yalnızca yansıması. Gerçeği nerede olurdu?</item>
     </string-array>
     <string-array name="hints_63">
         <item>Köşelere bak.</item>

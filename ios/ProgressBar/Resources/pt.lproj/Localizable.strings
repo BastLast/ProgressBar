@@ -145,8 +145,8 @@
 "hint_60_2" = "A rede está mais acima, no número.";
 "hint_61_1" = "É para você.";
 "hint_61_2" = "Atenda como antigamente, sem viva-voz.";
-"hint_62_1" = "O botão está na água. Será mesmo?";
-"hint_62_2" = "É só o reflexo. Onde estaria o verdadeiro?";
+"hint_62_1" = "Ele está na água. Será mesmo?";
+"hint_62_2" = "Isso é só o reflexo dele. Onde estaria o verdadeiro?";
 "hint_63_1" = "Olhe nos cantos.";
 "hint_63_2" = "Um deles está descolando.";
 "hint_64_1" = "É longo. O que você costuma fazer?";
@@ -296,8 +296,8 @@
 "scene6" = "Uma lua meio escura e uma coruja dormindo no oco de uma árvore; a barra é um dos galhos";
 "scene60" = "Uma bola de basquete no chão, embaixo da barra, e uma rede embaixo do zero, pintado em uma tabela; a torcida se apoia na barra";
 "scene61" = "Um telefone tocando";
-"scene62" = "Um lago sob a barra: o número e um botão se refletem nele";
-"scene63" = "O nível inteiro está impresso em uma folha, com um canto levantado";
+"scene62" = "Um lago embaixo da barra, ao lado de uma casa mal-assombrada. Tudo se reflete nele, até um fantasma que não se vê em lugar nenhum acima da água";
+"scene63" = "Um cartaz preso com tachinhas em uma parede de tijolos. O nível inteiro está impresso nele, com um senhor apontando para o botão. Um dos cantos perdeu a tachinha e está enrolando";
 "scene64" = "Um vídeo em reprodução: um botão de pausa, e um tempo que vai até 1:40";
 "scene65" = "Uma seta de mouse de computador, e um botão";
 "scene66" = "Um dado desdobrado em seis faces, e um celular com pontos de dado que gira como o seu";
@@ -312,7 +312,7 @@
 "scene76" = "Um cadeado grande de quatro algarismos";
 "scene77" = "Nada embaixo da barra, que bate uma vez como um coração";
 "scene78" = "Um zíper aberto no lugar da barra, com o cursor na ponta esquerda";
-"scene79" = "Uma barra que vibra como uma corda";
+"scene79" = "Um acrobata se equilibra na barra, esticada como uma corda entre os dois mastros de um circo. Ela cede sob os pés dele";
 "scene80" = "Seis pedaços de barra flutuando em profundidades diferentes";
 "scene81" = "Um pen drive diante da entrada";
 "scene82" = "Uma estrada ladeada de árvores até o horizonte, uma barra minúscula lá no fim, e faixas largas em primeiro plano";

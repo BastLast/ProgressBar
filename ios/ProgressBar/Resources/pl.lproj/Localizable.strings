@@ -145,8 +145,8 @@
 "hint_60_2" = "Siatka jest wyżej, w liczbie.";
 "hint_61_1" = "To do ciebie.";
 "hint_61_2" = "Odbierz jak dawniej, bez głośnika.";
-"hint_62_1" = "Przycisk jest w wodzie. Na pewno?";
-"hint_62_2" = "To tylko jego odbicie. Gdzie byłby prawdziwy?";
+"hint_62_1" = "Jest w wodzie. Na pewno?";
+"hint_62_2" = "To tylko jego odbicie. Gdzie byłby ten prawdziwy?";
 "hint_63_1" = "Zajrzyj w rogi.";
 "hint_63_2" = "Jeden z nich się odkleja.";
 "hint_64_1" = "To długo trwa. Co zwykle wtedy robisz?";
@@ -296,8 +296,8 @@
 "scene6" = "Księżyc w połowie ciemny i sowa śpiąca w dziupli drzewa; pasek jest jego gałęzią";
 "scene60" = "Piłka do koszykówki na podłodze pod paskiem i siatka pod zerem namalowanym na tablicy; publiczność opiera się o pasek";
 "scene61" = "Dzwoniący telefon";
-"scene62" = "Staw pod paskiem: odbijają się w nim liczba i przycisk";
-"scene63" = "Cały poziom jest wydrukowany na kartce, której róg odstaje";
+"scene62" = "Staw pod paskiem, obok nawiedzonego domu. Wszystko się w nim odbija, nawet duch, którego nad wodą nigdzie nie widać";
+"scene63" = "Plakat przypięty do ceglanej ściany. Wydrukowano na nim cały poziom i pana, który pokazuje palcem przycisk. Jeden róg stracił pinezkę i się zawija";
 "scene64" = "Odtwarzany film: przycisk pauzy i czas, który dochodzi do 1:40";
 "scene65" = "Strzałka myszy komputerowej i przycisk";
 "scene66" = "Kostka do gry rozłożona na sześć ścianek i telefon z oczkami kostki, który obraca się jak twój";
@@ -312,7 +312,7 @@
 "scene76" = "Duża kłódka z czterema cyframi";
 "scene77" = "Nic pod paskiem, który uderza raz jak serce";
 "scene78" = "Otwarty zamek błyskawiczny zamiast paska, z suwakiem na lewym końcu";
-"scene79" = "Pasek, który drga jak struna";
+"scene79" = "Akrobata balansuje na pasku rozpiętym jak lina między dwoma masztami cyrku. Pasek ugina się pod jego stopami";
 "scene80" = "Sześć kawałków paska unoszących się na różnych głębokościach";
 "scene81" = "Wtyczka USB przed gniazdem";
 "scene82" = "Droga wysadzana drzewami po horyzont, maleńki pasek na samym jej końcu i szerokie kreski na pierwszym planie";

@@ -145,8 +145,8 @@
 "hint_60_2" = "Het net hangt hoger, in het getal.";
 "hint_61_1" = "Het is voor jou.";
 "hint_61_2" = "Neem op zoals vroeger, zonder luidspreker.";
-"hint_62_1" = "De knop ligt in het water. Echt?";
-"hint_62_2" = "Dat is alleen zijn spiegelbeeld. Waar zou de echte zijn?";
+"hint_62_1" = "Het zit in het water. Echt waar?";
+"hint_62_2" = "Dat is alleen zijn spiegelbeeld. Waar zou het echte zijn?";
 "hint_63_1" = "Kijk in de hoeken.";
 "hint_63_2" = "Eentje laat al los.";
 "hint_64_1" = "Het duurt lang. Wat doe je normaal?";
@@ -296,8 +296,8 @@
 "scene6" = "Een half donkere maan, en een uil die slaapt in de holte van een boom; de balk is een tak ervan";
 "scene60" = "Een basketbal op de grond onder de balk, en een net onder de nul, die op een bord staat; het publiek leunt op de balk";
 "scene61" = "Een telefoon die overgaat";
-"scene62" = "Een vijver onder de balk: het getal en een knop spiegelen erin";
-"scene63" = "Het hele level is op een vel gedrukt, waarvan een hoek omkrult";
+"scene62" = "Een vijver onder de balk, naast een spookhuis. Alles weerspiegelt erin, ook een spook dat boven het water nergens te zien is";
+"scene63" = "Een poster op een bakstenen muur. Het hele level staat erop gedrukt, met een heer die naar de knop wijst. Eén hoek is zijn punaise kwijt en krult op";
 "scene64" = "Een video die speelt: een pauzeknop, en een tijd die tot 1:40 loopt";
 "scene65" = "De pijl van een computermuis, en een knop";
 "scene66" = "Een dobbelsteen uitgevouwen in zes vlakken, en een telefoon met dobbelsteenogen die meedraait met de jouwe";
@@ -312,7 +312,7 @@
 "scene76" = "Een groot hangslot met vier cijfers";
 "scene77" = "Niets onder de balk, die één keer klopt als een hart";
 "scene78" = "Een open rits in plaats van de balk, met de schuiver aan het linkeruiteinde";
-"scene79" = "Een balk die trilt als een snaar";
+"scene79" = "Een acrobaat balanceert op de balk, die als een koord tussen de twee palen van een circus is gespannen. Hij veert onder zijn voeten";
 "scene80" = "Zes stukken balk die op verschillende dieptes zweven";
 "scene81" = "Een USB-stick voor zijn poort";
 "scene82" = "Een weg met bomen erlangs tot aan de horizon, een piepkleine balk helemaal achteraan, en brede strepen op de voorgrond";

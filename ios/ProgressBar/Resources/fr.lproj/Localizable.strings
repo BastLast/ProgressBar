@@ -145,7 +145,7 @@
 "hint_60_2" = "Le filet est plus haut, dans le nombre.";
 "hint_61_1" = "C'est pour vous.";
 "hint_61_2" = "Répondez comme autrefois, sans haut-parleur.";
-"hint_62_1" = "Le bouton est dans l'eau. Vraiment ?";
+"hint_62_1" = "Il est dans l'eau. Vraiment ?";
 "hint_62_2" = "Ce n'est que son reflet. Où serait le vrai ?";
 "hint_63_1" = "Regardez dans les coins.";
 "hint_63_2" = "L'un d'eux se décolle.";
@@ -296,8 +296,8 @@
 "scene6" = "Une lune à moitié sombre, et un hibou endormi dans le creux d'un arbre ; la barre en est une branche";
 "scene60" = "Un ballon de basket au sol, sous la barre, et un filet sous le zéro, peint sur un panneau ; le public est accoudé à la barre";
 "scene61" = "Un téléphone qui sonne";
-"scene62" = "Un étang sous la barre : le nombre et un bouton s'y reflètent";
-"scene63" = "Tout le niveau est imprimé sur une feuille, dont un coin rebique";
+"scene62" = "Un étang sous la barre, près d'une maison hantée. Tout s'y reflète, même un fantôme que l'on ne voit nulle part au-dessus de l'eau";
+"scene63" = "Une affiche punaisée sur un mur de briques. Tout le niveau y est imprimé, avec un monsieur qui montre le bouton du doigt. Un coin a perdu sa punaise et se recourbe";
 "scene64" = "Une vidéo en lecture : un bouton pause, et un compteur qui va jusqu'à 1:40";
 "scene65" = "Une flèche de souris d'ordinateur, et un bouton";
 "scene66" = "Un dé déplié en six faces, et un téléphone à points de dé qui tourne comme le vôtre";
@@ -312,7 +312,7 @@
 "scene76" = "Un gros cadenas à quatre chiffres";
 "scene77" = "Rien sous la barre, qui bat une fois comme un cœur";
 "scene78" = "Une fermeture éclair à la place de la barre, ouverte, son curseur au bout gauche";
-"scene79" = "Une barre qui vibre comme une corde";
+"scene79" = "Un acrobate tient en équilibre sur la barre, tendue comme une corde entre les deux mâts d'un cirque. Elle plie sous ses pieds";
 "scene80" = "Six morceaux de barre qui flottent à des profondeurs différentes";
 "scene81" = "Une clé USB devant sa prise";
 "scene82" = "Une route bordée d'arbres jusqu'à l'horizon, une barre minuscule tout au bout, et de larges pointillés au premier plan";

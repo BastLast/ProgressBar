@@ -145,8 +145,8 @@
 "hint_60_2" = "La rete è più in alto, nel numero.";
 "hint_61_1" = "È per te.";
 "hint_61_2" = "Rispondi come una volta, senza vivavoce.";
-"hint_62_1" = "Il pulsante è nell’acqua. Davvero?";
-"hint_62_2" = "È solo il suo riflesso. Dove sarebbe quello vero?";
+"hint_62_1" = "È nell'acqua. Ma davvero?";
+"hint_62_2" = "Quello è solo il suo riflesso. Dove sarebbe quello vero?";
 "hint_63_1" = "Guarda negli angoli.";
 "hint_63_2" = "Uno di loro si sta staccando.";
 "hint_64_1" = "È lungo. Di solito come fai?";
@@ -296,8 +296,8 @@
 "scene6" = "Una luna mezza scura e un gufo che dorme nel cavo di un albero; la barra è uno dei suoi rami";
 "scene60" = "Un pallone da basket a terra, sotto la barra, e una rete sotto lo zero, dipinto su un tabellone; il pubblico è appoggiato alla barra";
 "scene61" = "Un telefono che squilla";
-"scene62" = "Uno stagno sotto la barra: vi si riflettono il numero e un pulsante";
-"scene63" = "Tutto il livello è stampato su un foglio, con un angolo sollevato";
+"scene62" = "Uno stagno sotto la barra, accanto a una casa infestata. Vi si riflette tutto, anche un fantasma che sopra l'acqua non si vede da nessuna parte";
+"scene63" = "Un manifesto appuntato su un muro di mattoni. Vi è stampato tutto il livello, con un signore che indica il pulsante. Un angolo ha perso la puntina e si arriccia";
 "scene64" = "Un video in riproduzione: un pulsante di pausa, e un tempo che arriva a 1:40";
 "scene65" = "La freccia di un mouse da computer, e un pulsante";
 "scene66" = "Un dado aperto in sei facce, e un telefono con i punti di un dado che gira come il tuo";
@@ -312,7 +312,7 @@
 "scene76" = "Un grosso lucchetto a quattro cifre";
 "scene77" = "Niente sotto la barra, che batte una volta come un cuore";
 "scene78" = "Una cerniera aperta al posto della barra, con il cursore all’estremità sinistra";
-"scene79" = "Una barra che vibra come una corda";
+"scene79" = "Un acrobata sta in equilibrio sulla barra, tesa come una fune tra i due pali di un circo. Cede sotto i suoi piedi";
 "scene80" = "Sei pezzi di barra che galleggiano a profondità diverse";
 "scene81" = "Una chiavetta USB davanti alla sua presa";
 "scene82" = "Una strada fiancheggiata da alberi fino all’orizzonte, una barra minuscola in fondo, e larghi trattini in primo piano";

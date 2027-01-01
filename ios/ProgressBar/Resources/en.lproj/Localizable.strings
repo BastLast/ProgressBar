@@ -145,7 +145,7 @@
 "hint_60_2" = "The net is higher up, in the number.";
 "hint_61_1" = "It is for you.";
 "hint_61_2" = "Answer as people used to, without the loudspeaker.";
-"hint_62_1" = "The button is in the water. Is it really?";
+"hint_62_1" = "It is in the water. Is it really?";
 "hint_62_2" = "That is only its reflection. Where would the real one be?";
 "hint_63_1" = "Look in the corners.";
 "hint_63_2" = "One of them is coming loose.";
@@ -296,8 +296,8 @@
 "scene6" = "A moon half dark, and an owl asleep in the hollow of a tree; the bar is a branch of it";
 "scene60" = "A basketball on the floor under the bar, and a net under the zero, which is painted on a backboard; the crowd leans on the bar";
 "scene61" = "A telephone ringing";
-"scene62" = "A pond under the bar: the number and a button are reflected in it";
-"scene63" = "The whole level is printed on a sheet, and a corner of it curls up";
+"scene62" = "A pond under the bar, by a haunted house. All that stands there is reflected in it, and so is a ghost that is nowhere to be seen above the water";
+"scene63" = "A poster pinned on a wall of bricks. The whole level is printed on it, with a man who points at the button. One of its corners has lost its pin, and curls up";
 "scene64" = "A video playing: a pause button, and a time that goes up to 1:40";
 "scene65" = "The arrow of a computer mouse, and a button";
 "scene66" = "A die unfolded into six faces, and a phone with a die's dots that turns like yours";
@@ -312,7 +312,7 @@
 "scene76" = "A large padlock with four digits";
 "scene77" = "Nothing under the bar, which beats once like a heart";
 "scene78" = "A zip instead of the bar, open, with its slider at the left end";
-"scene79" = "A bar that vibrates like a string";
+"scene79" = "An acrobat balances on the bar, which is stretched like a rope between the two poles of a circus. It gives under his feet";
 "scene80" = "Six pieces of a bar floating at different depths";
 "scene81" = "A USB key in front of its socket";
 "scene82" = "A road lined with trees, to the horizon, a tiny bar at the far end of it, and wide dashes in the foreground";
