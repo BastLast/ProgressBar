@@ -11,23 +11,36 @@ import android.os.Vibrator
 import android.view.MotionEvent
 import androidx.annotation.VisibleForTesting
 import androidx.core.content.getSystemService
-import androidx.core.graphics.withTranslation
 import com.bastlast.progressbar.R
+import com.bastlast.progressbar.Sound
+import kotlin.math.PI
 import kotlin.math.abs
+import kotlin.math.cos
 import kotlin.math.hypot
+import kotlin.math.sin
 import kotlin.random.Random
 
 /**
- * Two buttons are there, one after the other, but unseen: the phone and the bar beat faster when the finger comes
- * near. Stay on each for a second.
+ * Two treasures lie under the sand, one after the other, and a metal detector follows the finger: the phone and the bar
+ * beat faster when it comes near. Stay on each for a second, and it is dug up; stay elsewhere, and only rubbish is.
+ *
+ * HARDCORE: there are four, and a mole carries each of them away, slowly, as long as it is looked for.
  */
 class BlindSearch : Level() {
     override val isStepFelt = false
 
-    private class Wave(val x: Float, val y: Float, val size: Float, val life: Float, var age: Float = 0f)
-
     private val vibrator by lazy { getSystemService<Vibrator>() }
     private val scene: Scene by lazy { Scene(this, R.string.scene77, step = ::step, draw = { paint() }, touch = ::touch) }
+    private val desert by lazy { Desert(scene, hasMoles = isHard) }
+    override val fuse = 60
+    private val treasures get() = hard(2, 4)
+
+    /** In the HARDCORE mode, where the mole goes, in radians. */
+    private var way = Random.nextFloat() * 6.28f
+
+    /** How long the finger has not moved, and from where. */
+    private var still = 0f
+    private val stillAt = PointF()
 
     /** Where the button hides. */
     @VisibleForTesting
@@ -39,7 +52,6 @@ class BlindSearch : Level() {
     private var untilBeat = 0f
     private var greeting = 0.7f
     private var beat = 0f
-    private val waves = mutableListOf<Wave>()
 
     /** How long the finger has been on the button, and the button just found, which goes away. */
     private var held = 0f
@@ -80,13 +92,14 @@ class BlindSearch : Level() {
         }
         beat = (beat - seconds / BEAT_SECONDS).coerceAtLeast(0f)
         bar.scaleY = 1 + beat * 1.6f
-        waves.forEach { it.age += seconds }
-        waves.removeAll { it.age > it.life }
         leaving = (leaving - seconds / LEAVING_SECONDS).coerceAtLeast(0f)
 
+        if (isHard) flee(seconds)
+        desert.live(seconds, finger, beat)
         val finger = finger
         if (finger == null) {
             held = 0f
+            still = 0f
             return
         }
         val distance = hypot(finger.x - spot.x, finger.y - spot.y)
@@ -97,8 +110,25 @@ class BlindSearch : Level() {
             leaving = 1f
             found = spot
             spot = hide(spot)
-            filled += FULL / 2
+            desert.find()
+            filled += FULL / treasures
         }
+        still = if (hypot(finger.x - stillAt.x, finger.y - stillAt.y) < 9) still + seconds else 0f
+        if (still == 0f) stillAt.set(finger)
+        // Once, for who waits at the wrong place
+        if (still >= RUBBISH_SECONDS && still - seconds < RUBBISH_SECONDS && distance > GRIP + 20 && finger.y > 30) {
+            desert.rubbish(finger)
+            play(Sound.KNOCK, 1.3f, 0.5f)
+        }
+    }
+
+    /** Slowly, and it turns back at the edges. */
+    private fun flee(seconds: Float) {
+        way += (Random.nextFloat() - 0.5f) * 3 * seconds
+        spot.offset(cos(way) * FLEEING * seconds, sin(way) * FLEEING * seconds)
+        if (spot.x !in -290f..290f) way = PI.toFloat() - way
+        if (spot.y !in 72f..140f) way = -way
+        spot.set(spot.x.coerceIn(-290f, 290f), spot.y.coerceIn(72f, 140f))
     }
 
     private fun beat(finger: PointF, distance: Float, seconds: Float) {
@@ -110,7 +140,7 @@ class BlindSearch : Level() {
             untilBeat = apart
             beat = 1f
             vibrate()
-            waves += Wave(finger.x, finger.y, 44 + 76 * near, 0.65f - 0.35f * near)
+            desert.wave(finger, 44 + 76 * near, 0.65f - 0.35f * near)
         }
     }
 
@@ -126,34 +156,23 @@ class BlindSearch : Level() {
     }
 
     private fun Canvas.paint() {
-        for (wave in waves) {
-            val way = wave.age / wave.life
-            drawCircle(wave.x, wave.y, 18 + (wave.size - 18) * way, scene.line(scene.ink.faded(1 - way), 6f - 3 * way))
-        }
-        if (held > 0) button(spot, held / HOLD_SECONDS, 1f)
-        found?.let { if (leaving > 0) button(it, leaving, 0.92f) }
-    }
-
-    /** It comes out of the dark under the finger, and a ring around it tells how long to stay. */
-    private fun Canvas.button(place: PointF, shown: Float, size: Float) = withTranslation(place.x, place.y) {
-        scale(size, size)
-        drawRoundRect(-54f, -32f, 54f, 32f, 20f, 20f, scene.solid(scene.fill.faded(shown)))
-        drawText("+", 0f, 9f, scene.lettering(scene.onFill.faded(shown), 26f))
-        if (held > 0) {
-            drawArc(-RING, -RING, RING, RING, -90f, 360 * shown, false, scene.line(scene.ink, 6f))
-        }
+        desert.ground(this)
+        if (held > 0) desert.hole(this, spot, held / HOLD_SECONDS, leaving = 0f)
+        found?.let { if (leaving > 0) desert.hole(this, it, 1f, 1 - leaving) }
+        desert.detector(this)
     }
 
     private companion object {
         const val GRIP = 46f
         const val REACH = 420f
-        const val RING = 72f
         const val FAR_ENOUGH = 220
         const val HOLD_SECONDS = 1f
         const val SLOWEST = 0.6f
         const val FASTEST = 0.06f
         const val PULSE_MS = 25L
         const val BEAT_SECONDS = 0.16f
-        const val LEAVING_SECONDS = 0.4f
+        const val LEAVING_SECONDS = 0.6f
+        const val RUBBISH_SECONDS = 1.3f
+        const val FLEEING = 22f
     }
 }
