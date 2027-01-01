@@ -59,7 +59,8 @@ internal object Load {
         while (true) {
             val weights = List(4) { dice.nextInt(11, 62) }.sortedDescending()
             val right = exact(weights, place)
-            if (weights.distinct().size == 4 && right.size == 1 && place in right[0]) return listOf(Kind.HIPPO, Kind.GIRAFFE, Kind.TURTLE, Kind.PENGUIN).zip(weights).toMap()
+            // Never the two it takes in the game itself, for it to be worked out again
+            if (weights.distinct().size == 4 && right.size == 1 && place in right[0] && right[0] != listOf(weights[0], weights[1], place)) return listOf(Kind.HIPPO, Kind.GIRAFFE, Kind.TURTLE, Kind.PENGUIN).zip(weights).toMap()
         }
     }
 

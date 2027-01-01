@@ -4,11 +4,12 @@ import UIKit
 enum Load {
     static func inTheGame(_ place: Int) -> [(Rider.Kind, Int)] { [(.hippo, 58), (.giraffe, 42 - place), (.penguin, 37 - place)] }
 
-    /// Dealt again each time in the HARDCORE mode, for one set only to make 100: two or three of the four, and the number.
+    /// Dealt again each time in the HARDCORE mode, for one set only to make 100: two or three of the four, and the number;
+    /// but never the two it takes in the game itself, for it to be worked out again.
     static func dealt<Chance: RandomNumberGenerator>(_ place: Int, using dice: inout Chance) -> [(Rider.Kind, Int)] {
         while true {
             let weights = (0..<4).map { _ in Int.random(in: 11...61, using: &dice) }.sorted(by: >), right = exact(weights, place)
-            if Set(weights).count == 4 && right.count == 1 && right[0].contains(place) { return Array(zip([.hippo, .giraffe, .turtle, .penguin], weights)) }
+            if Set(weights).count == 4 && right.count == 1 && right[0].contains(place) && right[0] != [weights[0], weights[1], place] { return Array(zip([.hippo, .giraffe, .turtle, .penguin], weights)) }
         }
     }
 
