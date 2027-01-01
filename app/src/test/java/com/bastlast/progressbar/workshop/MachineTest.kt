@@ -311,7 +311,7 @@ class MachineTest {
 
     /** What an iPhone cannot feel, which is written the same there. */
     @Test fun onlyAndroidFeelsThese() {
-        val set: Map<When.Kind, Machine.World.() -> Unit> = mapOf(When.Kind.AIRPLANE to { isFlying = true }, When.Kind.LAMP to { isLit = true }, When.Kind.NIGHT to { isNight = true })
+        val set: Map<When.Kind, Machine.World.() -> Unit> = mapOf(When.Kind.AIRPLANE to { isFlying = true }, When.Kind.LAMP to { isLit = true }, When.Kind.NIGHT to { isNight = true }, When.Kind.NEAR to { isNear = true })
         assertEquals(When.ONLY_ANDROID, set.keys)
         for ((kind, change) in set) {
             val machine = machine(rule(on(kind), win))

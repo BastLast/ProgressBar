@@ -58,6 +58,14 @@ class FormatTest {
         assertEquals("""{"a":[1,1.5,2],"b":"\"\\\u000a"}""", Json.write(mapOf("a" to listOf(1, 1.5, 2.0), "b" to "\"\\\n")))
     }
 
+    /** A sensor counts once, even one that an iPhone keeps asleep; two movements are felt by one. */
+    @Test fun sensorsAreCountedBySort() {
+        fun felt(vararg kinds: When.Kind) = Recipe(rules = kinds.map { Rule(When(it), then = listOf(Step(Step.Kind.BUZZ))) }).sensors
+        assertEquals(setOf("proximity"), felt(When.Kind.NEAR))
+        assertEquals(setOf("motion"), felt(When.Kind.SHAKE, When.Kind.KNOCK))
+        assertEquals(setOf("proximity", "android", "compass"), felt(When.Kind.NEAR, When.Kind.LAMP, When.Kind.NIGHT, When.Kind.NORTH))
+    }
+
     @Test fun figuresStandSideBySide() {
         assertEquals("42!", Words.read("4 2 !", name))
         assertEquals("", Words.read("", name))

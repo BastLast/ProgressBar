@@ -229,7 +229,9 @@ class RulesPage : DraftPage() {
         // What not every phone can feel is told at once, not to who receives the level
         val felt = listOf(rule.on.kind) + rule.ifs.map { it.on.kind } + if (rule.steps.any { it.kind == Step.Kind.READ_NORTH }) listOf(When.Kind.NORTH) else emptyList()
         for (kind in felt.distinct()) {
-            if (kind in When.ONLY_ANDROID) add("⚠ " + words("w_only_android")) else if (kind in When.RARE) add("⚠ " + words("w_rare_${kind.key}"))
+            // Some are both: not on an iPhone, nor on every Android
+            if (kind in When.ONLY_ANDROID) add("⚠ " + words("w_only_android"))
+            if (kind in When.RARE) add("⚠ " + words("w_rare_${kind.key}"))
         }
     }.distinct()
 

@@ -36,6 +36,10 @@ class RemakeTest {
             ("When" to "Kind") to When.Kind.entries, ("Step" to "Kind") to Step.Kind.entries, ("Step" to "Tune") to Step.Tune.entries, ("Thing" to "Kind") to Thing.Kind.entries,
             ("Thing" to "Roam") to Thing.Roam.entries, ("Thing" to "Loose") to Thing.Loose.entries, ("Thing" to "Tint") to Thing.Tint.entries
         )) assertEquals("$names", cases(names.first, names.second), all.map { it.key })
+        // And what each of them says the other one lacks
+        fun listed(name: String) = code.substringAfter("static let $name: Set<Kind> = [").substringBefore("]").split(',').map { it.trim().removePrefix(".") }.toSet()
+        assertEquals(listed("onlyAndroid"), When.ONLY_ANDROID.map { it.key }.toSet())
+        assertEquals(listed("rare"), When.RARE.map { it.key }.toSet())
         val quoted = Regex("\"([^\"]+)\"")
         assertEquals(quoted.findAll(code.substringAfter("static let signs = [").substringBefore("]")).map { it.groupValues[1] }.toList(), Thing.SIGNS)
         val words = File(ROOT, "ios/ProgressBar/Workshop/Words.swift").readText().substringAfter("let groups").substringBefore("\n    ]")

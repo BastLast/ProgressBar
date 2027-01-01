@@ -94,7 +94,7 @@ data class Recipe(
             "proximity".takeIf { uses(When.Kind.NEAR) },
             "brightness".takeIf { uses(When.Kind.BRIGHT, When.Kind.DIM) || does(Step.Kind.READ_LIGHT) },
             "dark".takeIf { uses(When.Kind.DARK) },
-            "android".takeIf { uses(When.ONLY_ANDROID) }
+            "android".takeIf { uses(When.ONLY_ANDROID - When.Kind.NEAR) }
         )
 
     fun toJson(): Map<String, Any?> = mapOf("format" to format, "clue" to clue, "colour" to colour, "things" to things.map(Thing::toJson), "rules" to rules.map(Rule::toJson))
@@ -278,8 +278,11 @@ data class When(
             "screen" to listOf(Kind.AT_LEAST, Kind.AT_MOST, Kind.SAME, Kind.MORE, Kind.TOUCHING, Kind.VISIBLE)
         )
 
-        /** What only one of the two games can feel, this one: a level that needs it cannot be won on an iPhone. */
-        val ONLY_ANDROID: Set<Kind> = setOf(Kind.AIRPLANE, Kind.LAMP, Kind.NIGHT)
+        /**
+         * What only one of the two games can feel, this one: a level that needs it cannot be won on an iPhone, which
+         * keeps its proximity sensor asleep while a game lies on its side.
+         */
+        val ONLY_ANDROID: Set<Kind> = setOf(Kind.AIRPLANE, Kind.LAMP, Kind.NIGHT, Kind.NEAR)
 
         /** What some phones and most tablets lack. */
         val RARE: Set<Kind> = setOf(Kind.NEAR, Kind.NORTH)
