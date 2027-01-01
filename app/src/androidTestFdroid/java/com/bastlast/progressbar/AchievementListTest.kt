@@ -135,7 +135,7 @@ class AchievementListTest : Player() {
     }
 
     @Test fun theSecretOnesShowOnlyOnceEarned() {
-        val secrets = listOf(Achievement.OWN_TRAP, Achievement.COOL_HEAD, Achievement.STEADY_HAND, Achievement.PURR, Achievement.GOOD_COMPANY)
+        val secrets = listOf(Achievement.OWN_TRAP, Achievement.CLOSE_CALL, Achievement.COOL_HEAD, Achievement.STEADY_HAND, Achievement.PURR, Achievement.GOOD_COMPANY)
         assertEquals(secrets, Achievement.entries.filter { Trophies.isSecret(context, it) })
         val secret = context.getString(R.string.achievement_secret)
         said().let { said -> secrets.forEach { assertEquals(secret, said.of(it)) } }
