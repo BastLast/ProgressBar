@@ -55,7 +55,8 @@ class PiggyBank : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     internal val coinsOnTheFloor get() = loose.map { it.x to it.y }
 
     private val grip = PointF()
-    private val floor get() = scene.edges.bottom - COIN - 12
+    /** Where it stood: any lower, a finger taking a coin would call the bars of the system. */
+    private val floor = BASE - COIN
     private var landed = 0
 
     /** How far the next coin sticks out of the slot: further once the pig is upside down. */

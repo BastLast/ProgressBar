@@ -85,7 +85,8 @@ class GameTest : LevelPlayer() {
                 onScreen { settings.findViewById<ViewGroup>(R.id.looks).getChildAt(look.ordinal).performClick() }
                 rest(1_000)
                 assertEquals(look, Look.of(context))
-                val level = open(8)
+                // The colour goes by the place: coral at the eighth
+                val level = open(LEVELS[7].id)
                 val tint = onScreen { level.getColor(R.color.coral) }
                 assertEquals(if (look == Look.FULL) tint else onScreen { level.getColor(R.color.black) }, onScreen { level.paint(R.attr.ground) })
                 assertEquals(look == Look.COLOUR, onScreen { level.paint(R.attr.fill) } == tint)

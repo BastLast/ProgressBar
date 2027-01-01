@@ -223,7 +223,7 @@ class DragLevelsTest : LevelPlayer() {
         rest(600)
     }
 
-    @Test fun twoZeros_leavingTheComma() = mistake(85) {
+    @Test fun twoZeros_leavingTheComma() = mistake(85, highest = 1) {
         drag(-285f to 112f, 60f to 78f)
         rest(500)
         drag(285f to 112f, 120f to 78f)

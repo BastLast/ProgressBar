@@ -272,7 +272,7 @@ class PressLevelsTest : LevelPlayer() {
 
     @Test fun wrongOnPurpose_plus() = mistake(73, highest = 1) { repeat(3) { tap(at(keySaying("+"))) } }
 
-    @Test fun wrongOnPurpose_oneSideOnly() = mistake(73) { repeat(14) { tap(at(R.id.left)) } }
+    @Test fun wrongOnPurpose_oneSideOnly() = mistake(73, highest = 80) { repeat(14) { tap(at(R.id.left)) } }
 
     private fun Activity.shortBar(): Pair<Float, Float> = onScreen {
         val bar = (this as FakeEnding).short

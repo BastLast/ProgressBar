@@ -19,7 +19,8 @@ final class PiggyBank: Level {
     private var burst: Double?
     /// The coins it leaves on the floor, and how fast each goes.
     private var loose: [(coin: Grip, speed: CGPoint)] = []
-    private var floor: CGFloat { H - 20 - PiggyBank.coin * size }
+    /// Where the pig stood: any lower, a finger taking a coin would be at the edge of the system.
+    private var floor: CGFloat { base - PiggyBank.coin * size }
     private static let enough = 8
     private static let cracks: [(CGPoint, CGPoint)] = [(-8, -128, -18, -108), (-18, -108, -4, -92), (-4, -92, -20, -72), (-18, -108, -40, -98), (-4, -92, 18, -84), (-20, -72, -6, -48), (-20, -72, -48, -66)]
         .map { (CGPoint(x: $0.0, y: $0.1), CGPoint(x: $0.2, y: $0.3)) }
