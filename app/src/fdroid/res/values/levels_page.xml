@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Whether the page that swaps levels for codes is there, at https://levels.bastlast.com/jeu: what it has to do is in
+      src/fdroid/SHARING.md. Until then nothing of the game speaks of codes. This is the only place to change.
+    -->
+    <bool name="levels_page">false</bool>
+</resources>

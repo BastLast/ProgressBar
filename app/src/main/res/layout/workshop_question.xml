@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the workshop asks, over any of its screens: as question.xml, with as many keys as needed and a place to write -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/question"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#99000000"
+    android:clickable="true"
+    android:focusable="true">
+
+    <LinearLayout
+        android:id="@+id/question_card"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_margin="10dp"
+        android:background="@drawable/card"
+        android:gravity="center"
+        android:minWidth="440dp"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:id="@+id/question_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:maxWidth="480dp"
+            android:textColor="?attr/ink"
+            android:textSize="20sp" />
+
+        <EditText
+            android:id="@+id/field"
+            android:layout_width="180dp"
+            android:layout_height="52dp"
+            android:background="@drawable/outline"
+            android:gravity="center"
+            android:imeOptions="actionDone|flagNoExtractUi|flagNoPersonalizedLearning"
+            android:importantForAutofill="no"
+            android:maxLength="12"
+            android:textColor="?attr/ink"
+            android:textColorHint="?attr/line_color"
+            android:textSize="22sp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/keys"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:divider="@drawable/gap_small"
+            android:orientation="horizontal"
+            android:showDividers="middle" />
+    </LinearLayout>
+</FrameLayout>

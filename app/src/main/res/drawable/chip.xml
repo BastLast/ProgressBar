@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A key of the workshop: smaller than what the finger can touch -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#4D808080">
+    <item android:bottom="3dp" android:top="3dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="12dp" />
+            <solid android:color="?attr/track_color" />
+        </shape>
+    </item>
+</ripple>

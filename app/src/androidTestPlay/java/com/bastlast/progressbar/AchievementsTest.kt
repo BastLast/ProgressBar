@@ -388,7 +388,7 @@ class AchievementsTest : Player() {
     @Test fun theCardCountsOnThePhoneAndTurnsItOnWhenTouched() {
         win(1)
         for (screen in listOf(MainActivity::class.java, TheEnd::class.java)) {
-            open(Intent(context, screen)).run { assertTrue(count(), "1/19" in count()) }
+            open(Intent(context, screen)).run { assertTrue(count(), "1/${Achievement.entries.size}" in count()) }
         }
         assertEquals("only counted", 0, games.connections)
         open(Intent(context, MainActivity::class.java)).press(R.id.achievements_card)

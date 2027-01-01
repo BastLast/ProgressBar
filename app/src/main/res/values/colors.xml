@@ -10,6 +10,7 @@
 
     <color name="line">#555</color>
     <color name="track">#262626</color>
+    <color name="menu">#1B1B1C</color>
 
     <!-- One per level, in turn; the first is that of the menu -->
     <color name="yellow">#FFD23F</color>

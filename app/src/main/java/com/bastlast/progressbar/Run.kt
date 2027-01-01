@@ -121,6 +121,9 @@ object Run {
     fun record(context: Context): Long? =
         kept(context).run { getLong(RECORD, 0).takeIf { it > 0 && getInt(RECORD_LEVELS, 0) == levels(context).size } }
 
+    /** Whether a run was ever brought to its end, even with fewer levels than there are now. */
+    fun wasFinished(context: Context) = kept(context).getLong(RECORD, 0) > 0
+
     /** The record as others see it: the levels this phone cannot play count as passed over, for all to run as far. */
     fun rankedTime(context: Context): Long? = record(context)?.let { it + (LEVELS.size - levels(context).size) * PENALTY_MS }
 

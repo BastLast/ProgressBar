@@ -9,7 +9,7 @@ object TheShop : Shop {
     override fun show(screen: Screen) {
         screen.findViewById<View>(R.id.achievements_card)?.setOnClickListener { screen.startActivity(Intent(screen, AchievementList::class.java)) }
         screen.findViewById<TextView>(R.id.achievements_count)?.text =
-            screen.getString(R.string.achievements_count, Trophies.countEarned(screen), Achievement.entries.size)
+            screen.getString(R.string.achievements_count, Trophies.countEarned(screen), Achievements.all(screen).size)
         Banner.announce(screen)
     }
 

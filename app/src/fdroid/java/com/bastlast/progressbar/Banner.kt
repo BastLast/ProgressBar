@@ -51,7 +51,7 @@ object Banner {
         screen.play(Sound.ACHIEVEMENT)
         // The card of this very screen, if it has one
         screen.findViewById<TextView>(R.id.achievements_count)?.text =
-            screen.getString(R.string.achievements_count, Trophies.countEarned(screen), Achievement.entries.size)
+            screen.getString(R.string.achievements_count, Trophies.countEarned(screen), Achievements.all(screen).size)
     }
 
     /** In the first corner where it hides nothing, or else where it hides what matters least. */

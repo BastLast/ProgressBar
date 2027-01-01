@@ -48,7 +48,7 @@ Started in 2019 to learn Kotlin, finished seven years later.
 | [`store/`](store) | The listings of both stores, their images and the [achievements](store/succes/README.md); `store/fdroid` makes [`fastlane/`](fastlane/metadata/android), the listing F-Droid reads, out of them |
 | [`scripts/`](scripts) | Players that move an emulator for the levels with sensors |
 
-The texts of both games are those of `app/src/main/res/values*`: `python3 ios/scripts/strings.py` turns them into those of the iPhone.
+The texts of both games are those of `app/src/main/res/values*`: `python3 ios/scripts/strings.py` turns them into those of the iPhone. Those of the workshop go the other way: `python3 scripts/workshop-texts.py` brings them from `ios/scripts/texts.json`.
 
 ## Build and test
 
@@ -92,6 +92,14 @@ Every push runs all of it on GitHub ([CI](.github/workflows/ci.yml)): the tests 
 No tag is made by hand. A push without a new version sends nothing. Started by hand, the workflow builds, signs and asks both stores whether they would let it in, without sending.
 
 The keys are secrets of the two environments of the repository, `google-play` and `app-store`, set by `scripts/set-release-secrets.sh`. They never go into the repository.
+
+## The workshop
+
+Where players make levels of their own, and swap them for codes. On both games it has the same parts, under the same names: `Recipe` (the format, for ever), `Machine` (what makes it live), `Words`, `Shelf`, `Templates`, then the screens.
+
+- A level made on one has to be won on the other: any change to `Recipe` or `Machine` is made twice. The hundred levels made again in `ios/ProgressBarTests/Remakes` are played by both, and `./gradlew testPlayDebugUnitTest` compares the names of the two formats.
+- On Android, all that is not a screen is plain Kotlin, without Android, and tested without a phone.
+- The game of Google Play asks [the server](https://levels.bastlast.com) itself. That of F-Droid may not use the internet: it goes through the browser, by a page [still to be made](app/src/fdroid/SHARING.md). Until then it has no codes.
 
 ## Add a level
 

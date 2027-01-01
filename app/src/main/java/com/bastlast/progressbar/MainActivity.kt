@@ -6,16 +6,20 @@ import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ProgressBar
+import android.widget.TextView
 import androidx.core.view.children
 import androidx.core.view.isVisible
 import com.bastlast.progressbar.levels.LEVELS
 import com.bastlast.progressbar.levels.id
 import com.bastlast.progressbar.levels.isPlayableOn
+import com.bastlast.progressbar.workshop.Workshop
+import com.bastlast.progressbar.workshop.words
 
 class MainActivity : Screen(R.layout.activity_main) {
     /** The buttons, then the cards, rise one after the other; only once, not each time the menu comes back. */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        showWorkshop()
         if (savedInstanceState != null) {
             return
         }
@@ -25,6 +29,15 @@ class MainActivity : Screen(R.layout.activity_main) {
             view.alpha = 0f
             view.translationY = RISE_PX
             view.animate().alpha(shown).translationY(0f).setStartDelay(index * CASCADE_MS).duration = RISE_MS
+        }
+    }
+
+    private fun showWorkshop() {
+        findViewById<TextView>(R.id.workshop_title).text = words("w_title") + " ›"
+        findViewById<TextView>(R.id.workshop_make).text = words("w_make")
+        findViewById<View>(R.id.workshop_card).run {
+            isVisible = true
+            setOnClickListener { startActivity(Intent(context, Workshop::class.java)) }
         }
     }
 

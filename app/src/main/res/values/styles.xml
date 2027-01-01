@@ -127,4 +127,52 @@
         <item name="android:textColor">?attr/on_fill</item>
         <item name="android:textSize">20sp</item>
     </style>
+
+    <!-- The small keys of the workshop -->
+    <style name="Chip" parent="FontOfKeys">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingStart">13dp</item>
+        <item name="android:paddingEnd">13dp</item>
+        <item name="android:background">@drawable/chip</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="textAllCaps">false</item>
+        <item name="android:textColor">?attr/ink</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- Its menus, those of Android painted as the game -->
+    <style name="Menus" parent="Game">
+        <item name="popupMenuStyle">@style/MenuOfGame</item>
+        <item name="android:dropDownListViewStyle">@style/ListOfMenu</item>
+        <item name="dropDownListViewStyle">@style/ListOfMenu</item>
+        <item name="textAppearanceLargePopupMenu">@style/LineOfMenu</item>
+        <item name="textAppearancePopupMenuHeader">@style/HeaderOfMenu</item>
+        <item name="android:textColorPrimary">@color/white</item>
+        <item name="android:textColorSecondary">@color/white</item>
+    </style>
+
+    <style name="MenuOfGame" parent="Widget.AppCompat.PopupMenu">
+        <item name="android:popupBackground">@drawable/menu</item>
+        <item name="android:popupElevation">0dp</item>
+    </style>
+
+    <style name="ListOfMenu" parent="Widget.AppCompat.ListView.DropDown">
+        <item name="android:divider">@null</item>
+        <item name="android:dividerHeight">0dp</item>
+    </style>
+
+    <style name="LineOfMenu" parent="TextAppearance.AppCompat.Widget.PopupMenu.Large">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+    </style>
+
+    <style name="HeaderOfMenu" parent="TextAppearance.AppCompat.Widget.PopupMenu.Header">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">?attr/fill</item>
+    </style>
 </resources>
