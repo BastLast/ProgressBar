@@ -88,7 +88,7 @@ final class HardPage: Screen {
     override func opened() {
         let hard = game.hard, record = hard.best.map { String(format: text("hard_record"), $0.falls, HardPage.write($0.time)) }
         title(Hardcore.name, 64, W / 2, H / 2 - 98).named("hard_title")
-        words(text("hard_rules"), 20, W / 2, H / 2 - 22, width: W - 150).named("hard_text")
+        words(text("hard_rules"), 20, W / 2, H / 2 - 22, width: 560).named("hard_text")
         var keys = [key(text(hard.next == nil ? "run_go" : "run_restart"), "start") { [unowned self] in self.start() }, key(text("back"), "back") { [game] in game.show(Challenges(game)) }]
         if let next = hard.next, let place = Levels.order.firstIndex(of: next) {
             keys.insert(key(String(format: text("run_resume"), "\(place + 1)"), "go_on") { [game] in game.climb() }, at: 0)
@@ -197,7 +197,7 @@ final class Wall: UIView {
             let pieces = min(5, falls[id, default: 0] + 1), gap: CGFloat = 4, wide = (52 - gap * CGFloat(pieces - 1)) / CGFloat(pieces)
             for piece in 0..<pieces {
                 let part = bar.group(-26 + wide / 2 + CGFloat(piece) * (wide + gap), pieces == 1 ? 0 : [-0.6, 1.2, -1.4, 0.8, -0.4][piece])
-                part.box(-wide / 2, -3, wide / 2, 3, round: 3, passed.contains(id) ? paint.track : paint.fill, stroke: passed.contains(id) ? paint.line : nil, width: 1)
+                part.box(-wide / 2, -3, wide / 2, 3, round: pieces == 1 ? 3 : 1.5, passed.contains(id) ? paint.track : paint.fill, stroke: passed.contains(id) ? paint.line : nil, width: 1)
                 // Always the same for the same fall: it is a picture one may look at again
                 if pieces > 1 { part.transform = .init(rotationAngle: [-0.10, 0.16, -0.14, 0.2, -0.12][(piece + index) % 5]) }
             }
