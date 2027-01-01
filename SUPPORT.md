@@ -14,7 +14,7 @@
 
 **Votre progression a disparu ?** La version 2.0.0 pour Android a tout mélangé : tout le monde repart de zéro, avec un jeton de plus. Supprimer le jeu efface aussi la progression.
 
-**Un bug, une idée de niveau ?** Ouvrez une [issue](https://github.com/BastLast/ProgressBar/issues) en précisant l'appareil, sa version et le numéro du niveau, ou venez sur [Discord](https://discord.gg/SQqX39r).
+**Un bug, une idée de niveau ?** Ouvrez une [issue](https://github.com/BastLast/ProgressBar/issues) en précisant l'appareil, sa version et le numéro du niveau, ou venez sur [Discord](https://discord.gg/UTjWH8NRvH).
 
 [Confidentialité](PRIVACY.md#français)
 
@@ -30,6 +30,6 @@
 
 **Your progress is gone?** Version 2.0.0 for Android shuffled everything: everyone starts over, with one more token. Deleting the game erases the progress too.
 
-**A bug, an idea for a level?** Open an [issue](https://github.com/BastLast/ProgressBar/issues) with your device, its version and the number of the level, or come to [Discord](https://discord.gg/SQqX39r).
+**A bug, an idea for a level?** Open an [issue](https://github.com/BastLast/ProgressBar/issues) with your device, its version and the number of the level, or come to [Discord](https://discord.gg/UTjWH8NRvH).
 
 [Privacy](PRIVACY.md#english)

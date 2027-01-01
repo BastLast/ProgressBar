@@ -62,7 +62,7 @@ extension SolveTests {
         case 87:
             let y = W > 800 ? l.whole.maxY - 30 : l.whole.minY + 30
             drag([at(W / 2, l.barY), at(W / 2 + 10, y)], in: 0.5)
-        case 90: swipe(-200); wait(4)
+        case 90: for way in [-200, 200, -200, 200] as [CGFloat] { swipe(way); wait(2) }; wait(1)
         case 93:
             let level = l as! GreasyPattern
             // Either way round
@@ -117,7 +117,16 @@ extension SolveTests {
                 let l = self.level
                 for _ in 0..<5 { self.drag([self.at(l.barLeft + l.barWidth, l.barY), self.at(l.barLeft, l.barY)], in: 0.4); self.tap(self.at(l.W / 2, l.barY)); self.wait(0.2) }
             },
-            90: { for _ in 0..<5 { self.swipe(200); self.wait(5) } },
+            90: {
+                for _ in 0..<5 { self.swipe(200); self.wait(4) }
+                XCTAssertEqual(self.level.filled, 0)
+                let l = self.level
+                for x in [l.W / 2, l.barLeft + l.barWidth - 84, l.barLeft + 50] { for _ in 0..<2 { self.tap(self.at(x, l.barY + 110)); self.wait(0.5) } }
+                XCTAssertEqual(l.filled, 0)
+                // To the cheese, then the same way again: the cat is on that side now
+                for _ in 0..<2 { self.swipe(-200); self.wait(4) }
+                XCTAssertEqual(l.filled, 25)
+            },
             93: { let level = self.level as! GreasyPattern; for _ in 0..<4 { self.drag([0, 1, 2, 5, 8].map(level.spot)); self.wait(0.5) } }
         ]
     }

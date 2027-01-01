@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene7">Çubuğa asılı bir asansör, kapılarının üstünde 100 yazıyor; önünde bir su aygırı, bir zürafa ve bir penguen bekliyor, her birinin üstünde ağırlığı yazılı</string>
     <string name="scene21">Çubuğun ray olduğu yerde duran bir tren; pencerelerden birinde biri el sallıyor, sonra bekliyor</string>
     <string name="scene22">Çubuk uzunluğunda bir rayın ortasında kapalı bir akordeon; körüğü hafifçe nefes alıyor</string>
-    <string name="scene27">Sayı aynadaki gibi ters. Altında telefonla birlikte eğilen bir kaşe, yanında bıraktığı iz: düz bir sayı ve dolu bir çubuk</string>
+    <string name="scene27">Bisküvisine bir kart oyunu. Tilki, kaz ve baykuş kartlarını kapalı tutuyor, seninki ise açık: üstüne eğilip kıkırdıyorlar. Kart telefonla birlikte dönüyor</string>
     <string name="scene29">Gece başlığıyla yatakta, yorganı çubuk olan biri tek gözünü açık tutuyor; yanında bir lamba yanıyor</string>
     <string name="scene28">Yukarıdan görülen bir su terazisi; yuvarlak camının ortasında bir halka ve çevresinde gezinen bir kabarcık</string>
     <string name="scene30">Bir uçak, pist olan çubuğun başında bekliyor; telefondan dalgalar yayılıyor</string>
@@ -17,7 +18,7 @@
     <string name="scene38">Kapalı bir kapı; biri üç kez vuruyor</string>
     <string name="scene39">Kutusunda bir şerit metre, üstünde bir düğme</string>
     <string name="scene40">Alt alta iki çubuk, her birinin kendi düğmesi var; alttaki gri</string>
-    <string name="scene41">Çubuk kendi kendine doluyor ama bir delikten sızdırıyor</string>
+    <string name="scene41">Çubuk kendi kendine dolan bir boru, su zayıf bir yere gelince patlıyor; alttaki su birikintisinde bir ördek yüzüyor</string>
     <string name="scene42">Çubuğun yerinde kesik çizgiler ve üst kenarından aşağı ok inen bir ekran</string>
     <string name="scene43">Dolması duran kalın bir çubuk ve bir makas</string>
     <string name="scene44">Sayı, tahterevalli gibi eğilen çubuğun sol ucunda duruyor</string>
@@ -28,7 +29,7 @@
     <string name="scene49">Bir asma kilit ve parola yazılacak bir alan</string>
     <string name="scene50">Tüm kumu altta olan bir kum saati</string>
     <string name="scene51">Çubuğu olmayan beyaz bir tahta: yalnızca başlaması ve bitmesi gereken yerlerde iki mürekkep lekesi ve bekleyen boş bir keçeli kalem</string>
-    <string name="scene53">Yağmur yağıyor ve açık bir şemsiye çubuğu örtüyor</string>
+    <string name="scene53">Yağmur yağıyor; küçük ve asık suratlı biri çubuğu büyük bir şemsiyenin altında kuru tutuyor, rüzgâr da kenarlarını kaldırıyor</string>
     <string name="scene54">Yuvarlanan bir bilye ve ekranın kenarındaki deliğin çevresinde atan bir halka</string>
     <string name="scene55">Bölüm çok fazla yakından görünüyor: rakamların altı ve çubuğun bir parçası, kocaman</string>
     <string name="scene56">Cam kapaklı bir tava, içinde yirmi altı mısır tanesi, çok kısık ateşte; ocağın düğmesi ara sıra irkiliyor</string>
@@ -39,8 +40,8 @@
     <string name="scene61">Çalan bir telefon</string>
     <string name="scene62">Çubuğun altında bir gölet: sayı ve bir düğme suya yansıyor</string>
     <string name="scene63">Bölümün tamamı, bir köşesi kalkmış bir kâğıda basılı</string>
-    <string name="scene64">Oynayan bir video: bir duraklatma düğmesi ve 1:40\'a kadar giden bir süre</string>
-    <string name="scene65">Bir bilgisayar faresi oku ve bir düğme</string>
+    <string name="scene64">Bir televizyon: saksıda bir tohum, bir duraklat düğmesi ve 1:40\'a kadar giden bir süre; bir uğur böceği bekliyor</string>
+    <string name="scene65">Masada bir bilgisayar: ekranında bir ok ve düğmeli bir pencere, yanında parmak gibi hareket eden bir fare</string>
     <string name="scene66">Altı yüzüne açılmış bir zar ve seninki gibi dönen, üstünde zar noktaları olan bir telefon</string>
     <string name="scene67">Çubuğa yapıştırılmış, bir köşesi kalkan bir yara bandı</string>
     <string name="scene68">Patlatılacak on dokuz baloncuklu bir yaprak ve halkaları onlar gibi parlayan bir sayı</string>
@@ -59,14 +60,14 @@
     <string name="scene82">Ufka uzanan ağaçlı bir yol, en ucunda minicik bir çubuk ve ön planda geniş kesik çizgiler</string>
     <string name="scene83">Oyunun simgesi ve ona uzun süre basan bir parmak</string>
     <string name="scene84">Palmiyeli minik bir adada kazazede, her şey yolundaymış gibi ıslık çalıyor; çubuk ufuk çizgisi, öbür ucunda minik bir gemi var</string>
-    <string name="scene85">Yüzde 1 ve iki büyük sıfır</string>
+    <string name="scene85">Çubuğun altındaki neon tabelada yüzde 1 yazıyor; iki sıfır kaldırıma düşmüş, sönük</string>
     <string name="scene86">Çubuğun altında bir domuz kumbara, sırtındaki delikten yarısı çıkmış bir madeni para</string>
     <string name="scene87">Ara sıra şişen, dolu ve incecik bir çubuk</string>
     <string name="scene88">Bir milyona kadar giden bir sayaç ve bir düğme: artı 8. 8 ara sıra eğiliyor</string>
     <string name="scene89">Bir kasa; kadranı direksiyona benziyor, kapıyı üç sürgü tutuyor</string>
-    <string name="scene90">Uçları olmayan bir olukta bir bilye; bir duvar onu sağındaki delikten ayırıyor</string>
+    <string name="scene90">Deliğinin önünde bir fare, çubuğun öbür ucunda bir peynir ve aralarında sırtüstü uyuyan şişman bir kedi</string>
     <string name="scene91">Fiyonk yapılmış bir bağcık</string>
-    <string name="scene92">Çubuk sabit bir hızla doluyor, sonra ikinci yarısını gizleyen bir duvarın arkasına geçiyor</string>
+    <string name="scene92">Şapkalı biri sokak boyunca bir halı açıyor, sonra ucunda kapı olan bir evin arkasından devam ediyor; düğme kapıyı açıyor</string>
     <string name="scene93">Pek temiz olmayan bir ekranda dokuz nokta</string>
     <string name="scene94">Soluk plastikten bir çubuk ve üstündeki rayda kayan zincirli bir lamba</string>
     <string name="scene94_on">Lamba açık, rayın %%%d noktasında</string>

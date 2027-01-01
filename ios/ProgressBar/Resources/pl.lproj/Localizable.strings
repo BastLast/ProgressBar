@@ -1,8 +1,6 @@
 /* Written by ios/scripts/strings.py: do not edit */
 "achievements" = "Osiągnięcia ›";
 "back" = "Wróć";
-"challenges" = "Wyzwania";
-"challenges_open" = "Wyzwania ›";
 "code" = "Jakiś kod?";
 "code_crownicles" = "O tak, super gra!";
 "code_good" = "Dodatkowy żeton!";
@@ -10,6 +8,8 @@
 "code_wrong" = "Ten kod nic nie daje";
 "crownicles" = "Crownicles, średniowieczna gra przygodowa";
 "crownicles_url" = "https://crownicles.com/en/";
+"discord" = "Discord";
+"discord_url" = "https://discord.gg/UTjWH8NRvH";
 "frame" = "Ramka do wypełnienia";
 "game_center_no" = "Nie, dziękuję";
 "game_center_offer" = "Pierwsze osiągnięcie!\nZapisywać Twoje w Game Center?\nJeśli nie, nic nie opuści Twojego urządzenia.";
@@ -71,8 +71,8 @@
 "hint_25_2" = "Sam telefon, na płasko, w tę samą stronę co strzałka.";
 "hint_26_1" = "Kwadraty coś ci mówią.";
 "hint_26_2" = "Powtórz im to, w tej samej kolejności.";
-"hint_27_1" = "Napis na pieczątce jest odwrócony. Na tym ekranie też.";
-"hint_27_2" = "Pieczątkę przybija się napisem w dół. Stół nie jest potrzebny.";
+"hint_27_1" = "Wszyscy widzą twoją kartę. Ich kart nie widzi nikt.";
+"hint_27_2" = "Twoja karta to ta, którą masz w ręce. Zagraj nią tak, jak oni grają swoimi.";
 "hint_28_1" = "Ten bąbelek nie chce siedzieć w swoim kółku.";
 "hint_28_2" = "Stół byłby w tym świetny.";
 "hint_29_1" = "Chce mu się spać. Ale ciągle na niego patrzysz…";
@@ -183,8 +183,8 @@
 "hint_78_2" = "Gdy się zatnie, nic na siłę. Daj mu trochę luzu.";
 "hint_79_1" = "Jest rozciągliwy.";
 "hint_79_2" = "Pociągnij i puść. Stać cię na więcej.";
-"hint_7_1" = "Najpierw policz, potem naciskaj.";
-"hint_7_2" = "Równo 100, ani jednego więcej. Wystarczą dwa przyciski.";
+"hint_7_1" = "Rusza tylko przy równo 100. Zmieści się jeszcze ktoś, ktoś lekki.";
+"hint_7_2" = "Kto jeszcze nie wsiadł?";
 "hint_80_1" = "Spójrz pod innym kątem.";
 "hint_80_2" = "Przechylaj delikatnie: kawałki nie są w tej samej odległości.";
 "hint_81_1" = "Na pewno dobrą stroną?";
@@ -265,7 +265,7 @@
 "scene22" = "Zamknięty akordeon pośrodku szyny długiej jak pasek; jego miech lekko oddycha";
 "scene23" = "Kompas na mapie, której podziałką jest pasek; duża litera na tarczy i znak u góry obudowy";
 "scene25" = "Obracająca się płyta ze strzałką na etykiecie; ramię gramofonu jest paskiem";
-"scene27" = "Liczba jest w lustrzanym odbiciu. Poniżej pieczątka przechyla się razem z telefonem; obok jej odcisk: liczba zapisana normalnie i pełny pasek";
+"scene27" = "Gra w karty o ciastka. Lis, gęś i sowa trzymają swoje karty zakryte i pochylają się nad twoją, odkrytą, chichocząc. Odwraca się razem z telefonem";
 "scene28" = "Poziomica widziana z góry; na środku okrągłego szkła pierścień i bąbelek, który krąży wokół niego";
 "scene29" = "Ktoś w łóżku, w szlafmycy i z paskiem zamiast kołdry, ma otwarte jedno oko; obok świeci się lampa";
 "scene31" = "Kserokopiarka pod paskiem: na szybie leży kawałek paska, a z maszyny wychodzi pusta kartka";
@@ -277,7 +277,7 @@
 "scene38" = "Zamknięte drzwi; ktoś puka trzy razy";
 "scene39" = "Miarka zwijana w obudowie, z przyciskiem na górze";
 "scene40" = "Dwa paski, jeden pod drugim, każdy ze swoim przyciskiem; dolny jest szary";
-"scene41" = "Pasek napełnia się sam, ale przecieka przez dziurę";
+"scene41" = "Pasek to rura, która napełnia się sama i pęka, gdy woda dojdzie do słabego miejsca; na kałuży poniżej pływa kaczka";
 "scene42" = "Kreski zamiast paska i ekran ze strzałką schodzącą z górnej krawędzi";
 "scene43" = "Gruby pasek, który przestał się napełniać, i nożyczki";
 "scene44" = "Liczba stoi na lewym końcu paska, który przechyla się jak huśtawka";
@@ -288,7 +288,7 @@
 "scene49" = "Kłódka i pole do wpisania hasła";
 "scene50" = "Klepsydra z całym piaskiem na dole";
 "scene51" = "Biała tablica bez paska: tylko dwie plamy atramentu, tam gdzie powinien się zaczynać i kończyć, i pusty pisak, który czeka";
-"scene53" = "Pada deszcz, a otwarty parasol zasłania pasek";
+"scene53" = "Pada; ktoś mały i nadąsany osłania pasek dużym parasolem, a wiatr unosi jego brzegi";
 "scene54" = "Tocząca się kulka i pulsujący pierścień wokół dziury przy krawędzi ekranu";
 "scene55" = "Poziom widać ze zbyt bliska: dół cyfr i kawałek paska, ogromne";
 "scene56" = "Patelnia pod szklaną pokrywką, z dwudziestoma sześcioma ziarnami kukurydzy, na bardzo małym ogniu; pokrętło co jakiś czas drga";
@@ -300,11 +300,12 @@
 "scene61" = "Dzwoniący telefon";
 "scene62" = "Staw pod paskiem: odbijają się w nim liczba i przycisk";
 "scene63" = "Cały poziom jest wydrukowany na kartce, której róg odstaje";
-"scene64" = "Odtwarzany film: przycisk pauzy i czas, który dochodzi do 1:40";
-"scene65" = "Strzałka myszy komputerowej i przycisk";
+"scene64" = "Telewizor: nasiono w doniczce, przycisk pauzy i czas, który dochodzi do 1:40; biedronka czeka";
+"scene65" = "Komputer na biurku: na ekranie strzałka i okno z przyciskiem, a obok mysz, która rusza się jak palec";
 "scene66" = "Kostka do gry rozłożona na sześć ścianek i telefon z oczkami kostki, który obraca się jak twój";
 "scene67" = "Plaster naklejony na pasek, z odklejającym się rogiem";
 "scene68" = "Arkusz z dziewiętnastoma bąbelkami do przebicia i liczba, której pętle błyszczą jak one";
+"scene7" = "Winda zawieszona na pasku, nad drzwiami napis 100; przed nią czekają hipopotam, żyrafa i pingwin, każde z wypisaną wagą";
 "scene70" = "Cztery rzędy klocków z jedną pustą kolumną i długi klocek leżący nad nimi";
 "scene71" = "Liczba dwucyfrowa i pasek wypełniony w takim samym stopniu";
 "scene72" = "Kulka na początku paska i oko, które na nią patrzy";
@@ -319,14 +320,14 @@
 "scene82" = "Droga wysadzana drzewami po horyzont, maleńki pasek na samym jej końcu i szerokie kreski na pierwszym planie";
 "scene83" = "Ikona gry i palec, który długo ją przyciska";
 "scene84" = "Rozbitek na maleńkiej wyspie z palmą pogwizduje, jakby nigdy nic; pasek to horyzont, a na jego drugim końcu widać maleńki statek";
-"scene85" = "1 procent i dwa duże zera";
+"scene85" = "Neon pod paskiem głosi 1 procent; dwa zera spadły z niego na chodnik, zgaszone";
 "scene86" = "Skarbonka świnka pod paskiem, z monetą wystającą do połowy ze szczeliny na grzbiecie";
 "scene87" = "Pełny, bardzo cienki pasek, który co jakiś czas pęcznieje";
 "scene88" = "Licznik, który dochodzi do miliona, i przycisk: plus 8. Ósemka co jakiś czas się przechyla";
 "scene89" = "Sejf; pokrętło wygląda jak kierownica, a drzwi trzymają trzy rygle";
-"scene90" = "Kulka w rynnie otwartej z obu stron i ściana między nią a pierścieniem";
+"scene90" = "Mysz przed swoją norką, ser na drugim końcu paska, a między nimi gruby kot śpiący na grzbiecie";
 "scene91" = "Sznurowadło zawiązane na kokardę";
-"scene92" = "Pasek napełnia się w równym tempie, a potem znika za ścianą, która zasłania jego drugą połowę";
+"scene92" = "Ktoś w kapeluszu rozwija dywan wzdłuż ulicy, a potem idzie dalej za domem z drzwiami na końcu; przycisk je otwiera";
 "scene93" = "Dziewięć kropek na niezbyt czystym ekranie";
 "scene94" = "Pasek z bladego plastiku, a nad nim lampa z łańcuszkiem, przesuwana po szynie";
 "scene94_off" = "Lampa wyłączona, świeci %d%% paska";
@@ -344,7 +345,6 @@
 "slider" = "Suwak";
 "sound" = "Dźwięk";
 "speedrun" = "Speedrun";
-"speedrun_short" = "Wszystkie poziomy, na czas";
 "stuck" = "Hej, utknęło?";
 "swipe" = "Kulka w prowadnicy";
 "the_end" = "Brawo, wszystkie paski są pełne!\nDziękujemy za grę. Będzie więcej poziomów.";

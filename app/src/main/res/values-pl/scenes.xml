@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene7">Winda zawieszona na pasku, nad drzwiami napis 100; przed nią czekają hipopotam, żyrafa i pingwin, każde z wypisaną wagą</string>
     <string name="scene21">Pociąg stoi na szynie, którą jest pasek; w jednym z okien ktoś macha, a potem czeka</string>
     <string name="scene22">Zamknięty akordeon pośrodku szyny długiej jak pasek; jego miech lekko oddycha</string>
-    <string name="scene27">Liczba jest w lustrzanym odbiciu. Poniżej pieczątka przechyla się razem z telefonem; obok jej odcisk: liczba zapisana normalnie i pełny pasek</string>
+    <string name="scene27">Gra w karty o ciastka. Lis, gęś i sowa trzymają swoje karty zakryte i pochylają się nad twoją, odkrytą, chichocząc. Odwraca się razem z telefonem</string>
     <string name="scene29">Ktoś w łóżku, w szlafmycy i z paskiem zamiast kołdry, ma otwarte jedno oko; obok świeci się lampa</string>
     <string name="scene28">Poziomica widziana z góry; na środku okrągłego szkła pierścień i bąbelek, który krąży wokół niego</string>
     <string name="scene30">Samolot czeka na początku pasa startowego, którym jest pasek; z telefonu rozchodzą się fale</string>
@@ -17,7 +18,7 @@
     <string name="scene38">Zamknięte drzwi; ktoś puka trzy razy</string>
     <string name="scene39">Miarka zwijana w obudowie, z przyciskiem na górze</string>
     <string name="scene40">Dwa paski, jeden pod drugim, każdy ze swoim przyciskiem; dolny jest szary</string>
-    <string name="scene41">Pasek napełnia się sam, ale przecieka przez dziurę</string>
+    <string name="scene41">Pasek to rura, która napełnia się sama i pęka, gdy woda dojdzie do słabego miejsca; na kałuży poniżej pływa kaczka</string>
     <string name="scene42">Kreski zamiast paska i ekran ze strzałką schodzącą z górnej krawędzi</string>
     <string name="scene43">Gruby pasek, który przestał się napełniać, i nożyczki</string>
     <string name="scene44">Liczba stoi na lewym końcu paska, który przechyla się jak huśtawka</string>
@@ -28,7 +29,7 @@
     <string name="scene49">Kłódka i pole do wpisania hasła</string>
     <string name="scene50">Klepsydra z całym piaskiem na dole</string>
     <string name="scene51">Biała tablica bez paska: tylko dwie plamy atramentu, tam gdzie powinien się zaczynać i kończyć, i pusty pisak, który czeka</string>
-    <string name="scene53">Pada deszcz, a otwarty parasol zasłania pasek</string>
+    <string name="scene53">Pada; ktoś mały i nadąsany osłania pasek dużym parasolem, a wiatr unosi jego brzegi</string>
     <string name="scene54">Tocząca się kulka i pulsujący pierścień wokół dziury przy krawędzi ekranu</string>
     <string name="scene55">Poziom widać ze zbyt bliska: dół cyfr i kawałek paska, ogromne</string>
     <string name="scene56">Patelnia pod szklaną pokrywką, z dwudziestoma sześcioma ziarnami kukurydzy, na bardzo małym ogniu; pokrętło co jakiś czas drga</string>
@@ -39,8 +40,8 @@
     <string name="scene61">Dzwoniący telefon</string>
     <string name="scene62">Staw pod paskiem: odbijają się w nim liczba i przycisk</string>
     <string name="scene63">Cały poziom jest wydrukowany na kartce, której róg odstaje</string>
-    <string name="scene64">Odtwarzany film: przycisk pauzy i czas, który dochodzi do 1:40</string>
-    <string name="scene65">Strzałka myszy komputerowej i przycisk</string>
+    <string name="scene64">Telewizor: nasiono w doniczce, przycisk pauzy i czas, który dochodzi do 1:40; biedronka czeka</string>
+    <string name="scene65">Komputer na biurku: na ekranie strzałka i okno z przyciskiem, a obok mysz, która rusza się jak palec</string>
     <string name="scene66">Kostka do gry rozłożona na sześć ścianek i telefon z oczkami kostki, który obraca się jak twój</string>
     <string name="scene67">Plaster naklejony na pasek, z odklejającym się rogiem</string>
     <string name="scene68">Arkusz z dziewiętnastoma bąbelkami do przebicia i liczba, której pętle błyszczą jak one</string>
@@ -59,14 +60,14 @@
     <string name="scene82">Droga wysadzana drzewami po horyzont, maleńki pasek na samym jej końcu i szerokie kreski na pierwszym planie</string>
     <string name="scene83">Ikona gry i palec, który długo ją przyciska</string>
     <string name="scene84">Rozbitek na maleńkiej wyspie z palmą pogwizduje, jakby nigdy nic; pasek to horyzont, a na jego drugim końcu widać maleńki statek</string>
-    <string name="scene85">1 procent i dwa duże zera</string>
+    <string name="scene85">Neon pod paskiem głosi 1 procent; dwa zera spadły z niego na chodnik, zgaszone</string>
     <string name="scene86">Skarbonka świnka pod paskiem, z monetą wystającą do połowy ze szczeliny na grzbiecie</string>
     <string name="scene87">Pełny, bardzo cienki pasek, który co jakiś czas pęcznieje</string>
     <string name="scene88">Licznik, który dochodzi do miliona, i przycisk: plus 8. Ósemka co jakiś czas się przechyla</string>
     <string name="scene89">Sejf; pokrętło wygląda jak kierownica, a drzwi trzymają trzy rygle</string>
-    <string name="scene90">Kulka w rynnie bez końców; ściana oddziela ją od dziury po jej prawej stronie</string>
+    <string name="scene90">Mysz przed swoją norką, ser na drugim końcu paska, a między nimi gruby kot śpiący na grzbiecie</string>
     <string name="scene91">Sznurowadło zawiązane na kokardę</string>
-    <string name="scene92">Pasek napełnia się w równym tempie, a potem znika za ścianą, która zasłania jego drugą połowę</string>
+    <string name="scene92">Ktoś w kapeluszu rozwija dywan wzdłuż ulicy, a potem idzie dalej za domem z drzwiami na końcu; przycisk je otwiera</string>
     <string name="scene93">Dziewięć kropek na niezbyt czystym ekranie</string>
     <string name="scene94">Pasek z bladego plastiku, a nad nim lampa z łańcuszkiem, przesuwana po szynie</string>
     <string name="scene94_on">Lampa włączona, na %d%% szyny</string>

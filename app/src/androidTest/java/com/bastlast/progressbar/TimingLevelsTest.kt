@@ -74,8 +74,10 @@ class TimingLevelsTest : LevelPlayer() {
         waitForSecond(20)
         tap(at(R.id.button))
         assertTrue(!hasWon(32))
-        // From one second before to one after
-        waitForSecond(59)
+        // Too early by little, he sees stars, but the minute is not lost
+        waitForSecond(58)
+        tap(at(R.id.button))
+        rest(2_600)
         tap(at(R.id.button))
     }
 

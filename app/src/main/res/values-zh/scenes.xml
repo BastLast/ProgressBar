@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene7">一部挂在进度条下面的电梯，门上写着 100；门口等着河马、长颈鹿和企鹅，身上都写着自己的体重</string>
     <string name="scene21">一列火车停在进度条做的铁轨上，窗边有人挥手，然后等待</string>
     <string name="scene22">一架合拢的手风琴，在和进度条一样长的轨道中间，风箱微微起伏</string>
-    <string name="scene27">数字是反的。下方的印章随手机一起倾斜；旁边是它印出的图案：正着的数字和满满的进度条</string>
+    <string name="scene27">一场以饼干为注的牌局。狐狸、鹅和猫头鹰都把自己的牌扣着，却凑过来偷看你那张亮着的牌，咯咯直笑。这张牌会随手机一起翻面</string>
     <string name="scene29">有人戴着睡帽躺在床上，盖着进度条做的被子，睁着一只眼；旁边亮着一盏灯</string>
     <string name="scene28">从上方看的水平仪；圆玻璃中间有一个圈，一个气泡在它周围游荡</string>
     <string name="scene30">进度条是一条跑道，一架飞机在起点等待，手机正向外发出电波</string>
@@ -17,7 +18,7 @@
     <string name="scene38">一扇关着的门，有人敲了三下</string>
     <string name="scene39">一把装在盒子里的卷尺，上面有一个按钮</string>
     <string name="scene40">上下两根进度条，各有一个按钮，下面那根是灰色的</string>
-    <string name="scene41">进度条自己在填满，却从一个洞里漏出来</string>
+    <string name="scene41">进度条是一根自己灌满的水管，水流到薄弱处就会爆开；下面的水洼里漂着一只鸭子</string>
     <string name="scene42">进度条的位置是虚线，还有一个屏幕，箭头从上边缘向下</string>
     <string name="scene43">一根不再填满的粗进度条，和一把剪刀</string>
     <string name="scene44">数字站在进度条左端，进度条像跷跷板一样倾斜</string>
@@ -28,7 +29,7 @@
     <string name="scene49">一把挂锁，和一个输入密码的框</string>
     <string name="scene50">沙子全在下面的沙漏</string>
     <string name="scene51">一块没有进度条的白板，只有两滩墨水，在它本该开始和结束的地方，还有一支等待着的空水笔</string>
-    <string name="scene53">下着雨，一把撑开的伞遮住进度条</string>
+    <string name="scene53">下着雨，一个气鼓鼓的小人撑着大伞，不让进度条淋湿，风把伞边掀了起来</string>
     <string name="scene54">一颗滚动的弹珠，屏幕边缘的洞周围有一个跳动的圆环</string>
     <string name="scene55">关卡看起来离得太近了：数字的下半部分和一段进度条，非常巨大</string>
     <string name="scene56">盖着玻璃盖的平底锅里有二十六粒玉米，火很小，旋钮不时动一下</string>
@@ -39,8 +40,8 @@
     <string name="scene61">一部正在响的电话</string>
     <string name="scene62">进度条下面是池塘，倒映着数字和一个按钮</string>
     <string name="scene63">整个关卡印在一张纸上，一个角翘了起来</string>
-    <string name="scene64">一段正在播放的视频：一个暂停按钮，和一直走到 1:40 的时间</string>
-    <string name="scene65">电脑鼠标的箭头和一个按钮</string>
+    <string name="scene64">一台电视：花盆里一粒种子，一个暂停按钮，时间一直走到 1:40；一只瓢虫在等</string>
+    <string name="scene65">桌上一台电脑：屏幕上有一个箭头和一个带按钮的窗口，旁边的鼠标跟着手指动</string>
     <string name="scene66">一个展开成六个面的骰子，和一部带骰子点数、跟着你的手机转动的手机</string>
     <string name="scene67">进度条上贴着一块创可贴，一个角正在脱落</string>
     <string name="scene68">一张有十九个泡泡可以捏的气泡膜，和一个圈圈像泡泡一样发亮的数字</string>
@@ -59,14 +60,14 @@
     <string name="scene82">一条两旁种着树、通向地平线的路，尽头有一根极小的进度条，近处是宽宽的虚线</string>
     <string name="scene83">游戏的图标，和一根长按着它的手指</string>
     <string name="scene84">一个遇难者在长着棕榈树的小岛上吹着口哨，装作一切都好；进度条是海平线，另一端有一艘小小的船</string>
-    <string name="scene85">百分之一，和两个大大的零</string>
+    <string name="scene85">进度条下的霓虹灯牌写着百分之一；两个零从上面掉到人行道上，不亮了</string>
     <string name="scene86">进度条下方有一只小猪存钱罐，背上的投币口露出半枚硬币</string>
     <string name="scene87">一根满的、非常细的进度条，不时鼓起来</string>
     <string name="scene88">一个数到一百万的计数器，和一个按钮：加 8。这个 8 不时倾斜</string>
     <string name="scene89">一个保险箱，转盘像方向盘，三根插销锁着门</string>
-    <string name="scene90">一颗弹珠在没有尽头的滑槽里，一堵墙把它和右边的洞隔开</string>
+    <string name="scene90">洞口前有一只老鼠，进度条另一端有一块奶酪，中间一只胖猫正仰面大睡</string>
     <string name="scene91">系成蝴蝶结的鞋带</string>
-    <string name="scene92">进度条匀速填充，然后走到一堵墙后面，墙遮住了它的后半段</string>
+    <string name="scene92">一个戴帽子的人沿街铺开地毯，接着从一栋房子后面走过，房子尽头有一扇门；按钮能把它打开</string>
     <string name="scene93">不太干净的屏幕上有九个点</string>
     <string name="scene94">一根浅色塑料进度条，上方有一盏带拉链的灯，可沿轨道滑动</string>
     <string name="scene94_on">灯开着，在轨道的 %d%% 处</string>

@@ -1,8 +1,6 @@
 /* Written by ios/scripts/strings.py: do not edit */
 "achievements" = "Pencapaian ›";
 "back" = "Kembali";
-"challenges" = "Tantangan";
-"challenges_open" = "Tantangan ›";
 "code" = "Ada kode?";
 "code_crownicles" = "Oh iya, gim keren!";
 "code_good" = "Dapat satu token!";
@@ -10,6 +8,8 @@
 "code_wrong" = "Kode ini tidak berfungsi";
 "crownicles" = "Crownicles, gim petualangan abad pertengahan";
 "crownicles_url" = "https://crownicles.com/en/";
+"discord" = "Discord";
+"discord_url" = "https://discord.gg/UTjWH8NRvH";
 "frame" = "Bingkai untuk diisi";
 "game_center_no" = "Tidak, terima kasih";
 "game_center_offer" = "Pencapaian pertama!\nSimpan pencapaianmu di Game Center?\nJika tidak, tak ada yang keluar dari perangkatmu.";
@@ -71,8 +71,8 @@
 "hint_25_2" = "Ponselnya sendiri, dalam posisi datar, searah panah.";
 "hint_26_1" = "Kotak-kotak ini sedang memberitahumu sesuatu.";
 "hint_26_2" = "Katakan kembali pada mereka, dengan urutan yang sama.";
-"hint_27_1" = "Tulisan pada stempel selalu terbalik. Layarmu juga.";
-"hint_27_2" = "Stempel dipakai menghadap ke bawah. Tidak perlu meja.";
+"hint_27_1" = "Semua orang bisa melihat kartumu. Kartu mereka tidak terlihat siapa pun.";
+"hint_27_2" = "Kartumu adalah yang ada di tanganmu. Mainkan seperti mereka memainkan kartunya.";
 "hint_28_1" = "Gelembung ini tidak betah di lingkarannya.";
 "hint_28_2" = "Meja pasti jago soal ini.";
 "hint_29_1" = "Dia mengantuk. Tapi kamu terus menatapnya…";
@@ -183,8 +183,8 @@
 "hint_78_2" = "Kalau macet, jangan dipaksa. Kendurkan sedikit.";
 "hint_79_1" = "Ia elastis.";
 "hint_79_2" = "Tarik, lalu lepaskan. Lebih kuat dari itu.";
-"hint_7_1" = "Hitung dulu, baru tekan.";
-"hint_7_2" = "Tepat 100, tidak lebih satu pun. Dua tombol cukup.";
+"hint_7_1" = "Lift hanya berangkat kalau tepat 100. Masih muat satu lagi, yang ringan.";
+"hint_7_2" = "Siapa yang belum masuk?";
 "hint_80_1" = "Lihat dari sudut lain.";
 "hint_80_2" = "Miringkan pelan-pelan: jarak tiap potongan tidak sama.";
 "hint_81_1" = "Yakin sudah benar sisinya?";
@@ -265,7 +265,7 @@
 "scene22" = "Akordeon tertutup di tengah rel sepanjang bar; lipatannya sedikit bernapas";
 "scene23" = "Kompas di atas peta dengan bar sebagai skalanya; huruf besar di piringannya, dan tanda di bagian atas wadahnya";
 "scene25" = "Piringan hitam berputar, dengan panah di labelnya; lengan pemutarnya adalah bilahnya";
-"scene27" = "Angkanya terbalik seperti di cermin. Di bawahnya, stempel ikut miring bersama ponsel; di sebelahnya, hasil capnya: angka yang benar dan bilah penuh";
+"scene27" = "Permainan kartu dengan taruhan biskuit. Rubah, angsa, dan burung hantu menutup kartu mereka, lalu mengintip kartumu yang terbuka sambil terkikik. Kartu itu berbalik bersama ponsel";
 "scene28" = "Waterpas dilihat dari atas; di tengah kaca bundarnya ada lingkaran, dan gelembung yang berkeliaran di sekitarnya";
 "scene29" = "Seseorang di tempat tidur bertopi tidur, berselimut bilah, membuka satu mata; lampu menyala di sampingnya";
 "scene31" = "Mesin fotokopi di bawah bar: sepotong bar terletak di kacanya, dan selembar kertas kosong keluar darinya";
@@ -277,7 +277,7 @@
 "scene38" = "Pintu tertutup; seseorang mengetuk tiga kali";
 "scene39" = "Pita pengukur dalam wadahnya, dengan sebuah tombol di atasnya";
 "scene40" = "Dua bar, satu di bawah yang lain, masing-masing dengan tombolnya; yang di bawah berwarna abu-abu";
-"scene41" = "Bar terisi sendiri, tetapi bocor lewat sebuah lubang";
+"scene41" = "Bar ini pipa yang terisi sendiri, dan pecah saat air sampai di titik lemah; seekor bebek mengapung di genangan di bawahnya";
 "scene42" = "Garis putus-putus di tempat bar, dan layar dengan panah turun dari tepi atasnya";
 "scene43" = "Bar tebal yang berhenti terisi, dan sebuah gunting";
 "scene44" = "Angka berdiri di ujung kiri bar, yang miring seperti jungkat-jungkit";
@@ -288,7 +288,7 @@
 "scene49" = "Gembok, dan kolom untuk menulis kata sandi";
 "scene50" = "Jam pasir dengan semua pasirnya di bawah";
 "scene51" = "Papan tulis putih tanpa bar: hanya dua noda tinta di tempat bar seharusnya mulai dan berakhir, dan sebuah spidol kosong yang menunggu";
-"scene53" = "Hujan turun, dan payung terbuka menutupi bar";
+"scene53" = "Hujan turun; seseorang yang mungil dan cemberut menjaga bar tetap kering di bawah payung besar, dan angin mengangkat tepinya";
 "scene54" = "Kelereng yang menggelinding, dan cincin berdenyut mengelilingi lubang di tepi layar";
 "scene55" = "Level terlihat dari jarak yang terlalu dekat: bagian bawah angka dan sepotong bar, sangat besar";
 "scene56" = "Wajan bertutup kaca dengan dua puluh enam butir jagung, di atas api yang sangat kecil; kenopnya sesekali tersentak";
@@ -300,11 +300,12 @@
 "scene61" = "Telepon yang berdering";
 "scene62" = "Kolam di bawah bar: angka dan sebuah tombol terpantul di dalamnya";
 "scene63" = "Seluruh level tercetak di selembar kertas yang satu sudutnya terangkat";
-"scene64" = "Video yang sedang diputar: tombol jeda, dan waktu yang berjalan sampai 1:40";
-"scene65" = "Panah tetikus komputer, dan sebuah tombol";
+"scene64" = "Sebuah televisi: benih di dalam pot, tombol jeda, dan waktu yang berjalan sampai 1:40; seekor kepik menunggu";
+"scene65" = "Komputer di atas meja: panah dan jendela dengan tombol di layarnya, serta tetikus yang bergerak seperti jari";
 "scene66" = "Dadu yang dibuka menjadi enam sisi, dan ponsel bertitik dadu yang berputar seperti ponselmu";
 "scene67" = "Plester yang menempel di bar, satu sudutnya terlepas";
 "scene68" = "Selembar plastik dengan sembilan belas gelembung untuk dipecahkan, dan angka yang lingkarannya mengilap seperti gelembung itu";
+"scene7" = "Lift yang tergantung pada bar, dengan tulisan 100 di atas pintunya; di depannya menunggu kuda nil, jerapah, dan penguin, masing-masing dengan beratnya";
 "scene70" = "Empat baris bata dengan satu kolom kosong, dan sebuah balok panjang tergeletak di atasnya";
 "scene71" = "Angka dua digit, dan bar yang terisi sebanyak itu";
 "scene72" = "Kelereng di awal bar, dan mata yang mengawasinya";
@@ -319,14 +320,14 @@
 "scene82" = "Jalan yang diapit pepohonan sampai ke cakrawala, bar mungil di ujungnya, dan garis putus-putus lebar di latar depan";
 "scene83" = "Ikon permainan, dan jari yang menekannya lama";
 "scene84" = "Orang terdampar di pulau mungil dengan pohon kelapa bersiul seolah semua baik-baik saja; bar adalah cakrawala, dan kapal mungil ada di ujung lainnya";
-"scene85" = "1 persen, dan dua angka nol besar";
+"scene85" = "Papan neon di bawah bar bertuliskan 1 persen; dua angka nol jatuh ke trotoar, padam";
 "scene86" = "Celengan babi di bawah bilah, sekeping koin separuh keluar dari celah di punggungnya";
 "scene87" = "Bar penuh, sangat tipis, yang sesekali menggembung";
 "scene88" = "Penghitung yang naik sampai satu juta, dan sebuah tombol: tambah 8. Angka 8 sesekali miring";
 "scene89" = "Brankas; kenopnya mirip setir, dan tiga gerendel menahan pintunya";
-"scene90" = "Bola di jalur yang terbuka di kedua ujungnya, dan tembok di antara bola dan cincin";
+"scene90" = "Tikus di depan lubangnya, keju di ujung lain bar, dan di antaranya seekor kucing gemuk tidur telentang";
 "scene91" = "Tali sepatu yang diikat pita";
-"scene92" = "Bar terisi dengan laju tetap, lalu masuk ke balik dinding yang menyembunyikan paruh keduanya";
+"scene92" = "Seseorang bertopi membentangkan karpet di sepanjang jalan, lalu terus berjalan di belakang rumah yang punya pintu di ujungnya; tombol membukanya";
 "scene93" = "Sembilan titik di layar yang tidak begitu bersih";
 "scene94" = "Bar dari plastik pucat, dan lampu berantai yang bergeser pada rel di atasnya";
 "scene94_off" = "Lampu mati, %d%% bar berpendar";
@@ -344,7 +345,6 @@
 "slider" = "Penggeser";
 "sound" = "Suara";
 "speedrun" = "Speedrun";
-"speedrun_short" = "Semua level, melawan waktu";
 "stuck" = "Hei, buntu?";
 "swipe" = "Bola di relnya";
 "the_end" = "Hebat, semua bilah sudah penuh!\nTerima kasih sudah bermain. Akan ada level baru.";

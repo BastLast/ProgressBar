@@ -27,8 +27,8 @@
         <item>スマホはまわりの明るさを感じています。光をあげないで。</item>
     </string-array>
     <string-array name="hints_7">
-        <item>押す前に、まず計算。</item>
-        <item>ぴったり100。1でも多いとだめ。ボタンは二つで十分。</item>
+        <item>ぴったり100でないと動きません。あとひとり、軽いのが乗れます。</item>
+        <item>まだ乗っていないのは誰？</item>
     </string-array>
     <string-array name="hints_8">
         <item>すべらせながら、上のバーから目を離さないで。</item>
@@ -107,8 +107,8 @@
         <item>同じ順番で、言い返してあげて。</item>
     </string-array>
     <string-array name="hints_27">
-        <item>スタンプの文字は裏返しです。この画面も同じです。</item>
-        <item>スタンプは、面を下にして使うもの。机はいりません。</item>
+        <item>あなたのカードは、みんなに丸見え。みんなのカードは、誰にも見えません。</item>
+        <item>あなたのカードは、いま手に持っているもの。みんなと同じように出しましょう。</item>
     </string-array>
     <string-array name="hints_28">
         <item>この気泡、円の中でじっとしてくれません。</item>

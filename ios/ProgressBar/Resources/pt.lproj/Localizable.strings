@@ -1,8 +1,6 @@
 /* Written by ios/scripts/strings.py: do not edit */
 "achievements" = "Conquistas ›";
 "back" = "Voltar";
-"challenges" = "Desafios";
-"challenges_open" = "Desafios ›";
 "code" = "Um código?";
 "code_crownicles" = "Ah, sim, que jogão!";
 "code_good" = "Mais uma ficha!";
@@ -10,6 +8,8 @@
 "code_wrong" = "Este código não faz nada";
 "crownicles" = "Crownicles, um jogo de aventura medieval";
 "crownicles_url" = "https://crownicles.com/en/";
+"discord" = "Discord";
+"discord_url" = "https://discord.gg/UTjWH8NRvH";
 "frame" = "Uma moldura para preencher";
 "game_center_no" = "Agora não";
 "game_center_offer" = "Primeira conquista!\nGuardar as suas no Game Center?\nSenão, nada sai do seu aparelho.";
@@ -71,8 +71,8 @@
 "hint_25_2" = "O próprio celular, deitado, no sentido da seta.";
 "hint_26_1" = "Os quadrados estão dizendo alguma coisa.";
 "hint_26_2" = "Diga de volta para eles, na mesma ordem.";
-"hint_27_1" = "Um carimbo é escrito ao contrário. Sua tela também.";
-"hint_27_2" = "Um carimbo se usa virado para baixo. Não precisa de mesa.";
+"hint_27_1" = "Todo mundo vê a sua carta. Ninguém vê as deles.";
+"hint_27_2" = "A sua carta é a que está na sua mão. Jogue-a como eles jogam as deles.";
 "hint_28_1" = "Esta bolha não para dentro do círculo.";
 "hint_28_2" = "Uma mesa faria isso muito bem.";
 "hint_29_1" = "Ele está com sono. Mas você não para de olhar…";
@@ -183,8 +183,8 @@
 "hint_78_2" = "Quando emperrar, não force. Dê uma folga a ele.";
 "hint_79_1" = "Ela é elástica.";
 "hint_79_2" = "Puxe e solte. Mais forte que isso.";
-"hint_7_1" = "Faça as contas antes de apertar.";
-"hint_7_2" = "100 exatos, nem um a mais. Dois botões bastam.";
+"hint_7_1" = "Ele só sai com 100 exatos. Ainda cabe mais um, bem leve.";
+"hint_7_2" = "Quem ainda não entrou?";
 "hint_80_1" = "Olhe de outro ângulo.";
 "hint_80_2" = "Incline devagar: as peças não estão todas à mesma distância.";
 "hint_81_1" = "Tem certeza de que está do lado certo?";
@@ -265,7 +265,7 @@
 "scene22" = "Um acordeão fechado no meio de um trilho do tamanho de uma barra; o fole respira um pouco";
 "scene23" = "Uma bússola sobre um mapa cuja escala é a barra; uma letra grande no mostrador e uma marca no alto da caixa";
 "scene25" = "Um disco girando, com uma seta no rótulo; o braço do toca-discos é a barra";
-"scene27" = "O número está espelhado. Embaixo, um carimbo se inclina com o celular; ao lado, sua marca: o número do lado certo e uma barra cheia";
+"scene27" = "Um jogo de cartas valendo biscoitos. Uma raposa, uma gansa e uma coruja mantêm as cartas viradas para baixo e se debruçam sobre a sua, que está virada para cima, dando risadinhas. Ela vira junto com o celular";
 "scene28" = "Um nível de bolha visto de cima; no meio do vidro redondo, um anel, e uma bolha que passeia em volta";
 "scene29" = "Alguém na cama de touca, com a barra como edredom, mantém um olho aberto; ao lado há um abajur aceso";
 "scene31" = "Uma copiadora sob a barra: sobre o vidro há um pedaço de barra, e dela sai uma folha vazia";
@@ -277,7 +277,7 @@
 "scene38" = "Uma porta fechada; alguém bate três vezes";
 "scene39" = "Uma trena em seu estojo, com um botão em cima";
 "scene40" = "Duas barras, uma embaixo da outra, cada uma com seu botão; a de baixo é cinza";
-"scene41" = "A barra se enche sozinha, mas vaza por um buraco";
+"scene41" = "A barra é um cano que se enche sozinho e estoura quando a água chega a um ponto fraco; um pato boia na poça embaixo";
 "scene42" = "Um tracejado no lugar da barra, e uma tela com uma seta que desce da borda de cima";
 "scene43" = "Uma barra grossa que para de encher, e uma tesoura";
 "scene44" = "O número está na ponta esquerda da barra, que se inclina como uma gangorra";
@@ -288,7 +288,7 @@
 "scene49" = "Um cadeado, e um campo para escrever uma senha";
 "scene50" = "Uma ampulheta com toda a areia embaixo";
 "scene51" = "Um quadro branco sem barra: só duas manchas de tinta, onde ela deveria começar e terminar, e uma canetinha vazia que espera";
-"scene53" = "Está chovendo, e um guarda-chuva aberto cobre a barra";
+"scene53" = "Está chovendo; alguém pequeno e rabugento mantém a barra seca sob um grande guarda-chuva, e o vento levanta as bordas";
 "scene54" = "Uma bolinha que rola, e um anel que pulsa em volta de um buraco na borda da tela";
 "scene55" = "O nível é visto de perto demais: a parte de baixo dos algarismos e um pedaço da barra, enormes";
 "scene56" = "Uma frigideira com tampa de vidro e vinte e seis grãos de milho, em fogo bem baixo; o botão dá um pulinho de vez em quando";
@@ -300,11 +300,12 @@
 "scene61" = "Um telefone tocando";
 "scene62" = "Um lago sob a barra: o número e um botão se refletem nele";
 "scene63" = "O nível inteiro está impresso em uma folha, com um canto levantado";
-"scene64" = "Um vídeo em reprodução: um botão de pausa, e um tempo que vai até 1:40";
-"scene65" = "Uma seta de mouse de computador, e um botão";
+"scene64" = "Uma televisão: uma semente em um vaso, um botão de pausa e um tempo que vai até 1:40; uma joaninha espera";
+"scene65" = "Um computador em uma mesa: uma seta e uma janela com um botão na tela, e um mouse que se move como o dedo";
 "scene66" = "Um dado desdobrado em seis faces, e um celular com pontos de dado que gira como o seu";
 "scene67" = "Um curativo colado na barra, com um canto se soltando";
 "scene68" = "Uma folha de dezenove bolhas para estourar, e um número cujas voltas brilham como elas";
+"scene7" = "Um elevador pendurado na barra, com 100 escrito acima das portas; no corredor, um hipopótamo, uma girafa e um pinguim, cada um com seu peso escrito";
 "scene70" = "Quatro fileiras de tijolos com uma coluna vazia, e uma peça comprida deitada acima delas";
 "scene71" = "Um número de dois algarismos e uma barra cheia na mesma medida";
 "scene72" = "Uma bolinha no começo da barra, e um olho que a observa";
@@ -319,14 +320,14 @@
 "scene82" = "Uma estrada ladeada de árvores até o horizonte, uma barra minúscula lá no fim, e faixas largas em primeiro plano";
 "scene83" = "O ícone do jogo, e um dedo que o mantém pressionado";
 "scene84" = "Um náufrago em uma ilha minúscula com uma palmeira assobia como se estivesse tudo bem; a barra é o horizonte, e na outra ponta há um navio minúsculo";
-"scene85" = "1 por cento, e dois zeros grandes";
+"scene85" = "Um letreiro de neon embaixo da barra diz 1 por cento; dois zeros caíram dele na calçada, apagados";
 "scene86" = "Um cofrinho de porquinho sob a barra, com uma moeda meio para fora da fenda nas costas";
 "scene87" = "Uma barra cheia, bem fina, que incha de vez em quando";
 "scene88" = "Um contador que vai até um milhão, e um botão: mais 8. O 8 se inclina de vez em quando";
 "scene89" = "Um cofre; o disco parece um volante, e três trincos seguram a porta";
-"scene90" = "Uma bola num trilho aberto nas duas pontas, e um muro entre ela e um anel";
+"scene90" = "Um rato diante da sua toca, um queijo na outra ponta da barra e, entre os dois, um gato gordo dormindo de costas";
 "scene91" = "Um cadarço amarrado em laço";
-"scene92" = "A barra se enche em ritmo constante, depois passa por trás de uma parede que esconde sua segunda metade";
+"scene92" = "Alguém de chapéu desenrola um tapete por uma rua e segue por trás de uma casa com uma porta no fim; o botão abre a porta";
 "scene93" = "Nove pontos em uma tela não muito limpa";
 "scene94" = "Uma barra de plástico pálido e uma lâmpada com correntinha que desliza por um trilho acima dela";
 "scene94_off" = "Lâmpada apagada, %d%% da barra brilha";
@@ -344,7 +345,6 @@
 "slider" = "Um controle deslizante";
 "sound" = "Som";
 "speedrun" = "Speedrun";
-"speedrun_short" = "Todos os níveis, contra o relógio";
 "stuck" = "Ei, travou?";
 "swipe" = "Uma bola no trilho";
 "the_end" = "Parabéns, todas as barras estão cheias!\nObrigado por jogar. Mais níveis virão.";

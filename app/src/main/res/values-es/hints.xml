@@ -27,8 +27,8 @@
         <item>El teléfono nota la luz que lo rodea. Déjalo sin ella.</item>
     </string-array>
     <string-array name="hints_7">
-        <item>Echa cuentas antes de pulsar.</item>
-        <item>100 exactos, ni uno más. Con dos botones basta.</item>
+        <item>Solo sale con 100 exactos. Queda sitio para uno más, uno ligero.</item>
+        <item>¿Quién no ha subido todavía?</item>
     </string-array>
     <string-array name="hints_8">
         <item>Desliza, sin perder de vista la barra de arriba.</item>
@@ -107,8 +107,8 @@
         <item>Repíteselo, en el mismo orden.</item>
     </string-array>
     <string-array name="hints_27">
-        <item>Un sello de goma está escrito al revés. Tu pantalla también.</item>
-        <item>Un sello se usa boca abajo. No hace falta una mesa.</item>
+        <item>Todos ven tu carta. Nadie ve las suyas.</item>
+        <item>Tu carta es la que tienes en la mano. Juégala como ellos juegan las suyas.</item>
     </string-array>
     <string-array name="hints_28">
         <item>Esta burbuja no se queda en su círculo.</item>

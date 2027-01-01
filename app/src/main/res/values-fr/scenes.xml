@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene7">Un ascenseur suspendu à la barre, 100 écrit au-dessus de ses portes ; sur le palier, un hippopotame, une girafe et un pingouin, chacun avec son poids écrit dessus</string>
     <string name="scene21">Un train à l\'arrêt sur un rail qui est la barre ; à une fenêtre, quelqu\'un fait signe de la main, puis attend</string>
     <string name="scene22">Un accordéon fermé, au milieu d\'un rail long comme une barre ; son soufflet respire un peu</string>
-    <string name="scene27">Le nombre est en miroir. Dessous, un tampon encreur penche avec le téléphone ; à côté, son empreinte : le nombre à l\'endroit et une barre pleine</string>
+    <string name="scene27">Une partie de cartes dont l\'enjeu est des biscuits. Un renard, une oie et un hibou gardent leurs cartes face cachée et se penchent sur la vôtre, face visible, en ricanant. Elle se retourne avec le téléphone</string>
     <string name="scene29">Quelqu\'un au lit, en bonnet de nuit, avec la barre pour couette, garde un œil ouvert ; une lampe est allumée à côté</string>
     <string name="scene28">Un niveau à bulle vu de dessus ; au milieu de son verre rond, un cercle, et une bulle qui se promène autour</string>
     <string name="scene30">Un avion attend au début d\'une piste qui est la barre ; des ondes partent du téléphone</string>
@@ -17,7 +18,7 @@
     <string name="scene38">Une porte fermée ; on y frappe trois coups</string>
     <string name="scene39">Un mètre ruban dans son boîtier, avec un bouton dessus</string>
     <string name="scene40">Deux barres l\'une sous l\'autre, chacune avec son bouton ; celle du bas est grise</string>
-    <string name="scene41">La barre se remplit toute seule, mais fuit par un trou</string>
+    <string name="scene41">La barre est un tuyau qui se remplit tout seul, et éclate quand l\'eau arrive à un point faible ; un canard flotte sur la flaque en dessous</string>
     <string name="scene42">Des pointillés à la place de la barre, et un écran avec une flèche qui descend de son bord haut</string>
     <string name="scene43">Une barre épaisse qui ne se remplit plus, et une paire de ciseaux</string>
     <string name="scene44">Le nombre est posé au bout gauche de la barre, qui penche comme une bascule</string>
@@ -28,7 +29,7 @@
     <string name="scene49">Un cadenas, et un champ où écrire un mot de passe</string>
     <string name="scene50">Un sablier dont tout le sable est en bas</string>
     <string name="scene51">Un tableau blanc sans barre : seulement deux taches d\'encre, là où elle devrait commencer et finir, et un feutre vide qui attend</string>
-    <string name="scene53">Il pleut, et un parapluie ouvert couvre la barre</string>
+    <string name="scene53">Il pleut ; un petit personnage grognon garde la barre au sec sous un grand parapluie, dont le vent soulève les bords</string>
     <string name="scene54">Une bille qui roule, et un anneau qui bat autour d\'un trou au bord de l\'écran</string>
     <string name="scene55">Le niveau est vu de beaucoup trop près : le bas des chiffres et un bout de la barre, énormes</string>
     <string name="scene56">Une poêle sous un couvercle en verre, avec vingt-six grains de maïs, sur un feu tout bas ; son bouton tressaille de temps en temps</string>
@@ -39,8 +40,8 @@
     <string name="scene61">Un téléphone qui sonne</string>
     <string name="scene62">Un étang sous la barre : le nombre et un bouton s\'y reflètent</string>
     <string name="scene63">Tout le niveau est imprimé sur une feuille, dont un coin rebique</string>
-    <string name="scene64">Une vidéo en lecture : un bouton pause, et un compteur qui va jusqu\'à 1:40</string>
-    <string name="scene65">Une flèche de souris d\'ordinateur, et un bouton</string>
+    <string name="scene64">Une télévision : une graine dans un pot, un bouton pause, et un compteur qui va jusqu\'à 1:40 ; une coccinelle attend</string>
+    <string name="scene65">Un ordinateur sur un bureau : une flèche et une fenêtre avec un bouton à l\'écran, et une souris qui bouge comme le doigt</string>
     <string name="scene66">Un dé déplié en six faces, et un téléphone à points de dé qui tourne comme le vôtre</string>
     <string name="scene67">Un pansement collé sur la barre, dont un coin se décolle</string>
     <string name="scene68">Une feuille de dix-neuf bulles à éclater, et un nombre dont les boucles brillent comme elles</string>
@@ -59,14 +60,14 @@
     <string name="scene82">Une route bordée d\'arbres jusqu\'à l\'horizon, une barre minuscule tout au bout, et de larges pointillés au premier plan</string>
     <string name="scene83">L\'icône du jeu, et un doigt appuyé longuement dessus</string>
     <string name="scene84">Un naufragé sur une île minuscule avec un palmier sifflote comme si tout allait bien ; la barre est l\'horizon, et un tout petit bateau est à l\'autre bout</string>
-    <string name="scene85">1 pour cent, et deux gros zéros</string>
+    <string name="scene85">Une enseigne au néon sous la barre dit 1 pour cent ; deux zéros en sont tombés sur le trottoir, éteints</string>
     <string name="scene86">Une tirelire cochon sous la barre, une pièce à moitié sortie de la fente de son dos</string>
     <string name="scene87">Une barre pleine, toute fine, qui gonfle par moments</string>
     <string name="scene88">Un compteur qui va jusqu\'à un million, et un bouton : plus 8. Le 8 penche par moments</string>
     <string name="scene89">Un coffre-fort ; son cadran ressemble à un volant, et trois verrous tiennent la porte</string>
-    <string name="scene90">Une bille dans une glissière sans bouts ; un mur la sépare d\'un trou, à sa droite</string>
+    <string name="scene90">Une souris devant son trou, un fromage à l\'autre bout de la barre et, entre les deux, un gros chat endormi sur le dos</string>
     <string name="scene91">Un lacet noué</string>
-    <string name="scene92">La barre se remplit régulièrement, puis passe derrière un mur qui cache sa seconde moitié</string>
+    <string name="scene92">Quelqu\'un en chapeau déroule un tapis le long d\'une rue, puis continue derrière une maison qui a une porte au bout ; le bouton l\'ouvre</string>
     <string name="scene93">Neuf points sur un écran pas tout à fait propre</string>
     <string name="scene94">Une barre en plastique pâle, et une lampe à chaînette qui coulisse sur un rail au-dessus</string>
     <string name="scene94_on">Lampe allumée, à %d %% du rail</string>

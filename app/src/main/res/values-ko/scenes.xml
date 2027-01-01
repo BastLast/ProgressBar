@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene7">막대에 매달린 엘리베이터, 문 위에는 100이라고 쓰여 있음. 그 앞에서 몸무게가 적힌 하마, 기린, 펭귄이 기다림</string>
     <string name="scene21">막대로 된 레일 위에 멈춰 선 기차. 한 창문에서 누군가 손을 흔들고 기다림</string>
     <string name="scene22">막대만큼 긴 레일 한가운데 닫힌 아코디언. 주름통이 살짝 숨을 쉼</string>
-    <string name="scene27">숫자가 거울처럼 뒤집혀 있음. 아래에는 휴대폰과 함께 기우는 도장, 옆에는 찍힌 자국: 똑바른 숫자와 가득 찬 막대</string>
+    <string name="scene27">비스킷을 건 카드 게임. 여우와 거위와 부엉이는 자기 카드를 엎어 두고, 앞면이 보이는 당신의 카드를 들여다보며 킥킥거림. 카드는 휴대폰과 함께 뒤집힘</string>
     <string name="scene29">잠옷 모자를 쓰고 막대를 이불 삼아 누워 한쪽 눈을 뜨고 있는 누군가. 옆에는 램프가 켜져 있다</string>
     <string name="scene28">위에서 본 수평계. 둥근 유리 가운데에 고리가 있고, 기포가 그 주위를 떠돎</string>
     <string name="scene30">활주로가 된 막대 끝에서 비행기가 기다리고, 휴대폰에서 전파가 퍼져 나감</string>
@@ -17,7 +18,7 @@
     <string name="scene38">닫힌 문. 누군가 세 번 노크함</string>
     <string name="scene39">케이스에 든 줄자. 위에 버튼이 있음</string>
     <string name="scene40">위아래로 놓인 막대 두 개와 각각의 버튼. 아래 막대는 회색임</string>
-    <string name="scene41">막대가 저절로 차오르지만 구멍으로 새고 있음</string>
+    <string name="scene41">막대는 저절로 차오르는 관이고, 물이 약한 곳에 닿으면 터짐. 아래 웅덩이에는 오리가 떠 있음</string>
     <string name="scene42">막대 자리에 점선, 그리고 위쪽 끝에서 화살표가 내려오는 화면</string>
     <string name="scene43">더 이상 차지 않는 두꺼운 막대와 가위</string>
     <string name="scene44">숫자가 막대 왼쪽 끝에 서 있고, 막대는 시소처럼 기울어 있음</string>
@@ -28,7 +29,7 @@
     <string name="scene49">자물쇠와 비밀번호 입력란</string>
     <string name="scene50">모래가 모두 아래에 있는 모래시계</string>
     <string name="scene51">막대가 없는 화이트보드. 시작과 끝이 있어야 할 곳에 잉크 얼룩 두 개만 있고, 빈 사인펜이 기다리고 있음</string>
-    <string name="scene53">비가 내리고, 펼친 우산이 막대를 가리고 있음</string>
+    <string name="scene53">비가 내리고, 뾰로통한 꼬마가 커다란 우산으로 막대를 젖지 않게 지키고 있음. 바람에 우산 가장자리가 들림</string>
     <string name="scene54">굴러가는 구슬과 화면 가장자리 구멍 둘레에서 뛰는 고리</string>
     <string name="scene55">너무 가까이에서 본 레벨. 숫자 아랫부분과 막대 일부가 아주 크게 보임</string>
     <string name="scene56">유리 뚜껑을 덮은 프라이팬에 옥수수 알 스물여섯 개. 불은 아주 약하고, 손잡이가 이따금 움찔함</string>
@@ -39,8 +40,8 @@
     <string name="scene61">울리는 전화기</string>
     <string name="scene62">막대 아래 연못에 숫자와 버튼이 비침</string>
     <string name="scene63">레벨 전체가 종이에 인쇄되어 있고 한쪽 모서리가 들려 있음</string>
-    <string name="scene64">재생 중인 동영상. 일시정지 버튼과 1:40까지 가는 시간</string>
-    <string name="scene65">컴퓨터 마우스 화살표와 버튼</string>
+    <string name="scene64">텔레비전: 화분 속 씨앗, 일시정지 버튼, 1:40까지 가는 시간. 무당벌레가 기다림</string>
+    <string name="scene65">책상 위 컴퓨터: 화면에는 화살표와 버튼이 있는 창, 옆에는 손가락처럼 움직이는 마우스</string>
     <string name="scene66">여섯 면으로 펼친 주사위와, 주사위 눈이 있고 내 휴대폰처럼 돌아가는 휴대폰</string>
     <string name="scene67">막대에 붙은 반창고. 한쪽 모서리가 떨어지고 있음</string>
     <string name="scene68">터뜨릴 수 있는 뽁뽁이 열아홉 개와, 고리 부분이 똑같이 반짝이는 숫자</string>
@@ -59,14 +60,14 @@
     <string name="scene82">나무가 늘어선 지평선까지 뻗은 길, 그 끝의 아주 작은 막대, 그리고 앞쪽의 넓은 점선</string>
     <string name="scene83">게임 아이콘과 그것을 길게 누르는 손가락</string>
     <string name="scene84">야자수가 있는 작은 섬에서 아무렇지 않은 듯 휘파람을 부는 조난자. 막대는 수평선이고 반대쪽 끝에 아주 작은 배가 있음</string>
-    <string name="scene85">1퍼센트와 커다란 0 두 개</string>
+    <string name="scene85">막대 아래 네온사인에 1퍼센트라고 쓰여 있음. 0 두 개가 꺼진 채 보도에 떨어져 있음</string>
     <string name="scene86">바 아래에 서 있는 돼지 저금통, 등의 구멍으로 동전이 반쯤 나와 있음</string>
     <string name="scene87">가득 찬 아주 가는 막대. 가끔 부풀어 오름</string>
     <string name="scene88">백만까지 올라가는 계수기와 더하기 8 버튼. 8이 가끔 기울어짐</string>
     <string name="scene89">금고. 다이얼은 운전대처럼 생겼고, 빗장 세 개가 문을 잠그고 있음</string>
-    <string name="scene90">끝이 없는 홈에 놓인 구슬. 오른쪽에 있는 구멍과의 사이를 벽이 막고 있음</string>
+    <string name="scene90">구멍 앞의 쥐, 막대 반대쪽 끝의 치즈, 그리고 그 사이에서 배를 드러내고 자는 뚱뚱한 고양이</string>
     <string name="scene91">리본으로 묶인 신발 끈</string>
-    <string name="scene92">막대가 일정한 속도로 차오르다가, 뒤쪽 절반을 가리는 벽 뒤로 들어감</string>
+    <string name="scene92">모자 쓴 사람이 길을 따라 카펫을 펼치다가, 끝에 문이 있는 집 뒤로 계속 걸어감. 버튼이 문을 엶</string>
     <string name="scene93">그다지 깨끗하지 않은 화면 위의 점 아홉 개</string>
     <string name="scene94">옅은 색 플라스틱 막대와, 그 위 레일을 따라 움직이는 줄 달린 램프</string>
     <string name="scene94_on">램프 켜짐, 레일의 %d%% 위치</string>

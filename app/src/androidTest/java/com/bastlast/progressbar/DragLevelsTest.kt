@@ -12,12 +12,14 @@ import com.bastlast.progressbar.levels.LongBrick
 import com.bastlast.progressbar.levels.MarbleHerding
 import com.bastlast.progressbar.levels.MouseArrow
 import com.bastlast.progressbar.levels.SleepingCat
+import com.bastlast.progressbar.levels.TwoZeros
+import com.bastlast.progressbar.levels.Umbrella
 import com.bastlast.progressbar.levels.ZipFastener
 import com.bastlast.progressbar.levels.id
 import java.util.Calendar
 import kotlin.math.PI
-import kotlin.math.cos
 import kotlin.math.abs
+import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.sin
 import org.junit.Assert.assertEquals
@@ -61,15 +63,17 @@ class DragLevelsTest : LevelPlayer() {
     }
 
     @Test fun umbrella() = play(53) {
-        val bar = box(R.id.bar)
-        val umbrella = resources.displayMetrics.widthPixels / 2f to bar.top * 0.5f
-        swipe(umbrella, umbrella.first + 190 * dp to umbrella.second)
-        rest(4_000)
-        assertTrue("the edges get wet, no more", filled() in 5..26)
+        val level = this as Umbrella
+        live(2_500)
+        assertEquals("it is dry under there", 0, filled())
+        // Aside, they want it back; and a short pull only stretches it
+        drag(0f to 40f, 150f to 40f, settle = 1_500)
+        drag(0f to 40f, 0f to -10f)
+        assertTrue("a few drops, no more", filled() <= 15)
         assertNotWonYet(53)
-        val moved = umbrella.first + 190 * dp to umbrella.second
-        swipe(moved, moved.first to moved.second - 80 * dp)
-        rest(5_000)
+        drag(0f to 40f, 0f to -130f, steps = 30, settle = 500)
+        assertTrue("turned over", onScreen { level.isBowl })
+        live(13_000)
     }
 
     @Test fun wrongClock() = play(58) {
@@ -213,16 +217,19 @@ class DragLevelsTest : LevelPlayer() {
     }
 
     @Test fun twoZeros() = play(85) {
-        drag(-285f to 112f, 60f to 78f)
+        fun zero(index: Int) = onScreen { (this as TwoZeros).zerosAt[index] }
+        drag(zero(0), 60f to 88f)
         rest(500)
         assertEquals(10, filled())
-        drag(285f to 112f, 120f to 78f)
+        drag(zero(1), 120f to 88f)
+        rest(300)
     }
 
     @Test fun twoZeros_onTheLeft() = mistake(85, highest = 1) {
-        drag(-285f to 112f, -60f to 78f)
+        fun zero(index: Int) = onScreen { (this as TwoZeros).zerosAt[index] }
+        drag(zero(0), -90f to 88f)
         rest(400)
-        drag(285f to 112f, -90f to 78f)
+        drag(zero(1), -90f to 88f)
         rest(400)
     }
 

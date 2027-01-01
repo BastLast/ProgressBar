@@ -27,8 +27,8 @@
         <item>Ponsel merasakan cahaya di sekitarnya. Jauhkan dia dari cahaya.</item>
     </string-array>
     <string-array name="hints_7">
-        <item>Hitung dulu, baru tekan.</item>
-        <item>Tepat 100, tidak lebih satu pun. Dua tombol cukup.</item>
+        <item>Lift hanya berangkat kalau tepat 100. Masih muat satu lagi, yang ringan.</item>
+        <item>Siapa yang belum masuk?</item>
     </string-array>
     <string-array name="hints_8">
         <item>Geser, sambil melirik bilah yang di atas.</item>
@@ -107,8 +107,8 @@
         <item>Katakan kembali pada mereka, dengan urutan yang sama.</item>
     </string-array>
     <string-array name="hints_27">
-        <item>Tulisan pada stempel selalu terbalik. Layarmu juga.</item>
-        <item>Stempel dipakai menghadap ke bawah. Tidak perlu meja.</item>
+        <item>Semua orang bisa melihat kartumu. Kartu mereka tidak terlihat siapa pun.</item>
+        <item>Kartumu adalah yang ada di tanganmu. Mainkan seperti mereka memainkan kartunya.</item>
     </string-array>
     <string-array name="hints_28">
         <item>Gelembung ini tidak betah di lingkarannya.</item>

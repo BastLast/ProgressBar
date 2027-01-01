@@ -1,13 +1,11 @@
 name: Release
 
-# Once the CI of master is green, a version that has no tag yet goes to its store, once approved, then gets its tag
-# and its release on GitHub. Without a new version, nothing happens.
+# A tag is what releases. v2.5.0 sends the Android game to Google Play, and the iPhone build to TestFlight if it is new;
+# ios-v2.5.0-26 sends that iPhone build alone. The whole CI passes first, and each store waits for its approval.
 # By hand, builds and signs both games to see that it still can be done, and sends nothing.
 on:
-  workflow_run:
-    workflows: [CI]
-    types: [completed]
-    branches: [master]
+  push:
+    tags: ['v*', 'ios-v*']
   workflow_dispatch:
 
 permissions:
@@ -19,16 +17,12 @@ defaults:
     shell: bash
 
 env:
-  SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
-  SENT: ${{ github.event_name == 'workflow_run' }}
+  SHA: ${{ github.sha }}
+  SENT: ${{ github.event_name == 'push' }}
 
 jobs:
   plan:
     name: What is new
-    # The CI of a pull request from a fork whose branch is called master ends up here too: it is not ours
-    if: >-
-      github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' &&
-      github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -42,16 +36,26 @@ jobs:
       - id: plan
         run: |
           python3 scripts/release.py check
-          python3 scripts/release.py plan | tee -a "$GITHUB_OUTPUT" "$GITHUB_STEP_SUMMARY"
+          if [ "$SENT" = true ]; then
+            git merge-base --is-ancestor HEAD origin/master || { echo "::error::this tag is not on master"; exit 1; }
+            tag="$GITHUB_REF_NAME"
+          fi
+          python3 scripts/release.py plan ${tag:+"$tag"} | tee -a "$GITHUB_OUTPUT" "$GITHUB_STEP_SUMMARY"
+
+  ci:
+    name: CI
+    needs: plan
+    if: github.event_name == 'push'
+    uses: ./.github/workflows/ci.yml
 
   android:
     name: Android
-    needs: plan
-    if: needs.plan.outputs.android || github.event_name == 'workflow_dispatch'
+    needs: [plan, ci]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && (github.event_name == 'workflow_dispatch' || (needs.ci.result == 'success' && needs.plan.outputs.android)) }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     concurrency: release-android
-    # Holds the secrets, opens to master only, and waits for the go-ahead of its reviewer
+    # Holds the secrets, opens to the tags of versions only, and waits for the go-ahead of its reviewer
     environment: google-play
     permissions:
       contents: write
@@ -63,9 +67,6 @@ jobs:
         with:
           ref: ${{ env.SHA }}
           fetch-depth: 0
-      - name: Nobody sent it while this was waiting
-        if: env.SENT == 'true'
-        run: test "$(python3 scripts/release.py plan | sed -n 's/^android=//p')" = "$TAG"
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -105,12 +106,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/release.py notes "$TAG" > "$RUNNER_TEMP/notes.md"
-          gh release create "$TAG" "ProgressBar-${TAG#v}.apk" --target "$SHA" --title "ProgressBar ${TAG#v}" --notes-file "$RUNNER_TEMP/notes.md"
+          # Who makes the tag from the page of the releases has made the release as well
+          gh release view "$TAG" > /dev/null 2>&1 || gh release create "$TAG" --verify-tag --title "ProgressBar ${TAG#v}" --notes-file "$RUNNER_TEMP/notes.md"
+          gh release edit "$TAG" --title "ProgressBar ${TAG#v}" --notes-file "$RUNNER_TEMP/notes.md"
+          gh release upload "$TAG" "ProgressBar-${TAG#v}.apk" --clobber
 
   iphone:
     name: iPhone
-    needs: plan
-    if: needs.plan.outputs.iphone || github.event_name == 'workflow_dispatch'
+    needs: [plan, ci]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && (github.event_name == 'workflow_dispatch' || (needs.ci.result == 'success' && needs.plan.outputs.iphone)) }}
     runs-on: xcode-27
     timeout-minutes: 45
     concurrency: release-iphone
@@ -124,9 +128,6 @@ jobs:
         with:
           ref: ${{ env.SHA }}
           fetch-depth: 0
-      - name: Nobody sent it while this was waiting
-        if: env.SENT == 'true'
-        run: test "$(python3 scripts/release.py plan | sed -n 's/^iphone=//p')" = "$TAG"
       - name: Build and sign
         env:
           CERTIFICATE: ${{ secrets.IOS_CERTIFICATE }}
@@ -137,7 +138,7 @@ jobs:
         with:
           name: iphone-release
           path: ${{ runner.temp }}/release/*.dSYM.zip
-      - name: ${{ github.event_name == 'workflow_run' && 'Send to TestFlight' || 'Ask Apple whether it would take it' }}
+      - name: ${{ github.event_name == 'push' && 'Send to TestFlight' || 'Ask Apple whether it would take it' }}
         env:
           KEY: ${{ secrets.APP_STORE_KEY }}
           KEY_ID: ${{ secrets.APP_STORE_KEY_ID }}
@@ -156,9 +157,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           { python3 scripts/release.py notes "$TAG"; echo; echo "On TestFlight. The App Store follows once Apple has reviewed it."; } > "$RUNNER_TEMP/notes.md"
-          gh release create "$TAG" --target "$SHA" --prerelease --title "ProgressBar for iPhone ${TAG#ios-v}" --notes-file "$RUNNER_TEMP/notes.md"
+          # Its tag does not exist yet when it is that of Android that started this
+          gh release view "$TAG" > /dev/null 2>&1 || gh release create "$TAG" --target "$SHA" --prerelease --title "ProgressBar for iPhone ${TAG#ios-v}" --notes-file "$RUNNER_TEMP/notes.md"
       # Last, since Apple takes its time: the build is sent and tagged whatever happens here
-      - name: ${{ github.event_name == 'workflow_run' && 'Tell the testers what is new' || 'App Store Connect lets it in' }}
+      - name: ${{ github.event_name == 'push' && 'Tell the testers what is new' || 'App Store Connect lets it in' }}
         env:
           KEY: ${{ secrets.APP_STORE_KEY }}
           KEY_ID: ${{ secrets.APP_STORE_KEY_ID }}

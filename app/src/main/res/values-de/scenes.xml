@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene7">Ein Aufzug, der am Balken hängt, über den Türen steht 100; davor warten ein Nilpferd, eine Giraffe und ein Pinguin, jeder mit seinem Gewicht beschriftet</string>
     <string name="scene21">Ein haltender Zug auf einer Schiene, die der Balken ist; an einem Fenster winkt jemand und wartet dann</string>
     <string name="scene22">Ein geschlossenes Akkordeon in der Mitte einer Schiene, so lang wie ein Balken; sein Balg atmet ein wenig</string>
-    <string name="scene27">Die Zahl ist spiegelverkehrt. Darunter neigt sich ein Stempel mit dem Handy; daneben sein Abdruck: die Zahl richtig herum und ein voller Balken</string>
+    <string name="scene27">Ein Kartenspiel um Kekse. Fuchs, Gans und Eule haben ihre Karten verdeckt liegen und beugen sich kichernd über deine, die offen liegt. Sie dreht sich mit dem Handy um</string>
     <string name="scene29">Jemand liegt mit Schlafmütze im Bett, der Balken als Decke, und hält ein Auge offen; daneben brennt eine Lampe</string>
     <string name="scene28">Eine Wasserwaage von oben; in der Mitte ihres runden Glases ein Ring und eine Blase, die darum herumwandert</string>
     <string name="scene30">Ein Flugzeug wartet am Anfang einer Startbahn, die der Balken ist; vom Handy gehen Wellen aus</string>
@@ -17,7 +18,7 @@
     <string name="scene38">Eine geschlossene Tür; jemand klopft dreimal</string>
     <string name="scene39">Ein Maßband in seinem Gehäuse, mit einem Knopf obendrauf</string>
     <string name="scene40">Zwei Balken untereinander, jeder mit seinem Knopf; der untere ist grau</string>
-    <string name="scene41">Der Balken füllt sich von selbst, verliert aber durch ein Loch</string>
+    <string name="scene41">Der Balken ist ein Rohr, das sich von selbst füllt und platzt, wenn das Wasser eine schwache Stelle erreicht; auf der Pfütze darunter schwimmt eine Ente</string>
     <string name="scene42">Striche statt des Balkens und ein Bildschirm mit einem Pfeil, der vom oberen Rand kommt</string>
     <string name="scene43">Ein dicker Balken, der sich nicht weiter füllt, und eine Schere</string>
     <string name="scene44">Die Zahl steht am linken Ende des Balkens, der sich wie eine Wippe neigt</string>
@@ -28,7 +29,7 @@
     <string name="scene49">Ein Vorhängeschloss und ein Feld für ein Passwort</string>
     <string name="scene50">Eine Sanduhr, deren Sand ganz unten liegt</string>
     <string name="scene51">Eine weiße Tafel ohne Balken: nur zwei Tintenkleckse, wo er anfangen und enden sollte, und ein leerer Filzstift, der wartet</string>
-    <string name="scene53">Es regnet, und ein offener Regenschirm bedeckt den Balken</string>
+    <string name="scene53">Es regnet; jemand Kleines und Mürrisches hält den Balken unter einem großen Schirm trocken, und der Wind hebt dessen Ränder</string>
     <string name="scene54">Eine rollende Murmel und ein pulsierender Ring um ein Loch am Bildschirmrand</string>
     <string name="scene55">Das Level ist viel zu nah zu sehen: der untere Teil der Ziffern und ein Stück des Balkens, riesig</string>
     <string name="scene56">Eine Pfanne unter einem Glasdeckel, mit sechsundzwanzig Maiskörnern, auf ganz kleiner Flamme; ihr Knopf zuckt ab und zu</string>
@@ -39,8 +40,8 @@
     <string name="scene61">Ein klingelndes Telefon</string>
     <string name="scene62">Ein Teich unter dem Balken: Die Zahl und ein Knopf spiegeln sich darin</string>
     <string name="scene63">Das ganze Level ist auf ein Blatt gedruckt, eine Ecke steht ab</string>
-    <string name="scene64">Ein laufendes Video: eine Pausetaste und eine Zeit, die bis 1:40 geht</string>
-    <string name="scene65">Der Pfeil einer Computermaus und ein Knopf</string>
+    <string name="scene64">Ein Fernseher: ein Samen in einem Topf, eine Pausentaste und eine Zeit, die bis 1:40 läuft; ein Marienkäfer wartet</string>
+    <string name="scene65">Ein Computer auf einem Tisch: ein Pfeil und ein Fenster mit einem Knopf auf dem Bildschirm, und eine Maus, die sich wie der Finger bewegt</string>
     <string name="scene66">Ein in sechs Flächen aufgeklappter Würfel und ein Handy mit Würfelaugen, das sich wie deins dreht</string>
     <string name="scene67">Ein Pflaster klebt auf dem Balken, eine Ecke löst sich</string>
     <string name="scene68">Eine Folie mit neunzehn Blasen zum Zerdrücken und eine Zahl, deren Schlaufen wie sie glänzen</string>
@@ -59,14 +60,14 @@
     <string name="scene82">Eine von Bäumen gesäumte Straße bis zum Horizont, ganz hinten ein winziger Balken und vorne breite Striche</string>
     <string name="scene83">Das Symbol des Spiels und ein Finger, der lange darauf drückt</string>
     <string name="scene84">Eine gestrandete Person auf einer winzigen Insel mit Palme pfeift, als wäre alles in Ordnung; der Balken ist der Horizont, an seinem anderen Ende ein winziges Schiff</string>
-    <string name="scene85">1 Prozent und zwei große Nullen</string>
+    <string name="scene85">Eine Leuchtreklame unter dem Balken sagt 1 Prozent; zwei Nullen sind davon auf den Gehweg gefallen und leuchten nicht</string>
     <string name="scene86">Ein Sparschwein unter dem Balken, eine Münze ragt halb aus dem Schlitz auf seinem Rücken</string>
     <string name="scene87">Ein voller, ganz dünner Balken, der ab und zu anschwillt</string>
     <string name="scene88">Ein Zähler, der bis zu einer Million geht, und ein Knopf: plus 8. Die 8 neigt sich ab und zu</string>
     <string name="scene89">Ein Tresor; seine Drehscheibe sieht aus wie ein Lenkrad, drei Riegel halten die Tür</string>
-    <string name="scene90">Eine Murmel in einer Rinne ohne Enden; eine Wand trennt sie von einem Loch rechts von ihr</string>
+    <string name="scene90">Eine Maus vor ihrem Loch, ein Käse am anderen Ende des Balkens, und dazwischen schläft eine dicke Katze auf dem Rücken</string>
     <string name="scene91">Ein zur Schleife gebundener Schnürsenkel</string>
-    <string name="scene92">Der Balken füllt sich gleichmäßig und verschwindet dann hinter einer Wand, die seine zweite Hälfte verdeckt</string>
+    <string name="scene92">Jemand mit Hut rollt auf einer Straße einen Teppich aus und geht dann hinter einem Haus weiter, das am Ende eine Tür hat; der Knopf öffnet sie</string>
     <string name="scene93">Neun Punkte auf einem nicht ganz sauberen Bildschirm</string>
     <string name="scene94">Ein Balken aus blassem Plastik und eine Lampe mit Kette, die auf einer Schiene darüber gleitet</string>
     <string name="scene94_on">Lampe an, bei %d %% der Schiene</string>

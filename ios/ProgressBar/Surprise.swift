@@ -48,3 +48,20 @@ final class BananaRain: UIView {
 
     required init?(coder: NSCoder) { nil }
 }
+
+extension Screen {
+    func play(_ surprise: Surprise) {
+        Sounds.shared.play(.token)
+        switch surprise {
+        case .bananas: addSubview(BananaRain(over: self))
+        case .crownicles:
+            ask(text("code_crownicles"), [
+                key(text("back"), "close") { [unowned self] in self.dismissQuestion() },
+                key("crownicles.com", "site") { [unowned self] in
+                    self.dismissQuestion()
+                    if let site = URL(string: text("crownicles_url")) { UIApplication.shared.open(site) }
+                }
+            ])
+        }
+    }
+}

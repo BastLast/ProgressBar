@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene7">Un ascensore appeso alla barra, con scritto 100 sopra le porte; sul pianerottolo un ippopotamo, una giraffa e un pinguino, ognuno con il suo peso addosso</string>
     <string name="scene21">Un treno fermo su un binario che è la barra; da un finestrino qualcuno saluta con la mano, poi aspetta</string>
     <string name="scene22">Una fisarmonica chiusa, al centro di un binario lungo come una barra; il suo mantice respira un po\'</string>
-    <string name="scene27">Il numero è allo specchio. Sotto, un timbro si inclina con il telefono; accanto, la sua impronta: il numero dritto e una barra piena</string>
+    <string name="scene27">Una partita a carte con in palio dei biscotti. Una volpe, un\'oca e un gufo tengono le carte coperte e si sporgono sulla tua, che è scoperta, ridacchiando. Si gira insieme al telefono</string>
     <string name="scene29">Qualcuno a letto con il berretto da notte, la barra per trapunta, tiene un occhio aperto; accanto una lampada è accesa</string>
     <string name="scene28">Una livella vista dall’alto; al centro del vetro rotondo un anello, e una bolla che gli gira intorno</string>
     <string name="scene30">Un aereo aspetta all\'inizio di una pista, che è la barra; dal telefono partono delle onde</string>
@@ -17,7 +18,7 @@
     <string name="scene38">Una porta chiusa; qualcuno bussa tre volte</string>
     <string name="scene39">Un metro a nastro nella sua custodia, con un pulsante sopra</string>
     <string name="scene40">Due barre, una sotto l’altra, ognuna con il suo pulsante; quella in basso è grigia</string>
-    <string name="scene41">La barra si riempie da sola, ma perde da un buco</string>
+    <string name="scene41">La barra è un tubo che si riempie da solo e scoppia quando l\'acqua arriva a un punto debole; un\'anatra galleggia sulla pozzanghera sotto</string>
     <string name="scene42">Dei trattini al posto della barra, e uno schermo con una freccia che scende dal bordo superiore</string>
     <string name="scene43">Una barra spessa che smette di riempirsi, e un paio di forbici</string>
     <string name="scene44">Il numero sta sull’estremità sinistra della barra, inclinata come un’altalena</string>
@@ -28,7 +29,7 @@
     <string name="scene49">Un lucchetto, e un campo dove scrivere una password</string>
     <string name="scene50">Una clessidra con tutta la sabbia in basso</string>
     <string name="scene51">Una lavagna bianca senza barra: solo due macchie d’inchiostro, dove dovrebbe iniziare e finire, e un pennarello vuoto che aspetta</string>
-    <string name="scene53">Piove, e un ombrello aperto copre la barra</string>
+    <string name="scene53">Piove; qualcuno piccolo e imbronciato tiene la barra all\'asciutto sotto un grande ombrello, e il vento ne solleva i bordi</string>
     <string name="scene54">Una biglia che rotola, e un anello che pulsa attorno a un buco sul bordo dello schermo</string>
     <string name="scene55">Il livello è visto da troppo vicino: la parte bassa delle cifre e un pezzo della barra, enormi</string>
     <string name="scene56">Una padella sotto un coperchio di vetro, con ventisei chicchi di mais, su un fuoco bassissimo; la manopola ogni tanto sussulta</string>
@@ -39,8 +40,8 @@
     <string name="scene61">Un telefono che squilla</string>
     <string name="scene62">Uno stagno sotto la barra: vi si riflettono il numero e un pulsante</string>
     <string name="scene63">Tutto il livello è stampato su un foglio, con un angolo sollevato</string>
-    <string name="scene64">Un video in riproduzione: un pulsante di pausa, e un tempo che arriva a 1:40</string>
-    <string name="scene65">La freccia di un mouse da computer, e un pulsante</string>
+    <string name="scene64">Un televisore: un seme in un vaso, un pulsante di pausa e un tempo che arriva a 1:40; una coccinella aspetta</string>
+    <string name="scene65">Un computer su una scrivania: una freccia e una finestra con un pulsante sullo schermo, e un mouse che si muove come il dito</string>
     <string name="scene66">Un dado aperto in sei facce, e un telefono con i punti di un dado che gira come il tuo</string>
     <string name="scene67">Un cerotto attaccato alla barra, con un angolo che si stacca</string>
     <string name="scene68">Un foglio di diciannove bolle da scoppiare, e un numero i cui anelli brillano come loro</string>
@@ -59,14 +60,14 @@
     <string name="scene82">Una strada fiancheggiata da alberi fino all’orizzonte, una barra minuscola in fondo, e larghi trattini in primo piano</string>
     <string name="scene83">L’icona del gioco, e un dito che la tiene premuta a lungo</string>
     <string name="scene84">Un naufrago su un\'isoletta con una palma fischietta come se niente fosse; la barra è l\'orizzonte, e all\'altro capo c\'è una minuscola nave</string>
-    <string name="scene85">1 per cento, e due grandi zeri</string>
+    <string name="scene85">Un’insegna al neon sotto la barra dice 1 per cento; due zeri sono caduti sul marciapiede, spenti</string>
     <string name="scene86">Un salvadanaio a forma di maialino sotto la barra, con una moneta che sporge dalla fessura sul dorso</string>
     <string name="scene87">Una barra piena, sottilissima, che ogni tanto si gonfia</string>
     <string name="scene88">Un contatore che arriva a un milione, e un pulsante: più 8. L’8 ogni tanto si inclina</string>
     <string name="scene89">Una cassaforte; la manopola sembra un volante, e tre chiavistelli tengono la porta</string>
-    <string name="scene90">Una biglia in una guida senza estremità; un muro la separa da un buco, alla sua destra</string>
+    <string name="scene90">Un topo davanti alla sua tana, un formaggio all\'altro capo della barra e, in mezzo, un grosso gatto che dorme sulla schiena</string>
     <string name="scene91">Un laccio annodato a fiocco</string>
-    <string name="scene92">La barra si riempie a ritmo costante, poi passa dietro un muro che nasconde la sua seconda metà</string>
+    <string name="scene92">Qualcuno con il cappello srotola un tappeto lungo una strada, poi prosegue dietro una casa con una porta in fondo; il pulsante la apre</string>
     <string name="scene93">Nove punti su uno schermo non proprio pulito</string>
     <string name="scene94">Una barra di plastica pallida e una lampada con catenella che scorre su un binario sopra di essa</string>
     <string name="scene94_on">Lampada accesa, al %d%% del binario</string>

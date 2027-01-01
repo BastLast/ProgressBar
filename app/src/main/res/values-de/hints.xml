@@ -27,8 +27,8 @@
         <item>Das Handy spürt das Licht um sich herum. Halt es davon fern.</item>
     </string-array>
     <string-array name="hints_7">
-        <item>Erst rechnen, dann drücken.</item>
-        <item>Genau 100, und nicht eins mehr. Zwei Knöpfe reichen.</item>
+        <item>Er fährt nur mit genau 100 los. Einer passt noch rein, ein leichter.</item>
+        <item>Wer ist noch nicht eingestiegen?</item>
     </string-array>
     <string-array name="hints_8">
         <item>Schieb, und behalte den Balken oben im Auge.</item>
@@ -107,8 +107,8 @@
         <item>Sag es ihnen nach, in derselben Reihenfolge.</item>
     </string-array>
     <string-array name="hints_27">
-        <item>Ein Stempel ist spiegelverkehrt. Dein Bildschirm auch.</item>
-        <item>Gestempelt wird mit dem Gesicht nach unten. Ein Tisch ist nicht nötig.</item>
+        <item>Alle sehen deine Karte. Ihre sieht niemand.</item>
+        <item>Deine Karte ist die in deiner Hand. Spiel sie so wie die anderen ihre.</item>
     </string-array>
     <string-array name="hints_28">
         <item>Diese Blase will nicht in ihrem Kreis bleiben.</item>

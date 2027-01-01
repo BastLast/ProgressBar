@@ -61,15 +61,34 @@ final class HardTests: XCTestCase {
 
     func testFromTheMenuToTheFirstLevel() {
         game.menu()
-        press("challenges")
-        XCTAssertTrue(game.screen is Challenges)
-        press("card_hardcore")
-        XCTAssertTrue(game.screen is HardPage)
-        XCTAssertNil(find("go_on"))
-        press("start")
+        XCTAssertNotNil(find("levels"))
+        press("hardcore")
+        XCTAssertTrue(game.screen is Menu)
+        XCTAssertNil(find("levels"), "the same menu, turned to the other mode")
+        XCTAssertFalse((find("restart") as! Key).isEnabled, "nothing to start again")
+        press("play")
         XCTAssertEqual(level.id, 1)
         XCTAssertEqual(level.mode, .climb)
         XCTAssertEqual(level.paint.fill, Hardcore.paint(1, .colour).fill)
+    }
+
+    func testTheMenuRemembersItsMode() {
+        climb(to: 4)
+        game.hard.isOn = true
+        game.menu()
+        press("restart")
+        XCTAssertEqual(game.hard.next, 4, "asked first")
+        press("stay")
+        press("restart")
+        press("sure")
+        XCTAssertEqual(level.id, 1)
+        XCTAssertEqual(level.mode, .climb)
+        XCTAssertTrue(Hard(store: own, base: game.progress).isOn)
+        game.menu()
+        press("hardcore")
+        XCTAssertNotNil(find("levels"))
+        press("play")
+        XCTAssertTrue(game.screen is TheEnd, "the game itself, all won here")
     }
 
     func testAFallStartsTheLevelAgainAndAWinGoesOn() {
@@ -97,26 +116,29 @@ final class HardTests: XCTestCase {
         XCTAssertEqual(game.hard.elapsed, 6.1, accuracy: 0.6)
         // The way back: the climb is kept
         let later = Hard(store: own, base: game.progress)
-        game.show(HardPage(game))
+        game.hard.isOn = true
+        game.menu()
         XCTAssertEqual(later.next, 4)
         XCTAssertEqual(later.total, 1)
-        press("go_on")
+        press("play")
         XCTAssertEqual(level.id, 4)
     }
 
     func testLeavingAfterATouchIsAFall() {
         climb(to: 5)
         pass(2)
-        game.show(HardPage(game))
+        game.hard.isOn = true
+        game.menu()
         XCTAssertEqual(game.hard.total, 0, "untouched, it can be left")
-        press("go_on")
+        press("play")
         pass(2)
         level.filled = 20
         pass(0.1)
-        game.show(HardPage(game))
+        game.hard.isOn = true
+        game.menu()
         XCTAssertEqual(game.hard.total, 1)
         // The game killed in the middle of a try
-        press("go_on")
+        press("play")
         pass(2)
         level.filled = 20
         pass(0.1)
@@ -377,7 +399,8 @@ final class HardTests: XCTestCase {
             level.slept()
             pass(0.7)
         }
-        game.show(HardPage(game))
+        game.hard.isOn = true
+        game.menu()
         XCTAssertEqual(saved("climb.base"), base)
     }
 }

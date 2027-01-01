@@ -66,8 +66,9 @@ enum Debug {
         case "settings": return Settings(game)
         case "end": return TheEnd(game)
         case "speedrun": return Speedrun(game)
-        case "challenges": return Challenges(game)
-        case "hard": return HardPage(game)
+        case "hard":
+            game.hard.isOn = true
+            return Menu(game)
         case "hardend": return HardEnd(game)
         case "practice": return LevelChoice(game, isPractice: true)
         case "workshop": return Workshop(game)

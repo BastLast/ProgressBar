@@ -117,7 +117,8 @@ final class ObjectTests: Player {
         for _ in 0..<4 { app.buttons["digit1"].tap() }
         assertWon(52)
     }
-    func testUmbrella() { open(53); drag(W / 2, H / 2, W / 2, H / 2 - 110); assertWon(53) }
+    func testUmbrella() { open(53); drag(W / 2, H * 0.55, W / 2, H * 0.55 - 170, hold: 0.5); assertWon(53) }
+    func testLeakyBar() { open(41); for hole in [0.35, 0.62, 0.86] as [CGFloat] { at(barLeft + barWidth * hole, barY).press(forDuration: 4) }; assertWon(41) }
     func testPondReflection() {
         open(62)
         for (x, y) in [(0.24, 54), (0.14, 100), (0.33, 76)] as [(CGFloat, CGFloat)] { at(W * x, barY - y).tap(); usleep(500_000) }
@@ -150,7 +151,7 @@ final class ObjectTests: Player {
         drag(W * 0.76, H - 76, W / 2 + 150, barY + 34)
         assertWon(85)
     }
-    func testAroundTheScreen() { open(90); drag(W * 0.7, H * 0.9, W * 0.3, H * 0.9); assertWon(90) }
+    func testAroundTheScreen() { open(90); drag(W * 0.3, H * 0.25, W * 0.7, H * 0.25); sleep(4); for side in [-0.2, 0.2, -0.2, 0.2] as [CGFloat] { drag(W * (0.5 - side), H * 0.25, W * (0.5 + side), H * 0.25); sleep(2) }; assertWon(90) }
     func testShoeLace() { open(91); drag(W / 2 + 210, barY + 150, W / 2 + 290, H - 20); assertWon(91) }
     /// One too many first, then all by the bar: dragged, then touched.
     func testPouringGlasses() {
@@ -182,7 +183,7 @@ final class PhoneTests: Player {
     func testShakePhone() { play(18, "shake") }
     func testCompass() { play(23, "north") }
     func testSpinPhone() { play(25, "spin") }
-    func testRubberStamp() { play(27, "face") }
+    func testCardGame() { play(27, "face") }
     func testSpiritLevel() { play(28, "flat") }
     func testWeightless() { play(36, "drop") }
     func testKnockKnock() { play(38, "knock") }
@@ -294,7 +295,7 @@ final class UprightTests: Player {
 
     func testMissingPiece() { open(37); snap("37"); drag(W / 2, below, W / 2 + 10, barY); assertWon(37) }
     func testGoBack() { open(33); snap("33"); for _ in 0..<3 { drag(4, H / 2, W * 0.4, H / 2) }; assertWon(33) }
-    func testAroundTheScreen() { open(90); snap("90"); drag(W * 0.7, H * 0.9, W * 0.3, H * 0.9); assertWon(90) }
+    func testAroundTheScreen() { open(90); snap("90"); for side in [-0.2, 0.2, -0.2, 0.2] as [CGFloat] { drag(W * (0.5 - side), H * 0.25, W * (0.5 + side), H * 0.25); sleep(2) }; assertWon(90) }
 
     /// From the edge of the screen itself, well above the level.
     func testHiddenBar() {
@@ -359,11 +360,16 @@ final class SystemTests: Player {
         launch()
         app.buttons["settings"].firstMatch.tap()
         XCTAssertTrue(app.staticTexts["tokens"].label.hasPrefix("Tokens: 1."))
+        XCTAssertFalse(app.buttons["code"].exists, "only one place for codes")
+        app.buttons["back"].tap()
+        app.buttons["workshop"].tap()
         app.buttons["code"].tap()
         let field = app.textFields["field"]
         XCTAssertTrue(field.waitForExistence(timeout: 30))
         field.typeText("FZBYE ifea\n")
         app.buttons["ok"].tap()
+        app.buttons["back"].tap()
+        app.buttons["settings"].firstMatch.tap()
         XCTAssertTrue(app.staticTexts["tokens"].label.hasPrefix("Tokens: 2."))
         app.buttons["look_full"].tap()
         XCTAssertTrue(app.buttons["look_full"].isSelected)

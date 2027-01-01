@@ -3,7 +3,7 @@ import XCTest
 
 final class SurpriseTests: XCTestCase {
     private var window: GameWindow!
-    private var settings: Settings!
+    private var screen: Workshop!
 
     override func setUp() {
         UserDefaults().removePersistentDomain(forName: "surprise")
@@ -12,8 +12,8 @@ final class SurpriseTests: XCTestCase {
         window.rootViewController = game
         window.isHidden = false
         game.view.frame = window.bounds
-        settings = Settings(game)
-        game.show(settings)
+        screen = Workshop(game)
+        game.show(screen)
     }
 
     func testTheWordsAreKnownHoweverTheyAreWritten() {
@@ -25,17 +25,17 @@ final class SurpriseTests: XCTestCase {
     }
 
     func testBananasFallThenAreGone() {
-        settings.play(.bananas)
-        XCTAssertTrue(settings.subviews.contains { $0 is BananaRain })
+        screen.play(.bananas)
+        XCTAssertTrue(screen.subviews.contains { $0 is BananaRain })
         // The last one falls after 4.2 seconds, or later on a busy machine
         let limit = Date().addingTimeInterval(30)
-        while settings.subviews.contains(where: { $0 is BananaRain }), Date() < limit { RunLoop.main.run(until: Date().addingTimeInterval(0.1)) }
-        XCTAssertFalse(settings.subviews.contains { $0 is BananaRain })
+        while screen.subviews.contains(where: { $0 is BananaRain }), Date() < limit { RunLoop.main.run(until: Date().addingTimeInterval(0.1)) }
+        XCTAssertFalse(screen.subviews.contains { $0 is BananaRain })
     }
 
     func testCrowniclesIsPraised() {
-        settings.play(.crownicles)
-        XCTAssertNotNil(settings.question)
-        settings.dismissQuestion()
+        screen.play(.crownicles)
+        XCTAssertNotNil(screen.question)
+        screen.dismissQuestion()
     }
 }

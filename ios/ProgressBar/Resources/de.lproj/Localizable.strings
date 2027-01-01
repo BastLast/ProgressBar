@@ -1,8 +1,6 @@
 /* Written by ios/scripts/strings.py: do not edit */
 "achievements" = "Erfolge ›";
 "back" = "Zurück";
-"challenges" = "Herausforderungen";
-"challenges_open" = "Herausforderungen ›";
 "code" = "Ein Code?";
 "code_crownicles" = "Oh ja, super Spiel!";
 "code_good" = "Eine Marke mehr!";
@@ -10,6 +8,8 @@
 "code_wrong" = "Dieser Code bewirkt nichts";
 "crownicles" = "Crownicles, ein mittelalterliches Abenteuerspiel";
 "crownicles_url" = "https://crownicles.com/en/";
+"discord" = "Discord";
+"discord_url" = "https://discord.gg/UTjWH8NRvH";
 "frame" = "Ein Rahmen zum Füllen";
 "game_center_no" = "Nein danke";
 "game_center_offer" = "Erster Erfolg!\nDeine in Game Center sichern?\nSonst verlässt nichts dein Gerät.";
@@ -71,8 +71,8 @@
 "hint_25_2" = "Das Handy selbst, flach liegend, in Pfeilrichtung.";
 "hint_26_1" = "Die Quadrate wollen dir etwas sagen.";
 "hint_26_2" = "Sag es ihnen nach, in derselben Reihenfolge.";
-"hint_27_1" = "Ein Stempel ist spiegelverkehrt. Dein Bildschirm auch.";
-"hint_27_2" = "Gestempelt wird mit dem Gesicht nach unten. Ein Tisch ist nicht nötig.";
+"hint_27_1" = "Alle sehen deine Karte. Ihre sieht niemand.";
+"hint_27_2" = "Deine Karte ist die in deiner Hand. Spiel sie so wie die anderen ihre.";
 "hint_28_1" = "Diese Blase will nicht in ihrem Kreis bleiben.";
 "hint_28_2" = "Ein Tisch könnte das richtig gut.";
 "hint_29_1" = "Es ist müde. Aber du schaust es die ganze Zeit an …";
@@ -183,8 +183,8 @@
 "hint_78_2" = "Wenn er hakt, keine Gewalt. Gib ihm etwas Spiel.";
 "hint_79_1" = "Er ist dehnbar.";
 "hint_79_2" = "Zieh dran, dann lass los. Da geht noch mehr.";
-"hint_7_1" = "Erst rechnen, dann drücken.";
-"hint_7_2" = "Genau 100, und nicht eins mehr. Zwei Knöpfe reichen.";
+"hint_7_1" = "Er fährt nur mit genau 100 los. Einer passt noch rein, ein leichter.";
+"hint_7_2" = "Wer ist noch nicht eingestiegen?";
 "hint_80_1" = "Sieh es aus einem anderen Blickwinkel.";
 "hint_80_2" = "Neige sanft: Die Teile sind nicht alle gleich weit weg.";
 "hint_81_1" = "Sicher, dass er richtig herum ist?";
@@ -265,7 +265,7 @@
 "scene22" = "Ein geschlossenes Akkordeon in der Mitte einer Schiene, so lang wie ein Balken; sein Balg atmet ein wenig";
 "scene23" = "Ein Kompass auf einer Karte, deren Maßstab der Balken ist; ein großer Buchstabe auf der Scheibe und eine Marke oben am Gehäuse";
 "scene25" = "Eine Schallplatte, die sich dreht, mit einem Pfeil auf dem Etikett; der Tonarm ist der Balken";
-"scene27" = "Die Zahl ist spiegelverkehrt. Darunter neigt sich ein Stempel mit dem Handy; daneben sein Abdruck: die Zahl richtig herum und ein voller Balken";
+"scene27" = "Ein Kartenspiel um Kekse. Fuchs, Gans und Eule haben ihre Karten verdeckt liegen und beugen sich kichernd über deine, die offen liegt. Sie dreht sich mit dem Handy um";
 "scene28" = "Eine Wasserwaage von oben; in der Mitte ihres runden Glases ein Ring und eine Blase, die darum herumwandert";
 "scene29" = "Jemand liegt mit Schlafmütze im Bett, der Balken als Decke, und hält ein Auge offen; daneben brennt eine Lampe";
 "scene31" = "Ein Kopierer unter dem Balken: Auf seinem Glas liegt ein Stück Balken, und ein leeres Blatt kommt heraus";
@@ -277,7 +277,7 @@
 "scene38" = "Eine geschlossene Tür; jemand klopft dreimal";
 "scene39" = "Ein Maßband in seinem Gehäuse, mit einem Knopf obendrauf";
 "scene40" = "Zwei Balken untereinander, jeder mit seinem Knopf; der untere ist grau";
-"scene41" = "Der Balken füllt sich von selbst, verliert aber durch ein Loch";
+"scene41" = "Der Balken ist ein Rohr, das sich von selbst füllt und platzt, wenn das Wasser eine schwache Stelle erreicht; auf der Pfütze darunter schwimmt eine Ente";
 "scene42" = "Striche statt des Balkens und ein Bildschirm mit einem Pfeil, der vom oberen Rand kommt";
 "scene43" = "Ein dicker Balken, der sich nicht weiter füllt, und eine Schere";
 "scene44" = "Die Zahl steht am linken Ende des Balkens, der sich wie eine Wippe neigt";
@@ -288,7 +288,7 @@
 "scene49" = "Ein Vorhängeschloss und ein Feld für ein Passwort";
 "scene50" = "Eine Sanduhr, deren Sand ganz unten liegt";
 "scene51" = "Eine weiße Tafel ohne Balken: nur zwei Tintenkleckse, wo er anfangen und enden sollte, und ein leerer Filzstift, der wartet";
-"scene53" = "Es regnet, und ein offener Regenschirm bedeckt den Balken";
+"scene53" = "Es regnet; jemand Kleines und Mürrisches hält den Balken unter einem großen Schirm trocken, und der Wind hebt dessen Ränder";
 "scene54" = "Eine rollende Murmel und ein pulsierender Ring um ein Loch am Bildschirmrand";
 "scene55" = "Das Level ist viel zu nah zu sehen: der untere Teil der Ziffern und ein Stück des Balkens, riesig";
 "scene56" = "Eine Pfanne unter einem Glasdeckel, mit sechsundzwanzig Maiskörnern, auf ganz kleiner Flamme; ihr Knopf zuckt ab und zu";
@@ -300,11 +300,12 @@
 "scene61" = "Ein klingelndes Telefon";
 "scene62" = "Ein Teich unter dem Balken: Die Zahl und ein Knopf spiegeln sich darin";
 "scene63" = "Das ganze Level ist auf ein Blatt gedruckt, eine Ecke steht ab";
-"scene64" = "Ein laufendes Video: eine Pausetaste und eine Zeit, die bis 1:40 geht";
-"scene65" = "Der Pfeil einer Computermaus und ein Knopf";
+"scene64" = "Ein Fernseher: ein Samen in einem Topf, eine Pausentaste und eine Zeit, die bis 1:40 läuft; ein Marienkäfer wartet";
+"scene65" = "Ein Computer auf einem Tisch: ein Pfeil und ein Fenster mit einem Knopf auf dem Bildschirm, und eine Maus, die sich wie der Finger bewegt";
 "scene66" = "Ein in sechs Flächen aufgeklappter Würfel und ein Handy mit Würfelaugen, das sich wie deins dreht";
 "scene67" = "Ein Pflaster klebt auf dem Balken, eine Ecke löst sich";
 "scene68" = "Eine Folie mit neunzehn Blasen zum Zerdrücken und eine Zahl, deren Schlaufen wie sie glänzen";
+"scene7" = "Ein Aufzug, der am Balken hängt, über den Türen steht 100; davor warten ein Nilpferd, eine Giraffe und ein Pinguin, jeder mit seinem Gewicht beschriftet";
 "scene70" = "Vier Reihen Steine mit einer leeren Spalte und darüber ein langes, liegendes Teil";
 "scene71" = "Eine zweistellige Zahl und ein Balken, der genau so voll ist";
 "scene72" = "Eine Murmel am Anfang des Balkens und ein Auge, das sie beobachtet";
@@ -319,14 +320,14 @@
 "scene82" = "Eine von Bäumen gesäumte Straße bis zum Horizont, ganz hinten ein winziger Balken und vorne breite Striche";
 "scene83" = "Das Symbol des Spiels und ein Finger, der lange darauf drückt";
 "scene84" = "Eine gestrandete Person auf einer winzigen Insel mit Palme pfeift, als wäre alles in Ordnung; der Balken ist der Horizont, an seinem anderen Ende ein winziges Schiff";
-"scene85" = "1 Prozent und zwei große Nullen";
+"scene85" = "Eine Leuchtreklame unter dem Balken sagt 1 Prozent; zwei Nullen sind davon auf den Gehweg gefallen und leuchten nicht";
 "scene86" = "Ein Sparschwein unter dem Balken, eine Münze ragt halb aus dem Schlitz auf seinem Rücken";
 "scene87" = "Ein voller, ganz dünner Balken, der ab und zu anschwillt";
 "scene88" = "Ein Zähler, der bis zu einer Million geht, und ein Knopf: plus 8. Die 8 neigt sich ab und zu";
 "scene89" = "Ein Tresor; seine Drehscheibe sieht aus wie ein Lenkrad, drei Riegel halten die Tür";
-"scene90" = "Eine Kugel in einer Schiene, die an beiden Enden offen ist, und eine Wand zwischen ihr und einem Ring";
+"scene90" = "Eine Maus vor ihrem Loch, ein Käse am anderen Ende des Balkens, und dazwischen schläft eine dicke Katze auf dem Rücken";
 "scene91" = "Ein zur Schleife gebundener Schnürsenkel";
-"scene92" = "Der Balken füllt sich gleichmäßig und verschwindet dann hinter einer Wand, die seine zweite Hälfte verdeckt";
+"scene92" = "Jemand mit Hut rollt auf einer Straße einen Teppich aus und geht dann hinter einem Haus weiter, das am Ende eine Tür hat; der Knopf öffnet sie";
 "scene93" = "Neun Punkte auf einem nicht ganz sauberen Bildschirm";
 "scene94" = "Ein Balken aus blassem Plastik und eine Lampe mit Kette, die auf einer Schiene darüber gleitet";
 "scene94_off" = "Lampe aus, %d %% des Balkens leuchten";
@@ -344,7 +345,6 @@
 "slider" = "Ein Schieberegler";
 "sound" = "Ton";
 "speedrun" = "Speedrun";
-"speedrun_short" = "Alle Level, gegen die Uhr";
 "stuck" = "Na, hängst du fest?";
 "swipe" = "Eine Kugel in ihrer Bahn";
 "the_end" = "Bravo, alle Balken sind voll!\nDanke fürs Spielen. Weitere Level folgen.";

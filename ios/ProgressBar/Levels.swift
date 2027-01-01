@@ -49,7 +49,7 @@ enum Levels {
         (53, Umbrella.self), // 34
         (79, RubberBand.self), // 35
         (62, PondReflection.self), // 36
-        (27, RubberStamp.self), // 37
+        (27, CardGame.self), // 37
         (57, SlowSnail.self), // 38
         (33, GoBack.self), // 39
         (41, LeakyBar.self), // 40

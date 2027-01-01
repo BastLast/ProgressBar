@@ -27,8 +27,8 @@
         <item>휴대폰은 주변의 빛을 느껴요. 빛을 주지 마세요.</item>
     </string-array>
     <string-array name="hints_7">
-        <item>누르기 전에 계산부터 하세요.</item>
-        <item>딱 100, 하나도 넘치면 안 돼요. 버튼 두 개면 충분해요.</item>
+        <item>딱 100이어야 출발해요. 가벼운 한 명이 더 탈 수 있어요.</item>
+        <item>아직 안 탄 건 누구일까요?</item>
     </string-array>
     <string-array name="hints_8">
         <item>밀면서 위쪽 바를 잘 지켜보세요.</item>
@@ -107,8 +107,8 @@
         <item>같은 순서로 그대로 되돌려 말해 주세요.</item>
     </string-array>
     <string-array name="hints_27">
-        <item>도장의 글자는 뒤집혀 있어요. 이 화면도 그래요.</item>
-        <item>도장은 글자 면을 아래로 해서 찍죠. 탁자는 없어도 돼요.</item>
+        <item>모두가 당신의 카드를 보고 있어요. 그들의 카드는 아무도 못 보죠.</item>
+        <item>당신의 카드는 지금 손에 들고 있는 그것이에요. 다들 하는 대로 내 보세요.</item>
     </string-array>
     <string-array name="hints_28">
         <item>이 기포는 원 안에 얌전히 있질 않아요.</item>

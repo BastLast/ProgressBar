@@ -1,8 +1,6 @@
 /* Written by ios/scripts/strings.py: do not edit */
 "achievements" = "Başarılar ›";
 "back" = "Geri";
-"challenges" = "Meydan okumalar";
-"challenges_open" = "Meydan okumalar ›";
 "code" = "Bir kod mu?";
 "code_crownicles" = "Ah evet, harika oyun!";
 "code_good" = "Bir jeton daha!";
@@ -10,6 +8,8 @@
 "code_wrong" = "Bu kod bir işe yaramıyor";
 "crownicles" = "Crownicles, bir Orta Çağ macera oyunu";
 "crownicles_url" = "https://crownicles.com/en/";
+"discord" = "Discord";
+"discord_url" = "https://discord.gg/UTjWH8NRvH";
 "frame" = "Doldurulacak bir çerçeve";
 "game_center_no" = "Hayır, teşekkürler";
 "game_center_offer" = "İlk başarı!\nBaşarıların Game Center’da saklansın mı?\nYoksa cihazından hiçbir şey çıkmaz.";
@@ -71,8 +71,8 @@
 "hint_25_2" = "Telefonun kendisi, yatay halde, okla aynı yöne.";
 "hint_26_1" = "Kareler sana bir şey söylüyor.";
 "hint_26_2" = "Aynısını onlara söyle, aynı sırayla.";
-"hint_27_1" = "Kaşenin yazısı terstir. Ekranınki de öyle.";
-"hint_27_2" = "Kaşe yüzüstü basılır. Masa gerekmez.";
+"hint_27_1" = "Herkes senin kartını görüyor. Onlarınkini gören yok.";
+"hint_27_2" = "Senin kartın, elinde tuttuğun. Onu, onların oynadığı gibi oyna.";
 "hint_28_1" = "Bu kabarcık dairesinde durmuyor.";
 "hint_28_2" = "Bir masa bu işi çok iyi yapardı.";
 "hint_29_1" = "Uykusu var. Ama sen ona bakıp duruyorsun…";
@@ -183,8 +183,8 @@
 "hint_78_2" = "Takılınca zorlama. Biraz gevşet.";
 "hint_79_1" = "Esnek bir şey bu.";
 "hint_79_2" = "Çek, sonra bırak. Daha kuvvetli ama.";
-"hint_7_1" = "Basmadan önce hesabını yap.";
-"hint_7_2" = "Tam 100, bir fazlası bile olmaz. İki düğme yeter.";
+"hint_7_1" = "Yalnızca tam 100 ile kalkar. Bir kişilik daha yer var, hafif biri için.";
+"hint_7_2" = "Kim henüz binmedi?";
 "hint_80_1" = "Başka bir açıdan bak.";
 "hint_80_2" = "Yavaşça eğ: parçaların hepsi aynı uzaklıkta değil.";
 "hint_81_1" = "Doğru taktığına emin misin?";
@@ -265,7 +265,7 @@
 "scene22" = "Çubuk uzunluğunda bir rayın ortasında kapalı bir akordeon; körüğü hafifçe nefes alıyor";
 "scene23" = "Ölçeği çubuk olan bir haritanın üstünde bir pusula; kadranında büyük bir harf, kutusunun tepesinde bir işaret";
 "scene25" = "Dönen bir plak, etiketinde bir ok; pikabın kolu çubuk";
-"scene27" = "Sayı aynadaki gibi ters. Altında telefonla birlikte eğilen bir kaşe, yanında bıraktığı iz: düz bir sayı ve dolu bir çubuk";
+"scene27" = "Bisküvisine bir kart oyunu. Tilki, kaz ve baykuş kartlarını kapalı tutuyor, seninki ise açık: üstüne eğilip kıkırdıyorlar. Kart telefonla birlikte dönüyor";
 "scene28" = "Yukarıdan görülen bir su terazisi; yuvarlak camının ortasında bir halka ve çevresinde gezinen bir kabarcık";
 "scene29" = "Gece başlığıyla yatakta, yorganı çubuk olan biri tek gözünü açık tutuyor; yanında bir lamba yanıyor";
 "scene31" = "Çubuğun altında bir fotokopi makinesi: camında bir çubuk parçası duruyor, içinden boş bir kâğıt çıkıyor";
@@ -277,7 +277,7 @@
 "scene38" = "Kapalı bir kapı; biri üç kez vuruyor";
 "scene39" = "Kutusunda bir şerit metre, üstünde bir düğme";
 "scene40" = "Alt alta iki çubuk, her birinin kendi düğmesi var; alttaki gri";
-"scene41" = "Çubuk kendi kendine doluyor ama bir delikten sızdırıyor";
+"scene41" = "Çubuk kendi kendine dolan bir boru, su zayıf bir yere gelince patlıyor; alttaki su birikintisinde bir ördek yüzüyor";
 "scene42" = "Çubuğun yerinde kesik çizgiler ve üst kenarından aşağı ok inen bir ekran";
 "scene43" = "Dolması duran kalın bir çubuk ve bir makas";
 "scene44" = "Sayı, tahterevalli gibi eğilen çubuğun sol ucunda duruyor";
@@ -288,7 +288,7 @@
 "scene49" = "Bir asma kilit ve parola yazılacak bir alan";
 "scene50" = "Tüm kumu altta olan bir kum saati";
 "scene51" = "Çubuğu olmayan beyaz bir tahta: yalnızca başlaması ve bitmesi gereken yerlerde iki mürekkep lekesi ve bekleyen boş bir keçeli kalem";
-"scene53" = "Yağmur yağıyor ve açık bir şemsiye çubuğu örtüyor";
+"scene53" = "Yağmur yağıyor; küçük ve asık suratlı biri çubuğu büyük bir şemsiyenin altında kuru tutuyor, rüzgâr da kenarlarını kaldırıyor";
 "scene54" = "Yuvarlanan bir bilye ve ekranın kenarındaki deliğin çevresinde atan bir halka";
 "scene55" = "Bölüm çok fazla yakından görünüyor: rakamların altı ve çubuğun bir parçası, kocaman";
 "scene56" = "Cam kapaklı bir tava, içinde yirmi altı mısır tanesi, çok kısık ateşte; ocağın düğmesi ara sıra irkiliyor";
@@ -300,11 +300,12 @@
 "scene61" = "Çalan bir telefon";
 "scene62" = "Çubuğun altında bir gölet: sayı ve bir düğme suya yansıyor";
 "scene63" = "Bölümün tamamı, bir köşesi kalkmış bir kâğıda basılı";
-"scene64" = "Oynayan bir video: bir duraklatma düğmesi ve 1:40'a kadar giden bir süre";
-"scene65" = "Bir bilgisayar faresi oku ve bir düğme";
+"scene64" = "Bir televizyon: saksıda bir tohum, bir duraklat düğmesi ve 1:40'a kadar giden bir süre; bir uğur böceği bekliyor";
+"scene65" = "Masada bir bilgisayar: ekranında bir ok ve düğmeli bir pencere, yanında parmak gibi hareket eden bir fare";
 "scene66" = "Altı yüzüne açılmış bir zar ve seninki gibi dönen, üstünde zar noktaları olan bir telefon";
 "scene67" = "Çubuğa yapıştırılmış, bir köşesi kalkan bir yara bandı";
 "scene68" = "Patlatılacak on dokuz baloncuklu bir yaprak ve halkaları onlar gibi parlayan bir sayı";
+"scene7" = "Çubuğa asılı bir asansör, kapılarının üstünde 100 yazıyor; önünde bir su aygırı, bir zürafa ve bir penguen bekliyor, her birinin üstünde ağırlığı yazılı";
 "scene70" = "Bir sütunu boş dört sıra tuğla ve üstlerinde yatan uzun bir parça";
 "scene71" = "İki basamaklı bir sayı ve o kadar dolu bir çubuk";
 "scene72" = "Çubuğun başında bir bilye ve onu izleyen bir göz";
@@ -319,14 +320,14 @@
 "scene82" = "Ufka uzanan ağaçlı bir yol, en ucunda minicik bir çubuk ve ön planda geniş kesik çizgiler";
 "scene83" = "Oyunun simgesi ve ona uzun süre basan bir parmak";
 "scene84" = "Palmiyeli minik bir adada kazazede, her şey yolundaymış gibi ıslık çalıyor; çubuk ufuk çizgisi, öbür ucunda minik bir gemi var";
-"scene85" = "Yüzde 1 ve iki büyük sıfır";
+"scene85" = "Çubuğun altındaki neon tabelada yüzde 1 yazıyor; iki sıfır kaldırıma düşmüş, sönük";
 "scene86" = "Çubuğun altında bir domuz kumbara, sırtındaki delikten yarısı çıkmış bir madeni para";
 "scene87" = "Ara sıra şişen, dolu ve incecik bir çubuk";
 "scene88" = "Bir milyona kadar giden bir sayaç ve bir düğme: artı 8. 8 ara sıra eğiliyor";
 "scene89" = "Bir kasa; kadranı direksiyona benziyor, kapıyı üç sürgü tutuyor";
-"scene90" = "İki ucu açık bir yuvada bir top ve topla halka arasında bir duvar";
+"scene90" = "Deliğinin önünde bir fare, çubuğun öbür ucunda bir peynir ve aralarında sırtüstü uyuyan şişman bir kedi";
 "scene91" = "Fiyonk yapılmış bir bağcık";
-"scene92" = "Çubuk sabit bir hızla doluyor, sonra ikinci yarısını gizleyen bir duvarın arkasına geçiyor";
+"scene92" = "Şapkalı biri sokak boyunca bir halı açıyor, sonra ucunda kapı olan bir evin arkasından devam ediyor; düğme kapıyı açıyor";
 "scene93" = "Pek temiz olmayan bir ekranda dokuz nokta";
 "scene94" = "Soluk plastikten bir çubuk ve üstündeki rayda kayan zincirli bir lamba";
 "scene94_off" = "Lamba kapalı, çubuğun %%%d kadarı parlıyor";
@@ -344,7 +345,6 @@
 "slider" = "Bir kaydırıcı";
 "sound" = "Ses";
 "speedrun" = "Speedrun";
-"speedrun_short" = "Tüm bölümler, zamana karşı";
 "stuck" = "Hey, takıldın mı?";
 "swipe" = "Yuvasında bir top";
 "the_end" = "Bravo, bütün çubuklar doldu!\nOynadığın için teşekkürler. Yeni bölümler gelecek.";

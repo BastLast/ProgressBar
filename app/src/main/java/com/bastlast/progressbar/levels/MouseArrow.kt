@@ -1,33 +1,40 @@
 package com.bastlast.progressbar.levels
 
 import android.graphics.Canvas
-import android.graphics.Path
 import android.graphics.PointF
 import android.os.Bundle
 import android.view.MotionEvent
 import android.view.PointerIcon
 import androidx.annotation.VisibleForTesting
-import androidx.core.graphics.withScale
-import androidx.core.graphics.withTranslation
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.Sound
-import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.hypot
 import kotlin.math.max
-import kotlin.math.sin
+import kotlin.math.min
 
-/** The arrow of a computer clicks, not the finger: slide anywhere to move it, tap to click where it points. */
+/**
+ * The arrow of a computer clicks, not the finger: slide anywhere to move it, tap to click where it points. The mouse on
+ * the desk does as the finger does. A window closed opens another one, as they do.
+ *
+ * HARDCORE: the mouse is the wrong way round, and so is all it does. There are five windows, one of which slips away when
+ * it is about to be caught; and a click beside them is a fall.
+ */
 class MouseArrow : Level() {
     @VisibleForTesting
-    internal val scene: Scene by lazy { Scene(this, R.string.scene65, step = ::step, draw = { paint() }, touch = ::touch) }
+    internal val scene: Scene by lazy { Scene(this, R.string.scene65, behind = true, step = ::step, draw = { paint() }, touch = ::touch) }
+    private val crayon by lazy { Crayon(scene) }
 
     @VisibleForTesting
-    internal val arrow = PointF(-210f, 70f)
+    internal val arrow = PointF(-210f, 44f)
 
+    /** The button of the window that is open. */
     @VisibleForTesting
-    internal var key = SPOTS.first()
+    internal var key = PLACES.first()
         private set
+    private var open = 0
+    private val windows by lazy { hard(3, PLACES.size) }
+    override val fuse = 40
 
     private var held: PointF? = null
     private val arrowBefore = PointF()
@@ -35,6 +42,15 @@ class MouseArrow : Level() {
     private var clicked = 0f
     private var hit = 0f
     private val wave = PointF()
+
+    /** How much of its size a window has, and how long ago the one with eyes was first pointed at. */
+    private var grown = 1f
+    private var seen = -1f
+    private var wonFor = 0f
+
+    /** What a finger is worth for the arrow. */
+    @VisibleForTesting
+    internal val faster get() = hard(FASTER, -FASTER)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -58,9 +74,8 @@ class MouseArrow : Level() {
                 val y = finger.y - it.y
                 moved = max(moved, hypot(x, y))
                 if (moved >= STILL) {
-                    val edges = scene.edges
-                    arrow.x = (arrowBefore.x + x * FASTER).coerceIn(edges.left + 20, edges.right - 40)
-                    arrow.y = (arrowBefore.y + y * FASTER).coerceIn(edges.top + 10, edges.bottom - 40)
+                    arrow.x = (arrowBefore.x + x * faster).coerceIn(-scene.reach, scene.reach - 16)
+                    arrow.y = (arrowBefore.y + y * faster).coerceIn(-148f, 128f)
                 }
             }
             MotionEvent.ACTION_UP -> {
@@ -79,69 +94,61 @@ class MouseArrow : Level() {
         clicked = 1f
         play(Sound.CLICK)
         wave.set(arrow)
-        if (isOver && hit == 0f) {
+        if (isOver && hit == 0f && grown > 0.8f) {
             hit = 1f
-            filled += 34
+            open++
+            filled = if (open == windows) FULL else FULL * open / windows
+        } else if (isHard && hit == 0f) {
+            fall()
         }
     }
 
     private fun step(seconds: Float) {
         clicked = (clicked - seconds / WAVE_SECONDS).coerceAtLeast(0f)
+        grown = min(1f, grown + seconds * 6)
+        if (filled == FULL) wonFor += seconds
+        if (isHard && open == SLY) slipAway(seconds)
         if (hit > 0) {
             hit -= seconds / HIT_SECONDS
             if (hit <= 0) {
                 hit = 0f
-                key = SPOTS[SPOTS.indexOf(key).plus(1) % SPOTS.size]
+                if (open < windows) {
+                    key = PLACES[open]
+                    grown = 0.2f
+                }
             }
         }
     }
 
-    private fun Canvas.paint() {
-        val size = 1 - 0.1f * sin(hit * PI.toFloat())
-        withTranslation(key.first, key.second) {
-            withScale(size, size) {
-                drawRoundRect(-KEY_WIDTH / 2, -KEY_HEIGHT / 2, KEY_WIDTH / 2, KEY_HEIGHT / 2, 20f, 20f, scene.solid(scene.fill))
-                drawText("+", 0f, 8f, scene.lettering(scene.onFill, 24f))
-                if (isOver) {
-                    drawRoundRect(-KEY_WIDTH / 2 - 7, -KEY_HEIGHT / 2 - 7, KEY_WIDTH / 2 + 7, KEY_HEIGHT / 2 + 7, 27f, 27f, scene.line(scene.ink, 4f))
-                }
-            }
-        }
-        if (clicked > 0) {
-            val away = 1 - clicked
-            drawCircle(wave.x, wave.y, 6 + away * 44, scene.line(scene.ground.faded(clicked), 7f))
-            drawCircle(wave.x, wave.y, 6 + away * 44, scene.line(scene.ink.faded(clicked), 3f))
-        }
-        val pressed = 1 - 0.28f * (clicked * 3 - 2).coerceAtLeast(0f)
-        withTranslation(arrow.x, arrow.y) {
-            withScale(pressed, pressed) {
-                drawPath(POINTER, scene.line(scene.ground, 8f))
-                drawPath(POINTER, scene.solid(scene.ink))
-            }
-        }
+    /** Pointed at, it looks at the arrow, then goes elsewhere; once. */
+    private fun slipAway(seconds: Float) {
+        if (seen < 0 && hypot(arrow.x - key.first, arrow.y - key.second) < 90) seen = 0f
+        if (seen < 0 || seen > 1) return
+        seen += seconds / 0.35f
+        if (seen > 0.5f) key = (PLACES[SLY].first + 190 * min(1f, (seen - 0.5f) * 2)) to key.second
+    }
+
+    private fun Canvas.paint() = crayon.run {
+        canvas = this@paint
+        computer(scene.reach, scene.edges.right + 4, scene.edges.bottom)
+        if (wonFor > 0) cascade(key.first, key.second, wonFor) else dialog(key.first, key.second, grown, max(0f, hit), isOver, if (open == SLY && isHard) min(1f, seen + 1.1f) else 0f)
+        deskMouse(190 + arrow.x * 0.25f * if (isHard) -1 else 1, 202 + arrow.y * 0.05f * if (isHard) -1 else 1, scene.edges.bottom, (clicked * 3 - 2).coerceAtLeast(0f), isHard)
+        if (clicked > 0) ripple(wave.x, wave.y, clicked)
+        arrow(arrow.x, arrow.y, (clicked * 3 - 2).coerceAtLeast(0f))
     }
 
     private companion object {
         const val KEY_WIDTH = 104f
-        const val KEY_HEIGHT = 64f
+        const val KEY_HEIGHT = 52f
         const val FASTER = 1.25f
 
         /** A finger that moves less than this has tapped. */
         const val STILL = 9f
         const val WAVE_SECONDS = 0.7f
         const val HIT_SECONDS = 0.25f
-        val SPOTS = listOf(220f to 120f, -200f to 135f, 40f to 85f)
 
-        /** The arrow everyone knows; its tip is the origin. */
-        val POINTER = Path().apply {
-            moveTo(0f, 0f)
-            lineTo(0f, 39f)
-            lineTo(9f, 31f)
-            lineTo(15f, 45f)
-            lineTo(23f, 41f)
-            lineTo(17f, 28f)
-            lineTo(29f, 28f)
-            close()
-        }
+        /** Where the button of each window is, and which of them has eyes. */
+        val PLACES = listOf(215f to 90f, -200f to 94f, 20f to 86f, -230f to 84f, 120f to 92f)
+        const val SLY = 3
     }
 }

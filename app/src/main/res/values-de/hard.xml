@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="challenges">Herausforderungen</string>
-    <string name="speedrun_short">Alle Level, gegen die Uhr</string>
     <string name="hard_short">Alle Level, nur schlimmer</string>
     <string name="hard_rules">Dieselben Level, nur schlimmer. Ein Fehler, und das Level beginnt von vorn. Die wenigsten Stürze gewinnen.</string>
     <string name="hard_record">Wenigste Stürze: %1$d · %2$s</string>
@@ -13,5 +11,4 @@
     <string name="hard_restart_sure">Wieder beim ersten Level anfangen? Dieser Aufstieg geht verloren.</string>
     <string name="hard_practice">Üben</string>
     <string name="hard_share">Teilen</string>
-    <string name="challenges_open">Herausforderungen ›</string>
 </resources>

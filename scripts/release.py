@@ -3,6 +3,7 @@
 
   scripts/release.py check              the versions in the code are ready to be sent
   scripts/release.py plan               the tags of what is to be sent, one line per store: those that do not exist yet
+  scripts/release.py plan v2.5.0        what this tag sends: both games, or the iPhone alone for ios-v2.5.0-26
   scripts/release.py notes v2.4.0       what CHANGELOG.md says of it (ios-v2.4.0-12 for the iPhone)
 """
 import pathlib, re, subprocess, sys
@@ -67,7 +68,7 @@ def check():
             if not 0 < len(text := file.read_text().strip()) <= 500]
     if long:
         fail(*long)
-    last = max((number(tag[1:]) for tag in tags() if re.fullmatch(r"v[\d.]+", tag)), default=())
+    last = max((number(tag[1:]) for tag in tags() - {f"v{name}"} if re.fullmatch(r"v[\d.]+", tag)), default=())
     if number(name) < last:
         fail(f"{name} is older than the last tag")
     if last and number(name) > last:
@@ -77,12 +78,17 @@ def check():
     print(f"{name}: Android build {code}, iPhone build {build}")
 
 
-def plan():
+def plan(tag=None):
     (name, _), (phone, build), done = android(), iphone(), tags() | BY_HAND
     if not tags():
         fail("no tag here: git fetch --tags first, or everything would look new")
-    for store, tag in (("android", f"v{name}"), ("iphone", f"ios-v{phone}-{build}")):
-        print(f"{store}={'' if tag in done else tag}")
+    wanted = {"android": f"v{name}", "iphone": f"ios-v{phone}-{build}"}
+    if tag and tag not in wanted.values():
+        fail(f"{tag} is not what the code holds: {' and '.join(wanted.values())}")
+    for store, its in wanted.items():
+        # The one that was just made is to be sent; that of Android takes the iPhone along, not the other way round
+        sent = its == tag or its not in done and (not tag or tag == wanted["android"])
+        print(f"{store}={its if sent else ''}")
 
 
 if __name__ == "__main__":
@@ -90,8 +96,8 @@ if __name__ == "__main__":
     order, *tag = sys.argv[1:] or [""]
     if order == "check" and not tag:
         check()
-    elif order == "plan" and not tag:
-        plan()
+    elif order == "plan" and len(tag) < 2:
+        plan(*tag)
     elif order == "notes" and len(tag) == 1:
         print(notes(title(tag[0])))
     else:

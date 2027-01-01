@@ -27,8 +27,8 @@
         <item>O celular sente a luz em volta dele. Deixe-o sem ela.</item>
     </string-array>
     <string-array name="hints_7">
-        <item>Faça as contas antes de apertar.</item>
-        <item>100 exatos, nem um a mais. Dois botões bastam.</item>
+        <item>Ele só sai com 100 exatos. Ainda cabe mais um, bem leve.</item>
+        <item>Quem ainda não entrou?</item>
     </string-array>
     <string-array name="hints_8">
         <item>Deslize, de olho na barra de cima.</item>
@@ -107,8 +107,8 @@
         <item>Diga de volta para eles, na mesma ordem.</item>
     </string-array>
     <string-array name="hints_27">
-        <item>Um carimbo é escrito ao contrário. Sua tela também.</item>
-        <item>Um carimbo se usa virado para baixo. Não precisa de mesa.</item>
+        <item>Todo mundo vê a sua carta. Ninguém vê as deles.</item>
+        <item>A sua carta é a que está na sua mão. Jogue-a como eles jogam as deles.</item>
     </string-array>
     <string-array name="hints_28">
         <item>Esta bolha não para dentro do círculo.</item>

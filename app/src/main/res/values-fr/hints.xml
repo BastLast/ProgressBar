@@ -27,8 +27,8 @@
         <item>Le téléphone sent la lumière autour de lui. Privez-l\'en.</item>
     </string-array>
     <string-array name="hints_7">
-        <item>Comptez avant d\'appuyer.</item>
-        <item>Pile 100, pas un de plus. Deux boutons suffisent.</item>
+        <item>Il ne part qu\'avec 100 tout rond. Il reste une petite place, pour un poids plume.</item>
+        <item>Qui n\'est pas encore monté ?</item>
     </string-array>
     <string-array name="hints_8">
         <item>Glissez, et gardez un œil sur la barre du haut.</item>
@@ -107,8 +107,8 @@
         <item>Redites-le-leur, dans le même ordre.</item>
     </string-array>
     <string-array name="hints_27">
-        <item>Un tampon est écrit à l\'envers. Votre écran aussi.</item>
-        <item>Un tampon s\'utilise face contre le papier. Pas besoin de table.</item>
+        <item>Tout le monde voit votre carte. Personne ne voit les leurs.</item>
+        <item>Votre carte, c\'est celle que vous avez en main. Jouez-la comme ils jouent les leurs.</item>
     </string-array>
     <string-array name="hints_28">
         <item>Cette bulle ne reste pas dans son cercle.</item>

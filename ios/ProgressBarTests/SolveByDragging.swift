@@ -34,7 +34,14 @@ extension SolveTests {
         case 37: drag([middle("piece"), at(W / 2 + 12, l.barY - 8)]); wait(0.6)
         case 39: press("brake"); pullTape(); wait(0.6)
         case 44: drag([middle("weight"), at(W - 90, 100)], in: 0.8); wait(4)
-        case 53: let p = middle("umbrella"); drag([p, at(p.x, p.y - 90)]); wait(6)
+        case 53:
+            let p = at(W / 2, l.barY + 40)
+            // A flick stretches it, and no more
+            drag([p, at(p.x, p.y - 60)]); wait(0.5); XCTAssertFalse((l as! Umbrella).isBowl); XCTAssertEqual(l.filled, 0)
+            drag([p, at(p.x, p.y - 150)], in: 0.5); XCTAssertTrue((l as! Umbrella).isBowl)
+            // It takes the time the rain does
+            wait(3); XCTAssertFalse(isWon)
+            wait(8)
         case 58:
             let level = l as! WrongClock
             level.now = { Date(timeIntervalSince1970: 1_800_000_000) }
@@ -65,12 +72,11 @@ extension SolveTests {
             }
         case 63: let corner = middle("corner"); drag([at(corner.x + 20, corner.y + 20), at(W * 0.3, H * 0.3)], in: 0.5); wait(1)
         case 65:
+            let mouse = l as! MouseArrow
             // The finger goes less far than the arrow
-            var tip = at(W * 0.2, l.below - 50)
-            for button in [at(W * 0.76, l.below), at(W * 0.27, l.below + 20), at(W * 0.55, l.below - 20)] {
-                let far = at((button.x - tip.x) / 1.3, (button.y - tip.y) / 1.3), start = at(far.x > 0 ? 100 : W - 100, 100)
-                drag([start, at(start.x + far.x, start.y + far.y)]); tap(at(W / 2, 60)); wait(0.2)
-                tip = button
+            for _ in 0..<3 {
+                let far = at((mouse.key.x - mouse.tip.x) / 1.3, (mouse.key.y - mouse.tip.y) / 1.3), start = at(far.x > 0 ? 100 : W - 100, 200)
+                drag([start, at(start.x + far.x, start.y + far.y)]); tap(at(W / 2, 60)); wait(0.5)
             }
         case 67: let corner = middle("corner"); drag([corner, at(corner.x - 300, corner.y - 20)]); wait(0.7)
         case 70:
@@ -88,7 +94,7 @@ extension SolveTests {
         case 81:
             func push() { drag([middle("plug"), at(W * 0.52, l.barY + 46)]); wait(0.6) }
             push(); press("plug"); push(); XCTAssertFalse(isWon); press("plug"); push()
-        case 85: for index in 0..<2 { drag([middle("zero\(index)"), at(W / 2 + 140, l.barY + 34)]); wait(0.3) }
+        case 85: for index in 0..<2 { drag([middle("zero\(index)"), at(W / 2 + 140, l.barY + 60)]); wait(0.4) }
         case 88:
             press("key")
             XCTAssertFalse(isWon)
@@ -142,14 +148,20 @@ extension SolveTests {
     var draggingMistakes: [Int: () -> Void] {
         [
             39: { for _ in 0..<4 { self.pullTape(); self.wait(1) } },
-            53: { let p = self.middle("umbrella"); self.drag([p, self.at(p.x + 150, p.y)]); self.wait(10) },
+            // Pulled aside, held there, and again
+            53: {
+                let p = self.at(self.level.W / 2, self.level.barY)
+                self.wait(3); XCTAssertEqual(self.level.filled, 0, "it is dry under there")
+                for side in [150, -150] as [CGFloat] { self.level.down(p); self.level.move(self.at(p.x + side, p.y)); self.wait(3); self.level.up(p); self.wait(1) }
+                XCTAssertLessThan(self.level.filled, 25, "a few drops")
+            },
             // Running after them, from the side of the pen
             59: {
                 let level = self.level as! MarbleHerding
                 level.down(self.at(level.W - 100, level.door.y))
                 for _ in 0..<600 { if let ball = level.strays.last { level.move(self.at(ball.x + 40, ball.y)) }; self.wait(1.0 / 60) }
             },
-            65: { for _ in 0..<9 { self.tap(self.at(self.level.W * 0.76, self.level.below)); self.wait(0.3) } },
+            65: { let key = (self.level as! MouseArrow).key; for _ in 0..<9 { self.tap(self.at(self.level.W / 2 + key.x, self.level.barY + key.y)); self.wait(0.3) } },
             67: { let corner = self.middle("corner"); for _ in 0..<5 { self.drag([corner, self.at(corner.x - 300, corner.y)], in: 2); self.wait(1) } },
             70: {
                 // Lying across the column, then standing beside it

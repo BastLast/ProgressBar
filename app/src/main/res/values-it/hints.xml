@@ -27,8 +27,8 @@
         <item>Il telefono sente la luce che ha intorno. Togligliela.</item>
     </string-array>
     <string-array name="hints_7">
-        <item>Fai due conti prima di premere.</item>
-        <item>100 esatti, non uno di più. Bastano due pulsanti.</item>
+        <item>Parte solo con 100 esatti. C’è posto per un altro, uno leggero.</item>
+        <item>Chi non è ancora salito?</item>
     </string-array>
     <string-array name="hints_8">
         <item>Scorri, e tieni d’occhio la barra in alto.</item>
@@ -107,8 +107,8 @@
         <item>Ridiglielo, nello stesso ordine.</item>
     </string-array>
     <string-array name="hints_27">
-        <item>Un timbro è scritto al contrario. Anche il tuo schermo.</item>
-        <item>Un timbro si usa a faccia in giù. Non serve un tavolo.</item>
+        <item>Tutti vedono la tua carta. Le loro non le vede nessuno.</item>
+        <item>La tua carta è quella che hai in mano. Giocala come loro giocano le proprie.</item>
     </string-array>
     <string-array name="hints_28">
         <item>Questa bolla non vuole stare nel suo cerchio.</item>

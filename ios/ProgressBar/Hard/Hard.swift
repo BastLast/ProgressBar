@@ -37,6 +37,19 @@ final class Hard {
     /// As the run is, once the game is finished; and at once in the builds made to be tried.
     var isUnlocked: Bool { base.current == nil || Workshop.isTested }
 
+    /// Whether the menu is turned to this mode.
+    var isOn: Bool {
+        get { store.bool(forKey: "menu.hard") }
+        set { store.set(newValue, forKey: "menu.hard") }
+    }
+    var isShown: Bool { isOn && isUnlocked }
+
+    /// Where the climb has got to, from 1.
+    var place: Int { next.flatMap { Levels.order.firstIndex(of: $0) }.map { $0 + 1 } ?? 1 }
+
+    /// Without the seconds: they are not what counts here.
+    static func write(_ time: TimeInterval) -> String { String(format: "%d:%02d", Int(time) / 3600, Int(time) / 60 % 60) }
+
     private var levels: [Int] { base.possible }
 
     // MARK: The climb under way

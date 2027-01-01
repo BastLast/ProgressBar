@@ -16,4 +16,4 @@ Progressbar
 
 スマホにセンサーがない場合、それを使うレベルは自動でとばされます。
 
-レベルのアイデアはDiscordへ： discord.gg/SQqX39r
+レベルのアイデアはDiscordへ： discord.gg/UTjWH8NRvH

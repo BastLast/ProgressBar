@@ -1,8 +1,6 @@
 /* Written by ios/scripts/strings.py: do not edit */
 "achievements" = "Obiettivi ›";
 "back" = "Indietro";
-"challenges" = "Sfide";
-"challenges_open" = "Sfide ›";
 "code" = "Un codice?";
 "code_crownicles" = "Eh sì, gran bel gioco!";
 "code_good" = "Un gettone in più!";
@@ -10,6 +8,8 @@
 "code_wrong" = "Questo codice non fa nulla";
 "crownicles" = "Crownicles, un gioco d’avventura medievale";
 "crownicles_url" = "https://crownicles.com/en/";
+"discord" = "Discord";
+"discord_url" = "https://discord.gg/UTjWH8NRvH";
 "frame" = "Una cornice da riempire";
 "game_center_no" = "No, grazie";
 "game_center_offer" = "Primo obiettivo!\nSalvare i tuoi su Game Center?\nAltrimenti nulla lascia il tuo dispositivo.";
@@ -71,8 +71,8 @@
 "hint_25_2" = "Il telefono stesso, in piano, nel verso della freccia.";
 "hint_26_1" = "I quadrati ti stanno dicendo qualcosa.";
 "hint_26_2" = "Ridiglielo, nello stesso ordine.";
-"hint_27_1" = "Un timbro è scritto al contrario. Anche il tuo schermo.";
-"hint_27_2" = "Un timbro si usa a faccia in giù. Non serve un tavolo.";
+"hint_27_1" = "Tutti vedono la tua carta. Le loro non le vede nessuno.";
+"hint_27_2" = "La tua carta è quella che hai in mano. Giocala come loro giocano le proprie.";
 "hint_28_1" = "Questa bolla non vuole stare nel suo cerchio.";
 "hint_28_2" = "Un tavolo sarebbe bravissimo.";
 "hint_29_1" = "Ha sonno. Ma tu continui a guardarlo…";
@@ -183,8 +183,8 @@
 "hint_78_2" = "Quando si inceppa, non forzarla. Dalle un po’ di gioco.";
 "hint_79_1" = "È elastica.";
 "hint_79_2" = "Tirala, poi lascia. Più forte di così.";
-"hint_7_1" = "Fai due conti prima di premere.";
-"hint_7_2" = "100 esatti, non uno di più. Bastano due pulsanti.";
+"hint_7_1" = "Parte solo con 100 esatti. C’è posto per un altro, uno leggero.";
+"hint_7_2" = "Chi non è ancora salito?";
 "hint_80_1" = "Cambia punto di vista.";
 "hint_80_2" = "Inclina piano: i pezzi non sono tutti alla stessa distanza.";
 "hint_81_1" = "Sicuro che sia dal lato giusto?";
@@ -265,7 +265,7 @@
 "scene22" = "Una fisarmonica chiusa, al centro di un binario lungo come una barra; il suo mantice respira un po'";
 "scene23" = "Una bussola su una mappa la cui scala è la barra; una grande lettera sul quadrante e un segno in cima alla cassa";
 "scene25" = "Un disco che gira, con una freccia sull'etichetta; il braccio del giradischi è la barra";
-"scene27" = "Il numero è allo specchio. Sotto, un timbro si inclina con il telefono; accanto, la sua impronta: il numero dritto e una barra piena";
+"scene27" = "Una partita a carte con in palio dei biscotti. Una volpe, un'oca e un gufo tengono le carte coperte e si sporgono sulla tua, che è scoperta, ridacchiando. Si gira insieme al telefono";
 "scene28" = "Una livella vista dall’alto; al centro del vetro rotondo un anello, e una bolla che gli gira intorno";
 "scene29" = "Qualcuno a letto con il berretto da notte, la barra per trapunta, tiene un occhio aperto; accanto una lampada è accesa";
 "scene31" = "Una fotocopiatrice sotto la barra: sul vetro c'è un pezzo di barra, e ne esce un foglio vuoto";
@@ -277,7 +277,7 @@
 "scene38" = "Una porta chiusa; qualcuno bussa tre volte";
 "scene39" = "Un metro a nastro nella sua custodia, con un pulsante sopra";
 "scene40" = "Due barre, una sotto l’altra, ognuna con il suo pulsante; quella in basso è grigia";
-"scene41" = "La barra si riempie da sola, ma perde da un buco";
+"scene41" = "La barra è un tubo che si riempie da solo e scoppia quando l'acqua arriva a un punto debole; un'anatra galleggia sulla pozzanghera sotto";
 "scene42" = "Dei trattini al posto della barra, e uno schermo con una freccia che scende dal bordo superiore";
 "scene43" = "Una barra spessa che smette di riempirsi, e un paio di forbici";
 "scene44" = "Il numero sta sull’estremità sinistra della barra, inclinata come un’altalena";
@@ -288,7 +288,7 @@
 "scene49" = "Un lucchetto, e un campo dove scrivere una password";
 "scene50" = "Una clessidra con tutta la sabbia in basso";
 "scene51" = "Una lavagna bianca senza barra: solo due macchie d’inchiostro, dove dovrebbe iniziare e finire, e un pennarello vuoto che aspetta";
-"scene53" = "Piove, e un ombrello aperto copre la barra";
+"scene53" = "Piove; qualcuno piccolo e imbronciato tiene la barra all'asciutto sotto un grande ombrello, e il vento ne solleva i bordi";
 "scene54" = "Una biglia che rotola, e un anello che pulsa attorno a un buco sul bordo dello schermo";
 "scene55" = "Il livello è visto da troppo vicino: la parte bassa delle cifre e un pezzo della barra, enormi";
 "scene56" = "Una padella sotto un coperchio di vetro, con ventisei chicchi di mais, su un fuoco bassissimo; la manopola ogni tanto sussulta";
@@ -300,11 +300,12 @@
 "scene61" = "Un telefono che squilla";
 "scene62" = "Uno stagno sotto la barra: vi si riflettono il numero e un pulsante";
 "scene63" = "Tutto il livello è stampato su un foglio, con un angolo sollevato";
-"scene64" = "Un video in riproduzione: un pulsante di pausa, e un tempo che arriva a 1:40";
-"scene65" = "La freccia di un mouse da computer, e un pulsante";
+"scene64" = "Un televisore: un seme in un vaso, un pulsante di pausa e un tempo che arriva a 1:40; una coccinella aspetta";
+"scene65" = "Un computer su una scrivania: una freccia e una finestra con un pulsante sullo schermo, e un mouse che si muove come il dito";
 "scene66" = "Un dado aperto in sei facce, e un telefono con i punti di un dado che gira come il tuo";
 "scene67" = "Un cerotto attaccato alla barra, con un angolo che si stacca";
 "scene68" = "Un foglio di diciannove bolle da scoppiare, e un numero i cui anelli brillano come loro";
+"scene7" = "Un ascensore appeso alla barra, con scritto 100 sopra le porte; sul pianerottolo un ippopotamo, una giraffa e un pinguino, ognuno con il suo peso addosso";
 "scene70" = "Quattro file di mattoni con una colonna vuota, e un pezzo lungo sdraiato sopra";
 "scene71" = "Un numero di due cifre e una barra piena altrettanto";
 "scene72" = "Una biglia all’inizio della barra, e un occhio che la guarda";
@@ -319,14 +320,14 @@
 "scene82" = "Una strada fiancheggiata da alberi fino all’orizzonte, una barra minuscola in fondo, e larghi trattini in primo piano";
 "scene83" = "L’icona del gioco, e un dito che la tiene premuta a lungo";
 "scene84" = "Un naufrago su un'isoletta con una palma fischietta come se niente fosse; la barra è l'orizzonte, e all'altro capo c'è una minuscola nave";
-"scene85" = "1 per cento, e due grandi zeri";
+"scene85" = "Un’insegna al neon sotto la barra dice 1 per cento; due zeri sono caduti sul marciapiede, spenti";
 "scene86" = "Un salvadanaio a forma di maialino sotto la barra, con una moneta che sporge dalla fessura sul dorso";
 "scene87" = "Una barra piena, sottilissima, che ogni tanto si gonfia";
 "scene88" = "Un contatore che arriva a un milione, e un pulsante: più 8. L’8 ogni tanto si inclina";
 "scene89" = "Una cassaforte; la manopola sembra un volante, e tre chiavistelli tengono la porta";
-"scene90" = "Una pallina in una guida aperta alle due estremità, e un muro tra lei e un anello";
+"scene90" = "Un topo davanti alla sua tana, un formaggio all'altro capo della barra e, in mezzo, un grosso gatto che dorme sulla schiena";
 "scene91" = "Un laccio annodato a fiocco";
-"scene92" = "La barra si riempie a ritmo costante, poi passa dietro un muro che nasconde la sua seconda metà";
+"scene92" = "Qualcuno con il cappello srotola un tappeto lungo una strada, poi prosegue dietro una casa con una porta in fondo; il pulsante la apre";
 "scene93" = "Nove punti su uno schermo non proprio pulito";
 "scene94" = "Una barra di plastica pallida e una lampada con catenella che scorre su un binario sopra di essa";
 "scene94_off" = "Lampada spenta, brilla il %d%% della barra";
@@ -344,7 +345,6 @@
 "slider" = "Un cursore";
 "sound" = "Suono";
 "speedrun" = "Speedrun";
-"speedrun_short" = "Tutti i livelli, contro il tempo";
 "stuck" = "Ehi, bloccato?";
 "swipe" = "Una pallina nella sua guida";
 "the_end" = "Bravo, tutte le barre sono piene!\nGrazie per aver giocato. Arriveranno altri livelli.";

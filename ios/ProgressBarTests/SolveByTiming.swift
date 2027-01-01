@@ -18,7 +18,11 @@ extension SolveTests {
             level.now = { Date(timeIntervalSince1970: 1_800_000_030) }
             wait(0.2); press("key"); XCTAssertFalse(isWon)
             level.now = { Date(timeIntervalSince1970: 1_800_000_058) }
-            wait(0.2); press("key"); XCTAssertFalse(isWon)
+            wait(2.6); press("key"); XCTAssertFalse(isWon)
+            // Seeing stars, he strikes nothing, but never for so long that the minute is lost
+            level.now = { Date(timeIntervalSince1970: 1_800_000_059) }
+            wait(1); press("key"); XCTAssertFalse(isWon)
+            wait(1.6)
             // From one second before to one after
             level.now = { Date(timeIntervalSince1970: 1_800_000_059) }
             wait(0.2); XCTAssertEqual(l.bar.value, 100); press("key")
@@ -44,7 +48,7 @@ extension SolveTests {
             press("key")
             XCTAssertFalse(isWon)
             wait(1.5)
-            while level.reached < 97 { wait(1.0 / 60) }
+            while level.reached < 97 && !level.isFallen { wait(1.0 / 60) }
             press("key")
             wait(1)
         default: return false

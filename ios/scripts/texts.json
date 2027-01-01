@@ -80,22 +80,6 @@
     "tr": "Game Center’a bağlanılamadı",
     "zh-Hans": "无法连接到 Game Center"
   },
-  "scene90": {
-    "en": "A ball in a slide open at both ends, and a wall between it and a ring",
-    "fr": "Une bille dans une glissière ouverte aux deux bouts, et un mur entre elle et un anneau",
-    "de": "Eine Kugel in einer Schiene, die an beiden Enden offen ist, und eine Wand zwischen ihr und einem Ring",
-    "es": "Una bola en un carril abierto por los dos lados, y un muro entre ella y un aro",
-    "id": "Bola di jalur yang terbuka di kedua ujungnya, dan tembok di antara bola dan cincin",
-    "it": "Una pallina in una guida aperta alle due estremità, e un muro tra lei e un anello",
-    "ja": "両端が開いたレールの上の玉と、輪との間にある壁",
-    "ko": "양쪽 끝이 열린 홈 안의 공, 그리고 공과 고리 사이의 벽",
-    "nl": "Een bal in een goot die aan beide kanten open is, en een muur tussen de bal en een ring",
-    "pl": "Kulka w rynnie otwartej z obu stron i ściana między nią a pierścieniem",
-    "pt": "Uma bola num trilho aberto nas duas pontas, e um muro entre ela e um anel",
-    "ru": "Шарик в жёлобе, открытом с обеих сторон, и стена между ним и кольцом",
-    "tr": "İki ucu açık bir yuvada bir top ve topla halka arasında bir duvar",
-    "zh-Hans": "一条两端开口的滑道里有一个球，球和圆环之间有一堵墙"
-  },
   "sound": {
     "en": "Sound",
     "fr": "Son",

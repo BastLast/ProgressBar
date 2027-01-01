@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="challenges">挑战</string>
-    <string name="speedrun_short">所有关卡，计时挑战</string>
     <string name="hard_short">所有关卡，更狠</string>
     <string name="hard_rules">同样的关卡，更狠。一次失误，本关重来。跌倒最少者胜。</string>
     <string name="hard_record">最少跌倒：%1$d · %2$s</string>
@@ -13,5 +11,4 @@
     <string name="hard_restart_sure">从第一关重新开始？这次攀登将被清除。</string>
     <string name="hard_practice">练习</string>
     <string name="hard_share">分享</string>
-    <string name="challenges_open">挑战 ›</string>
 </resources>

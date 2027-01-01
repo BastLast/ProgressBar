@@ -55,9 +55,9 @@
         </LinearLayout>
     </LinearLayout>
 
-    <!-- For who knows all the levels -->
+    <!-- Only at the end -->
     <LinearLayout
-        android:id="@+id/challenges_card"
+        android:id="@+id/hardcore_card"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:background="@drawable/outline"
@@ -69,7 +69,7 @@
         android:paddingTop="8dp"
         android:paddingEnd="12dp"
         android:paddingBottom="8dp"
-        android:onClick="openChallenges"
+        android:onClick="openHardcore"
         android:stateListAnimator="@animator/pressed"
         android:visibility="gone">
 
@@ -97,7 +97,7 @@
                 style="@style/Heavy"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/challenges_open"
+                android:text="@string/hard_short"
                 android:textColor="?attr/ink"
                 android:textSize="15sp" />
         </LinearLayout>

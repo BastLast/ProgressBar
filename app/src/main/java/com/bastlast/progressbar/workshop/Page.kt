@@ -29,8 +29,10 @@ import com.bastlast.progressbar.Look
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.Screen
 import com.bastlast.progressbar.Sound
+import com.bastlast.progressbar.Surprise
 import com.bastlast.progressbar.TheMail
 import com.bastlast.progressbar.TheShop
+import com.bastlast.progressbar.Tokens
 import com.bastlast.progressbar.paint
 import java.util.Locale
 import kotlin.math.abs
@@ -165,12 +167,33 @@ abstract class Page : Screen(R.layout.workshop) {
         field.animate().translationX(dp(9).toFloat()).setInterpolator(CycleInterpolator(3f)).setDuration(SHAKE_MS).withEndAction { field.translationX = 0f }
     }
 
+    /** What is no code of a level may be the secret one, or a word that makes one smile. */
+    private fun secret(typed: String, field: View) {
+        val surprise = Surprise.of(typed)
+        val answer = if (surprise == null) Tokens.enter(this, typed) else null
+        if (answer == Tokens.Answer.WRONG) {
+            isWrong(field)
+            return
+        }
+        dismiss()
+        when {
+            surprise != null -> surprise(surprise)
+            answer == Tokens.Answer.GOOD -> {
+                play(Sound.TOKEN)
+                TheShop.show(this)
+                tell(getString(R.string.code_good))
+            }
+            else -> tell(getString(R.string.code_used))
+        }
+    }
+
     /** Where a code is typed. */
     protected fun askCode(done: (String) -> Unit) {
         lateinit var field: EditText
         fun go() {
-            val code = Post.read(field.text.toString())
-            if (code == null) isWrong(field) else done(code)
+            val typed = field.text.toString()
+            val code = Post.read(typed)
+            if (code == null) secret(typed, field) else done(code)
         }
         ask(getString(R.string.code), Key(getString(R.string.back), "close"), Key("OK", "ok", stays = true) { go() }) {
             field = it
