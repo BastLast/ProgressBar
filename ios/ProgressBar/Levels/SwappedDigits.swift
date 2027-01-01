@@ -2,11 +2,18 @@ import UIKit
 
 /// The two digits of the number have swapped places, and the bar is as full as the number says. Put them back: what
 /// is still missing is the last digit, to be dropped into the bar. Only the place 95 lacks its own units to reach 100.
+///
+/// HARDCORE: they cannot stay in place, and swap by themselves, over and over: the digit has to fall into the bar while the
+/// number is right. Too soon, or too late, is a fall.
 final class SwappedDigits: Level {
     private struct Digit { let value: Int, grip: Grip, label: Text }
     /// As they are written, from left to right.
     private var digits: [Digit] = []
     private var picked: Grip?, isDrunk = false
+    override var fuse: Double { 30 }
+    /// In the HARDCORE mode: how often they swap, how long they tremble before, and since when they have not.
+    private static let pace = 2.0, trembling = 0.5
+    private var since = 0.0
     private var y: CGFloat { barY / 2 + 2 }
     private var written: Int { digits[0].value * 10 + digits[1].value }
 
@@ -34,12 +41,15 @@ final class SwappedDigits: Level {
         if moved {
             if isInBar(centre) {
                 if written + digit.value == 100 { drink(digit); return }
+                if isHard { fall(); return }
                 shake()
-            } else if abs(centre.x - other) < abs(centre.x - home(index).x) {
+            } else if !isHard, abs(centre.x - other) < abs(centre.x - home(index).x) {
                 swap()
                 return
             }
             settle()
+        } else if isHard {
+            digit.grip.hop(12, 0.3)
         } else if let picked, picked !== digit.grip {
             swap()
         } else {
@@ -62,7 +72,7 @@ final class SwappedDigits: Level {
     /// Each digit where it is written.
     private func settle() {
         UIView.animate(withDuration: 0.2, delay: 0, options: .allowUserInteraction) {
-            for (index, digit) in self.digits.enumerated() { digit.grip.center = self.home(index) }
+            for (index, digit) in self.digits.enumerated() where !digit.grip.isHeld { digit.grip.center = self.home(index) }
         }
     }
 
@@ -72,6 +82,18 @@ final class SwappedDigits: Level {
         digits.reverse()
         settle()
         filled = Double(written)
+    }
+
+    override func tick(_ dt: Double) {
+        guard isHard, !isDrunk else { return }
+        since += dt
+        // They cannot wait
+        let left = SwappedDigits.pace - since, share = CGFloat(1 - left / SwappedDigits.trembling).clamped(0, 1)
+        for (index, digit) in digits.enumerated() { digit.label.transform = .init(rotationAngle: CGFloat(sin(since * 46 + Double(index) * 2)) * 0.1 * share) }
+        if left <= 0 {
+            since = 0
+            swap()
+        }
     }
 
     /// Into what is still empty.

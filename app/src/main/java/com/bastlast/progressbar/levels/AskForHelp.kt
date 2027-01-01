@@ -64,6 +64,11 @@ class AskForHelp : Level() {
 
     private val island get() = scene.reach - 84
     private val dock get() = island - 148
+
+    /** In the HARDCORE mode, whether the ship looks this way, its lamp lit: a flare that it cannot see is a fall. */
+    @VisibleForTesting
+    internal val isLooking get() = !isHard || scene.time % ROUND_SECONDS > ROUND_SECONDS - LOOKING_SECONDS
+    override val fuse = 30
     private val size get() = 0.4f + 0.6f * near
     private val shipX get() = -scene.reach + 44 + near * (dock + scene.reach - 44) - gone
     private val shipY get() = -7 + near * 62 + if (isCalm) 0f else sin(scene.time * 1.9f) * 2 * size
@@ -86,7 +91,11 @@ class AskForHelp : Level() {
             return
         }
         if (presses == PRESSES) return
-        if (presses == 0) showHint()
+        if (!isLooking) {
+            fall()
+            return
+        }
+        if (presses == 0 && !isHard) showHint()
         presses++
         quiet = 0f
         fired = 0f
@@ -136,7 +145,7 @@ class AskForHelp : Level() {
         }
         flares.removeAll { it.age > FLIGHT_SECONDS + BURST_SECONDS }
         near = near.towards(seen.toFloat() / PRESSES, 4.5f, seconds)
-        bow = bow.towards(if (seen > 0 && filled < FULL) 1f else -1f, 9f, seconds)
+        bow = bow.towards(if (if (isHard) isLooking || filled == FULL else seen > 0 && filled < FULL) 1f else -1f, 9f, seconds)
         if (seen == PRESSES && near > 0.985f) {
             leap = min(1f, leap + seconds / LEAP_SECONDS)
             // Said again until it is heard: the bar holds its breath while the player is being asked something
@@ -218,6 +227,13 @@ class AskForHelp : Level() {
         drawPath(path, scene.line(scene.ground, 6f))
         drawPath(path, scene.solid(scene.ink))
         drawLine(-55f, -13f, 58f, -13f, scene.line(scene.fill, 5f))
+        if (isHard) {
+            // What it looks with
+            drawLine(40f, -25f, 40f, -50f, scene.line(scene.shade(0.7f), 5f))
+            if (isLooking) drawPath(through(44f, -56f, 190f, -96f, 190f, -8f), scene.solid(scene.fill.faded(0.35f)))
+            drawCircle(42f, -56f, if (isLooking) 11f else 8f, scene.solid(scene.ground))
+            drawCircle(42f, -56f, if (isLooking) 9f else 6f, scene.solid(if (isLooking) scene.fill else scene.shade(0.7f)))
+        }
         for (wave in -1..1) drawArc(wave * 40f - 16, -4f, wave * 40f + 16, 12f, 200f, 140f, false, scene.line(scene.shade(0.3f), 4f))
     }
 
@@ -410,6 +426,10 @@ class AskForHelp : Level() {
         val LEAVES = listOf(-158f, -196f, -120f, 16f, -24f, -62f)
 
         const val FLIGHT_SECONDS = 0.5f
+
+        /** In the HARDCORE mode: how long the ship takes to look around, and for how long it looks this way. */
+        const val ROUND_SECONDS = 3.2f
+        const val LOOKING_SECONDS = 1.6f
         const val BURST_SECONDS = 1.9f
         const val LEAP_SECONDS = 0.4f
         const val REFUSAL_SECONDS = 1.3f

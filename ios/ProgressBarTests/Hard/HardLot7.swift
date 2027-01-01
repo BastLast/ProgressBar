@@ -8,6 +8,71 @@ extension SolveTests {
 
     var hard7: [Int: () -> Void] {
         [
+            // Above the bar, row after row, round the stones
+            48: {
+                let level = self.level as! ScratchCoat
+                self.wait(0.6)
+                self.react()
+                for y in stride(from: level.barY - 34, to: 24, by: -19) where !self.isOver {
+                    let left = level.barLeft + 14, right = level.barLeft + level.barWidth - 14
+                    var from = left
+                    // A hand that trembles keeps away
+                    for stone in level.stones.sorted(by: { $0.x < $1.x }) where abs(stone.y - y) < 36 {
+                        let away = sqrt(38 * 38 - (stone.y - y) * (stone.y - y))
+                        if stone.x - away > from + 8 { self.dragHard([self.at(from, y), self.at(stone.x - away, y)], in: 0.4) }
+                        from = stone.x + away
+                    }
+                    self.dragHard([self.at(from, y), self.at(right, y)], in: 0.7)
+                }
+                self.wait(1)
+            },
+            // As it reads 95, and not before
+            71: {
+                let level = self.level as! SwappedDigits
+                self.wait(1)
+                while !self.isOver {
+                    self.waitFor(3) { level.filled < 60 }
+                    self.waitFor(3) { level.filled > 90 }
+                    self.dragHard([self.middle("digit0"), self.at(level.W * 0.7, level.barY)], in: 0.5)
+                    self.wait(0.5)
+                }
+            },
+            // A steady stroll, then off at once
+            94: {
+                let level = self.level as! GlowInTheDark
+                self.wait(0.5)
+                while !self.isOver {
+                    if !level.isLit { self.pressHard("lamp"); self.wait(0.5) }
+                    let lamp = self.middle("lamp"), end = level.barLeft + level.barWidth
+                    self.dragHard([lamp, self.at(level.barLeft - 10, lamp.y)], in: 0.6)
+                    self.wait(0.35)
+                    self.dragHard([self.middle("lamp"), self.at(end + 10, lamp.y)], in: 2.9)
+                    self.wait(0.15)
+                    self.pressHard("lamp")
+                    self.wait(1.6)
+                }
+            },
+            // Once the ship looks this way
+            84: {
+                let level = self.level as! AskForHelp
+                self.wait(1.6)
+                for _ in 0..<5 {
+                    self.waitFor { !level.isLooking }
+                    self.waitFor { level.isLooking }
+                    self.pressHard("help")
+                }
+                self.wait(3)
+            },
+            // No further as long as a hedgehog is there
+            82: {
+                let level = self.level as! FarAwayBar, x = level.W * 0.7
+                self.wait(0.5)
+                while !self.isOver {
+                    if level.hedgehog!.isThere { self.waitFor(6) { !level.hedgehog!.isThere } }
+                    self.dragHard([self.at(x, level.H * 0.5), self.at(x, level.H - 34)], in: 0.3)
+                    self.wait(0.08)
+                }
+            },
             // One touch at a time, each where it has to be
             47: {
                 let bed = self.level as! LinkedPieces
@@ -71,6 +136,46 @@ extension SolveTests {
 
     /// The phone held as a steering wheel, turned clockwise by so much.
     func steered(_ degrees: Double) -> Motion { let turn = degrees * .pi / 180; return held(-sin(turn) * 0.9, cos(turn) * 0.9, 0.43) }
+
+    func testTheStones() {
+        openHard(48)
+        wait(1.6)
+        let level = self.level as! ScratchCoat, stone = level.stones[0]
+        drag([at(stone.x - 80, stone.y), at(stone.x + 80, stone.y)])
+        XCTAssertEqual(falls, 1)
+    }
+
+    func testTheFlareNobodySees() {
+        openHard(84)
+        let level = self.level as! AskForHelp
+        wait(1.6)
+        while level.isLooking { wait(0.05) }
+        press("help")
+        XCTAssertEqual(falls, 1)
+    }
+
+    /// Whoever stops in time is no danger, even if the road still rolls a little.
+    func testTheHedgehog() {
+        openHard(82)
+        let level = self.level as! FarAwayBar, x = level.W * 0.7
+        func pull() { drag([at(x, level.H * 0.5), at(x, level.H - 34)], in: 0.3) }
+        wait(1.3)
+        while !level.hedgehog!.isThere { pull(); wait(0.1) }
+        while level.hedgehog!.isThere { wait(0.1) }
+        XCTAssertEqual(falls, 0)
+        while !level.hedgehog!.isOnTheRoad { wait(0.1) }
+        pull(); pull()
+        XCTAssertEqual(falls, 1)
+    }
+
+    func testTheDigitsSwapByThemselves() {
+        openHard(71)
+        wait(1.5)
+        let level = self.level as! SwappedDigits
+        while level.filled > 60 { wait(0.1) }
+        drag([middle("digit0"), at(level.W * 0.7, level.barY)])
+        XCTAssertEqual(falls, 1, "59 and 5")
+    }
 
     /// Where it is not, nothing but rubbish is dug up.
     func testTheWrongPlaceInTheSand() {

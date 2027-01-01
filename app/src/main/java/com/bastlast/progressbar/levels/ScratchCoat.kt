@@ -13,14 +13,17 @@ import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.view.MotionEvent
 import android.view.View
+import androidx.annotation.VisibleForTesting
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.withClip
 import androidx.core.graphics.withScale
+import androidx.core.graphics.withTranslation
 import androidx.core.view.ViewCompat
 import androidx.core.view.doOnLayout
 import androidx.core.view.isInvisible
 import com.bastlast.progressbar.R
+import com.bastlast.progressbar.Sound
 import kotlin.math.abs
 import kotlin.math.hypot
 import kotlin.math.max
@@ -34,6 +37,9 @@ import kotlin.random.Random
  *
  * Above the bar, there is [PLENTY] times what it takes and none of it can miss: however it is scratched, the level can
  * be won.
+ *
+ * HARDCORE: there are stones in the coat, which would break the bar: scratching one is a fall. And hardly more is left
+ * around them than it takes.
  */
 class ScratchCoat : Level() {
     /** What fell from [worth] cells of the coat: into the bar, or in front of it. */
@@ -47,6 +53,15 @@ class ScratchCoat : Level() {
     private var area = RectF()
     private var across = 0
     private var cells = BooleanArray(0)
+
+    private val plenty get() = hard(PLENTY, 1.3f)
+    private val brush get() = hard(BRUSH, 26f)
+    override val fuse = 45
+
+    /** In the HARDCORE mode, from the middle of the bar. */
+    @VisibleForTesting
+    internal var stones = emptyList<PointF>()
+        private set
 
     /** How many cells fill the bar. */
     private var needed = 1f
@@ -99,16 +114,35 @@ class ScratchCoat : Level() {
     private fun touch(action: Int, finger: PointF) {
         when (action) {
             MotionEvent.ACTION_DOWN -> {
-                scratch(finger, finger, BRUSH)
+                if (hits(finger, finger)) return crash()
+                scratch(finger, finger, brush)
                 this.finger = PointF(finger.x, finger.y)
             }
             MotionEvent.ACTION_MOVE -> this.finger?.let {
-                scratch(it, finger, BRUSH)
+                if (hits(it, finger)) return crash()
+                scratch(it, finger, brush)
                 it.set(finger)
             }
             MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> this.finger = null
         }
     }
+
+    /** The bar would not survive it. */
+    private fun hits(from: PointF, to: PointF): Boolean = stones.any {
+        val wayX = to.x - from.x
+        val wayY = to.y - from.y
+        val along = (((it.x - from.x) * wayX + (it.y - from.y) * wayY) / max(0.01f, wayX * wayX + wayY * wayY)).coerceIn(0f, 1f)
+        hypot(it.x - from.x - wayX * along, it.y - from.y - wayY * along) < STONE + brush / 2 - 3
+    }
+
+    private fun crash() {
+        finger = null
+        play(Sound.KNOCK)
+        fall()
+    }
+
+    /** Whether the finger can scratch there without touching a stone. */
+    private fun isFree(x: Float, y: Float) = stones.all { hypot(it.x - x, it.y - y) > STONE + 6 }
 
     private fun middleX(column: Int) = area.left + (column + 0.5f) * CELL
     private fun middleY(row: Int) = area.top + (row + 0.5f) * CELL
@@ -235,7 +269,8 @@ class ScratchCoat : Level() {
         area = RectF(edges.left + MARGIN, edges.top + MARGIN, edges.right - MARGIN, edges.bottom - UNDER)
         across = (area.width() / CELL).toInt()
         cells = BooleanArray(across * (area.height() / CELL).toInt()) { true }
-        needed = cells.indices.count { isAbove(middleX(it % across), middleY(it / across)) } / PLENTY
+        if (isHard) stones = STONES.map { (x, y) -> PointF(x * half + Random.nextInt(-20, 21), area.top + (-HIGH / 2 - area.top) * y) }
+        needed = cells.indices.count { isAbove(middleX(it % across), middleY(it / across)) && isFree(middleX(it % across), middleY(it / across)) } / plenty
         // Sharp enough, and light to scratch on the largest screens
         sharpness = min(scene.unit, 2f)
         val chance = Random(48)
@@ -260,6 +295,12 @@ class ScratchCoat : Level() {
         coat?.let {
             image.alpha = (left * 255).toInt()
             drawBitmap(it, null, area, image)
+        }
+        // Darker than the coat, and in relief: they are seen from the start
+        for (stone in stones) withTranslation(stone.x, stone.y) {
+            drawCircle(0f, 0f, STONE + 3, scene.solid(scene.ground))
+            drawPath(through(-STONE, 2f, -STONE * 0.6f, -STONE * 0.8f, STONE * 0.3f, -STONE, STONE, -STONE * 0.2f, STONE * 0.7f, STONE * 0.8f, -STONE * 0.5f, STONE * 0.9f), scene.solid(scene.shade(0.45f)))
+            drawLine(-STONE * 0.5f, -STONE * 0.45f, STONE * 0.15f, -STONE * 0.6f, scene.line(scene.shade(0.75f), 3f))
         }
         SIZES.forEachIndexed { size, wide ->
             var count = 0
@@ -306,6 +347,10 @@ class ScratchCoat : Level() {
     }
 
     private companion object {
+        /** In the HARDCORE mode: where the stones are, across then down, and how large. */
+        val STONES = listOf(-0.78f to 0.42f, -0.4f to 0.68f, 0.36f to 0.34f, 0.74f to 0.62f)
+        const val STONE = 15f
+
         /** How wide the finger scratches. */
         const val BRUSH = 32f
         const val CELL = 7f

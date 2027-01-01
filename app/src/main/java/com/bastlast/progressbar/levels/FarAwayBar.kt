@@ -6,6 +6,7 @@ import android.graphics.Path
 import android.graphics.PointF
 import android.os.Bundle
 import android.view.MotionEvent
+import androidx.annotation.VisibleForTesting
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
 import com.bastlast.progressbar.R
@@ -16,10 +17,17 @@ import kotlin.math.max
 /**
  * The bar is not small, it is far away, and it will not come: it gives a little and springs back. The player goes to
  * it, by pulling the road towards oneself, stroke after stroke, until the bar is as wide as the dashes.
+ *
+ * HARDCORE: hedgehogs cross. One waits at the side first; as long as it is on the road, whoever goes on is a danger, and
+ * that is a fall. And the road rolls back sooner.
  */
 class FarAwayBar : Level() {
     private val scene: Scene by lazy { Scene(this, R.string.scene82, behind = true, step = ::step, draw = { paint() }, touch = ::touch) }
     private val dashes = DashPathEffect(floatArrayOf(5f, 13f), 0f)
+
+    @VisibleForTesting
+    internal val hedgehog by lazy { if (isHard) Hedgehog(scene) else null }
+    override val fuse = 45
 
     /**
      * How far the player went along the road, and how fast. The unit is the distance from the eye to the dashed
@@ -99,8 +107,12 @@ class FarAwayBar : Level() {
         } else {
             // It keeps rolling a little; left alone for long, it slowly rolls back
             alone += seconds
-            speed = speed.towards(if (alone > PATIENCE) -BACKWARDS else 0f, 3.5f, seconds)
+            speed = speed.towards(if (alone > hard(PATIENCE, 1.5f)) -BACKWARDS else 0f, 3.5f, seconds)
             way = (way + speed * seconds).coerceIn(0f, FAR - 1)
+        }
+        if (hedgehog?.live(seconds, way, left = FAR - 1 - way) == true) {
+            fall()
+            return
         }
         last = way
         if (grip == null) pull.set(pull.x.towards(0f, 14f, seconds), pull.y.towards(0f, 14f, seconds))
@@ -123,6 +135,10 @@ class FarAwayBar : Level() {
         drawPath(slab(HALF_FAR, 0f, HALF_FAR + (scene.reach + SHOULDER) * nearest, nearest), scene.solid(scene.shade(0.17f)))
         marks(nearest)
         for (tree in 0..TREES) tree(tree)
+        hedgehog?.let {
+            val size = 1 / max(0.5f, it.away - way)
+            it.draw(this, it.across * (HALF_FAR + (scene.reach + SHOULDER + 10) * size), y(size), size * 1.5f)
+        }
         place()
         val half = max(20f, scene.reach * size)
         val thick = 5 + (scene.dp(16) - 5) * size
