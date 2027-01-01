@@ -75,9 +75,10 @@ class TimingLevelsTest : LevelPlayer() {
         tap(at(R.id.button))
         assertTrue(!hasWon(32))
         // Too early by little, he sees stars, but the minute is not lost
-        waitForSecond(58)
+        waitForSecond(57)
         tap(at(R.id.button))
-        rest(2_600)
+        assertTrue(waitUntil(5) { onScreen { findViewById<View>(R.id.button).alpha } < 1 })
+        assertTrue(waitUntil(5) { onScreen { findViewById<View>(R.id.button).alpha } == 1f })
         tap(at(R.id.button))
     }
 

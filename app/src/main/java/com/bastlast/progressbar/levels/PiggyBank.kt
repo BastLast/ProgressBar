@@ -334,7 +334,7 @@ class PiggyBank : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         const val TAPS = 5
 
         /** That many blows, no closer than that: longer than it takes to tap all the coins out. */
-        const val BLOWS = 20
+        const val BLOWS = 28
         const val BLOWS_APART_MS = 100L
         const val GRASP = 44f
         const val WEIGHT = 1_100f

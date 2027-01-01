@@ -33,6 +33,8 @@ import kotlin.random.Random
  *
  * What counts is that the mode changed since the level was first opened, even if it was changed back meanwhile. The
  * plane waits for the player to be back from the settings before it goes, so as to be seen.
+ *
+ * HARDCORE: it has to do both, take off and land, or the reverse, half of the bar each: the phone ends as it was.
  */
 class AirplaneMode : Level() {
     override val whenLeft = WhenLeft.BURNS
@@ -87,6 +89,10 @@ class AirplaneMode : Level() {
     @VisibleForTesting
     internal val planeOnScreen get() = scene.toScreen(place.x, place.y)
 
+    /** Whether the first half of the HARDCORE mode is done. */
+    private var isBack = false
+    override val fuse = 120
+
     private val start get() = -scene.reach + TAIL + 6
     private val stop get() = scene.reach - NOSE - 6
     private val touchdown get() = -scene.reach * 0.45f
@@ -130,7 +136,7 @@ class AirplaneMode : Level() {
     private fun step(seconds: Float) {
         age += seconds
         val before = place.x
-        val isCalled = hasChanged && hasWindowFocus()
+        val isCalled = (if (isBack) isFlying() == startedFlying else hasChanged) && hasWindowFocus()
         when (flight) {
             Flight.HELD -> if (isCalled && held == null) go(Flight.TAKE_OFF) else hold(seconds)
             Flight.TAKE_OFF -> takeOff()
@@ -253,7 +259,25 @@ class AirplaneMode : Level() {
     private fun fill() {
         val isOver = if (flight == Flight.LANDING) place.x >= stop - 1 else flight == Flight.TAKE_OFF && place.x > scene.edges.right + TAIL
         val full = ((edge / scene.reach + 1) * FULL / 2).toInt()
+        if (isHard) {
+            if (isOver && !isBack) turnBack() else if (full > 0) filled = (if (isBack) FULL / 2 else 0) + if (isOver) FULL / 2 else min(full, FULL - 1) / 2
+            return
+        }
         if (full > 0) filled = if (isOver) FULL else min(full, FULL - 1)
+    }
+
+    /** In the air, it goes round until it is called; on the ground, it rolls back to where it takes off. */
+    private fun turnBack() {
+        isBack = true
+        filled = FULL / 2
+        if (flight == Flight.TAKE_OFF) {
+            turn = 0.6f
+            go(Flight.ROUND)
+        } else {
+            pushed = place.x - start
+            speed = 0f
+            go(Flight.HELD)
+        }
     }
 
     /** What the plane stirs as it rolls: the windsock, and some dust. */
@@ -315,6 +339,7 @@ class AirplaneMode : Level() {
         val outline = Path().apply { addRoundRect(-reach, -THICK / 2, reach, THICK / 2, THICK / 2, THICK / 2, Path.Direction.CW) }
         drawPath(outline, scene.solid(scene.track))
         withClip(outline) {
+            val edge = if (isHard) -reach + 2 * reach * filled / FULL else edge
             if (edge > -reach) drawRoundRect(-reach - THICK, -THICK / 2, edge, THICK / 2, THICK / 2, THICK / 2, scene.solid(scene.fill))
             // Its middle line
             val dashes = (2 * reach / 44).toInt()

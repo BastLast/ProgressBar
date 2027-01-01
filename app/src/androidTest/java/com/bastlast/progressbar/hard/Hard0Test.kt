@@ -68,7 +68,7 @@ class Hard0Test : HardPlayer() {
         rest(300)
         feel(0f, 5f, 8f)
         // A busy machine loses a blow now and then
-        repeat(30) { if (onScreen { (this as PiggyBank).coinsOnTheFloor.isEmpty() }) { tapHard(on(0f, 110f)); rest(110) } }
+        repeat(40) { if (onScreen { (this as PiggyBank).coinsOnTheFloor.isEmpty() }) { tapHard(on(0f, 110f)); rest(110) } }
         rest(2_000)
     }
 

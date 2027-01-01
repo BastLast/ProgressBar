@@ -14,6 +14,7 @@ import com.bastlast.progressbar.levels.MouseArrow
 import com.bastlast.progressbar.levels.SleepingCat
 import com.bastlast.progressbar.levels.TwoZeros
 import com.bastlast.progressbar.levels.Umbrella
+import com.bastlast.progressbar.levels.WrongClock
 import com.bastlast.progressbar.levels.ZipFastener
 import com.bastlast.progressbar.levels.id
 import java.util.Calendar
@@ -87,29 +88,20 @@ class DragLevelsTest : LevelPlayer() {
 
     /** Takes the long hand, wherever it is, and turns it round as many times as it takes. */
     private fun Activity.turnTo(goal: Int) {
-        val clock = clock()
-        val top = onScreen { clock.top }
-        val centre = onScreen { clock.x + clock.width / 2f }
-        val radius = (top - 24 * dp) / 2
+        val clock = this as WrongClock
+        val (middle, start) = onScreen { clock.middle to clock.shown }
+        val way = (goal - start + 720 + 360) % 720 - 360
         fun around(minutes: Float): Pair<Float, Float> {
             val angle = minutes / 60 * 2 * PI
-            return (centre + radius * 0.8f * sin(angle)).toFloat() to (18 * dp + radius - radius * 0.8f * cos(angle)).toFloat()
+            return on(middle.x + 72 * sin(angle).toFloat(), middle.y - 72 * cos(angle).toFloat())
         }
-        val (hours, minutes) = onScreen { clock.text.toString() }.split(':').map(String::toInt)
-        val start = hours % 12 * 60 + minutes
-        val way = (goal - start + 720 + 360) % 720 - 360
         val down = SystemClock.uptimeMillis()
-        send(MotionEvent.ACTION_DOWN, down, around(start.toFloat()))
+        send(MotionEvent.ACTION_DOWN, down, around(start))
         val steps = 60
         for (step in 1..steps) {
-            send(MotionEvent.ACTION_MOVE, down, around(start + way.toFloat() * step / steps))
+            send(MotionEvent.ACTION_MOVE, down, around(start + way * step / steps))
         }
-        send(MotionEvent.ACTION_UP, down, around(start + way.toFloat()))
-    }
-
-    private fun Activity.clock() = onScreen {
-        val level = findViewById<android.view.ViewGroup>(R.id.level)
-        (0 until level.childCount).map(level::getChildAt).filterIsInstance<TextView>().first { ':' in it.text }
+        send(MotionEvent.ACTION_UP, down, around(start + way))
     }
 
     @Test fun sticker() = play(63) {

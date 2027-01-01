@@ -2,6 +2,7 @@ package com.bastlast.progressbar.levels
 
 import android.graphics.Canvas
 import android.os.Bundle
+import android.os.SystemClock
 import android.view.View
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.graphics.withRotation
@@ -20,6 +21,9 @@ import kotlin.math.sin
  * The bar follows the seconds of the clock: press when the minute strikes. A little man walks along with them to the
  * bell of the clock tower, gets there just in time and lifts his mallet: it is for the player to have him strike. Too
  * early, his own blow knocks him over, and he sees stars for a moment.
+ *
+ * HARDCORE: it strikes every twenty seconds, but fog hides the clock for the last ones: they are to be counted. Too
+ * early or too late is a fall.
  */
 class MinuteStrike : Level(R.layout.clock) {
     private val scene: Scene by lazy { Scene(this, R.string.scene32, behind = true, step = ::step, draw = { paint() }) }
@@ -38,8 +42,15 @@ class MinuteStrike : Level(R.layout.clock) {
 
     /** Seconds he is still dizzy, where that blow sent him, and how far he lies, from 0 to 1. */
     private var stars = 0f
+    private var starsUntil = 0L
     private var sent = 0f
     private var fallen = 0f
+
+    /** How far the fog is over the tower, in the HARDCORE mode. */
+    private var fog = 0f
+    private val crayon by lazy { Crayon(scene) }
+    private val period by lazy { hard(MINUTE, 20) }
+    override val fuse = 75
 
     private val tower get() = scene.reach - 70
     private val bell get() = tower - 112
@@ -52,7 +63,7 @@ class MinuteStrike : Level(R.layout.clock) {
             topToTop = ConstraintLayout.LayoutParams.PARENT_ID
         }
         scene.doOnLayout { bar.translationY = GROUND * scene.unit }
-        every(100) { bar.setProgress(if (strikes()) FULL else second() * FULL / MINUTE, true) }
+        every(100) { bar.setProgress(if (isHidden()) HIDDEN_FROM * FULL / period else if (strikes()) FULL else second() * FULL / period, true) }
     }
 
     override fun press(view: View) {
@@ -60,38 +71,53 @@ class MinuteStrike : Level(R.layout.clock) {
         struck = 0f
         isRung = strikes()
         if (isRung) {
+            // Out of the fog, he is there
+            if (isHard) x = bell - 54
             filled = FULL
             return
         }
+        if (isHard) {
+            fall()
+            return
+        }
         stars = DIZZY
+        starsUntil = SystemClock.uptimeMillis() + (DIZZY * 1_000).toLong()
         sent = maxOf(-scene.reach + 16, (if (x.isNaN()) 0f else x) - 60)
         shake()
     }
 
-    private fun second(): Int = (System.currentTimeMillis() / 1_000 % MINUTE).toInt()
+    private fun second(): Int = (System.currentTimeMillis() / 1_000 % period).toInt()
 
     /** One second more than what the clock shows, and one less: who misses it waits for a whole minute. */
-    private fun strikes(): Boolean = second().let { it <= 1 || it >= MINUTE - 1 }
+    private fun strikes(): Boolean = second().let { it <= 1 || it >= period - 1 }
+
+    /** Whether the fog is there, which lifts once it is too late. */
+    private fun isHidden() = isHard && filled < FULL && second().let { it <= 1 || it >= HIDDEN_FROM }
 
     private fun step(seconds: Float) {
         // The hour is on the tower, and the button in the middle
         clock.place(tower, PANEL, 0.62f)
         button.place(0f, BUTTON, 1f)
-        val now = second()
+        val isHidden = isHidden()
+        // Its first wisps come before it
+        fog = fog.towards(if (isHidden) 1f else if (isHard && second() >= HIDDEN_FROM - 2) 0.25f else 0f, if (filled == FULL) 12f else 3f, seconds)
+        clock.alpha = if (fog > 0.6f) 0f else 1f
+        val now = if (isHidden) HIDDEN_FROM else second()
         val ready = bell - 54
-        stars = (stars - seconds).coerceAtLeast(0f)
+        // By the clock, as the minute is: on a phone that lags, they would outlast the bell
+        stars = ((starsUntil - SystemClock.uptimeMillis()) / 1_000f).coerceAtLeast(0f)
         button.alpha = if (stars > 0) 0.35f else 1f
         fallen = fallen.towards(if (stars > 0.5f) 1f else 0f, 12f, seconds)
         // He gets there when it is time, and not before
         val start = -scene.reach + 16
-        val goal = if (stars > 0) sent else if (strikes()) ready else start + (ready - start) * now / (MINUTE - 1)
+        val goal = if (stars > 0) sent else if (strikes() && !isHidden) ready else start + (ready - start) * now / (period - 1)
         if (x.isNaN()) x = goal
         val before = x
         // A step each second, and running when he has to start again
         x = if (stars == 0f && goal < x - 30) maxOf(goal, x - 620 * seconds) else x.towards(goal, 7f, seconds)
         walked += abs(x - before)
         face = face.towards(if (stars == 0f && goal < x - 30) -1f else 1f, 16f, seconds)
-        lift = lift.towards(if (stars > 0) 0f else if (strikes()) 1f else ((now - 54) / 5f).coerceIn(0f, 0.9f), 6f, seconds)
+        lift = lift.towards(if (stars > 0) 0f else if (strikes() && !isHidden) 1f else ((now - period + 6) / 5f).coerceIn(0f, 0.9f), 6f, seconds)
         struck = struck?.plus(seconds)?.takeIf { it < 0.9f || filled == FULL }
     }
 
@@ -119,6 +145,10 @@ class MinuteStrike : Level(R.layout.clock) {
             translate(0f, -8 * fallen)
             rotate(-82 * fallen)
             man()
+        }
+        if (fog > 0.01f) crayon.run {
+            canvas = this@paint
+            fog(bell - 40, tower + 74, fog)
         }
         if (isRung) struck?.let { rings(it) }
     }
@@ -221,6 +251,8 @@ class MinuteStrike : Level(R.layout.clock) {
     }
 
     private companion object {
+        /** The second of each twenty from which the fog hides everything. */
+        const val HIDDEN_FROM = 11
         const val MINUTE = 60
 
         /** From the place of a bar, down to the one he walks on, his feet, and the parts of the tower. */

@@ -16,11 +16,14 @@ import com.bastlast.progressbar.R
 import com.bastlast.progressbar.Sound
 import kotlin.math.abs
 import kotlin.math.exp
+import kotlin.math.min
 import kotlin.math.sin
 
 /**
- * The bar is a zip, to be closed. It bites a thread on the way, twice: pulling harder does nothing, it has to go
- * back a little first, as on a coat.
+ * The bar is the zip of a suitcase much too full, to be closed. It bites what hangs out on the way, twice: pulling harder
+ * does nothing, it has to go back a little first, as on a coat.
+ *
+ * HARDCORE: twice as many clothes, no forcing at all, and the suitcase opens again as soon as it is let go.
  */
 class ZipFastener : Level() {
     @VisibleForTesting
@@ -31,8 +34,13 @@ class ZipFastener : Level() {
     internal var place = START
         private set
 
+    /** Where what hangs out is. */
+    @VisibleForTesting
+    internal val threads get() = hard(THREADS, THREADS_HARD)
+
     /** How many threads are behind, and whether the next one is bitten. */
-    private var freed = 0
+    internal var freed = 0
+        private set
 
     @VisibleForTesting
     internal var isStuck = false
@@ -42,7 +50,8 @@ class ZipFastener : Level() {
     private var held: Float? = null
 
     /** How hard it is pulled while stuck, from 0 to 1, and whether that was already felt as a mistake. */
-    private var strain = 0f
+    internal var strain = 0f
+        private set
     private var isHurt = false
 
     /** How far its tab leans behind the movement, and the last tooth heard. */
@@ -51,9 +60,12 @@ class ZipFastener : Level() {
     private var tooth = 0
 
     /** Seconds since the thread sprang out. */
-    private var sprung = 9f
+    internal var sprung = 9f
+        private set
 
-    private val x get() = (place * 2 - 1) * scene.reach
+    override val fuse = 30
+
+    internal val x get() = (place * 2 - 1) * scene.reach
 
     @VisibleForTesting
     internal val sliderX get() = x
@@ -63,6 +75,7 @@ class ZipFastener : Level() {
         bar.isInvisible = true
         // Lower than usual, for the open zip not to touch the number
         bar.updateLayoutParams<ConstraintLayout.LayoutParams> { verticalBias = 0.54f }
+        number.updateLayoutParams<ConstraintLayout.LayoutParams> { verticalBias = 0.2f }
         scene
     }
 
@@ -87,7 +100,7 @@ class ZipFastener : Level() {
         if (filled == FULL) {
             return
         }
-        val thread = THREADS.getOrNull(freed)
+        val thread = threads.getOrNull(freed)
         if (isStuck && thread != null && goal < thread - BACK) {
             // Far enough: the thread springs out
             isStuck = false
@@ -98,17 +111,18 @@ class ZipFastener : Level() {
             play(Sound.PEEL, 1.8f)
             scene.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
         }
-        val limit = THREADS.getOrNull(freed) ?: 1f
-        if (goal > limit && freed < THREADS.size) {
+        val limit = threads.getOrNull(freed) ?: 1f
+        if (goal > limit && freed < threads.size) {
             if (!isStuck) {
                 isStuck = true
                 play(Sound.KNOCK, 1.5f)
                 scene.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
             }
-            strain = ((goal - limit) / FORCED).coerceIn(0f, 1f)
+            strain = ((goal - limit) / hard(FORCED, FORCED_HARD)).coerceIn(0f, 1f)
             if (strain == 1f && !isHurt) {
                 isHurt = true
                 shake()
+                fall()
             }
         } else {
             strain = 0f
@@ -123,16 +137,18 @@ class ZipFastener : Level() {
 
     private fun step(seconds: Float) {
         sprung += seconds
+        if (isHard && held == null && filled < FULL) place = (place - PUSHED * seconds).coerceAtLeast(if (freed == 0) START else min(place, threads[freed - 1] - BACK))
         val speed = (place - last) / seconds.coerceAtLeast(0.001f)
         last = place
         lean = lean.towards((speed * 60).coerceIn(-50f, 50f) - strain * 24, 10f, seconds)
     }
 
     /** How far each side is from the middle, there. */
-    private fun gap(there: Float) = if (there <= x) 0f else OPEN * (1 - exp(-(there - x) / 110)) * (1 - 0.25f * strain)
+    internal fun gap(there: Float) = if (there <= x) 0f else OPEN * (1 - exp(-(there - x) / 110)) * (1 - 0.25f * strain)
 
     private fun Canvas.paint() {
         val reach = scene.reach
+        luggage(this@ZipFastener)
         // What is closed is the bar
         if (x > -reach) {
             drawLine(-reach + WIDE / 2, 0f, x.coerceAtLeast(-reach + WIDE / 2), 0f, scene.line(scene.fill, WIDE))
@@ -140,7 +156,6 @@ class ZipFastener : Level() {
         if (filled < FULL) {
             sides()
             teeth()
-            thread()
             slider()
         }
     }
@@ -177,22 +192,6 @@ class ZipFastener : Level() {
         }
     }
 
-    /** Seen once it is bitten; then it flies off. */
-    private fun Canvas.thread() {
-        val seen = if (isStuck) 1f else 1 - sprung / 0.5f
-        if (seen <= 0) {
-            return
-        }
-        val at = (THREADS[if (isStuck) freed else freed - 1] * 2 - 1) * scene.reach
-        val fly = if (isStuck) 0f else (1 - seen) * 60
-        val curl = Path().apply {
-            moveTo(at + 6, -4f)
-            cubicTo(at + 22 + strain * 10, -30f, at + 44, -4f, at + 40, -34f)
-            cubicTo(at + 38, -52f, at + 58, -52f, at + 62, -40f)
-        }
-        withTranslation(fly * 0.5f, -fly) { drawPath(curl, scene.line(scene.ink.faded(seen), 3f)) }
-    }
-
     private fun Canvas.slider() = withTranslation(x + sin(scene.time * 60) * strain * 2.5f, 0f) {
         val body = Path().apply {
             moveTo(-20f, -10f)
@@ -223,6 +222,11 @@ class ZipFastener : Level() {
         @VisibleForTesting
         const val BACK = 0.08f
         private const val FORCED = 0.12f
+
+        /** In the hard version: what hangs out, how little it may be forced, and how fast it opens again. */
+        val THREADS_HARD = listOf(0.25f, 0.45f, 0.65f, 0.85f)
+        private const val FORCED_HARD = 0.06f
+        private const val PUSHED = 0.12f
 
         private const val WIDE = 16f
         private const val OPEN = 46f

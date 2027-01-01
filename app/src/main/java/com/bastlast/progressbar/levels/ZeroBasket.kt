@@ -7,6 +7,7 @@ import android.graphics.PointF
 import android.os.Bundle
 import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
+import androidx.annotation.VisibleForTesting
 import androidx.core.graphics.withRotation
 import androidx.core.graphics.withTranslation
 import com.bastlast.progressbar.R
@@ -45,6 +46,9 @@ class ZeroBasket : Level() {
     private val home get() = PointF(-scene.edges.width() * 0.235f, floor - RADIUS)
 
     private var ball = Ball.WAITING
+
+    @get:VisibleForTesting
+    internal val isFlying get() = ball == Ball.FLYING
     private var x = Float.NaN
     private var y = 0f
     private var speedX = 0f

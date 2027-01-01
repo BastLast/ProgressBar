@@ -208,7 +208,7 @@ class PressLevelsTest : LevelPlayer() {
 
     @Test fun otherQueue() = play(40) {
         repeat(3) { press(on(reach - 46, 112f)) }
-        rest(1_200)
+        live(1_200)
         // It has changed queue
         repeat(3) { press(on(reach - 46, 0f)) }
     }

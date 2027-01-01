@@ -172,7 +172,7 @@ extension SolveTests {
             86: {
                 // Not broken yet, and beside it is not on it
                 let pig = self.at(self.level.W / 2, self.level.H - 90)
-                for _ in 0..<19 { self.tap(pig); self.wait(0.12) }
+                for _ in 0..<27 { self.tap(pig); self.wait(0.12) }
                 for _ in 0..<12 { self.tap(self.at(60, self.level.H - 60)); self.wait(0.1) }
                 self.wait(5) { t in Motion(up: [0, 0.5, 0.87], force: SIMD3(0, 0.5, 0.87) * (Int(t * 8) % 2 == 0 ? 2.4 : 0.8)) }
                 self.hold = self.held(0, -0.95, 0.2)
@@ -279,10 +279,10 @@ extension SolveTests {
         let shaken = seconds {}
         let broken = seconds {
             let pig = at(level.W / 2, level.H - 90)
-            for _ in 0..<60 where (level as! PiggyBank).loose.isEmpty { tap(pig); wait(0.05) }
+            for _ in 0..<80 where (level as! PiggyBank).loose.isEmpty { tap(pig); wait(0.05) }
         }
         XCTAssertLessThan(shaken, 20)
-        XCTAssertGreaterThan(broken, shaken + 0.3)
+        XCTAssertGreaterThan(broken, shaken + 0.7)
     }
 
     /// Who would rather break the piggy bank may.
@@ -290,7 +290,7 @@ extension SolveTests {
         open(86)
         wait(0.5)
         let pig = at(level.W / 2, level.H - 90)
-        for _ in 0..<20 { tap(pig); wait(0.12) }
+        for _ in 0..<28 { tap(pig); wait(0.12) }
         wait(6)
         XCTAssertEqual(level.filled, 0, "the coins lie on the floor")
         for index in 0..<2 { drag([middle("coin\(index)"), at(level.W / 2, level.barY)], in: 0.4); wait(0.3) }
