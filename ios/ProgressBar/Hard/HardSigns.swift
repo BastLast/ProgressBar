@@ -78,7 +78,8 @@ final class FallSign: UIView {
 extension Bar {
     /// Its colour runs out of it, downwards.
     func drain() {
-        guard value > 0, let level = superview else { return }
+        // Where the level draws its own, there is nothing to run out of this one
+        guard value > 0, !isHidden, alpha > 0, let level = superview else { return }
         let drop = UIView(frame: CGRect(x: frame.minX, y: frame.minY, width: bounds.width * CGFloat(value) / 100, height: bounds.height))
         drop.backgroundColor = colour
         drop.layer.cornerRadius = layer.cornerRadius

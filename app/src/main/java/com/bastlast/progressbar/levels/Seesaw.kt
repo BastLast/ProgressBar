@@ -21,7 +21,7 @@ import kotlin.math.tan
  * The bar is the seesaw of a playground. The number is heavy, and it leans on its side: carry it to the other end, where
  * a child has been left up in the air, and the bar flows full.
  *
- * HARDCORE: the bar does not stop once it is full, it runs over on the child. The number is to be brought back to the
+ * HARDCORE: the bar does not stop once it is full, it gives way under the number, which is to be brought back to the
  * middle in time, and the seesaw kept level. See SeesawHard.kt.
  */
 class Seesaw : Level() {
@@ -95,7 +95,7 @@ class Seesaw : Level() {
             if (angle > FLOWING) amount += elapsed * 70 else amount += (still - amount) * elapsed * 3
             if (isHard && amount >= FULL) {
                 brim.fill()
-                play(Sound.DROP)
+                play(Sound.KNOCK)
             }
             filled = if (isHard) amount.toInt().coerceAtMost(FULL - 1) else amount.toInt()
         }

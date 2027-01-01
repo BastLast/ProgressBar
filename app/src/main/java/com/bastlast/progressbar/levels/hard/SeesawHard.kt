@@ -1,12 +1,13 @@
 package com.bastlast.progressbar.levels
 
 import android.graphics.Canvas
+import androidx.core.graphics.withTranslation
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
 
-/** What only the HARDCORE version of [Seesaw] has: a bar full to the brim, which runs over unless it is level in time. */
+/** What only the HARDCORE version of [Seesaw] has: a bar full to the brim, which gives way under the weight unless it is level in time. */
 internal class Brim {
     var isFull = false
         private set
@@ -46,17 +47,26 @@ internal class Brim {
     }
 }
 
-/** Drops from the low end, more and more of them, over the child. */
+/** It cracks under the weight, from the middle to the low end, and splinters fly up. */
 internal fun Canvas.spill(scene: Scene, brim: Brim, angle: Float) {
-    if (!brim.isFull) return
+    if (!brim.isFull || brim.spilt <= 0) return
     val turn = angle * PI.toFloat() / 180
-    val x = scene.reach * cos(turn)
-    val y = scene.reach * sin(turn)
-    if (angle > 1.6f) for (drop in 0 until (3 + brim.spilt * 4).toInt()) {
-        val age = (scene.time * 1.5f + drop * 0.29f) % 1
-        drawCircle(x + 4 + age * 16 + drop % 3 * 5, y + age * age * (GRASS - y), 5f - age * 2, scene.solid(scene.fill))
+    for (crack in TURNS.indices) {
+        if (brim.spilt / 2 * TURNS.size <= crack) break
+        val far = scene.reach * (0.3f + 0.15f * crack)
+        withTranslation(far * cos(turn), far * sin(turn)) {
+            rotate(angle + TURNS[crack])
+            drawPath(through(-3f, -12f, 4f, -5f, -4f, 2f, 3f, 12f, isClosed = false), scene.line(scene.ground, 3.5f))
+        }
     }
-    // How wet the ground is, before it is too much
-    val wet = brim.spilt * 30
-    if (wet > 0) drawOval(x - wet + 10, GRASS - 3, x + wet + 10, GRASS + 7, scene.solid(scene.fill))
+    if (angle > 1.6f) for (splinter in 0 until 5) {
+        val age = (scene.time * 1.7f + splinter * 0.37f) % 1
+        val far = scene.reach * (0.35f + 0.13f * splinter)
+        withTranslation(far * cos(turn) + (age - 0.3f) * 18, far * sin(turn) - 12 - 90 * age * (1 - age)) {
+            rotate(age * 400)
+            drawRoundRect(-6f, -2f, 6f, 2f, 1f, 1f, scene.solid(scene.shade(0.7f)))
+        }
+    }
 }
+
+private val TURNS = floatArrayOf(11f, -14f, 6f, -9f, 17f)

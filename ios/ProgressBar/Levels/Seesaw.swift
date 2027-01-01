@@ -3,7 +3,7 @@ import UIKit
 /// The bar is the seesaw of a playground. The number is heavy, and it leans on its side: carry it to the other end, where
 /// a child has been left up in the air, and the bar flows full.
 ///
-/// HARDCORE: the bar does not stop once it is full, it runs over on the child. The number is to be brought back to the
+/// HARDCORE: the bar does not stop once it is full, it gives way under the number, which is to be brought back to the
 /// middle in time, and the seesaw kept level. See Brim.
 final class Seesaw: Level {
     private let beam = UIView(), fluid = UIView(), weight = Grip()
@@ -76,7 +76,7 @@ final class Seesaw: Level {
             // What the bar holds gathers on its low side; only once it flows to the right does it fill
             if angle > 4 { amount += dt * 60 } else { amount += (30 + max(0, 20 - abs(angle) * 6) - amount) * min(1, dt * 3) }
             amount = min(100, amount)
-            if isHard && amount >= 100 { brim.fill(); Sounds.shared.play(.drop) }
+            if isHard && amount >= 100 { brim.fill(); Sounds.shared.play(.knock) }
         }
         let low = CGFloat(angle / 8 + 0.5).clamped(0, 1), long = barWidth * CGFloat(amount) / 100
         fluid.frame = CGRect(x: (barWidth - long) * low, y: 0, width: long, height: 26)
