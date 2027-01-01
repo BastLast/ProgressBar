@@ -162,6 +162,10 @@ extension SolveTests {
             },
             83: { self.drag([self.middle("icon"), self.middle("icon")], in: 1); self.wait(3) },
             86: {
+                // Not broken yet, and beside it is not on it
+                let pig = self.at(self.level.W / 2, self.level.H - 90)
+                for _ in 0..<7 { self.tap(pig); self.wait(0.1) }
+                for _ in 0..<12 { self.tap(self.at(60, self.level.H - 60)); self.wait(0.1) }
                 self.wait(5) { t in Motion(up: [0, 0.5, 0.87], force: SIMD3(0, 0.5, 0.87) * (Int(t * 8) % 2 == 0 ? 2.4 : 0.8)) }
                 self.hold = self.held(0, -0.95, 0.2)
                 self.wait(6)
@@ -230,5 +234,16 @@ extension SolveTests {
         wait(2)
         XCTAssertTrue(isWon)
         XCTAssertFalse(game.progress.isJammed)
+    }
+
+    /// Who would rather break the piggy bank may.
+    func testThePiggyBankBreaks() {
+        open(86)
+        wait(0.5)
+        let pig = at(level.W / 2, level.H - 90)
+        for _ in 0..<8 { tap(pig); wait(0.12) }
+        XCTAssertFalse(isWon)
+        wait(2.5)
+        XCTAssertTrue(isWon)
     }
 }

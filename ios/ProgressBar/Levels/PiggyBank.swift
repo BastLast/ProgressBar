@@ -1,7 +1,8 @@
 import simd
 import UIKit
 
-/// What fills the bar is in a piggy bank: turn it upside down, then tap it, for the coins to fall out.
+/// What fills the bar is in a piggy bank: turn it upside down, then tap it, for the coins to fall out. Or break it, as
+/// most would rather do: each blow of the finger cracks it a little more, until it bursts.
 final class PiggyBank: Level {
     override var isStepFelt: Bool { false }
 
@@ -10,6 +11,14 @@ final class PiggyBank: Level {
     private var size: CGFloat = 1
     /// The coins on their way to the bar, from 0 to 1.
     private var coins: [(view: UIView, way: Double)] = []
+    private let crack = Shape()
+    private var blows = 0
+    /// The pieces of the pig once it has burst, each with its speed and its spin.
+    private var shards: [(view: Shape, speed: CGPoint, spin: CGFloat)] = []
+    private var burst: Double?
+    private static let enough = 8
+    private static let cracks: [(CGPoint, CGPoint)] = [(-8, -128, -18, -108), (-18, -108, -4, -92), (-4, -92, -20, -72), (-18, -108, -40, -98), (-4, -92, 18, -84), (-20, -72, -6, -48), (-20, -72, -48, -66)]
+        .map { (CGPoint(x: $0.0, y: $0.1), CGPoint(x: $0.2, y: $0.3)) }
     /// How long it has been upside down, and since it no longer is: a tap may blur that for an instant.
     private var over = 0.0, lost = 0.0
     private var taps = 0, landed = 0, last = -1.0
@@ -51,6 +60,9 @@ final class PiggyBank: Level {
         shut.draw { [size] in $0.move(to: CGPoint(x: 38 * size, y: -92 * size)); $0.addLine(to: CGPoint(x: 50 * size, y: -92 * size)) }
         holder.addSubview(eye)
         holder.addSubview(shut)
+        crack.shape.strokeColor = paint.ground.cgColor
+        crack.shape.lineWidth = 4 * size
+        holder.addSubview(crack)
         // The slot, on its back
         holder.piece(size, stroke: paint.ground, width: 6) { $0.move(to: CGPoint(x: -20, y: -128)); $0.addLine(to: CGPoint(x: 20, y: -128)) }
         lay()
@@ -79,7 +91,55 @@ final class PiggyBank: Level {
     }
 
     /// On the glass or on the back, a tap is a tap.
-    override func touched(_ p: CGPoint) { knock() }
+    override func touched(_ p: CGPoint) {
+        knock()
+        if over == 0, taps == 0, burst == nil, p.distance(to: CGPoint(x: W / 2, y: base - 78 * size)) < 95 * size { hit() }
+    }
+
+    private func hit() {
+        blows += 1
+        tap(.light)
+        crack.draw { [size, blows] path in
+            for (from, to) in PiggyBank.cracks.prefix(blows) {
+                path.move(to: CGPoint(x: from.x * size, y: from.y * size))
+                path.addLine(to: CGPoint(x: to.x * size, y: to.y * size))
+            }
+        }
+        guard blows >= PiggyBank.enough else { return }
+        tap(.heavy)
+        burst = 0
+        taps = 5
+        holder.isHidden = true
+        for index in 0..<13 {
+            let angle = CGFloat.pi * (1.1 + 0.8 * CGFloat(index) / 12) + .random(in: -0.15...0.15), speed = CGFloat.random(in: 170...360) * size, far = CGFloat.random(in: 14...34) * size
+            let piece = Shape(fill: paint.fill)
+            piece.draw {
+                $0.move(to: CGPoint(x: -far, y: -far * 0.4))
+                $0.addLine(to: CGPoint(x: far * 0.3, y: -far))
+                $0.addLine(to: CGPoint(x: far, y: far * (index % 2 == 0 ? 0.2 : 0.7)))
+                $0.addLine(to: CGPoint(x: -far * 0.3, y: far * 0.8))
+                $0.close()
+            }
+            add(piece, W / 2, base - 78 * size)
+            shards.append((piece, CGPoint(x: cos(angle) * speed * 1.5, y: sin(angle) * speed), .random(in: -8...8)))
+        }
+        // All at once, or nearly
+        for index in 0..<5 {
+            let view = coin(UIView())
+            add(view, W / 2 + (CGFloat(index) - 2) * 46 * size, base - (PiggyBank.slot + PiggyBank.coin) * size)
+            coins.append((view, -0.22 * Double(index)))
+        }
+    }
+
+    private func fly(_ dt: Double) {
+        guard let since = burst else { return }
+        burst = since + dt
+        let t = CGFloat(since + dt)
+        for (view, speed, spin) in shards {
+            view.center = CGPoint(x: W / 2 + speed.x * t, y: base - 78 * size + speed.y * t + 500 * size * t * t)
+            view.transform = .init(rotationAngle: spin * t)
+        }
+    }
 
     private func knock() {
         guard time - last > 0.2, taps < 5 else { return }
@@ -98,11 +158,12 @@ final class PiggyBank: Level {
     override func tick(_ dt: Double) {
         out += ((over > 0.5 ? 1 : 0.35) - out) * CGFloat(min(1, dt * 5))
         jolt = max(0, jolt - dt * 2.5)
+        fly(dt)
         // From the slot to the bar, faster and faster, spinning
         let from = base - (PiggyBank.slot + PiggyBank.coin) * size
         for index in coins.indices {
             coins[index].way += dt / 0.45
-            let way = CGFloat(coins[index].way)
+            let way = CGFloat(max(0, coins[index].way))
             coins[index].view.center.y = from + (barY - from) * way * way
             coins[index].view.transform = .init(scaleX: max(0.15, abs(cos(way * 9))), y: 1)
         }

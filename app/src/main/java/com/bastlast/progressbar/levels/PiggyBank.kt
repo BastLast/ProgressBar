@@ -7,6 +7,7 @@ import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.os.Bundle
 import android.os.SystemClock
+import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import androidx.core.graphics.withRotation
 import androidx.core.graphics.withScale
@@ -18,8 +19,12 @@ import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.sin
 import kotlin.math.sqrt
+import kotlin.random.Random
 
-/** What fills the bar is in a piggy bank: turn the phone upside down, then tap or shake it, for the coins to fall out. */
+/**
+ * What fills the bar is in a piggy bank: turn the phone upside down, then tap or shake it, for the coins to fall out. Or
+ * break it, as most would rather do: each blow of the finger cracks it a little more, until it bursts.
+ */
 class PiggyBank : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     override val isStepFelt = false
 
@@ -34,12 +39,23 @@ class PiggyBank : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private var lastTap = 0L
     private var taps = 0
 
-    /** What falls to the bar, each on its way from 0 to 1, and what has reached it. */
-    private val coins = mutableListOf<Float>()
+    /** What falls to the bar, each on its [way] from 0 to 1 once its turn has come, and what has reached it. */
+    private class Coin(var way: Float, val beside: Float = 0f)
+
+    private val coins = mutableListOf<Coin>()
     private var landed = 0
 
     /** How far the next coin sticks out of the slot: further once the pig is upside down. */
     private var out = 0f
+
+    /** A piece of the pig, thrown from its middle that fast, in units a second, and turning. */
+    private class Shard(val speedX: Float, val speedY: Float, val spin: Float, val size: Float)
+
+    private var blows = 0
+    private var shards = emptyList<Shard>()
+
+    /** Seconds since it burst, or less than 0 while it holds. */
+    private var burst = -1f
 
     private var jolt = 0f
     private var nudge = 0f
@@ -67,7 +83,7 @@ class PiggyBank : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         jolt = 1f
         if (upsideDown >= SETTLED_SECONDS && taps < TAPS) {
             taps++
-            coins += 0f
+            coins += Coin(0f)
             out = 0f
         }
     }
@@ -75,7 +91,25 @@ class PiggyBank : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private fun touch(action: Int, finger: PointF) {
         if (action == MotionEvent.ACTION_DOWN && hypot(finger.x, finger.y - MIDDLE) < 100) {
             nudge = 1f
+            if (burst < 0 && upsideDown == 0f && taps == 0) hit()
         }
+    }
+
+    private fun hit() {
+        blows++
+        jolt = 1f
+        scene.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+        if (blows < BLOWS) return
+        scene.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+        burst = 0f
+        taps = TAPS
+        shards = List(SHARDS) {
+            val angle = PI.toFloat() * (1.1f + 0.8f * it / (SHARDS - 1)) + (Random.nextFloat() - 0.5f) * 0.3f
+            val speed = 170 + Random.nextFloat() * 190
+            Shard(cos(angle) * speed * 1.5f, sin(angle) * speed, (Random.nextFloat() - 0.5f) * 900, 14 + Random.nextFloat() * 20)
+        }
+        // All at once, or nearly
+        repeat(TAPS) { coins += Coin(-0.22f * it, (it - (TAPS - 1) / 2f) * 46) }
     }
 
     private fun step(seconds: Float) {
@@ -89,20 +123,52 @@ class PiggyBank : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         jolt = (jolt - seconds * 2.5f).coerceAtLeast(0f)
         nudge = (nudge - seconds * 1.5f).coerceAtLeast(0f)
         out = out.towards(if (upsideDown > SETTLED_SECONDS) 1f else 0.35f, 5f, seconds)
-        for (i in coins.indices) coins[i] += seconds / FALL_SECONDS
-        landed += coins.count { it >= 1 }
-        coins.removeAll { it >= 1 }
+        if (burst >= 0) burst += seconds
+        coins.forEach { it.way += seconds / FALL_SECONDS }
+        landed += coins.count { it.way >= 1 }
+        coins.removeAll { it.way >= 1 }
         filled = landed * FULL / TAPS
     }
 
     private fun Canvas.paint() {
-        coins.forEach { way ->
+        coins.forEach {
+            val way = it.way.coerceAtLeast(0f)
             // From the slot to the bar, faster and faster, spinning
-            withTranslation(0f, (BASE - SLOT - COIN) * (1 - way * way)) { coin(cos(way * 9)) }
+            withTranslation(it.beside, (BASE - SLOT - COIN) * (1 - way * way)) { coin(cos(way * 9)) }
+        }
+        if (burst >= 0) {
+            pieces()
+            return
         }
         withTranslation(0f, BASE - sin(jolt * PI.toFloat()) * if (upsideDown > 0) 0f else 10f) {
             withRotation(sin(nudge * 4 * PI.toFloat()) * nudge * 9 + sin(jolt * 6 * PI.toFloat()) * jolt * 5) { pig() }
         }
+    }
+
+    /** They fly, and fall out of the screen. */
+    private fun Canvas.pieces() = shards.forEachIndexed { i, shard ->
+        withTranslation(shard.speedX * burst, BASE - 78 + shard.speedY * burst + 500 * burst * burst) {
+            withRotation(shard.spin * burst) {
+                val piece = Path().apply {
+                    moveTo(-shard.size, -shard.size * 0.4f)
+                    lineTo(shard.size * 0.3f, -shard.size)
+                    lineTo(shard.size, shard.size * if (i % 2 == 0) 0.2f else 0.7f)
+                    lineTo(-shard.size * 0.3f, shard.size * 0.8f)
+                    close()
+                }
+                drawPath(piece, scene.solid(scene.fill))
+            }
+        }
+    }
+
+    /** One more piece of the crack for each blow, from the slot down its side. */
+    private fun Canvas.crack() {
+        val path = Path()
+        CRACKS.take(blows).forEach { (x1, y1, x2, y2) ->
+            path.moveTo(x1, y1)
+            path.lineTo(x2, y2)
+        }
+        drawPath(path, scene.line(scene.ground, 4f))
     }
 
     /** Seen more or less from the side. */
@@ -138,6 +204,7 @@ class PiggyBank : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         for (y in listOf(-82f, -68f)) drawCircle(80f, y, 3.5f, scene.solid(scene.ground))
         // Its eye shuts when it is shaken
         if (jolt > 0.3f) drawLine(38f, -92f, 50f, -92f, scene.line(scene.ground, 4f)) else drawCircle(44f, -92f, 5.5f, scene.solid(scene.ground))
+        crack()
         // The slot, on its back
         drawLine(-20f, -SLOT + 6, 20f, -SLOT + 6, scene.line(scene.ground, 6f))
     }
@@ -154,6 +221,12 @@ class PiggyBank : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         const val TAP = 3f
         const val APART_MS = 180L
         const val TAPS = 5
+        const val BLOWS = 8
+        const val SHARDS = 13
+        val CRACKS = listOf(
+            floatArrayOf(-8f, -128f, -18f, -108f), floatArrayOf(-18f, -108f, -4f, -92f), floatArrayOf(-4f, -92f, -20f, -72f), floatArrayOf(-18f, -108f, -40f, -98f),
+            floatArrayOf(-4f, -92f, 18f, -84f), floatArrayOf(-20f, -72f, -6f, -48f), floatArrayOf(-20f, -72f, -48f, -66f)
+        )
         const val SETTLED_SECONDS = 0.5f
         const val FORGIVEN_SECONDS = 0.4f
         const val FALL_SECONDS = 0.45f

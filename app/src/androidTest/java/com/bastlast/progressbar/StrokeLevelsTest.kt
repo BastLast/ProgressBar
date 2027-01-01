@@ -125,6 +125,20 @@ class StrokeLevelsTest : LevelPlayer() {
 
     @Test fun zeroBasket_tappingTheZero() = mistake(60) { repeat(4) { press(at(R.id.number)); press(on(30f, -85f)) } }
 
+    /** Who would rather break it than turn it over may. */
+    @Test fun piggyBank_broken() = play(86) {
+        repeat(8) {
+            press(on(0f, 120f))
+            rest(120)
+        }
+        rest(2_500)
+    }
+
+    @Test fun piggyBank_crackedOnly() = mistake(86) {
+        repeat(7) { press(on(0f, 120f)) }
+        repeat(6) { press(on(-300f, 150f)) }
+    }
+
     @Test fun pianoKeys() = play(45) { glide(-280f to 120f, 280f to 120f, during = 250) }
 
     @Test fun pianoKeys_tapping() = mistake(45, highest = 86) {
