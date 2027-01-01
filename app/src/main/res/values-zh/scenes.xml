@@ -2,8 +2,10 @@
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
     <string name="scene7">一部挂在进度条下面的电梯，门上写着 100；门口等着河马、长颈鹿和企鹅，身上都写着自己的体重</string>
+    <string name="scene15">进度条后面有一群观众在等节奏；下面是画着两条横线的鼓和画着一条横线的镲</string>
     <string name="scene21">一列火车停在进度条做的铁轨上，窗边有人挥手，然后等待</string>
     <string name="scene22">一架合拢的手风琴，在和进度条一样长的轨道中间，风箱微微起伏</string>
+    <string name="scene24">进度条是擦窗工人的吊篮，两端各挂着一根绳子；每根绳子都通到自己的按钮</string>
     <string name="scene27">一场以饼干为注的牌局。狐狸、鹅和猫头鹰都把自己的牌扣着，却凑过来偷看你那张亮着的牌，咯咯直笑。这张牌会随手机一起翻面</string>
     <string name="scene29">有人戴着睡帽躺在床上，盖着进度条做的被子，睁着一只眼；旁边亮着一盏灯</string>
     <string name="scene28">从上方看的水平仪；圆玻璃中间有一个圈，一个气泡在它周围游荡</string>
@@ -14,12 +16,12 @@
     <string name="scene31">进度条下有一台复印机，玻璃上放着一段进度条，一张白纸从中伸出</string>
     <string name="scene33">进度条做的路尽头，一辆车车头顶着墙，路牌上有一个返回箭头</string>
     <string name="scene35">一台以进度条为电线的电报机，按钮是电键，纸带是空白的</string>
-    <string name="scene37">一根有缺口的粗进度条，下面的按钮和缺口一样大</string>
+    <string name="scene37">进度条是一座桥，一辆面包车停在缺口前；下面的驳船上有一个和缺口一样大的按钮</string>
     <string name="scene38">一扇关着的木门，门下透出光和两只脚，里面有人敲了三下</string>
     <string name="scene39">一把顶部有按钮的卷尺，下面一条长蛇一动不动地等着量身长</string>
     <string name="scene40">商店收银台前的两条队，各有一个按钮；上面那条是你的，下面那条是灰色的</string>
     <string name="scene41">进度条是一根自己灌满的水管，水流到薄弱处就会爆开；下面的水洼里漂着一只鸭子</string>
-    <string name="scene42">进度条的位置是虚线，还有一个屏幕，箭头从上边缘向下</string>
+    <string name="scene42">三个冰淇淋在阳光下融化；进度条的位置只有虚线，屏幕最顶端露出遮阳篷的花边</string>
     <string name="scene43">一根粗粗的进度条不再填满，末端空着，下面一只螃蟹用钳子剪着空气</string>
     <string name="scene44">数字站在进度条左端，进度条像跷跷板一样倾斜</string>
     <string name="scene45">七个琴键，一道波浪从左到右经过</string>

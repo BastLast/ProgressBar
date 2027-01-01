@@ -2,8 +2,10 @@
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
     <string name="scene7">Een lift die aan de balk hangt, met 100 boven de deuren; ervoor wachten een nijlpaard, een giraf en een pinguïn, elk met zijn gewicht erop</string>
+    <string name="scene15">Achter de balk wacht een menigte op haar ritme; eronder een trommel met twee streepjes en een bekken met één</string>
     <string name="scene21">Een stilstaande trein op een rail die de balk is; achter een raam zwaait iemand en wacht dan</string>
     <string name="scene22">Een dichte accordeon midden op een rail zo lang als een balk; de balg ademt een beetje</string>
+    <string name="scene24">De balk is het hangbakje van een glazenwasser, met een touw aan elk uiteinde; elk touw loopt naar zijn eigen knop</string>
     <string name="scene27">Een kaartspel om koekjes. Een vos, een gans en een uil houden hun kaarten gedekt en buigen zich grinnikend over die van jou, die open ligt. Hij draait om met de telefoon</string>
     <string name="scene29">Iemand in bed met een slaapmuts, de balk als dekbed, houdt één oog open; ernaast brandt een lamp</string>
     <string name="scene28">Een waterpas van boven gezien; midden in het ronde glas een ring, en een luchtbel die eromheen zwerft</string>
@@ -14,12 +16,12 @@
     <string name="scene31">Een kopieerapparaat onder de balk: op het glas ligt een stuk balk, en er komt een leeg vel uit</string>
     <string name="scene33">Een auto met zijn neus tegen een muur, aan het eind van een weg die de balk is; op een bord een pijl terug</string>
     <string name="scene35">Een telegraaf waarvan de balk de draad is: de knop is de sleutel, en de papierstrook is leeg</string>
-    <string name="scene37">Een dikke balk met een gat; de knop eronder is even groot als het gat</string>
+    <string name="scene37">Een busje wacht op een brug, de balk, voor een gat; eronder ligt op een schuit een knop zo groot als het gat</string>
     <string name="scene38">Een dichte houten deur, met licht en twee voeten eronder; iemand binnen klopt drie keer</string>
     <string name="scene39">Een rolmaat in zijn huis, met een knop erop; eronder ligt een lange slang stil om gemeten te worden</string>
     <string name="scene40">Twee rijen bij de kassa’s van een winkel, elk met een knop; de bovenste is de jouwe, de onderste is grijs</string>
     <string name="scene41">De balk is een buis die zichzelf vult en barst als het water een zwakke plek bereikt; op de plas eronder drijft een eend</string>
-    <string name="scene42">Streepjes in plaats van de balk, en een scherm met een pijl die van de bovenrand komt</string>
+    <string name="scene42">Drie ijsjes smelten in de zon; streepjes waar de balk hoort, en de franje van een zonnescherm helemaal boven aan het scherm</string>
     <string name="scene43">Een dikke balk die niet verder volloopt, met een leeg uiteinde; eronder knipt een krab met zijn schaar in de lucht</string>
     <string name="scene44">Het getal staat op het linkereind van de balk, die als een wip overhelt</string>
     <string name="scene45">Zeven pianotoetsen; een golf gaat er van links naar rechts doorheen</string>

@@ -2,8 +2,10 @@
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
     <string name="scene7">Lift yang tergantung pada bar, dengan tulisan 100 di atas pintunya; di depannya menunggu kuda nil, jerapah, dan penguin, masing-masing dengan beratnya</string>
+    <string name="scene15">Di balik bilah, kerumunan menunggu iramanya; di bawahnya ada drum bergaris dua dan simbal bergaris satu</string>
     <string name="scene21">Kereta berhenti di atas rel yang merupakan bar; di salah satu jendela seseorang melambai, lalu menunggu</string>
     <string name="scene22">Akordeon tertutup di tengah rel sepanjang bar; lipatannya sedikit bernapas</string>
+    <string name="scene24">Bilah ini gondola pembersih jendela yang tergantung pada tali di tiap ujungnya; tiap tali turun ke tombolnya sendiri</string>
     <string name="scene27">Permainan kartu dengan taruhan biskuit. Rubah, angsa, dan burung hantu menutup kartu mereka, lalu mengintip kartumu yang terbuka sambil terkikik. Kartu itu berbalik bersama ponsel</string>
     <string name="scene29">Seseorang di tempat tidur bertopi tidur, berselimut bilah, membuka satu mata; lampu menyala di sampingnya</string>
     <string name="scene28">Waterpas dilihat dari atas; di tengah kaca bundarnya ada lingkaran, dan gelembung yang berkeliaran di sekitarnya</string>
@@ -14,12 +16,12 @@
     <string name="scene31">Mesin fotokopi di bawah bar: sepotong bar terletak di kacanya, dan selembar kertas kosong keluar darinya</string>
     <string name="scene33">Mobil dengan moncong menempel di tembok, di ujung jalan yang merupakan bar; di rambu ada panah berbalik</string>
     <string name="scene35">Telegraf yang kabelnya adalah bar: tombolnya adalah kuncinya, dan pita kertasnya kosong</string>
-    <string name="scene37">Bar tebal dengan sebuah lubang; tombol di bawahnya seukuran lubang itu</string>
+    <string name="scene37">Sebuah mobil van menunggu di jembatan, yaitu bilahnya, di depan lubang; di tongkang di bawahnya ada tombol sebesar lubang itu</string>
     <string name="scene38">Pintu kayu tertutup, dengan cahaya dan dua kaki di bawahnya; seseorang di dalam mengetuk tiga kali</string>
     <string name="scene39">Meteran dalam wadahnya, dengan tombol di atas; di bawahnya seekor ular panjang diam agar bisa diukur</string>
     <string name="scene40">Dua antrean di kasir toko, masing-masing dengan tombolnya; yang atas milikmu, yang bawah abu-abu</string>
     <string name="scene41">Bar ini pipa yang terisi sendiri, dan pecah saat air sampai di titik lemah; seekor bebek mengapung di genangan di bawahnya</string>
-    <string name="scene42">Garis putus-putus di tempat bar, dan layar dengan panah turun dari tepi atasnya</string>
+    <string name="scene42">Tiga es krim meleleh di bawah matahari; garis putus-putus di tempat bilah, dan rumbai tenda di tepi paling atas layar</string>
     <string name="scene43">Bar tebal yang berhenti terisi, ujungnya kosong; di bawahnya kepiting menggunting udara dengan capitnya</string>
     <string name="scene44">Angka berdiri di ujung kiri bar, yang miring seperti jungkat-jungkit</string>
     <string name="scene45">Tujuh tuts piano; sebuah gelombang melewatinya dari kiri ke kanan</string>

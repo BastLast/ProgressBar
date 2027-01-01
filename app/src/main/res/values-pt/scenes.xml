@@ -2,8 +2,10 @@
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
     <string name="scene7">Um elevador pendurado na barra, com 100 escrito acima das portas; no corredor, um hipopótamo, uma girafa e um pinguim, cada um com seu peso escrito</string>
+    <string name="scene15">Atrás da barra, uma multidão espera o seu ritmo; embaixo, um tambor com dois traços e um prato com um só</string>
     <string name="scene21">Um trem parado sobre um trilho que é a barra; em uma janela alguém acena e depois espera</string>
     <string name="scene22">Um acordeão fechado no meio de um trilho do tamanho de uma barra; o fole respira um pouco</string>
+    <string name="scene24">A barra é o andaime de um limpador de janelas, preso por uma corda em cada ponta; cada corda desce até o seu botão</string>
     <string name="scene27">Um jogo de cartas valendo biscoitos. Uma raposa, uma gansa e uma coruja mantêm as cartas viradas para baixo e se debruçam sobre a sua, que está virada para cima, dando risadinhas. Ela vira junto com o celular</string>
     <string name="scene29">Alguém na cama de touca, com a barra como edredom, mantém um olho aberto; ao lado há um abajur aceso</string>
     <string name="scene28">Um nível de bolha visto de cima; no meio do vidro redondo, um anel, e uma bolha que passeia em volta</string>
@@ -14,12 +16,12 @@
     <string name="scene31">Uma copiadora sob a barra: sobre o vidro há um pedaço de barra, e dela sai uma folha vazia</string>
     <string name="scene33">Um carro com a frente contra um muro, no fim de uma estrada que é a barra; em uma placa, uma seta de retorno</string>
     <string name="scene35">Um telégrafo cujo fio é a barra: o botão é a tecla, e a fita de papel está em branco</string>
-    <string name="scene37">Uma barra grossa com um buraco; o botão embaixo tem o tamanho do buraco</string>
+    <string name="scene37">Uma van espera numa ponte, que é a barra, diante de um buraco; embaixo, numa balsa, um botão do tamanho do buraco</string>
     <string name="scene38">Uma porta de madeira fechada, com luz e dois pés por baixo; alguém lá dentro bate três vezes</string>
     <string name="scene39">Uma trena em sua caixa, com um botão em cima; embaixo, uma cobra comprida fica parada para ser medida</string>
     <string name="scene40">Duas filas nos caixas de uma loja, cada uma com seu botão; a de cima é a sua e a de baixo é cinza</string>
     <string name="scene41">A barra é um cano que se enche sozinho e estoura quando a água chega a um ponto fraco; um pato boia na poça embaixo</string>
-    <string name="scene42">Um tracejado no lugar da barra, e uma tela com uma seta que desce da borda de cima</string>
+    <string name="scene42">Três sorvetes derretem ao sol; um tracejado no lugar da barra, e a franja de um toldo bem no alto da tela</string>
     <string name="scene43">Uma barra grossa que para de encher, com a ponta vazia; embaixo, um caranguejo corta o ar com sua pinça</string>
     <string name="scene44">O número está na ponta esquerda da barra, que se inclina como uma gangorra</string>
     <string name="scene45">Sete teclas de piano; uma onda passa por elas da esquerda para a direita</string>

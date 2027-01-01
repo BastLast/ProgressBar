@@ -3,8 +3,10 @@
      scene27 is for the level whose id is 27 in Levels.kt, not for the one that shows 27 -->
 <resources>
     <string name="scene7">A lift that hangs from the bar, 100 written above its doors; on the landing, a hippo, a giraffe and a penguin, each with its weight on it</string>
+    <string name="scene15">A crowd behind the bar waits for its rhythm; below, a drum with two dashes and a cymbal with one</string>
     <string name="scene21">A train at a stop, on a rail that is the bar; at one of its windows someone waves, then waits</string>
     <string name="scene22">An accordion, closed, in the middle of a rail as long as a bar; its bellows breathe a little</string>
+    <string name="scene24">The bar is the cradle of a window cleaner, hung from a rope at each end; each rope goes down to its own button</string>
     <string name="scene27">A game of cards for biscuits. A fox, a goose and an owl keep their cards face down, and lean over yours, which is face up, to snigger. It turns over as the phone does</string>
     <string name="scene29">Someone in bed in a nightcap, the bar for a quilt, keeps one eye open; a lamp is lit beside them</string>
     <string name="scene28">A spirit level seen from above; in the middle of its round glass, a ring, and a bubble that wanders around it</string>
@@ -15,12 +17,12 @@
     <string name="scene31">A photocopier under the bar: a piece of bar lies on its glass, and an empty sheet comes out of it</string>
     <string name="scene33">A car with its nose against a wall, at the end of a road that is the bar; on a road sign, an arrow that turns back</string>
     <string name="scene35">A telegraph whose wire is the bar: the button is its key, and its strip of paper is blank</string>
-    <string name="scene37">A thick bar with a hole in it; the button below is as large as the hole</string>
+    <string name="scene37">A van waits on a bridge, which is the bar, before a hole; on a barge below, a button as large as the hole</string>
     <string name="scene38">A closed wooden door, light and two feet under it; someone inside knocks three times</string>
     <string name="scene39">A measuring tape in its case, with a button on top; under it, a long snake holds still to be measured</string>
     <string name="scene40">Two queues at the tills of a shop, each with its button; the one above is yours, and the one below is grey</string>
     <string name="scene41">The bar is a pipe that fills by itself, and bursts when the water gets to a weak spot; a duck floats on the puddle below</string>
-    <string name="scene42">Dashes where the bar should be, and a screen with an arrow coming down from its top edge</string>
+    <string name="scene42">Three ice creams melt in the sun; dashes where the bar should be, and the fringe of an awning at the very top of the screen</string>
     <string name="scene43">A thick bar that stops filling, its end hanging empty; under it, a crab snips at the air with its claw</string>
     <string name="scene44">The number stands on the left end of the bar, which leans like a seesaw</string>
     <string name="scene45">Seven piano keys; a wave goes through them from left to right</string>
