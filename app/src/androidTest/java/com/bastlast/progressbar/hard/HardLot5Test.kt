@@ -84,7 +84,7 @@ class HardLot5Test : HardPlayer() {
             rest(1_500)
             while (!isOver) {
                 waitFor { !shop.isChanging }
-                tapHard(on(reach - 46, if (onScreen { shop.row } == 0) 138f else 26f))
+                tapHard(on(reach - 46, if (onScreen { shop.row } == 0) 156f else 44f))
                 if (!isOver) live(350)
             }
         },
@@ -201,9 +201,9 @@ class HardLot5Test : HardPlayer() {
         32 to { rest(1_600); waitFor(25) { System.currentTimeMillis() % 20_000 in 10_000L..11_000L }; press(at(R.id.button)) },
         58 to { onScreen { (this as WrongClock).shown }.let { from -> turnHand(from, (Calendar.getInstance().let { it[Calendar.HOUR] * 60 + it[Calendar.MINUTE] } - from + 1080) % 720 - 360, 1) }; rest(1_300) },
         40 to {
-            repeat(3) { if (!isOver) press(on(reach - 46, 138f)) }
+            repeat(3) { if (!isOver) press(on(reach - 46, 156f)) }
             rest(1_200)
-            repeat(3) { if (!isOver) press(on(reach - 46, 26f)) }
+            repeat(3) { if (!isOver) press(on(reach - 46, 44f)) }
         },
         49 to { rest(800); onScreen { findViewById<EditText>(R.id.secret).append("tigre-1984-bleu") } },
         64 to { repeat(13) { if (!isOver) press(on(250f, 60f)) } },
