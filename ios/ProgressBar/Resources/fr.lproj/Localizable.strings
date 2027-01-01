@@ -300,8 +300,8 @@
 "scene61" = "Un téléphone qui sonne";
 "scene62" = "Un étang sous la barre : le nombre et un bouton s'y reflètent";
 "scene63" = "Tout le niveau est imprimé sur une feuille, dont un coin rebique";
-"scene64" = "Une vidéo en lecture : un bouton pause, et un compteur qui va jusqu'à 1:40";
-"scene65" = "Une flèche de souris d'ordinateur, et un bouton";
+"scene64" = "Une télévision : une graine dans un pot, un bouton pause, et un compteur qui va jusqu'à 1:40 ; une coccinelle attend";
+"scene65" = "Un ordinateur sur un bureau : une flèche et une fenêtre avec un bouton à l'écran, et une souris qui bouge comme le doigt";
 "scene66" = "Un dé déplié en six faces, et un téléphone à points de dé qui tourne comme le vôtre";
 "scene67" = "Un pansement collé sur la barre, dont un coin se décolle";
 "scene68" = "Une feuille de dix-neuf bulles à éclater, et un nombre dont les boucles brillent comme elles";
@@ -320,14 +320,14 @@
 "scene82" = "Une route bordée d'arbres jusqu'à l'horizon, une barre minuscule tout au bout, et de larges pointillés au premier plan";
 "scene83" = "L'icône du jeu, et un doigt appuyé longuement dessus";
 "scene84" = "Un naufragé sur une île minuscule avec un palmier sifflote comme si tout allait bien ; la barre est l'horizon, et un tout petit bateau est à l'autre bout";
-"scene85" = "1 pour cent, et deux gros zéros";
+"scene85" = "Une enseigne au néon sous la barre dit 1 pour cent ; deux zéros en sont tombés sur le trottoir, éteints";
 "scene86" = "Une tirelire cochon sous la barre, une pièce à moitié sortie de la fente de son dos";
 "scene87" = "Une barre pleine, toute fine, qui gonfle par moments";
 "scene88" = "Un compteur qui va jusqu'à un million, et un bouton : plus 8. Le 8 penche par moments";
 "scene89" = "Un coffre-fort ; son cadran ressemble à un volant, et trois verrous tiennent la porte";
 "scene90" = "Une souris devant son trou, un fromage à l'autre bout de la barre et, entre les deux, un gros chat endormi sur le dos";
 "scene91" = "Un lacet noué";
-"scene92" = "La barre se remplit régulièrement, puis passe derrière un mur qui cache sa seconde moitié";
+"scene92" = "Quelqu'un en chapeau déroule un tapis le long d'une rue, puis continue derrière une maison qui a une porte au bout ; le bouton l'ouvre";
 "scene93" = "Neuf points sur un écran pas tout à fait propre";
 "scene94" = "Une barre en plastique pâle, et une lampe à chaînette qui coulisse sur un rail au-dessus";
 "scene94_off" = "Lampe éteinte, %d %% de la barre luit";

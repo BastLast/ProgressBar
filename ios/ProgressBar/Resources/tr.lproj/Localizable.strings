@@ -300,8 +300,8 @@
 "scene61" = "Çalan bir telefon";
 "scene62" = "Çubuğun altında bir gölet: sayı ve bir düğme suya yansıyor";
 "scene63" = "Bölümün tamamı, bir köşesi kalkmış bir kâğıda basılı";
-"scene64" = "Oynayan bir video: bir duraklatma düğmesi ve 1:40'a kadar giden bir süre";
-"scene65" = "Bir bilgisayar faresi oku ve bir düğme";
+"scene64" = "Bir televizyon: saksıda bir tohum, bir duraklat düğmesi ve 1:40'a kadar giden bir süre; bir uğur böceği bekliyor";
+"scene65" = "Masada bir bilgisayar: ekranında bir ok ve düğmeli bir pencere, yanında parmak gibi hareket eden bir fare";
 "scene66" = "Altı yüzüne açılmış bir zar ve seninki gibi dönen, üstünde zar noktaları olan bir telefon";
 "scene67" = "Çubuğa yapıştırılmış, bir köşesi kalkan bir yara bandı";
 "scene68" = "Patlatılacak on dokuz baloncuklu bir yaprak ve halkaları onlar gibi parlayan bir sayı";
@@ -320,14 +320,14 @@
 "scene82" = "Ufka uzanan ağaçlı bir yol, en ucunda minicik bir çubuk ve ön planda geniş kesik çizgiler";
 "scene83" = "Oyunun simgesi ve ona uzun süre basan bir parmak";
 "scene84" = "Palmiyeli minik bir adada kazazede, her şey yolundaymış gibi ıslık çalıyor; çubuk ufuk çizgisi, öbür ucunda minik bir gemi var";
-"scene85" = "Yüzde 1 ve iki büyük sıfır";
+"scene85" = "Çubuğun altındaki neon tabelada yüzde 1 yazıyor; iki sıfır kaldırıma düşmüş, sönük";
 "scene86" = "Çubuğun altında bir domuz kumbara, sırtındaki delikten yarısı çıkmış bir madeni para";
 "scene87" = "Ara sıra şişen, dolu ve incecik bir çubuk";
 "scene88" = "Bir milyona kadar giden bir sayaç ve bir düğme: artı 8. 8 ara sıra eğiliyor";
 "scene89" = "Bir kasa; kadranı direksiyona benziyor, kapıyı üç sürgü tutuyor";
 "scene90" = "Deliğinin önünde bir fare, çubuğun öbür ucunda bir peynir ve aralarında sırtüstü uyuyan şişman bir kedi";
 "scene91" = "Fiyonk yapılmış bir bağcık";
-"scene92" = "Çubuk sabit bir hızla doluyor, sonra ikinci yarısını gizleyen bir duvarın arkasına geçiyor";
+"scene92" = "Şapkalı biri sokak boyunca bir halı açıyor, sonra ucunda kapı olan bir evin arkasından devam ediyor; düğme kapıyı açıyor";
 "scene93" = "Pek temiz olmayan bir ekranda dokuz nokta";
 "scene94" = "Soluk plastikten bir çubuk ve üstündeki rayda kayan zincirli bir lamba";
 "scene94_off" = "Lamba kapalı, çubuğun %%%d kadarı parlıyor";

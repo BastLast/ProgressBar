@@ -40,8 +40,8 @@
     <string name="scene61">鳴っている電話</string>
     <string name="scene62">バーの下の池に、数字とボタンが映っている</string>
     <string name="scene63">レベル全体が一枚の紙に印刷され、角がめくれている</string>
-    <string name="scene64">再生中の動画。一時停止ボタンと、1:40まで進む時間</string>
-    <string name="scene65">パソコンのマウスの矢印と、ボタン</string>
+    <string name="scene64">テレビ。鉢の中の種、一時停止ボタン、1:40まで進む時間。テントウムシが待っている</string>
+    <string name="scene65">机の上のコンピューター。画面には矢印とボタンのあるウインドウ、そばには指と同じように動くマウス</string>
     <string name="scene66">6つの面に開いたサイコロと、あなたのスマホと同じように回る、サイコロの目がついたスマホ</string>
     <string name="scene67">バーに貼られたばんそうこう。角がはがれかけている</string>
     <string name="scene68">つぶせる19個のプチプチのシートと、輪の部分が同じように光る数字</string>
@@ -60,14 +60,14 @@
     <string name="scene82">地平線まで続く並木道と、その果てにある小さなバー、そして手前の太い破線</string>
     <string name="scene83">ゲームのアイコンと、それを長く押す指</string>
     <string name="scene84">ヤシの木が生えた小さな島で、平気なふりをして口笛を吹く漂流者。バーは水平線で、反対の端に小さな船が見える</string>
-    <string name="scene85">1パーセントと、大きなゼロが二つ</string>
+    <string name="scene85">バーの下のネオンサインは1パーセント。ゼロが二つ、歩道に落ちて消えている</string>
     <string name="scene86">バーの下に立つブタの貯金箱。背中の穴からコインが半分出ている</string>
     <string name="scene87">いっぱいになった、とても細いバー。ときどきふくらむ</string>
     <string name="scene88">100万まで進むカウンターと、プラス8のボタン。8はときどき傾く</string>
     <string name="scene89">金庫。ダイヤルはハンドルのような形で、3本のかんぬきが扉を閉ざしている</string>
     <string name="scene90">巣穴の前のネズミ、バーの反対の端のチーズ、そしてその間であおむけに眠る太ったネコ</string>
     <string name="scene91">ちょう結びの靴ひも</string>
-    <string name="scene92">バーは一定の速さで増え、後ろ半分をかくす壁の裏に入っていく</string>
+    <string name="scene92">帽子の人が通りにじゅうたんを広げ、家の裏を歩き続ける。家の端にはドアがあり、ボタンで開く</string>
     <string name="scene93">少し汚れた画面の上の9つの点</string>
     <string name="scene94">白っぽいプラスチックのバーと、その上のレールを動く、ひも付きのランプ</string>
     <string name="scene94_on">ランプ点灯、レールの%d%%の位置</string>

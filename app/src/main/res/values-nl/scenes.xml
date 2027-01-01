@@ -40,8 +40,8 @@
     <string name="scene61">Een telefoon die overgaat</string>
     <string name="scene62">Een vijver onder de balk: het getal en een knop spiegelen erin</string>
     <string name="scene63">Het hele level is op een vel gedrukt, waarvan een hoek omkrult</string>
-    <string name="scene64">Een video die speelt: een pauzeknop, en een tijd die tot 1:40 loopt</string>
-    <string name="scene65">De pijl van een computermuis, en een knop</string>
+    <string name="scene64">Een televisie: een zaadje in een pot, een pauzeknop en een tijd die tot 1:40 gaat; een lieveheersbeestje wacht</string>
+    <string name="scene65">Een computer op een bureau: een pijl en een venster met een knop op het scherm, en een muis die meebeweegt met de vinger</string>
     <string name="scene66">Een dobbelsteen uitgevouwen in zes vlakken, en een telefoon met dobbelsteenogen die meedraait met de jouwe</string>
     <string name="scene67">Een pleister op de balk, waarvan een hoek loslaat</string>
     <string name="scene68">Een vel met negentien bubbels om te laten knappen, en een getal waarvan de lussen net zo glanzen</string>
@@ -60,14 +60,14 @@
     <string name="scene82">Een weg met bomen erlangs tot aan de horizon, een piepkleine balk helemaal achteraan, en brede strepen op de voorgrond</string>
     <string name="scene83">Het icoon van het spel, en een vinger die er lang op drukt</string>
     <string name="scene84">Een schipbreukeling op een piepklein eiland met een palmboom fluit alsof er niets aan de hand is; de balk is de horizon, met aan het andere eind een piepklein schip</string>
-    <string name="scene85">1 procent, en twee grote nullen</string>
+    <string name="scene85">Een neonreclame onder de balk zegt 1 procent; twee nullen zijn ervan af gevallen op de stoep, uit</string>
     <string name="scene86">Een spaarvarken onder de balk, met een munt half uit de gleuf op zijn rug</string>
     <string name="scene87">Een volle, heel dunne balk, die af en toe opzwelt</string>
     <string name="scene88">Een teller die tot een miljoen gaat, en een knop: plus 8. De 8 helt af en toe over</string>
     <string name="scene89">Een kluis; de draaischijf lijkt op een stuur, en drie grendels houden de deur dicht</string>
     <string name="scene90">Een muis voor haar holletje, een kaas aan het andere eind van de balk, en ertussen een dikke kat die op zijn rug slaapt</string>
     <string name="scene91">Een veter in een strik</string>
-    <string name="scene92">De balk vult zich in een vast tempo, en gaat dan achter een muur die zijn tweede helft verbergt</string>
+    <string name="scene92">Iemand met een hoed rolt een tapijt uit langs een straat en loopt dan door achter een huis met aan het eind een deur; de knop opent die</string>
     <string name="scene93">Negen stippen op een scherm dat niet helemaal schoon is</string>
     <string name="scene94">Een balk van bleek plastic, en een lamp met een kettinkje die erboven over een rail schuift</string>
     <string name="scene94_on">Lamp aan, op %d%% van de rail</string>

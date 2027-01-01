@@ -300,8 +300,8 @@
 "scene61" = "Dzwoniący telefon";
 "scene62" = "Staw pod paskiem: odbijają się w nim liczba i przycisk";
 "scene63" = "Cały poziom jest wydrukowany na kartce, której róg odstaje";
-"scene64" = "Odtwarzany film: przycisk pauzy i czas, który dochodzi do 1:40";
-"scene65" = "Strzałka myszy komputerowej i przycisk";
+"scene64" = "Telewizor: nasiono w doniczce, przycisk pauzy i czas, który dochodzi do 1:40; biedronka czeka";
+"scene65" = "Komputer na biurku: na ekranie strzałka i okno z przyciskiem, a obok mysz, która rusza się jak palec";
 "scene66" = "Kostka do gry rozłożona na sześć ścianek i telefon z oczkami kostki, który obraca się jak twój";
 "scene67" = "Plaster naklejony na pasek, z odklejającym się rogiem";
 "scene68" = "Arkusz z dziewiętnastoma bąbelkami do przebicia i liczba, której pętle błyszczą jak one";
@@ -320,14 +320,14 @@
 "scene82" = "Droga wysadzana drzewami po horyzont, maleńki pasek na samym jej końcu i szerokie kreski na pierwszym planie";
 "scene83" = "Ikona gry i palec, który długo ją przyciska";
 "scene84" = "Rozbitek na maleńkiej wyspie z palmą pogwizduje, jakby nigdy nic; pasek to horyzont, a na jego drugim końcu widać maleńki statek";
-"scene85" = "1 procent i dwa duże zera";
+"scene85" = "Neon pod paskiem głosi 1 procent; dwa zera spadły z niego na chodnik, zgaszone";
 "scene86" = "Skarbonka świnka pod paskiem, z monetą wystającą do połowy ze szczeliny na grzbiecie";
 "scene87" = "Pełny, bardzo cienki pasek, który co jakiś czas pęcznieje";
 "scene88" = "Licznik, który dochodzi do miliona, i przycisk: plus 8. Ósemka co jakiś czas się przechyla";
 "scene89" = "Sejf; pokrętło wygląda jak kierownica, a drzwi trzymają trzy rygle";
 "scene90" = "Mysz przed swoją norką, ser na drugim końcu paska, a między nimi gruby kot śpiący na grzbiecie";
 "scene91" = "Sznurowadło zawiązane na kokardę";
-"scene92" = "Pasek napełnia się w równym tempie, a potem znika za ścianą, która zasłania jego drugą połowę";
+"scene92" = "Ktoś w kapeluszu rozwija dywan wzdłuż ulicy, a potem idzie dalej za domem z drzwiami na końcu; przycisk je otwiera";
 "scene93" = "Dziewięć kropek na niezbyt czystym ekranie";
 "scene94" = "Pasek z bladego plastiku, a nad nim lampa z łańcuszkiem, przesuwana po szynie";
 "scene94_off" = "Lampa wyłączona, świeci %d%% paska";

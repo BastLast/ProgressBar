@@ -40,8 +40,8 @@
     <string name="scene61">Un telefono che squilla</string>
     <string name="scene62">Uno stagno sotto la barra: vi si riflettono il numero e un pulsante</string>
     <string name="scene63">Tutto il livello è stampato su un foglio, con un angolo sollevato</string>
-    <string name="scene64">Un video in riproduzione: un pulsante di pausa, e un tempo che arriva a 1:40</string>
-    <string name="scene65">La freccia di un mouse da computer, e un pulsante</string>
+    <string name="scene64">Un televisore: un seme in un vaso, un pulsante di pausa e un tempo che arriva a 1:40; una coccinella aspetta</string>
+    <string name="scene65">Un computer su una scrivania: una freccia e una finestra con un pulsante sullo schermo, e un mouse che si muove come il dito</string>
     <string name="scene66">Un dado aperto in sei facce, e un telefono con i punti di un dado che gira come il tuo</string>
     <string name="scene67">Un cerotto attaccato alla barra, con un angolo che si stacca</string>
     <string name="scene68">Un foglio di diciannove bolle da scoppiare, e un numero i cui anelli brillano come loro</string>
@@ -60,14 +60,14 @@
     <string name="scene82">Una strada fiancheggiata da alberi fino all’orizzonte, una barra minuscola in fondo, e larghi trattini in primo piano</string>
     <string name="scene83">L’icona del gioco, e un dito che la tiene premuta a lungo</string>
     <string name="scene84">Un naufrago su un\'isoletta con una palma fischietta come se niente fosse; la barra è l\'orizzonte, e all\'altro capo c\'è una minuscola nave</string>
-    <string name="scene85">1 per cento, e due grandi zeri</string>
+    <string name="scene85">Un’insegna al neon sotto la barra dice 1 per cento; due zeri sono caduti sul marciapiede, spenti</string>
     <string name="scene86">Un salvadanaio a forma di maialino sotto la barra, con una moneta che sporge dalla fessura sul dorso</string>
     <string name="scene87">Una barra piena, sottilissima, che ogni tanto si gonfia</string>
     <string name="scene88">Un contatore che arriva a un milione, e un pulsante: più 8. L’8 ogni tanto si inclina</string>
     <string name="scene89">Una cassaforte; la manopola sembra un volante, e tre chiavistelli tengono la porta</string>
     <string name="scene90">Un topo davanti alla sua tana, un formaggio all\'altro capo della barra e, in mezzo, un grosso gatto che dorme sulla schiena</string>
     <string name="scene91">Un laccio annodato a fiocco</string>
-    <string name="scene92">La barra si riempie a ritmo costante, poi passa dietro un muro che nasconde la sua seconda metà</string>
+    <string name="scene92">Qualcuno con il cappello srotola un tappeto lungo una strada, poi prosegue dietro una casa con una porta in fondo; il pulsante la apre</string>
     <string name="scene93">Nove punti su uno schermo non proprio pulito</string>
     <string name="scene94">Una barra di plastica pallida e una lampada con catenella che scorre su un binario sopra di essa</string>
     <string name="scene94_on">Lampada accesa, al %d%% del binario</string>

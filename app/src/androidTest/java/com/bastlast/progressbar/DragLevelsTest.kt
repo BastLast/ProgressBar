@@ -12,6 +12,7 @@ import com.bastlast.progressbar.levels.LongBrick
 import com.bastlast.progressbar.levels.MarbleHerding
 import com.bastlast.progressbar.levels.MouseArrow
 import com.bastlast.progressbar.levels.SleepingCat
+import com.bastlast.progressbar.levels.TwoZeros
 import com.bastlast.progressbar.levels.Umbrella
 import com.bastlast.progressbar.levels.ZipFastener
 import com.bastlast.progressbar.levels.id
@@ -216,16 +217,19 @@ class DragLevelsTest : LevelPlayer() {
     }
 
     @Test fun twoZeros() = play(85) {
-        drag(-285f to 112f, 60f to 78f)
+        fun zero(index: Int) = onScreen { (this as TwoZeros).zerosAt[index] }
+        drag(zero(0), 60f to 88f)
         rest(500)
         assertEquals(10, filled())
-        drag(285f to 112f, 120f to 78f)
+        drag(zero(1), 120f to 88f)
+        rest(300)
     }
 
     @Test fun twoZeros_onTheLeft() = mistake(85, highest = 1) {
-        drag(-285f to 112f, -60f to 78f)
+        fun zero(index: Int) = onScreen { (this as TwoZeros).zerosAt[index] }
+        drag(zero(0), -90f to 88f)
         rest(400)
-        drag(285f to 112f, -90f to 78f)
+        drag(zero(1), -90f to 88f)
         rest(400)
     }
 

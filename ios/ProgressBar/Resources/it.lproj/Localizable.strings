@@ -300,8 +300,8 @@
 "scene61" = "Un telefono che squilla";
 "scene62" = "Uno stagno sotto la barra: vi si riflettono il numero e un pulsante";
 "scene63" = "Tutto il livello è stampato su un foglio, con un angolo sollevato";
-"scene64" = "Un video in riproduzione: un pulsante di pausa, e un tempo che arriva a 1:40";
-"scene65" = "La freccia di un mouse da computer, e un pulsante";
+"scene64" = "Un televisore: un seme in un vaso, un pulsante di pausa e un tempo che arriva a 1:40; una coccinella aspetta";
+"scene65" = "Un computer su una scrivania: una freccia e una finestra con un pulsante sullo schermo, e un mouse che si muove come il dito";
 "scene66" = "Un dado aperto in sei facce, e un telefono con i punti di un dado che gira come il tuo";
 "scene67" = "Un cerotto attaccato alla barra, con un angolo che si stacca";
 "scene68" = "Un foglio di diciannove bolle da scoppiare, e un numero i cui anelli brillano come loro";
@@ -320,14 +320,14 @@
 "scene82" = "Una strada fiancheggiata da alberi fino all’orizzonte, una barra minuscola in fondo, e larghi trattini in primo piano";
 "scene83" = "L’icona del gioco, e un dito che la tiene premuta a lungo";
 "scene84" = "Un naufrago su un'isoletta con una palma fischietta come se niente fosse; la barra è l'orizzonte, e all'altro capo c'è una minuscola nave";
-"scene85" = "1 per cento, e due grandi zeri";
+"scene85" = "Un’insegna al neon sotto la barra dice 1 per cento; due zeri sono caduti sul marciapiede, spenti";
 "scene86" = "Un salvadanaio a forma di maialino sotto la barra, con una moneta che sporge dalla fessura sul dorso";
 "scene87" = "Una barra piena, sottilissima, che ogni tanto si gonfia";
 "scene88" = "Un contatore che arriva a un milione, e un pulsante: più 8. L’8 ogni tanto si inclina";
 "scene89" = "Una cassaforte; la manopola sembra un volante, e tre chiavistelli tengono la porta";
 "scene90" = "Un topo davanti alla sua tana, un formaggio all'altro capo della barra e, in mezzo, un grosso gatto che dorme sulla schiena";
 "scene91" = "Un laccio annodato a fiocco";
-"scene92" = "La barra si riempie a ritmo costante, poi passa dietro un muro che nasconde la sua seconda metà";
+"scene92" = "Qualcuno con il cappello srotola un tappeto lungo una strada, poi prosegue dietro una casa con una porta in fondo; il pulsante la apre";
 "scene93" = "Nove punti su uno schermo non proprio pulito";
 "scene94" = "Una barra di plastica pallida e una lampada con catenella che scorre su un binario sopra di essa";
 "scene94_off" = "Lampada spenta, brilla il %d%% della barra";

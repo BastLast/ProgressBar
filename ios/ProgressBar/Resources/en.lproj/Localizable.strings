@@ -300,8 +300,8 @@
 "scene61" = "A telephone ringing";
 "scene62" = "A pond under the bar: the number and a button are reflected in it";
 "scene63" = "The whole level is printed on a sheet, and a corner of it curls up";
-"scene64" = "A video playing: a pause button, and a time that goes up to 1:40";
-"scene65" = "The arrow of a computer mouse, and a button";
+"scene64" = "A television: a seed in a pot, a pause button, and a time that goes up to 1:40; a ladybug waits";
+"scene65" = "A computer on a desk: an arrow and a window with a button on its screen, and a mouse that moves as the finger does";
 "scene66" = "A die unfolded into six faces, and a phone with a die's dots that turns like yours";
 "scene67" = "A plaster stuck on the bar, with a corner coming loose";
 "scene68" = "A sheet of nineteen bubbles to burst, and a number whose loops shine like them";
@@ -320,14 +320,14 @@
 "scene82" = "A road lined with trees, to the horizon, a tiny bar at the far end of it, and wide dashes in the foreground";
 "scene83" = "The icon of the game, and a finger pressing it for a long time";
 "scene84" = "A castaway on a tiny island with a palm tree, whistling as if all were well; the bar is the horizon, and a tiny ship is at its other end";
-"scene85" = "1 percent, and two large zeros";
+"scene85" = "A neon sign under the bar says 1 percent; two zeros have fallen from it onto the pavement, unlit";
 "scene86" = "A piggy bank standing under the bar, a coin half out of the slot on its back";
 "scene87" = "A full bar, very thin, that swells now and then";
 "scene88" = "A counter that goes up to a million, and a button: plus 8. The 8 leans now and then";
 "scene89" = "A safe; its dial looks like a steering wheel, and three bolts hold the door";
 "scene90" = "A mouse in front of its hole, a cheese at the other end of the bar, and between them a fat cat asleep on its back";
 "scene91" = "A lace tied in a bow";
-"scene92" = "The bar fills at a steady pace, then goes behind a wall that hides its second half";
+"scene92" = "Somebody in a hat unrolls a carpet along a street, then goes on behind a house with a door at its end; the button opens it";
 "scene93" = "Nine dots on a screen that is not quite clean";
 "scene94" = "A bar of pale plastic, and a lamp with a chain that slides along a rail above it";
 "scene94_off" = "Lamp off, %d%% of the bar glows";
