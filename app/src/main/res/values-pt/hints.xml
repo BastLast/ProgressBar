@@ -123,7 +123,7 @@
         <item>Aviões e celulares têm um modo em comum. Depois dá para deixar como antes.</item>
     </string-array>
     <string-array name="hints_31">
-        <item>Só há um pedaço. Seriam precisos vários.</item>
+        <item>Só há um pedaço. Seriam precisos dois.</item>
         <item>Deixe o dedo em cima: seu celular sabe fazer cópias.</item>
     </string-array>
     <string-array name="hints_32">
@@ -344,7 +344,7 @@
     </string-array>
     <string-array name="hints_86">
         <item>Ainda tem mais lá dentro.</item>
-        <item>As moedas saem por onde entraram. Dê uma ajudinha.</item>
+        <item>Quebrado ou não, as moedas caem para baixo. Onde fica embaixo?</item>
     </string-array>
     <string-array name="hints_87">
         <item>Cheia, mas bem fininha.</item>

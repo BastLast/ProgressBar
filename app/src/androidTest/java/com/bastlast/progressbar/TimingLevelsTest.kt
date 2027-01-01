@@ -74,7 +74,8 @@ class TimingLevelsTest : LevelPlayer() {
         waitForSecond(20)
         tap(at(R.id.button))
         assertTrue(!hasWon(32))
-        waitForSecond(0)
+        // From one second before to one after
+        waitForSecond(59)
         tap(at(R.id.button))
     }
 

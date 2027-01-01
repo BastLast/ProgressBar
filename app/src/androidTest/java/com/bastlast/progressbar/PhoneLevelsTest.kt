@@ -107,6 +107,48 @@ class PhoneLevelsTest : LevelPlayer() {
         assertWon(16)
     }
 
+    /** The brighter the screen can get in the sun, the less the end of the slider tells: it may stay under 80. */
+    @Test fun brightness_onAPhoneThatKeepsMostForTheSun() {
+        shell("settings put system screen_brightness_mode 0")
+        for (highest in listOf(64, 40)) {
+            for (start in listOf(2, highest / 3, highest)) {
+                brighten(start)
+                open(16)
+                rest(1_000)
+                assertFalse("from $start to $highest: nothing was turned up", hasWon(16))
+                if (start == highest) brighten(highest / 2)
+                assertFalse("from $start to $highest: turned down", hasWon(16))
+                brighten(highest)
+                assertWon(16)
+            }
+        }
+    }
+
+    /** As on the Pixel 11 Pro of a player, then on a phone that would tell even less: to one end, then to the other. */
+    @Test fun brightness_fromOneEndToTheOther() {
+        shell("settings put system screen_brightness_mode 0")
+        for (highest in listOf(64, 15)) {
+            brighten(highest)
+            open(16)
+            rest(1_000)
+            assertFalse("$highest: nothing was turned up", hasWon(16))
+            brighten(1)
+            assertFalse("$highest: turned down", hasWon(16))
+            brighten(highest)
+            assertWon(16)
+        }
+    }
+
+    @Test fun brightness_darkAndLeftAlone() {
+        shell("settings put system screen_brightness_mode 0")
+        for (dark in listOf(1, 5)) {
+            brighten(dark)
+            open(16)
+            rest(2_000)
+            assertFalse("$dark: nothing was turned up", hasWon(16))
+        }
+    }
+
     @Test fun brightness_atItsHighestFromTheStart() {
         shell("settings put system screen_brightness_mode 0")
         brighten(255)
@@ -229,7 +271,7 @@ class PhoneLevelsTest : LevelPlayer() {
         repeat(20) { if (!isFinishing) { onScreen { findViewById<TextView>(R.id.frame).onTextContextMenuItem(android.R.id.paste) }; rest(150) } }
     }
 
-    @Test fun goBack() = play(33) { repeat(5) { instrumentation.uiAutomation.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK); rest(400) } }
+    @Test fun goBack() = play(33) { repeat(3) { instrumentation.uiAutomation.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK); rest(400) } }
 
     @Test fun secretSignals() {
         assumeTrue("this phone does not vibrate", SecretSignals::class.java.isPlayableOn(context))
@@ -238,7 +280,7 @@ class PhoneLevelsTest : LevelPlayer() {
             listen()
             tap(at(R.id.button), heldFor = if (message[0]) 60 else 500)
             assertEquals("a mistake wins nothing", 0, filled())
-            repeat(3) {
+            repeat(2) {
                 listen()
                 message.forEach { long -> tap(at(R.id.button), heldFor = if (long) 500 else 60); rest(100) }
             }

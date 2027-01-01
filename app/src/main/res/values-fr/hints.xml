@@ -123,7 +123,7 @@
         <item>Avions et téléphones ont un mode en commun. Vous pourrez le remettre après.</item>
     </string-array>
     <string-array name="hints_31">
-        <item>Il n\'y a qu\'un morceau. Il en faudrait plusieurs.</item>
+        <item>Il n\'y a qu\'un morceau. Il en faudrait deux.</item>
         <item>Laissez le doigt dessus : votre téléphone sait faire des copies.</item>
     </string-array>
     <string-array name="hints_32">
@@ -344,7 +344,7 @@
     </string-array>
     <string-array name="hints_86">
         <item>Il y en a encore à l’intérieur.</item>
-        <item>Les pièces ressortent par où elles sont entrées. Aidez-les un peu.</item>
+        <item>Cassée ou non, ses pièces tombent vers le bas. Où est le bas ?</item>
     </string-array>
     <string-array name="hints_87">
         <item>Pleine, mais toute fine.</item>

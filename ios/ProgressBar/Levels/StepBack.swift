@@ -5,7 +5,7 @@ import UIKit
 final class StepBack: Level {
     private let world = UIView()
     private var zoomed: CGFloat = 1, goal: CGFloat = 1, from: CGFloat = 1
-    private var isPinching = false, lastTap = -1.0
+    private var isPinching = false, lastTap = -1.0, lastTouch = -1.0
     private var start: CGPoint?, slide = CGPoint.zero
     private static let fall = (from: 0.9, to: 1.4)
 
@@ -46,12 +46,15 @@ final class StepBack: Level {
     override func down(_ p: CGPoint) {
         guard hasFallen else { return }
         start = p
+        // Banging on the glass is no double tap: one comes after a rest
+        let isRested = time - lastTouch > 0.6
+        lastTouch = time
         if time - lastTap < 0.35 {
             lastTap = -1
             goal = max(1, goal * 0.5)
             tap(.medium)
         } else {
-            lastTap = time
+            lastTap = isRested ? time : -1
             zoomed *= 1.05
         }
     }

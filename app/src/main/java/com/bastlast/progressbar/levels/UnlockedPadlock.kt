@@ -1,5 +1,6 @@
 package com.bastlast.progressbar.levels
 
+import android.animation.ObjectAnimator
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
@@ -7,6 +8,7 @@ import android.graphics.PointF
 import android.graphics.RectF
 import android.os.Bundle
 import android.view.MotionEvent
+import android.view.View
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.graphics.withClip
 import androidx.core.graphics.withRotation
@@ -35,6 +37,7 @@ class UnlockedPadlock : Level() {
     private var lift = 0f
     private var speed = 0f
     private var turns = 0
+    private var hasRefused = false
     private var open = 0f
     private var isOpen = false
 
@@ -58,6 +61,7 @@ class UnlockedPadlock : Level() {
                     rolls[digit] = 1f
                     play(touchSound)
                     jump(LOWEST + turns++)
+                    if (!hasRefused && digits.takeLast(2).joinToString("") == number.text.toString()) refuse()
                 } else if (abs(finger.x) < LEG + 50 && finger.y < BODY_Y - BODY / 2 + 8 && finger.y > -10) {
                     from = finger.y
                     jump(LOWEST)
@@ -76,6 +80,13 @@ class UnlockedPadlock : Level() {
                 pulled = 0f
             }
         }
+    }
+
+    /** The number of the level opened the padlock before: not this one, it says so, once. */
+    private fun refuse() {
+        hasRefused = true
+        ObjectAnimator.ofFloat(number, View.TRANSLATION_X, 0f, -40f, 40f, -26f, 26f, 0f).setDuration(450).start()
+        jump(HIGHEST)
     }
 
     /** Just fast enough to reach this height, even when it is still in the air. */

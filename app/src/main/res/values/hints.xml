@@ -123,7 +123,7 @@
         <item>Planes and phones have a mode in common. You can put it back afterwards.</item>
     </string-array>
     <string-array name="hints_31">
-        <item>There is only one piece. You need several.</item>
+        <item>There is only one piece. You need two.</item>
         <item>Hold your finger on it: your phone knows how to make copies.</item>
     </string-array>
     <string-array name="hints_32">
@@ -344,7 +344,7 @@
     </string-array>
     <string-array name="hints_86">
         <item>There is more inside.</item>
-        <item>The coins come out where they went in. Help them along.</item>
+        <item>Broken or not, its coins fall down. Where is down?</item>
     </string-array>
     <string-array name="hints_87">
         <item>Full, but ever so thin.</item>

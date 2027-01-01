@@ -28,11 +28,11 @@ class GameTest : LevelPlayer() {
     /** The save goes by these ids. One may be added or moved, but never given to another level. */
     @Test fun theIdsAndTheirOrderAreThoseOfTheSaves() {
         val ids = listOf(
-            1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 18, 19, 37, 17, 11, 13, 12, 16, 20, 90,
-            23, 15, 34, 24, 26, 28, 22, 14, 74, 45, 42, 21, 70, 53, 31, 62, 27, 57, 33, 41,
-            91, 25, 56, 63, 47, 30, 44, 32, 81, 50, 29, 59, 46, 52, 39, 54, 43, 68, 38, 58,
-            79, 36, 40, 35, 65, 85, 92, 49, 64, 66, 75, 55, 80, 78, 97, 69, 61, 73, 96, 60,
-            72, 88, 48, 83, 67, 84, 89, 51, 94, 77, 76, 86, 98, 82, 71, 95, 93, 87, 99, 100
+            1, 2, 3, 4, 19, 5, 6, 7, 8, 9, 10, 18, 37, 17, 11, 13, 12, 16, 20, 90,
+            23, 15, 34, 24, 26, 28, 22, 14, 74, 45, 42, 21, 70, 53, 79, 62, 27, 57, 33, 41,
+            91, 25, 56, 63, 51, 30, 44, 32, 81, 50, 29, 59, 46, 52, 39, 54, 43, 68, 38, 58,
+            31, 36, 40, 35, 65, 85, 92, 49, 64, 66, 75, 55, 80, 78, 97, 69, 61, 73, 98, 60,
+            72, 88, 48, 83, 67, 84, 89, 47, 94, 77, 76, 86, 96, 82, 71, 95, 93, 87, 99, 100
         )
         assertEquals(ids, LEVELS.map { it.id })
     }
@@ -85,7 +85,8 @@ class GameTest : LevelPlayer() {
                 onScreen { settings.findViewById<ViewGroup>(R.id.looks).getChildAt(look.ordinal).performClick() }
                 rest(1_000)
                 assertEquals(look, Look.of(context))
-                val level = open(8)
+                // The colour goes by the place: coral at the eighth
+                val level = open(LEVELS[7].id)
                 val tint = onScreen { level.getColor(R.color.coral) }
                 assertEquals(if (look == Look.FULL) tint else onScreen { level.getColor(R.color.black) }, onScreen { level.paint(R.attr.ground) })
                 assertEquals(look == Look.COLOUR, onScreen { level.paint(R.attr.fill) } == tint)

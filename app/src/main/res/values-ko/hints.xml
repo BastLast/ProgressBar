@@ -123,7 +123,7 @@
         <item>비행기와 휴대폰엔 같은 모드가 있죠. 나중에 되돌려도 돼요.</item>
     </string-array>
     <string-array name="hints_31">
-        <item>조각이 하나뿐이에요. 여러 개가 필요한데요.</item>
+        <item>조각이 하나뿐이에요. 두 개가 필요한데요.</item>
         <item>손가락을 대고 계세요. 휴대폰은 복제를 할 줄 알거든요.</item>
     </string-array>
     <string-array name="hints_32">
@@ -344,7 +344,7 @@
     </string-array>
     <string-array name="hints_86">
         <item>안에 더 들어 있어요.</item>
-        <item>동전은 들어간 구멍으로 나와요. 조금 도와주세요.</item>
+        <item>깨졌든 아니든 동전은 아래로 떨어져요. 아래는 어디일까요?</item>
     </string-array>
     <string-array name="hints_87">
         <item>가득 찼지만 아주 얇아요.</item>

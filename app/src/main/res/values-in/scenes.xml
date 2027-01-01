@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene21">Kereta berhenti di atas rel yang merupakan bar; di salah satu jendela seseorang melambai, lalu menunggu</string>
+    <string name="scene22">Akordeon tertutup di tengah rel sepanjang bar; lipatannya sedikit bernapas</string>
     <string name="scene27">Angkanya terbalik seperti di cermin. Di bawahnya, stempel ikut miring bersama ponsel; di sebelahnya, hasil capnya: angka yang benar dan bilah penuh</string>
+    <string name="scene29">Seseorang di tempat tidur bertopi tidur, berselimut bilah, membuka satu mata; lampu menyala di sampingnya</string>
+    <string name="scene28">Waterpas dilihat dari atas; di tengah kaca bundarnya ada lingkaran, dan gelembung yang berkeliaran di sekitarnya</string>
     <string name="scene30">Pesawat menunggu di ujung landasan, yaitu bar; gelombang menyebar dari ponsel</string>
     <string name="scene30_air">Pesawat berputar-putar di atas landasan, yaitu bar, tanpa mendarat</string>
+    <string name="scene32">Menara jam dengan loncengnya di ujung bilah; orang kecil membawa palu mendekat detik demi detik</string>
+    <string name="scene36">Angkanya melayang; di bawahnya, astronaut yang terikat pada wahananya hanya bisa melompat kecil di atas bilah</string>
+    <string name="scene31">Mesin fotokopi di bawah bar: sepotong bar terletak di kacanya, dan selembar kertas kosong keluar darinya</string>
+    <string name="scene33">Mobil dengan moncong menempel di tembok, di ujung jalan yang merupakan bar; di rambu ada panah berbalik</string>
+    <string name="scene35">Telegraf yang kabelnya adalah bar: tombolnya adalah kuncinya, dan pita kertasnya kosong</string>
     <string name="scene37">Bar tebal dengan sebuah lubang; tombol di bawahnya seukuran lubang itu</string>
     <string name="scene38">Pintu tertutup; seseorang mengetuk tiga kali</string>
     <string name="scene39">Pita pengukur dalam wadahnya, dengan sebuah tombol di atasnya</string>
@@ -26,7 +35,7 @@
     <string name="scene57">Siput di awal bar</string>
     <string name="scene58">Jam dengan jarum</string>
     <string name="scene59">Tiga kelereng yang lari dari jari, dan kandang yang terbuka di sisi kanan</string>
-    <string name="scene60">Sebuah bola di bawah bilah, dan jaring di bawah angka nol</string>
+    <string name="scene60">Bola basket di lantai, di bawah bar, dan jaring di bawah angka nol yang tertulis di papan; penonton bersandar pada bar</string>
     <string name="scene61">Telepon yang berdering</string>
     <string name="scene62">Kolam di bawah bar: angka dan sebuah tombol terpantul di dalamnya</string>
     <string name="scene63">Seluruh level tercetak di selembar kertas yang satu sudutnya terangkat</string>
@@ -39,7 +48,7 @@
     <string name="scene70">Empat baris bata dengan satu kolom kosong, dan sebuah balok panjang tergeletak di atasnya</string>
     <string name="scene71">Angka dua digit, dan bar yang terisi sebanyak itu</string>
     <string name="scene72">Kelereng di awal bar, dan mata yang mengawasinya</string>
-    <string name="scene74">Dinding yang bergerak bersama ponsel, dan panah ke arah yang tidak terlihat</string>
+    <string name="scene74">Kamar yang bergerak bersama ponsel; boneka beruang di rak memandangi tali yang ujungnya tidak terlihat</string>
     <string name="scene75">Tampak seperti akhir permainan, tetapi salah satu bar kecil belum penuh</string>
     <string name="scene76">Gembok besar dengan empat digit</string>
     <string name="scene77">Tidak ada apa-apa di bawah bar, yang berdetak sekali seperti jantung</string>
@@ -49,6 +58,7 @@
     <string name="scene81">Diska USB di depan colokannya</string>
     <string name="scene82">Jalan yang diapit pepohonan sampai ke cakrawala, bar mungil di ujungnya, dan garis putus-putus lebar di latar depan</string>
     <string name="scene83">Ikon permainan, dan jari yang menekannya lama</string>
+    <string name="scene84">Orang terdampar di pulau mungil dengan pohon kelapa bersiul seolah semua baik-baik saja; bar adalah cakrawala, dan kapal mungil ada di ujung lainnya</string>
     <string name="scene85">1 persen, dan dua angka nol besar</string>
     <string name="scene86">Celengan babi di bawah bilah, sekeping koin separuh keluar dari celah di punggungnya</string>
     <string name="scene87">Bar penuh, sangat tipis, yang sesekali menggembung</string>
@@ -69,4 +79,11 @@
     <string name="scene100">Bar dalam sepuluh potongan, dan di bawahnya gambar kecil dari level sebelumnya</string>
     <!-- The shortcut on the icon of the game, on the home screen -->
     <string name="level83_shortcut">100%</string>
+    <string name="scene14">Steker di ujung kabel mencari stopkontak di dinding; ujung kabel satunya tersambung ke baterai, yaitu bar</string>
+    <string name="scene16">Pemandangan dengan bar sebagai cakrawala: matahari terbit dari baliknya, di atas air dan sebuah perahu kecil</string>
+    <string name="scene17">Radio tua dengan bar sebagai skalanya, dua pengeras suara, kaset, dan kenop; sebuah not melompat keluar</string>
+    <string name="scene23">Kompas di atas peta dengan bar sebagai skalanya; huruf besar di piringannya, dan tanda di bagian atas wadahnya</string>
+    <string name="scene6">Bulan sabit, dan burung hantu tidur di lubang pohon; bilahnya adalah dahan pohon itu</string>
+    <string name="scene11">Seluruh pemandangan rebah ke samping: roket di landasannya, dan menara yang merupakan bilahnya</string>
+    <string name="scene25">Piringan hitam berputar, dengan panah di labelnya; lengan pemutarnya adalah bilahnya</string>
 </resources>

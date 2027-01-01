@@ -21,9 +21,9 @@
 
     <EditText
         android:id="@+id/frame"
-        android:layout_width="320dp"
+        android:layout_width="420dp"
         android:layout_height="64dp"
-        android:background="@drawable/outline"
+        android:background="@null"
         android:contentDescription="@string/frame"
         android:gravity="center_vertical"
         android:importantForAutofill="no"

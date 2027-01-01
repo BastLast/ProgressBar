@@ -143,7 +143,7 @@
      {
       "kind": "add",
       "thing": 1,
-      "amount": 20
+      "amount": 34
      },
      {
       "kind": "buzz"
@@ -178,7 +178,7 @@
  },
  "play": [
   {
-   "times": 5,
+   "times": 3,
    "then": [
     {
      "press": 7

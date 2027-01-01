@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene21">Een stilstaande trein op een rail die de balk is; achter een raam zwaait iemand en wacht dan</string>
+    <string name="scene22">Een dichte accordeon midden op een rail zo lang als een balk; de balg ademt een beetje</string>
     <string name="scene27">Het getal staat in spiegelbeeld. Eronder helt een stempel mee met de telefoon; ernaast de afdruk: het getal goed om en een volle balk</string>
+    <string name="scene29">Iemand in bed met een slaapmuts, de balk als dekbed, houdt één oog open; ernaast brandt een lamp</string>
+    <string name="scene28">Een waterpas van boven gezien; midden in het ronde glas een ring, en een luchtbel die eromheen zwerft</string>
     <string name="scene30">Een vliegtuig wacht aan het begin van een startbaan, die de balk is; de telefoon zendt golven uit</string>
     <string name="scene30_air">Een vliegtuig cirkelt boven een landingsbaan, die de balk is, zonder te landen</string>
+    <string name="scene32">Een klokkentoren met een bel aan het eind van de balk; een mannetje met een hamer loopt er seconde na seconde naartoe</string>
+    <string name="scene36">Het getal zweeft; eronder komt een astronaut, vast aan zijn lander, niet verder dan hupjes op de balk</string>
+    <string name="scene31">Een kopieerapparaat onder de balk: op het glas ligt een stuk balk, en er komt een leeg vel uit</string>
+    <string name="scene33">Een auto met zijn neus tegen een muur, aan het eind van een weg die de balk is; op een bord een pijl terug</string>
+    <string name="scene35">Een telegraaf waarvan de balk de draad is: de knop is de sleutel, en de papierstrook is leeg</string>
     <string name="scene37">Een dikke balk met een gat; de knop eronder is even groot als het gat</string>
     <string name="scene38">Een gesloten deur; iemand klopt drie keer</string>
     <string name="scene39">Een rolmaat in zijn behuizing, met een knop erop</string>
@@ -26,7 +35,7 @@
     <string name="scene57">Een slak aan het begin van de balk</string>
     <string name="scene58">Een klok met wijzers</string>
     <string name="scene59">Drie knikkers die voor de vinger vluchten, en een hok dat rechts open is</string>
-    <string name="scene60">Een bal onder de balk en een net onder de nul</string>
+    <string name="scene60">Een basketbal op de grond onder de balk, en een net onder de nul, die op een bord staat; het publiek leunt op de balk</string>
     <string name="scene61">Een telefoon die overgaat</string>
     <string name="scene62">Een vijver onder de balk: het getal en een knop spiegelen erin</string>
     <string name="scene63">Het hele level is op een vel gedrukt, waarvan een hoek omkrult</string>
@@ -39,7 +48,7 @@
     <string name="scene70">Vier rijen blokken met één lege kolom, en een lang stuk dat er plat boven ligt</string>
     <string name="scene71">Een getal van twee cijfers en een balk die even vol is</string>
     <string name="scene72">Een knikker aan het begin van de balk, en een oog dat ernaar kijkt</string>
-    <string name="scene74">Een muur die met de telefoon meebeweegt, en een pijl naar wat niet te zien is</string>
+    <string name="scene74">Een kamer die met de telefoon meebeweegt; een teddybeer op een plank kijkt naar een touwtje waarvan het eind niet te zien is</string>
     <string name="scene75">Het lijkt het einde van het spel, maar een van de kleine balken is niet vol</string>
     <string name="scene76">Een groot hangslot met vier cijfers</string>
     <string name="scene77">Niets onder de balk, die één keer klopt als een hart</string>
@@ -49,6 +58,7 @@
     <string name="scene81">Een USB-stick voor zijn poort</string>
     <string name="scene82">Een weg met bomen erlangs tot aan de horizon, een piepkleine balk helemaal achteraan, en brede strepen op de voorgrond</string>
     <string name="scene83">Het icoon van het spel, en een vinger die er lang op drukt</string>
+    <string name="scene84">Een schipbreukeling op een piepklein eiland met een palmboom fluit alsof er niets aan de hand is; de balk is de horizon, met aan het andere eind een piepklein schip</string>
     <string name="scene85">1 procent, en twee grote nullen</string>
     <string name="scene86">Een spaarvarken onder de balk, met een munt half uit de gleuf op zijn rug</string>
     <string name="scene87">Een volle, heel dunne balk, die af en toe opzwelt</string>
@@ -69,4 +79,11 @@
     <string name="scene100">Een balk in tien stukken, en daaronder een kleine tekening uit een eerder level</string>
     <!-- The shortcut on the icon of the game, on the home screen -->
     <string name="level83_shortcut">100%</string>
+    <string name="scene14">Een stekker aan het eind van een kabel zoekt een stopcontact; aan het andere eind zit een accu, en dat is de balk</string>
+    <string name="scene16">Een landschap met de balk als horizon: de zon komt erachter op, boven het water en een bootje</string>
+    <string name="scene17">Een oude radio met de balk als afstemschaal, twee luidsprekers, een cassette en een draaiknop; er springt een noot uit</string>
+    <string name="scene23">Een kompas op een kaart met de balk als schaal; een grote letter op de wijzerplaat en een streepje boven aan de kast</string>
+    <string name="scene6">Een maansikkel, en een uil die slaapt in de holte van een boom; de balk is een tak ervan</string>
+    <string name="scene11">Een heel tafereel dat op zijn kant ligt: een raket op het lanceerplatform, en een toren die de balk is</string>
+    <string name="scene25">Een plaat die draait, met een pijl op het etiket; de arm van de platenspeler is de balk</string>
 </resources>

@@ -60,17 +60,19 @@ extension SolveTests {
         case 18: wait(4) { t in Motion(up: [0, 0.5, 0.87], force: SIMD3(0, 0.5, 0.87) * (Int(t * 6) % 2 == 0 ? 2.4 : 0.8)) }
         case 21:
             sensors.near = true; wait(0.4); XCTAssertEqual(l.filled, 20); sensors.near = false; wait(0.4)
-            for _ in 0..<4 { swipe(400); wait(0.3) }
+            // There and back, without lifting the hand, then once more
+            drag([at(W * 0.3, 300), at(W * 0.7, 300), at(W * 0.3, 300), at(W * 0.7, 300)], in: 1.2); XCTAssertEqual(l.filled, 80)
+            wait(0.3); swipe(400)
         case 23: wait(4) { t in Motion(heading: max(0, 150 - t * 80)) }
         case 25: hold.spin = -3; wait(3)
         case 27: hold = held(0, 0, -1); wait(2.5)
         case 28: hold = held(0.01, 0.02, 1); wait(3.5)
         case 29: wait(1); l.slept(); l.woke(after: 6)
         case 31: let field = find("frame") as! UITextField; field.text = String(repeating: "█", count: 20); field.sendActions(for: .editingChanged)
-        case 33: for _ in 0..<5 { drag([at(l.whole.minX + 6, H / 2), at(l.whole.minX + 190, H / 2)]) }
+        case 33: for _ in 0..<3 { drag([at(l.whole.minX + 6, H / 2), at(l.whole.minX + 190, H / 2)]) }
         case 35:
             let level = l as! SecretSignals, key = find("key") as! Key
-            for _ in 0..<3 where !isWon {
+            for _ in 0..<2 where !isWon {
                 while !level.isListening { wait(0.1) }
                 for long in level.message { key.sendActions(for: .touchDown); wait(long ? 0.5 : 0.1); key.sendActions(for: .touchUpInside); wait(0.1) }
             }
@@ -162,6 +164,10 @@ extension SolveTests {
             },
             83: { self.drag([self.middle("icon"), self.middle("icon")], in: 1); self.wait(3) },
             86: {
+                // Not broken yet, and beside it is not on it
+                let pig = self.at(self.level.W / 2, self.level.H - 90)
+                for _ in 0..<7 { self.tap(pig); self.wait(0.1) }
+                for _ in 0..<12 { self.tap(self.at(60, self.level.H - 60)); self.wait(0.1) }
                 self.wait(5) { t in Motion(up: [0, 0.5, 0.87], force: SIMD3(0, 0.5, 0.87) * (Int(t * 8) % 2 == 0 ? 2.4 : 0.8)) }
                 self.hold = self.held(0, -0.95, 0.2)
                 self.wait(6)
@@ -230,5 +236,22 @@ extension SolveTests {
         wait(2)
         XCTAssertTrue(isWon)
         XCTAssertFalse(game.progress.isJammed)
+    }
+
+    /// Who would rather break the piggy bank may.
+    func testThePiggyBankBreaks() {
+        open(86)
+        wait(0.5)
+        let pig = at(level.W / 2, level.H - 90)
+        for _ in 0..<8 { tap(pig); wait(0.12) }
+        wait(6)
+        XCTAssertEqual(level.filled, 0, "the coins lie on the floor")
+        for index in 0..<2 { drag([middle("coin\(index)"), at(level.W / 2, level.barY)], in: 0.4); wait(0.3) }
+        XCTAssertEqual(level.filled, 40)
+        XCTAssertFalse(isWon)
+        // Or all at once
+        hold = held(0, -0.95, 0.2)
+        wait(2.5)
+        XCTAssertTrue(isWon)
     }
 }

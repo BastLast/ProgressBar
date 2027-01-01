@@ -123,7 +123,7 @@
         <item>飛行機とスマホには、同じ名前のモードが。あとで戻せます。</item>
     </string-array>
     <string-array name="hints_31">
-        <item>かけらは一つだけ。いくつか必要です。</item>
+        <item>かけらは一つだけ。二つ必要です。</item>
         <item>指を置いたままにして。スマホは複製が得意です。</item>
     </string-array>
     <string-array name="hints_32">
@@ -344,7 +344,7 @@
     </string-array>
     <string-array name="hints_86">
         <item>中にまだ入っています。</item>
-        <item>コインは、入れた口から出てきます。少し手伝って。</item>
+        <item>割れても割れなくても、コインは下に落ちます。下はどちら？</item>
     </string-array>
     <string-array name="hints_87">
         <item>満タン。でも、とても細い。</item>

@@ -12,7 +12,7 @@ final class UnlockedPadlock: Level {
     private var pulled: CGFloat = 0, from: CGFloat = 0
     /// How high the shackle is, and how fast it goes up: let go, it falls.
     private var lift: CGFloat = 0, speed: CGFloat = 0
-    private var turns = 0, open: CGFloat = 0, isOpen = false
+    private var turns = 0, hasRefused = false, open: CGFloat = 0, isOpen = false
     /// The first jump, then the limit of the next ones, a point higher each time.
     private static let lowest: CGFloat = 7, highest: CGFloat = 14, gravity: CGFloat = 460
     /// How high the shackle is once out.
@@ -54,6 +54,7 @@ final class UnlockedPadlock: Level {
                 self.roll(before, from: 0, to: -64)
                 self.jump(UnlockedPadlock.lowest + CGFloat(self.turns))
                 self.turns += 1
+                if !self.hasRefused && self.values.suffix(2).map(String.init).joined() == String(self.place) { self.refuse() }
             }
             lock.addSubview(digit)
             digit.at(165 + (CGFloat(index) - 1.5) * 76, 49)
@@ -63,6 +64,13 @@ final class UnlockedPadlock: Level {
         grip.onStart = { [unowned self] in self.from = $0.y; self.jump(UnlockedPadlock.lowest) }
         grip.onMove = { [unowned self] _, finger in self.pull(self.from - finger.y) }
         grip.onEnd = { [unowned self] _, _, _ in self.pulled = 0 }
+    }
+
+    /// The number of the level opened the padlock before: not this one, it says so, once.
+    private func refuse() {
+        hasRefused = true
+        number.shakeSideways(18)
+        jump(UnlockedPadlock.highest)
     }
 
     private func wheel() -> Key {

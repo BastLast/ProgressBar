@@ -4,39 +4,42 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import com.bastlast.progressbar.R
+import kotlin.random.Random
 
-/** The two buttons of TwoButtons, the other way round: pressing them in turn empties the bar, a mistake fills it. */
+/** For once, plus takes away: only the minus, dealt to one side or the other after each press, fills the bar. */
 class WrongOnPurpose : Level(R.layout.two_buttons) {
-    private var last: View? = null
+    private val keys by lazy { listOf<Button>(findViewById(R.id.left), findViewById(R.id.right)) }
+
+    /** Which button is the minus, and for how many deals in a row: pressing one side only leads nowhere. */
+    private var minus = 1
+    private var alike = 1
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         filled = FULL / 2
+        // All is in the sign: it is to be read at a glance
+        keys.forEach { it.textSize = 34f }
+        write()
     }
 
     override fun press(view: View) {
-        if (view == last) {
+        if (keys.indexOf(view) == minus) {
             shake()
-            filled += STEP
+            filled += GAIN
         } else {
-            filled -= STEP
-            takeAway(view as Button)
+            filled -= LOSS
         }
-        last = view
+        val next = if (alike == 2) 1 - minus else Random.nextInt(2)
+        alike = if (next == minus) alike + 1 else 1
+        minus = next
+        write()
     }
 
-    /** For an instant, the button says what it has just done. */
-    private fun takeAway(button: Button) {
-        button.text = MINUS
-        button.removeCallbacks(button.tag as? Runnable)
-        val back = Runnable { button.setText(R.string.plus) }
-        button.tag = back
-        button.postDelayed(back, MINUS_MS)
-    }
+    private fun write() = keys.forEachIndexed { index, key -> if (index == minus) key.text = MINUS else key.setText(R.string.plus) }
 
     private companion object {
-        const val STEP = 13
+        const val GAIN = 10
+        const val LOSS = 25
         const val MINUS = "\u2212"
-        const val MINUS_MS = 600L
     }
 }

@@ -169,7 +169,22 @@ class PressLevelsTest : LevelPlayer() {
 
     @Test fun pondReflection_pressingTheReflection() = mistake(62) { repeat(4) { PondReflection.SPOTS.forEach { (x, y) -> press(on(x, -y)) } } }
 
-    @Test fun otherQueue() = play(40) { repeat(6) { press(on(reach - 46, 112f)) } }
+    @Test fun otherQueue() = play(40) {
+        repeat(3) { press(on(reach - 46, 112f)) }
+        rest(1_200)
+        // It has changed queue
+        repeat(3) { press(on(reach - 46, 0f)) }
+    }
+
+    @Test fun otherQueue_oneThenTheOther() = mistake(40) {
+        repeat(12) { press(on(reach - 46, if (it % 2 == 0) 112f else 0f)) }
+        rest(500)
+    }
+
+    @Test fun otherQueue_neverChanging() = mistake(40) {
+        repeat(14) { press(on(reach - 46, 112f)) }
+        rest(500)
+    }
 
     @Test fun otherQueue_pushingItsOwn() = mistake(40) {
         repeat(9) { press(on(reach - 46, 0f)) }
@@ -251,11 +266,13 @@ class PressLevelsTest : LevelPlayer() {
         assertEquals(10, level.filled())
     }
 
-    @Test fun wrongOnPurpose() = play(73) { repeat(7) { if (!hasWon(73)) tap(at(R.id.left)) } }
+    private fun Activity.keySaying(sign: String) = onScreen { listOf(R.id.left, R.id.right).first { findViewById<TextView>(it).text.toString() == sign } }
 
-    @Test fun wrongOnPurpose_inTurn() = mistake(73, highest = 1) {
-        repeat(3) { tap(at(R.id.left)); tap(at(R.id.right)) }
-    }
+    @Test fun wrongOnPurpose() = play(73) { repeat(5) { tap(at(keySaying("\u2212"))) } }
+
+    @Test fun wrongOnPurpose_plus() = mistake(73, highest = 1) { repeat(3) { tap(at(keySaying("+"))) } }
+
+    @Test fun wrongOnPurpose_oneSideOnly() = mistake(73, highest = 80) { repeat(14) { tap(at(R.id.left)) } }
 
     private fun Activity.shortBar(): Pair<Float, Float> = onScreen {
         val bar = (this as FakeEnding).short
@@ -320,9 +337,18 @@ class PressLevelsTest : LevelPlayer() {
             press(at(R.id.help))
             rest(500)
         }
+        // Until the ship is there
+        waitUntil(6) { isFinishing }
     }
 
-    @Test fun askForHelp_pressingElsewhere() = mistake(84) { repeat(6) { press(on(-200f + it * 80, 100f)) } }
+    /** The castaway, the palm tree, the ship, the sea, the number: a joke each, and nothing more. */
+    @Test fun askForHelp_pressingElsewhere() = mistake(84) {
+        val end = onScreen { findViewById<View>(R.id.bar).width } / 2 / (on(1f, 0f).first - on(0f, 0f).first)
+        for ((x, y) in listOf(end - 84 to 20f, end - 18 to -30f, 44 - end to -14f, 0f to 110f, 0f to -85f)) repeat(3) {
+            press(on(x, y))
+            rest(200)
+        }
+    }
 
     @Test fun askForHelp_theCluesAndTheWayOutStay() = mistake(84, highest = 20) {
         val hint = findViewById<TextView>(R.id.hint)

@@ -74,13 +74,18 @@ final class ProgressTests: XCTestCase {
             return progress(Levels.order)
         }
         // Stopped on the dark mode: the lace is there instead
-        XCTAssertEqual(after([1, 2, 3, 4, 5]).current, 91)
+        XCTAssertEqual(after([1, 2, 3, 4, 19, 5]).current, 91)
         // It was passed over with the token: that is not forgotten, and winning it still gives it back
         let skipped = after([1, 2, 3, 4, 5], skipped: "6:TOKEN")
         XCTAssertEqual(skipped.tokens, 0)
         XCTAssertTrue(skipped.isOpen(6))
         skipped.win(6)
         XCTAssertEqual(skipped.tokens, 1)
+        // The button that is the number came before the 5: who had not met it plays it, then goes on
+        let early = after([1, 2, 3, 4, 5, 91, 7])
+        XCTAssertEqual(early.current, 19)
+        early.win(19)
+        XCTAssertEqual(early.afterWinning(19, isFirst: true), 8)
         // Further on, nothing won is lost: the lace is played, then the game goes on where it was
         let further = after(before + [18, 19])
         XCTAssertEqual(further.won, Set(before + [18, 19]))
@@ -178,14 +183,14 @@ final class OrderTests: XCTestCase {
     func testAHundredLevelsEachWithItsOwnId() {
         XCTAssertEqual(Levels.order.count, 100)
         XCTAssertEqual(Set(Levels.order).count, 100)
-        XCTAssertEqual(Array(Levels.order.prefix(12)), [1, 2, 3, 4, 5, 91, 7, 8, 9, 10, 18, 19])
+        XCTAssertEqual(Array(Levels.order.prefix(12)), [1, 2, 3, 4, 19, 5, 91, 7, 8, 9, 10, 18])
         // The save goes by these ids. One may be added or moved, but never given to another level
         XCTAssertEqual(Levels.order, [
-            1, 2, 3, 4, 5, 91, 7, 8, 9, 10, 18, 19, 37, 17, 11, 13, 12, 16, 20, 90,
-            23, 15, 34, 24, 26, 28, 22, 14, 74, 45, 42, 21, 70, 53, 31, 62, 27, 57, 33, 41,
-            6, 25, 56, 63, 47, 102, 44, 32, 81, 50, 29, 59, 46, 52, 39, 54, 43, 68, 38, 58,
-            79, 36, 40, 35, 65, 85, 92, 49, 64, 66, 75, 55, 80, 78, 97, 101, 61, 73, 96, 60,
-            72, 88, 48, 83, 67, 84, 89, 51, 94, 77, 76, 86, 98, 82, 71, 95, 93, 87, 99, 100
+            1, 2, 3, 4, 19, 5, 91, 7, 8, 9, 10, 18, 37, 17, 11, 13, 12, 16, 20, 90,
+            23, 15, 34, 24, 26, 28, 22, 14, 74, 45, 42, 21, 70, 53, 79, 62, 27, 57, 33, 41,
+            6, 25, 56, 63, 51, 102, 44, 32, 81, 50, 29, 59, 46, 52, 39, 54, 43, 68, 38, 58,
+            31, 36, 40, 35, 65, 85, 92, 49, 64, 66, 75, 55, 80, 78, 97, 101, 61, 73, 98, 60,
+            72, 88, 48, 83, 67, 84, 89, 47, 94, 77, 76, 86, 96, 82, 71, 95, 93, 87, 99, 100
         ])
         XCTAssertTrue(Levels.type(27) == RubberStamp.self)
         XCTAssertTrue(Levels.type(102) == PicketFence.self)

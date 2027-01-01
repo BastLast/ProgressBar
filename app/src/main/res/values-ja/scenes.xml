@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene21">バーのレールに停まった列車。窓から誰かが手を振り、そして待っている</string>
+    <string name="scene22">バーと同じ長さのレールの真ん中に、閉じたアコーディオン。蛇腹が少し息をしている</string>
     <string name="scene27">数字が裏返しになっている。下ではスタンプがスマホと一緒に傾き、横にはその印影がある。正しい向きの数字と満タンのバー</string>
+    <string name="scene29">ナイトキャップ姿でベッドに入り、バーを布団にして片目を開けている人。隣でランプがついている</string>
+    <string name="scene28">上から見た水準器。丸いガラスの真ん中に輪があり、気泡がそのまわりをさまよう</string>
     <string name="scene30">バーが滑走路になり、その端で飛行機が待っている。スマホから電波が広がっている</string>
     <string name="scene30_air">滑走路になったバーの上を、飛行機が着陸せずに回り続けている</string>
+    <string name="scene32">バーの端に時計塔と鐘。木づちを持った小さな人が一秒ごとに近づいていく</string>
+    <string name="scene36">数字が浮いている。その下で、着陸船につながれた宇宙飛行士がバーの上を小さく跳ねるだけ</string>
+    <string name="scene31">バーの下にコピー機。ガラスの上にバーのかけらがあり、白紙が出てくる</string>
+    <string name="scene33">バーの道の行き止まりで、壁に鼻先をつけた車。標識には戻る矢印</string>
+    <string name="scene35">バーが電線の電信機。ボタンが電鍵で、紙テープは白紙</string>
     <string name="scene37">穴のあいた太いバー。下のボタンは穴と同じ大きさ</string>
     <string name="scene38">閉まったドア。誰かが3回ノックしている</string>
     <string name="scene39">ケースに入った巻き尺。上にボタンがついている</string>
@@ -26,7 +35,7 @@
     <string name="scene57">バーの始まりにいるカタツムリ</string>
     <string name="scene58">針のある時計</string>
     <string name="scene59">指から逃げる3つの玉と、右側が開いた囲い</string>
-    <string name="scene60">バーの下にボール、ゼロの下にネット</string>
+    <string name="scene60">バーの下の床にバスケットボール、ボードに書かれたゼロの下にネット。観客がバーにもたれている</string>
     <string name="scene61">鳴っている電話</string>
     <string name="scene62">バーの下の池に、数字とボタンが映っている</string>
     <string name="scene63">レベル全体が一枚の紙に印刷され、角がめくれている</string>
@@ -39,7 +48,7 @@
     <string name="scene70">1列だけ空いた4段のブロックと、その上に横たわる長いブロック</string>
     <string name="scene71">2けたの数字と、その分だけたまったバー</string>
     <string name="scene72">バーの始まりにある玉と、それを見つめる目</string>
-    <string name="scene74">スマホと一緒に動く壁と、見えないものを指す矢印</string>
+    <string name="scene74">スマホと一緒に動く部屋。棚の上のクマのぬいぐるみが、先の見えないひもを見ている</string>
     <string name="scene75">ゲームの終わりのようだが、小さなバーの一つがいっぱいになっていない</string>
     <string name="scene76">4けたの大きな南京錠</string>
     <string name="scene77">バーの下には何もない。バーは心臓のように一度だけ脈打つ</string>
@@ -49,6 +58,7 @@
     <string name="scene81">差し込み口の前のUSBメモリ</string>
     <string name="scene82">地平線まで続く並木道と、その果てにある小さなバー、そして手前の太い破線</string>
     <string name="scene83">ゲームのアイコンと、それを長く押す指</string>
+    <string name="scene84">ヤシの木が生えた小さな島で、平気なふりをして口笛を吹く漂流者。バーは水平線で、反対の端に小さな船が見える</string>
     <string name="scene85">1パーセントと、大きなゼロが二つ</string>
     <string name="scene86">バーの下に立つブタの貯金箱。背中の穴からコインが半分出ている</string>
     <string name="scene87">いっぱいになった、とても細いバー。ときどきふくらむ</string>
@@ -69,4 +79,11 @@
     <string name="scene100">10個に分かれたバーと、その下にある前のレベルの小さな絵</string>
     <!-- The shortcut on the icon of the game, on the home screen -->
     <string name="level83_shortcut">100%</string>
+    <string name="scene14">ケーブルの先のプラグが壁のコンセントを探している。反対の先にはバッテリーがあり、それがバー</string>
+    <string name="scene16">バーが水平線になった風景。その向こうから、水面と小さな舟の上に太陽がのぼる</string>
+    <string name="scene17">バーが目盛りになった古いラジオ。スピーカーが二つ、カセットとつまみがあり、音符が飛び出してくる</string>
+    <string name="scene23">バーが縮尺になった地図の上のコンパス。文字盤に大きな文字、ケースの上に目印がある</string>
+    <string name="scene6">三日月と、木のうろで眠るフクロウ。バーはその木の枝</string>
+    <string name="scene11">横倒しになった風景。発射台のロケットと、バーでできた塔</string>
+    <string name="scene25">回るレコード。ラベルには矢印。プレーヤーのアームがバー</string>
 </resources>

@@ -456,6 +456,12 @@ class Level: Screen {
         box.addSubview(skip)
         skip.at(width - skip.bounds.width / 2, y + skip.bounds.height / 2)
         box.sized(width, y + skip.bounds.height)
+        // Legible over any scene: what is behind steps back
+        let wide = (box.subviews.map { width - $0.frame.minX }.max() ?? width) + 10, back = UIView().sized(wide + 10, y + skip.bounds.height - 4)
+        back.backgroundColor = paint.ground.withAlphaComponent(0.82)
+        back.layer.cornerRadius = 14
+        back.isUserInteractionEnabled = false
+        box.insertSubview(back.at(width + 10 - back.bounds.width / 2, back.bounds.height / 2 - 4), at: 0)
         box.layer.zPosition = 80
         add(box, right - width / 2, 10 + box.bounds.height / 2)
         clues = box

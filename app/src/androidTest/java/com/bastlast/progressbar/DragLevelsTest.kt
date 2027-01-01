@@ -17,6 +17,7 @@ import com.bastlast.progressbar.levels.id
 import java.util.Calendar
 import kotlin.math.PI
 import kotlin.math.cos
+import kotlin.math.abs
 import kotlin.math.hypot
 import kotlin.math.sin
 import org.junit.Assert.assertEquals
@@ -269,6 +270,23 @@ class DragLevelsTest : LevelPlayer() {
         assertTrue("it rolls over", onScreen { level.rolled } != null)
         send(MotionEvent.ACTION_UP, down, on(0f, 60f))
         assertTrue("it has not moved", hypot(onScreen { level.x }, onScreen { level.y } - SleepingCat.ON_THE_BAR) < 1)
+    }
+
+    /** The light goes out in the middle of its turn: it ends it all the same, rather than stay as flat as paper. */
+    @Test fun sleepingCat_leftHalfwayRound() = mistake(97) {
+        val level = this as SleepingCat
+        val down = SystemClock.uptimeMillis()
+        send(MotionEvent.ACTION_DOWN, down, on(-200f, 60f))
+        var turn = 0
+        while (onScreen { level.facing } > 0.6f && SystemClock.uptimeMillis() < down + 6_000) {
+            send(MotionEvent.ACTION_MOVE, down, on(-220f + if (turn++ % 2 == 0) 20 else -20, 60f))
+            rest(16)
+        }
+        send(MotionEvent.ACTION_UP, down, on(-220f, 60f))
+        val left = onScreen { level.facing }
+        assertTrue("it was halfway round: $left", abs(left) < 0.9f)
+        rest(700)
+        assertTrue("it has ended its turn", onScreen { level.facing } < -0.97f)
     }
 
     @Test fun sleepingCat_pushingTheCat() = mistake(97) {

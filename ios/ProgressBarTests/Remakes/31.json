@@ -9,7 +9,7 @@
   "things": [
    {"id":1,"kind":"bar","y":428,"w":654},
    {"id":99,"kind":"number","value":35,"y":214},
-   {"id":2,"kind":"box","x":330,"y":714,"w":96,"h":26},
+   {"id":2,"kind":"box","x":330,"y":714,"w":192,"h":26},
    {"id":3,"kind":"bar","x":620,"y":714,"w":340,"h":56},
    {"id":4,"kind":"button","words":"again","x":330,"y":590,"w":110,"h":40,"tint":"ink","isHidden":true},
    {"id":5,"kind":"button","words":"here","x":620,"y":570,"w":110,"h":40,"tint":"ink","isHidden":true},
@@ -22,7 +22,7 @@
    {"when":{"kind":"atLeast","thing":6,"amount":5},"then":[{"kind":"show","thing":4},{"kind":"hide","thing":5},{"kind":"paint","thing":2,"tint":"mid"},{"kind":"buzz"}]},
    {"when":{"kind":"press","thing":4},"then":[{"kind":"set","thing":7,"amount":1},{"kind":"hide","thing":4},{"kind":"paint","thing":2,"tint":"fill"},{"kind":"sound","tune":"click"}]},
    {"when":{"kind":"press","thing":3},"ifs":[{"when":{"kind":"atLeast","thing":7,"amount":1}}],"then":[{"kind":"show","thing":5},{"kind":"hide","thing":4},{"kind":"paint","thing":2,"tint":"fill"}]},
-   {"when":{"kind":"press","thing":5},"then":[{"kind":"add","thing":3,"amount":25},{"kind":"add","thing":1,"amount":25},{"kind":"hide","thing":5}]},
+   {"when":{"kind":"press","thing":5},"then":[{"kind":"add","thing":3,"amount":50},{"kind":"add","thing":1,"amount":50},{"kind":"hide","thing":5}]},
    {"when":{"kind":"atLeast","thing":1,"amount":100},"then":[{"kind":"win"}]}
   ]
  },
@@ -31,11 +31,11 @@
   {"wait":0.7},
   {"release":2},
   {"press":4},
-  {"times":4,"then":[{"press":3},{"press":5}]}
+  {"times":2,"then":[{"press":3},{"press":5}]}
  ],
  "wrong": [
   {"press":2},
   {"press":4},
-  {"times":5,"then":[{"press":3},{"press":5}]}
+  {"times":3,"then":[{"press":3},{"press":5}]}
  ]
 }

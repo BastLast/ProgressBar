@@ -123,7 +123,7 @@
         <item>Aviones y teléfonos comparten un modo. Luego puedes dejarlo como antes.</item>
     </string-array>
     <string-array name="hints_31">
-        <item>Solo hay un trozo. Harían falta varios.</item>
+        <item>Solo hay un trozo. Harían falta dos.</item>
         <item>Deja el dedo encima: tu teléfono sabe hacer copias.</item>
     </string-array>
     <string-array name="hints_32">
@@ -344,7 +344,7 @@
     </string-array>
     <string-array name="hints_86">
         <item>Dentro queda más.</item>
-        <item>Las monedas salen por donde entraron. Échales una mano.</item>
+        <item>Rota o no, las monedas caen hacia abajo. ¿Dónde está abajo?</item>
     </string-array>
     <string-array name="hints_87">
         <item>Llena, pero muy finita.</item>

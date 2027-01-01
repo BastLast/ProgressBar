@@ -123,7 +123,7 @@
         <item>Vliegtuig en telefoon delen een stand. Je mag hem daarna terugzetten.</item>
     </string-array>
     <string-array name="hints_31">
-        <item>Er is maar één stuk. Je hebt er meer nodig.</item>
+        <item>Er is maar één stuk. Je hebt er twee nodig.</item>
         <item>Houd je vinger erop: je telefoon weet hoe je kopieën maakt.</item>
     </string-array>
     <string-array name="hints_32">
@@ -344,7 +344,7 @@
     </string-array>
     <string-array name="hints_86">
         <item>Er zit nog meer in.</item>
-        <item>De munten gaan eruit waar ze erin gingen. Help ze een handje.</item>
+        <item>Kapot of niet, de munten vallen naar beneden. Waar is beneden?</item>
     </string-array>
     <string-array name="hints_87">
         <item>Vol, maar flinterdun.</item>

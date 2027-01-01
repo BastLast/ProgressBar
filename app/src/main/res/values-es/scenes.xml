@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene21">Un tren parado sobre un raíl que es la barra; en una ventana alguien saluda con la mano y espera</string>
+    <string name="scene22">Un acordeón cerrado en medio de un raíl tan largo como una barra; su fuelle respira un poco</string>
     <string name="scene27">El número está en espejo. Debajo, un sello de goma se inclina con el teléfono; al lado, su marca: el número al derecho y una barra llena</string>
+    <string name="scene29">Alguien en la cama con gorro de dormir y la barra por edredón mantiene un ojo abierto; al lado hay una lámpara encendida</string>
+    <string name="scene28">Un nivel de burbuja visto desde arriba; en medio de su cristal redondo, un anillo, y una burbuja que da vueltas alrededor</string>
     <string name="scene30">Un avión espera al principio de una pista que es la barra; del teléfono salen ondas</string>
     <string name="scene30_air">Un avión da vueltas sobre una pista que es la barra, sin aterrizar</string>
+    <string name="scene32">Una torre del reloj con su campana al final de la barra; un hombrecillo con un mazo se acerca segundo a segundo</string>
+    <string name="scene36">El número flota; debajo, un astronauta atado a su módulo solo consigue dar saltitos sobre la barra</string>
+    <string name="scene31">Una fotocopiadora bajo la barra: sobre su cristal hay un trozo de barra, y de ella sale una hoja vacía</string>
+    <string name="scene33">Un coche con el morro contra un muro, al final de una carretera que es la barra; en una señal, una flecha de vuelta</string>
+    <string name="scene35">Un telégrafo cuyo cable es la barra: el botón es su tecla, y su tira de papel está en blanco</string>
     <string name="scene37">Una barra gruesa con un hueco; el botón de abajo es del tamaño del hueco</string>
     <string name="scene38">Una puerta cerrada; alguien llama tres veces</string>
     <string name="scene39">Una cinta métrica en su carcasa, con un botón encima</string>
@@ -26,7 +35,7 @@
     <string name="scene57">Un caracol al principio de la barra</string>
     <string name="scene58">Un reloj de agujas</string>
     <string name="scene59">Tres canicas que huyen del dedo, y un cercado abierto por la derecha</string>
-    <string name="scene60">Una pelota debajo de la barra y una red debajo del cero</string>
+    <string name="scene60">Un balón de baloncesto en el suelo, bajo la barra, y una red bajo el cero, pintado en un tablero; el público se apoya en la barra</string>
     <string name="scene61">Un teléfono que suena</string>
     <string name="scene62">Un estanque bajo la barra: el número y un botón se reflejan en él</string>
     <string name="scene63">Todo el nivel está impreso en una hoja, con una esquina levantada</string>
@@ -39,7 +48,7 @@
     <string name="scene70">Cuatro filas de ladrillos con una columna vacía, y una pieza larga tumbada encima</string>
     <string name="scene71">Un número de dos cifras y una barra igual de llena</string>
     <string name="scene72">Una canica al principio de la barra, y un ojo que la mira</string>
-    <string name="scene74">Una pared que se mueve con el teléfono, y una flecha hacia lo que no se ve</string>
+    <string name="scene74">Una habitación que se mueve con el teléfono; un osito en un estante mira un cordel cuyo extremo no se ve</string>
     <string name="scene75">Parece el final del juego, pero una de las barras pequeñas no está llena</string>
     <string name="scene76">Un candado grande de cuatro cifras</string>
     <string name="scene77">Nada bajo la barra, que late una vez como un corazón</string>
@@ -49,6 +58,7 @@
     <string name="scene81">Una llave USB delante de su puerto</string>
     <string name="scene82">Una carretera bordeada de árboles hasta el horizonte, una barra diminuta al fondo, y rayas anchas en primer plano</string>
     <string name="scene83">El icono del juego, y un dedo que lo mantiene pulsado</string>
+    <string name="scene84">Un náufrago en una isla diminuta con una palmera silba como si nada; la barra es el horizonte, y en la otra punta hay un barco diminuto</string>
     <string name="scene85">1 por ciento, y dos ceros grandes</string>
     <string name="scene86">Una hucha con forma de cerdito bajo la barra, con una moneda asomando por la ranura del lomo</string>
     <string name="scene87">Una barra llena, muy fina, que se hincha de vez en cuando</string>
@@ -69,4 +79,11 @@
     <string name="scene100">Una barra en diez trozos y, debajo, un pequeño dibujo de un nivel anterior</string>
     <!-- The shortcut on the icon of the game, on the home screen -->
     <string name="level83_shortcut">100 %</string>
+    <string name="scene14">Una clavija al final de un cable busca un enchufe de pared; el otro extremo del cable sujeta una batería, que es la barra</string>
+    <string name="scene16">Un paisaje cuyo horizonte es la barra: el sol sale por detrás, sobre el agua y un barquito</string>
+    <string name="scene17">Una radio antigua cuyo dial es la barra, con dos altavoces, un casete y un mando; una nota sale de un salto</string>
+    <string name="scene23">Una brújula sobre un mapa cuya escala es la barra; una letra grande en su esfera y una marca en lo alto de la caja</string>
+    <string name="scene6">Una luna creciente y un búho dormido en el hueco de un árbol; la barra es una de sus ramas</string>
+    <string name="scene11">Toda una escena tumbada de lado: un cohete en su plataforma de lanzamiento y una torre que es la barra</string>
+    <string name="scene25">Un disco que gira, con una flecha en la etiqueta; el brazo del tocadiscos es la barra</string>
 </resources>

@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the drawing of a level shows, for the players who hear the screen rather than see it -->
 <resources>
+    <string name="scene21">Un train à l\'arrêt sur un rail qui est la barre ; à une fenêtre, quelqu\'un fait signe de la main, puis attend</string>
+    <string name="scene22">Un accordéon fermé, au milieu d\'un rail long comme une barre ; son soufflet respire un peu</string>
     <string name="scene27">Le nombre est en miroir. Dessous, un tampon encreur penche avec le téléphone ; à côté, son empreinte : le nombre à l\'endroit et une barre pleine</string>
+    <string name="scene29">Quelqu\'un au lit, en bonnet de nuit, avec la barre pour couette, garde un œil ouvert ; une lampe est allumée à côté</string>
+    <string name="scene28">Un niveau à bulle vu de dessus ; au milieu de son verre rond, un cercle, et une bulle qui se promène autour</string>
     <string name="scene30">Un avion attend au début d\'une piste qui est la barre ; des ondes partent du téléphone</string>
     <string name="scene30_air">Un avion tourne au-dessus d\'une piste qui est la barre, sans se poser</string>
+    <string name="scene32">Une tour d\'horloge et sa cloche au bout de la barre ; un petit homme avec un maillet s\'en approche, seconde après seconde</string>
+    <string name="scene36">Le numéro flotte ; en dessous, un astronaute relié à son module n\'arrive qu\'à sautiller sur la barre</string>
+    <string name="scene31">Une photocopieuse sous la barre : un morceau de barre est posé sur sa vitre, et une feuille vide en sort</string>
+    <string name="scene33">Une voiture, le nez contre un mur, au bout d\'une route qui est la barre ; sur un panneau, une flèche de retour</string>
+    <string name="scene35">Un télégraphe dont la barre est le fil : le bouton est sa touche, et sa bande de papier est vierge</string>
     <string name="scene37">Une barre épaisse avec un trou ; le bouton dessous a la taille du trou</string>
     <string name="scene38">Une porte fermée ; on y frappe trois coups</string>
     <string name="scene39">Un mètre ruban dans son boîtier, avec un bouton dessus</string>
@@ -26,7 +35,7 @@
     <string name="scene57">Un escargot au début de la barre</string>
     <string name="scene58">Une horloge à aiguilles</string>
     <string name="scene59">Trois billes qui fuient le doigt, et un enclos ouvert à droite</string>
-    <string name="scene60">Un ballon sous la barre, et un filet sous le zéro</string>
+    <string name="scene60">Un ballon de basket au sol, sous la barre, et un filet sous le zéro, peint sur un panneau ; le public est accoudé à la barre</string>
     <string name="scene61">Un téléphone qui sonne</string>
     <string name="scene62">Un étang sous la barre : le nombre et un bouton s\'y reflètent</string>
     <string name="scene63">Tout le niveau est imprimé sur une feuille, dont un coin rebique</string>
@@ -39,7 +48,7 @@
     <string name="scene70">Quatre lignes de briques avec une colonne vide, et une longue pièce couchée au-dessus</string>
     <string name="scene71">Un nombre à deux chiffres, et une barre remplie d\'autant</string>
     <string name="scene72">Une bille au début de la barre, et un œil qui la regarde</string>
-    <string name="scene74">Un mur qui bouge avec le téléphone, et une flèche vers ce qu\'on ne voit pas</string>
+    <string name="scene74">Une pièce qui bouge avec le téléphone ; un ours en peluche, sur une étagère, regarde une ficelle dont on ne voit pas le bout</string>
     <string name="scene75">On dirait la fin du jeu, mais une des petites barres n\'est pas pleine</string>
     <string name="scene76">Un gros cadenas à quatre chiffres</string>
     <string name="scene77">Rien sous la barre, qui bat une fois comme un cœur</string>
@@ -49,6 +58,7 @@
     <string name="scene81">Une clé USB devant sa prise</string>
     <string name="scene82">Une route bordée d\'arbres jusqu\'à l\'horizon, une barre minuscule tout au bout, et de larges pointillés au premier plan</string>
     <string name="scene83">L\'icône du jeu, et un doigt appuyé longuement dessus</string>
+    <string name="scene84">Un naufragé sur une île minuscule avec un palmier sifflote comme si tout allait bien ; la barre est l\'horizon, et un tout petit bateau est à l\'autre bout</string>
     <string name="scene85">1 pour cent, et deux gros zéros</string>
     <string name="scene86">Une tirelire cochon sous la barre, une pièce à moitié sortie de la fente de son dos</string>
     <string name="scene87">Une barre pleine, toute fine, qui gonfle par moments</string>
@@ -69,4 +79,11 @@
     <string name="scene100">Une barre en dix morceaux et, dessous, un petit dessin repris d\'un ancien niveau</string>
     <!-- The shortcut on the icon of the game, on the home screen -->
     <string name="level83_shortcut">100 %</string>
+    <string name="scene14">Une prise au bout d\'un câble cherche une prise murale ; l\'autre bout du câble tient à une batterie, qui est la barre</string>
+    <string name="scene16">Un paysage dont l\'horizon est la barre : le soleil se lève derrière elle, au-dessus de l\'eau et d\'un petit bateau</string>
+    <string name="scene17">Un vieux poste de radio dont le cadran est la barre, avec deux haut-parleurs, une cassette et un bouton ; une note en sort d\'un bond</string>
+    <string name="scene23">Une boussole posée sur une carte dont l\'échelle est la barre ; une grande lettre sur son cadran, et un repère en haut de son boîtier</string>
+    <string name="scene6">Un croissant de lune, et un hibou endormi dans le creux d\'un arbre ; la barre en est une branche</string>
+    <string name="scene11">Tout un décor couché sur le côté : une fusée sur son pas de tir, et une tour qui est la barre</string>
+    <string name="scene25">Un disque qui tourne, une flèche sur son étiquette ; le bras de la platine est la barre</string>
 </resources>

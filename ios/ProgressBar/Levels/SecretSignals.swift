@@ -1,8 +1,10 @@
 import CoreHaptics
 import UIKit
 
-/// Send back the short and long signals of the phone: three of them, then four, then five. Only the hand can
-/// tell them apart; the button blinks along on a device that cannot vibrate, or once a clue was asked for.
+/// A telegraph, whose wire is the bar: send back the short and long signals of the phone, three of them, then five.
+/// Only the hand can tell them apart; the button blinks along on a device that cannot vibrate, or once a clue was
+/// asked for. While the phone speaks, its paper comes out blank, at an even pace: nothing of the signals may be read
+/// there. It only prints what the player sends.
 final class SecretSignals: Level {
     override var isStepFelt: Bool { false }
 
@@ -19,8 +21,11 @@ final class SecretSignals: Level {
     private var answered = 0
     private var pressedAt: Double?
     private var lastMove = 0.0
+    private lazy var telegraph = Telegraph(paint, W, H, barWidth, below - barY)
+    private static let step = 50.0
 
     override func build() {
+        insertSubview(telegraph.at(W / 2, barY), belowSubview: bar)
         add(button, W / 2, below)
         button.addTarget(self, action: #selector(pressed), for: .touchDown)
         button.addTarget(self, action: #selector(released), for: [.touchUpInside, .touchUpOutside])
@@ -34,7 +39,7 @@ final class SecretSignals: Level {
     /// Never all alike, so that there is something to tell apart.
     private func newMessage() -> [Bool] {
         var message = [true]
-        while Set(message).count < 2 { message = (0..<3 + Int(filled) / 34).map { _ in .random() } }
+        while Set(message).count < 2 { message = (0..<(filled == 0 ? 3 : 5)).map { _ in .random() } }
         return message
     }
 
@@ -73,6 +78,14 @@ final class SecretSignals: Level {
         if isListening && pressedAt == nil && time - lastMove > SecretSignals.silence { send() }
     }
 
+    /// The birds leave once the level is won.
+    override func advance(_ dt: Double) {
+        super.advance(dt)
+        if question == nil { telegraph.live(dt, isDown: pressedAt != nil, isListening: isListening, sent: isWon ? 2 : Int(filled / SecretSignals.step)) }
+    }
+
+    override func down(_ p: CGPoint) { telegraph.fright = 1 }
+
     @objc private func pressed() { pressedAt = time }
 
     @objc private func released() {
@@ -83,10 +96,17 @@ final class SecretSignals: Level {
 
     private func answer(_ long: Bool) {
         lastMove = time
-        guard long == message[answered] else { shake(); send(); return }
+        guard long == message[answered] else {
+            shake()
+            telegraph.fright = 1
+            telegraph.tear()
+            send()
+            return
+        }
         answered += 1
         guard answered == message.count else { return }
-        filled += 34
+        filled += SecretSignals.step
+        telegraph.tear()
         if !isWon {
             message = newMessage()
             send()

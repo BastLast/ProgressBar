@@ -92,7 +92,7 @@ struct Recipe: Codable, Equatable {
         let sorts: [(String, Set<When.Kind>, Set<Step.Kind>)] = [
             ("motion", When.ofMotion.subtracting([.still, .north]), Step.ofMotion.subtracting([.readNorth])), ("compass", [.north], [.readNorth]),
             ("volume", [.volumeUp, .volumeDown, .loudest], []), ("charger", [.plugged], []), ("proximity", [.near], []),
-            ("brightness", [.bright, .dim], [.readLight]), ("dark", [.dark], []), ("android", When.onlyAndroid, [])
+            ("brightness", [.bright, .dim], [.readLight]), ("dark", [.dark], []), ("android", When.onlyAndroid.subtracting([.near]), [])
         ]
         return Set(sorts.filter { uses($0.1) || does($0.2) }.map(\.0))
     }
@@ -200,7 +200,8 @@ struct When: Codable, Equatable {
         ("screen", [.atLeast, .atMost, .same, .more, .touching, .visible])
     ]
     /// What only one of the two games can feel: a level that needs it cannot be won on the other.
-    static let onlyAndroid: Set<Kind> = [.airplane, .lamp, .night]
+    /// An iPhone keeps its proximity sensor asleep while a game lies on its side.
+    static let onlyAndroid: Set<Kind> = [.airplane, .lamp, .night, .near]
     /// What some phones and most tablets lack.
     static let rare: Set<Kind> = [.near, .north]
     static let ofMotion: Set<Kind> = [.shake, .knock, .drop, .turnLeft, .turnRight, .tiltLeft, .tiltRight, .flat, .faceDown, .upright, .onEnd, .upsideDown, .north, .still]

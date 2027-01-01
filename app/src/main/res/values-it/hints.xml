@@ -123,7 +123,7 @@
         <item>Aerei e telefoni hanno una modalità in comune. Dopo puoi rimetterla com’era.</item>
     </string-array>
     <string-array name="hints_31">
-        <item>C’è un pezzo solo. Ne servirebbero di più.</item>
+        <item>C’è un pezzo solo. Ne servirebbero due.</item>
         <item>Tienici sopra il dito: il tuo telefono sa fare le copie.</item>
     </string-array>
     <string-array name="hints_32">
@@ -344,7 +344,7 @@
     </string-array>
     <string-array name="hints_86">
         <item>Dentro ce n’è ancora.</item>
-        <item>Le monete escono da dove sono entrate. Aiutale un po’.</item>
+        <item>Rotto o no, le monete cadono verso il basso. Dov\'è il basso?</item>
     </string-array>
     <string-array name="hints_87">
         <item>Piena, ma sottile sottile.</item>

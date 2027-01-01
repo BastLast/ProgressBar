@@ -77,7 +77,7 @@ extension SolveTests {
                 self.drag([a, self.at((a.x + b.x) / 2, a.y)]); self.wait(1)
                 self.drag([self.at((a.x + b.x) / 2, a.y), b]); self.wait(1)
             },
-            55: { self.wait(2); for _ in 0..<6 { self.tap(self.at(300, 200)); self.wait(0.6) }; self.drag([self.at(300, 100), self.at(300, 300)]); self.wait(1) },
+            55: { self.wait(2); for _ in 0..<12 { self.tap(self.at(300, 200)); self.wait(0.12) }; self.wait(1); for _ in 0..<6 { self.tap(self.at(300, 200)); self.wait(0.6) }; self.drag([self.at(300, 100), self.at(300, 300)]); self.wait(1) },
             57: { for _ in 0..<4 { let p = self.middle("snail"); self.drag([p, self.at(p.x + self.level.barWidth, p.y)], in: 0.5); self.wait(1) } },
             60: { let ball = self.middle("ball"); for _ in 0..<2 { self.drag([ball, self.at(ball.x - 40, ball.y - 70)], in: 0.09); self.wait(3) } },
             79: { for _ in 0..<6 { self.drag([self.at(300, self.level.barY), self.at(300, self.level.barY + 70)]); self.wait(0.2) }; self.wait(2) },

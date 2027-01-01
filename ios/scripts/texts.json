@@ -32,6 +32,22 @@
     "tr": "Denetim Merkezi’nde. Parlaklığı basılı tut.",
     "zh-Hans": "它在控制中心里。长按亮度。"
   },
+  "scene6": {
+    "en": "A moon half dark, and an owl asleep in the hollow of a tree; the bar is a branch of it",
+    "fr": "Une lune à moitié sombre, et un hibou endormi dans le creux d'un arbre ; la barre en est une branche",
+    "de": "Ein halb dunkler Mond und eine Eule, die in einer Baumhöhle schläft; der Balken ist ein Ast des Baums",
+    "es": "Una luna medio oscura y un búho dormido en el hueco de un árbol; la barra es una de sus ramas",
+    "id": "Bulan setengah gelap, dan burung hantu tidur di lubang pohon; bilahnya adalah dahan pohon itu",
+    "it": "Una luna mezza scura e un gufo che dorme nel cavo di un albero; la barra è uno dei suoi rami",
+    "ja": "半分暗い月と、木のうろで眠るフクロウ。バーはその木の枝",
+    "ko": "반쯤 어두운 달, 그리고 나무 구멍에서 잠든 올빼미. 막대는 그 나무의 가지",
+    "nl": "Een half donkere maan, en een uil die slaapt in de holte van een boom; de balk is een tak ervan",
+    "pl": "Księżyc w połowie ciemny i sowa śpiąca w dziupli drzewa; pasek jest jego gałęzią",
+    "pt": "Uma lua meio escura e uma coruja dormindo no oco de uma árvore; a barra é um dos galhos",
+    "ru": "Наполовину тёмная луна и сова, спящая в дупле дерева; полоса — его ветка",
+    "tr": "Yarısı karanlık bir ay ve ağaç kovuğunda uyuyan bir baykuş; çubuk ağacın bir dalı",
+    "zh-Hans": "半明半暗的月亮，一只猫头鹰睡在树洞里；进度条是树的一根枝条"
+  },
   "achievements": {
     "en": "Achievements ›",
     "fr": "Succès ›",
@@ -255,22 +271,6 @@
     "ru": "Три шарика, убегающие от пальца, и загон, открытый слева",
     "tr": "Parmaktan kaçan üç bilye ve sol tarafı açık bir ağıl",
     "zh-Hans": "三颗躲避手指的弹珠，和一个左边开口的围栏"
-  },
-  "scene60": {
-    "en": "A ball under the bar, and a net under the zero",
-    "fr": "Un ballon sous la barre, et un filet sous le zéro",
-    "de": "Ein Ball unter dem Balken und ein Netz unter der Null",
-    "es": "Un balón bajo la barra, y una red bajo el cero",
-    "id": "Bola di bawah bar, dan jaring di bawah angka nol",
-    "it": "Un pallone sotto la barra, e una rete sotto lo zero",
-    "ja": "バーの下のボールと、ゼロの下のネット",
-    "ko": "막대 아래의 공과 0 아래의 그물",
-    "nl": "Een bal onder de balk, en een net onder de nul",
-    "pl": "Piłka pod paskiem i siatka pod zerem",
-    "pt": "Uma bola embaixo da barra, e uma rede embaixo do zero",
-    "ru": "Мяч под полосой и сетка под нулём",
-    "tr": "Çubuğun altında bir top ve sıfırın altında bir file",
-    "zh-Hans": "进度条下面有一个球，零的下面有一张网"
   },
   "w_title": {
     "en": "Workshop",
@@ -6975,5 +6975,37 @@
     "es": "Vuelve atrás, sin miedo: todo empieza en el borde izquierdo.",
     "it": "Torna indietro, senza paura: tutto parte dal bordo sinistro.",
     "pt": "Volte, sem medo: tudo começa na borda esquerda."
+  },
+  "hint_21_1": {
+    "en": "Someone is waving at you. Be polite.",
+    "fr": "On vous fait coucou. Soyez poli.",
+    "de": "Da winkt dir jemand. Sei höflich.",
+    "es": "Alguien te saluda. Sé educado.",
+    "it": "Qualcuno ti saluta. Sii gentile.",
+    "nl": "Er zwaait iemand naar je. Wees beleefd.",
+    "pl": "Ktoś do ciebie macha. Odpowiedz grzecznie.",
+    "pt": "Alguém está acenando para você. Seja gentil.",
+    "id": "Ada yang melambai padamu. Balaslah dengan sopan.",
+    "ja": "だれかが手を振っています。お返事をどうぞ。",
+    "ko": "누군가 손을 흔들고 있어요. 인사해 주세요.",
+    "ru": "Вам кто-то машет. Будьте вежливы.",
+    "tr": "Biri sana el sallıyor. Kibar ol.",
+    "zh-Hans": "有人在向你挥手。礼貌一点。"
+  },
+  "hint_21_2": {
+    "en": "Wave back, your hand on the screen, from side to side.",
+    "fr": "Répondez : la main sur l'écran, de gauche à droite et retour.",
+    "de": "Wink zurück: mit der Hand auf dem Bildschirm, hin und her.",
+    "es": "Devuélvele el saludo: la mano en la pantalla, de lado a lado.",
+    "it": "Ricambia: la mano sullo schermo, da un lato all'altro.",
+    "nl": "Zwaai terug: met je hand op het scherm, heen en weer.",
+    "pl": "Odmachaj: dłonią po ekranie, w lewo i w prawo.",
+    "pt": "Acene de volta: a mão na tela, de um lado para o outro.",
+    "id": "Balas lambaiannya: tangan di layar, ke kiri dan ke kanan.",
+    "ja": "手を画面にあてて、左右に振り返しましょう。",
+    "ko": "손을 화면에 대고 좌우로 흔들어 주세요.",
+    "ru": "Помашите в ответ: ладонью по экрану, туда и обратно.",
+    "tr": "Sen de salla: elin ekranda, bir sağa bir sola.",
+    "zh-Hans": "把手放在屏幕上，左右挥动回应。"
   }
 }
