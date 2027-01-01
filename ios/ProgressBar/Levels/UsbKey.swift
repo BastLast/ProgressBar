@@ -1,20 +1,34 @@
 import UIKit
 
-/// A USB plug never goes in the first time, nor the second: turn it once more, and it does.
+/// A USB plug never goes in the first time, nor the second: turn it once more, and it does. The bar is the battery of a
+/// robot, which sleeps until the key is in its side.
+///
+/// HARDCORE: it is refused four times, a lamp for each, and never twice by the same side: the robot would not forgive it.
 final class UsbKey: Level {
     /// The key is a body 160 long, then its metal; it is held by the middle of both.
-    private let plug = Grip(), key = UIView(), socket = UIView(), inner = UIView()
+    private let plug = Grip(), turner = UIView(), key = UIView(), socket = UIView(), inner = UIView()
     private var turns = 0, failed: [Int: Int] = [:]
     private var home: CGFloat = 0, stop: CGFloat = 0
+    private var robot: Robot!
+    /// How many times it was refused, by which side the last time, and how long ago.
+    private var refused = 0, last: Int?, bump = 0.0
+    private lazy var enough = hard(2, 4)
+    private var isIn = false
     override var overflow: CGRect { socket.frame }
+    override var fuse: Double { 25 }
 
     override func build() {
         bar.isHidden = true
         let y = barY + 46, left = W * 0.52
+        robot = Robot(self, from: left - W / 2, to: barWidth / 2, low: 46, lamps: isHard ? enough : 0)
         plug.sized(226, 84).named("plug")
         key.frame = plug.bounds
         key.isUserInteractionEnabled = false
-        plug.addSubview(key)
+        // What turns is the picture: the finger still finds the key meanwhile
+        turner.frame = plug.bounds
+        turner.isUserInteractionEnabled = false
+        turner.addSubview(key)
+        plug.addSubview(turner)
         let metal = UIView(frame: CGRect(x: 154, y: 19, width: 72, height: 46)), body = UIView(frame: CGRect(x: 0, y: 6, width: 160, height: 72))
         metal.backgroundColor = paint.pale
         metal.layer.cornerRadius = 4
@@ -57,7 +71,7 @@ final class UsbKey: Level {
         }
         // After two failures the key fidgets, as if to ask for one more try
         idle(key) { [unowned self] t in
-            let isBegging = self.failed.count == 2 && self.turns == self.failed.values.max() && !self.plug.isHeld && self.plug.isUserInteractionEnabled
+            let isBegging = self.failed.count == 2 && self.refused >= self.enough && self.turns == self.failed.values.max() && !self.plug.isHeld && self.plug.isUserInteractionEnabled
             return .init(rotationAngle: isBegging ? CGFloat(max(0, sin(t * 2.4) - 0.6) * sin(t * 42)) * 0.157 : 0)
         }
     }
@@ -120,18 +134,22 @@ final class UsbKey: Level {
         turns += 1
         tap()
         UIView.animate(withDuration: 0.15, delay: 0, options: .curveEaseIn, animations: {
-            self.plug.transform = .init(scaleX: 1, y: 0.05)
+            self.turner.transform = .init(scaleX: 1, y: 0.05)
         }, completion: { _ in
             front.forEach { $0.isHidden = self.turns % 2 == 1 }
             back.forEach { $0.isHidden = self.turns % 2 == 0 }
-            UIView.animate(withDuration: 0.15) { self.plug.transform = .identity }
+            UIView.animate(withDuration: 0.15) { self.turner.transform = .identity }
         })
     }
 
     private func push(_ x: CGFloat) {
         guard x > stop - 24 else { back(); return }
         // Both sides have to fail, then one more turn does it
-        guard failed.count == 2, turns > failed.values.max()! else {
+        guard failed.count == 2, refused >= enough, turns > failed.values.max()! else {
+            if isHard && last == turns % 2 { fall(); return }
+            last = turns % 2
+            refused += 1
+            bump = 1
             failed[turns % 2] = turns
             shake(plug)
             shake(socket)
@@ -144,7 +162,20 @@ final class UsbKey: Level {
             self.plug.center.x = self.stop + 66
             self.inner.frame.size.width = self.socket.bounds.width
         }
-        after(0.4) { [unowned self] in self.filled = 100 }
+        after(0.4) { [unowned self] in self.isIn = true; self.filled = 100 }
+    }
+
+    override func tick(_ dt: Double) { live(dt) }
+
+    /// Until the robot has stretched.
+    override func advance(_ dt: Double) {
+        if isWon && robot.awakeFor < 0.9 { live(dt); return }
+        super.advance(dt)
+    }
+
+    private func live(_ dt: Double) {
+        bump = max(0, bump - dt * 2.4)
+        robot.live(dt, bump: bump, isAwake: isIn, isCross: isHard && last == turns % 2 && plug.isHeld && plug.center.x > home + (stop - home) * 0.35, lit: refused)
     }
 
     private func back() { UIView.animate(withDuration: 0.2, delay: 0, options: .allowUserInteraction) { self.plug.center.x = self.home } }
