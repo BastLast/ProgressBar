@@ -456,13 +456,19 @@ final class LaterTests: Player {
 
     func testNinetyNine() {
         open(99)
-        // It has to be stuck before it is left
-        let stuck = expectation(for: NSPredicate(format: "label == '99 %'"), evaluatedWith: app.staticTexts["reading"])
-        wait(for: [stuck], timeout: 60)
+        // Its last percent has to be gone before one goes after it
+        let gone = expectation(for: NSPredicate(format: "label == '99 %'"), evaluatedWith: app.staticTexts["reading"])
+        wait(for: [gone], timeout: 60)
+        sleep(6)
         XCTAssertEqual(number.label, "99")
-        leave()
-        sleep(1)
-        app.activate()
+        app.buttons["back"].tap()
+        // Nothing being won here, the list is still shut: to play is to play the first level
+        app.buttons["play"].tap()
+        let lost = app.buttons["lost"]
+        XCTAssertTrue(lost.waitForExistence(timeout: 20))
+        lost.tap()
+        let back = expectation(for: NSPredicate(format: "label == '99'"), evaluatedWith: number)
+        wait(for: [back], timeout: 30)
         assertWon(99)
     }
 

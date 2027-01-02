@@ -395,8 +395,8 @@
         <item>Aşağıda sıkışmış. Yukarı çıkmasına yardım et.</item>
     </string-array>
     <string-array name="hints_99">
-        <item>Takıldı. Bu başka yerde de başına geldi.</item>
-        <item>Bir uygulama donunca ne yaparsın?</item>
+        <item>Yüzde bir eksik. Nereye kaçtı?</item>
+        <item>Her şeyin başladığı yere döndü. Git, onu getir.</item>
     </string-array>
     <string-array name="hints_100">
         <item>Zaten hepsini biliyorsun.</item>

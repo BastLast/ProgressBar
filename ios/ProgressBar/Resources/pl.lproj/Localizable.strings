@@ -224,8 +224,8 @@
 "hint_97_2" = "Musi mu się zachcieć. Za czym ugania się kot?";
 "hint_98_1" = "Jest już wciśnięty.";
 "hint_98_2" = "Utknął na dole. Pomóż mu wrócić na górę.";
-"hint_99_1" = "Utknął. Znasz to skądinąd.";
-"hint_99_2" = "Co robisz, gdy aplikacja się zawiesi?";
+"hint_99_1" = "Brakuje jednego procenta. Dokąd uciekł?";
+"hint_99_2" = "Wrócił tam, gdzie wszystko się zaczęło. Idź po niego.";
 "hint_9_1" = "Nie usiedzi w miejscu. Ty też nie siedź.";
 "hint_9_2" = "Ucieka tylko, gdy go dotkniesz. Goń go, i to szybko.";
 "hint_sure" = "Pokazać wskazówkę?";
@@ -350,7 +350,7 @@
 "scene96" = "Pasek pełny w trzech piątych, duża pusta szklanka i mała pełna; między nimi pilnuje cię wąsaty barman";
 "scene97" = "Kot śpiący na pasku";
 "scene98" = "Robot trzyma pasek nad głową; w ustach utknął mu już wciśnięty przycisk, przez który kaszle";
-"scene99" = "99 procent i kółko, które kręci się bez końca";
+"scene99" = "Pasek zatrzymuje się na 99 procentach, z pustym miejscem na końcu; pod nim małe drzwi z numerem 1, a za nimi ktoś jest";
 "settings" = "Opcje";
 "share" = "Udostępnij";
 "share_end" = "Ukończone poziomy Progressbar: %1$d. Teraz ty!";

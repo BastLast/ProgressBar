@@ -224,8 +224,8 @@
 "hint_97_2" = "Canının istemesi lazım. Kedi neyin peşinden koşar?";
 "hint_98_1" = "Zaten basılı.";
 "hint_98_2" = "Aşağıda sıkışmış. Yukarı çıkmasına yardım et.";
-"hint_99_1" = "Takıldı. Bu başka yerde de başına geldi.";
-"hint_99_2" = "Bir uygulama donunca ne yaparsın?";
+"hint_99_1" = "Yüzde bir eksik. Nereye kaçtı?";
+"hint_99_2" = "Her şeyin başladığı yere döndü. Git, onu getir.";
 "hint_9_1" = "Yerinde durmuyor. Sen de durma.";
 "hint_9_2" = "Yalnızca dokununca kaçıyor. Peşini bırakma, çabuk ol.";
 "hint_sure" = "Bir ipucu gösterilsin mi?";
@@ -350,7 +350,7 @@
 "scene96" = "Beşte üçü dolu bir çubuk, boş büyük bir bardak ve dolu küçük bir bardak; aralarında bıyıklı bir barmen seni izliyor";
 "scene97" = "Çubuğun üstünde uyuyan bir kedi";
 "scene98" = "Bir robot çubuğu başının üstünde tutuyor; zaten basılmış bir düğme ağzına sıkışmış ve onu öksürtüyor";
-"scene99" = "Yüzde 99 ve durmadan dönen bir çark";
+"scene99" = "Çubuk yüzde 99'da duruyor, ucunda boş bir yer var; altında üzerinde 1 yazan küçük bir kapı, arkasında da biri var";
 "settings" = "Ayarlar";
 "share" = "Paylaş";
 "share_end" = "Progressbar’ın %1$d bölümünü bitirdim. Sıra sende!";

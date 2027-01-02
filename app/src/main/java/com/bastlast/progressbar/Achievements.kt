@@ -70,7 +70,7 @@ object Achievements {
     private val OF_CODES = setOf(Achievement.YOUR_TURN, Achievement.MAIL)
 
     /** Won by leaving them: coming back to them is no rematch. */
-    private val WON_BY_LEAVING = setOf(29, 83)
+    private val WON_BY_LEAVING = setOf(29, 83, 99)
 
     private fun kept(context: Context) = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
@@ -88,6 +88,9 @@ object Achievements {
         }
         context.keep(OPENED, context.all(OPENED) + level)
     }
+
+    /** Left because the game asked for it: nothing to come back to. */
+    fun leave(context: Context, id: Int) = context.keep(OPENED, context.all(OPENED) - id.toString())
 
     fun readHint(context: Context) {
         earn(context, Achievement.NUDGE)

@@ -224,8 +224,8 @@
 "hint_97_2" = "Sie muss schon Lust haben. Was jagt eine Katze denn so?";
 "hint_98_1" = "Er ist schon gedrückt.";
 "hint_98_2" = "Er klemmt unten fest. Hilf ihm wieder hoch.";
-"hint_99_1" = "Er hängt. Das kennst du von anderswo.";
-"hint_99_2" = "Was machst du, wenn eine App hängt?";
+"hint_99_1" = "Ein Prozent fehlt. Wohin ist es verschwunden?";
+"hint_99_2" = "Es ist dorthin zurück, wo alles begann. Hol es ab.";
 "hint_9_1" = "Er hält nicht still. Du besser auch nicht.";
 "hint_9_2" = "Er haut nur ab, wenn du ihn berührst. Bleib dran, und zwar schnell.";
 "hint_sure" = "Einen Tipp anzeigen?";
@@ -350,7 +350,7 @@
 "scene96" = "Ein zu drei Fünfteln voller Balken, ein großes leeres und ein kleines volles Glas; dazwischen passt ein Barmann mit Schnurrbart auf";
 "scene97" = "Eine Katze schläft auf dem Balken";
 "scene98" = "Ein Roboter hält den Balken über seinen Kopf; ein schon gedrückter Knopf steckt in seinem Mund fest und lässt ihn husten";
-"scene99" = "99 Prozent und ein Rad, das sich endlos dreht";
+"scene99" = "Der Balken bleibt bei 99 Prozent stehen, an seinem Ende ist ein Platz leer; darunter steht auf einer kleinen Tür die Nummer 1, und jemand ist dahinter";
 "settings" = "Optionen";
 "share" = "Teilen";
 "share_end" = "Ich habe die %1$d Level von Progressbar geschafft. Jetzt du!";

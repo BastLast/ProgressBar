@@ -395,8 +395,8 @@
         <item>It is stuck at the bottom. Help it back up.</item>
     </string-array>
     <string-array name="hints_99">
-        <item>Stuck. You have seen that happen elsewhere.</item>
-        <item>What do you do when an app freezes?</item>
+        <item>One percent is missing. Where did it run off to?</item>
+        <item>It went back to where it all began. Go and fetch it.</item>
     </string-array>
     <string-array name="hints_100">
         <item>You already know it all.</item>

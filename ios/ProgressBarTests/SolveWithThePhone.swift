@@ -139,12 +139,8 @@ extension SolveTests {
             }
         case 89: crack(isFlat: W > 800, at: 20)
         case 99:
-            wait(6)
-            XCTAssertEqual(Int(l.filled), 99)
-            game.menu()
-            game.play(99)
-            sensors.stopMotion()
-            wait(2)
+            letItFlee()
+            fetchItInLevelOne()
         default: return false
         }
         return true
@@ -188,7 +184,12 @@ extension SolveTests {
                 let y = self.level.barY + 126
                 for _ in 0..<4 { self.drag([self.at(self.level.W / 2, y - 60), self.at(self.level.W / 2 + 60, y), self.at(self.level.W / 2, y + 60), self.at(self.level.W / 2 - 60, y)], in: 0.5) }
             },
-            99: { for _ in 0..<20 { self.tap(self.at(300, 300)); self.wait(0.7) } }
+            99: {
+                self.letItFlee()
+                let level = self.level as! NinetyNine
+                for _ in 0..<12 { self.tap(level.doorAt); self.wait(0.4); self.tap(level.holeAt); self.wait(0.4); self.tap(level.lostAt); self.wait(0.3) }
+                XCTAssertEqual(level.phase, .gone, "the door is locked")
+            }
         ]
     }
 
@@ -228,20 +229,6 @@ extension SolveTests {
         XCTAssertEqual((level as! SafeCracking).lock.middle, 90, accuracy: 1)
         crack(at: 20, from: 90)
         XCTAssertTrue(isWon)
-    }
-
-    /// Leaving the whole game counts as well, a mere pause does not.
-    func testTheJammedBarAndThePhone() {
-        open(99)
-        wait(6)
-        NotificationCenter.default.post(name: UIApplication.didBecomeActiveNotification, object: nil)
-        wait(3)
-        XCTAssertFalse(isWon)
-        level.slept()
-        level.woke(after: 1)
-        wait(2)
-        XCTAssertTrue(isWon)
-        XCTAssertFalse(game.progress.isJammed)
     }
 
     /// Brought back by the system for a field that is no longer there, a keyboard would cover the keys for good.

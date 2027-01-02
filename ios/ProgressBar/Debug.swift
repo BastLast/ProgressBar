@@ -9,6 +9,7 @@ import UIKit
 ///     -then fall          falls three seconds later, or wins with -then win
 ///     -clean YES          forgets every save
 ///     -unlocked YES       every level won
+///     -lost fled          the last percent of 99 has run away already, or is on its way back with -lost caught
 ///     -gesture shake      a phone held as told by `FakeSensors`
 ///     -clues 2            that many clues already asked for
 ///     -screen settings    opens a screen; the editor, the rules or the level of a template with -made bear
@@ -30,6 +31,7 @@ enum Debug {
     static func prepare() {
         if options.bool(forKey: "clean"), let id = Bundle.main.bundleIdentifier { options.removePersistentDomain(forName: id); options.removePersistentDomain(forName: Hard.suite) }
         if !options.bool(forKey: "offer") { options.set(true, forKey: "achievements.offered") }
+        if let lost = options.string(forKey: "lost") { options.set(lost == "fled" ? 1 : lost == "caught" ? 2 : 0, forKey: "lostPercent") }
         if options.bool(forKey: "unlocked") { options.set(Levels.order.map(String.init).joined(separator: ","), forKey: "done") }
     }
 

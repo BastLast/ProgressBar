@@ -82,7 +82,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     val startsOver by lazy { intent.getBooleanExtra(STARTS_OVER, false) }
 
     /** Whether it is played against the clock, as part of a run. */
-    private val inRun by lazy { !isHard && Run.isPlaying(this, javaClass.id) }
+    protected val inRun by lazy { !isHard && Run.isPlaying(this, javaClass.id) }
     private val patience by lazy { Patience(this, javaClass.id, isHard) }
     private var moved: SensorEventListener? = null
     private val question: View by lazy { findViewById(R.id.question) }

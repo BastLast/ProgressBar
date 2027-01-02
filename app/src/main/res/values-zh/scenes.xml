@@ -89,7 +89,7 @@
     <string name="scene96">一根装了五分之三的进度条，一只空的大杯子和一只满的小杯子；中间有个留胡子的酒保盯着你</string>
     <string name="scene97">一只睡在进度条上的猫</string>
     <string name="scene98">机器人把进度条举过头顶；一个已经按下的按钮卡在它嘴里，害得它直咳嗽</string>
-    <string name="scene99">百分之九十九，和一个转个不停的圆圈</string>
+    <string name="scene99">进度条停在百分之九十九，末端空着一块；下面有一扇写着数字1的小门，门后有人</string>
     <string name="scene100">一根分成十段的进度条，下面有一幅来自之前关卡的小图</string>
     <!-- The shortcut on the icon of the game, on the home screen -->
     <string name="level83_shortcut">100%</string>

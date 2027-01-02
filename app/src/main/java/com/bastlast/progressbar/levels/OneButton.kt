@@ -1,14 +1,21 @@
 package com.bastlast.progressbar.levels
 
+import android.content.Intent
+import android.os.Bundle
 import android.os.SystemClock
+import android.view.HapticFeedbackConstants
 import android.view.View
 import android.widget.Button
 import androidx.annotation.VisibleForTesting
+import com.bastlast.progressbar.Achievements
 import com.bastlast.progressbar.R
+import com.bastlast.progressbar.Sound
 import kotlin.random.Random
 
 /**
  * Press the button.
+ *
+ * The last percent of [NinetyNine] hides on its bar, as long as it is lost: touched, it goes back there.
  *
  * HARDCORE: its sign changes, and nobody knows when: pressed on a minus, it is a fall.
  */
@@ -22,10 +29,37 @@ class OneButton : Level(R.layout.one_button) {
     private var turns = 0
     private var turnedAt = 0L
 
-    /** What waits is forgotten when the level is left: the sign starts turning again. */
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (!isHard && !inRun && LostPercent.of(this) == LostPercent.FLED) guest = LostGuest(this, ::caught)
+    }
+
+    @VisibleForTesting
+    internal var guest: LostGuest? = null
+        private set
+
+    private fun caught() {
+        LostPercent.write(this, LostPercent.CAUGHT)
+        // From here on, the button would only be in the way
+        button.isClickable = false
+        play(Sound.POP)
+        button.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+        // Leaving this level so is no defeat
+        Achievements.leave(this, javaClass.id)
+        goBackWithIt()
+    }
+
+    private fun goBackWithIt() = after((LostGuest.SURPRISE * 1_000).toLong()) {
+        startActivity(Intent(this, NinetyNine::class.java))
+        finish()
+    }
+
+    /** What was to come is forgotten by a screen that was covered meanwhile. */
     override fun onResume() {
         super.onResume()
+        // The sign starts turning again
         if (isHard) turnOver(true)
+        if (guest?.isCaught == true) goBackWithIt()
     }
 
     /** The other sign, for a while. */
