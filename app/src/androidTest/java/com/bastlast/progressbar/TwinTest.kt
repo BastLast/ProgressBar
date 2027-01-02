@@ -197,4 +197,26 @@ class TwinTest : LevelPlayer() {
             assertTrue("read on what is behind", androidx.core.graphics.ColorUtils.calculateContrast(words, drawn) > 4)
         }
     }
+
+    private fun told(command: String) = android.os.ParcelFileDescriptor.AutoCloseInputStream(instrumentation.uiAutomation.executeShellCommand(command)).bufferedReader().readText()
+
+    /** On a phone of 640 x 360 dp, as many still are. */
+    @Test fun nothingOverlapsOnASmallPhone() {
+        val (size, density) = listOf("wm size", "wm density").map { Regex("Override [a-z]+: (.*)").find(told(it))?.groupValues?.get(1)?.trim() ?: "reset" }
+        try {
+            told("wm size 720x1280")
+            told("wm density 320")
+            rest(2_000)
+            open(13).run {
+                live(300)
+                val dials = listOf(R.id.digit1, R.id.digit2, R.id.digit3).map { onScreen { findViewById<View>(it).run { x..x + width } } }
+                dials.zipWithNext { one, next -> assertTrue("$one and $next", one.endInclusive <= next.start + 1) }
+            }
+            open(31).run { assertTrue("the whole machine is there", onScreen { IntArray(2).also(findViewById<View>(R.id.piece)::getLocationInWindow)[0] } > 30) }
+        } finally {
+            told("wm size $size")
+            told("wm density $density")
+            rest(1_500)
+        }
+    }
 }
