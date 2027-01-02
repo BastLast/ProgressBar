@@ -51,7 +51,14 @@ final class SoundTests: XCTestCase {
     }
 
     /// The real thing, on the real speaker: it starts, mixes with the music of others, and can be hushed.
-    func testItReallyPlays() {
+    func testItReallyPlays() throws {
+        // A machine without a speaker, as those of GitHub, may say that what was stopped still runs
+        let other = AVAudioEngine()
+        _ = other.mainMixerNode
+        try? other.start()
+        let isStarted = other.isRunning
+        other.stop()
+        guard isStarted, !other.isRunning else { throw XCTSkip("no real speaker here: started \(isStarted), still running \(other.isRunning)") }
         Sounds.shared.play(.win)
         Sounds.shared.loop(.purr, share: 1)
         XCTAssertNotNil(Sounds.shared.looping[.purr])
@@ -64,7 +71,7 @@ final class SoundTests: XCTestCase {
         NotificationCenter.default.post(name: UIApplication.didEnterBackgroundNotification, object: nil)
         let limit = Date().addingTimeInterval(10)
         while Sounds.shared.isRunning, Date() < limit { RunLoop.main.run(until: Date().addingTimeInterval(0.05)) }
-        XCTAssertFalse(Sounds.shared.isRunning, "played since: \(heard.prefix(5))")
+        XCTAssertFalse(Sounds.shared.isRunning, "played since: \(heard.prefix(5)), \(AVAudioSession.sharedInstance().currentRoute.outputs.map(\.portType.rawValue))")
         XCTAssertTrue(Sounds.shared.looping.isEmpty)
         Sounds.shared.play(.fail)
         XCTAssertTrue(Sounds.shared.isRunning)
