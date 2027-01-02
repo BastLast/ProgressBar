@@ -20,6 +20,7 @@ import androidx.core.view.children
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
+import com.bastlast.progressbar.Look
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.Sound
 import kotlin.math.hypot
@@ -65,7 +66,9 @@ class FakeEnding : Level() {
             startToStart = R.id.bar
             bottomMargin = resources.displayMetrics.density.times(20).toInt()
         }
-        repeat(LEVELS.size) { look.inflater(this, it + 1).inflate(R.layout.end_bar, bars) }
+        // The HARDCORE ground is black whatever the look: the bars of the full one would not be seen on it
+        val tints = if (isHard && look == Look.FULL) Look.COLOUR else look
+        repeat(LEVELS.size) { tints.inflater(this, it + 1).inflate(R.layout.end_bar, bars) }
         bars.children.forEach {
             it.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             it.updateLayoutParams<GridLayout.LayoutParams> {

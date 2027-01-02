@@ -36,9 +36,11 @@ final class FakeEnding: Level {
         field.sized(CGFloat(columns) * FakeEnding.wide, CGFloat(rows) * FakeEnding.high)
         let all = field.bounds.height + 14 + words.bounds.height + 20 + 64 + 22 + 54, top = (H - all) / 2
         add(field, W / 2, top + field.bounds.height / 2)
+        // The HARDCORE ground is black whatever the look: the bars of the full one would not be seen on it
+        let tints = isHard && game.progress.look == .full ? Look.colour : game.progress.look
         for index in Levels.order.indices {
-            let small = Bar(game.progress.look.paint(index + 1)).sized(FakeEnding.wide - 8, 6)
-            if game.progress.look == .full { small.backgroundColor = paint.track }
+            let small = Bar(tints.paint(index + 1)).sized(FakeEnding.wide - 8, 6)
+            if tints == .full { small.backgroundColor = paint.track }
             field.addSubview(small)
             small.at((CGFloat(index % columns) + 0.5) * FakeEnding.wide, (CGFloat(index / columns) + 0.5) * FakeEnding.high)
             small.layoutIfNeeded()
