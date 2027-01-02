@@ -14,12 +14,11 @@ Your turn to make the levels, and the same ones but worse
 - Nearly 80 levels drawn anew: a lift that will not take everyone, a seesaw with a child up in the air, a fox who plays cards…
 - Several puzzles reworked, and a few that changed places, for an order with fewer bumps
 - New puzzles at levels 8, 37, 45, 47, 66 and 99
-- On Android, levels 31 and 32 are played as on iPhone, and levels 7 and 77 can be won on more phones
+- On Android, levels 31 and 32 are played as on iPhone, and levels 7, 18 and 77 can be won on more phones
 - What is seen to make a noise is heard: the cuckoo, the parrot, the accordion, the trombone
 - Two hints for every level, offered after a minute and found again as they were left
 - A level skipped for a token is easier to find again: win it and the token comes back
-- Level 18 can be won on phones whose screen is made for a brighter sun
-- The piggy bank of level 92 can be broken, for who would rather
+- Level 92 can be gone about in another way
 - A speedrun, a run of HARDCORE or the end of the game can be shared, as a picture with the time and where to get the game
 - 10 new achievements: 5 for the workshop, 5 for HARDCORE
 
