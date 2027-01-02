@@ -24,7 +24,6 @@
 "hard_record" = "Wenigste kaputte Balken: %1$d · %2$@";
 "hard_restart_sure" = "Wieder beim ersten Level anfangen? Dieser Durchlauf geht verloren.";
 "hard_rules" = "Dieselben Level, nur schlimmer. Ein Fehler, und das Level beginnt von vorn. Die wenigsten kaputten Balken gewinnen.";
-"hard_share" = "Teilen";
 "hard_short" = "Alle Level, nur schlimmer";
 "hard_skip" = "Dieses Level überspringen?\nDafür gezählte kaputte Balken: %1$d.";
 "hardcore" = "HARDCORE";
@@ -349,6 +348,13 @@
 "scene98" = "Ein Roboter hält den Balken über seinen Kopf; ein schon gedrückter Knopf steckt in seinem Mund fest und lässt ihn husten";
 "scene99" = "99 Prozent und ein Rad, das sich endlos dreht";
 "settings" = "Optionen";
+"share" = "Teilen";
+"share_end" = "Ich habe die %1$d Level von Progressbar geschafft. Jetzt du!";
+"share_hard" = "Ich habe die %1$d Level von Progressbar im HARDCORE-Modus geschafft, in %2$@. Kaputte Balken: %3$d. Kannst du das besser?";
+"share_in" = "%1$d Level in %2$@";
+"share_levels" = "Die %1$d Level";
+"share_on" = "Gespielt auf %1$@";
+"share_run" = "Ich habe die %1$d Level von Progressbar in %2$@ geschafft. Schaffst du es schneller?";
 "skip" = "Level überspringen ›";
 "skip_for_a_token" = "Dieses Level für eine Marke überspringen?\nGewinne es später, dann bekommst du die Marke zurück.\nMarken übrig: %1$d";
 "skip_for_free" = "Dieses Level überspringen? Geht aufs Haus.";

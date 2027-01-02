@@ -12,5 +12,4 @@
     <string name="hard_skip">Skip this level?\nBroken bars counted for it: %1$d.</string>
     <string name="hard_restart_sure">Start again from the first level? This run will be forgotten.</string>
     <string name="hard_practice">Practice</string>
-    <string name="hard_share">Share</string>
 </resources>

@@ -66,6 +66,7 @@ enum Debug {
         case "settings": return Settings(game)
         case "end": return TheEnd(game)
         case "speedrun": return Speedrun(game)
+        case "runend": return Speedrun(game, isOver: true)
         case "hard":
             game.hard.isOn = true
             return Menu(game)

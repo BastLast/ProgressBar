@@ -239,7 +239,8 @@ object Hard {
         ?.let { (falls, time) -> Hardcore.score(falls + (LEVELS.size - levels(context).size) * Hardcore.MISSING, time) }
 
     /** The time without its seconds: they are not what counts here. */
-    fun write(time: Long): String = "%d:%02d".format(time / 3_600_000, time / 60_000 % 60)
+    /** To the minute, which is all that counts in a climb. */
+    fun write(time: Long): String = spell(time, isToTheMinute = true)
 
     // Practice
 

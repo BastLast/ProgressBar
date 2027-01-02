@@ -10,5 +10,4 @@
     <string name="hard_skip">Saltare questo livello?\nBarre rotte contate: %1$d.</string>
     <string name="hard_restart_sure">Ricominciare dal primo livello? Questa partita andrà persa.</string>
     <string name="hard_practice">Allenamento</string>
-    <string name="hard_share">Condividi</string>
 </resources>

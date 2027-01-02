@@ -24,7 +24,6 @@
 "hard_record" = "Fewest broken bars: %1$d · %2$@";
 "hard_restart_sure" = "Start again from the first level? This run will be forgotten.";
 "hard_rules" = "The same levels, worse. One fault and the level starts again. Fewest broken bars wins.";
-"hard_share" = "Share";
 "hard_short" = "Every level, worse";
 "hard_skip" = "Skip this level?\nBroken bars counted for it: %1$d.";
 "hardcore" = "HARDCORE";
@@ -349,6 +348,13 @@
 "scene98" = "A robot holds the bar over its head; a button, already pressed, is stuck in its mouth, and makes it cough";
 "scene99" = "99 percent, and a wheel that keeps turning";
 "settings" = "Settings";
+"share" = "Share";
+"share_end" = "I won the %1$d levels of Progressbar. Your turn!";
+"share_hard" = "I won the %1$d levels of Progressbar in HARDCORE mode, in %2$@. Broken bars: %3$d. Can you beat that?";
+"share_in" = "%1$d levels in %2$@";
+"share_levels" = "The %1$d levels";
+"share_on" = "Played on %1$@";
+"share_run" = "I won the %1$d levels of Progressbar in %2$@. Can you beat that?";
 "skip" = "Skip this level ›";
 "skip_for_a_token" = "Skip this level for a token?\nWin it later to get the token back.\nTokens left: %1$d";
 "skip_for_free" = "Skip this level? It is on the house.";

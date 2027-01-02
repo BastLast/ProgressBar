@@ -10,5 +10,4 @@
     <string name="hard_skip">Pular este nível?\nBarras quebradas contadas: %1$d.</string>
     <string name="hard_restart_sure">Recomeçar do primeiro nível? Esta partida será esquecida.</string>
     <string name="hard_practice">Treinar</string>
-    <string name="hard_share">Compartilhar</string>
 </resources>

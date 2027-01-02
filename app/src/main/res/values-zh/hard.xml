@@ -10,5 +10,4 @@
     <string name="hard_skip">跳过这一关？\n计入断掉的进度条：%1$d</string>
     <string name="hard_restart_sure">从第一关重新开始？这次挑战将被清除。</string>
     <string name="hard_practice">练习</string>
-    <string name="hard_share">分享</string>
 </resources>

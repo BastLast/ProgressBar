@@ -24,7 +24,6 @@
 "hard_record" = "부러진 막대 최소 기록: %1$d · %2$@";
 "hard_restart_sure" = "첫 레벨부터 다시 시작할까요? 이번 도전은 사라져요.";
 "hard_rules" = "같은 레벨, 더 지독하게. 한 번 실수하면 레벨이 다시 시작돼요. 부러진 막대가 가장 적으면 이겨요.";
-"hard_share" = "공유";
 "hard_short" = "모든 레벨, 더 지독하게";
 "hard_skip" = "이 레벨을 건너뛸까요?\n더해지는 부러진 막대: %1$d";
 "hardcore" = "HARDCORE";
@@ -349,6 +348,13 @@
 "scene98" = "로봇이 막대를 머리 위로 들고 있음. 이미 눌린 버튼이 입에 끼어 기침을 함";
 "scene99" = "99퍼센트와 계속 돌아가는 바퀴";
 "settings" = "설정";
+"share" = "공유";
+"share_end" = "Progressbar의 %1$d개 레벨을 모두 깼어요. 이제 당신 차례!";
+"share_hard" = "Progressbar HARDCORE 모드의 %1$d개 레벨을 %2$@ 만에 깼어요. 부러진 막대: %3$d. 더 잘할 수 있어요?";
+"share_in" = "%1$d개 레벨, %2$@";
+"share_levels" = "%1$d개 레벨 전부";
+"share_on" = "%1$@에서 플레이";
+"share_run" = "Progressbar의 %1$d개 레벨을 %2$@ 만에 깼어요. 더 잘할 수 있어요?";
 "skip" = "이 레벨 건너뛰기 ›";
 "skip_for_a_token" = "토큰 하나로 이 레벨을 건너뛸까요?\n나중에 깨면 토큰을 돌려받아요.\n남은 토큰: %1$d";
 "skip_for_free" = "이 레벨을 건너뛸까요? 이번엔 공짜예요.";

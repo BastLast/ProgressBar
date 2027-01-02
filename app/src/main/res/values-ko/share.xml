@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share">공유</string>
+    <string name="share_levels">%1$d개 레벨 전부</string>
+    <string name="share_in">%1$d개 레벨, %2$s</string>
+    <string name="share_on">%1$s에서 플레이</string>
+    <string name="share_run">Progressbar의 %1$d개 레벨을 %2$s 만에 깼어요. 더 잘할 수 있어요?</string>
+    <string name="share_hard">Progressbar HARDCORE 모드의 %1$d개 레벨을 %2$s 만에 깼어요. 부러진 막대: %3$d. 더 잘할 수 있어요?</string>
+    <string name="share_end">Progressbar의 %1$d개 레벨을 모두 깼어요. 이제 당신 차례!</string>
+</resources>

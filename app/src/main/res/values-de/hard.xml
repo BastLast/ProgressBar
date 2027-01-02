@@ -10,5 +10,4 @@
     <string name="hard_skip">Dieses Level überspringen?\nDafür gezählte kaputte Balken: %1$d.</string>
     <string name="hard_restart_sure">Wieder beim ersten Level anfangen? Dieser Durchlauf geht verloren.</string>
     <string name="hard_practice">Üben</string>
-    <string name="hard_share">Teilen</string>
 </resources>

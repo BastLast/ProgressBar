@@ -10,5 +10,4 @@
     <string name="hard_skip">Bu bölümü geçmek ister misin?\nSayılacak kırık çubuk: %1$d.</string>
     <string name="hard_restart_sure">İlk bölümden yeniden başlansın mı? Bu oyun unutulacak.</string>
     <string name="hard_practice">Alıştırma</string>
-    <string name="hard_share">Paylaş</string>
 </resources>

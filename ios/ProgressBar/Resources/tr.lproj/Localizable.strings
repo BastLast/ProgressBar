@@ -24,7 +24,6 @@
 "hard_record" = "En az kırık çubuk: %1$d · %2$@";
 "hard_restart_sure" = "İlk bölümden yeniden başlansın mı? Bu oyun unutulacak.";
 "hard_rules" = "Aynı bölümler, daha beteri. Tek hatada bölüm baştan başlar. En az çubuk kıran kazanır.";
-"hard_share" = "Paylaş";
 "hard_short" = "Tüm bölümler, daha beteri";
 "hard_skip" = "Bu bölümü geçmek ister misin?\nSayılacak kırık çubuk: %1$d.";
 "hardcore" = "HARDCORE";
@@ -349,6 +348,13 @@
 "scene98" = "Bir robot çubuğu başının üstünde tutuyor; zaten basılmış bir düğme ağzına sıkışmış ve onu öksürtüyor";
 "scene99" = "Yüzde 99 ve durmadan dönen bir çark";
 "settings" = "Ayarlar";
+"share" = "Paylaş";
+"share_end" = "Progressbar’ın %1$d bölümünü bitirdim. Sıra sende!";
+"share_hard" = "Progressbar’ın %1$d bölümünü HARDCORE modunda %2$@ içinde bitirdim. Kırık çubuk: %3$d. Daha iyisini yapar mısın?";
+"share_in" = "%2$@ içinde %1$d bölüm";
+"share_levels" = "%1$d bölümün hepsi";
+"share_on" = "Cihaz: %1$@";
+"share_run" = "Progressbar’ın %1$d bölümünü %2$@ içinde bitirdim. Daha iyisini yapar mısın?";
 "skip" = "Bu bölümü geç ›";
 "skip_for_a_token" = "Bu bölüm bir jetonla atlansın mı?\nSonra kazanırsan jetonun geri gelir.\nKalan jeton: %1$d";
 "skip_for_free" = "Bu bölüm atlansın mı? Bizden olsun.";

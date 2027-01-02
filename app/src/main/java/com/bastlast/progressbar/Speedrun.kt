@@ -50,8 +50,12 @@ class Speedrun : Screen(R.layout.activity_speedrun) {
             isVisible = isUnderWay
             text = getString(R.string.run_resume, Run.write(Run.elapsed(context)))
         }
+        findViewById<View>(R.id.share).isVisible = isOver
         findViewById<TextView>(R.id.start).setText(if (isUnderWay || isOver) R.string.run_restart else R.string.run_go)
     }
+
+    fun share(view: View) =
+        ShareCard.ofRun(this, intent.getLongExtra(TIME, 0), Run.levels(this).size, intent.getIntExtra(PASSED, 0), intent.getBooleanExtra(IS_RECORD, false)).send()
 
     fun start(view: View) = startActivity(Run.start(this))
 

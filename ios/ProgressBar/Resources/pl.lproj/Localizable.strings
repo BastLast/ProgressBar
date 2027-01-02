@@ -24,7 +24,6 @@
 "hard_record" = "Najmniej złamanych pasków: %1$d · %2$@";
 "hard_restart_sure" = "Zacząć od pierwszego poziomu? Ta gra przepadnie.";
 "hard_rules" = "Te same poziomy, tylko gorzej. Jeden błąd i poziom zaczyna się od nowa. Wygrywa najmniej złamanych pasków.";
-"hard_share" = "Udostępnij";
 "hard_short" = "Wszystkie poziomy, tylko gorzej";
 "hard_skip" = "Pominąć ten poziom?\nDoliczone złamane paski: %1$d.";
 "hardcore" = "HARDCORE";
@@ -349,6 +348,13 @@
 "scene98" = "Robot trzyma pasek nad głową; w ustach utknął mu już wciśnięty przycisk, przez który kaszle";
 "scene99" = "99 procent i kółko, które kręci się bez końca";
 "settings" = "Opcje";
+"share" = "Udostępnij";
+"share_end" = "Ukończone poziomy Progressbar: %1$d. Teraz ty!";
+"share_hard" = "Ukończone poziomy Progressbar w trybie HARDCORE: %1$d, czas: %2$@. Złamane paski: %3$d. Pobijesz to?";
+"share_in" = "Poziomy: %1$d, czas: %2$@";
+"share_levels" = "Wszystkie poziomy: %1$d";
+"share_on" = "Urządzenie: %1$@";
+"share_run" = "Ukończone poziomy Progressbar: %1$d, czas: %2$@. Pobijesz to?";
 "skip" = "Pomiń ten poziom ›";
 "skip_for_a_token" = "Pominąć ten poziom za żeton?\nWygraj go później, a odzyskasz żeton.\nPozostałe żetony: %1$d";
 "skip_for_free" = "Pominąć ten poziom? Na koszt firmy.";

@@ -10,5 +10,4 @@
     <string name="hard_skip">¿Saltar este nivel?\nBarras rotas que suma: %1$d.</string>
     <string name="hard_restart_sure">¿Volver al primer nivel? Esta partida se olvidará.</string>
     <string name="hard_practice">Practicar</string>
-    <string name="hard_share">Compartir</string>
 </resources>

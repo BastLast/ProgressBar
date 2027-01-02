@@ -47,7 +47,7 @@
         <Button
             style="@style/Key"
             android:onClick="share"
-            android:text="@string/hard_share" />
+            android:text="@string/share" />
 
         <Button
             style="@style/Key"

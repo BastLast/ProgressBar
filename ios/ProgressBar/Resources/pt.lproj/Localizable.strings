@@ -24,7 +24,6 @@
 "hard_record" = "Menos barras quebradas: %1$d · %2$@";
 "hard_restart_sure" = "Recomeçar do primeiro nível? Esta partida será esquecida.";
 "hard_rules" = "Os mesmos níveis, só que pior. Um erro e o nível recomeça. Vence quem quebrar menos barras.";
-"hard_share" = "Compartilhar";
 "hard_short" = "Todos os níveis, só que pior";
 "hard_skip" = "Pular este nível?\nBarras quebradas contadas: %1$d.";
 "hardcore" = "HARDCORE";
@@ -349,6 +348,13 @@
 "scene98" = "Um robô segura a barra sobre a cabeça; um botão já apertado está preso na boca dele e o faz tossir";
 "scene99" = "99 por cento, e uma roda que gira sem parar";
 "settings" = "Ajustes";
+"share" = "Compartilhar";
+"share_end" = "Terminei os %1$d níveis do Progressbar. Sua vez!";
+"share_hard" = "Terminei os %1$d níveis do Progressbar no modo HARDCORE, em %2$@. Barras quebradas: %3$d. Você faz melhor?";
+"share_in" = "%1$d níveis em %2$@";
+"share_levels" = "Os %1$d níveis";
+"share_on" = "Jogado no %1$@";
+"share_run" = "Terminei os %1$d níveis do Progressbar em %2$@. Você faz melhor?";
 "skip" = "Pular este nível ›";
 "skip_for_a_token" = "Pular este nível por uma ficha?\nVença-o mais tarde e recupere a ficha.\nFichas restantes: %1$d";
 "skip_for_free" = "Pular este nível? É por nossa conta.";

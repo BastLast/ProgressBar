@@ -10,5 +10,4 @@
     <string name="hard_skip">이 레벨을 건너뛸까요?\n더해지는 부러진 막대: %1$d</string>
     <string name="hard_restart_sure">첫 레벨부터 다시 시작할까요? 이번 도전은 사라져요.</string>
     <string name="hard_practice">연습</string>
-    <string name="hard_share">공유</string>
 </resources>

@@ -48,7 +48,8 @@ final class Hard {
     var place: Int { next.flatMap { Levels.order.firstIndex(of: $0) }.map { $0 + 1 } ?? 1 }
 
     /// Without the seconds: they are not what counts here.
-    static func write(_ time: TimeInterval) -> String { String(format: "%d:%02d", Int(time) / 3600, Int(time) / 60 % 60) }
+    /// To the minute, which is all that counts in a climb.
+    static func write(_ time: TimeInterval) -> String { Run.words(max(60, time), [.hour, .minute]) }
 
     private var levels: [Int] { base.possible }
 

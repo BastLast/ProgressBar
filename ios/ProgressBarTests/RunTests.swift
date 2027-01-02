@@ -127,4 +127,13 @@ final class RunTests: XCTestCase {
         XCTAssertEqual(Run.write(245.3), "4:05.3")
         XCTAssertEqual(Run.write(3845.399), "1:04:05.3")
     }
+
+    /// Nobody may take minutes for seconds.
+    func testTimesHaveTheirUnits() {
+        let units = Set(Run.words(3847.9).filter(\.isLetter))
+        XCTAssertTrue(Run.words(3847.9).contains("4 min"), Run.words(3847.9))
+        XCTAssertTrue(units.isSuperset(of: ["h", "s"]))
+        XCTAssertEqual(Hard.write(45 * 60), "45 min")
+        XCTAssertEqual(Hard.write(20), "1 min")
+    }
 }

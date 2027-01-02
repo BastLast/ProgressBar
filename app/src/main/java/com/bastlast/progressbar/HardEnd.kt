@@ -4,7 +4,6 @@ import android.animation.ObjectAnimator
 import android.animation.ValueAnimator
 import android.content.Context
 import android.content.Intent
-import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.os.Bundle
@@ -12,14 +11,9 @@ import android.util.AttributeSet
 import android.view.View
 import android.view.animation.LinearInterpolator
 import android.widget.TextView
-import androidx.core.content.FileProvider
-import androidx.core.content.res.ResourcesCompat
-import androidx.core.graphics.createBitmap
 import androidx.core.graphics.withTranslation
 import com.bastlast.progressbar.levels.LEVELS
 import com.bastlast.progressbar.levels.id
-import java.io.File
-import kotlin.math.min
 
 /** The top: how many falls, and the wall of the bars they broke. */
 class HardEnd : Screen(R.layout.activity_hard_end) {
@@ -51,43 +45,11 @@ class HardEnd : Screen(R.layout.activity_hard_end) {
         finish()
     }
 
-    fun share(view: View) {
-        val file = File(File(cacheDir, SHARED).apply { mkdirs() }, "hardcore.png")
-        file.outputStream().use { picture().compress(Bitmap.CompressFormat.PNG, 100, it) }
-        val picture = FileProvider.getUriForFile(this, "$packageName.shared", file)
-        val send = Intent(Intent.ACTION_SEND).setType("image/png").putExtra(Intent.EXTRA_STREAM, picture).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        // Without it the sheet of Android shows no picture
-        send.clipData = android.content.ClipData.newRawUri(null, picture)
-        startActivity(Intent.createChooser(send, null))
-    }
+    fun share(view: View) = card().send()
 
-    /** The same, without the keys, for others to see. */
-    internal fun picture(): Bitmap {
-        val picture = createBitmap(WIDE, HIGH)
-        val canvas = Canvas(picture)
-        canvas.drawColor(paint(R.attr.ground))
-        val words = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = paint(R.attr.ink); textAlign = Paint.Align.CENTER }
-        fun write(text: String, font: Int, size: Float, y: Float) {
-            words.typeface = runCatching { ResourcesCompat.getFont(this, font) }.getOrNull()
-            words.textSize = size
-            // In the longest languages too
-            words.textSize = size * min(1f, (WIDE - 80) / words.measureText(text))
-            canvas.drawText(text, WIDE / 2f, y, words)
-        }
-        write("${getString(R.string.title)} · ${getString(R.string.hardcore)}", R.font.inter_heavy, 34f, 78f)
-        write(title, R.font.inter_heavy, if (total == 0) 120f else 190f, if (total == 0) 250f else 278f)
-        write(line, R.font.inter_medium, 34f, 346f)
-        canvas.withTranslation(WIDE / 2f, 510f) {
-            scale(1.75f, 1.75f)
-            Wall.draw(this, this@HardEnd)
-        }
-        return picture
-    }
+    internal fun card() = ShareCard.ofClimb(this, Hard.elapsed(this), LEVELS.size, total)
 
     private companion object {
-        const val SHARED = "shared"
-        const val WIDE = 1200
-        const val HIGH = 675
         const val UNSCATHED_SP = 64f
         const val HOP = 1.15f
         const val HOP_MS = 400L
@@ -132,16 +94,24 @@ class Wall(context: Context, attributes: AttributeSet) : View(context, attribute
         private val DROPS = floatArrayOf(-0.6f, 1.2f, -1.4f, 0.8f, -0.4f)
         private val TURNS = floatArrayOf(-5.7f, 9.2f, -8f, 11.5f, -6.9f)
 
+        private fun inks(context: Context) = context.run { intArrayOf(paint(R.attr.fill), paint(R.attr.track_color), paint(R.attr.line_color)) }
+
         /** Around its middle, the first ones only when asked so. */
         fun draw(canvas: Canvas, context: Context, shown: Float = LEVELS.size.toFloat()) {
-            val falls = Hard.falls(context)
-            val passed = Hard.passed(context)
-            val inks = (0..3).map { heat -> Hardcore.painted(context, heat * Hardcore.HEAT_LEVELS + 1).run { intArrayOf(paint(R.attr.fill), paint(R.attr.track_color), paint(R.attr.line_color)) } }
+            val inks = (0..3).map { heat -> inks(Hardcore.painted(context, heat * Hardcore.HEAT_LEVELS + 1)) }
+            draw(canvas, Hard.falls(context), Hard.passed(context), shown) { inks[Hardcore.heat(it)] }
+        }
+
+        /** The bars of the game itself, none of them broken. */
+        fun drawWhole(canvas: Canvas, screen: Screen) =
+            draw(canvas, emptyMap(), emptySet(), LEVELS.size.toFloat()) { inks(Look.of(screen).inflater(screen, it).context) }
+
+        private fun draw(canvas: Canvas, falls: Map<Int, Int>, passed: Set<Int>, shown: Float, inksOf: (Int) -> IntArray) {
             val rows = (LEVELS.size + COLUMNS - 1) / COLUMNS
             val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { strokeWidth = 1f }
             LEVELS.forEachIndexed { index, level ->
                 if (index >= shown) return
-                val (fill, track, line) = inks[Hardcore.heat(index + 1)]
+                val (fill, track, line) = inksOf(index + 1)
                 val isPassed = level.id in passed
                 val pieces = ((falls[level.id] ?: 0) + 1).coerceAtMost(5)
                 val wide = (LONG - GAP * (pieces - 1)) / pieces

@@ -24,7 +24,6 @@
 "hard_record" = "Bar patah paling sedikit: %1$d · %2$@";
 "hard_restart_sure" = "Mulai lagi dari level pertama? Permainan ini akan dilupakan.";
 "hard_rules" = "Level yang sama, lebih parah. Sekali salah, level diulang. Paling sedikit bar patah, menang.";
-"hard_share" = "Bagikan";
 "hard_short" = "Semua level, lebih parah";
 "hard_skip" = "Lewati level ini?\nBar patah yang dihitung: %1$d.";
 "hardcore" = "HARDCORE";
@@ -349,6 +348,13 @@
 "scene98" = "Robot mengangkat bar di atas kepalanya; tombol yang sudah tertekan tersangkut di mulutnya dan membuatnya batuk";
 "scene99" = "99 persen, dan roda yang terus berputar";
 "settings" = "Setelan";
+"share" = "Bagikan";
+"share_end" = "Aku menamatkan %1$d level Progressbar. Giliranmu!";
+"share_hard" = "Aku menamatkan %1$d level Progressbar dalam mode HARDCORE, dalam %2$@. Bar patah: %3$d. Bisa lebih baik?";
+"share_in" = "%1$d level dalam %2$@";
+"share_levels" = "Ke-%1$d level";
+"share_on" = "Dimainkan di %1$@";
+"share_run" = "Aku menamatkan %1$d level Progressbar dalam %2$@. Bisa lebih baik?";
 "skip" = "Lewati level ini ›";
 "skip_for_a_token" = "Lewati level ini dengan satu token?\nMenangkan nanti, dan tokennya akan kembali.\nSisa token: %1$d";
 "skip_for_free" = "Lewati level ini? Gratis dari kami.";

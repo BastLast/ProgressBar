@@ -133,7 +133,7 @@ class HardTest : LevelPlayer() {
         finish(mapOf(3 to 2, 7 to 1), 95).run {
             assertEquals("3", reads(R.id.hard_count))
             assertTrue(getString(R.string.hard_new_record) in reads(R.id.hard_text))
-            assertEquals(1200, onScreen { picture() }.width)
+            assertEquals(1200, onScreen { card().picture() }.width)
         }
         val missing = LEVELS.count { !it.isPlayableOn(context) } * Hardcore.MISSING
         assertEquals((3L + missing) * 1_000 + 95, Hard.ranked(context))

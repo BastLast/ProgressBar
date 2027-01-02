@@ -10,5 +10,4 @@
     <string name="hard_skip">Dit level overslaan?\nGetelde gebroken balken: %1$d.</string>
     <string name="hard_restart_sure">Opnieuw beginnen bij het eerste level? Deze ronde gaat verloren.</string>
     <string name="hard_practice">Oefenen</string>
-    <string name="hard_share">Delen</string>
 </resources>

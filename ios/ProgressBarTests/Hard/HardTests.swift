@@ -207,7 +207,10 @@ final class HardTests: XCTestCase {
         XCTAssertEqual(reads("hard_count"), "3")
         XCTAssertTrue(reads("hard_text").contains(text("hard_new_record")))
         XCTAssertEqual(game.hard.best?.falls, 3)
-        XCTAssertNotNil((game.screen as! HardEnd).picture().cgImage)
+        let card = ShareCard(feat: .climb(time: 45 * 60, falls: [:], passed: [], total: 122), paint: game.screen.paint, look: .colour, levels: 100)
+        XCTAssertEqual(card.picture().size, ShareCard.size)
+        XCTAssertTrue(card.words.contains("45 min"), card.words)
+        XCTAssertTrue(card.words.hasSuffix("https://progressbar.bastlast.com"))
         // Too short to be true: never sent
         XCTAssertNil(game.hard.ranked)
         // As many falls take the time into account; more never win

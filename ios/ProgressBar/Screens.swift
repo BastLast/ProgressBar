@@ -98,6 +98,11 @@ final class Speedrun: Screen {
         if isUnderWay {
             keys.insert(key(String(format: text("run_resume"), Run.write(run.elapsed)), "go_on") { [game] in game.playRun() }, at: 0)
         }
+        if isOver {
+            keys.insert(key(text("share"), "share") { [unowned self] in
+                self.share(.run(time: run.elapsed, isRecord: run.isRecord, passed: run.passed), levels: self.game.progress.possible.count)
+            }, at: 0)
+        }
         row(keys, gap: 28, y: H / 2 + 92)
         let ranking = Link(text("run_ranking"), paint).named("ranking")
         ranking.onPress = { [unowned self] in self.game.achievements.ranking(from: self.game) { [weak self] in self?.listed($0) } }
@@ -427,6 +432,7 @@ final class TheEnd: Screen {
         y += words.bounds.height + 20
         var keys = [key(text("play_again"), "again") { [game] in game.show(LevelChoice(game)) }]
         keys.append(key("Speedrun", "speedrun") { [game] in game.show(Speedrun(game)) })
+        keys.append(key(text("share"), "share") { [unowned self] in self.share(.end, levels: Levels.order.count) })
         // Known once the game is in the App Store
         if let id = Bundle.main.object(forInfoDictionaryKey: "AppStoreID") as? String, !id.isEmpty,
            let url = URL(string: "https://apps.apple.com/app/id\(id)?action=write-review") {

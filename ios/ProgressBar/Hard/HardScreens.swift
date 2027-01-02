@@ -120,10 +120,10 @@ final class HardEnd: Screen {
         let count = title(hard.total == 0 ? text("hard_none") : String(hard.total), hard.total == 0 ? 72 : 112, W / 2, top + 54, width: W - 110).named("hard_count")
         let lines = [hard.total == 0 ? nil : text("hard_falls"), Hard.write(hard.elapsed), hard.isRecord ? text("hard_new_record") : nil].compactMap { $0 }
         words(lines.joined(separator: " · "), 20, W / 2, top + 126, width: W - 110).named("hard_text")
-        wall = Wall(falls: hard.falls, passed: hard.passed, look: game.progress.look)
+        wall = Wall(falls: hard.falls, passed: hard.passed) { [look = game.progress.look] in Hardcore.paint($0, look) }
         add(wall, W / 2, top + 216).cascade()
         var keys = [
-            key(text("hard_share"), "share") { [unowned self] in self.share() },
+            key(text("share"), "share") { [unowned self] in self.share() },
             key(text("run_restart"), "start") { [game] in _ = game.hard.start(); game.climb() },
             key(text("back"), "back") { [game] in game.menu() }
         ]
@@ -137,30 +137,8 @@ final class HardEnd: Screen {
     }
 
     private func share() {
-        let sheet = UIActivityViewController(activityItems: [picture()], applicationActivities: nil)
-        if let button = subviews.lazy.flatMap(\.subviews).first(where: { $0.accessibilityIdentifier == "share" }) { sheet.popoverPresentationController?.sourceView = button }
-        game.present(sheet, animated: true)
-    }
-
-    /// The same, without the keys, for others to see.
-    func picture() -> UIImage {
-        let size = CGSize(width: 1200, height: 675), format = UIGraphicsImageRendererFormat(), hard = game.hard
-        format.scale = 1
-        let card = UIView(frame: CGRect(origin: .zero, size: size))
-        card.backgroundColor = paint.ground
-        func write(_ string: String, _ font: UIFont, _ y: CGFloat) {
-            let words = Text(string, font, paint.ink).fit(size.width - 80)
-            card.addSubview(words)
-            words.at(size.width / 2, y)
-        }
-        write("Progressbar · \(Hardcore.name)", Fonts.heavy(34), 66)
-        write(hard.total == 0 ? text("hard_none") : String(hard.total), Fonts.heavy(hard.total == 0 ? 120 : 190), 210)
-        write([hard.total == 0 ? nil : text("hard_falls"), Hard.write(hard.elapsed)].compactMap { $0 }.joined(separator: " · "), Fonts.medium(34), 334)
-        let wall = Wall(falls: hard.falls, passed: hard.passed, look: game.progress.look)
-        card.addSubview(wall)
-        wall.transform = .init(scaleX: 1.75, y: 1.75)
-        wall.at(size.width / 2, 510)
-        return UIGraphicsImageRenderer(size: size, format: format).image { card.layer.render(in: $0.cgContext) }
+        let hard = game.hard
+        share(.climb(time: hard.elapsed, falls: hard.falls, passed: hard.passed, total: hard.total), levels: Levels.order.count)
     }
 }
 
@@ -168,13 +146,13 @@ final class HardEnd: Screen {
 final class Wall: UIView {
     private static let columns = 10, cell = CGSize(width: 60, height: 12)
 
-    init(falls: [Int: Int], passed: Set<Int>, look: Look) {
+    init(falls: [Int: Int], passed: Set<Int>, paint colour: (Int) -> Paint) {
         super.init(frame: .zero)
         isUserInteractionEnabled = false
         let rows = (Levels.order.count + Wall.columns - 1) / Wall.columns
         sized(CGFloat(Wall.columns) * Wall.cell.width, CGFloat(rows) * Wall.cell.height)
         for (index, id) in Levels.order.enumerated() {
-            let paint = Hardcore.paint(index + 1, look), bar = group((CGFloat(index % Wall.columns) + 0.5) * Wall.cell.width, (CGFloat(index / Wall.columns) + 0.5) * Wall.cell.height)
+            let paint = colour(index + 1), bar = group((CGFloat(index % Wall.columns) + 0.5) * Wall.cell.width, (CGFloat(index / Wall.columns) + 0.5) * Wall.cell.height)
             let pieces = min(5, falls[id, default: 0] + 1), gap: CGFloat = 4, wide = (52 - gap * CGFloat(pieces - 1)) / CGFloat(pieces)
             for piece in 0..<pieces {
                 let part = bar.group(-26 + wide / 2 + CGFloat(piece) * (wide + gap), pieces == 1 ? 0 : [-0.6, 1.2, -1.4, 0.8, -0.4][piece])

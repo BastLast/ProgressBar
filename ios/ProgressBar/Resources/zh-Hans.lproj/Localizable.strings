@@ -24,7 +24,6 @@
 "hard_record" = "最少断条：%1$d · %2$@";
 "hard_restart_sure" = "从第一关重新开始？这次挑战将被清除。";
 "hard_rules" = "同样的关卡，更狠。一次失误，本关重来。断掉的进度条最少者胜。";
-"hard_share" = "分享";
 "hard_short" = "所有关卡，更狠";
 "hard_skip" = "跳过这一关？\n计入断掉的进度条：%1$d";
 "hardcore" = "HARDCORE";
@@ -349,6 +348,13 @@
 "scene98" = "机器人把进度条举过头顶；一个已经按下的按钮卡在它嘴里，害得它直咳嗽";
 "scene99" = "百分之九十九，和一个转个不停的圆圈";
 "settings" = "设置";
+"share" = "分享";
+"share_end" = "我通关了 Progressbar 的全部 %1$d 关。轮到你了！";
+"share_hard" = "我在 HARDCORE 模式下用 %2$@ 通关了 Progressbar 的全部 %1$d 关。断掉的进度条：%3$d。你能做得更好吗？";
+"share_in" = "%1$d 关，用时 %2$@";
+"share_levels" = "全部 %1$d 关";
+"share_on" = "在 %1$@ 上游玩";
+"share_run" = "我用 %2$@ 通关了 Progressbar 的全部 %1$d 关。你能更快吗？";
 "skip" = "跳过本关 ›";
 "skip_for_a_token" = "用一枚代币跳过本关？\n以后通过这一关，就能拿回代币。\n剩余代币：%1$d";
 "skip_for_free" = "跳过本关？这次免费。";

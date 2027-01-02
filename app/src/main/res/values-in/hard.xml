@@ -10,5 +10,4 @@
     <string name="hard_skip">Lewati level ini?\nBar patah yang dihitung: %1$d.</string>
     <string name="hard_restart_sure">Mulai lagi dari level pertama? Permainan ini akan dilupakan.</string>
     <string name="hard_practice">Latihan</string>
-    <string name="hard_share">Bagikan</string>
 </resources>

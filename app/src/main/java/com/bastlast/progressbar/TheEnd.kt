@@ -34,6 +34,8 @@ class TheEnd : Screen(R.layout.activity_the_end) {
         finish()
     }
 
+    fun share(view: View) = ShareCard.ofTheEnd(this, LEVELS.size).send()
+
     fun playAgain(view: View) {
         startActivity(Intent(this, LevelChoice::class.java))
         finish()

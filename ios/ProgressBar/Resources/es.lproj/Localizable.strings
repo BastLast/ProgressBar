@@ -24,7 +24,6 @@
 "hard_record" = "Récord de barras rotas: %1$d · %2$@";
 "hard_restart_sure" = "¿Volver al primer nivel? Esta partida se olvidará.";
 "hard_rules" = "Los mismos niveles, pero peor. Un fallo y el nivel vuelve a empezar. Gana quien rompa menos barras.";
-"hard_share" = "Compartir";
 "hard_short" = "Todos los niveles, pero peor";
 "hard_skip" = "¿Saltar este nivel?\nBarras rotas que suma: %1$d.";
 "hardcore" = "HARDCORE";
@@ -349,6 +348,13 @@
 "scene98" = "Un robot sostiene la barra sobre su cabeza; un botón ya pulsado está atascado en su boca y le hace toser";
 "scene99" = "99 por ciento, y una rueda que gira sin parar";
 "settings" = "Ajustes";
+"share" = "Compartir";
+"share_end" = "He terminado los %1$d niveles de Progressbar. ¡Te toca!";
+"share_hard" = "He terminado los %1$d niveles de Progressbar en modo HARDCORE, en %2$@. Barras rotas: %3$d. ¿Lo mejoras?";
+"share_in" = "%1$d niveles en %2$@";
+"share_levels" = "Los %1$d niveles";
+"share_on" = "Jugado en %1$@";
+"share_run" = "He terminado los %1$d niveles de Progressbar en %2$@. ¿Lo mejoras?";
 "skip" = "Saltar este nivel ›";
 "skip_for_a_token" = "¿Saltar este nivel por una ficha?\nGánalo más tarde y recuperarás la ficha.\nFichas restantes: %1$d";
 "skip_for_free" = "¿Saltar este nivel? Invita la casa.";

@@ -10,5 +10,4 @@
     <string name="hard_skip">Пропустить этот уровень?\nЗа него засчитают сломанных полосок: %1$d.</string>
     <string name="hard_restart_sure">Начать с первого уровня? Эта игра будет забыта.</string>
     <string name="hard_practice">Тренировка</string>
-    <string name="hard_share">Поделиться</string>
 </resources>

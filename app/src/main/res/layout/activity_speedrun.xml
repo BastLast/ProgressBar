@@ -38,6 +38,12 @@
 
         <Button
             style="@style/Key"
+            android:id="@+id/share"
+            android:onClick="share"
+            android:text="@string/share" />
+
+        <Button
+            style="@style/Key"
             android:id="@+id/go_on"
             android:onClick="goOn"
             tools:text="@string/run_resume" />

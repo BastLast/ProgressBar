@@ -24,7 +24,6 @@
 "hard_record" = "Minste gebroken balken: %1$d · %2$@";
 "hard_restart_sure" = "Opnieuw beginnen bij het eerste level? Deze ronde gaat verloren.";
 "hard_rules" = "Dezelfde levels, maar erger. Eén fout en het level begint opnieuw. Wie de minste balken breekt, wint.";
-"hard_share" = "Delen";
 "hard_short" = "Alle levels, maar erger";
 "hard_skip" = "Dit level overslaan?\nGetelde gebroken balken: %1$d.";
 "hardcore" = "HARDCORE";
@@ -349,6 +348,13 @@
 "scene98" = "Een robot houdt de balk boven zijn hoofd; een al ingedrukte knop zit vast in zijn mond en doet hem hoesten";
 "scene99" = "99 procent, en een wieltje dat blijft draaien";
 "settings" = "Opties";
+"share" = "Delen";
+"share_end" = "Ik heb de %1$d levels van Progressbar uitgespeeld. Jouw beurt!";
+"share_hard" = "Ik heb de %1$d levels van Progressbar uitgespeeld in HARDCORE-modus, in %2$@. Gebroken balken: %3$d. Kun jij het beter?";
+"share_in" = "%1$d levels in %2$@";
+"share_levels" = "De %1$d levels";
+"share_on" = "Gespeeld op %1$@";
+"share_run" = "Ik heb de %1$d levels van Progressbar uitgespeeld in %2$@. Kun jij het beter?";
 "skip" = "Dit level overslaan ›";
 "skip_for_a_token" = "Dit level overslaan voor een munt?\nWin het later en je krijgt de munt terug.\nMunten over: %1$d";
 "skip_for_free" = "Dit level overslaan? Van het huis.";

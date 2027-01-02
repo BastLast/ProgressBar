@@ -10,5 +10,4 @@
     <string name="hard_skip">Pominąć ten poziom?\nDoliczone złamane paski: %1$d.</string>
     <string name="hard_restart_sure">Zacząć od pierwszego poziomu? Ta gra przepadnie.</string>
     <string name="hard_practice">Trening</string>
-    <string name="hard_share">Udostępnij</string>
 </resources>

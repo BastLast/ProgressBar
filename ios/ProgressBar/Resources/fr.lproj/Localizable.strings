@@ -24,7 +24,6 @@
 "hard_record" = "Record de barres cassées : %1$d · %2$@";
 "hard_restart_sure" = "Recommencer au premier niveau ? Cette partie sera oubliée.";
 "hard_rules" = "Les mêmes niveaux, en pire. Une faute et le niveau recommence. Le moins de barres cassées gagne.";
-"hard_share" = "Partager";
 "hard_short" = "Tous les niveaux, en pire";
 "hard_skip" = "Passer ce niveau ?\nBarres cassées comptées : %1$d.";
 "hardcore" = "HARDCORE";
@@ -349,6 +348,13 @@
 "scene98" = "Un robot tient la barre au-dessus de sa tête ; un bouton déjà enfoncé est coincé dans sa bouche, et le fait tousser";
 "scene99" = "99 pour cent, et une roue qui tourne sans fin";
 "settings" = "Réglages";
+"share" = "Partager";
+"share_end" = "J’ai fini les %1$d niveaux de Progressbar. À toi !";
+"share_hard" = "J’ai fini les %1$d niveaux de Progressbar en mode HARDCORE, en %2$@. Barres cassées : %3$d. Tu fais mieux ?";
+"share_in" = "%1$d niveaux en %2$@";
+"share_levels" = "Les %1$d niveaux";
+"share_on" = "Joué sur %1$@";
+"share_run" = "J’ai fini les %1$d niveaux de Progressbar en %2$@. Tu fais mieux ?";
 "skip" = "Passer ce niveau ›";
 "skip_for_a_token" = "Passer ce niveau contre un jeton ?\nGagnez-le plus tard pour récupérer le jeton.\nJetons restants : %1$d";
 "skip_for_free" = "Passer ce niveau ? C'est cadeau.";

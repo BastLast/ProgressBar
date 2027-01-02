@@ -36,7 +36,7 @@ object Run {
 
     private fun kept(context: Context) = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
-    private fun levels(context: Context) = LEVELS.filter { it.isPlayableOn(context) }
+    internal fun levels(context: Context) = LEVELS.filter { it.isPlayableOn(context) }
 
     fun isUnlocked(context: Context) = Progress.current(context) == null
 
