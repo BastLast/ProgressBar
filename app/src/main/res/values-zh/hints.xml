@@ -395,8 +395,8 @@
         <item>它卡在下面了。帮它上来吧。</item>
     </string-array>
     <string-array name="hints_99">
-        <item>卡住了。这种事你在别处也遇到过。</item>
-        <item>应用卡死的时候，你会怎么做？</item>
+        <item>少了百分之一。它溜到哪儿去了？</item>
+        <item>它回到了一切开始的地方。去把它找回来吧。</item>
     </string-array>
     <string-array name="hints_100">
         <item>你早就全会了。</item>

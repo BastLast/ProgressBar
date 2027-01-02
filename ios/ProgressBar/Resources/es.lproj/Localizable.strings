@@ -224,8 +224,8 @@
 "hint_97_2" = "Tiene que apetecerle. ¿Detrás de qué corre un gato?";
 "hint_98_1" = "Ya está pulsado.";
 "hint_98_2" = "Se ha quedado atascado abajo. Ayúdalo a subir.";
-"hint_99_1" = "Atascada. Ya te ha pasado en otros sitios.";
-"hint_99_2" = "¿Qué haces cuando se cuelga una app?";
+"hint_99_1" = "Falta un uno por ciento. ¿Dónde se ha metido?";
+"hint_99_2" = "Ha vuelto adonde empezó todo. Ve a buscarlo.";
 "hint_9_1" = "No para quieto. Tú tampoco deberías.";
 "hint_9_2" = "Solo huye cuando lo tocas. Ve tras él, y rápido.";
 "hint_sure" = "¿Ver una pista?";
@@ -350,7 +350,7 @@
 "scene96" = "Una barra llena en tres quintos, un vaso grande vacío y uno pequeño lleno; entre ellos, un camarero con bigote te vigila";
 "scene97" = "Un gato dormido sobre la barra";
 "scene98" = "Un robot sostiene la barra sobre su cabeza; un botón ya pulsado está atascado en su boca y le hace toser";
-"scene99" = "99 por ciento, y una rueda que gira sin parar";
+"scene99" = "La barra se detiene en el 99 por ciento, con un hueco en la punta; debajo, una puertecita lleva el número 1, y hay alguien detrás";
 "settings" = "Ajustes";
 "share" = "Compartir";
 "share_end" = "He terminado los %1$d niveles de Progressbar. ¡Te toca!";

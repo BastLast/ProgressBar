@@ -84,7 +84,6 @@ Même ordre et mêmes identifiants que `Levels.kt`, sauf deux niveaux remplacés
 | 64 | 35 Morse | sans vibreur (iPad), le bouton clignote ; ailleurs aussi, comme sur Android, une fois l'indice demandé |
 | 77 | 61 Allô ? | proximité, **ou** le téléphone tenu redressé et tourné, comme à l'oreille |
 | 84 | 83 Sur l'icône | une action rapide de l'icône, posée à l'ouverture du niveau et retirée à la victoire ; sauté sur un Mac |
-| 99 | 99 99 % | revenir au menu **ou** quitter le jeu ; un appel ou un coup d'œil aux notifications ne compte pas |
 | 100 | 100 Cent | sans capteur de mouvement, le volume et le redressement deviennent des boutons |
 
 Les numéros 101 et 102 n'existent que sur iPhone : ne pas les donner à un niveau d'Android.

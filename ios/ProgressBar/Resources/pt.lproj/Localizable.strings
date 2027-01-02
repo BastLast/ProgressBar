@@ -224,8 +224,8 @@
 "hint_97_2" = "Ele precisa ter vontade. Atrás do que um gato corre?";
 "hint_98_1" = "Ele já está apertado.";
 "hint_98_2" = "Ele está preso lá embaixo. Ajude-o a subir.";
-"hint_99_1" = "Travada. Você já viu isso em outros lugares.";
-"hint_99_2" = "O que você faz quando um app trava?";
+"hint_99_1" = "Falta um por cento. Para onde ele fugiu?";
+"hint_99_2" = "Ele voltou para onde tudo começou. Vá buscá-lo.";
 "hint_9_1" = "Ele não para quieto. Nem você deveria.";
 "hint_9_2" = "Ele só foge quando você o toca. Vá atrás dele, e rápido.";
 "hint_sure" = "Ver uma dica?";
@@ -350,7 +350,7 @@
 "scene96" = "Uma barra cheia até três quintos, um copo grande vazio e um pequeno cheio; entre eles, um barman de bigode fica de olho em você";
 "scene97" = "Um gato dormindo sobre a barra";
 "scene98" = "Um robô segura a barra sobre a cabeça; um botão já apertado está preso na boca dele e o faz tossir";
-"scene99" = "99 por cento, e uma roda que gira sem parar";
+"scene99" = "A barra para em 99 por cento, com um lugar vazio na ponta; embaixo, uma portinha tem o número 1, e há alguém atrás dela";
 "settings" = "Ajustes";
 "share" = "Compartilhar";
 "share_end" = "Terminei os %1$d níveis do Progressbar. Sua vez!";

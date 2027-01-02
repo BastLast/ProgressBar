@@ -85,15 +85,15 @@ extension SolveTests {
                 }
                 self.wait(0.5)
             },
-            // Left twice
+            // Behind its door, as soon as it has its back turned
             99: {
-                for _ in 0..<2 {
-                    self.wait(5)
-                    self.game.menu()
-                    self.game.climb()
-                    self.sensors.stopMotion()
-                }
-                self.wait(3)
+                let level = self.level as! NinetyNine
+                self.waitFor { level.phase == .gone }
+                self.tapHard(level.doorAt)
+                self.waitFor { level.isRoomOpen }
+                self.waitFor { !level.isLooking }
+                self.tapHard(level.lostAt)
+                self.wait(4)
             }
         ]
     }

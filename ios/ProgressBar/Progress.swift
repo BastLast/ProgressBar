@@ -134,16 +134,12 @@ final class Progress {
         set { store.set(newValue, forKey: "asleep") }
     }
 
-    /// Whether the player left the level that jams at 99 %: it only goes on once started again.
-    var isJammed: Bool {
-        get { store.bool(forKey: "jammed") }
-        set { store.set(newValue, forKey: "jammed") }
-    }
+    /// Where the last percent of NinetyNine is: in its bar, behind the door of the first level, or on its way back.
+    enum LostPercent: Int { case home, fled, caught }
 
-    /// How many times the same level has jammed in the HARDCORE mode, where it does so twice.
-    var jams: Int {
-        get { store.integer(forKey: "jams") }
-        set { store.set(newValue, forKey: "jams") }
+    var lostPercent: LostPercent {
+        get { LostPercent(rawValue: store.integer(forKey: "lostPercent")) ?? .home }
+        set { newValue == .home ? store.removeObject(forKey: "lostPercent") : store.set(newValue.rawValue, forKey: "lostPercent") }
     }
 
     private func save(_ id: Int, _ payment: Payment) {

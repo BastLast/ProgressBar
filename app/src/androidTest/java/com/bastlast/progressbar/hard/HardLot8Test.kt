@@ -1,18 +1,23 @@
 package com.bastlast.progressbar.hard
 
 import android.app.Activity
-import android.content.Context
 import android.os.SystemClock
 import android.view.MotionEvent
-import androidx.core.content.edit
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.Hard
 import com.bastlast.progressbar.levels.GrandFinale
 import com.bastlast.progressbar.levels.GreasyPattern
 import com.bastlast.progressbar.levels.HardFinale
 import com.bastlast.progressbar.levels.HardFinale.Memory
+import com.bastlast.progressbar.levels.LostPercent
+import com.bastlast.progressbar.levels.NinetyNine
+import com.bastlast.progressbar.levels.OneButton
 import com.bastlast.progressbar.levels.Toothpaste
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.Test
 import org.junit.runner.RunWith
 
 /** The end of the game - 93 96 97 98 99 100, by their places. See [HardPlayer], and [Hard0Test] for examples. */
@@ -23,9 +28,8 @@ class HardLot8Test : HardPlayer() {
     private val big = -262f to 120f
     private val small = 262f to 150f
 
-    /** What an earlier test may have left behind; and a phone left asleep by it. */
-    @Before fun forgetNinetyNine() {
-        context.getSharedPreferences("${Hard.FILE}_level99", Context.MODE_PRIVATE).edit(commit = true) { clear() }
+    /** A phone left asleep by an earlier test. */
+    @Before fun wakeUp() {
         shell("input keyevent KEYCODE_WAKEUP")
         shell("wm dismiss-keyguard")
     }
@@ -76,16 +80,15 @@ class HardLot8Test : HardPlayer() {
             }
             rest(3_500)
         },
-        // Left twice
+        // Behind its door, as soon as it has its back turned
         99 to {
-            repeat(2) {
-                if (!isOver) live(4_500)
-                sleep(1_500)
-                waitUntil { onScreen { hasWindowFocus() } }
-            }
-            // Won, the next level opens by itself: not over the next try
-            waitUntil(8) { falls > 0 || shown().let { it != null && it !== this } }
-            rest(500)
+            val level = this as NinetyNine
+            waitFor { level.phase == NinetyNine.Phase.GONE }
+            tapHard(onScreen { level.doorAt }.let { on(it.first, it.second) })
+            waitFor { level.isRoomOpen }
+            waitFor { !level.isLooking }
+            tapHard(NinetyNine.LOST_AT.let { on(it.first, it.second) })
+            waitUntil(10) { isOver }
         }
     )
 
@@ -156,11 +159,41 @@ class HardLot8Test : HardPlayer() {
         },
         87 to { drag(100f to 0f, 100f to bottom * 0.97f) },
         100 to { repeat(12) { if (!isOver) press(on(0f, 118f)) } },
+        // The door, then at once whoever is behind it
         99 to {
-            live(3_000)
-            sleep(1_500)
+            waitFor { (this as NinetyNine).phase == NinetyNine.Phase.GONE }
+            press(onScreen { (this as NinetyNine).doorAt }.let { on(it.first, it.second) })
+            waitFor { (this as NinetyNine).isRoomOpen }
+            repeat(3) { if (!isOver) press(NinetyNine.LOST_AT.let { on(it.first, it.second) }) }
         }
     )
+
+    private fun behindTheDoor(): NinetyNine = (openHard(99) as NinetyNine).also { level ->
+        level.waitFor { level.phase == NinetyNine.Phase.GONE }
+        level.touch(level.doorAt)
+        level.waitFor { level.isRoomOpen }
+    }
+
+    private fun NinetyNine.touch(place: Pair<Float, Float>) = press(on(place.first, place.second))
+
+    @Test fun theLostPercentCaughtTooSoonIsAFall() {
+        val level = behindTheDoor()
+        rest(300)
+        assertTrue("it is on its guard first", onScreen { level.isLooking })
+        level.touch(NinetyNine.LOST_AT)
+        assertTrue(level.isFallen)
+        assertEquals(1, falls)
+        // The next try starts at the door
+        assertTrue(waitUntil { shown().let { it is NinetyNine && it !== level } })
+        assertEquals(NinetyNine.Phase.GONE, onScreen { (shown() as NinetyNine).phase })
+    }
+
+    /** Nothing is written down there, and a new climb starts from nothing. */
+    @Test fun nobodyIsLeftBehindByAClimb() {
+        behindTheDoor()
+        assertEquals(LostPercent.HOME, LostPercent.of(context))
+        assertNull((open(Hard.start(context)) as OneButton).let { onScreen { it.guest } })
+    }
 
     override val oldStillWins = mapOf(93 to "that way knows the pattern without looking: what is harder is to learn it in four seconds")
 }

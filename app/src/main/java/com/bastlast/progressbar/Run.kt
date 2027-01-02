@@ -6,6 +6,7 @@ import android.os.SystemClock
 import androidx.core.content.edit
 import com.bastlast.progressbar.levels.LEVELS
 import com.bastlast.progressbar.levels.Level
+import com.bastlast.progressbar.levels.LostPercent
 import com.bastlast.progressbar.levels.id
 import com.bastlast.progressbar.levels.isPlayableOn
 import java.util.Locale
@@ -54,6 +55,8 @@ object Run {
             putLong(ELAPSED, 0)
             putInt(PASSED, 0)
         }
+        // All is as new: nobody is still hiding on the bar of the first level
+        LostPercent.write(context, LostPercent.HOME)
         return goOn(context)
     }
 

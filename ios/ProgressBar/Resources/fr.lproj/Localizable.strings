@@ -224,8 +224,8 @@
 "hint_97_2" = "Il faut lui en donner envie. Après quoi court un chat ?";
 "hint_98_1" = "Il est déjà appuyé.";
 "hint_98_2" = "Il est coincé en bas. Aidez-le à remonter.";
-"hint_99_1" = "Bloquée. Cela vous est déjà arrivé ailleurs.";
-"hint_99_2" = "Que faites-vous quand une appli se bloque ?";
+"hint_99_1" = "Il manque un pour cent. Où a-t-il filé ?";
+"hint_99_2" = "Il est retourné là où tout a commencé. Allez le chercher.";
 "hint_9_1" = "Il ne tient pas en place. Vous non plus.";
 "hint_9_2" = "Il ne se sauve que si on le touche. Suivez-le, et vite.";
 "hint_sure" = "Voir un indice ?";
@@ -350,7 +350,7 @@
 "scene96" = "Une barre pleine aux trois cinquièmes, un grand verre vide et un petit verre plein ; entre eux, un barman moustachu vous surveille";
 "scene97" = "Un chat qui dort sur la barre";
 "scene98" = "Un robot tient la barre au-dessus de sa tête ; un bouton déjà enfoncé est coincé dans sa bouche, et le fait tousser";
-"scene99" = "99 pour cent, et une roue qui tourne sans fin";
+"scene99" = "La barre s'arrête à 99 pour cent, une place vide à son bout ; en dessous, une petite porte marquée du numéro 1, et quelqu'un derrière";
 "settings" = "Réglages";
 "share" = "Partager";
 "share_end" = "J’ai fini les %1$d niveaux de Progressbar. À toi !";

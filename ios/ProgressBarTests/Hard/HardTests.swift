@@ -185,39 +185,15 @@ final class HardTests: XCTestCase {
     }
 
     func testTheFuseOfALevelThatMayBeLeft() {
-        climb(to: 99)
+        climb(to: 31)
         XCTAssertEqual(level.whenLeft, .burns)
         pass(4)
         level.leftAlone()
         XCTAssertEqual(game.hard.total, 0)
-        XCTAssertEqual(game.hard.left, 99)
-        let burnt = game.hard.takeBurnt(99, whileAway: true, now: Date(timeIntervalSinceNow: 10))
+        XCTAssertEqual(game.hard.left, 31)
+        let burnt = game.hard.takeBurnt(31, whileAway: true, now: Date(timeIntervalSinceNow: 10))
         XCTAssertEqual(burnt, 2.5 + 10, accuracy: 0.3)
         XCTAssertNil(game.hard.left, "only once")
-    }
-
-    /// Killed each time it jams, as the level suggests, the game remembers how many times it did; a fall forgets it.
-    func testTheJammedBarOutlivesTheGame() {
-        func kill() { level.leftAlone(); start(); game.climb() }
-        climb(to: 99)
-        pass(4)
-        XCTAssertEqual(reads("reading"), "99 %")
-        XCTAssertEqual(own.integer(forKey: "jams"), 1, "on the disk: a killed game keeps nothing else")
-        kill()
-        pass(0.1)
-        XCTAssertTrue((50...60).contains(level.filled), "it starts again from the middle: \(level.filled)")
-        pass(4)
-        XCTAssertEqual(reads("reading"), "99 %", "and jams once more")
-        level.fall()
-        pass(Hardcore.rest + 0.1)
-        XCTAssertLessThan(level.filled, 30)
-        pass(4)
-        kill()
-        pass(4)
-        kill()
-        pass(2)
-        XCTAssertEqual(game.hard.next, 100)
-        XCTAssertEqual(game.hard.total, 1)
     }
 
     func testTheEndKeepsTheBestClimb() {
@@ -376,7 +352,7 @@ final class HardTests: XCTestCase {
     func testNothingCrossesFromOneModeToTheOther() {
         for id in Levels.order { game.hard.progress.win(id) }
         own.set(3, forKey: "climb.next")
-        own.set(true, forKey: "jammed")
+        own.set(1, forKey: "lostPercent")
         let hard = saved("climb.own")
         for id in Levels.order {
             game.play(id)
@@ -393,7 +369,7 @@ final class HardTests: XCTestCase {
         game.menu()
         XCTAssertEqual(saved("climb.own"), hard)
         store.removeObject(forKey: "asleep")
-        store.set(true, forKey: "jammed")
+        store.set(1, forKey: "lostPercent")
         let base = saved("climb.base")
         for id in Levels.order {
             climb(to: id)

@@ -395,8 +395,8 @@
         <item>Utknął na dole. Pomóż mu wrócić na górę.</item>
     </string-array>
     <string-array name="hints_99">
-        <item>Utknął. Znasz to skądinąd.</item>
-        <item>Co robisz, gdy aplikacja się zawiesi?</item>
+        <item>Brakuje jednego procenta. Dokąd uciekł?</item>
+        <item>Wrócił tam, gdzie wszystko się zaczęło. Idź po niego.</item>
     </string-array>
     <string-array name="hints_100">
         <item>Wszystko już umiesz.</item>

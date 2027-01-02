@@ -64,6 +64,9 @@ final class Achievements {
         add(String(id), to: "opened")
     }
 
+    /// Left because the game asked for it: nothing to come back to.
+    func leave(_ id: Int) { keep(all("opened").subtracting([String(id)]), "opened") }
+
     func readHint() {
         earn(.nudge)
         keep([], "withoutHint")
