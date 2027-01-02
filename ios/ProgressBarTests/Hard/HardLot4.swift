@@ -108,16 +108,20 @@ extension SolveTests {
 
     private func slide(_ from: String, _ to: String) { dragHard([middle(from), middle(to)], in: 0.7) }
 
-    /// A finger jumps as it takes the snail: that is not hurrying it. Later, it is.
+    /// A finger jumps as it takes the snail: that is not hurrying it. Nothing else is forgiven, not even at first.
     func testTheSnailIsTaken() {
-        openHard(57)
-        wait(0.3)
-        let level = level as! SlowSnail, p = middle("snail"), jump = level.barWidth * 0.06
-        level.down(p)
-        drag([p, at(p.x + jump, p.y)], in: 0.06, up: false)
-        wait(0.6)
-        XCTAssertEqual(falls, 0, "only taken")
-        XCTAssertGreaterThan(level.filled, 1, "and it has come along")
+        for isHurried in [false, true] {
+            openHard(57)
+            wait(1.6)
+            let snail = find("snail") as! Grip, p = middle("snail"), jump = level.barWidth * 0.05
+            snail.start(p, clock)
+            snail.move(at(p.x + jump, p.y), clock)
+            wait(0.1)
+            for step in 1...6 where isHurried { snail.move(at(p.x + jump * CGFloat(step + 1), p.y), clock); wait(1 / 60) }
+            wait(0.3)
+            XCTAssertEqual(falls, isHurried ? 1 : 0)
+            if !isHurried { XCTAssertEqual(level.filled, 0, accuracy: 0.1, "a jump is no way to go") }
+        }
     }
 
     /// The phone is put down, or hits something: that is over at once.
