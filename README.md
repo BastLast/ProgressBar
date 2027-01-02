@@ -29,8 +29,10 @@ Press, of course. But also shake, tilt, turn over, plug in, knock… or do nothi
 
 - **100 levels**, each with an idea of its own, and hints when you are stuck
 - A **speedrun** of them all once the game is finished, with a world ranking
+- A **HARDCORE** mode: the same 100 levels, each with one cruel rule, for the fewest broken bars
+- A **workshop** to make levels of your own, play them in a row and share them with a code
 - 14 languages, three looks, sounds made for the game
-- No account, no ad network, no permission to grant. Nothing is sent unless you turn on Google Play Games or Game Center
+- No account, no ad network, no permission to grant. Nothing is sent unless you turn on Google Play Games or Game Center, share a level or type a code ([what is sent](PRIVACY.md#english))
 - A level whose sensor is missing on your phone is skipped
 
 Started in 2019 to learn Kotlin, finished seven years later.

@@ -6,9 +6,11 @@ Je moet drukken, natuurlijk. Maar ook schudden, kantelen, omdraaien, uitzetten, 
 • Puzzels met het kompas, de gyroscoop, het licht of de batterij
 • Hints als je vastzit, en munten om een level over te slaan
 • Al je favoriete levels opnieuw spelen
+• Een HARDCORE-modus zodra het spel uit is: dezelfde 100 levels, elk met één wrede regel
+• Na een speedrun een werkplaats om je eigen levels te maken en achter elkaar te spelen
 • Drie grafische stijlen om uit te kiezen
 • Geen reclame. Het menu heeft alleen een link naar Crownicles, het andere spel van de maker
-• Geen account, geen verbinding en geen toestemmingen
+• Geen account, geen toestemmingen, en offline te spelen
 
 Mist je telefoon een sensor, dan wordt het bijbehorende level overgeslagen.
 

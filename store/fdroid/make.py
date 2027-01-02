@@ -6,7 +6,7 @@
 
 To be run again whenever one of these or the version changes; the CI checks that it was.
 """
-import pathlib, re, shutil, sys
+import itertools, pathlib, re, shutil, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 STORE = ROOT / 'store'
@@ -33,9 +33,15 @@ def copy(source, target):
     shutil.copyfile(source, target)
 
 
-def without_google(line):
-    """Only the first sentence of a line that goes on about Google."""
-    return re.split(r'\. |。', line)[0] if 'google' in line.lower() else line
+# What the game of F-Droid has nothing of, in the words of every language: Google, and the codes that swap levels,
+# which wait for a page of their own (app/src/fdroid/SHARING.md)
+LACKS = re.compile('google|play store|play games|code|código|codice|kod|код|コード|코드|代码', re.I)
+
+
+def without_lacks(line):
+    """A line up to the sentence that goes on about one of these."""
+    kept = list(itertools.takewhile(lambda sentence: not LACKS.search(sentence), re.split(r'(?<=\. )|(?<=。)', line)))
+    return line if not LACKS.search(line) else ''.join(kept).rstrip(' .。')
 
 
 def listing(code):
@@ -43,12 +49,12 @@ def listing(code):
         language = file.parent.name
         title, short, full = (part.strip() for part in file.read_text(encoding='utf8').split('\n---\n'))
         news = (file.parent / 'nouveautes.txt').read_text(encoding='utf8').strip()
-        full = '\n'.join(map(without_google, full.splitlines()))
+        full, news = ('\n'.join(map(without_lacks, text.splitlines())) for text in (full, news))
         for text, most in ((title, 50), (short, 80), (full, 4000), (news, 500)):
             if not 0 < len(text) <= most:
                 sys.exit(f'{language}: {len(text)} characters, {most} at most')
-            if re.search('google|play store|play games', text, re.I):
-                sys.exit(f'{language}: this says something of Google, which the game of F-Droid has nothing of:\n{text}')
+            if LACKS.search(text):
+                sys.exit(f'{language}: this says something of Google or of codes, which the game of F-Droid has nothing of:\n{text}')
         for name, text in (('title', title), ('short_description', short), ('full_description', full), (f'changelogs/{code}', news)):
             write(LISTING / language / f'{name}.txt', text + '\n')
         images = LISTING / language / 'images'

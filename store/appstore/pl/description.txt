@@ -6,7 +6,9 @@ Trzeba będzie naciskać, jasne. Ale też potrząsać, przechylać, odwracać, b
 • Zagadki z użyciem kompasu, czujników ruchu, przycisków głośności lub baterii
 • Wskazówki, gdy utkniesz, i żetony na pominięcie poziomu
 • Wszystkie ulubione poziomy do ponownej gry
+• Tryb HARDCORE po ukończeniu gry: te same 100 poziomów, każdy z jedną okrutną zasadą
+• Po speedrunie warsztat, w którym tworzysz własne poziomy i grasz w nie po kolei. Wystarczy kod z sześciu znaków, żeby je udostępnić
 • Trzy style graficzne do wyboru
-• Bez konta, bez połączenia i bez uprawnień do przyznania. Nic nie jest wysyłane, dopóki nie włączysz osiągnięć Game Center: są opcjonalne i na początku wyłączone
+• Bez konta, bez uprawnień do przyznania, można grać offline. Internet służy tylko do wymiany poziomów, gdy o to poprosisz, i do osiągnięć Game Center: są opcjonalne i na początku wyłączone
 
 Masz pomysł na poziom? Podziel się nim na Discordzie: discord.gg/UTjWH8NRvH

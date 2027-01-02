@@ -87,7 +87,9 @@ final class FirstTouchTests: Player {
                 leave()
                 app.activate()
                 Thread.sleep(forTimeInterval: pause)
-                back.tap()
+                // Lost if the window is still turning
+                for _ in 0..<3 where !app.buttons["play"].exists { back.tap(); _ = app.buttons["play"].waitForExistence(timeout: 2) }
+                XCTAssertTrue(app.buttons["play"].exists, "the level is left")
                 sleep(2)
                 XCTAssertFalse(app.keyboards.firstMatch.exists, "\(mode) after \(pause): nothing to type in here")
             }
@@ -113,7 +115,8 @@ final class FirstTouchTests: Player {
 final class ObjectTests: Player {
     func testMissingPiece() { open(37); drag(W / 2, below, W / 2 + 10, barY); assertWon(37) }
     func testSliceBar() { open(43); drag(barLeft + barWidth * 0.63, barY - 60, barLeft + barWidth * 0.63, barY + 70); assertWon(43) }
-    func testSeesaw() { open(44); drag(W / 2 - barWidth / 2 + 70, barY + 30, W - 90, barY - 60); assertWon(44) }
+    /// Nearer to the middle, where its weight is that of the child: the game forgives some 20 points on each side.
+    func testSeesaw() { open(44); pull(app.otherElements["weight"], (barWidth / 2 - 102) * 0.64, 0); assertWon(44) }
     func testNumberPadlock() {
         open(52)
         app.buttons["digit0"].tap()
@@ -478,6 +481,8 @@ final class LaterTests: Player {
         let button = home.buttons["100 %"].firstMatch
         XCTAssertTrue(button.waitForExistence(timeout: 30))
         button.tap()
+        // The menu of a busy home screen may miss it, and stay open
+        if app.state != .runningForeground && button.exists { button.tap() }
     }
 
     /// The numbers cover nearly all of the list: it has to follow a finger that lands on one, fast or slow.
