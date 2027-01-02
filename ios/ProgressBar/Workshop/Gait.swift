@@ -73,11 +73,11 @@ extension Thing {
 }
 
 extension Recipe {
-    /// What is behind a level, still; nothing where there is none.
-    func backdrop(_ paint: Paint, _ canvas: CGSize) -> Picture? {
+    /// What is behind a level, still unless told the time; nothing where there is none.
+    func backdrop(_ paint: Paint, _ canvas: CGSize, at time: @escaping () -> CGFloat = { Crayon.awake }) -> Picture? {
         let name = decor
         guard !name.isEmpty else { return nil }
         let area = CGRect(x: -canvas.width / 2, y: -canvas.height / 2, width: canvas.width, height: canvas.height)
-        return Picture(paint, area) { Crayon(on: $0, time: Crayon.awake).decor(name, canvas.width, canvas.height) }.at(canvas.width / 2, canvas.height / 2)
+        return Picture(paint, area) { Crayon(on: $0, time: time()).decor(name, canvas.width, canvas.height) }.at(canvas.width / 2, canvas.height / 2)
     }
 }

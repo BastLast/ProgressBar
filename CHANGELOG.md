@@ -6,7 +6,7 @@ What each version brought to the players, with the date it reached Google Play. 
 
 Your turn to make the levels, and the same ones but worse
 
-- The workshop: make levels of your own, out of things on the screen and of rules said in plain words, with the sensors and the buttons of the phone. It opens after a speedrun
+- The workshop: make levels of your own, out of things on the screen, ten characters, six backdrops and rules said in plain words, with the sensors and the buttons of the phone. It opens after a speedrun
 - Won levels can be played in a row, as a chain
 - A code of six characters gives a level or a chain to anyone, between Android and iPhone too. Codes can be played from the very first day; the game of F-Droid has none yet
 - HARDCORE, once the game is finished: the same 100 levels, each with one cruel rule. One mistake breaks the bar and the level starts over; the fewest broken bars wins, and it has a ranking of its own

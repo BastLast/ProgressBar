@@ -141,6 +141,7 @@ final class MadeLevel: Screen {
     /// Which one of a chain.
     private let rank: (now: Int, of: Int)?
     private var views: [ThingView] = []
+    private var backdrop: Picture?, age = Crayon.awake, drawn: CGFloat = 0
     private var isOver = false, wonFor = 0.0, waited = 0.0
     private var ear = KnockEar()
     private var lastShake = -1.0, lastTouch = -1.0, turned = 0.0, falling = 0.0, darkFor = 0.0
@@ -191,7 +192,8 @@ final class MadeLevel: Screen {
     }
 
     override func opened() {
-        if let backdrop = recipe.backdrop(paint, CGSize(width: W, height: H)) { addSubview(backdrop) }
+        backdrop = recipe.backdrop(paint, CGSize(width: W, height: H)) { [unowned self] in self.age }
+        backdrop.map(addSubview)
         views = ThingView.picture(recipe, paint, CGSize(width: W, height: H))
         for view in views {
             addSubview(view)
@@ -275,6 +277,9 @@ final class MadeLevel: Screen {
     override func slept() { darkFor = 0 }
 
     override func advance(_ dt: Double) {
+        // As large as the screen, it is not drawn again at each frame
+        age += CGFloat(dt)
+        if age - drawn > 0.08 { drawn = age; backdrop?.setNeedsDisplay() }
         if isOver {
             let before = wonFor
             wonFor += dt

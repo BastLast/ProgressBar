@@ -81,9 +81,9 @@ class Painter(val inks: Inks, private val context: Context) {
     private val crayon = Crayon(easel)
 
     /** What is behind everything, as large as that, around where the canvas is. */
-    fun backdrop(canvas: Canvas, name: String, width: Float, height: Float) {
+    fun backdrop(canvas: Canvas, name: String, width: Float, height: Float, time: Float = AWAKE) {
         if (name.isEmpty()) return
-        easel.time = AWAKE
+        easel.time = time
         crayon.canvas = canvas
         crayon.decor(name, width, height)
     }
@@ -306,10 +306,10 @@ open class Stage(context: Context, val board: Board, val inks: Inks) : View(cont
         if (pulses.isNotEmpty() || shaken < 1) postInvalidateOnAnimation()
     }
 
-    /** As large as the board, or as the view around it. */
-    protected open fun drawBackdrop(canvas: Canvas) = drawBackdrop(canvas, board.width.toFloat(), board.height.toFloat())
-
-    protected fun drawBackdrop(canvas: Canvas, width: Float, height: Float) = canvas.withTranslation(board.width.toFloat() / 2, board.height.toFloat() / 2) { painter.backdrop(this, decor, width, height) }
+    /** As large as the board. */
+    protected open fun drawBackdrop(canvas: Canvas) = canvas.withTranslation(board.width.toFloat() / 2, board.height.toFloat() / 2) {
+        painter.backdrop(this, decor, board.width.toFloat(), board.height.toFloat())
+    }
 
     protected open fun drawUnder(canvas: Canvas) = Unit
 

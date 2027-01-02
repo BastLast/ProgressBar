@@ -19,6 +19,7 @@ import android.widget.FrameLayout
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import androidx.annotation.VisibleForTesting
+import androidx.core.graphics.createBitmap
 import androidx.core.graphics.withSave
 import androidx.core.view.doOnLayout
 import com.bastlast.progressbar.R
@@ -463,9 +464,22 @@ class EditorStage(context: Context, private val draft: Draft, board: Board, inks
         color = colour
     })
 
-    override fun drawBackdrop(canvas: Canvas) = canvas.withSave {
-        clipPath(edges)
-        super.drawBackdrop(this)
+    /** Drawn once: what goes about before it is drawn again at each frame. */
+    private var backdrop: Pair<String, Bitmap>? = null
+
+    override fun drawBackdrop(canvas: Canvas) {
+        if (decor.isEmpty()) return
+        val size = (board.width * zoom).roundToInt() to (board.height * zoom).roundToInt()
+        val picture = backdrop?.takeIf { (name, one) -> name == decor && one.width to one.height == size }?.second ?: createBitmap(size.first, size.second).also { new ->
+            Canvas(new).run {
+                scale(zoom, zoom)
+                clipPath(edges)
+                super.drawBackdrop(this)
+            }
+            backdrop = decor to new
+        }
+        box.set(0f, 0f, board.width.toFloat(), board.height.toFloat())
+        canvas.drawBitmap(picture, null, box, null)
     }
 
     override fun drawUnder(canvas: Canvas) {

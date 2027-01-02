@@ -22,7 +22,7 @@ class FormatTest {
         for (recipe in Samples.ALL + Recipe.first()) {
             assertTrue(recipe.isSound)
             val text = Json.write(recipe.toJson())
-            assertTrue("${text.length}", text.length < 2_000)
+            assertTrue("${text.length}", text.length < 2_500)
             assertEquals(recipe, Recipe.of(Json.read(text)))
         }
     }
@@ -41,6 +41,12 @@ class FormatTest {
         refused { one -> one.copy(rules = List(61) { one.rules[0] }) }
         refused { it.copy(format = 2) }
         refused { one -> one.change(1) { it.copy(value = 9999) } }
+        refused { it.copy(decor = "moon") }
+        for (name in listOf("dragon", "hello", "")) refused { one -> one.plus(Thing.Kind.ACTOR).change(3) { it.copy(words = name) } }
+        refused { one -> one.change(2) { it.copy(words = "penguin") } }
+        refused { one -> one.changeRule(0) { it.copy(then = listOf(Step(Step.Kind.MOOD, 1))) } }
+        refused { one -> one.changeRule(0) { it.copy(on = When(When.Kind.MOOD, 1)) } }
+        refused { one -> one.changeRule(0) { it.copy(then = listOf(Step(Step.Kind.MOOD, mood = Thing.Mood.HAPPY))) } }
         refused { it.copy(clue = "hello" + " ".repeat(500)) }
         refused { one -> (0 until 20).fold(one) { recipe, _ -> recipe.plus(Thing.Kind.WORDS).let { more -> more.change(more.things.last().id) { it.copy(w = 1000, h = 1000) } } } }
     }
@@ -56,6 +62,52 @@ class FormatTest {
         )) assertThrows(text, Json.Broken::class.java) { Recipe.of(Json.read(text)) }
         assertEquals(mapOf("a" to listOf(1L, -2.5, true, null, "é\n\"\\ / \u00e9")), Json.read(" {\"a\" : [1,-2.5,true,null,\"é\\n\\\"\\\\ \\/ \\u00e9\"]} "))
         assertEquals("""{"a":[1,1.5,2],"b":"\"\\\u000a"}""", Json.write(mapOf("a" to listOf(1, 1.5, 2.0), "b" to "\"\\\n")))
+    }
+
+    /** What a later version adds: a name, or a field that says something. One that says nothing stops nobody. */
+    @Test fun whatALaterVersionAddsIsNotPassedOver() {
+        fun reads(json: String) = try { Recipe.of(Json.read(json)).isSound } catch (_: Json.Broken) { false }
+        for (blank in listOf("null", "false", "0", "\"\"", "[]")) {
+            assertTrue(blank, reads("""{"format":1,"weather":$blank,"things":[{"id":1,"kind":"bar","glow":$blank}]}"""))
+        }
+        for (json in listOf(
+            """{"format":1,"weather":"rain"}""", """{"format":1,"things":[{"id":1,"kind":"bar","glow":3}]}""", """{"format":1,"things":[{"id":1,"kind":"bar","glow":{"a":1}}]}""",
+            """{"format":1,"things":[{"id":1,"kind":"cloud"}]}""", """{"format":1,"things":[{"id":1,"kind":"actor","mood":"angry"}]}""",
+            """{"format":1,"rules":[{"when":{"kind":"tap"},"then":[{"kind":"win","loud":true}]}]}""", """{"format":1,"rules":[{"when":{"kind":"tap","twice":true},"then":[{"kind":"win"}]}]}"""
+        )) assertFalse(json, reads(json))
+    }
+
+    /** With all that there is of them. */
+    private val company = Thing.ACTORS.fold(Recipe(colour = 4, decor = "circus")) { recipe, _ -> recipe.plus(Thing.Kind.ACTOR) }.let { recipe ->
+        recipe.copy(
+            things = recipe.things.mapIndexed { index, thing ->
+                thing.copy(words = Thing.ACTORS[index], x = 80 + index * 90, y = 500, w = 64, h = 64, mood = Thing.Mood.entries[index % 4], isMirrored = index % 2 == 1)
+            },
+            rules = Thing.Mood.entries.mapIndexed { index, mood ->
+                Rule(
+                    When(When.Kind.MOOD, index + 1, mood = mood), ifs = listOf(Condition(When(When.Kind.MOOD, 10, mood = mood), isNot = true)), wait = 0.5,
+                    then = listOf(Step(Step.Kind.MOOD, index + 1, mood = Thing.Mood.HAPPY), Step(Step.Kind.WIN, after = 8))
+                )
+            }
+        )
+    }
+
+    private fun sorted(value: Any?): Any? = when (value) {
+        is Map<*, *> -> value.entries.sortedBy { it.key.toString() }.associate { it.key to sorted(it.value) }
+        is List<*> -> value.map(::sorted)
+        else -> value
+    }
+
+    /**
+     * Both games read and write this file the same: the iPhone one writes it (WorkshopTests). Ours are the same levels as
+     * theirs, and one with every character goes from each to the other.
+     */
+    @Test fun levelsAreWrittenAsOnTheIPhone() {
+        val written = File(ROOT, "ios/ProgressBarTests/Written.txt").readLines().filter(String::isNotEmpty)
+        val all = Templates.ALL.map { it.second } + Samples.ALL + company
+        assertEquals(written, all.map { Json.write(sorted(it.toJson())) })
+        assertEquals(all, written.map { Recipe.of(Json.read(it)) })
+        assertTrue(all.all { it.isSound })
     }
 
     /** A sensor counts once, even one that an iPhone keeps asleep; two movements are felt by one. */
@@ -150,6 +202,9 @@ class FormatTest {
         assertEquals("w_bar 2", told(4))
         draft.add(Thing.Kind.NUMBER) { it.copy(words = "secret") }
         assertEquals("Word_secret", told(5))
+        draft.addActor("fox")
+        assertEquals("w_actor_fox", told(6))
+        draft.change { it.without(6) }
         draft.change(1) { it.copy(loose = Thing.Loose.FREE) }
         draft.addEnemy()
         assertEquals("w_sign_ladybug", told(6))
@@ -188,10 +243,18 @@ class FormatTest {
         assertTrue(good.isReceived)
         assertFalse(good.isWon)
         assertEquals("K7QM2X", good.code)
-        for (body in listOf(
-            """{"recipes":[],"chain":true}""", """{"recipes":[$sound,$sound],"chain":false}""", "<html>", """{"recipes":[$sound]}""",
-            """{"recipes":[{"format":1,"clue":"call me"}],"chain":false}""", """{"recipes":[{"format":2}],"chain":false}"""
-        )) assertEquals(body, Post.Trouble.Kind.TOO_NEW, trouble { post(200, body).fetch("K7QM2X") })
+        // No level at all: whoever answered is not the server
+        for (body in listOf("""{"recipes":[],"chain":true}""", """{"recipes":[$sound,$sound],"chain":false}""", "<html>", """{"recipes":[$sound]}""", """{"recipes":[{"clue":"hello"}],"chain":false}""")) {
+            assertEquals(body, Post.Trouble.Kind.OFFLINE, trouble { post(200, body).fetch("K7QM2X") })
+        }
+        // One that the server took, and that this version cannot play: of another format, or with more than it knows in the same
+        for (recipe in listOf(
+            """{"format":2}""", """{"format":2,"scenes":[{"things":{}}]}""", """{"format":1,"clue":"dragon"}""", """{"format":1,"decor":"moon"}""", """{"format":1,"weather":"rain"}""",
+            """{"format":1,"things":[{"id":1,"kind":"actor","words":"dragon"}]}""", """{"format":1,"things":[{"id":1,"kind":"cloud"}]}""",
+            """{"format":1,"rules":[{"when":{"kind":"tap"},"then":[{"kind":"fly"}]}]}"""
+        )) for (body in listOf("""{"recipes":[$recipe],"chain":false}""", """{"recipes":[$sound,$recipe],"chain":true}""")) {
+            assertEquals(body, Post.Trouble.Kind.NEWER, trouble { post(200, body).fetch("K7QM2X") })
+        }
         val troubles = mapOf(
             404 to Post.Trouble.Kind.UNKNOWN, 410 to Post.Trouble.Kind.GONE, 429 to Post.Trouble.Kind.TOO_MANY, 400 to Post.Trouble.Kind.TOO_NEW, 503 to Post.Trouble.Kind.OFFLINE
         )
