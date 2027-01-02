@@ -59,6 +59,8 @@ abstract class Player {
             screen.comeIn()
             // A phone that turns to its side meanwhile makes the screen again: the first one is no more
             if (shown() === screen && !screen.isDestroyed) return screen
+            // A simulated phone may stand as a level asks: won by itself, it has opened all the same
+            if (screen is Level && screen.javaClass.id in Progress.won(context) && shown() !== screen && !screen.isChangingConfigurations) return screen
         }
         throw AssertionError("${intent.component?.shortClassName} did not open")
     }
