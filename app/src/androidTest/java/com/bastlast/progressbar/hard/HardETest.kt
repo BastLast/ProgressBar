@@ -63,7 +63,7 @@ class HardETest : HardPlayer() {
 
     @Test fun theCatSeesWhoRuns() {
         openHard(90).run {
-            rest(1_600)
+            pastTheGrace()
             waitFor { (this as AroundTheScreen).isWatched }
             runTo(-1)
             rest(1_500)

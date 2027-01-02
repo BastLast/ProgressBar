@@ -35,7 +35,7 @@ class HardLot5Test : HardPlayer() {
         // One turn, then back as soon as the arrow says so; gently, for what a slow emulator sees late not to count
         25 to {
             val table = this as SpinPhone
-            rest(1_500)
+            pastTheGrace()
             while (!isOver && !onScreen { table.isComingBack }) spin(-1.5f)
             val seen = SystemClock.uptimeMillis() + if (trembles() == 0f) 0 else 250
             while (!isOver && SystemClock.uptimeMillis() < seen) spin(-1.5f)
@@ -43,14 +43,12 @@ class HardLot5Test : HardPlayer() {
         },
         // Ten seconds, more or less
         29 to {
-            rest(1_700)
             sleep(9_200 + (trembles() * 800).toLong())
             rest(1_500)
         },
         // Counted from the last second that was seen
         32 to {
             fun second() = System.currentTimeMillis() % 20_000
-            rest(1_600)
             waitFor(25) { second() in 3_000L..10_000L }
             val left = 20_000 - second() + (trembles() * 150).toLong()
             rest(left)
@@ -69,7 +67,6 @@ class HardLot5Test : HardPlayer() {
         // Round and round, the wrong way
         58 to {
             val clock = this as WrongClock
-            rest(1_600)
             while (!isOver) {
                 react()
                 val now = Calendar.getInstance().let { it[Calendar.HOUR] * 60 + it[Calendar.MINUTE] + 0.5f }
@@ -81,7 +78,6 @@ class HardLot5Test : HardPlayer() {
         // The other till each time, once they have made up their mind
         40 to {
             val shop = this as OtherQueue
-            rest(1_500)
             while (!isOver) {
                 waitFor { !shop.isChanging }
                 tapHard(on(reach - 46, if (onScreen { shop.row } == 0) 156f else 44f))
@@ -90,7 +86,6 @@ class HardLot5Test : HardPlayer() {
         },
         // Each sign once
         49 to {
-            rest(1_600)
             for (sign in "maison-1984!b") {
                 if (isOver) break
                 onScreen { findViewById<EditText>(R.id.secret).append(sign.toString()) }
@@ -120,7 +115,6 @@ class HardLot5Test : HardPlayer() {
         // All of it backwards, and no click before the arrow is there
         65 to {
             val mouse = this as MouseArrow
-            rest(1_500)
             while (!isOver) {
                 react()
                 for (attempt in 0 until 6) {

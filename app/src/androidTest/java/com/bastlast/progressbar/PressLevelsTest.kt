@@ -36,7 +36,7 @@ class PressLevelsTest : LevelPlayer() {
 
     @Test fun twoButtons() = play(2) { repeat(4) { tap(at(R.id.left)); tap(at(R.id.right)) } }
 
-    @Test fun slowButton() = play(3) { repeat(7) { tap(at(R.id.button)); rest(1_100) } }
+    @Test fun slowButton() = play(3) { repeat(7) { tap(at(R.id.button)); live(1_100) } }
 
     @Test fun slowButton_tooFast() {
         open(3).run {
@@ -51,7 +51,7 @@ class PressLevelsTest : LevelPlayer() {
         shell("settings put global animator_duration_scale 0")
         try {
             open(3).run {
-                rest(500)
+                live(500)
                 onScreen { findViewById<View>(R.id.button).performClick() }
                 rest(200)
                 assertTrue("it is out", onScreen { findViewById<View>(R.id.button).alpha } < 0.7f)
@@ -66,27 +66,27 @@ class PressLevelsTest : LevelPlayer() {
     @Test fun fastButton() = play(5) { at(R.id.button).let { button -> repeat(60) { if (!isFinishing) tap(button) } } }
 
     /** The best two, then the number itself, in any order. */
-    @Test fun exactSum() = play(7) { for (kind in listOf(Kind.HIPPO, Kind.GIRAFFE, Kind.NUMBER)) { call(kind); rest(1_300) }; rest(1_500) }
+    @Test fun exactSum() = play(7) { for (kind in listOf(Kind.HIPPO, Kind.GIRAFFE, Kind.NUMBER)) { call(kind); live(1_300) }; live(1_500) }
 
-    @Test fun exactSum_theNumberFirst() = play(7) { for (kind in listOf(Kind.NUMBER, Kind.GIRAFFE, Kind.HIPPO)) { call(kind); rest(150) }; rest(2_500) }
+    @Test fun exactSum_theNumberFirst() = play(7) { for (kind in listOf(Kind.NUMBER, Kind.GIRAFFE, Kind.HIPPO)) { call(kind); rest(150) }; live(2_500) }
 
     /** One too many throws everybody out; they can be called again. */
     @Test fun exactSum_overload() = play(7) {
-        for (kind in listOf(Kind.PENGUIN, Kind.HIPPO)) { call(kind); rest(900) }
+        for (kind in listOf(Kind.PENGUIN, Kind.HIPPO)) { call(kind); live(900) }
         assertEquals(87, filled())
         call(Kind.GIRAFFE)
-        rest(2_600)
+        live(2_600)
         assertEquals(0, filled())
         assertFalse(hasWon(7))
-        call(Kind.PENGUIN); rest(900)
+        call(Kind.PENGUIN); live(900)
         assertEquals(29, filled())
-        call(Kind.PENGUIN); rest(900)
+        call(Kind.PENGUIN); live(900)
         assertEquals("out again", 0, filled())
-        for (kind in listOf(Kind.HIPPO, Kind.GIRAFFE)) { call(kind); rest(900) }
+        for (kind in listOf(Kind.HIPPO, Kind.GIRAFFE)) { call(kind); live(900) }
         assertEquals("the best two are not enough", 92, filled())
         assertFalse(hasWon(7))
         call(Kind.NUMBER)
-        rest(2_500)
+        live(2_500)
     }
 
     /** One set only weighs 100, and the number is in it: wherever the level is, and however the weights are dealt. */
@@ -124,10 +124,10 @@ class PressLevelsTest : LevelPlayer() {
     @Test fun numberButton() = play(19) { repeat(7) { tap(at(R.id.number)) } }
 
     @Test fun handsOff() = play(20) {
-        rest(2_000)
+        live(2_000)
         tap(at(R.id.button))
         assertTrue(filled() < 15)
-        rest(12_500)
+        live(12_500)
     }
 
     @Test fun bothButtons() = play(24) {
@@ -199,13 +199,13 @@ class PressLevelsTest : LevelPlayer() {
         val code = (LEVELS.indexOfFirst { it.id == 52 } + 1).toString()
         play(52) {
             tap(at(R.id.digit1))
-            rest(2_200)
+            live(2_200)
             repeat(code[0].digitToInt() - 1) { tap(at(R.id.digit1)) }
             repeat(code[1].digitToInt()) { tap(at(R.id.digit2)) }
         }
     }
 
-    @Test fun pondReflection() = play(62) { PondReflection.SPOTS.forEach { (x, y) -> press(on(x, y)); rest(700) } }
+    @Test fun pondReflection() = play(62) { PondReflection.SPOTS.forEach { (x, y) -> press(on(x, y)); live(700) } }
 
     @Test fun pondReflection_pressingTheReflection() = mistake(62) { repeat(4) { PondReflection.SPOTS.forEach { (x, y) -> press(on(x, -y)) } } }
 
@@ -225,22 +225,22 @@ class PressLevelsTest : LevelPlayer() {
 
     @Test fun otherQueue_oneThenTheOther() = mistake(40) {
         repeat(12) { pushQueue(if (it % 2 == 0) 1 else 0) }
-        rest(500)
+        live(500)
     }
 
     @Test fun otherQueue_neverChanging() = mistake(40) {
         repeat(14) { pushQueue(1) }
-        rest(500)
+        live(500)
     }
 
     @Test fun otherQueue_pushingItsOwn() = mistake(40) {
         repeat(9) { pushQueue(0) }
-        rest(500)
+        live(500)
     }
 
     private fun Activity.touchPiece(piece: Int) {
         press(on((piece - 2) * 2 * reach / 5, 34f))
-        rest(250)
+        live(250)
     }
 
     @Test fun linkedPieces() = play(47) { listOf(0, 2, 3).forEach { touchPiece(it) } }
@@ -271,7 +271,7 @@ class PressLevelsTest : LevelPlayer() {
     @Test fun videoBar_pullingTheBar() = mistake(64, highest = 12) {
         repeat(3) { glide(-300f to 0f, 300f to 0f) }
         // Too slow to be a double tap: it pauses, and plays again
-        repeat(2) { press(on(250f, 60f)); rest(600) }
+        repeat(2) { press(on(250f, 60f)); live(600) }
         // To the left, it goes back
         repeat(4) { press(on(-250f, 60f)) }
     }
@@ -281,7 +281,7 @@ class PressLevelsTest : LevelPlayer() {
         level.run { press(on(0f, 0f)) }
         rest(200)
         val before = level.filled()
-        rest(2_500)
+        level.live(2_500)
         assertEquals(before, level.filled())
     }
 
@@ -333,13 +333,13 @@ class PressLevelsTest : LevelPlayer() {
     }
 
     @Test fun fakeEnding() = play(75) {
-        rest(4_500)
+        live(4_500)
         press(shortBar())
-        rest(900)
+        live(900)
     }
 
     @Test fun fakeEnding_playingAgain() = mistake(75) {
-        rest(1_000)
+        live(1_000)
         val dp = resources.displayMetrics.density
         val (x, y) = shortBar()
         press(x + 90 * dp to y)
@@ -350,9 +350,9 @@ class PressLevelsTest : LevelPlayer() {
             place[0] + button.width / 2f to place[1] + button.height / 2f
         }
         press(again)
-        rest(4_500)
+        live(4_500)
         assertEquals("it is still there", this, shown())
-        rest(6_000)
+        live(6_000)
         assertTrue("a clue comes sooner than elsewhere", onScreen { findViewById<View>(R.id.help).isShown })
         assertEquals("71", onScreen { findViewById<TextView>(R.id.number).text.toString() })
     }
@@ -389,7 +389,7 @@ class PressLevelsTest : LevelPlayer() {
     @Test fun askForHelp() = play(84) {
         repeat(5) {
             press(at(R.id.help))
-            rest(500)
+            live(500)
         }
         // Until the ship is there
         waitUntil(6) { isFinishing }
@@ -408,17 +408,17 @@ class PressLevelsTest : LevelPlayer() {
         val hint = findViewById<TextView>(R.id.hint)
         val hints = AskForHelp::class.java.hints(this)
         press(at(R.id.help))
-        rest(500)
+        live(500)
         assertEquals(hints[0], hint.text)
         press(at(R.id.more))
-        rest(500)
+        live(500)
         // A real clue: the game may ask whether it is really wanted
         if (onScreen { findViewById<View>(R.id.question).isVisible }) press(at(R.id.yes))
-        rest(500)
+        live(500)
         assertEquals(hints[1], hint.text)
         assertTrue(onScreen { findViewById<View>(R.id.help).isVisible })
         press(at(R.id.skip))
-        rest(300)
+        live(300)
         assertTrue(onScreen { findViewById<View>(R.id.question).isVisible })
         press(at(R.id.no))
     }

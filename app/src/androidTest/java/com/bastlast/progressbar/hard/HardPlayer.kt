@@ -7,6 +7,7 @@ import com.bastlast.progressbar.Hardcore
 import com.bastlast.progressbar.LevelPlayer
 import com.bastlast.progressbar.levels.LEVELS
 import com.bastlast.progressbar.levels.Level
+import com.bastlast.progressbar.levels.SensorLevel
 import com.bastlast.progressbar.levels.id
 import com.bastlast.progressbar.levels.isPlayableOn
 import kotlin.random.Random
@@ -91,6 +92,11 @@ abstract class HardPlayer : LevelPlayer() {
         return open(Hard.goOn(context))
     }
 
+    /** The first moments forgive, and start the level again for nothing: they go by its own time, which a busy machine slows down. */
+    protected fun Activity.pastTheGrace() {
+        waitUntil(60) { isOver || onScreen { (this as Level).lived } > Hardcore.GRACE_MS }
+    }
+
     // The phone
 
     /** Held so for a while. */
@@ -105,7 +111,11 @@ abstract class HardPlayer : LevelPlayer() {
     // What is asked of every level
 
     private fun win(id: Int): Boolean {
-        openHard(id).run { ways.getValue(id)() }
+        openHard(id).run {
+            // What moves with the phone is first told how it is held, by its own way
+            if (this !is SensorLevel) pastTheGrace()
+            ways.getValue(id)()
+        }
         waitUntil(3) { hasWonHard(id) || falls > 0 }
         return hasWonHard(id) && falls == 0
     }
@@ -150,8 +160,7 @@ abstract class HardPlayer : LevelPlayer() {
 
     @Test fun oneFallAtATimeAndItStartsAgain() = ids.forEach { id ->
         val level = openHard(id) as Level
-        // That time slows down with a phone that lags
-        waitUntil(30) { onScreen { level.lived } > Hardcore.GRACE_MS }
+        level.pastTheGrace()
         onScreen {
             level.fall()
             level.fall()

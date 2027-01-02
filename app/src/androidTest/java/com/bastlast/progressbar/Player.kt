@@ -142,7 +142,13 @@ abstract class Player {
         send(MotionEvent.ACTION_DOWN, down, place)
         rest(heldFor)
         send(MotionEvent.ACTION_UP, down, place)
-        instrumentation.waitForIdleSync()
+        letItAnswer()
+    }
+
+    /** Until the click that follows a touch has been done: not until the screen is still, which a drawing that lives never is. */
+    protected fun letItAnswer() {
+        rest(30)
+        onScreen { }
     }
 
     /** Holds until something happens, however slow the machine. */

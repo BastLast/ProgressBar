@@ -76,7 +76,6 @@ class HardLot7Test : HardPlayer() {
         // Once the ship looks this way
         84 to {
             val castaway = this as AskForHelp
-            rest(1_600)
             repeat(5) {
                 waitFor(12) { !castaway.isLooking }
                 waitFor(12) { castaway.isLooking }

@@ -26,14 +26,12 @@ class HardLot2Test : HardPlayer() {
     override val ways = mapOf<Int, Activity.() -> Unit>(
         // Let go where the hole is, as it slides
         37 to {
-            live(1_600)
             waitFor { abs((this as MissingPiece).swing) > 146 }
             val side = if (onScreen { (this as MissingPiece).swing } > 0) 1 else -1
             if (!isOver) swipe(near(at(R.id.button)), near(on(side * 138f, 0f)))
             rest(1_500)
         },
         15 to {
-            live(900)
             val beats = listOf(R.id.right, R.id.left, R.id.left, R.id.third, R.id.third, R.id.third)
             for (beat in 0 until 24) {
                 tapHard(at(beats[beat % 6]))
@@ -53,7 +51,6 @@ class HardLot2Test : HardPlayer() {
         },
         // There, back and there again
         45 to {
-            live(900)
             slide(-280f, 280f, -280f, 280f)
         },
         // Carried over its place, and let go as soon as it stands
@@ -77,7 +74,6 @@ class HardLot2Test : HardPlayer() {
             }
         },
         17 to {
-            live(900)
             repeat(7) {
                 rest(400)
                 react()
@@ -133,7 +129,9 @@ class HardLot2Test : HardPlayer() {
         17 to { repeat(7) { if (!isOver) instrumentation.sendKeyDownUpSync(KeyEvent.KEYCODE_VOLUME_UP) } },
         11 to { held(3_000, -9.7f, 1f, 1f) },
         24 to { hold(9_000) { R.id.left to R.id.right } },
+        // Without looking at the flags, which is in the wind more often than not: by luck, it would win
         42 to {
+            waitFor { (this as HiddenBar).calmFor in -1.5..-0.1 }
             pullDown()
             rest(1_500)
         }
@@ -152,7 +150,8 @@ class HardLot2Test : HardPlayer() {
         send(MotionEvent.ACTION_DOWN, down, near(on(places.first(), 120f)))
         for ((from, to) in places.toList().zipWithNext()) for (step in 1..8) {
             if (!isOver) send(MotionEvent.ACTION_MOVE, down, on(from + (to - from) * step / 8, 120f))
-            rest(20)
+            // At the end, until the drawing has counted the keys: a hand does not turn back faster than it is drawn
+            if (step == 8 && !isOver) live(60) else rest(20)
         }
         send(MotionEvent.ACTION_UP, down, on(places.last(), 120f))
     }
@@ -207,7 +206,7 @@ class HardLot2Test : HardPlayer() {
 
     @Test fun besideTheHole() {
         openHard(37).run {
-            live(1_600)
+            pastTheGrace()
             waitFor { (this as MissingPiece).swing > 120 }
             swipe(at(R.id.button), on(-100f, 0f))
             rest(300)
@@ -217,7 +216,7 @@ class HardLot2Test : HardPlayer() {
 
     @Test fun tooSlowForTheStand() {
         openHard(15).run {
-            live(1_600)
+            pastTheGrace()
             press(at(R.id.right))
             live(1_300)
         }
@@ -226,7 +225,7 @@ class HardLot2Test : HardPlayer() {
 
     @Test fun inTheWind() {
         openHard(42).run {
-            live(1_600)
+            pastTheGrace()
             waitFor { (this as HiddenBar).calmFor < 0 }
             pullDown()
             rest(600)

@@ -23,7 +23,6 @@ class HardLot1Test : HardPlayer() {
     override val ways = mapOf<Int, Activity.() -> Unit>(
         // Only on a plus
         1 to {
-            rest(1_500)
             while (!isOver) {
                 waitFor { (this as OneButton).isPlus }
                 tapHard(at(R.id.button))
@@ -36,7 +35,6 @@ class HardLot1Test : HardPlayer() {
             while (!isOver) tapHard(at(if (turn++ % 2 == 0) R.id.left else R.id.right))
         },
         19 to {
-            rest(1_500)
             while (!isOver) {
                 rest(250)
                 react()
@@ -46,7 +44,6 @@ class HardLot1Test : HardPlayer() {
         // Towards the skittle
         4 to {
             val lane = this as RollingBall
-            rest(1_500)
             while (!isOver) {
                 waitFor { lane.isReady }
                 if (!isOver) swipeTo(-onScreen { lane.side })
@@ -56,7 +53,6 @@ class HardLot1Test : HardPlayer() {
         // The place where the note is right, as it goes
         8 to {
             val horn = this as SliderStop
-            rest(1_600)
             val down = SystemClock.uptimeMillis()
             send(MotionEvent.ACTION_DOWN, down, onSlide(0f))
             while (!isOver) {
@@ -67,7 +63,6 @@ class HardLot1Test : HardPlayer() {
         },
         // Followed from ledge to ledge
         9 to {
-            rest(1_500)
             while (!isOver) {
                 rest(200)
                 react()
@@ -77,7 +72,6 @@ class HardLot1Test : HardPlayer() {
         // Held, and followed on the ice
         12 to {
             val button = this as HoldButton
-            rest(1_500)
             val down = SystemClock.uptimeMillis()
             send(MotionEvent.ACTION_DOWN, down, on(0f, 108f))
             while (!isOver) {
@@ -89,7 +83,6 @@ class HardLot1Test : HardPlayer() {
         // A digit at a time, as long as it gets warmer
         13 to {
             val lock = this as Padlock
-            rest(1_500)
             for (id in listOf(R.id.digit1, R.id.digit2, R.id.digit3, R.id.digit4)) {
                 var best = filled() to 0
                 var turn = 0
@@ -106,7 +99,6 @@ class HardLot1Test : HardPlayer() {
         },
         // One end, then the other
         91 to {
-            rest(1_500)
             for (side in listOf(1f, -1f)) {
                 react()
                 if (!isOver) pullEnd(side)
@@ -129,7 +121,6 @@ class HardLot1Test : HardPlayer() {
         // As it gets there, which is seen coming
         10 to {
             val table = this as PingPong
-            rest(1_500)
             swipeTo(1f)
             var turn = -1f
             while (!isOver) {

@@ -31,7 +31,6 @@ class Hard0Test : HardPlayer() {
             }
         },
         76 to {
-            rest(1_500)
             for ((digit, presses) in listOf(2 to 9, 3 to 1)) repeat(presses) {
                 tapHard(on((digit - 1.5f) * 76, 186f))
                 rest(80)
@@ -108,12 +107,12 @@ class Hard0Test : HardPlayer() {
 
     @Test fun thePadlockIsLocked() {
         openHard(76).run {
-            rest(1_500)
+            pastTheGrace()
             glide(0f to 60f, 0f to -20f)
         }
         assertEquals("whoever pulls falls", 1, falls)
         openHard(76).run {
-            rest(1_500)
+            pastTheGrace()
             // 91 at the wrong end
             for ((digit, presses) in listOf(0 to 9, 1 to 1)) repeat(presses) { press(on((digit - 1.5f) * 76, 186f)) }
             rest(1_000)

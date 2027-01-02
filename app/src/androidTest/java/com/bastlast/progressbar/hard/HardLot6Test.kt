@@ -5,6 +5,7 @@ import android.hardware.Sensor
 import android.os.SystemClock
 import android.view.MotionEvent
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.bastlast.progressbar.Hardcore
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.levels.FakeEnding
 import com.bastlast.progressbar.levels.Flashlight
@@ -73,7 +74,6 @@ class HardLot6Test : HardPlayer() {
             }
         },
         55 to {
-            live(1_500)
             while (!isOver) {
                 react()
                 // Full, it is over: one more would be for the next level
@@ -123,7 +123,8 @@ class HardLot6Test : HardPlayer() {
         },
         61 to {
             val phone = this as PhoneCall
-            held(800, 0f, 5f, 8f)
+            feel(0f, 5f, 8f)
+            while (!isOver && onScreen { lived } <= Hardcore.GRACE_MS) held(50, 0f, 5f, 8f)
             waitFor { phone.isCalling }
             answer(atMost = 25_000) { phone.isOver }
             react()

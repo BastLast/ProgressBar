@@ -257,7 +257,7 @@ class HardLot3Test : HardPlayer() {
 
     @Test fun theRobotIsNotPushedTwice() {
         openHard(81).run {
-            live(1_700)
+            pastTheGrace()
             plug()
             live(700)
             assertEquals(0, falls)
@@ -268,7 +268,7 @@ class HardLot3Test : HardPlayer() {
 
     @Test fun aPinnedCornerIsTorn() {
         openHard(63).run {
-            live(1_700)
+            pastTheGrace()
             peel { -loose[0].first to -loose[0].second }
             rest(200)
         }
@@ -278,7 +278,7 @@ class HardLot3Test : HardPlayer() {
     @Test fun theTrapezeIsMissed() {
         for ((depth, falling) in listOf(60f to 0, 140f to 1)) {
             openHard(79).run {
-                live(1_700)
+                pastTheGrace()
                 pull(depth) { abs(it.beside(Trapezes.FLIGHT_S)) > 90 }
                 live(800)
             }
