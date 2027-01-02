@@ -26,8 +26,9 @@ final class Smear: UIView {
 
     private func smooth(_ share: Double) -> Double { let x = share.clamped(0, 1); return x * x * (3 - 2 * x) }
 
-    /// How much of the light the mark sends back, from 0 to 1.
-    var gleam: Double { (1 - wiped) * smooth((tilt - Smear.dark) / (Smear.bright - Smear.dark)) * smooth((Smear.tooFar - tilt) / (Smear.tooFar - Smear.dazzled)) }
+    /// How much of the light a whole mark sends back, from 0 to 1, and what is left of this one.
+    var light: Double { smooth((tilt - Smear.dark) / (Smear.bright - Smear.dark)) * smooth((Smear.tooFar - tilt) / (Smear.tooFar - Smear.dazzled)) }
+    var gleam: Double { (1 - wiped) * light }
 
     /// The reflection slides along the mark with the tilt, and is halfway when the light is at its best.
     private var shine: CGPoint {

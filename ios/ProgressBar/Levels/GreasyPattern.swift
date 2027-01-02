@@ -4,23 +4,19 @@ import UIKit
 /// seen when the light catches it: the phone has to be tilted a little, any way, from how it was held when the level
 /// opened. Where nothing can be felt, as on a Mac, the light passes by itself. Their fries are still there.
 ///
-/// HARDCORE: eight points, and the mark is wiped off for good once it has been seen for four seconds. A wrong pattern is a
-/// fall.
+/// HARDCORE: the mark is wiped off for good once it has been well lit for four seconds. A wrong pattern is a fall.
 final class GreasyPattern: Level {
     /// Each point next to the one before, so that no finger brushes another on its way.
     private static let patterns = [
         [0, 1, 2, 4, 6, 7], [2, 1, 0, 3, 4, 5], [0, 4, 8, 7, 6, 3], [6, 3, 0, 1, 4, 8], [1, 3, 4, 5, 7, 6],
         [2, 5, 4, 3, 6, 7], [3, 0, 4, 8, 5, 2], [7, 4, 1, 0, 3, 6], [5, 2, 4, 6, 3, 0], [0, 3, 4, 1, 2, 5]
     ]
-    /// Eight points each, for the HARDCORE mode, and how long their mark lasts under the light, in seconds.
-    private static let longer = [
-        [2, 1, 0, 3, 4, 5, 8, 7], [6, 3, 0, 1, 2, 5, 8, 7], [0, 4, 1, 2, 5, 8, 7, 6], [2, 5, 8, 7, 4, 1, 0, 3], [8, 5, 2, 1, 4, 7, 6, 3], [0, 1, 2, 5, 4, 3, 6, 7]
-    ]
+    /// How long the mark lasts under the light in the HARDCORE mode, in seconds.
     private static let memory = 4.0
     override var fuse: Double { 50 }
     private var seen = 0.0, age: CGFloat = 0, jump: CGFloat = 0, table: Picture!, phone: Picture!
     /// For the tests, which cannot see the trace.
-    private(set) lazy var pattern = hard(GreasyPattern.patterns, GreasyPattern.longer).randomElement()!
+    private(set) lazy var pattern = GreasyPattern.patterns.randomElement()!
     private lazy var smear = Smear(paint, pattern.map(spot))
     private let grid = UIView(), mine = Shape()
     private var dots: [UIView] = [], drawn: [Int] = [], last: CGPoint?, isOpen = false
@@ -85,7 +81,7 @@ final class GreasyPattern: Level {
         }
         smear.wiped = hard(0, 1 - ((GreasyPattern.memory - seen) * 1.5).clamped(0, 1))
         smear.tilt = tilt
-        if smear.gleam > 0.05 || seen > GreasyPattern.memory - 1 { seen += dt }
+        if smear.light > 0.5 { seen += dt }
         live(CGFloat(dt))
     }
 

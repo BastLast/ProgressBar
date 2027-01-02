@@ -121,14 +121,17 @@ extension SolveTests {
         }
     }
 
-    /// The mark is seen for four seconds in all, then never again.
+    /// The mark is well lit for four seconds in all, then never seen again. Where it is hardly seen, nothing is counted.
     func testTheMarkIsWipedOff() {
         openHard(93)
         let phone = level as! GreasyPattern
         hold = held(0, 0, 1)
         wait(1)
+        hold = held(0, 0.19, 0.98)
+        wait(6)
+        XCTAssertTrue((0.05...0.5).contains(phone.gleam), "\(phone.gleam)")
         hold = held(0, 0.34, 0.94)
-        wait(2)
+        wait(3)
         XCTAssertGreaterThan(phone.gleam, 0.5)
         wait(4)
         XCTAssertEqual(phone.gleam, 0)

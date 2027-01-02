@@ -26,16 +26,14 @@ import kotlin.random.Random
  * screen, it is only seen when the light catches it: the phone has to be tilted a little, any way, from how it was
  * held when the level opened. Where nothing can be felt, the light passes by itself. Their fries are still there.
  *
- * HARDCORE: eight dots, and the mark is wiped off for good once it has been seen for four seconds. A wrong pattern is a
- * fall.
+ * HARDCORE: the mark is wiped off for good once it has been well lit for four seconds. A wrong pattern is a fall.
  */
 class GreasyPattern : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private val scene: Scene by lazy { Scene(this, R.string.scene93, step = ::step, draw = { paint() }, touch = ::touch) }
     private val crayon by lazy { Crayon(scene) }
     override val fuse = 50
-    private val patterns by lazy { hard(PATTERNS, LONGER) }
 
-    /** How long the mark has been seen, in the HARDCORE mode. */
+    /** How long the mark has been well lit. */
     private var seen = 0f
     private var pattern = 0
 
@@ -54,16 +52,18 @@ class GreasyPattern : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     /** How far the phone is tilted from there, in degrees. */
     private var tilt = 0f
 
-    /** How much of the light the mark sends back, from 0 to 1. */
-    @VisibleForTesting
-    internal val gleam get() = hard(1f, smooth((MEMORY - seen) * 1.5f)) * smooth((tilt - DARK) / (BRIGHT - DARK)) * smooth((TOO_FAR - tilt) / (TOO_FAR - DAZZLED))
+    /** How much of the light a whole mark sends back, from 0 to 1, and what is left of this one. */
+    private val light get() = smooth((tilt - DARK) / (BRIGHT - DARK)) * smooth((TOO_FAR - tilt) / (TOO_FAR - DAZZLED))
 
     @VisibleForTesting
-    internal val path get() = patterns[pattern].map(Char::digitToInt)
+    internal val gleam get() = hard(1f, ((MEMORY - seen) * 1.5f).coerceIn(0f, 1f)) * light
+
+    @VisibleForTesting
+    internal val path get() = PATTERNS[pattern].map(Char::digitToInt)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        pattern = savedInstanceState?.getInt(PATTERN) ?: Random.nextInt(hard(PATTERNS, LONGER).size)
+        pattern = savedInstanceState?.getInt(PATTERN) ?: Random.nextInt(PATTERNS.size)
         scene.doOnLayout {
             bar.translationY = BAR_Y * scene.unit
             number.translationX = bar.left.toFloat() - number.left
@@ -142,7 +142,7 @@ class GreasyPattern : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private fun step(seconds: Float) {
         trembling = (trembling - seconds * 2.5f).coerceAtLeast(0f)
         awake += seconds
-        if (gleam > 0.05f || seen > MEMORY - 1) seen += seconds
+        if (light > 0.5f) seen += seconds
         val up = up
         if (up == null) {
             tilt = (awake % SWEEP_SECONDS - SWEEP_AFTER) * SWEEP_SPEED
@@ -220,8 +220,7 @@ class GreasyPattern : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         /** Six dots each, every one next to the one before. */
         val PATTERNS = listOf("012467", "210345", "048763", "630148", "134576", "254367", "852146", "034125", "741036", "678540")
 
-        /** Eight dots each, for the HARDCORE mode, and how long their mark lasts under the light, in seconds. */
-        val LONGER = listOf("21034587", "63012587", "04125876", "25874103", "85214763", "01254367")
+        /** How long the mark lasts under the light in the HARDCORE mode, in seconds. */
         private const val MEMORY = 4f
         private const val PATTERN = "pattern"
 
