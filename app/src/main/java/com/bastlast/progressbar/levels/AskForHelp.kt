@@ -70,6 +70,9 @@ class AskForHelp : Level() {
     /** In the HARDCORE mode, whether the ship looks this way, its lamp lit: a flare that it cannot see is a fall. */
     @VisibleForTesting
     internal val isLooking get() = !isHard || scene.time % ROUND_SECONDS > ROUND_SECONDS - LOOKING_SECONDS
+
+    /** It still sees, for an instant, what was fired as its lamp went out. */
+    private val canSee get() = isLooking || scene.time % ROUND_SECONDS < FORGIVEN_SECONDS
     override val fuse = 30
     private val size get() = 0.4f + 0.6f * near
     private val shipX get() = -scene.reach + 44 + near * (dock + scene.reach - 44) - gone
@@ -93,7 +96,7 @@ class AskForHelp : Level() {
             return
         }
         if (presses == PRESSES) return
-        if (!isLooking) {
+        if (!canSee) {
             fall()
             return
         }
@@ -438,6 +441,7 @@ class AskForHelp : Level() {
         /** In the HARDCORE mode: how long the ship takes to look around, and for how long it looks this way. */
         const val ROUND_SECONDS = 3.2f
         const val LOOKING_SECONDS = 1.6f
+        const val FORGIVEN_SECONDS = 0.25f
         const val BURST_SECONDS = 1.9f
         const val LEAP_SECONDS = 0.4f
         const val REFUSAL_SECONDS = 1.3f

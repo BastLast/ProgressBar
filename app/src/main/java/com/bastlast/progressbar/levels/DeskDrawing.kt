@@ -46,8 +46,8 @@ internal fun Crayon.deskMouse(x: Float, y: Float, low: Float, pressed: Float, is
     }
 }
 
-/** A window of the computer around its button. Some have eyes, and do not mean to be caught. */
-internal fun Crayon.dialog(x: Float, y: Float, grown: Float, pressed: Float, isOver: Boolean, eyes: Float) {
+/** A window of the computer around its button. */
+internal fun Crayon.dialog(x: Float, y: Float, grown: Float, pressed: Float, isOver: Boolean) {
     at(x, y - 10, wide = grown, high = grown) {
         box(-78f, -52f, 82f, 54f, 8f, ground.faded(0.6f))
         box(-80f, -54f, 80f, 50f, 8f, shade(0.55f))
@@ -55,12 +55,6 @@ internal fun Crayon.dialog(x: Float, y: Float, grown: Float, pressed: Float, isO
         each(3) { dot -> disc(-68 + dot * 11, -43f, 3.5f, shade(0.2f)) }
         line(64f, -47f, 71f, -40f, shade(0.2f), 2.5f)
         line(71f, -47f, 64f, -40f, shade(0.2f), 2.5f)
-        if (eyes > 0) {
-            for (side in floatArrayOf(-1f, 1f)) {
-                disc(side * 9, -58f, 8f, ink)
-                disc(side * 9 + 3 * eyes, -56f, 3.4f, ground)
-            }
-        }
         val size = 1 - 0.1f * pressed
         at(0f, 9f, wide = size, high = size) {
             if (isOver) frame(-58f, -32f, 58f, 32f, 20f, ink, 3.5f)
@@ -77,7 +71,7 @@ internal fun Crayon.cascade(x: Float, y: Float, since: Float) {
         val gone = step * 0.045f
         if (gone < since) {
             val fallen = abs(sin(1.2f + gone * 7)) * max(0.35f, 1 - gone)
-            dialog(x - gone * 620, y + 26 - 120 * fallen + 40 * gone, 1f, 0f, false, 0f)
+            dialog(x - gone * 620, y + 26 - 120 * fallen + 40 * gone, 1f, 0f, false)
         }
     }
 }

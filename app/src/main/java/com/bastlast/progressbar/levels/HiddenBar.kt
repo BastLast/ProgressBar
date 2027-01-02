@@ -18,18 +18,21 @@ import kotlin.math.abs
  * There is no bar left, but for the one of Android, hidden since the first level: pull it down from the top. It brings
  * that of the game, the front of the awning of an ice cream stall: see [IceAwning].
  *
- * In the hard version it must not come down in the wind, which seldom drops. Once is enough, unlike on iPhone: pulled
- * again too soon, the bar of Android would open its notifications.
+ * In the hard version the awning rolls up again, twice, and must never come down when the wind blows.
  */
 class HiddenBar : Level() {
     private val scene: Scene by lazy { Scene(this, R.string.scene42, behind = true, step = ::step, draw = { awning.draw(this) }, touch = ::touch) }
     private val awning by lazy { IceAwning(scene) }
-    override val fuse = 20
+    override val fuse = 30
 
     /** Bars that were never seen hidden have not been pulled down by the player. */
     private var hidden = false
     private var found = false
-    private var weather = CALM + WARNING
+
+    /** In the hard version: how many times it was pulled, and for how long it has been down. */
+    private var pulls = 0
+    private var down = 0f
+    private var weather = 0f
 
     /** Seconds before the wind blows again; less than 0, it does. */
     @VisibleForTesting
@@ -44,6 +47,7 @@ class HiddenBar : Level() {
             if (!insets.isVisible(WindowInsetsCompat.Type.statusBars())) {
                 hidden = true
             } else if (hidden) {
+                hidden = false
                 find()
             }
             insets
@@ -72,10 +76,12 @@ class HiddenBar : Level() {
         }
         if (isHard && calmFor < 0) return fall()
         found = true
+        pulls++
+        if (isHard && pulls < PULLS) sendAway()
         bar.progress = FULL
         bar.translationY = -(bar.top + bar.height).toFloat()
         bar.isVisible = true
-        bar.animate().translationY(0f).setDuration(COMING_MS).withEndAction { filled = FULL }
+        bar.animate().translationY(0f).setDuration(COMING_MS).withEndAction { filled = if (isHard) pulls * FULL / PULLS else FULL }
     }
 
     /** Pulling on the place of the bar only makes its dashes wave. */
@@ -97,15 +103,38 @@ class HiddenBar : Level() {
             now < CALM + WARNING -> 0.35f
             else -> 1f
         }
+        if (found && !isFallen && filled < FULL) {
+            down += elapsed
+            if (down > STAYS) rollUp()
+        }
+    }
+
+    /** The bar of the system, at once: pulled while it is there, it would open the notifications. */
+    private fun sendAway() = scene.post { WindowCompat.getInsetsController(window, window.decorView).hide(WindowInsetsCompat.Type.systemBars()) }
+
+    /** Its spring is worn out. */
+    private fun rollUp() {
+        down = 0f
+        bar.animate().translationY(-(bar.top + bar.height).toFloat()).setDuration(ROLLING_MS).withEndAction {
+            bar.isInvisible = true
+            found = false
+            // Pulled again meanwhile, for nothing
+            sendAway()
+        }
     }
 
     private companion object {
         const val REACH = 44f
         const val COMING_MS = 420L
+        const val ROLLING_MS = 220L
+
+        /** In the hard version: how many times it has to be pulled, and seconds before it rolls up. */
+        const val PULLS = 3
+        const val STAYS = 0.9f
 
         /** The wind: how often, and for how long it is calm, then about to blow. */
-        const val WIND_EVERY = 4f
-        const val CALM = 1.3f
-        const val WARNING = 0.5f
+        const val WIND_EVERY = 4.2f
+        const val CALM = 2.3f
+        const val WARNING = 0.7f
     }
 }

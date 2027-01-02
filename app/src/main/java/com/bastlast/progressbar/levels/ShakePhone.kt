@@ -5,7 +5,9 @@ import android.hardware.SensorEvent
 import android.hardware.SensorManager
 import android.os.Bundle
 import android.os.SystemClock
+import android.view.HapticFeedbackConstants
 import androidx.annotation.VisibleForTesting
+import com.bastlast.progressbar.Sound
 import kotlin.math.sqrt
 import kotlin.random.Random
 
@@ -40,9 +42,14 @@ class ShakePhone : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         stillFor = if (isTrembling) 0f else stillFor + seconds
         if (turn < 0) {
             isTrembling = !isTrembling
+            // Felt and heard as well: nobody reads a phone that is being shaken
+            if (!isTrembling) {
+                number.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+                play(Sound.PRESS)
+            }
             turn = if (isTrembling) 1.5f + Random.nextFloat() * 1.1f else 1.1f + Random.nextFloat() * 0.9f
         }
-        // Seen in two ways: it is paler too
+        // It is paler too
         number.alpha = number.alpha.towards(if (isTrembling) 1f else 0.4f, 14f, seconds)
     }
 
@@ -65,7 +72,7 @@ class ShakePhone : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         const val HARD_SHAKEN = 1.5f * SensorManager.GRAVITY_EARTH
 
         /** How long a hand may take to stop, and how long the number takes to calm down. */
-        const val LATE = 0.4f
+        const val LATE = 0.7f
         const val CALMING = 0.5f
         const val BETWEEN_SHAKES_MS = 120L
     }

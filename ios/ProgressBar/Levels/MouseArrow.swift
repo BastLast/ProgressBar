@@ -3,22 +3,20 @@ import UIKit
 /// The arrow of a computer is what clicks, not the finger: slide to move it, touch to click. The mouse on the desk does
 /// as the finger does. A window closed opens another one, as they do.
 ///
-/// HARDCORE: the mouse is the wrong way round, and so is all it does. There are five windows, one of which slips away
-/// when it is about to be caught; and a click beside them is a fall.
+/// HARDCORE: the mouse is the wrong way round, and so is all it does; and a click beside a window is a fall.
 final class MouseArrow: Level {
-    /// Where the button of each window is, and which of them has eyes.
-    private static let places = [(215, 90), (-200, 94), (20, 86), (-230, 84), (120, 92)].map { CGPoint(x: $0.0, y: $0.1) }, sly = 3
-    private var windows: Int { hard(3, MouseArrow.places.count) }
+    /// Where the button of each window is.
+    private static let places = [(215, 90), (-200, 94), (20, 86)].map { CGPoint(x: $0.0, y: $0.1) }
     private var front: Picture!
     /// The arrow, and the button of the window that is open, from the middle of the bar.
     private(set) var tip = CGPoint(x: -210, y: 44), key = MouseArrow.places[0]
     private var open = 0, from: (finger: CGPoint, tip: CGPoint)?, travelled: CGFloat = 0
     private var clicked: CGFloat = 0, hit: CGFloat = 0, wave = CGPoint.zero, age: CGFloat = 0, wonFor: CGFloat = 0
-    /// How much of its size a window has, and how long ago the one with eyes was first pointed at.
-    private var grown: CGFloat = 1, seen: CGFloat = -1
+    /// How much of its size a window has.
+    private var grown: CGFloat = 1
     /// What a finger is worth for the arrow.
     var faster: CGFloat { hard(1.3, -1.3) }
-    override var fuse: Double { 40 }
+    override var fuse: Double { 30 }
 
     override func build() {
         let reach = barWidth / 2, low = H - barY, edge = W / 2 + 4
@@ -54,7 +52,7 @@ final class MouseArrow: Level {
             hit = 1
             open += 1
             tap()
-            filled = open == windows ? 100 : Double(100 * open / windows)
+            filled = Double(100 * open / MouseArrow.places.count)
         } else if isHard && hit == 0 {
             fall()
         }
@@ -72,28 +70,19 @@ final class MouseArrow: Level {
         clicked = max(0, clicked - dt / 0.7)
         grown = min(1, grown + dt * 6)
         if isWon { wonFor += dt }
-        if isHard && open == MouseArrow.sly { slipAway(dt) }
         if hit > 0 {
             hit -= dt / 0.18
             if hit <= 0 {
                 hit = 0
-                if open < windows { (key, grown) = (MouseArrow.places[open], 0.2) }
+                if open < MouseArrow.places.count { (key, grown) = (MouseArrow.places[open], 0.2) }
             }
         }
         front.redraw()
     }
 
-    /// Pointed at, it looks at the arrow, then goes elsewhere; once.
-    private func slipAway(_ dt: CGFloat) {
-        if seen < 0 && tip.distance(to: key) < 90 { seen = 0 }
-        guard seen >= 0, seen <= 1 else { return }
-        seen += dt / 0.35
-        if seen > 0.5 { key.x = MouseArrow.places[MouseArrow.sly].x + 190 * min(1, (seen - 0.5) * 2) }
-    }
-
     private func paint(_ crayon: Crayon) {
         let way: CGFloat = hard(1, -1), pressed = max(0, clicked * 3 - 2)
-        if wonFor > 0 { crayon.cascade(key.x, key.y, wonFor) } else { crayon.dialog(key.x, key.y, grown, hit, isOver, isHard && open == MouseArrow.sly ? min(1, seen + 1.1) : 0) }
+        if wonFor > 0 { crayon.cascade(key.x, key.y, wonFor) } else { crayon.dialog(key.x, key.y, grown, hit, isOver) }
         crayon.deskMouse(190 + tip.x * 0.25 * way, 202 + tip.y * 0.05 * way, H - barY, pressed, isHard)
         if clicked > 0 { crayon.ripple(wave.x, wave.y, clicked) }
         crayon.arrow(tip.x, tip.y, pressed)

@@ -235,7 +235,7 @@ class SpinPhone : SensorLevel(Sensor.TYPE_GYROSCOPE) {
 
         /** What is enough of a turn in the HARDCORE mode, and how much further it may go: a hand does not stop at once. */
         const val A_TURN = PI * 1.75
-        const val TOO_FAR = PI * 0.4
+        const val TOO_FAR = PI * 0.75
         const val DEGREES = 180 / PI.toFloat()
 
         /** The record turns as its arrow did: once in four seconds. */

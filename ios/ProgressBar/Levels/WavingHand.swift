@@ -5,7 +5,7 @@ import UIKit
 /// On Android a hand passed over the screen answers; here iOS keeps that sensor asleep while a game lies on its side,
 /// but it still counts should it wake.
 ///
-/// In the hard version they take their hand away, and come back: nobody must leave theirs on an empty pane.
+/// In the hard version they take their hand away, and come back: nobody must leave theirs there once it has gone.
 final class WavingHand: Level {
     private var covered = false
     private var finger: CGPoint?
@@ -13,8 +13,8 @@ final class WavingHand: Level {
     private var held = 0.0
     private var last = -1.0
     override var fuse: Double { 40 }
-    /// How long a hand has been on a pane with nobody's behind it.
-    private var alone = 0.0
+    /// How long a hand has been on a pane that another has left, and the last window where there was one.
+    private var alone = 0.0, met = -1
     /// Whether there is one to meet.
     var isAwaited: Bool { passengers[turn].palm > 0.7 }
 
@@ -119,7 +119,8 @@ final class WavingHand: Level {
             held = max(0, held - dt * 2)
         }
         if isHard {
-            alone = finger.map(isOnThePane) == true && one.palm < 0.3 ? alone + dt : 0
+            if one.palm > 0.7 { met = turn }
+            alone = finger.map(isOnThePane) == true && met == turn && one.palm < 0.3 ? alone + dt : 0
             if alone > 0.4 { fall() }
         }
         one.warmth = CGFloat(min(1, held / 0.7))

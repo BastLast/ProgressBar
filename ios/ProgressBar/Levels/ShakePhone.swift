@@ -11,7 +11,7 @@ final class ShakePhone: Level {
     private(set) var isTrembling = true
     private var turn = 2.2, stillFor = 0.0
     /// How long a hand may take to stop, and how long the number takes to calm down.
-    private static let late = 0.4, calming = 0.5
+    private static let late = 0.7, calming = 0.5
 
     override func tick(_ dt: Double) {
         if isHard { change(dt) }
@@ -25,9 +25,11 @@ final class ShakePhone: Level {
         stillFor = isTrembling ? 0 : stillFor + dt
         if turn < 0 {
             isTrembling.toggle()
+            // Felt and heard as well: nobody reads a phone that is being shaken
+            if !isTrembling { tap(.heavy); Sounds.shared.play(.press) }
             turn = isTrembling ? .random(in: 1.5...2.6) : .random(in: 1.1...2)
         }
-        // Seen in two ways: it is paler too
+        // It is paler too
         number.alpha = number.alpha.towards(isTrembling ? 1 : 0.4, 14, dt)
     }
 

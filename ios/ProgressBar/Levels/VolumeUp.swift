@@ -23,6 +23,8 @@ final class VolumeUp: Level {
     private var followed = 0, waited = 0.0, level = Double(AVAudioSession.sharedInstance().outputVolume)
     private static let moves = 7, patience = 2.5
     private var arrow: UIView!
+    /// When the volume last moved: a button held down repeats, and only counts once.
+    private var stepped = -1.0
     private var low: CGFloat { scene.low - 14 }
     private var middle: CGFloat { (low + 18) / 2 }
     private var apart: CGFloat { scene.reach * 0.62 }
@@ -130,8 +132,10 @@ final class VolumeUp: Level {
     }
 
     private func follow(_ step: Int) {
-        guard (step > 0) == isUp else { fall(); return }
         level += Double(step) / 16
+        defer { stepped = time }
+        guard time - stepped > 0.3 else { return }
+        guard (step > 0) == isUp else { fall(); return }
         followed += 1
         filled = Double(followed) * 100 / Double(VolumeUp.moves)
         if followed < VolumeUp.moves { ask() }

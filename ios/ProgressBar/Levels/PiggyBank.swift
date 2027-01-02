@@ -102,7 +102,7 @@ final class PiggyBank: Level {
             if lost > 0.35 { over = 0 }
         }
         // The buzz that answers a tap would be felt as another one
-        if time - last > 0.35 && length(motion.force - motion.up) > 0.2 { knock(); if over == 0 { toss() } }
+        if time - last > 0.35 && length(motion.force - motion.up) > 0.3 { knock(); if over == 0 { toss() } }
     }
 
     /// On the glass or on the back, a tap is a tap.

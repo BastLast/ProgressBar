@@ -12,6 +12,9 @@ final class AskForHelp: Level {
     /// In the HARDCORE mode: how long the ship takes to look around, for how long it looks this way, and its lamp.
     private static let round = 3.2, looking = 1.6
     private let lamp = UIView()
+    /// It still sees, for an instant, what was fired as its lamp went out.
+    private static let forgiven = 0.25
+    private var canSee: Bool { isLooking || clock.truncatingRemainder(dividingBy: AskForHelp.round) < AskForHelp.forgiven }
     var isLooking: Bool { !isHard || clock.truncatingRemainder(dividingBy: AskForHelp.round) > AskForHelp.round - AskForHelp.looking }
 
     private static let presses = 5, longAgo = 99.0, flight = 0.5, burst = 1.9, bonk = 0.4, coconut = 1.0, swim = 2.4
@@ -149,7 +152,7 @@ final class AskForHelp: Level {
 
     override func help() {
         guard asked < AskForHelp.presses else { return }
-        if !isLooking { fall(); return }
+        if !canSee { fall(); return }
         asked += 1
         quiet = 0
         // Both clues are read here, then they stay on screen: beside the "?", which stays in its corner to be pressed again

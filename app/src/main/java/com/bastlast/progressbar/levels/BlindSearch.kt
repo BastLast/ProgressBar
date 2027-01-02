@@ -22,7 +22,7 @@ import kotlin.random.Random
 
 /**
  * Two treasures lie under the sand, one after the other, and a metal detector follows the finger: the phone and the bar
- * beat faster when it comes near. Stay on each for a second, and it is dug up; stay elsewhere, and only rubbish is.
+ * beat faster when it comes near. Stay on each for a moment, and it is dug up; stay elsewhere, and only rubbish is.
  *
  * HARDCORE: there are four, and a mole carries each of them away, slowly, as long as it is looked for.
  */
@@ -163,10 +163,10 @@ class BlindSearch : Level() {
     }
 
     private companion object {
-        const val GRIP = 46f
+        const val GRIP = 48f
         const val REACH = 420f
         const val FAR_ENOUGH = 220
-        const val HOLD_SECONDS = 1f
+        const val HOLD_SECONDS = 0.8f
         const val SLOWEST = 0.6f
         const val FASTEST = 0.06f
         const val PULSE_MS = 25L

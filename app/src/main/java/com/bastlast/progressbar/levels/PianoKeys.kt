@@ -103,7 +103,7 @@ class PianoKeys : Level() {
         const val PITCH = 84f
         const val TOP = 48f
         const val BOTTOM = 166f
-        const val SHINE_SECONDS = 0.6f
+        const val SHINE_SECONDS = 0.75f
         const val HARD_SHINE_SECONDS = 0.55f
         const val HARD_TIMES = 3
     }

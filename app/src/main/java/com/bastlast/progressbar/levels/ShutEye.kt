@@ -16,7 +16,7 @@ import kotlin.random.Random
  * Take a thief along the bar, under the only eye of the monster that guards a gem, while it is shut. Seen moving, it goes
  * back to the last third it reached; standing still, it is a plant.
  *
- * HARDCORE: the monster sleeps less, and it has ears: whoever runs is caught as well.
+ * HARDCORE: the monster has ears: whoever runs is caught as well.
  */
 class ShutEye : Level() {
     internal enum class Eye { OPEN, SHUT, WAKING, ANGRY }
@@ -114,8 +114,8 @@ class ShutEye : Level() {
         remaining -= seconds
         if (remaining <= 0) {
             when (eye) {
-                Eye.OPEN -> next(Eye.SHUT, hard(1.0f, 0.8f) + Random.nextFloat() * hard(1f, 0.7f))
-                Eye.SHUT -> next(Eye.WAKING, hard(0.4f, 0.35f))
+                Eye.OPEN -> next(Eye.SHUT, 1 + Random.nextFloat())
+                Eye.SHUT -> next(Eye.WAKING, 0.4f)
                 Eye.WAKING, Eye.ANGRY -> {
                     next(Eye.OPEN, 0.9f + Random.nextFloat() * 0.7f)
                     seenAt = asked

@@ -4,20 +4,17 @@ import UIKit
 /// the fence makes it flow and fill. The right way fills it, the other one empties it, too far empties it again; held
 /// full for an instant, the fence comes down.
 ///
-/// HARDCORE: nobody knows how far that is any more, it has to be exact and held longer, and sliding well past it is a
-/// fall.
+/// HARDCORE: nobody knows how far that is any more.
 final class PicketFence: Level {
-    /// How far the fence goes to fill the bar, and how far it can go either way.
-    static let full: CGFloat = 240, range: ClosedRange<CGFloat> = -52...390
+    /// How far the fence can go either way.
+    private static let range: ClosedRange<CGFloat> = -52...390
     /// How full the bar looks at first, and how far from full the fence may be for it to look so.
     private static let start: CGFloat = 0.16, ease: CGFloat = 15
     /// The fence is heavy: a finger in a hurry leaves it behind, and its gaps never flicker.
     private static let fastest: CGFloat = 460
-    private lazy var holding = hard(0.6, 1.5)
-    /// How far the fence goes this time, and how far from there it may be.
-    private lazy var full: CGFloat = hard(PicketFence.full, .random(in: 150...320))
-    private lazy var ease: CGFloat = hard(PicketFence.ease, 9)
-    private static let past: CGFloat = 60
+    private static let holding = 0.6
+    /// How far the fence goes to fill the bar.
+    private lazy var full: CGFloat = hard(240, .random(in: 150...320))
     override var fuse: Double { 35 }
     /// How long the front of the water is, and how far apart its waves are.
     private static let front: CGFloat = 170, wave: CGFloat = 186
@@ -78,7 +75,7 @@ final class PicketFence: Level {
         fence.onEnd = { [unowned self] _, _, hasMoved in
             if !hasMoved { self.fence.shakeSideways(5) }
             // Let go of almost there, it settles
-            if abs(self.goal - self.full) < self.ease * 1.7 { self.goal = self.full }
+            if abs(self.goal - self.full) < PicketFence.ease * 1.7 { self.goal = self.full }
         }
         fence.onStep = { [unowned self] way in
             let next = self.goal + way * self.full / 10, isPassing = (self.goal - self.full) * (next - self.full) < 0
@@ -98,8 +95,8 @@ final class PicketFence: Level {
 
     /// How full the bar is, from 0 to 1, with the fence there.
     private func level(_ shift: CGFloat) -> CGFloat {
-        let slope = (1 - PicketFence.start) / (full - ease), away = abs(shift - full)
-        return (1 - max(0, away - ease) * slope).clamped(0, 1)
+        let slope = (1 - PicketFence.start) / (full - PicketFence.ease), away = abs(shift - full)
+        return (1 - max(0, away - PicketFence.ease) * slope).clamped(0, 1)
     }
 
     /// How high the water is drawn at this place of the bar, from 0 to 1, with the fence there.
@@ -117,7 +114,7 @@ final class PicketFence: Level {
         let step = PicketFence.fastest * CGFloat(dt)
         shift += (goal - shift).clamped(-step, step)
         rested = fence.isHeld ? 0 : rested + dt
-        let isFull = abs(shift - full) <= ease
+        let isFull = abs(shift - full) <= PicketFence.ease
         // Sways by itself: enough for the bar to shimmer
         if !fence.isHeld && !isFull && rested > 0.6 && abs(goal - shift) < 9 {
             let calm = CGFloat(min(1, (rested - 0.6) / 1.2)), rest = goal + CGFloat(sin((rested - 0.6) * 1.9)) * 7 * calm
@@ -127,8 +124,7 @@ final class PicketFence: Level {
         lay()
         // The last hundredth is for the fence to come down
         filled = min(99, Double(level(abs(goal - shift) < 9 && !fence.isHeld ? goal : shift) * 100))
-        if isHard && shift > full + PicketFence.past { fall(); return }
-        if held > holding { open() }
+        if held > PicketFence.holding { open() }
     }
 
     private func lay() {

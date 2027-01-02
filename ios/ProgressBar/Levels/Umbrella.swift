@@ -3,7 +3,7 @@ import UIKit
 /// It rains, and somebody small and grumpy keeps the bar dry under an umbrella, which the wind nearly turns over. Pulled
 /// up, it does turn over: a bowl, which fills with what falls in it, and runs down its handle into the bar.
 ///
-/// HARDCORE: the wind turns it back, unless it is leaned into it; but a bowl that leans spills.
+/// HARDCORE: the wind turns it back, unless it is leaned into it; but a bowl that leans too far spills.
 final class Umbrella: Level {
     struct Drop {
         var x: CGFloat, y: CGFloat
@@ -25,6 +25,8 @@ final class Umbrella: Level {
     static let long: CGFloat = 212, deep: CGFloat = 62
     /// How far to pull, and how far it leans, in degrees, or less when it is to stay dry; what holds against the wind.
     private static let pull: CGFloat = 105, farthest: CGFloat = 28, heldBack: CGFloat = 18, holds: CGFloat = 9
+    /// Beyond what the bowl spills.
+    private(set) lazy var spills: CGFloat = hard(7, 14)
     static let fullBowl: CGFloat = 21
     /// Drops for each square of the stage.
     private static let density: CGFloat = 0.000235
@@ -257,7 +259,7 @@ final class Umbrella: Level {
     }
 
     private func flow(_ seconds: CGFloat) {
-        if isBowl && abs(lean) > 7 { spill(bowl * (abs(lean) - 7) * 0.06 * seconds, lean < 0 ? -1 : 1) }
+        if isBowl && abs(lean) > spills { spill(bowl * (abs(lean) - spills) * 0.06 * seconds, lean < 0 ? -1 : 1) }
         let down = isBowl ? min(bowl, bowl * 1.4 * seconds) : 0
         bowl -= down
         running += down

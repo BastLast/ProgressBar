@@ -17,8 +17,7 @@ import kotlin.math.min
  * The arrow of a computer clicks, not the finger: slide anywhere to move it, tap to click where it points. The mouse on
  * the desk does as the finger does. A window closed opens another one, as they do.
  *
- * HARDCORE: the mouse is the wrong way round, and so is all it does. There are five windows, one of which slips away when
- * it is about to be caught; and a click beside them is a fall.
+ * HARDCORE: the mouse is the wrong way round, and so is all it does; and a click beside a window is a fall.
  */
 class MouseArrow : Level() {
     @VisibleForTesting
@@ -33,8 +32,7 @@ class MouseArrow : Level() {
     internal var key = PLACES.first()
         private set
     private var open = 0
-    private val windows by lazy { hard(3, PLACES.size) }
-    override val fuse = 40
+    override val fuse = 30
 
     private var held: PointF? = null
     private val arrowBefore = PointF()
@@ -43,9 +41,8 @@ class MouseArrow : Level() {
     private var hit = 0f
     private val wave = PointF()
 
-    /** How much of its size a window has, and how long ago the one with eyes was first pointed at. */
+    /** How much of its size a window has. */
     private var grown = 1f
-    private var seen = -1f
     private var wonFor = 0f
 
     /** What a finger is worth for the arrow. */
@@ -97,7 +94,7 @@ class MouseArrow : Level() {
         if (isOver && hit == 0f && grown > 0.8f) {
             hit = 1f
             open++
-            filled = if (open == windows) FULL else FULL * open / windows
+            filled = FULL * open / PLACES.size
         } else if (isHard && hit == 0f) {
             fall()
         }
@@ -107,12 +104,11 @@ class MouseArrow : Level() {
         clicked = (clicked - seconds / WAVE_SECONDS).coerceAtLeast(0f)
         grown = min(1f, grown + seconds * 6)
         if (filled == FULL) wonFor += seconds
-        if (isHard && open == SLY) slipAway(seconds)
         if (hit > 0) {
             hit -= seconds / HIT_SECONDS
             if (hit <= 0) {
                 hit = 0f
-                if (open < windows) {
+                if (open < PLACES.size) {
                     key = PLACES[open]
                     grown = 0.2f
                 }
@@ -120,18 +116,10 @@ class MouseArrow : Level() {
         }
     }
 
-    /** Pointed at, it looks at the arrow, then goes elsewhere; once. */
-    private fun slipAway(seconds: Float) {
-        if (seen < 0 && hypot(arrow.x - key.first, arrow.y - key.second) < 90) seen = 0f
-        if (seen < 0 || seen > 1) return
-        seen += seconds / 0.35f
-        if (seen > 0.5f) key = (PLACES[SLY].first + 190 * min(1f, (seen - 0.5f) * 2)) to key.second
-    }
-
     private fun Canvas.paint() = crayon.run {
         canvas = this@paint
         computer(scene.reach, scene.edges.right + 4, scene.edges.bottom)
-        if (wonFor > 0) cascade(key.first, key.second, wonFor) else dialog(key.first, key.second, grown, max(0f, hit), isOver, if (open == SLY && isHard) min(1f, seen + 1.1f) else 0f)
+        if (wonFor > 0) cascade(key.first, key.second, wonFor) else dialog(key.first, key.second, grown, max(0f, hit), isOver)
         deskMouse(190 + arrow.x * 0.25f * if (isHard) -1 else 1, 202 + arrow.y * 0.05f * if (isHard) -1 else 1, scene.edges.bottom, (clicked * 3 - 2).coerceAtLeast(0f), isHard)
         if (clicked > 0) ripple(wave.x, wave.y, clicked)
         arrow(arrow.x, arrow.y, (clicked * 3 - 2).coerceAtLeast(0f))
@@ -147,8 +135,7 @@ class MouseArrow : Level() {
         const val WAVE_SECONDS = 0.7f
         const val HIT_SECONDS = 0.25f
 
-        /** Where the button of each window is, and which of them has eyes. */
-        val PLACES = listOf(215f to 90f, -200f to 94f, 20f to 86f, -230f to 84f, 120f to 92f)
-        const val SLY = 3
+        /** Where the button of each window is. */
+        val PLACES = listOf(215f to 90f, -200f to 94f, 20f to 86f)
     }
 }

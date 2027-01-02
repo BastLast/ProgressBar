@@ -190,7 +190,7 @@ class FloatingPieces : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         const val COLD = 40
         const val WARM = 75
         const val PATIENCE_SECONDS = 20
-        const val HOLD_SECONDS = 1f
+        const val HOLD_SECONDS = 0.8f
 
         /** In the hard version: how long to hold it, and how fast it turns, in radians per second. */
         const val HOLD_HARD_SECONDS = 1.6f
