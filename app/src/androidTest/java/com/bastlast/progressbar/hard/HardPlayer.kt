@@ -111,16 +111,23 @@ abstract class HardPlayer : LevelPlayer() {
     // What is asked of every level
 
     private fun win(id: Int): Boolean {
-        openHard(id).run {
-            // What moves with the phone is first told how it is held, by its own way
-            if (this !is SensorLevel) pastTheGrace()
-            ways.getValue(id)()
+        var level = openHard(id)
+        // What moves with the phone is first told how it is held, by its own way
+        if (level !is SensorLevel) level.pastTheGrace()
+        // Started again for nothing, as when the bell of 32 strikes while it opens: the hand plays the new try
+        if ((level as Level).isFallen && falls == 0) {
+            waitUntil { shown().let { it !== level && it is Level && it.javaClass.id == id && onScreen { it.hasWindowFocus() } } }
+            level = shown()!!.also { it.pastTheGrace() }
         }
+        level.run { ways.getValue(id)() }
         waitUntil(3) { hasWonHard(id) || falls > 0 }
         return hasWonHard(id) && falls == 0
     }
 
-    @Test fun aHandWinsEach() = ids.forEach { id -> assertTrue("$id: $falls falls", win(id)) }
+    @Test fun aHandWinsEach() = ids.forEach { id ->
+        val hasWon = win(id)
+        assertTrue("$id: $falls falls", hasWon)
+    }
 
     @Test fun aClumsyHandWinsToo() = ids.forEach { id ->
         reaction = 250

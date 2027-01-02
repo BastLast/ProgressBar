@@ -50,9 +50,15 @@ class HardLot5Test : HardPlayer() {
         32 to {
             fun second() = System.currentTimeMillis() % 20_000
             waitFor(25) { second() in 3_000L..10_000L }
-            val left = 20_000 - second() + (trembles() * 150).toLong()
-            rest(left)
-            tapHard(at(R.id.button))
+            // The finger is on the button before, and leaves it as it strikes: what a slow emulator hears late would be a fall
+            val left = 20_000 - second() - 50 + (trembles() * 120).toLong()
+            val strikes = SystemClock.uptimeMillis() + left
+            val button = near(at(R.id.button))
+            rest(strikes - 300 - SystemClock.uptimeMillis())
+            val down = SystemClock.uptimeMillis()
+            send(MotionEvent.ACTION_DOWN, down, button)
+            rest((strikes - SystemClock.uptimeMillis()).coerceAtLeast(0))
+            send(MotionEvent.ACTION_UP, down, button)
             rest(1_000)
         },
         // Up, then down again, or the reverse, and the phone is as it was

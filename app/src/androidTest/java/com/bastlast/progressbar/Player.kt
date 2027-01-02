@@ -44,8 +44,16 @@ abstract class Player {
     protected fun open(intent: Intent): Activity {
         context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
         val limit = SystemClock.uptimeMillis() + 30_000
+        var patience = SystemClock.uptimeMillis() + 5_000
         while (SystemClock.uptimeMillis() < limit) {
             rest(100)
+            // The notifications, which an earlier test pulled down, would cover all those that follow
+            if (SystemClock.uptimeMillis() > patience) {
+                shell("cmd statusbar collapse")
+                // A level won a moment ago may have opened the next one over this one
+                if (shown().let { it != null && it.componentName != intent.component }) context.startActivity(intent)
+                patience += 5_000
+            }
             // Until its window has the focus, touches go to the one before
             shown()?.takeIf { it.componentName == intent.component && onScreen { it.hasWindowFocus() } }?.let { return it.also { it.comeIn() } }
         }

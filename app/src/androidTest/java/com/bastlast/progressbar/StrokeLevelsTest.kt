@@ -261,7 +261,8 @@ class StrokeLevelsTest : LevelPlayer() {
         }
     }
 
-    @Test fun stepBack_banging() = mistake(55) {
+    /** The first two are a double tap, which is one step; after them, without a rest, no other. */
+    @Test fun stepBack_banging() = mistake(55, highest = 30) {
         live(FALL_MS)
         repeat(12) { press(on(0f, 60f)) }
         live(1_000)

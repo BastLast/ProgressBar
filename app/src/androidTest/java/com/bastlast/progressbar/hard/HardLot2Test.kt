@@ -172,8 +172,17 @@ class HardLot2Test : HardPlayer() {
 
     /** From the very edge: the system hears it, not the level. */
     private fun Activity.pullDown() {
-        val middle = resources.displayMetrics.widthPixels / 2
-        shell("input swipe $middle 2 $middle ${(200 * dp).toInt()} 250")
+        val middle = resources.displayMetrics.widthPixels / 2f
+        val down = SystemClock.uptimeMillis()
+        send(MotionEvent.ACTION_DOWN, down, middle to 2f)
+        for (step in 1..12) {
+            send(MotionEvent.ACTION_MOVE, down, middle to 2 + 200 * dp * step / 12)
+            rest(18)
+        }
+        send(MotionEvent.ACTION_UP, down, middle to 200 * dp)
+        // The notifications may have come along: put away, as a player does
+        rest(300)
+        shell("cmd statusbar collapse")
     }
 
     private fun Activity.balance() {
