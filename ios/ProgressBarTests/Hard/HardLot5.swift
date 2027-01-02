@@ -5,7 +5,8 @@ import XCTest
 extension SolveTests {
     /// The way of the game still wins these, and why.
     static let oldStillWins5 = [32: "started again, it goes by the clock of this Mac, which may be right by chance; see testTheBellIsCounted",
-                                31: "nothing harder there: the menu of the phone cannot be made harder, only longer"]
+                                31: "nothing harder there: the menu of the phone cannot be made harder, only longer",
+                                102: "the same slide, whose end is never at the same place: now and then it is where it was"]
 
     var hard5: [Int: () -> Void] {
         [

@@ -3,7 +3,7 @@ import UIKit
 /// Take a thief along the bar, under the only eye of the monster that guards a gem, while it is shut; freeze as soon as it
 /// opens: standing still, it is a plant.
 ///
-/// HARDCORE: the monster sleeps less, and it has ears: whoever runs is caught as well.
+/// HARDCORE: the monster has ears: whoever runs is caught as well.
 final class ShutEye: Level {
     enum Eye { case open, shut, warning, caught }
     private let ball = Grip()
@@ -64,8 +64,8 @@ final class ShutEye: Level {
         left -= dt
         if left <= 0 {
             switch state {
-            case .open: state = .shut; left = hard(.random(in: 0.9...1.9), .random(in: 0.8...1.5))
-            case .shut: state = .warning; left = hard(0.45, 0.35)
+            case .open: state = .shut; left = .random(in: 0.9...1.9)
+            case .shut: state = .warning; left = 0.45
             case .warning, .caught: state = .open; left = .random(in: 0.8...1.5); seen = x
             }
         }

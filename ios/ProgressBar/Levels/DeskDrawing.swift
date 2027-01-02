@@ -41,8 +41,8 @@ extension Crayon {
         }
     }
 
-    /// A window of the computer around its button. Some have eyes, and do not mean to be caught.
-    func dialog(_ x: CGFloat, _ y: CGFloat, _ grown: CGFloat, _ pressed: CGFloat, _ isOver: Bool, _ eyes: CGFloat) {
+    /// A window of the computer around its button.
+    func dialog(_ x: CGFloat, _ y: CGFloat, _ grown: CGFloat, _ pressed: CGFloat, _ isOver: Bool) {
         at(x, y - 10, wide: grown, high: grown) {
             box(-78, -52, 82, 54, 8, ground.faded(0.6))
             box(-80, -54, 80, 50, 8, shade(0.55))
@@ -50,12 +50,6 @@ extension Crayon {
             each(3) { dot in disc(-68 + dot * 11, -43, 3.5, shade(0.2)) }
             line(64, -47, 71, -40, shade(0.2), 2.5)
             line(71, -47, 64, -40, shade(0.2), 2.5)
-            if eyes > 0 {
-                for side in [-1, 1] as [CGFloat] {
-                    disc(side * 9, -58, 8, ink)
-                    disc(side * 9 + 3 * eyes, -56, 3.4, ground)
-                }
-            }
             let size = 1 - 0.1 * pressed
             at(0, 9, wide: size, high: size) {
                 if isOver { frame(-58, -32, 58, 32, 20, ink, 3.5) }
@@ -72,7 +66,7 @@ extension Crayon {
             let gone = step * 0.045
             if gone < since {
                 let fallen = abs(sin(1.2 + gone * 7)) * max(0.35, 1 - gone)
-                dialog(x - gone * 620, y + 26 - 120 * fallen + 40 * gone, 1, 0, false, 0)
+                dialog(x - gone * 620, y + 26 - 120 * fallen + 40 * gone, 1, 0, false)
             }
         }
     }
