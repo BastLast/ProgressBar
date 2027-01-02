@@ -180,7 +180,7 @@ final class Workshop: Screen {
         game.show(MadeLevel(game, recipe, from: colour, rank: item.isChain ? (item.reached + 1, item.recipes.count) : nil) { isWon in
             guard isWon else { back(); return }
             var item = item
-            if item.isReceived { item.code.map { game.achievements.wonReceived($0, item.reached) } } else { game.achievements.wonOwn(item) }
+            game.achievements.wonOwn(item)
             let isOver = item.win()
             shelf.save(item)
             // The colour goes on into the next one, as from a level of the game to the next

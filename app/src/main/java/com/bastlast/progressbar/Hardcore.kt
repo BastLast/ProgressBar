@@ -48,10 +48,6 @@ object Hardcore {
 
     // The achievements: what their texts say of them is in store/succes/hardcore
 
-    /** How many of the first levels have to be behind, once then twice. */
-    const val WARM = 25
-    const val WHITE_HOT = 75
-
     /** Levels won in a row without a fall. */
     const val SPOTLESS = 10
 
@@ -60,9 +56,6 @@ object Hardcore {
 
     /** A whole climb with fewer falls than that. */
     const val MASTERLY = 50
-
-    /** What is left of the fuse when a level is won, at most. */
-    const val CLOSE_MS = 1_000L
 
     // What it sounds like
 

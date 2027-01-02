@@ -289,7 +289,7 @@ final class HardTests: XCTestCase {
 
     // MARK: The achievements
 
-    private static let own: [Achievement] = [.ouch, .warmingUp, .whiteHot, .unbreakable, .notAScratch, .tenthRound, .masterstroke, .closeCall]
+    private static let own: [Achievement] = [.ouch, .unbreakable, .notAScratch, .tenthRound, .masterstroke]
     private var earned: [Achievement] { HardTests.own.filter { game.achievements.steps($0) == 1 } }
 
     /// Wins the level of the climb, out of reach of the screen.
@@ -320,21 +320,13 @@ final class HardTests: XCTestCase {
         XCTAssertTrue(earned.contains(.notAScratch))
     }
 
-    func testHigherAndHotter() {
+    func testToTheTop() {
         // A level this device cannot play, and one passed over, prevent nothing
         start(missing: [23])
         _ = game.hard.start()
         for _ in 0..<2 { game.hard.fall(1) }
         win(10)
         game.hard.passOver(game.hard.next!, isMissing: true)
-        while Levels.order.firstIndex(of: game.hard.next!)! < 24 { win() }
-        XCTAssertFalse(earned.contains(.warmingUp))
-        win()
-        XCTAssertTrue(earned.contains(.warmingUp))
-        while Levels.order.firstIndex(of: game.hard.next!)! < 74 { win() }
-        XCTAssertFalse(earned.contains(.whiteHot))
-        win()
-        XCTAssertTrue(earned.contains(.whiteHot))
         while game.hard.next != 100 { win() }
         XCTAssertFalse(earned.contains(.unbreakable))
         XCTAssertFalse(earned.contains(.masterstroke))
@@ -365,16 +357,7 @@ final class HardTests: XCTestCase {
         XCTAssertTrue(earned.contains(.tenthRound))
     }
 
-    func testTheLastSparkAndNothingInPractice() {
-        for mode in [Mode.practice, .climb] {
-            for left in [2.0, 0.5] {
-                if mode == .climb { climb(to: 36) } else { game.play(36, mode: .practice) }
-                pass(Hardcore.grace + level.fuse - left)
-                level.filled = 100
-                XCTAssertTrue(level.isWon)
-                XCTAssertEqual(earned.contains(.closeCall), mode == .climb && left == 0.5)
-            }
-        }
+    func testNothingInPractice() {
         game.play(3, mode: .practice)
         pass(2)
         level.fall()

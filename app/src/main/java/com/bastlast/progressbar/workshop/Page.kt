@@ -354,14 +354,14 @@ abstract class Page : Screen(R.layout.workshop) {
                 val now = shelf.find(errand.item.id)?.takeIf { it.recipes == errand.item.recipes } ?: return
                 val receipt = (answer as Errand.Answer.Code).receipt
                 shelf.save(now.shared(receipt.code, receipt.key))
-                achieve { Achievements.shared(this, now) }
+                achieve { Achievements.shared(this) }
                 changed()
                 show(receipt.code)
             }
             is Errand.Fetch -> {
                 val item = (answer as Errand.Answer.Level).item
                 shelf.save(item)
-                achieve { Achievements.received(this, item) }
+                achieve { Achievements.received(this) }
                 arrived(item)
             }
             is Errand.Report -> tell(words("w_reported"))

@@ -1,8 +1,5 @@
 Au | Breek je eerste balk in een HARDCORE-ronde.
-Het wordt warm | Kom voorbij de eerste 25 levels van een HARDCORE-ronde.
-Witheet | Kom voorbij de eerste 75 levels van een HARDCORE-ronde.
 Onverwoestbaar | Haal het einde van een HARDCORE-ronde.
 Geen schrammetje | Win tien levels op rij zonder een balk te breken in een HARDCORE-ronde.
 Tiende ronde | Win in een HARDCORE-ronde een level dat minstens negen balken heeft gebroken.
 Meesterhand | Voltooi een HARDCORE-ronde met minder dan 50 gebroken balken.
-Op het nippertje | Er was nauwelijks een vonk over.

@@ -1,11 +1,5 @@
 Fait maison | Fabriquez un niveau et réussissez-le.
-Chef d’atelier | Réussissez cinq niveaux de votre fabrication.
 Où est la barre ? | Fabriquez et réussissez un niveau sans aucune barre.
-Savant fou | Utilisez trois capteurs différents dans un de vos niveaux et réussissez-le.
-Pris à son propre piège | Ratez dix fois vos propres niveaux.
 Réaction en chaîne | Terminez une chaîne d’au moins trois niveaux.
-À vous de jouer | Partagez un niveau.
-De fil en aiguille | Partagez une chaîne.
-Vous avez du courrier | Recevez un niveau grâce à un code.
-Livraison spéciale | Recevez une chaîne grâce à un code.
-Bon public | Réussissez dix niveaux reçus.
+À vous de jouer | Partagez un niveau ou une chaîne.
+Vous avez du courrier | Recevez un niveau ou une chaîne grâce à un code.

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   The identifiers of Google Play Games, in the format the Play Console gives them (Achievements, "Get resources"):
-  once store/succes is imported, copy here the 38 values starting with "Cgk". The names are those the console
+  once store/succes is imported, copy here the 29 values starting with "Cgk". The names are those the console
   makes from the English names of the achievements. An empty one is simply not sent.
 -->
 <resources>
@@ -24,26 +24,17 @@
     <string name="achievement_just_for_fun" translatable="false">CgkI14yi64wTEAIQDQ</string>
     <!-- Those of the workshop, still to be created in the console: nothing is sent of them until then -->
     <string name="achievement_home_made" translatable="false" />
-    <string name="achievement_foreman" translatable="false" />
     <string name="achievement_not_a_bar_in_sight" translatable="false" />
-    <string name="achievement_mad_scientist" translatable="false" />
-    <string name="achievement_own_trap" translatable="false" />
     <string name="achievement_chain_reaction" translatable="false" />
     <string name="achievement_your_turn" translatable="false" />
-    <string name="achievement_one_after_another" translatable="false" />
     <string name="achievement_you_have_mail" translatable="false" />
-    <string name="achievement_special_delivery" translatable="false" />
-    <string name="achievement_good_audience" translatable="false" />
 
     <!-- Those of the HARDCORE mode, likewise -->
     <string name="achievement_ouch" translatable="false" />
-    <string name="achievement_warming_up" translatable="false" />
-    <string name="achievement_white_hot" translatable="false" />
     <string name="achievement_unbreakable" translatable="false" />
     <string name="achievement_not_a_scratch" translatable="false" />
     <string name="achievement_tenth_round" translatable="false" />
     <string name="achievement_masterstroke" translatable="false" />
-    <string name="achievement_close_call" translatable="false" />
 
     <string name="achievement_cool_head" translatable="false">CgkI14yi64wTEAIQDw</string>
     <string name="achievement_steady_hand" translatable="false">CgkI14yi64wTEAIQCA</string>

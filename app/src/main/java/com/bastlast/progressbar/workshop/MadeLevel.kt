@@ -292,7 +292,7 @@ class MadeLevel : LevelPage() {
         }
         // It may have been won, changed or thrown away meanwhile
         val now = shelf.find(item?.id) ?: return finish()
-        if (now.isReceived) now.code?.let { Achievements.wonReceived(this, it, now.reached) } else Achievements.wonOwn(this, now)
+        Achievements.wonOwn(this, now)
         shelf.save(now.won())
         if (now.isAtItsEnd) {
             if (now.isChain) Achievements.finishedChain(this, now.recipes.size)
@@ -311,10 +311,6 @@ class MadeLevel : LevelPage() {
 
     /** Before its end, whichever way. */
     override fun finish() {
-        if (!isLeft && draft != null && ::game.isInitialized && !game.isOver) {
-            Achievements.lostOwn(this)
-            TheShop.count(this)
-        }
         isLeft = true
         super.finish()
     }

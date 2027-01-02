@@ -33,16 +33,12 @@ enum Hardcore {
 
     // MARK: The achievements. What their texts say of them is in store/succes/hardcore
 
-    /// How many of the first levels have to be behind, once then twice.
-    static let warm = 25, whiteHot = 75
     /// Levels won in a row without a fall.
     static let spotless = 10
     /// Falls on a level, then won all the same.
     static let tenthRound = 9
     /// A whole climb with fewer falls than that.
     static let masterly = 50
-    /// Seconds left of the fuse when a level is won, at most.
-    static let close = 1.0
 
     // MARK: What it sounds like
 

@@ -85,7 +85,6 @@ class CodesTest : WorkshopPlayer() {
         assertTrue(waitUntil(5) { kept().received.last().isWon })
         assertEquals("K7QM2X", kept().received.last().code)
         assertTrue(hasEarned(Achievement.MAIL))
-        assertEquals(1, Achievements.steps(context, Achievement.AUDIENCE))
         assertFalse(hasEarned(Achievement.HOME_MADE))
         // Once it is there, nobody is asked again
         shown()!!.press("code")

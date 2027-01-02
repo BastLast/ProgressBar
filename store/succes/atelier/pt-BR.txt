@@ -1,11 +1,5 @@
 Feito em casa | Crie um nível e vença.
-Chefe da oficina | Vença cinco níveis criados por você.
 Cadê a barra? | Crie e vença um nível sem nenhuma barra.
-Cientista maluco | Use três sensores diferentes em um dos seus níveis e vença.
-O feitiço contra o feiticeiro | Falhe dez vezes nos seus próprios níveis.
 Reação em cadeia | Termine uma sequência de pelo menos três níveis.
-Sua vez | Compartilhe um nível.
-Um atrás do outro | Compartilhe uma sequência.
-Chegou correspondência | Receba um nível por meio de um código.
-Entrega especial | Receba uma sequência por meio de um código.
-Público fiel | Vença dez níveis recebidos.
+Sua vez | Compartilhe um nível ou uma sequência.
+Chegou correspondência | Receba um nível ou uma sequência por meio de um código.

@@ -1,11 +1,5 @@
 Fatto in casa | Crea un livello e vincilo.
-Capo officina | Vinci cinque livelli creati da te.
 Dov’è la barra? | Crea e vinci un livello senza nessuna barra.
-Scienziato pazzo | Usa tre sensori diversi in uno dei tuoi livelli e vincilo.
-Chi la fa l’aspetti | Fallisci dieci volte nei tuoi stessi livelli.
 Reazione a catena | Finisci una catena di almeno tre livelli.
-Tocca a te | Condividi un livello.
-Uno tira l’altro | Condividi una catena.
-C’è posta per te | Ricevi un livello grazie a un codice.
-Consegna speciale | Ricevi una catena grazie a un codice.
-Buon pubblico | Vinci dieci livelli ricevuti.
+Tocca a te | Condividi un livello o una catena.
+C’è posta per te | Ricevi un livello o una catena grazie a un codice.

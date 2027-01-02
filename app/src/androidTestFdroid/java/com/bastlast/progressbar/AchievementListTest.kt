@@ -47,7 +47,7 @@ class AchievementListTest : Player() {
 
     /** Nobody can share a level from here yet: what rewards it is not told of. */
     @Test fun whatIsOutOfReachIsNotListed() {
-        val ofCodes = listOf(Achievement.YOUR_TURN, Achievement.ONE_AFTER_ANOTHER, Achievement.MAIL, Achievement.PARCEL, Achievement.AUDIENCE)
+        val ofCodes = listOf(Achievement.YOUR_TURN, Achievement.MAIL)
         assertEquals(if (TheMail.isHere(context)) emptyList() else ofCodes, Achievement.entries - Achievements.all(context).toSet())
     }
 
@@ -135,7 +135,7 @@ class AchievementListTest : Player() {
     }
 
     @Test fun theSecretOnesShowOnlyOnceEarned() {
-        val secrets = listOf(Achievement.OWN_TRAP, Achievement.CLOSE_CALL, Achievement.COOL_HEAD, Achievement.STEADY_HAND, Achievement.PURR, Achievement.GOOD_COMPANY)
+        val secrets = listOf(Achievement.COOL_HEAD, Achievement.STEADY_HAND, Achievement.PURR, Achievement.GOOD_COMPANY)
         assertEquals(secrets, Achievement.entries.filter { Trophies.isSecret(context, it) })
         val secret = context.getString(R.string.achievement_secret)
         said().let { said -> secrets.forEach { assertEquals(secret, said.of(it)) } }

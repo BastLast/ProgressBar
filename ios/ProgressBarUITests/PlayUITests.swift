@@ -384,7 +384,7 @@ final class SystemTests: Player {
         launch()
         let cup = app.buttons["cup"]
         XCTAssertTrue(cup.waitForExistence(timeout: 30))
-        XCTAssertTrue(cup.label.contains("0/38"))
+        XCTAssertTrue(cup.label.contains("0/29"))
         cup.tap()
         // Never silence: either the sign-in of Apple, which is another process, or the words of the game
         let words = app.staticTexts["Game Center did not connect"]

@@ -120,7 +120,7 @@ extension Screen {
             guard var now = shelf.items.first(where: { $0.id == item.id }), now.recipes == item.recipes else { return }
             now.shared(receipt.code, receipt.key)
             shelf.save(now)
-            self.game.achievements.shared(now)
+            self.game.achievements.shared()
             self.game.achievements.send()
             Sounds.shared.play(.token)
             self.show(receipt.code)
@@ -154,7 +154,7 @@ extension Screen {
         guard let post = Post.shared else { return }
         wait({ try await post.fetch(code) }, then: { [unowned self] item in
             shelf.save(item)
-            self.game.achievements.received(item)
+            self.game.achievements.received()
             self.game.achievements.send()
             Sounds.shared.play(.token)
             then(item)
