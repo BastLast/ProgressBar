@@ -43,6 +43,8 @@ final class Run {
         store.set(progress.possible.first ?? 0, forKey: "run.next")
         elapsed = 0
         passed = 0
+        // All is as new: nobody is still hiding on the bar of the first level
+        progress.lostPercent = .home
         save()
         return goOn()
     }

@@ -24,7 +24,9 @@ import com.bastlast.progressbar.levels.AirplaneMode
 import com.bastlast.progressbar.levels.Falls
 import com.bastlast.progressbar.levels.Flashlight
 import com.bastlast.progressbar.levels.Level
+import com.bastlast.progressbar.levels.LostPercent
 import com.bastlast.progressbar.levels.NinetyNine
+import com.bastlast.progressbar.levels.OneButton
 import com.bastlast.progressbar.levels.SafeCracking
 import com.bastlast.progressbar.levels.SafeLock
 import com.bastlast.progressbar.levels.Scene
@@ -41,6 +43,8 @@ import kotlin.random.Random
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Before
@@ -627,39 +631,78 @@ class PhoneLevelsTest : LevelPlayer() {
         live(2_000)
     }
 
-    private fun stuck(): Activity = start(99).also { it.live(2_500) }
-
-    @Test fun ninetyNine_backThenAgain() {
-        stuck().run { onScreen { finish() } }
-        rest(1_000)
-        open(Intent(context, NinetyNine::class.java)).live(1_200)
-        assertWon(99)
-    }
-
-    /** As when a call comes: another screen covers the game, which then comes back as it was. */
-    @Test fun ninetyNine_throughAnotherScreen() {
-        stuck()
-        shell("am start -a android.settings.SETTINGS")
-        rest(2_500)
-        assertFalse(hasWon(99))
-        shell("input keyevent KEYCODE_BACK")
-        rest(2_000)
-        assertWon(99)
-    }
-
-    @Test fun ninetyNine_staying() {
-        val level = stuck()
-        repeat(5) { press(level.on(0f, 120f)) }
-        level.live(700)
+    /** The bar fills, then its last percent runs away. */
+    private fun fled(): NinetyNine = (start(99) as NinetyNine).also { level ->
+        assertTrue(waitUntil(40) { onScreen { level.phase } == NinetyNine.Phase.GONE })
         assertEquals(99, level.filled())
-        // Neither a screen made again nor another look is a way out
+        assertEquals(LostPercent.FLED, LostPercent.of(context))
+    }
+
+    private fun levelOne() = open(Intent(context, OneButton::class.java)) as OneButton
+
+    /** Not right on it: it is small. */
+    private fun OneButton.touchTheGuest() = press(on(reach - 58, -50f))
+
+    /** By the list of levels, as anyone goes there. */
+    @Test fun ninetyNine_throughLevelOne() {
+        fled().run { onScreen { finish() } }
+        open(Intent(context, LevelChoice::class.java)).let { list -> onScreen { list.findViewById<ViewGroup>(R.id.levels).getChildAt(0).performClick() } }
+        assertTrue(waitUntil { shown() is OneButton })
+        rest(1_000)
+        (shown() as OneButton).run {
+            assertNotNull(onScreen { guest })
+            touchTheGuest()
+        }
+        assertWon(99)
+        assertEquals(LostPercent.HOME, LostPercent.of(context))
+        assertEquals("fetching it is no defeat", 0, Achievements.steps(context, Achievement.REMATCH))
+        // All is as new
+        assertNull(levelOne().let { onScreen { it.guest } })
+    }
+
+    /** What is written down is all that a killed game keeps. */
+    @Test fun ninetyNine_outlivesTheGame() {
+        fled()
+        val again = open(Intent(context, NinetyNine::class.java)) as NinetyNine
+        assertEquals("not the whole story again", NinetyNine.Phase.GONE, onScreen { again.phase })
+        assertEquals(99, again.filled())
+        again.live(2_000)
+        assertFalse("coming back is not enough", hasWon(99))
+        // Killed as it was caught: it is on its way
+        LostPercent.write(context, LostPercent.CAUGHT)
+        assertNull(levelOne().let { onScreen { it.guest } })
+        open(Intent(context, NinetyNine::class.java))
+        assertWon(99)
+        assertEquals(LostPercent.HOME, LostPercent.of(context))
+    }
+
+    @Test fun ninetyNine_theDoorIsLocked() {
+        val level = fled()
+        assertFalse(onScreen { level.isAjar })
+        repeat(5) {
+            press(onScreen { level.doorAt }.let { level.on(it.first, it.second) })
+            press(onScreen { level.holeAt }.let { level.on(it.first, it.second) })
+        }
+        // Neither a screen made again nor another look is a way in
         onScreen { level.recreate() }
         rest(2_000)
         Look.choose(context, Look.FULL)
         shown()!!.let { again -> onScreen { again.recreate() } }
         rest(2_500)
         Look.choose(context, Look.COLOUR)
+        assertEquals(NinetyNine.Phase.GONE, onScreen { (shown() as NinetyNine).phase })
         assertEquals(99, shown()!!.filled())
         assertFalse(hasWon(99))
+    }
+
+    @Test fun ninetyNine_levelOneIsPlayedAsAlways() {
+        LostPercent.write(context, LostPercent.FLED)
+        open(1).run {
+            assertNotNull(onScreen { (this as OneButton).guest })
+            repeat(5) { press(at(R.id.button)) }
+        }
+        assertWon(1)
+        assertEquals("it is still there", LostPercent.FLED, LostPercent.of(context))
+        assertNull("not in the HARDCORE mode", (open(Mode.PRACTICE.open(context, OneButton::class.java)) as OneButton).let { onScreen { it.guest } })
     }
 }

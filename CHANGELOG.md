@@ -13,6 +13,7 @@ Your turn to make the levels, and the same ones but worse
 - Ten broken bars on a level and it can be left behind; any level behind can be practised
 - Nearly 80 levels drawn anew: a lift that will not take everyone, a seesaw with a child up in the air, a fox who plays cards…
 - Several puzzles reworked, and a few that changed places, for an order with fewer bumps
+- Level 99 is a new one: its last percent has run away, and has to be fetched where it all began
 - What is seen to make a noise is heard: the cuckoo, the parrot, the accordion, the trombone
 - Two hints for every level, offered after a minute and found again as they were left
 - A level skipped for a token is easier to find again: win it and the token comes back

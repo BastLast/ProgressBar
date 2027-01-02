@@ -19,7 +19,7 @@ class Level: Screen {
     private(set) var time = 0.0
     private var lastMistake = -1.0
     /// Whether it is played against the clock, as part of a run.
-    private let inRun: Bool
+    let inRun: Bool
     private let clock: Text
     /// Whether it is the level of the game, or its version of the HARDCORE mode.
     let mode: Mode

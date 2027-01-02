@@ -224,8 +224,8 @@
 "hint_97_2" = "It has to want to. What does a cat run after?";
 "hint_98_1" = "It is already pressed.";
 "hint_98_2" = "It is stuck at the bottom. Help it back up.";
-"hint_99_1" = "Stuck. You have seen that happen elsewhere.";
-"hint_99_2" = "What do you do when an app freezes?";
+"hint_99_1" = "One percent is missing. Where did it run off to?";
+"hint_99_2" = "It went back to where it all began. Go and fetch it.";
 "hint_9_1" = "It will not sit still. Neither should you.";
 "hint_9_2" = "It only runs when you touch it. Keep after it, quickly.";
 "hint_sure" = "Show a hint?";
@@ -350,7 +350,7 @@
 "scene96" = "A bar full to three fifths, a big empty glass and a small full one; between them a barman with a moustache keeps an eye on you";
 "scene97" = "A cat sleeping on the bar";
 "scene98" = "A robot holds the bar over its head; a button, already pressed, is stuck in its mouth, and makes it cough";
-"scene99" = "99 percent, and a wheel that keeps turning";
+"scene99" = "The bar stops at 99 percent, with an empty place at its end; below it, a small door bears the number 1, and somebody is behind it";
 "settings" = "Settings";
 "share" = "Share";
 "share_end" = "I won the %1$d levels of Progressbar. Your turn!";

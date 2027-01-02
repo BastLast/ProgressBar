@@ -224,8 +224,8 @@
 "hint_97_2" = "Ia harus mau sendiri. Kucing suka mengejar apa?";
 "hint_98_1" = "Sudah tertekan.";
 "hint_98_2" = "Ia tersangkut di bawah. Bantu ia naik lagi.";
-"hint_99_1" = "Macet. Kamu pernah mengalaminya di tempat lain.";
-"hint_99_2" = "Apa yang kamu lakukan kalau aplikasi macet?";
+"hint_99_1" = "Kurang satu persen. Kabur ke mana dia?";
+"hint_99_2" = "Dia kembali ke tempat semuanya bermula. Jemput dia.";
 "hint_9_1" = "Dia tidak bisa diam. Kamu juga jangan.";
 "hint_9_2" = "Dia hanya kabur kalau disentuh. Kejar terus, yang cepat.";
 "hint_sure" = "Lihat petunjuk?";
@@ -350,7 +350,7 @@
 "scene96" = "Bar yang terisi tiga perlima, gelas besar kosong dan gelas kecil penuh; di antaranya, bartender berkumis mengawasimu";
 "scene97" = "Kucing yang tidur di atas bar";
 "scene98" = "Robot mengangkat bar di atas kepalanya; tombol yang sudah tertekan tersangkut di mulutnya dan membuatnya batuk";
-"scene99" = "99 persen, dan roda yang terus berputar";
+"scene99" = "Bar berhenti di 99 persen, dengan tempat kosong di ujungnya; di bawahnya ada pintu kecil bernomor 1, dan ada seseorang di baliknya";
 "settings" = "Setelan";
 "share" = "Bagikan";
 "share_end" = "Aku menamatkan %1$d level Progressbar. Giliranmu!";
