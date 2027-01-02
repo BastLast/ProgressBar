@@ -30,7 +30,7 @@ extension SolveTests {
 
     func tapHard(_ p: CGPoint) { if !isOver { tap(near(p)) } }
     func pressHard(_ name: String) { if !isOver { tapHard(middle(name)) } }
-    func dragHard(_ points: [CGPoint], in seconds: Double = 0.3) { if !isOver { drag(points.map(near), in: seconds) } }
+    func dragHard(_ points: [CGPoint], in seconds: Double = 0.3, up: Bool = true) { if !isOver { drag(points.map(near), in: seconds, up: up) } }
 
     /// Waits for something to be seen, then for the hand to follow.
     func waitFor(_ seconds: Double = 20, _ isSeen: () -> Bool) {

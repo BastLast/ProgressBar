@@ -55,6 +55,9 @@ class Scene(
     var touchedAt = 0L
         private set
 
+    /** Where a finger that joins the first one came down. */
+    val another = PointF()
+
     /** Seconds the drawing has lived. */
     var time = 0f
         private set
@@ -123,6 +126,7 @@ class Scene(
     override fun onTouchEvent(event: MotionEvent): Boolean {
         finger.set(toX(event.x), toY(event.y))
         touchedAt = event.eventTime
+        if (event.actionMasked == MotionEvent.ACTION_POINTER_DOWN) another.set(toX(event.getX(event.actionIndex)), toY(event.getY(event.actionIndex)))
         touch(event.actionMasked, finger)
         return true
     }

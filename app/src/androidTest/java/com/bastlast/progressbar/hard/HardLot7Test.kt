@@ -148,15 +148,21 @@ class HardLot7Test : HardPlayer() {
         },
         // Slowly, and without a move as long as the watchman is near
         89 to { crackWatched() },
-        // Laid down three times, and pressed before it is up again
+        // Held down with a finger, and pressed with another
         88 to {
-            while (!isOver) {
-                react()
-                glide(44f to 88f, 74f to 118f, during = 150)
-                react()
-                tapHard(on(-60f, 112f))
-                rest(1_400)
+            react()
+            val down = SystemClock.uptimeMillis()
+            send(MotionEvent.ACTION_DOWN, down, on(44f, 74f))
+            for (step in 1..10) {
+                send(MotionEvent.ACTION_MOVE, down, on(44f + 4.4f * step, 74f + 4.4f * step))
+                rest(15)
             }
+            react()
+            val hands = arrayOf(on(88f, 118f), near(on(-60f, 118f)))
+            send(MotionEvent.ACTION_POINTER_DOWN or (1 shl MotionEvent.ACTION_POINTER_INDEX_SHIFT), down, *hands)
+            send(MotionEvent.ACTION_POINTER_UP or (1 shl MotionEvent.ACTION_POINTER_INDEX_SHIFT), down, *hands)
+            send(MotionEvent.ACTION_UP, down, hands[0])
+            rest(1_400)
         }
     ).mapValues { (_, way) -> unhurried(way) }
 

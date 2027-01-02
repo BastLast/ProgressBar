@@ -123,9 +123,10 @@ extension SolveTests {
                 while !self.isOver {
                     self.react()
                     let eight = self.middle("eight")
-                    self.dragHard([self.at(eight.x, eight.y - 30), self.at(eight.x + 21, eight.y - 21), self.at(eight.x + 30, eight.y)])
+                    self.dragHard([self.at(eight.x, eight.y - 30), self.at(eight.x + 21, eight.y - 21), self.at(eight.x + 30, eight.y)], up: false)
                     self.react()
-                    self.pressHard("key")
+                    // The other hand
+                    self.press("key")
                     self.wait(1.3)
                 }
             }
