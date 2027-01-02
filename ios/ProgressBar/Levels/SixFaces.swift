@@ -4,7 +4,8 @@ import UIKit
 /// The phone is a die: show each of its six faces to the sky. A small phone with pips turns as the real one does, and an
 /// acrobat runs to stay on top of it; the bar is its six faces, and the one looking up fills there.
 ///
-/// HARDCORE: one face at a time, the one that jumps in the bar. Held on another, the acrobat falls.
+/// HARDCORE: one face at a time, the one that jumps in the bar. Held on another, the acrobat falls; but for the two that
+/// let it be read, the screen and the top.
 final class SixFaces: Level {
     override var isStepFelt: Bool { false }
 
@@ -40,7 +41,7 @@ final class SixFaces: Level {
     private var acrobat: Picture!, tiles: Picture!
     /// In the hard version: the faces still to come, in their order; how long a wrong one was held; the one it lay on when asked.
     private var order: [Int] = [], wrong = 0.0, excused: Int?, isMoved = false
-    private static let wrongSeconds = 1.1
+    private static let wrongSeconds = 1.1, readable = [0, 2]
     /// Where the sky has to be, seen from the phone.
     var asked: SIMD3<Double>? { order.first.map { sides[$0].up } }
     override var fuse: Double { 60 }
@@ -135,7 +136,7 @@ final class SixFaces: Level {
         // As it was held before anything was asked, it is no mistake
         if !isMoved, let top { excused = excused ?? top; isMoved = top != excused }
         if top != excused && top != nil { excused = nil }
-        wrong = top != nil && top != order.first && top != excused && sides[top!].stamped == nil ? wrong + dt : 0
+        wrong = top != nil && top != order.first && top != excused && !SixFaces.readable.contains(top!) && sides[top!].stamped == nil ? wrong + dt : 0
         if wrong > SixFaces.wrongSeconds { fall() }
     }
 

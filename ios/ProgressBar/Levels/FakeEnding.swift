@@ -3,7 +3,8 @@ import UIKit
 
 /// The end of the game, as `TheEnd` draws it. But one bar is not full: that of this very level.
 ///
-/// HARDCORE: it is nearly full, another one takes its place every now and then, and a full one touched is a fall.
+/// HARDCORE: it is nearly full, another one takes its place every now and then, and a full one touched is a fall. It
+/// trembles before it goes, and a finger on its way there is forgiven.
 final class FakeEnding: Level {
     override var patience: Double { 10 }
 
@@ -12,8 +13,10 @@ final class FakeEnding: Level {
     private var began = 0.0, isFound = false
     private lazy var stuck = place - 1
     /// Seconds before another one takes its place, in the hard version.
-    private static let stays = 4.0
+    private static let stays = 4.0, trembles = 0.5, late = 0.3
     private var moves = 1
+    /// The one before, and when it filled up.
+    private var before = 0, leftAt = -1.0
     override var fuse: Double { 25 }
     private static let columns = 10, wide: CGFloat = 56, high: CGFloat = 11, pace = 0.02
 
@@ -76,8 +79,10 @@ final class FakeEnding: Level {
     override func down(_ p: CGPoint) {
         guard !isFound else { return }
         let at = convert(p, to: field), aim = bars[stuck]
-        if abs(at.x - aim.center.x) < 42 && abs(at.y - aim.center.y) < 27 && time - began > Double(stuck) * FakeEnding.pace + 0.35 {
+        func isOn(_ small: Bar) -> Bool { abs(at.x - small.center.x) < 42 && abs(at.y - small.center.y) < 27 }
+        if isOn(aim) && time - began > Double(stuck) * FakeEnding.pace + 0.35 {
             isFound = true
+            aim.transform = .identity
             aim.layer.removeAllAnimations()
             aim.set(100)
             aim.beat(1.5, 0.35)
@@ -87,7 +92,7 @@ final class FakeEnding: Level {
                   let near = bars.filter({ $0 !== aim }).min(by: { $0.center.distance(to: at) < $1.center.distance(to: at) }) {
             near.hop(7, 0.3)
             tap(.light)
-            if hasPoured { fall() }
+            if hasPoured && !(time - leftAt < FakeEnding.late && isOn(bars[before])) { fall() }
         }
     }
 
@@ -97,6 +102,9 @@ final class FakeEnding: Level {
     /// It fills up, and one of the others comes down.
     private func move() {
         moves += 1
+        before = stuck
+        leftAt = time
+        bars[stuck].transform = .identity
         bars[stuck].set(100)
         bars[stuck].accessibilityIdentifier = nil
         stuck = Array(bars.indices).filter { $0 != stuck }.randomElement() ?? stuck
@@ -107,7 +115,10 @@ final class FakeEnding: Level {
     /// Now and then it tries again, and falls back.
     override func tick(_ dt: Double) {
         let since = sincePoured
-        if isHard && since > Double(moves) * FakeEnding.stays && !isFound { move() }
+        if isHard && !isFound {
+            let left = Double(moves) * FakeEnding.stays - since
+            if left < 0 { move() } else { bars[stuck].transform = .init(translationX: left < FakeEnding.trembles ? CGFloat(sin(since * 60)) * 3 : 0, y: 0) }
+        }
         if since > 0 && !isFound { bars[stuck].set(stop + 12 * pow(max(0, sin(since * 3)), 3)) }
     }
 }
