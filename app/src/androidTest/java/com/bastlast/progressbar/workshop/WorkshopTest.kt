@@ -6,15 +6,19 @@ import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraManager
 import android.view.KeyEvent
 import android.view.View
+import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.HorizontalScrollView
 import android.widget.ScrollView
+import android.widget.TextView
+import androidx.core.view.descendants
 import com.bastlast.progressbar.Achievement
 import com.bastlast.progressbar.Achievements
 import com.bastlast.progressbar.MainActivity
 import com.bastlast.progressbar.Progress
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.Run
+import com.bastlast.progressbar.paint
 import kotlin.math.abs
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -117,6 +121,19 @@ class WorkshopTest : WorkshopPlayer() {
             assertEquals(words("w_do_mood_happy"), reads("step"))
         }
         assertEquals(Step(Step.Kind.MOOD, 1, mood = Thing.Mood.HAPPY), draft.recipe.rules.single().then.single())
+    }
+
+    /** In any look: the levels shown there have the colours of theirs, and the page has its own. */
+    @Test fun theNamesOfTheTemplatesCanBeRead() {
+        for (look in com.bastlast.progressbar.Look.entries) {
+            com.bastlast.progressbar.Look.choose(context, look)
+            val name = words("w_from_${Templates.ALL.first().first}")
+            open(TemplatesPage::class.java).run {
+                val (written, page) = onScreen { (window.decorView as ViewGroup).descendants.filterIsInstance<TextView>().first { it.text.toString() == name }.currentTextColor to paint(R.attr.ground) }
+                assertTrue("$look", androidx.core.graphics.ColorUtils.calculateContrast(written, page) > 4)
+            }
+        }
+        com.bastlast.progressbar.Look.choose(context, com.bastlast.progressbar.Look.COLOUR)
     }
 
     @Test fun leavingOnesOwnLevelGoesBackToIt() {

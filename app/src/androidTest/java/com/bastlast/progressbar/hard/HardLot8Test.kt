@@ -168,6 +168,9 @@ class HardLot8Test : HardPlayer() {
         }
     )
 
+    /** Another test may have left it in level 1. */
+    @Before fun bringTheLostPercentHome() = LostPercent.write(context, LostPercent.HOME)
+
     private fun behindTheDoor(): NinetyNine = (openHard(99) as NinetyNine).also { level ->
         level.waitFor { level.phase == NinetyNine.Phase.GONE }
         level.touch(level.doorAt)
@@ -185,8 +188,7 @@ class HardLot8Test : HardPlayer() {
         assertEquals(1, falls)
         // The next try starts at the door
         assertTrue(waitUntil { shown().let { it is NinetyNine && it !== level } })
-        val next = shown() as NinetyNine
-        assertEquals(NinetyNine.Phase.GONE, onScreen { next.phase })
+        assertEquals(NinetyNine.Phase.GONE, (shown() as NinetyNine).let { again -> onScreen { again.phase } })
     }
 
     /** Nothing is written down there, and a new climb starts from nothing. */
