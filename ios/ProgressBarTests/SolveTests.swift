@@ -793,4 +793,21 @@ final class SolveTests: XCTestCase {
         press("leave")
         XCTAssertEqual(game.progress.skipped[2], .free)
     }
+
+    /// On the right note, but for the little way a finger slips as it leaves.
+    func testTheSlideForgivesAFingerThatSlips() {
+        for (slip, isEnough) in [(20, true), (-60, false)] as [(CGFloat, Bool)] {
+            open(8)
+            wait(0.5)
+            let thumb = middle("thumb"), right = at(thumb.x + SliderStop.travel * 0.62, thumb.y)
+            drag([thumb, right], in: 0.4, up: false)
+            wait(isEnough ? 0.05 : 0.5)
+            let grip = find("thumb") as! Grip
+            grip.move(at(right.x + slip, right.y), clock)
+            if !isEnough { wait(0.3) }
+            grip.end(at(right.x + slip, right.y), clock)
+            wait(0.3)
+            XCTAssertEqual(isWon, isEnough)
+        }
+    }
 }

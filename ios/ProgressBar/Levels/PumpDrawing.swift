@@ -20,12 +20,12 @@ extension Crayon {
         }
     }
 
-    /// The pump on its feet, and its pipe up to the bar, where each stroke goes by.
+    /// The pump on its feet, and its pipe up to the bar, where each stroke goes by. It comes in from below: a camera may be beside.
     func pump(_ reach: CGFloat, _ top: CGFloat, _ handle: CGFloat, _ strokes: [CGFloat]) {
-        let left = -reach - 12
+        let left = -reach + 36
         let pipe = from(-24, 176) {
-            $0.curve(-110, 206, left + 60, 150, left - 6, 96)
-            $0.curve(left - 26, 60, left - 24, 20, left, 2)
+            $0.curve(-110, 206, left + 6, 190, left, 96)
+            $0.curve(left - 2, 66, left, 40, left, 8)
         }
         trace(pipe, shade(0.45), 8)
         trace(pipe, shade(0.62), 2.5)
@@ -35,8 +35,8 @@ extension Crayon {
                 let isLow = stroke < 0.65
                 let t = either(isLow, stroke / 0.65, (stroke - 0.65) / 0.35)
                 let u = 1 - t
-                let x = either(isLow, mixed(u, t, -24, -110, left + 60, left - 6), mixed(u, t, left - 6, left - 26, left - 24, left))
-                let y = either(isLow, mixed(u, t, 176, 206, 150, 96), mixed(u, t, 96, 60, 20, 2))
+                let x = either(isLow, mixed(u, t, -24, -110, left + 6, left), mixed(u, t, left, left - 2, left, left))
+                let y = either(isLow, mixed(u, t, 176, 206, 190, 96), mixed(u, t, 96, 66, 40, 8))
                 disc(x, y, 9, fill)
             }
         }

@@ -10,6 +10,7 @@ import androidx.core.view.updateLayoutParams
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.Sound
 import com.bastlast.progressbar.Sounds
+import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.sin
@@ -30,6 +31,9 @@ class SliderStop : Level(R.layout.slider) {
     private var position = 0f
     private var shown = 0f
     private var value = 0f
+
+    /** How right it was lately, and when: a finger slips as it is lifted. */
+    private val lately = ArrayDeque<Pair<Float, Float>>()
     private var isHeld = false
     private var blow = 0f
     private var right = 0f
@@ -64,8 +68,9 @@ class SliderStop : Level(R.layout.slider) {
                     fall()
                     return
                 }
-                // A finger is not that precise: almost full is full
-                filled = if (value >= ALMOST_FULL) FULL else value.toInt()
+                // A finger is not that precise: almost full is full, were it just before it was lifted
+                val best = lately.filter { scene.time - it.first < LIFTING_S }.maxOfOrNull { it.second } ?: 0f
+                filled = if (max(best, value) >= ALMOST_FULL) FULL else value.toInt()
             }
         })
     }
@@ -92,6 +97,8 @@ class SliderStop : Level(R.layout.slider) {
     }
 
     private fun step(seconds: Float) {
+        if (isHeld) lately += scene.time to value
+        while (lately.size > 30) lately.removeFirst()
         shown = shown.towards(position, 26f, seconds)
         blow = blow.towards(if (isHeld || filled == FULL) 1f else 0f, 12f, seconds)
         right = right.towards(if (value >= ALMOST_FULL) 1f else value / 160, 14f, seconds)
@@ -114,8 +121,9 @@ class SliderStop : Level(R.layout.slider) {
 
     private companion object {
         const val PEAK = 0.62f
-        const val ALMOST_FULL = 95
+        const val ALMOST_FULL = 92
         const val GOOD = 93
+        const val LIFTING_S = 0.15f
         const val HOLDING = 2f
         const val STEPS = 1_000
 

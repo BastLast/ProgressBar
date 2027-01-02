@@ -24,12 +24,12 @@ internal fun Crayon.rubber(reach: Float, full: Float, beat: Float, isMended: Boo
     }
 }
 
-/** The pump on its feet, and its pipe up to the bar, where each stroke goes by. */
+/** The pump on its feet, and its pipe up to the bar, where each stroke goes by. It comes in from below: a camera may be beside. */
 internal fun Crayon.pump(reach: Float, top: Float, handle: Float, strokes: FloatArray) {
-    val left = -reach - 12
+    val left = -reach + 36
     val pipe = from(-24f, 176f) {
-        curve(-110f, 206f, left + 60, 150f, left - 6, 96f)
-        curve(left - 26, 60f, left - 24, 20f, left, 2f)
+        curve(-110f, 206f, left + 6, 190f, left, 96f)
+        curve(left - 2, 66f, left, 40f, left, 8f)
     }
     trace(pipe, shade(0.45f), 8f)
     trace(pipe, shade(0.62f), 2.5f)
@@ -39,8 +39,8 @@ internal fun Crayon.pump(reach: Float, top: Float, handle: Float, strokes: Float
             val isLow = stroke < 0.65f
             val t = either(isLow, stroke / 0.65f, (stroke - 0.65f) / 0.35f)
             val u = 1 - t
-            val x = either(isLow, mixed(u, t, -24f, -110f, left + 60, left - 6), mixed(u, t, left - 6, left - 26, left - 24, left))
-            val y = either(isLow, mixed(u, t, 176f, 206f, 150f, 96f), mixed(u, t, 96f, 60f, 20f, 2f))
+            val x = either(isLow, mixed(u, t, -24f, -110f, left + 6, left), mixed(u, t, left, left - 2, left, left))
+            val y = either(isLow, mixed(u, t, 176f, 206f, 190f, 96f), mixed(u, t, 96f, 66f, 40f, 8f))
             disc(x, y, 9f, fill)
         }
     }

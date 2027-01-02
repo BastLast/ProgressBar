@@ -8,7 +8,7 @@ final class SliderStop: Level {
     /// Where the slide is at first, how far it goes, and how high it is.
     static let travel: CGFloat = 220
     private static let first: CGFloat = -130, slide: CGFloat = 156
-    private static let almostFull = 95.0, good = 93.0, holding = 2.0
+    private static let almostFull = 92.0, lifting = 0.15, good = 93.0, holding = 2.0
     override var fuse: Double { 30 }
 
     private let thumb = Grip()
@@ -16,6 +16,8 @@ final class SliderStop: Level {
     private var age: CGFloat = 0
     /// Where the slide is and looks to be, from 0 to 1, and how right that is, from 0 to 100.
     private var position = 0.0, shown: CGFloat = 0, value = 0.0
+    /// How right it was lately, and when: a finger slips as it is lifted.
+    private var lately: [(at: Double, value: Double)] = []
     private var blow: CGFloat = 0, right: CGFloat = 0
     /// How long the right note has been held, in the HARDCORE mode.
     private var held = 0.0
@@ -39,8 +41,9 @@ final class SliderStop: Level {
         }
         thumb.onEnd = { [unowned self] _, _, hasMoved in
             if self.isHard { if hasMoved { self.fall() }; return }
-            // A finger is not that precise: almost full is full
-            self.filled = self.value >= SliderStop.almostFull ? 100 : self.value
+            // A finger is not that precise: almost full is full, were it just before it was lifted
+            let best = self.lately.filter { self.time - $0.at < SliderStop.lifting }.map(\.value).max() ?? 0
+            self.filled = max(best, self.value) >= SliderStop.almostFull ? 100 : self.value
         }
     }
 
@@ -50,6 +53,7 @@ final class SliderStop: Level {
     }
 
     override func tick(_ dt: Double) {
+        if thumb.isHeld { lately = lately.suffix(30) + [(time, value)] }
         if isHard && thumb.isHeld {
             listen()
             held = value >= SliderStop.good ? held + dt : max(0, held - dt)
