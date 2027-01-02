@@ -34,8 +34,8 @@ class Hard0Test : HardPlayer() {
         76 to {
             val lock = this as UnlockedPadlock
             waitFor { !lock.isLoose }
+            // Which reacts already
             waitFor { lock.isLoose }
-            react()
             if (!isOver) glide(0f to 60f, 0f to -30f, during = 120)
             rest(1_000)
         },

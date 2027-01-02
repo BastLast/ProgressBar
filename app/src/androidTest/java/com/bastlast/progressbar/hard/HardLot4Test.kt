@@ -167,7 +167,9 @@ class HardLot4Test : HardPlayer() {
 
     /** The ball always leans towards the hole: by the path between those of the mole, or straight into them. */
     private fun Activity.steer(milliseconds: Long, isStraight: Boolean = false) {
-        // Flat at first, as the emulator is
+        // Flat at first, whichever way this emulator stands by itself
+        feel(0f, 0f, 9.81f)
+        onScreen { (this as CameraHole).forget() }
         repeat(12) { feel(0f, 0f, 9.81f); rest(20) }
         // By the time of the level, which a busy machine lets go more slowly
         val limit = SystemClock.uptimeMillis() + 8 * milliseconds

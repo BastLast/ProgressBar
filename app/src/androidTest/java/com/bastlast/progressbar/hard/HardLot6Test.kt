@@ -197,6 +197,8 @@ class HardLot6Test : HardPlayer() {
 
     @Test fun theFacesThatLetTheOthersBeRead() {
         openHard(66).run {
+            held(600, 0f, 0f, 9.8f)
+            onScreen { (this as SixFaces).forget() }
             for (turn in 0..3) if (turn % 2 == 0) held(2_500, 0f, 0f, 9.8f) else held(2_500, 0f, 9.8f, 0f)
             assertEquals(0, falls)
             val side = if (onScreen { (this as SixFaces).asked }?.x == 1f) -9.8f else 9.8f
@@ -211,7 +213,8 @@ class HardLot6Test : HardPlayer() {
             held(800, 0f, 5f, 8f)
             waitFor { phone.isCalling }
             waitFor { !phone.isCalling }
-            rest(1_000)
+            // By the time of the level: who picks up hardly late is forgiven
+            live(1_300)
             answer { false }
         }
         assertEquals(1, falls)
