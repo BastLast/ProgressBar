@@ -58,8 +58,9 @@
     <string name="scene68">一件很长的东西裹在有十九个待捏气泡的薄膜里，数字上的圆圈也像气泡一样发亮</string>
     <string name="scene69">漆黑的山洞里满是眼睛：蝙蝠倒挂在进度条上，还能看出一支手电筒的轮廓</string>
     <string name="scene70">一栋四层楼的房子没有亮灯，中间空着一列；上方，进度条做成的吊车横吊着一部长长的电梯</string>
-    <string name="scene71">一个两位数，和一条填充得同样多的进度条</string>
+    <string name="scene71">跳台上，两个戴泳帽的数字互相看着。下面是从侧面看到的泳池，水和数字说的一样多，里面有几个人在游泳</string>
     <string name="scene72">进度条起点有个躲在盆栽后的小偷，终点有颗宝石；中间是一只怪物，独眼时开时闭</string>
+    <string name="scene73">进度条上有一头骡子，走到了半路。下面两个按钮之间，一个农夫每只手举着一块牌子，和按钮上的一样</string>
     <string name="scene74">一个随手机移动的房间，架子上的玩具熊望着一根看不到尽头的细绳</string>
     <string name="scene75">看起来像游戏的结尾，但有一根小进度条没有满</string>
     <string name="scene76">草地中央孤零零立着一扇木门，一条小路从旁边绕了过去。门上挂着一把四位数字的大挂锁</string>
@@ -73,7 +74,7 @@
     <string name="scene84">一个遇难者在长着棕榈树的小岛上吹着口哨，装作一切都好；进度条是海平线，另一端有一艘小小的船</string>
     <string name="scene85">进度条下的霓虹灯牌写着百分之十；最后一根灯管不见了，空灯座冒着火花。屋顶上方是一轮满月</string>
     <string name="scene86">进度条下方有一只小猪存钱罐，背上的投币口露出半枚硬币</string>
-    <string name="scene87">一根满的、非常细的进度条，不时鼓起来</string>
+    <string name="scene87">一张和屏幕一样大的困倦的脸。闭着的嘴就是进度条，满的，但非常细，每次呼吸都会鼓起来</string>
     <string name="scene88">夜晚的草地。要数羊，数到一百万：牌子上写着“+ 8”，而那个 8 只用一颗钉子固定着</string>
     <string name="scene89">一个保险箱，转盘像方向盘，三根插销锁着门。一只浣熊用尾巴倒挂在进度条上，把听诊器贴在门上</string>
     <string name="scene90">洞口前有一只老鼠，进度条另一端有一块奶酪，中间一只胖猫正仰面大睡</string>

@@ -4,20 +4,35 @@ import android.graphics.Canvas
 import android.graphics.PointF
 import android.os.Bundle
 import android.view.MotionEvent
+import android.view.View
 import androidx.core.view.isInvisible
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.Sound
+import com.bastlast.progressbar.Sounds
 import kotlin.math.abs
 import kotlin.math.max
+import kotlin.math.pow
 import kotlin.math.sin
 
 /**
- * The bar is full, yet it does not overflow as it does after each win: pull its edge until it covers the screen.
+ * The bar is full, yet it does not overflow as it does after each win: pull its edge until it covers the screen. It is the
+ * closed mouth of a huge sleepy face, which yawns as it is pulled.
  *
- * HARDCORE: it only gives on the side it is pulled to, and shrinks back at once: up, then down, or the reverse.
+ * HARDCORE: it only gives on the side it is pulled to, and shrinks back at once: up, then down, or the reverse. These are
+ * two jaws, which close again.
  */
 class OverflowingBar : Level() {
-    private val scene: Scene by lazy { Scene(this, R.string.scene87, step = ::step, draw = { paint() }, touch = ::touch) }
+    private val face: Scene by lazy { Scene(this, R.string.scene87, behind = true, draw = { paintFace() }) }
+
+    /** The mouth goes over the number. */
+    private val scene: Scene by lazy { Scene(this, R.string.scene87, step = ::step, draw = { paint() }, touch = ::touch).apply { importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO } }
+    private val crayon by lazy { Crayon(face) }
+    private val over by lazy { Crayon(scene) }
+
+    /** What is left of the look of its eye and of the burst of its bubble, and when the next one may come. */
+    private var peek = 0f
+    private var burst = 0f
+    private var bubbleAt = 0f
 
     /** How far the bar reaches above and below its middle, and when it covers the screen by itself. */
     private var half = 0f
@@ -35,8 +50,14 @@ class OverflowingBar : Level() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        face
         scene
         bar.isInvisible = true
+    }
+
+    override fun onPause() {
+        super.onPause()
+        Sounds.stop(Sound.TROMBONE)
     }
 
     /** Where the finger may go: beyond, the screen belongs to Android. */
@@ -44,14 +65,24 @@ class OverflowingBar : Level() {
 
     private fun touch(action: Int, finger: PointF) {
         when (action) {
-            MotionEvent.ACTION_DOWN -> if (abs(finger.y) < half + scene.dp(GRIP_DP)) {
-                grip = finger.y
-                // Swollen by any touch: this is the way it gives
-                half = max(half, thin * 4)
+            MotionEvent.ACTION_DOWN -> {
+                peek = 1f
+                if (scene.time > bubbleAt) play(Sound.CLICK)
+                pop()
+                if (abs(finger.y) < half + scene.dp(GRIP_DP)) {
+                    grip = finger.y
+                    // Swollen by any touch: this is the way it gives
+                    half = max(half, thin * 4)
+                }
             }
             MotionEvent.ACTION_MOVE -> grip?.let { pull(finger.y, it) }
             MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> grip = null
         }
+    }
+
+    private fun pop() {
+        if (scene.time > bubbleAt) burst = 1f
+        bubbleAt = scene.time + 3
     }
 
     private fun pull(y: Float, from: Float) {
@@ -81,7 +112,20 @@ class OverflowingBar : Level() {
         if (sides[1 - side] > LEFT) isOverflowing = true
     }
 
+    /** How far it is open at most, from 0 to 1. */
+    private val grown get() = ((half - thin * 2) / (scene.edges.bottom - thin * 2)).coerceIn(0f, 1f)
+    private val isTwoSided get() = isHard && !isOverflowing
+    private val up get() = if (isTwoSided) sides[0] else grown
+    private val low get() = if (isTwoSided) sides[1] else grown
+
     private fun step(seconds: Float) {
+        peek = max(0f, peek - seconds * 0.5f)
+        burst = max(0f, burst - seconds * 3)
+        val wide = max(up, low)
+        // A hand on it only swells it
+        val isYawning = wide > YAWNS
+        if (isYawning) pop()
+        Sounds.loop(this, Sound.TROMBONE, if (isYawning && filled < FULL) (wide * 1.5f).coerceAtMost(1f) else 0f, 2f.pow((-12 + 5 * wide) / 12))
         if (isHard && !isOverflowing) {
             for (side in sides.indices) if (grip == null || (way > 0) != (side == 1)) sides[side] = (sides[side] - seconds / SHRINKS).coerceAtLeast(0f)
         }
@@ -94,21 +138,32 @@ class OverflowingBar : Level() {
         }
     }
 
-    private fun Canvas.paint() {
+    private fun Canvas.paintFace() = crayon.run {
+        canvas = this@paintFace
         val edges = scene.edges
-        val grown = ((half - thin * 2) / (edges.bottom - thin * 2)).coerceIn(0f, 1f)
-        val side = scene.reach + (edges.right - scene.reach) * grown
-        val round = half.coerceAtMost(scene.dp(24)) * (1 - grown)
+        sleepyFace(edges.right + 4, edges.top, edges.bottom, up, low, peek, ((max(up, low) - 0.1f) * 2.5f).coerceIn(0f, 1f))
+    }
+
+    private fun Canvas.paint() = over.run {
+        canvas = this@paint
+        val edges = scene.edges
+        val side = scene.reach + if (isTwoSided) 0f else (edges.right - scene.reach) * grown
         // Each of its sides is on its own in the HARDCORE mode
-        val top = if (isOverflowing || !isHard) half else thin * 2 + (-edges.top - thin * 2) * sides[0]
-        val low = if (isOverflowing || !isHard) half else thin * 2 + (edges.bottom - thin * 2) * sides[1]
-        drawRoundRect(-side, max(-top, edges.top), side, low, round, round, scene.solid(scene.fill))
+        val top = if (isTwoSided) half + (-edges.top - half) * sides[0] else half
+        val end = if (isTwoSided) half + (edges.bottom - half) * sides[1] else half
+        lips(side, max(-top, edges.top), end, isHard)
+        mouth(side, max(-top, edges.top), end, isHard)
+        // It grows with the mouth, as it breathes
+        if (burst > 0 || scene.time > bubbleAt) snoreBubble(32f, -33f, max(0f, sin(scene.time * 2.2f)), burst)
     }
 
     private companion object {
         const val EDGE_DP = 48
         const val GRIP_DP = 44
         const val ENOUGH = 0.96f
+
+        /** How far it opens before it yawns. */
+        const val YAWNS = 0.1f
 
         /** In the HARDCORE mode, how long a side takes to shrink back, and how far it must still be. */
         const val SHRINKS = 2.6f

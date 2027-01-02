@@ -29,7 +29,7 @@ final class Sounds {
         case trombone = "level_8_trombone"
         case whistle = "level_13_whistle", drum = "level_15_drum", cymbal = "level_15_cymbal", accordion = "level_22_accordion"
         case bell = "level_32_bell", horn = "level_37_horn", parrot = "level_52_parrot", cuckoo = "level_58_cuckoo"
-        case spark = "level_66_spark", tune = "level_84_tune"
+        case spark = "level_66_spark", bray = "level_78_bray", tune = "level_84_tune"
 
         var volume: Float {
             switch self {
@@ -40,7 +40,7 @@ final class Sounds {
             case .ring, .peel: return 0.45
             case .purr: return 1
             case .purrActive, .bell: return 0.7
-            case .trombone, .whistle, .cymbal, .horn: return 0.4
+            case .trombone, .whistle, .cymbal, .horn, .bray: return 0.4
             case .drum: return 0.6
             case .accordion: return 0.35
             case .parrot: return 0.45
