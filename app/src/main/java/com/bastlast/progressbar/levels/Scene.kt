@@ -37,21 +37,21 @@ class Scene(
     private val step: (seconds: Float) -> Unit = {},
     private val draw: Canvas.() -> Unit,
     private val touch: (action: Int, finger: PointF) -> Unit = { _, _ -> }
-) : View(level) {
+) : View(level), Easel {
     private val bar: View = level.findViewById(R.id.bar)
     private val number: TextView = level.findViewById(R.id.number)
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND }
     private val finger = PointF()
     private var last = 0L
 
-    val ground = level.paint(R.attr.ground)
-    val ink = level.paint(R.attr.ink)
-    val fill = level.paint(R.attr.fill)
-    val onFill = level.paint(R.attr.on_fill)
-    val track = level.paint(R.attr.track_color)
+    override val ground = level.paint(R.attr.ground)
+    override val ink = level.paint(R.attr.ink)
+    override val fill = level.paint(R.attr.fill)
+    override val onFill = level.paint(R.attr.on_fill)
+    override val track = level.paint(R.attr.track_color)
 
     /** Whether the drawing is dark on a light ground: shadows and darkness are dark in any look. */
-    val isInkDark = ColorUtils.calculateLuminance(ink) < ColorUtils.calculateLuminance(ground)
+    override val isInkDark = ColorUtils.calculateLuminance(ink) < ColorUtils.calculateLuminance(ground)
 
     /** When the finger did what is being told, which a slow phone may only learn later. */
     var touchedAt = 0L
@@ -61,7 +61,7 @@ class Scene(
     val another = PointF()
 
     /** Seconds the drawing has lived. */
-    var time = 0f
+    override var time = 0f
         private set
 
     /** Pixels in a unit. */
@@ -150,21 +150,23 @@ class Scene(
         return place[0] + middleX + x * unit to place[1] + middleY + y * unit
     }
 
-    fun solid(colour: Int): Paint = paint.apply {
+    override fun solid(colour: Int): Paint = paint.apply {
         style = Paint.Style.FILL
         color = colour
         shader = null
     }
 
-    fun line(colour: Int, width: Float): Paint = paint.apply {
+    override fun line(colour: Int, width: Float): Paint = paint.apply {
         style = Paint.Style.STROKE
         color = colour
         strokeWidth = width
         shader = null
     }
 
-    /** The writing of the number, at the same size on the screen unless another is given. */
-    fun lettering(colour: Int, size: Float = number.textSize / unit): Paint = TextPaint(number.paint).apply {
+    /** The writing of the number, at the same size on the screen or at another. */
+    fun lettering(colour: Int): Paint = lettering(colour, number.textSize / unit)
+
+    override fun lettering(colour: Int, size: Float): Paint = TextPaint(number.paint).apply {
         isAntiAlias = true
         textAlign = Paint.Align.CENTER
         textSize = size
@@ -192,7 +194,7 @@ class Scene(
     fun dp(value: Int) = value * resources.displayMetrics.density / unit
 
     /** The ink and the ground in one shade: 0 is the ground, 1 the ink. */
-    fun shade(amount: Float) = ColorUtils.blendARGB(ground, ink, amount)
+    override fun shade(amount: Float) = ColorUtils.blendARGB(ground, ink, amount)
 
     private companion object {
         const val STAGE_WIDTH = 840f

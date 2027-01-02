@@ -4,9 +4,11 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.Rect
+import android.graphics.Typeface
 import android.view.View
 import android.view.ViewGroup
 import com.bastlast.progressbar.R
+import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.withRotation
 import androidx.core.graphics.withSave
 import kotlin.math.pow
@@ -15,16 +17,17 @@ import kotlin.math.pow
  * The few strokes that some scenes are drawn with, under the same names as on iPhone (Crayon.swift), for a drawing to be
  * the same on both: whoever changes one of them changes the other. Its [canvas] is that of the frame being drawn.
  */
-internal class Crayon(val scene: Scene) {
+internal class Crayon(private val easel: Easel) {
     lateinit var canvas: Canvas
-    val ink get() = scene.ink
-    val fill get() = scene.fill
-    val ground get() = scene.ground
-    val onFill get() = scene.onFill
-    val track get() = scene.track
-    val time get() = scene.time
+    val isInkDark get() = easel.isInkDark
+    val ink get() = easel.ink
+    val fill get() = easel.fill
+    val ground get() = easel.ground
+    val onFill get() = easel.onFill
+    val track get() = easel.track
+    val time get() = easel.time
 
-    fun shade(amount: Float) = scene.shade(amount)
+    fun shade(amount: Float) = easel.shade(amount)
     fun either(isSo: Boolean, yes: Float, no: Float) = if (isSo) yes else no
     fun <T> pick(isSo: Boolean, yes: T, no: T) = if (isSo) yes else no
 
@@ -36,20 +39,20 @@ internal class Crayon(val scene: Scene) {
 
     fun power(a: Float, b: Float) = a.pow(b)
 
-    fun fill(path: Path, colour: Int) = canvas.drawPath(path, scene.solid(colour))
-    fun trace(path: Path, colour: Int, width: Float) = canvas.drawPath(path, scene.line(colour, width))
-    fun line(x: Float, y: Float, x2: Float, y2: Float, colour: Int, width: Float) = canvas.drawLine(x, y, x2, y2, scene.line(colour, width))
-    fun disc(x: Float, y: Float, radius: Float, colour: Int) = canvas.drawCircle(x, y, radius, scene.solid(colour))
-    fun ring(x: Float, y: Float, radius: Float, colour: Int, width: Float) = canvas.drawCircle(x, y, radius, scene.line(colour, width))
-    fun oval(left: Float, top: Float, right: Float, bottom: Float, colour: Int) = canvas.drawOval(left, top, right, bottom, scene.solid(colour))
-    fun box(left: Float, top: Float, right: Float, bottom: Float, round: Float, colour: Int) = canvas.drawRoundRect(left, top, right, bottom, round, round, scene.solid(colour))
-    fun frame(left: Float, top: Float, right: Float, bottom: Float, round: Float, colour: Int, width: Float) = canvas.drawRoundRect(left, top, right, bottom, round, round, scene.line(colour, width))
+    fun fill(path: Path, colour: Int) = canvas.drawPath(path, easel.solid(colour))
+    fun trace(path: Path, colour: Int, width: Float) = canvas.drawPath(path, easel.line(colour, width))
+    fun line(x: Float, y: Float, x2: Float, y2: Float, colour: Int, width: Float) = canvas.drawLine(x, y, x2, y2, easel.line(colour, width))
+    fun disc(x: Float, y: Float, radius: Float, colour: Int) = canvas.drawCircle(x, y, radius, easel.solid(colour))
+    fun ring(x: Float, y: Float, radius: Float, colour: Int, width: Float) = canvas.drawCircle(x, y, radius, easel.line(colour, width))
+    fun oval(left: Float, top: Float, right: Float, bottom: Float, colour: Int) = canvas.drawOval(left, top, right, bottom, easel.solid(colour))
+    fun box(left: Float, top: Float, right: Float, bottom: Float, round: Float, colour: Int) = canvas.drawRoundRect(left, top, right, bottom, round, round, easel.solid(colour))
+    fun frame(left: Float, top: Float, right: Float, bottom: Float, round: Float, colour: Int, width: Float) = canvas.drawRoundRect(left, top, right, bottom, round, round, easel.line(colour, width))
 
     /** A part of a circle, in degrees from its right and clockwise. */
-    fun arc(x: Float, y: Float, radius: Float, from: Float, over: Float, colour: Int, width: Float) = canvas.drawArc(x - radius, y - radius, x + radius, y + radius, from, over, false, scene.line(colour, width))
+    fun arc(x: Float, y: Float, radius: Float, from: Float, over: Float, colour: Int, width: Float) = canvas.drawArc(x - radius, y - radius, x + radius, y + radius, from, over, false, easel.line(colour, width))
 
     /** Written around its middle, or only its outline. */
-    fun write(text: String, x: Float, y: Float, size: Float, colour: Int, outline: Float = 0f) = canvas.drawText(text, x, y + size * 0.364f, scene.lettering(colour, size).apply {
+    fun write(text: String, x: Float, y: Float, size: Float, colour: Int, outline: Float = 0f) = canvas.drawText(text, x, y + size * 0.364f, easel.lettering(colour, size).apply {
         if (outline > 0) {
             style = Paint.Style.STROKE
             strokeWidth = outline
@@ -69,6 +72,39 @@ internal class Crayon(val scene: Scene) {
         clipRect(left, top, right, bottom)
         draw()
     }
+}
+
+/** What a [Crayon] takes its colours and its strokes from: the scene of a level, or one of its own. */
+interface Easel {
+    val ground: Int
+    val ink: Int
+    val fill: Int
+    val onFill: Int
+    val track: Int
+    /** Whether the drawing is dark on a light ground. */
+    val isInkDark: Boolean
+    /** Seconds the drawing has lived. */
+    val time: Float
+
+    /** The ink and the ground in one shade: 0 is the ground, 1 the ink. */
+    fun shade(amount: Float): Int
+    fun solid(colour: Int): Paint
+    fun line(colour: Int, width: Float): Paint
+    fun lettering(colour: Int, size: Float): Paint
+}
+
+/** That of who draws outside a level, in these colours and with this [font]; whoever draws tells it the [time]. */
+internal class LooseEasel(
+    override val ground: Int, override val ink: Int, override val fill: Int, override val onFill: Int, override val track: Int, private val font: Typeface = Typeface.DEFAULT_BOLD
+) : Easel {
+    private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND }
+    override val isInkDark = ColorUtils.calculateLuminance(ink) < ColorUtils.calculateLuminance(ground)
+    override var time = 0f
+
+    override fun shade(amount: Float) = ColorUtils.blendARGB(ground, ink, amount)
+    override fun solid(colour: Int) = paint.apply { style = Paint.Style.FILL; color = colour }
+    override fun line(colour: Int, width: Float) = paint.apply { style = Paint.Style.STROKE; color = colour; strokeWidth = width }
+    override fun lettering(colour: Int, size: Float) = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER; typeface = font; textSize = size; color = colour }
 }
 
 /** What is drawn over the bar itself, in its own pixels. */

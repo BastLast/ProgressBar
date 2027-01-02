@@ -7,15 +7,21 @@ final class Picture: UIView {
     private let area: CGRect
     private let build: (Picture) -> Void
 
-    init(_ level: Level, _ area: CGRect, behind: Bool = false, _ build: @escaping (Picture) -> Void) {
-        paint = level.paint
+    convenience init(_ level: Level, _ area: CGRect, behind: Bool = false, _ build: @escaping (Picture) -> Void) {
+        self.init(level.paint, area, build)
+        frame = area.offsetBy(dx: level.W / 2, dy: level.barY)
+        if behind { level.insertSubview(self, belowSubview: level.bar) } else { level.addSubview(self) }
+    }
+
+    /// On its own, for who puts it where it goes: what is drawn at the origin is there only where the area has it.
+    init(_ paint: Paint, _ area: CGRect, _ build: @escaping (Picture) -> Void) {
+        self.paint = paint
         self.area = area
         self.build = build
-        super.init(frame: area.offsetBy(dx: level.W / 2, dy: level.barY))
+        super.init(frame: area)
         backgroundColor = .clear
         isOpaque = false
         isUserInteractionEnabled = false
-        if behind { level.insertSubview(self, belowSubview: level.bar) } else { level.addSubview(self) }
     }
 
     required init?(coder: NSCoder) { nil }
