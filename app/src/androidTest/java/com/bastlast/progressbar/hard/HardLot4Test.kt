@@ -183,6 +183,15 @@ class HardLot4Test : HardPlayer() {
         }
     }
 
+    @Test fun aWrongCodeIsNoFall() {
+        openHard(52).run {
+            live(1_600)
+            press(at(R.id.digit1))
+            rest(3_000)
+        }
+        assertEquals(0, falls)
+    }
+
     @Test fun theTapeWithoutItsBrake() {
         openHard(39).run {
             live(1_700)

@@ -133,6 +133,29 @@ extension SolveTests {
         XCTAssertEqual(falls, 0)
     }
 
+    /// The number that changes is enough: a wrong code only makes the shackle hold, as in the game.
+    func testAWrongCodeIsNoFall() {
+        openHard(52)
+        wait(1.6)
+        press("digit0")
+        wait(4)
+        XCTAssertEqual(falls, 0)
+    }
+
+    /// A phone that bounces under the knuckles has not been knocked twice.
+    func testAKnockThatRebounds() {
+        openHard(38)
+        let door = level as! KnockKnock
+        for _ in 0..<2 {
+            waitFor { door.isListening }
+            for _ in 0..<door.asked { wait(0.4) { t in t < 0.04 || t > 0.11 && t < 0.15 ? Motion(force: [0, 0.5, 2.07]) : Motion() } }
+            wait(1.5)
+        }
+        wait(0.5)
+        XCTAssertEqual(falls, 0)
+        XCTAssertTrue(isWon)
+    }
+
     /// Each of these is told before, and costs a fall.
     func testWhatIsAFallInLot4() {
         func lose(_ id: Int, _ why: String, _ play: () -> Void) {
@@ -142,7 +165,6 @@ extension SolveTests {
             XCTAssertEqual(falls, 1, "\(id): \(why)")
         }
         lose(46, "shaken") { wait(0.5) { _ in Motion(force: [0, 2, 1]) } }
-        lose(52, "a wrong code") { press("digit0"); wait(1.7) }
         lose(39, "without the brake") { let hook = middle("hook"); drag([hook, at(hook.x + 200, hook.y)]); wait(0.2) }
         lose(43, "too far") { let x = level.barLeft + level.barWidth * 0.9; drag([at(x, level.barY - 60), at(x, level.barY + 60)]) }
         lose(38, "one too many") {

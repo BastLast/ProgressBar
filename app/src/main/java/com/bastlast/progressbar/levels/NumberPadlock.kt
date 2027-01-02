@@ -48,7 +48,6 @@ class NumberPadlock : Level(R.layout.level52_padlock) {
         every(100) {
             if (lastPress > 0 && !opened && SystemClock.uptimeMillis() - lastPress > SETTLED_MS) {
                 lastPress = 0
-                if (isHard) fall()
                 chest.resist()
                 if (++misses % PATIENCE == 0) nod()
             }
