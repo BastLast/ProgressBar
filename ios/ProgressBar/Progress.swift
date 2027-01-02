@@ -140,6 +140,12 @@ final class Progress {
         set { store.set(newValue, forKey: "jammed") }
     }
 
+    /// How many times the same level has jammed in the HARDCORE mode, where it does so twice.
+    var jams: Int {
+        get { store.integer(forKey: "jams") }
+        set { store.set(newValue, forKey: "jams") }
+    }
+
     private func save(_ id: Int, _ payment: Payment) {
         write("skipped", skipped.merging([id: payment]) { $1 }.sorted { $0.key < $1.key }.map { "\($0.key):\($0.value.rawValue)" })
     }
