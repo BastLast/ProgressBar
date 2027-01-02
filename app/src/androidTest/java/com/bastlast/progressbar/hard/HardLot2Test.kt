@@ -161,16 +161,17 @@ class HardLot2Test : HardPlayer() {
 
     private fun Activity.carry() {
         val x = onScreen { LongBrick.LEFT + ((this as LongBrick).gap + 0.5f) * LongBrick.SIDE }
+        // Lowered on the way: over its place already, it would not have moved, and not be let go of
         // By its middle, which is not the same as it lies and as it stands
         val from = onScreen { (this as LongBrick).x }
         val down = SystemClock.uptimeMillis()
         send(MotionEvent.ACTION_DOWN, down, near(on(from, LongBrick.HOVER)))
         for (step in 1..8) {
-            send(MotionEvent.ACTION_MOVE, down, on(from + (x - from) * step / 8, LongBrick.HOVER))
+            send(MotionEvent.ACTION_MOVE, down, on(from + (x - from) * step / 8, LongBrick.HOVER + step * 3))
             rest(20)
         }
         waitFor { (this as LongBrick).isReady }
-        send(MotionEvent.ACTION_UP, down, on(x, LongBrick.HOVER))
+        send(MotionEvent.ACTION_UP, down, on(x, LongBrick.HOVER + 24))
     }
 
     /** From the very edge: the system hears it, not the level. */

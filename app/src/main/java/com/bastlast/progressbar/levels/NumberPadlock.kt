@@ -4,7 +4,6 @@ import android.animation.ObjectAnimator
 import android.os.Bundle
 import android.os.SystemClock
 import android.view.View
-import android.view.ViewGroup
 import android.widget.Button
 import androidx.annotation.VisibleForTesting
 import androidx.core.view.doOnLayout
@@ -21,7 +20,8 @@ import kotlin.random.Random
  * In the hard version the number changes, and the code with it. It trembles before it does.
  */
 class NumberPadlock : Level(R.layout.level52_padlock) {
-    private val scene: Scene by lazy { Scene(this, R.string.scene52, behind = true, step = ::step, draw = { chest.draw(this) }) }
+    @VisibleForTesting
+    internal val scene: Scene by lazy { Scene(this, R.string.scene52, behind = true, step = ::step, draw = { chest.draw(this) }) }
     private val chest by lazy { ParrotChest(scene) }
     private val digits by lazy { listOf(R.id.digit1, R.id.digit2).map { findViewById<Button>(it) } }
     override val fuse = 30
@@ -61,19 +61,18 @@ class NumberPadlock : Level(R.layout.level52_padlock) {
 
     /** The wheels are on the padlock, wherever the drawing has it. */
     private fun lay() {
-        val parent = digits.first().parent as ViewGroup
-        val (left, top) = findViewById<View>(R.id.controls).let { it.left to it.top }
         bar.translationY = ParrotChest.BAR * scene.unit
-        digits.forEachIndexed { index, digit ->
+        digits.forEach { digit ->
             digit.updateLayoutParams {
                 width = (WHEEL_WIDE * scene.unit).toInt()
                 height = (WHEEL_HIGH * scene.unit).toInt()
             }
-            val (x, y) = (index - 0.5f) * APART to ParrotChest.WHEELS
-            digit.x = scene.width / 2f + (x - WHEEL_WIDE / 2) * scene.unit - left - parent.left
-            digit.y = bar.top + bar.height / 2f + (y - WHEEL_HIGH / 2) * scene.unit - top - parent.top
         }
     }
+
+    /** The middle of each wheel, in the drawing. */
+    @VisibleForTesting
+    internal val places get() = digits.mapIndexed { index, digit -> Triple(digit, (index - 0.5f) * APART, ParrotChest.WHEELS) }
 
     override fun press(view: View) {
         if (opened) {
@@ -90,6 +89,8 @@ class NumberPadlock : Level(R.layout.level52_padlock) {
     }
 
     private fun step(seconds: Float) {
+        // At each drawing, as their own layout moves them once they have their size
+        places.forEach { (view, x, y) -> scene.put(view, x, y) }
         if (isHard && !opened && !isFallen) {
             changing -= seconds
             chest.alarm = (1 - changing).coerceIn(0f, 1f)

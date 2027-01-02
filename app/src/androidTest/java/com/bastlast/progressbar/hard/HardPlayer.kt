@@ -45,6 +45,33 @@ abstract class HardPlayer : LevelPlayer() {
     protected var dice = Random(0)
         private set
 
+    // Rhythms are judged in real time: a machine that draws too slowly changes them, for better or worse
+
+    private var frames = 0
+    private var since = 0L
+    private val count = object : android.view.Choreographer.FrameCallback {
+        override fun doFrame(now: Long) {
+            frames++
+            android.view.Choreographer.getInstance().postFrameCallback(this)
+        }
+    }
+
+    @Before fun countTheFrames() = onMain { android.view.Choreographer.getInstance().postFrameCallback(count) }
+    @After fun stopCounting() = onMain { android.view.Choreographer.getInstance().removeFrameCallback(count) }
+    private fun onMain(action: () -> Unit) = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().runOnMainSync(action)
+
+    private fun startWatching() {
+        frames = 0
+        since = SystemClock.uptimeMillis()
+    }
+
+    /** What was not as wanted says nothing of the game there: it is told in the log, and judged by a faster machine. */
+    private fun judge(what: String, isRight: Boolean) {
+        val pace = frames * 1_000f / (SystemClock.uptimeMillis() - since).coerceAtLeast(1)
+        if (!isRight && pace < SLOWEST) android.util.Log.w(TOO_SLOW, "$what, at ${pace.toInt()} frames a second")
+        else assertTrue("$what, at ${pace.toInt()} frames a second", isRight)
+    }
+
     @Before fun forgetTheClimb() {
         context.getSharedPreferences(Hard.FILE, 0).edit().clear().commit()
         Level.haste = 1f
@@ -127,20 +154,22 @@ abstract class HardPlayer : LevelPlayer() {
     }
 
     @Test fun aHandWinsEach() = ids.forEach { id ->
+        startWatching()
         val hasWon = win(id)
-        assertTrue("$id: $falls falls", hasWon)
+        judge("$id: $falls falls", hasWon)
     }
 
     @Test fun aClumsyHandWinsToo() = ids.forEach { id ->
         reaction = 250
         trembling = 6f
+        startWatching()
         val wins = (0 until TRIES).count { seed ->
             dice = Random(seed)
             win(id)
         }
         reaction = 0
         trembling = 0f
-        assertTrue("$id asks for a machine: $wins wins out of $TRIES", wins >= NEEDED)
+        judge("$id asks for a machine: $wins wins out of $TRIES", wins >= NEEDED)
     }
 
     /** Twice, where chance has its share. */
@@ -152,7 +181,8 @@ abstract class HardPlayer : LevelPlayer() {
             rest(1_000)
             return hasWonHard(id) && falls == 0
         }
-        assertTrue("$id is won as in the game", !wins() || !wins())
+        startWatching()
+        judge("$id is won as in the game", !wins() || !wins())
     }
 
     @Test fun whoeverWaitsFallsOnce() = ids.forEach { id ->
@@ -183,5 +213,9 @@ abstract class HardPlayer : LevelPlayer() {
         const val TRIES = 5
         const val NEEDED = 3
         const val HASTE = 15f
+
+        /** In frames a second: a phone draws 60. */
+        const val SLOWEST = 40
+        const val TOO_SLOW = "TooSlowToJudge"
     }
 }

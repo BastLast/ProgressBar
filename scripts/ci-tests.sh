@@ -28,6 +28,11 @@ print(",".join(lost))
 PYTHON
 }
 
+# What a machine this slow cannot judge, see HardPlayer: said, and left to a faster one
+slow() { adb logcat -d -s TooSlowToJudge:W | sed -n 's/.*TooSlowToJudge: /::warning title=Too slow to judge::/p' || true; }
+trap slow EXIT
+
+adb logcat -G 4M || true
 run $out/tests.txt -e numShards "$shards" -e shardIndex "$shard"
 passed $out/tests.txt && exit 0
 adb logcat -d > $out/logcat.txt

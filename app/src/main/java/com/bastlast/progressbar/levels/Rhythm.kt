@@ -2,8 +2,8 @@ package com.bastlast.progressbar.levels
 
 import android.os.Bundle
 import android.view.View
-import android.view.ViewGroup
 import android.widget.Button
+import androidx.annotation.VisibleForTesting
 import androidx.core.view.doOnLayout
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
@@ -16,7 +16,8 @@ import com.bastlast.progressbar.R
  * In the hard version a third drum wants three strokes, either way round, and nobody waits long for the next stroke.
  */
 class Rhythm : Level(R.layout.rhythm) {
-    private val scene: Scene by lazy { Scene(this, R.string.scene15, behind = true, step = ::step, draw = { stand.draw(this) }) }
+    @VisibleForTesting
+    internal val scene: Scene by lazy { Scene(this, R.string.scene15, behind = true, step = ::step, draw = { stand.draw(this) }) }
     private val stand by lazy { DrumStand(scene) }
     private val keys by lazy { (if (isHard) listOf(R.id.left, R.id.third, R.id.right) else listOf(R.id.left, R.id.right)).map { findViewById<Button>(it) } }
     override val fuse = 25
@@ -41,19 +42,19 @@ class Rhythm : Level(R.layout.rhythm) {
 
     /** The buttons are the skins of the instruments, which show what was written on them. */
     private fun lay() {
-        val (left, top) = findViewById<View>(R.id.controls).let { it.left to it.top }
-        val parent = keys.first().parent as ViewGroup
-        keys.forEachIndexed { index, key ->
+        keys.forEach { key ->
             key.background = null
             key.textSize = 0f
             key.updateLayoutParams {
                 width = (WIDE * scene.unit).toInt()
                 height = (WIDE * scene.unit).toInt()
             }
-            key.x = scene.width / 2f + (stand.places[index] - WIDE / 2) * scene.unit - left - parent.left
-            key.y = bar.top + bar.height / 2f + (stand.axis - WIDE / 2) * scene.unit - top - parent.top
         }
     }
+
+    /** The middle of what each button is the skin of, in the drawing. */
+    @VisibleForTesting
+    internal val places get() = keys.mapIndexed { index, key -> Triple(key, stand.places[index], stand.axis) }
 
     override fun press(view: View) {
         stand.hit(keys.indexOf(view))
@@ -74,6 +75,8 @@ class Rhythm : Level(R.layout.rhythm) {
     }
 
     private fun step(seconds: Float) {
+        // At each drawing, as their own layout moves them once they have their size
+        places.forEach { (view, x, y) -> scene.put(view, x, y) }
         if (isHard && !isFallen && played.isNotEmpty() && filled < FULL) {
             since += seconds
             stand.doubt = ((since - 0.4f) / (LATE - 0.4f)).coerceIn(0f, 1f)

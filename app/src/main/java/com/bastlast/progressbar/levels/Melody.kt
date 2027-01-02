@@ -2,7 +2,6 @@ package com.bastlast.progressbar.levels
 
 import android.os.Bundle
 import android.view.View
-import android.view.ViewGroup
 import androidx.annotation.VisibleForTesting
 import androidx.core.view.doOnLayout
 import androidx.core.view.isVisible
@@ -20,7 +19,8 @@ import kotlin.random.Random
  */
 class Melody : Level(R.layout.melody) {
     private val squares by lazy { listOf(R.id.square1, R.id.square2, R.id.square3, R.id.square4).map { findViewById<View>(it) } }
-    private val scene: Scene by lazy { Scene(this, R.string.scene26, behind = true, step = ::step, draw = { choir.draw(this) }) }
+    @VisibleForTesting
+    internal val scene: Scene by lazy { Scene(this, R.string.scene26, behind = true, step = ::step, draw = { choir.draw(this) }) }
     private val choir by lazy { FourVoices(scene) }
     override val fuse = 60
 
@@ -48,8 +48,6 @@ class Melody : Level(R.layout.melody) {
 
     /** Each square is a whole singer, who shows what it was showing. */
     private fun lay() {
-        val (left, top) = findViewById<View>(R.id.controls).let { it.left to it.top }
-        val parent = squares.first().parent as ViewGroup
         choir.stage = scene.edges.bottom - STAGE
         squares.forEachIndexed { index, square ->
             val high = choir.height(index) + 16
@@ -58,12 +56,16 @@ class Melody : Level(R.layout.melody) {
                 width = (choir.apart * scene.unit).toInt()
                 height = (high * scene.unit).toInt()
             }
-            square.x = scene.width / 2f + (choir.place(index) - choir.apart / 2) * scene.unit - left - parent.left
-            square.y = bar.top + bar.height / 2f + (choir.stage - high) * scene.unit - top - parent.top
         }
     }
 
+    /** The middle of what each square is the skin of, in the drawing. */
+    @VisibleForTesting
+    internal val places get() = squares.mapIndexed { index, square -> Triple(square, choir.place(index), choir.stage - (choir.height(index) + 16) / 2) }
+
     private fun step(seconds: Float) {
+        // At each drawing, as their own layout moves them once they have their size
+        places.forEach { (view, x, y) -> scene.put(view, x, y) }
         choir.isListening = listening
         choir.isDone = filled == FULL
         choir.step(seconds)
