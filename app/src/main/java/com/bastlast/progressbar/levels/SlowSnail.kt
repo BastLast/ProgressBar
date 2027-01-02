@@ -249,8 +249,8 @@ class SlowSnail : Level() {
         /** Bars per second, for a tablet to be crossed in the same time as a phone. */
         const val FASTEST = 0.19f
         const val TOO_FAST = 0.36f
-        const val HARD_FASTEST = 0.15f
-        const val HARD_TOO_FAST = 0.27f
+        const val HARD_FASTEST = 0.16f
+        const val HARD_TOO_FAST = 0.235f
 
         /** The bird: how often, for how long it stays, comes and leaves, and how fast is still not too fast for it. */
         const val CYCLE = 4.6f
@@ -259,7 +259,7 @@ class SlowSnail : Level() {
         const val LEAVES = 0.35f
         const val STILL = 0.05f
         const val MEASURED_MS = 70L
-        const val SETTLES_MS = 350L
+        const val SETTLES_MS = 250L
         const val FEAR_SECONDS = 0.7f
 
         val SHELL = Path().apply {
