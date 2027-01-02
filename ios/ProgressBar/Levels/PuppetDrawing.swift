@@ -56,7 +56,7 @@ extension Crayon {
 
     /// The nose, as long as the lie, over the groove of a bar that is not that full. Its rings go in with it.
     func nose(_ face: CGFloat, _ long: CGFloat, _ end: CGFloat, _ seen: CGFloat) {
-        if seen > 0 { box(face - 10, -7, end, 7, 7, track.faded(seen)) }
+        box(face - 10, -7 * seen, end, 7 * seen, 7, track)
         let tip = face + long
         box(face - 20, -14, tip + 3, 14, 14, ground)
         box(face - 20, -10.5, tip, 10.5, 10.5, fill)

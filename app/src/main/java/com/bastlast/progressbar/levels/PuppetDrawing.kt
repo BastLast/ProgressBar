@@ -66,7 +66,7 @@ private fun Crayon.smile(x: Float, y: Float, wide: Float, joy: Float, colour: In
 
 /** The nose, as long as the lie, over the groove of a bar that is not that full. Its rings go in with it. */
 internal fun Crayon.nose(face: Float, long: Float, end: Float, seen: Float) {
-    if (seen > 0f) box(face - 10, -7f, end, 7f, 7f, track.faded(seen))
+    box(face - 10, -7 * seen, end, 7 * seen, 7f, track)
     val tip = face + long
     box(face - 20, -14f, tip + 3, 14f, 14f, ground)
     box(face - 20, -10.5f, tip, 10.5f, 10.5f, fill)
