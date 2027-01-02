@@ -2,7 +2,7 @@
 
 What each version brought to the players, with the date it reached Google Play. Since 2.4.0, the iPhone and iPad game has the same versions; its first one is under [iPhone](#iphone).
 
-## 2.5.0
+## 2.5.0 (2027-01-02)
 
 Your turn to make the levels, and the same ones but worse
 
