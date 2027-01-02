@@ -4,14 +4,15 @@ import UIKit
 /// and comes back by the other, up to the cheese. Then the piece has to be brought home, and the cat is still there.
 /// Twice. Towards the cat it skids, panics, and bolts so far back that its muzzle shows at the other edge: the clue.
 ///
-/// Its hard version: the cat opens an eye now and then, once it has stopped snoring. Nobody must run while it looks.
+/// Its hard version: the cat opens an eye now and then, once it has stopped snoring for longer than a run lasts. Nobody
+/// must run while it looks.
 final class AroundTheScreen: Level {
     /// What the mouse is doing, and for how many seconds.
     private enum Act: Double {
         case rest = 99, round = 1.05, dash = 0.3, skid = 0.35, fright = 0.5, bolt = 0.4, peek = 1, back = 0.6, nibble = 0.45, hand = 0.41, feast = 0.61
     }
 
-    private static let moves = 4, out: CGFloat = 16, caught = 1.3, nap = 2.3, warning = 0.7, looking = 1.0
+    private static let moves = 4, out: CGFloat = 16, caught = 1.3, nap = 2.3, warning = 1.4, looking = 1.0
     private lazy var nap = CatNap(self)
     private var from: CGPoint?
     private var act = Act.rest
@@ -21,7 +22,7 @@ final class AroundTheScreen: Level {
     private var isAway = false
     private var moved = 0
     /// Seconds before the cat looks, in the hard version; less than 0, it is looking.
-    private var nextLook = Double.random(in: 1.4...2.4)
+    private var nextLook = Double.random(in: 2.1...3.1)
     /// When not to run: the cat looks, or is about to.
     var isWatched: Bool { nextLook < AroundTheScreen.warning }
     override var fuse: Double { 40 }
@@ -120,7 +121,7 @@ final class AroundTheScreen: Level {
         filled = Double(moved * 100 / AroundTheScreen.moves)
     }
 
-    /// Its snore stops, then it looks for a second.
+    /// Its snore stops, a run already begun has the time to end, then it looks for a second.
     private func watch(_ dt: Double) {
         nextLook -= dt
         nap.isSnoring = nextLook > AroundTheScreen.warning

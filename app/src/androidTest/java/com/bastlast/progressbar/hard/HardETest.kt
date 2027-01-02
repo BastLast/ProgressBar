@@ -65,6 +65,7 @@ class HardETest : HardPlayer() {
         openHard(90).run {
             rest(1_600)
             waitFor { (this as AroundTheScreen).isWatched }
+            live(700)
             runTo(-1)
             rest(1_500)
         }

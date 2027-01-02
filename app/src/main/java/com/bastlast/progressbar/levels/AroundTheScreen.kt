@@ -16,7 +16,8 @@ import kotlin.random.Random
  * and comes back by the other, up to the cheese. Then the piece has to be brought home, and the cat is still there.
  * Twice. Towards the cat it skids, panics, and bolts so far back that its muzzle shows at the other edge: the clue.
  *
- * Its hard version: the cat opens an eye now and then, once it has stopped snoring. Nobody must run while it looks.
+ * Its hard version: the cat opens an eye now and then, once it has stopped snoring for longer than a run lasts. Nobody
+ * must run while it looks.
  */
 class AroundTheScreen : Level() {
     /** What the mouse is doing, and for how many seconds. */
@@ -40,7 +41,7 @@ class AroundTheScreen : Level() {
     private var moves = 0
 
     /** Seconds before the cat looks, in the hard version; less than 0, it is looking. */
-    private var nextLook = Random.nextFloat() + 1.4f
+    private var nextLook = Random.nextFloat() + 2.1f
 
     /** When not to run: the cat looks, or is about to. */
     @VisibleForTesting
@@ -152,7 +153,7 @@ class AroundTheScreen : Level() {
         if (moves < MOVES) go(Act.REST)
     }
 
-    /** Its snore stops, then it looks for a second. */
+    /** Its snore stops, a run already begun has the time to end, then it looks for a second. */
     private fun watch(seconds: Float) {
         nextLook -= seconds
         nap.isSnoring = nextLook > WARNING
@@ -172,7 +173,7 @@ class AroundTheScreen : Level() {
         const val CAUGHT_SECONDS = 1.3f
 
         const val NAP = 2.3f
-        const val WARNING = 0.7f
+        const val WARNING = 1.4f
         const val LOOKING = 1f
     }
 }
