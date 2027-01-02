@@ -242,8 +242,8 @@ private fun Crayon.mouseActor(a: Acting) {
         disc(0f, 0f, 8.8f, fill)
     }
     eye(a, 24f, 15f + down * 0.6f, 4.8f, ink, ground, 2f)
-    for (whisker in floatArrayOf(-1f, 0f, 1f)) line(33f, 28f + sniff, 23f, 30f + whisker * 4f + sniff, shade(0.5f), 1.6f)
-    mouth(a, 33f, 33.5f, 4.2f, ground)
+    for (whisker in floatArrayOf(-1f, 0f, 1f)) line(33f, 25f + sniff, 22f, 25f + whisker * 4f + sniff, shade(0.5f), 1.6f)
+    mouth(a, 30.5f, 31.5f, 4f, ground)
     disc(42.5f, 25f + down * 0.5f + sniff, 6f, ground)
     disc(42.5f, 25f + down * 0.5f + sniff, 4.4f, fill)
     rays(a, 33f, -2f, 38f)
