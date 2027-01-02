@@ -15,6 +15,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.levels.LEVELS
 import com.bastlast.progressbar.levels.Level
 import com.bastlast.progressbar.levels.SleepingCat
+import com.bastlast.progressbar.levels.SliceBar
 import com.bastlast.progressbar.levels.id
 import com.bastlast.progressbar.levels.isPlayableOn
 import org.junit.After
@@ -287,7 +288,7 @@ class AchievementsTest : Player() {
     }
 
     @Test fun twoCutsAreTooMany() {
-        play(43) { slice(0.85f); rest(300); slice(0.625f) }
+        play(43) { slice(0.85f); rest(1_500); slice(onScreen { (this as SliceBar).content } + 0.02f); rest(800) }
         assertNotEarned(Achievement.STEADY_HAND)
     }
 

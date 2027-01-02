@@ -185,7 +185,8 @@ class HardLot8Test : HardPlayer() {
         assertEquals(1, falls)
         // The next try starts at the door
         assertTrue(waitUntil { shown().let { it is NinetyNine && it !== level } })
-        assertEquals(NinetyNine.Phase.GONE, onScreen { (shown() as NinetyNine).phase })
+        val next = shown() as NinetyNine
+        assertEquals(NinetyNine.Phase.GONE, onScreen { next.phase })
     }
 
     /** Nothing is written down there, and a new climb starts from nothing. */

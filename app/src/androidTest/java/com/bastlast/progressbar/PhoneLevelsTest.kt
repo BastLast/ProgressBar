@@ -694,7 +694,8 @@ class PhoneLevelsTest : LevelPlayer() {
         shown()!!.let { again -> onScreen { again.recreate() } }
         rest(2_500)
         Look.choose(context, Look.COLOUR)
-        assertEquals(NinetyNine.Phase.GONE, onScreen { (shown() as NinetyNine).phase })
+        val again = shown() as NinetyNine
+        assertEquals(NinetyNine.Phase.GONE, onScreen { again.phase })
         assertEquals(99, shown()!!.filled())
         assertFalse(hasWon(99))
     }
