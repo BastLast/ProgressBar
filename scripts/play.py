@@ -2,10 +2,12 @@
 """Sends a version to Google Play, with its notes in every language, then brings back the APK Google signed.
 
   scripts/play.py send app-play-release.aab production completed 23 ProgressBar.apk
+  scripts/play.py listing
   scripts/play.py hello
 
 `production` and `completed` are the track and the status: `draft` leaves the last step to a human, in the Play Console.
 23 is the versionCode: one sent by hand already is not sent again, and only its APK is brought back.
+`listing` sends the texts and the images of the store page, in every language, from store/.
 `hello` only checks that Google Play lets us in, and changes nothing.
 Signs in with the credentials the environment gives (Application Default Credentials).
 """
@@ -52,6 +54,23 @@ def send(bundle, track, status, code, apk):
     fetch(code, apk)
 
 
+def listing():
+    edit = ask("POST", f"{API}/edits", json={}).json()["id"]
+    there = {one["language"] for one in ask("GET", f"{API}/edits/{edit}/listings").json().get("listings", [])}
+    pages = sorted(STORE.glob("*/fiche.txt"))
+    for page in pages:
+        language = page.parent.name
+        name, short, full = (part.strip() for part in page.read_text().split("\n---\n"))
+        place = f"{API}/edits/{edit}/listings/{language}"
+        ask("PUT", place, json={"language": language, "title": name, "shortDescription": short, "fullDescription": full})
+        for kind, files in (("phoneScreenshots", sorted(page.parent.glob("capture-*.png"))), ("featureGraphic", [page.parent / "presentation.png"])):
+            ask("DELETE", f"{place}/{kind}")
+            for file in files:
+                ask("POST", f"{place.replace('.com/', '.com/upload/', 1)}/{kind}?uploadType=media", data=file.read_bytes(), headers={"Content-Type": "image/png"})
+    ask("POST", f"{API}/edits/{edit}:commit")
+    print(f"the store page in {len(pages)} languages; only there before: {', '.join(sorted(there - {page.parent.name for page in pages})) or 'none'}")
+
+
 def fetch(code, apk):
     for _ in range(20):
         made = ask("GET", f"{API}/generatedApks/{code}").json().get("generatedApks", [])
@@ -63,7 +82,7 @@ def fetch(code, apk):
 
 
 if __name__ == "__main__":
-    order = {"hello": (hello, 0), "send": (send, 5)}.get(sys.argv[1] if len(sys.argv) > 1 else "")
+    order = {"hello": (hello, 0), "listing": (listing, 0), "send": (send, 5)}.get(sys.argv[1] if len(sys.argv) > 1 else "")
     if not order or len(sys.argv) != order[1] + 2:
         sys.exit(__doc__)
     web = AuthorizedSession(google.auth.default(scopes=["https://www.googleapis.com/auth/androidpublisher"])[0])
