@@ -1,0 +1,362 @@
+{
+ "id": 27,
+ "verdict": "same",
+ "lost": "",
+ "recipe": {
+  "format": 1,
+  "colour": 37,
+  "clue": "hide number ? flip phone",
+  "things": [
+   {
+    "id": 1,
+    "kind": "bar",
+    "x": 500,
+    "y": 428,
+    "w": 650,
+    "h": 16
+   },
+   {
+    "id": 2,
+    "kind": "sign",
+    "words": "eye",
+    "x": 440,
+    "y": 260,
+    "w": 80,
+    "h": 80,
+    "tint": "fill"
+   },
+   {
+    "id": 3,
+    "kind": "sign",
+    "words": "eye",
+    "x": 560,
+    "y": 260,
+    "w": 80,
+    "h": 80,
+    "tint": "fill"
+   },
+   {
+    "id": 4,
+    "kind": "disc",
+    "x": 500,
+    "y": 360,
+    "w": 22,
+    "h": 16,
+    "tint": "ink"
+   },
+   {
+    "id": 5,
+    "kind": "box",
+    "x": 500,
+    "y": 555,
+    "w": 122,
+    "h": 70,
+    "tint": "ink"
+   },
+   {
+    "id": 6,
+    "kind": "box",
+    "x": 500,
+    "y": 555,
+    "w": 106,
+    "h": 54,
+    "tint": "fill"
+   },
+   {
+    "id": 7,
+    "kind": "number",
+    "value": 36,
+    "x": 500,
+    "y": 555,
+    "w": 90,
+    "h": 52,
+    "tint": "ground",
+    "isHidden": true
+   },
+   {
+    "id": 8,
+    "kind": "box",
+    "x": 500,
+    "y": 815,
+    "w": 186,
+    "h": 118,
+    "tint": "ink"
+   },
+   {
+    "id": 9,
+    "kind": "number",
+    "value": 37,
+    "x": 500,
+    "y": 815,
+    "w": 140,
+    "h": 80,
+    "tint": "ground"
+   },
+   {
+    "id": 10,
+    "kind": "box",
+    "x": 500,
+    "y": 800,
+    "w": 196,
+    "h": 30,
+    "tint": "ink",
+    "isHidden": true
+   },
+   {
+    "id": 11,
+    "kind": "box",
+    "x": 500,
+    "y": 815,
+    "w": 186,
+    "h": 118,
+    "tint": "ink",
+    "isHidden": true
+   },
+   {
+    "id": 12,
+    "kind": "box",
+    "x": 500,
+    "y": 815,
+    "w": 160,
+    "h": 92,
+    "tint": "fill",
+    "isHidden": true
+   }
+  ],
+  "rules": [
+   {
+    "when": {
+     "kind": "faceDown"
+    },
+    "goesOn": true,
+    "then": [
+     {
+      "kind": "add",
+      "thing": 1,
+      "amount": 60
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "after",
+     "amount": 0
+    },
+    "goesOn": true,
+    "ifs": [
+     {
+      "when": {
+       "kind": "faceDown"
+      },
+      "isNot": true
+     }
+    ],
+    "then": [
+     {
+      "kind": "take",
+      "thing": 1,
+      "amount": 60
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "faceDown"
+    },
+    "then": [
+     {
+      "kind": "show",
+      "thing": 11
+     },
+     {
+      "kind": "show",
+      "thing": 12
+     },
+     {
+      "kind": "hide",
+      "thing": 8
+     },
+     {
+      "kind": "hide",
+      "thing": 9
+     },
+     {
+      "kind": "hide",
+      "thing": 10
+     },
+     {
+      "kind": "hide",
+      "thing": 2
+     },
+     {
+      "kind": "hide",
+      "thing": 3
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "upright"
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "faceDown"
+      },
+      "isNot": true
+     }
+    ],
+    "then": [
+     {
+      "kind": "show",
+      "thing": 10
+     },
+     {
+      "kind": "show",
+      "thing": 2
+     },
+     {
+      "kind": "show",
+      "thing": 3
+     },
+     {
+      "kind": "hide",
+      "thing": 8
+     },
+     {
+      "kind": "hide",
+      "thing": 9
+     },
+     {
+      "kind": "hide",
+      "thing": 11
+     },
+     {
+      "kind": "hide",
+      "thing": 12
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "after",
+     "amount": 0
+    },
+    "goesOn": true,
+    "ifs": [
+     {
+      "when": {
+       "kind": "faceDown"
+      },
+      "isNot": true
+     },
+     {
+      "when": {
+       "kind": "upright"
+      },
+      "isNot": true
+     }
+    ],
+    "then": [
+     {
+      "kind": "show",
+      "thing": 8
+     },
+     {
+      "kind": "show",
+      "thing": 9
+     },
+     {
+      "kind": "show",
+      "thing": 2
+     },
+     {
+      "kind": "show",
+      "thing": 3
+     },
+     {
+      "kind": "hide",
+      "thing": 10
+     },
+     {
+      "kind": "hide",
+      "thing": 11
+     },
+     {
+      "kind": "hide",
+      "thing": 12
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 1,
+     "amount": 100
+    },
+    "then": [
+     {
+      "kind": "show",
+      "thing": 7
+     },
+     {
+      "kind": "show",
+      "thing": 8
+     },
+     {
+      "kind": "show",
+      "thing": 9
+     },
+     {
+      "kind": "hide",
+      "thing": 6
+     },
+     {
+      "kind": "hide",
+      "thing": 11
+     },
+     {
+      "kind": "hide",
+      "thing": 12
+     },
+     {
+      "kind": "win"
+     }
+    ]
+   }
+  ]
+ },
+ "play": [
+  {
+   "up": [
+    0,
+    0,
+    -1
+   ],
+   "wait": 2.5
+  }
+ ],
+ "wrong": [
+  {
+   "times": 5,
+   "then": [
+    {
+     "up": [
+      0,
+      0,
+      -1
+     ],
+     "wait": 1
+    },
+    {
+     "up": [
+      0,
+      0,
+      1
+     ],
+     "wait": 1
+    }
+   ]
+  }
+ ]
+}

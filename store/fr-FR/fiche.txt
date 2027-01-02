@@ -10,10 +10,12 @@ Il faudra appuyer, bien sûr. Mais aussi secouer, incliner, retourner, éteindre
 • Des énigmes qui utilisent la boussole, le gyroscope, la lumière ou la batterie
 • Des indices quand vous séchez, et des jetons pour passer un niveau
 • Tous vos niveaux préférés à rejouer
+• Un mode HARDCORE, une fois le jeu fini : les 100 mêmes niveaux, chacun avec une règle cruelle
+• Un atelier, après un speedrun, pour fabriquer vos niveaux et les jouer à la suite. Un code de six caractères suffit pour les partager
 • Trois styles graphiques au choix
 • Sans publicité. Le menu a juste un lien vers Crownicles, l'autre jeu de l'auteur
-• Sans compte, sans connexion et sans autorisation à accorder. Rien n'est envoyé tant que vous n'activez pas les succès Google Play Games, facultatifs et éteints au départ
+• Sans compte, sans autorisation à accorder, et jouable hors ligne. Internet ne sert qu'à échanger des niveaux, quand vous le demandez, et aux succès Google Play Games, facultatifs et éteints au départ
 
 Si votre téléphone n'a pas un capteur, le niveau qui s'en sert est sauté.
 
-Une idée de niveau ? Venez la proposer sur Discord : discord.gg/SQqX39r
+Une idée de niveau ? Venez la proposer sur Discord : discord.gg/UTjWH8NRvH

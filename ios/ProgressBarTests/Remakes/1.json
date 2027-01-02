@@ -1,0 +1,83 @@
+{
+ "id": 1,
+ "verdict": "same",
+ "lost": "",
+ "recipe": {
+  "format": 1,
+  "colour": 1,
+  "clue": "press",
+  "things": [
+   {
+    "id": 1,
+    "kind": "bar",
+    "y": 428,
+    "w": 654
+   },
+   {
+    "id": 2,
+    "kind": "number",
+    "value": 1,
+    "y": 214,
+    "w": 160,
+    "h": 100,
+    "tint": "ink"
+   },
+   {
+    "id": 3,
+    "kind": "button",
+    "x": 500,
+    "y": 714,
+    "w": 104,
+    "h": 64,
+    "words": "more"
+   }
+  ],
+  "rules": [
+   {
+    "when": {
+     "kind": "press",
+     "thing": 3
+    },
+    "then": [
+     {
+      "kind": "add",
+      "thing": 1,
+      "amount": 20
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 1,
+     "amount": 100
+    },
+    "then": [
+     {
+      "kind": "win"
+     }
+    ]
+   }
+  ]
+ },
+ "play": [
+  {
+   "times": 5,
+   "then": [
+    {
+     "press": 3
+    }
+   ]
+  }
+ ],
+ "wrong": [
+  {
+   "times": 20,
+   "then": [
+    {
+     "event": "tap"
+    }
+   ]
+  }
+ ]
+}

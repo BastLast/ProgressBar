@@ -2,24 +2,20 @@
 <resources>
     <string name="play">プレイ</string>
     <string name="levels">レベル</string>
-    <string name="explain">説明</string>
     <string name="settings">設定</string>
     <string name="back">戻る</string>
     <string name="help">ヒント</string>
     <string name="skip">このレベルをとばす ›</string>
     <string name="play_again">レベルをもう一度遊ぶ</string>
-    <string name="look">スタイル</string>
     <string name="look_colour">レベルごとの色</string>
     <string name="look_mono">白黒</string>
     <string name="look_full">フルカラー</string>
     <string name="sound">サウンド</string>
     <string name="slider">スライダー</string>
     <string name="plug">電源プラグ</string>
-    <string name="swipe">溝の中のボール</string>
     <string name="frame">うめる枠</string>
     <string name="same_author">同じ作者のゲーム</string>
     <string name="crownicles">Crownicles、中世の冒険ゲーム</string>
     <string name="the_end">おめでとう、すべてのバーが満タンです！\n遊んでくれてありがとう。新しいレベルも登場します。</string>
-    <string name="rules">バーを満タンにすると次のレベルに進みます。ため方は毎回ちがいます。指やスマホを使って見つけてください。\n\n行き詰まったら、そのうち「？」が現れます。</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 </resources>

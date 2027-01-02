@@ -17,12 +17,32 @@
         <item>@drawable/trophy_rematch</item>
         <item>@drawable/trophy_practice_makes_perfect</item>
         <item>@drawable/trophy_just_for_fun</item>
+        <item>@drawable/trophy_home_made</item>
+        <item>@drawable/trophy_not_a_bar_in_sight</item>
+        <item>@drawable/trophy_chain_reaction</item>
+        <item>@drawable/trophy_your_turn</item>
+        <item>@drawable/trophy_you_have_mail</item>
+        <item>@drawable/trophy_ouch</item>
+        <item>@drawable/trophy_unbreakable</item>
+        <item>@drawable/trophy_not_a_scratch</item>
+        <item>@drawable/trophy_tenth_round</item>
+        <item>@drawable/trophy_masterstroke</item>
         <item>@drawable/trophy_cool_head</item>
         <item>@drawable/trophy_steady_hand</item>
         <item>@drawable/trophy_purr</item>
         <item>@drawable/trophy_in_good_company</item>
     </array>
     <integer-array name="trophy_secrets">
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
         <item>0</item>
         <item>0</item>
         <item>0</item>

@@ -1,0 +1,5 @@
+Hecho en casa | Crea un nivel y gánalo.
+¿Y la barra? | Crea y gana un nivel sin ninguna barra.
+Reacción en cadena | Termina una cadena de al menos tres niveles.
+Te toca | Comparte un nivel o una cadena.
+Tienes un mensaje | Recibe un nivel o una cadena gracias a un código.

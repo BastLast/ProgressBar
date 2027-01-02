@@ -2,21 +2,23 @@
 <!-- Passing over a level, and starting over -->
 <resources>
     <string name="more_help">Ещё подсказка ›</string>
-    <string name="skip_for_a_token">Пропустить этот уровень за жетон?\nОсталось жетонов: %1$d</string>
+    <string name="skip_for_a_token">Пропустить этот уровень за жетон?\nПройдите его позже, и жетон вернётся.\nОсталось жетонов: %1$d</string>
     <string name="skip_for_free">Пропустить этот уровень? За наш счёт.</string>
     <string name="skip_yes">Пропустить</string>
     <string name="keep_searching">Ещё поищу</string>
     <string name="no_token">Жетоны кончились! Пройдите пропущенный уровень, и он вернёт свой жетон.</string>
+    <string name="go_to_level">Уровень %1$d ›</string>
     <string name="stuck">Эй, не получается?</string>
-    <string name="tokens">Жетоны: %1$d</string>
+    <string name="tokens">Жетоны: %1$d. Каждый пропускает один уровень и возвращается, когда вы его пройдёте.</string>
     <string name="code">Есть код?</string>
     <string name="code_good">Ещё один жетон!</string>
     <string name="code_used">Уже использован</string>
+    <string name="code_wrong">Этот код ничего не даёт</string>
     <string name="start_over_title">Мы всё перевернули</string>
     <string name="start_over">Повсюду новые уровни, а старые так изменились, что ваш прогресс уже ничего не значил. Все начинают заново!\n\nВ знак извинения дарим ещё один жетон, чтобы пропустить уровень.</string>
     <string name="start_over_go">Поехали</string>
     <string name="hint_sure">Показать подсказку?</string>
-    <string name="hint_sure_again">Показать ещё одну подсказку?\nЭто почти ответ.</string>
+    <string name="hint_sure_again">Показать ещё одну подсказку?\nОна скажет больше.</string>
     <string name="hint_yes">Показать</string>
     <string name="code_crownicles">О да, классная игра!</string>
 </resources>

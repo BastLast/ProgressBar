@@ -12,14 +12,14 @@ class Screen: UIView {
     unowned let game: Game
 
     /// The place of the level whose colour this screen wears; 0 is the menu.
-    init(_ game: Game, place: Int = 0) {
+    init(_ game: Game, place: Int = 0, look: Look? = nil, paint: Paint? = nil) {
         self.game = game
-        paint = game.progress.look.paint(place)
+        self.paint = paint ?? (look ?? game.progress.look).paint(place)
         let canvas = Screen.canvas(for: game.size)
         W = canvas.width
         H = canvas.height
         super.init(frame: CGRect(origin: .zero, size: canvas))
-        backgroundColor = paint.ground
+        backgroundColor = self.paint.ground
         isMultipleTouchEnabled = true
         isOpaque = true
         clipsToBounds = true
@@ -36,14 +36,44 @@ class Screen: UIView {
     /// The whole window, seen from the canvas.
     var whole: CGRect { superview.map { convert($0.bounds, from: $0) } ?? bounds }
 
+    /// What to leave free on each side for a camera in the screen: on both, as the phone may be turned round.
+    var margin: CGFloat {
+        let insets = game.view.safeAreaInsets
+        return max(8, max(insets.left, insets.right) / max(0.1, game.size.width / W) - 4)
+    }
+
     /// A finger beside the canvas is on the level too: some are played from the edges of the screen.
     override func point(inside point: CGPoint, with event: UIEvent?) -> Bool { true }
 
     /// Called at each frame while the screen is shown.
     func advance(_ dt: Double) {}
+    /// The colour of a level just won, which covers everything, closes into a line and lets this screen be seen.
+    func reveal(from colour: UIColor, at y: CGFloat? = nil) {
+        let curtain = UIView(frame: whole)
+        curtain.backgroundColor = colour
+        curtain.isUserInteractionEnabled = false
+        curtain.layer.zPosition = 95
+        addSubview(curtain)
+        clipsToBounds = false
+        UIView.animate(withDuration: 0.32, delay: 0, options: .curveEaseOut, animations: {
+            curtain.frame = CGRect(x: self.W * 0.07, y: y ?? self.H / 2, width: self.W * 0.86, height: 0)
+        }, completion: { [weak self] _ in
+            curtain.removeFromSuperview()
+            self?.clipsToBounds = true
+        })
+    }
+
     /// Called once in place.
     func opened() {}
     func closed() {}
+    /// Every touch, wherever it falls.
+    func felt(_ touches: Set<UITouch>) {}
+    func woke(after nap: TimeInterval) {}
+    func slept() {}
+    /// Whether it is played with the way the phone is held.
+    var usesMotion: Bool { false }
+    /// The edges of the screen it is played with, where the system must wait.
+    var edges: UIRectEdge { [] }
 
     @discardableResult
     func add<V: UIView>(_ view: V, _ x: CGFloat, _ y: CGFloat) -> V {
@@ -90,7 +120,18 @@ class Screen: UIView {
     }
 
     /// The two cards of the menu and of the end screen, side by side.
-    func cards(y: CGFloat) -> UIView { row([achievements(), crownicles()], gap: 16, y: y) }
+    func cards(y: CGFloat, first: [UIView] = []) -> UIView { row(first + [achievements(), crownicles()], gap: 16, y: y) }
+
+    /// What comes next for who knows all the levels.
+    func hardcore() -> UIView {
+        let card = card(symbol("flame.fill", 24, Hardcore.paint(1, game.progress.look).fill), Hardcore.name, text("hard_short") + " ›", paint.ink) { [game] in
+            game.hard.isOn = true
+            game.menu()
+        }
+        card.layer.borderWidth = 1
+        card.layer.borderColor = paint.line.cgColor
+        return card.named("hardcore")
+    }
 
     /// Painted as the keys are, not to be missed: it turns Game Center on if need be, then shows the list.
     private func achievements() -> UIView {
@@ -135,7 +176,7 @@ class Screen: UIView {
         return card.named("crownicles")
     }
 
-    private func card(_ image: UIView, _ above: String, _ below: String, _ color: UIColor, _ action: @escaping () -> Void) -> UIView {
+    func card(_ image: UIView, _ above: String, _ below: String, _ color: UIColor, _ action: @escaping () -> Void) -> UIView {
         let card = Card(), top = Text(above, Fonts.medium(12), color).fit(), bottom = Text(below, Fonts.heavy(15), color).fit()
         let width = max(top.bounds.width, bottom.bounds.width)
         [image, top, bottom].forEach(card.addSubview)
@@ -154,6 +195,16 @@ class Screen: UIView {
     // MARK: A question drawn over the screen
 
     private(set) var question: UIView?
+    private weak var questionText: Text?
+
+    /// Says something else in the question that is shown, in the same place.
+    func reword(_ words: String) {
+        guard let label = questionText else { return }
+        let middle = label.center
+        label.set(words)
+        label.fit(420).center = middle
+    }
+
 
     /// A card with a few words and keys. While it is there, nothing else on the screen reacts.
     func ask(_ words: String, field: UITextField? = nil, atTop: Bool = false, _ keys: [Key]) {
@@ -187,6 +238,7 @@ class Screen: UIView {
         card.transform = CGAffineTransform(translationX: 0, y: 24)
         UIView.animate(withDuration: 0.2) { veil.alpha = 1; card.transform = .identity }
         question = veil
+        questionText = label
         UIAccessibility.post(notification: .screenChanged, argument: label)
     }
 
@@ -213,17 +265,21 @@ final class Game: UIViewController {
     let sensors: Sensors
     let achievements: Achievements
     let run: Run
+    let hard: Hard
     private(set) var screen: Screen!
     private var link: CADisplayLink?
     private var last: CFTimeInterval = 0
     private var leftAt: Date?
 
-    init(progress: Progress, sensors: Sensors, achievements: Achievements? = nil) {
+    init(progress: Progress, sensors: Sensors, achievements: Achievements? = nil, hard: Hard? = nil) {
         self.progress = progress
         self.achievements = achievements ?? Achievements(progress: progress)
         self.sensors = sensors
         run = Run(store: progress.store, progress: progress)
+        self.hard = hard ?? Hard(base: progress)
         self.achievements.rankedTime = { [run] in run.rankedTime }
+        self.hard.earn = { [achievements = self.achievements] in achievements.earn($0) }
+        self.achievements.rankedClimb = { [hard = self.hard] in hard.ranked }
         super.init(nibName: nil, bundle: nil)
     }
 
@@ -237,6 +293,20 @@ final class Game: UIViewController {
         let centre = NotificationCenter.default
         centre.addObserver(self, selector: #selector(slept), name: UIApplication.didEnterBackgroundNotification, object: nil)
         centre.addObserver(self, selector: #selector(woke), name: UIApplication.didBecomeActiveNotification, object: nil)
+        centre.addObserver(self, selector: #selector(keyboardCame), name: UIResponder.keyboardDidShowNotification, object: nil)
+    }
+
+    /// The system may bring its keyboard back with the game, for a field that left the screen since: over keys, it would stay.
+    /// Nobody having asked for it, it only goes with a field that takes it over, and lets it go.
+    @objc private func keyboardCame() {
+        guard presentedViewController == nil, let screen, !screen.isTyping else { return }
+        view.window?.endEditing(true)
+        let taker = UITextField()
+        taker.inputView = UIView()
+        view.addSubview(taker)
+        taker.becomeFirstResponder()
+        taker.resignFirstResponder()
+        taker.removeFromSuperview()
     }
 
     override func viewDidAppear(_ animated: Bool) {
@@ -250,15 +320,16 @@ final class Game: UIViewController {
     }
 
     /// The button of a level that is on the icon of the game was pressed: perhaps before the game was even there.
-    func pressedOnIcon() {
+    func pressedOnIcon(_ worth: Int = 100) {
         // Once won, it still wins the level played again, but takes nobody there from another screen
-        guard screen == nil || screen is AppShortcut || !progress.won.contains(83) || run.isPlaying(83) else { AppShortcut.leaveIcon(); return }
-        if screen == nil { isIconPressed = true; return }
-        if !(screen is AppShortcut) { play(83) }
-        (screen as? AppShortcut)?.isPressed = true
+        let isClimbing = hard.left == 83
+        guard screen == nil || screen is AppShortcut || !progress.won.contains(83) || run.isPlaying(83) || isClimbing else { AppShortcut.leaveIcon(); return }
+        if screen == nil { iconPressed = worth; return }
+        if !(screen is AppShortcut) { play(83, mode: isClimbing ? .climb : .base) }
+        (screen as? AppShortcut)?.pressed = worth
     }
 
-    private var isIconPressed = false
+    private var iconPressed: Int?
 
     /// Kept while the game is open: who plays a level again finds the list where it was.
     var listLeft: LevelChoice.Place?
@@ -267,7 +338,7 @@ final class Game: UIViewController {
         #if DEBUG
         if Debug.start(self) { return }
         #endif
-        if isIconPressed { play(83); pressedOnIcon(); return }
+        if let iconPressed { play(83, mode: hard.left == 83 ? .climb : .base); pressedOnIcon(iconPressed); return }
         show(Splash(self))
     }
 
@@ -289,9 +360,11 @@ final class Game: UIViewController {
     // MARK: Going from one screen to another
 
     func show(_ next: Screen) {
+        screen?.endEditing(true)
         screen?.closed()
         screen?.removeFromSuperview()
         screen = next
+        if !(next is Level) { isFromTheList = next is LevelChoice }
         view.addSubview(next)
         fit()
         setNeedsStatusBarAppearanceUpdate()
@@ -310,10 +383,27 @@ final class Game: UIViewController {
         show(Menu(self))
     }
 
+    /// Whether the levels are those of someone who came by the list.
+    private var isFromTheList = false
+
+    /// Where a level was opened from: the list, or the menu.
+    func back() { isFromTheList ? show(LevelChoice(self)) : menu() }
+
     /// A level by its id, or the end when there is none left.
-    func play(_ id: Int?, from colour: UIColor? = nil) {
+    func play(_ id: Int?, from colour: UIColor? = nil, mode: Mode = .base, startsOver: Bool = false) {
         guard let id, let type = Levels.type(id) else { show(TheEnd(self)); return }
-        show(type.init(self, id: id, from: colour))
+        show(type.init(self, id: id, from: colour, mode: mode, startsOver: startsOver))
+    }
+
+    /// The next level of the climb, or its end.
+    func climb(from colour: UIColor? = nil) {
+        run.putAside()
+        guard let id = hard.goOn() else {
+            show(HardEnd(self))
+            if let colour { screen.reveal(from: colour) }
+            return
+        }
+        play(id, from: colour, mode: .climb)
     }
 
     /// The next level of the run, or the time made once there is none left.
@@ -351,7 +441,7 @@ final class Game: UIViewController {
 
     override var prefersStatusBarHidden: Bool { true }
     override var prefersHomeIndicatorAutoHidden: Bool { true }
-    override var preferredScreenEdgesDeferringSystemGestures: UIRectEdge { (screen as? Level)?.edges ?? [] }
+    override var preferredScreenEdgesDeferringSystemGestures: UIRectEdge { screen?.edges ?? [] }
 
     /// Since the screen changed, or the game was found again. Asked to keep to one side too soon, an iPhone stays
     /// upright around a game that lies on its side, with its bar and its keyboard on the wrong edge.
@@ -363,7 +453,7 @@ final class Game: UIViewController {
     private func settle(_ dt: Double) { if settled <= Game.settling { settled += dt } }
 
     /// Whether the screen must not turn with the phone: only where turning it is the level.
-    private var keepsItsSide: Bool { (screen as? Level)?.usesMotion == true && settled > Game.settling }
+    private var keepsItsSide: Bool { screen?.usesMotion == true && settled > Game.settling }
 
     /// An iPad, or an iPhone unfolded: its large screen turns any way too, whatever the sides asked for.
     private var turnsAnyWay: Bool {
@@ -399,23 +489,34 @@ final class Game: UIViewController {
         settled = 0
         leftAt = Date()
         run.save()
-        (screen as? Level)?.slept()
+        (screen as? Level)?.leftAlone()
+        screen?.slept()
     }
 
     @objc private func woke() {
+        // Shown by the way back in, it would stay
+        setNeedsUpdateOfHomeIndicatorAutoHidden()
         settled = 0
         last = 0
-        if let leftAt { (screen as? Level)?.woke(after: Date().timeIntervalSince(leftAt)) }
+        if let leftAt {
+            (screen as? Level)?.cameBack()
+            screen?.woke(after: Date().timeIntervalSince(leftAt))
+        }
         leftAt = nil
     }
 }
 
-/// Tells the level of every touch, wherever it falls.
+/// Tells the screen of every touch, wherever it falls.
 final class GameWindow: UIWindow {
     override func sendEvent(_ event: UIEvent) {
-        if event.type == .touches, let level = (rootViewController as? Game)?.screen as? ProgressBar.Level, let touches = event.allTouches {
-            level.felt(touches)
+        if event.type == .touches, let screen = (rootViewController as? Game)?.screen, let touches = event.allTouches {
+            screen.felt(touches)
         }
         super.sendEvent(event)
     }
+}
+
+private extension UIView {
+    /// Whether one of its fields has the keyboard.
+    var isTyping: Bool { isFirstResponder || subviews.contains { $0.isTyping } }
 }

@@ -37,6 +37,16 @@
                 android:name="androidx.emoji2.text.EmojiCompatInitializer"
                 tools:node="remove" />
         </provider>
+        <!-- Hands the picture of a climb to the game or the friend it is shared with, and nothing else -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.shared"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/shared" />
+        </provider>
         <activity
             android:name=".Splasscreen"
             android:exported="true"
@@ -47,12 +57,22 @@
             </intent-filter>
         </activity>
         <activity android:name=".MainActivity" android:screenOrientation="landscape" />
-        <activity android:name=".About" android:screenOrientation="landscape" />
         <activity android:name=".Settings" android:screenOrientation="landscape" android:windowSoftInputMode="stateHidden|adjustPan" />
         <activity android:name=".StartOver" android:screenOrientation="landscape" />
         <activity android:name=".LevelChoice" android:screenOrientation="landscape" />
         <activity android:name=".TheEnd" android:screenOrientation="landscape" />
+        <activity android:name=".workshop.Workshop" android:launchMode="singleTop" android:screenOrientation="landscape" android:windowSoftInputMode="adjustNothing" />
+        <activity android:name=".workshop.TemplatesPage" android:screenOrientation="landscape" />
+        <activity android:name=".workshop.ChainPage" android:screenOrientation="landscape" />
+        <activity android:name=".workshop.Editor" android:screenOrientation="landscape" android:windowSoftInputMode="adjustNothing" />
+        <activity android:name=".workshop.RulesPage" android:screenOrientation="landscape" android:windowSoftInputMode="adjustNothing" />
+        <!-- Goes on when the phone is switched to the dark mode, unfolded or plugged to a keyboard: it may be how it is won -->
+        <activity
+            android:name=".workshop.MadeLevel"
+            android:configChanges="uiMode|orientation|screenLayout|screenSize|smallestScreenSize|keyboard|keyboardHidden|navigation"
+            android:screenOrientation="landscape" />
         <activity android:name=".Speedrun" android:launchMode="singleTop" android:screenOrientation="landscape" />
+        <activity android:name=".HardEnd" android:screenOrientation="landscape" />
         <activity android:name=".levels.OneButton" android:screenOrientation="landscape" />
         <activity android:name=".levels.TwoButtons" android:screenOrientation="landscape" />
         <activity android:name=".levels.SlowButton" android:screenOrientation="landscape" />
@@ -79,7 +99,7 @@
         <activity android:name=".levels.BothButtons" android:screenOrientation="landscape" />
         <activity android:name=".levels.SpinPhone" android:screenOrientation="landscape" />
         <activity android:name=".levels.Melody" android:screenOrientation="landscape" />
-        <activity android:name=".levels.RubberStamp" android:screenOrientation="landscape" />
+        <activity android:name=".levels.CardGame" android:screenOrientation="landscape" />
         <activity android:name=".levels.SpiritLevel" android:screenOrientation="landscape" />
         <activity android:name=".levels.GameAsleep" android:screenOrientation="landscape" />
         <activity android:name=".levels.AirplaneMode" android:screenOrientation="landscape" />
@@ -110,7 +130,7 @@
         <activity android:name=".levels.SwappedDigits" android:screenOrientation="landscape" />
         <activity android:name=".levels.ShutEye" android:screenOrientation="landscape" />
         <activity android:name=".levels.UsbKey" android:screenOrientation="landscape" />
-        <activity android:name=".levels.TwoZeros" android:screenOrientation="landscape" />
+        <activity android:name=".levels.MissingZero" android:screenOrientation="landscape" />
         <activity android:name=".levels.ShoeLace" android:screenOrientation="landscape" />
         <activity android:name=".levels.SleepingCat" android:screenOrientation="landscape" />
         <activity android:name=".levels.TapeMeasure" android:screenOrientation="landscape" />

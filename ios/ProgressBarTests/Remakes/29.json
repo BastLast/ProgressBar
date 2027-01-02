@@ -1,0 +1,40 @@
+{
+ "id": 29,
+ "verdict": "same",
+ "lost": "",
+ "recipe": {
+  "format": 1,
+  "colour": 51,
+  "clue": "sleep",
+  "things": [
+   {"id":1,"kind":"bar","y":428,"w":654},
+   {"id":99,"kind":"number","value":51,"y":214},
+   {"id":2,"kind":"sign","words":"moon","y":714},
+   {"id":3,"kind":"number","value":0,"words":"sleep","x":80,"y":940,"w":50,"h":30,"isHidden":true},
+   {"id":4,"kind":"number","value":0,"words":"count","x":140,"y":940,"w":50,"h":30,"isHidden":true}
+  ],
+  "rules": [
+   {"when":{"kind":"every","amount":18},"then":[{"kind":"up","thing":2,"amount":10}]},
+   {"when":{"kind":"every","amount":18},"wait":0.9,"then":[{"kind":"down","thing":2,"amount":10}]},
+   {"when":{"kind":"comeBack"},"then":[{"kind":"readAway","thing":3},{"kind":"set","thing":4,"amount":0},{"kind":"set","thing":1,"amount":0}]},
+   {"when":{"kind":"more","thing":3,"other":4},"goesOn":true,"then":[{"kind":"add","thing":4,"amount":10},{"kind":"add","thing":1,"amount":200}]},
+   {"when":{"kind":"atLeast","thing":1,"amount":100},"then":[{"kind":"win"}]}
+  ]
+ },
+ "play": [
+  {"away":6},
+  {"event":"comeBack"},
+  {"wait":1}
+ ],
+ "wrong": [
+  {"away":3},
+  {"event":"comeBack"},
+  {"wait":1},
+  {"away":4},
+  {"event":"comeBack"},
+  {"wait":1},
+  {"event":"shake"},
+  {"still":20},
+  {"wait":5}
+ ]
+}

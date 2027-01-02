@@ -1,0 +1,18 @@
+{
+ "id": 17, "verdict": "same",
+ "lost": "",
+ "recipe": {"format": 1, "clue": "press up behind", "colour": 14,
+  "things": [
+   {"id": 1, "kind": "bar", "w": 654, "y": 428},
+   {"id": 2, "kind": "number", "value": 14, "tint": "ink", "y": 216, "w": 160, "h": 100},
+   {"id": 3, "kind": "sign", "words": "music.note", "y": 714}
+  ],
+  "rules": [
+   {"when": {"kind": "volumeUp"}, "then": [{"kind": "add", "thing": 1, "amount": 15}]},
+   {"when": {"kind": "volumeUp"}, "ifs": [{"when": {"kind": "loudest"}}], "then": [{"kind": "set", "thing": 1, "amount": 100}]},
+   {"when": {"kind": "volumeDown"}, "then": [{"kind": "take", "thing": 1, "amount": 15}]},
+   {"when": {"kind": "atLeast", "thing": 1, "amount": 100}, "then": [{"kind": "win"}]}
+  ]},
+ "play": [{"event": "volumeUp"}, {"wait": 0.2}, {"loudest": true}, {"event": "volumeUp"}, {"wait": 0.2}],
+ "wrong": [{"loudest": true}, {"wait": 1}, {"loudest": false}, {"times": 10, "then": [{"event": "volumeDown"}]}]
+}

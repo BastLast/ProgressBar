@@ -2,21 +2,23 @@
 <!-- Passing over a level, and starting over -->
 <resources>
     <string name="more_help">Bir ipucu daha ›</string>
-    <string name="skip_for_a_token">Bu bölüm bir jetonla atlansın mı?\nKalan jeton: %1$d</string>
+    <string name="skip_for_a_token">Bu bölüm bir jetonla atlansın mı?\nSonra kazanırsan jetonun geri gelir.\nKalan jeton: %1$d</string>
     <string name="skip_for_free">Bu bölüm atlansın mı? Bizden olsun.</string>
     <string name="skip_yes">Atla</string>
     <string name="keep_searching">Aramaya devam</string>
     <string name="no_token">Jeton kalmadı! Atladığın bir bölümü kazan, jetonunu geri versin.</string>
+    <string name="go_to_level">Bölüm %1$d ›</string>
     <string name="stuck">Hey, takıldın mı?</string>
-    <string name="tokens">Jeton: %1$d</string>
+    <string name="tokens">Jeton: %1$d. Her biri bir bölümü atlatır, bölümü kazanınca geri gelir.</string>
     <string name="code">Bir kod mu?</string>
     <string name="code_good">Bir jeton daha!</string>
     <string name="code_used">Zaten kullanıldı</string>
+    <string name="code_wrong">Bu kod bir işe yaramıyor</string>
     <string name="start_over_title">Her şeyi alt üst ettik</string>
     <string name="start_over">Her yerde yeni bölümler var, eskiler de o kadar değişti ki ilerlemenin bir anlamı kalmadı. Herkes baştan başlıyor!\n\nGönlünü almak için, bir bölüm atlaman için bir jeton daha.</string>
     <string name="start_over_go">Haydi</string>
     <string name="hint_sure">Bir ipucu gösterilsin mi?</string>
-    <string name="hint_sure_again">Bir ipucu daha gösterilsin mi?\nBu neredeyse cevap.</string>
+    <string name="hint_sure_again">Bir ipucu daha gösterilsin mi?\nBu daha çok şey söylüyor.</string>
     <string name="hint_yes">İpucunu göster</string>
     <string name="code_crownicles">Ah evet, harika oyun!</string>
 </resources>

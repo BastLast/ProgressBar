@@ -1,87 +1,111 @@
-"""Draws the images of both store listings from real screens of the games: python3 store/source/make.py [android|iphone|ipad]
-Needs Google Chrome. The bar at the bottom fills up from one image to the next.
-The screens are in android/, iphone/ and ipad/, one per level, by the number it was born with."""
-import math,os,subprocess,sys,tempfile
+"""Draws the images of both store listings from real screens of the games: python3 store/source/make.py [android|iphone|ipad] [fr en de…]
+Needs Google Chrome and Pillow. As on the site of the game, each image is a bar, which fills up from one to the next: the words
+change colour where it stops. The levels shown are the plainest ones.
+The screens are in android/, iphone/ and ipad/, one per level, by the number it was born with: shoot.sh and
+shoot-android.sh take them again when a level is redrawn."""
+import os,subprocess,sys,tempfile
 from concurrent.futures import ThreadPoolExecutor
+from PIL import Image
 HERE=os.path.dirname(os.path.abspath(__file__)); STORE=os.path.dirname(HERE); C='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-INK='#0b0b0c'
-ST=f'fill="none" stroke="{INK}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"'
-HAND='<path d="M0 0c-22 0-34 16-34 36v190l-44-40c-20-18-46-14-58 4-10 15-6 32 6 46l108 128c20 24 44 36 78 36h72c66 0 104-44 104-108V170c0-22-14-36-32-36s-30 12-32 28c-2-22-16-36-34-36s-32 12-34 32c-2-22-16-34-34-34s-30 12-32 30V36C34 16 22 0 0 0z" fill="#fff" stroke="#0b0b0c" stroke-width="14" stroke-linejoin="round"/>'
+NIGHT='#0b0b0c'
+COUNT=6
+# The titles of the first five images, the fourth in two versions, the iPad having its own; then what is said of the
+# speedrun and of the HARDCORE mode, and the words of the banner.
 TEXTS={
- 'fr':['Une barre.<br>100 façons de la remplir.','Secouez-le.','Retournez-le.','Profitez de la pluie.','Méfiez-vous de celle-ci.','Négociez avec le chat.','Marquez un panier.','Ou ne faites rien du tout.','Non.'],
- 'en':['One bar.<br>100 ways to fill it.','Shake it.','Turn it over.','Make the most of the rain.','Do not trust this one.','Negotiate with the cat.','Score a basket.','Or do nothing at all.','No.'],
+ 'fr':['Remplissez<br>la barre.', 'Jamais de la<br>même façon.', 'À vous<br>de trouver.', 'Votre téléphone<br>est la manette.', 'Votre iPad<br>est la manette.', 'Créez<br>vos niveaux.', 'Tous les niveaux,<br>contre la montre.', 'Les mêmes, mais une erreur<br>casse la barre.', '100 façons de la remplir.'],
+ 'en':['Fill<br>the bar.', 'Never the<br>same way.', 'Find out<br>how.', 'Your phone is<br>the controller.', 'Your iPad is<br>the controller.', 'Make your<br>own levels.', 'Every level,<br>against the clock.', 'The same ones, but one<br>mistake breaks the bar.', '100 ways to fill it.'],
+ 'de':['Füll<br>den Balken.', 'Nie auf die<br>gleiche Art.', 'Finde<br>heraus, wie.', 'Dein Handy ist<br>der Controller.', 'Dein iPad ist<br>der Controller.', 'Bau deine<br>eigenen Level.', 'Alle Level,<br>gegen die Zeit.', 'Dieselben, aber ein Fehler<br>zerbricht den Balken.', '100 Arten, ihn zu füllen.'],
+ 'es':['Llena<br>la barra.', 'Nunca de la<br>misma forma.', 'Descubre<br>cómo.', 'Tu teléfono<br>es el mando.', 'Tu iPad<br>es el mando.', 'Crea<br>tus niveles.', 'Todos los niveles,<br>contrarreloj.', 'Los mismos, pero un error<br>rompe la barra.', '100 formas de llenarla.'],
+ 'pt':['Encha<br>a barra.', 'Nunca do<br>mesmo jeito.', 'Descubra<br>como.', 'Seu celular<br>é o controle.', 'Seu iPad<br>é o controle.', 'Crie seus<br>níveis.', 'Todos os níveis,<br>contra o relógio.', 'Os mesmos, mas um erro<br>quebra a barra.', '100 jeitos de enchê-la.'],
+ 'it':['Riempi<br>la barra.', 'Mai allo<br>stesso modo.', 'Scopri<br>come.', 'Il tuo telefono<br>è il controller.', 'Il tuo iPad<br>è il controller.', 'Crea<br>i tuoi livelli.', 'Tutti i livelli,<br>contro il tempo.', 'Gli stessi, ma un errore<br>spezza la barra.', '100 modi per riempirla.'],
+ 'nl':['Vul<br>de balk.', 'Nooit op<br>dezelfde manier.', 'Ontdek<br>zelf hoe.', 'Je telefoon is<br>de controller.', 'Je iPad is<br>de controller.', 'Maak je<br>eigen levels.', 'Alle levels,<br>tegen de klok.', 'Dezelfde, maar één fout<br>breekt de balk.', '100 manieren om hem te vullen.'],
+ 'pl':['Wypełnij<br>pasek.', 'Nigdy w ten<br>sam sposób.', 'Odkryj,<br>jak.', 'Twój telefon<br>to kontroler.', 'Twój iPad<br>to kontroler.', 'Twórz własne<br>poziomy.', 'Wszystkie poziomy,<br>na czas.', 'Te same, ale jeden błąd<br>łamie pasek.', '100 sposobów, by go wypełnić.'],
+ 'tr':['Çubuğu<br>doldur.', 'Asla aynı<br>şekilde değil.', 'Nasılını<br>sen bul.', 'Kumanda,<br>telefonun.', 'Kumanda,<br>iPad’in.', 'Kendi<br>bölümlerini yap.', 'Bütün bölümler,<br>zamana karşı.', 'Aynı bölümler, ama tek hata<br>çubuğu kırar.', 'Onu doldurmanın 100 yolu.'],
+ 'ru':['Заполните<br>полоску.', 'Каждый раз<br>по-новому.', 'Как?<br>Решать вам.', 'Ваш телефон —<br>это джойстик.', 'Ваш iPad —<br>это джойстик.', 'Создавайте<br>свои уровни.', 'Все уровни<br>на время.', 'Те же, но одна ошибка<br>ломает полоску.', '100 способов её заполнить.'],
+ 'id':['Penuhi<br>bilahnya.', 'Caranya<br>selalu beda.', 'Temukan<br>caranya.', 'Ponselmu adalah<br>pengendalinya.', 'iPad-mu adalah<br>pengendalinya.', 'Buat levelmu<br>sendiri.', 'Semua level,<br>melawan waktu.', 'Level yang sama, tapi satu<br>kesalahan mematahkan bilah.', '100 cara mengisinya.'],
+ 'ja':['バーを<br>満たそう。', '方法は<br>毎回ちがう。', '見つけるのは<br>あなた。', 'スマホが<br>コントローラー。', 'iPadが<br>コントローラー。', '自分のレベルを<br>作ろう。', '全レベルを、<br>タイムアタック。', '同じレベル。でも一度の<br>ミスでバーが折れる。', '満たす方法は100通り。'],
+ 'ko':['바를<br>채우세요.', '방법은<br>매번 달라요.', '방법은 직접<br>찾아보세요.', '휴대폰이<br>컨트롤러예요.', 'iPad가<br>컨트롤러예요.', '나만의 레벨을<br>만드세요.', '모든 레벨을<br>시간과 겨루며.', '같은 레벨, 하지만 실수<br>한 번이면 바가 부러져요.', '채우는 방법은 100가지.'],
+ 'zh':['填满<br>进度条。', '每次方法<br>都不同。', '怎么填，<br>你来找。', '你的手机<br>就是手柄。', '你的 iPad<br>就是手柄。', '制作你自己的<br>关卡。', '所有关卡，<br>争分夺秒。', '同样的关卡，但一次失误<br>进度条就断。', '100 种填满它的方法。'],
 }
+PLACES={'fr':('fr-FR','fr-FR'),'en':('en-US','en-US'),'de':('de-DE','de-DE'),'es':('es-ES','es-ES'),'pt':('pt-BR','pt-BR'),'it':('it-IT','it'),'nl':('nl-NL','nl-NL'),
+ 'pl':('pl-PL','pl'),'tr':('tr-TR','tr'),'ru':('ru-RU','ru'),'id':('id','id'),'ja':('ja-JP','ja'),'ko':('ko-KR','ko'),'zh':('zh-CN','zh-Hans')}
 
 class Kind:
-    """A device and the images its store wants. Everything is laid out on a stage 1920 wide, scaled to the image."""
-    def __init__(self,name,size,stage,ratio,big,middle,low,throw):
-        # big: how much larger the device is than on Android; middle and low: how much lower its middle and its bottom are
-        self.name,self.size,self.stage,self.ratio,self.big,self.middle,self.low,self.throw=name,size,stage,ratio,big,middle,low,throw
-    def screen(self,shot,x,y,w,rot=0,extra='',op=1,z=2,css=''):
-        w*=self.big
-        return f'<div class="ph" style="left:{x}px;top:{y+self.middle}px;width:{w:.0f}px;height:{(w-36)*self.ratio+36:.0f}px;transform:translate(-50%,-50%) rotate({rot}deg) {css};opacity:{op};z-index:{z}"><img src="{self.name}/{shot}.png">{extra}</div>'
+    """A device and the images its store wants, laid out on a stage `high` high, and as wide as the image asks."""
+    def __init__(self,name,size,high,ratio,title,device,low,pair,pairlow):
+        # title: its size; device, low: how wide the device is, and how far down its middle; pair, pairlow: for the last image
+        self.name,self.size,self.high,self.ratio,self.title,self.device,self.low,self.pair,self.pairlow=name,size,high,ratio,title,device,low,pair,pairlow
+        self.scale=size[1]/high; self.wide=size[0]/self.scale
+    def screen(self,shot,x,y,w,turn=0,plain=True,clock=False):
+        """A device and its screen. The levels go without their way back, for there is nowhere to go; the clock of a run
+        is written larger than in the game, where it would not be read at this size."""
+        edge=w*.0135; h=(w-2*edge)*self.ratio+2*edge
+        over='<b style="left:0;top:4%;width:6.5%;height:11%"></b>' if plain else ''
+        if clock: over+=f'<em style="left:7%;top:5%;font-size:{w*.042:.1f}px">0:03.5</em>'
+        return f'<div class=device style="left:{x-w/2:.1f}px;top:{y-h/2:.1f}px;width:{w}px;height:{h:.1f}px;border-width:{edge:.1f}px;border-radius:{w*.062:.1f}px;transform:rotate({turn}deg)"><img src="{self.name}/{shot}.png">{over}</div>'
 
-def svg(body,down=0,z=3): return f'<svg style="z-index:{z}" viewBox="0 0 1920 1080"><g transform="translate(0 {down})">{body}</g></svg>'
-def arc(cx,cy,r,a0,a1):
-    p=lambda a:(cx+r*math.cos(math.radians(a)),cy+r*math.sin(math.radians(a)))
-    (x0,y0),(x1,y1)=p(a0),p(a1)
-    return f'<path d="M{x0:.0f} {y0:.0f}A{r} {r} 0 {int(abs(a1-a0)>180)} {int(a1>a0)} {x1:.0f} {y1:.0f}" {ST}/>'
-def bubble(x,y,turn,wide,text,tail=False):
-    """A pill with words, and a tail when someone says them: the outlines first, then the whites, so that they merge."""
-    shape=f'<rect x="{-wide/2}" y="-105" width="{wide}" height="190" rx="95"/>'+('<path d="M-110 60L-215 165L0 60z"/>' if tail else '')
-    return f'<g transform="translate({x} {y}) rotate({turn})"><g stroke="{INK}" stroke-width="26" stroke-linejoin="round">{shape}</g><g fill="#fff">{shape}</g><text text-anchor="middle" y="28" font-size="120" fill="{INK}">{text}</text></g>'
+def bar(colour,full,text,size,wide,top=20,side=92,lang=''):
+    """The ground, filled up to there, and the words, which change colour at the same place."""
+    if any('\u3000'<c<'\uffff' for c in text): size*=.88
+    at=lambda a,b:f'linear-gradient(90deg,{a} {full}%,{b} {full}%)'
+    return f'<div class=ground style="background:{at(colour,NIGHT)}"></div><div class=ink {lang} data-wide={wide-2*side:.0f} style="top:{top}px;padding:{size*.24:.0f}px {side}px {size*.2:.0f}px;font-size:{size}px;background-image:{at(NIGHT,"#fff")}"><span>{text}</span></div>'
 
-def scenes(k,l):
-    """The colour, the words and the drawing of each image."""
-    t,s,m,b=TEXTS[l],k.screen,k.middle,k.low
-    # The way of the ball, in thousandths of the screen
-    (x0,y0),(x1,y1),top=k.throw; high=1000*k.ratio
-    way=f'<svg class="in" viewBox="0 0 1000 {high:.0f}"><path d="M{x0} {y0}C{x0+(x1-x0)*.25:.0f} {top} {x1-20} {top-10} {x1} {y1}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 24"/></svg>'
-    rain=''.join(f'<path d="M{x} {y}v{h}" {ST}/>' for x,y,h in((90,330,70),(190,520,60),(80,720,80),(215,860,50),(1830,350,70),(1725,560,60),(1845,760,80),(1705,880,50)))
-    drawings=[
-     s('menu-'+l,960,730,1230,-4),
-     s('18',900,640,1200,-12,op=.22,z=1)+s('18',1020,640,1200,8,op=.22,z=1)+s('18',960,640,1200,-3)+svg(arc(960,640,760,160,200)+arc(960,640,840,166,194)+arc(960,640,760,-20,20)+arc(960,640,840,-14,14),m),
-     s('27',930,660,1200,css='perspective(1700px) rotateX(38deg) rotateZ(-8deg)')+svg(f'<path d="M1640 880C1810 770 1820 550 1680 430" {ST}/><path d="M1770 426L1674 424L1682 520" {ST}/>',m),
-     s('53',960,640,1250,-3)+svg(rain,m),
-     s('34',960,640,1330,-3)+svg(bubble(1540,850,8,520,'100 % ?' if l=='fr' else '100%?'),b,4),
-     s('97',960,640,1330,3)+svg(bubble(1500,560,-8,360,t[8],True),m,4),
-     s('60',960,640,1330,-3,extra=way),
-     s('20',960,640,1330,2)+svg(f'<g transform="translate(1500 800)"><g transform="rotate(-18) scale(.62) translate(-30 -150)">{HAND}</g><circle r="190" fill="none" stroke="#FF3B30" stroke-width="34"/><path d="M-134 -134L134 134" stroke="#FF3B30" stroke-width="34"/></g>',b,4),
+def images(k,l):
+    fill,never,find,phone,ipad,make,run,hard,_=TEXTS[l]; W,w,y=k.wide,k.device,k.low; x=W-w/2-125
+    half=lambda left,title,text,c,ink,size=146:f'<div class=mode lang=en data-wide={W/2-150:.0f} style="left:{left}px;top:84px;font-size:{size}px;color:{c}"><span>{title}</span></div><div class=mode data-wide={W/2-150:.0f} style="left:{left+7}px;top:262px;font-size:52px;letter-spacing:-.04em;line-height:1.12;color:{ink}"><span>{text}</span></div>'
+    crack='0 0,50.6% 0,49.2% 17%,51.3% 31%,48.6% 49%,51% 63%,49% 82%,50.4% 100%,0 100%'
+    return [
+     bar('#FF6B5E',20,fill,k.title,W)+k.screen('1',x,y,w,-3),
+     bar('#7AE582',36,never,k.title,W)+k.screen('57',x,y,w,3),
+     bar('#FF9F45',52,find,k.title,W)+k.screen('97',x,y,w,-3),
+     bar('#C49BFF',68,ipad if k.name=='ipad' else phone,k.title,W)+k.screen('4',x-20,y+22,w*.96,9),
+     bar('#4CC9F0',84,make,k.title,W)+k.screen('workshop-'+l,x,y-20,w,-3,plain=False),
+     f'<div class=ground style="background:{NIGHT}"></div><div class=ground style="background:#FFD23F;clip-path:polygon({crack})"></div>'
+      +half(84,'Speedrun',run,NIGHT,NIGHT)+half(W/2+80,'HARDCORE',hard,'#FF5A36','#fff')
+      +k.screen('1',W/4-2,k.pairlow,k.pair,-4,clock=True)+k.screen('hard-1',W*3/4+6,k.pairlow,k.pair,4),
     ]
-    return list(zip(['#FFD23F','#FF6B5E','#4CC9F0','#7AE582','#FF9F45','#C49BFF','#FF8FC7','#F4F1EA'],t,drawings))
 
-CSS='''@font-face{font-family:I;src:url(inter.woff2)}*{box-sizing:border-box;margin:0}body{overflow:hidden;font-family:I;font-weight:800;color:#0b0b0c;position:relative}
-.stage{position:absolute;top:0;width:1920px;transform-origin:0 0}
-h1{position:absolute;top:70px;left:-200px;right:-200px;text-align:center;font-size:116px;line-height:1.02;letter-spacing:-5px;z-index:5}
-.ph{position:absolute;background:#0b0b0c;border-radius:62px;padding:18px;box-shadow:0 34px 0 -6px #0b0b0c22}.ph img{width:100%;height:100%;display:block;border-radius:46px;object-fit:cover}
-svg{position:absolute;inset:0;width:1920px;height:1080px;overflow:visible;font-family:I;letter-spacing:-6px}
-.ph svg.in{left:18px;top:18px;width:calc(100% - 36px);height:calc(100% - 36px)}
-.b{position:absolute;left:0;right:0;bottom:0;background:#0b0b0c2e;z-index:9}.b i{display:block;height:100%;background:#0b0b0c}'''
-def render(work,out,html,w,h):
+def banner(k,l):
+    return bar('#FFD23F',58,'Progressbar',158,1024,-6,44,'lang=en')+bar('transparent',58,TEXTS[l][8],38,1024,203,50).replace(NIGHT+' 58%)"></div><div','transparent 58%)"></div><div')+k.screen('1',690,420,600,-3)
+
+CSS='''@font-face{font-family:I;src:url(inter.woff2)}@font-face{font-family:I;src:url(inter-latin-ext.woff2);unicode-range:U+100-24F}@font-face{font-family:I;src:url(inter-cyrillic.woff2);unicode-range:U+400-45F}
+*{box-sizing:border-box;margin:0}body{overflow:hidden;font-family:I;font-weight:800;background:#0b0b0c}
+.stage{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden}.ground{position:absolute;inset:0}
+.ink{position:absolute;left:0;width:100%;line-height:.96;letter-spacing:-.055em;white-space:nowrap;color:transparent;-webkit-background-clip:text;background-clip:text}
+.mode{position:absolute;line-height:1;letter-spacing:-.055em;white-space:nowrap}.ink span,.mode span{display:inline-block}
+:is(.ink,.mode):is(:lang(ja),:lang(ko),:lang(zh)){letter-spacing:-.02em;line-height:1.1}
+.device{position:absolute;border:0 solid #17171a;box-shadow:0 0 0 3px #3a3a40;overflow:hidden;background:#000}.device img{width:100%;height:100%;display:block;object-fit:cover}
+.device b,.device em{position:absolute;background:#000}.device em{font-style:normal;letter-spacing:-.02em;line-height:1;color:#fff;background:none}'''
+# Words too long for the image are written smaller
+FIT='<script>document.fonts.ready.then(()=>document.querySelectorAll("[data-wide]").forEach(e=>{const most=e.dataset.wide,wide=e.querySelector("span").offsetWidth;if(wide>most)e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*most/wide+"px"}))</script>'
+# Chrome sometimes spoils the foot of a page: it gets some more, which is then cut off
+SPARE=300
+def render(work,out,lang,html,w,h):
     page=tempfile.mkdtemp(dir=work)
-    with open(page+'/page.html','w') as file: file.write(f'<!doctype html><meta charset=utf-8><base href="file://{HERE}/"><style>{CSS}</style>{html}')
+    with open(page+'/page.html','w') as file: file.write(f'<!doctype html><html lang={lang}><meta charset=utf-8><base href="file://{HERE}/"><style>{CSS}</style>{html}{FIT}')
     os.makedirs(os.path.dirname(out),exist_ok=True)
-    subprocess.run([C,'--headless=new','--disable-gpu','--hide-scrollbars','--allow-file-access-from-files',f'--user-data-dir={page}/profile',f'--window-size={w},{h}','--virtual-time-budget=2000',f'--screenshot={out}',f'file://{page}/page.html'],capture_output=True,timeout=50,check=True)
+    subprocess.run([C,'--headless=new','--disable-gpu','--hide-scrollbars','--allow-file-access-from-files',f'--user-data-dir={page}/profile',f'--window-size={w},{h+SPARE}','--virtual-time-budget=2000',f'--screenshot={page}/page.png',f'file://{page}/page.html'],capture_output=True,timeout=50,check=True)
+    with Image.open(page+'/page.png') as image: image.convert('RGB').crop((0,0,w,h)).save(out,optimize=True)
 
 KINDS=[
- Kind('android',(1920,1080),1080,.45,1,0,0,((226,120),(535,56),20)),
+ Kind('android',(1920,1080),1080,.45,188,1130,785,800,740),
  # The sizes Apple wants: iPhone 6.9 inches, iPad 13 inches
- Kind('iphone',(2868,1320),1080,1320/2868,1,0,0,((300,325),(534,60),0)),
- Kind('ipad',(2752,2064),1440,.75,.92,200,320,((300,560),(534,95),20)),
+ Kind('iphone',(2868,1320),1080,1320/2868,204,1230,800,960,760),
+ Kind('ipad',(2752,2064),1440,.75,204,1180,955,830,930),
 ]
-NAMES={('android','fr'):'fr-FR/capture-{}.png',('android','en'):'en-US/screenshot-{}.png',
- ('iphone','fr'):'appstore/images/fr-FR/iphone-{}.png',('iphone','en'):'appstore/images/en-US/iphone-{}.png',
- ('ipad','fr'):'appstore/images/fr-FR/ipad-{}.png',('ipad','en'):'appstore/images/en-US/ipad-{}.png'}
+def name(kind,l,i):
+    """The listing in French is the eldest, and has names of its own."""
+    play,apple=PLACES[l]
+    if kind!='android': return f'appstore/images/{apple}/{kind}-{i}.png'
+    return f'{play}/'+(('presentation' if l=='fr' else 'feature') if i==0 else ('capture-' if l=='fr' else 'screenshot-')+str(i))+'.png'
 
+wanted=[k.name for k in KINDS if k.name in sys.argv[1:]]; spoken=[l for l in TEXTS if l in sys.argv[1:]]
 jobs=[]
 for k in KINDS:
-    if sys.argv[1:] and k.name not in sys.argv[1:]: continue
-    (w,h),scale=k.size,k.size[1]/k.stage
-    for l in('fr','en'):
-        for i,(ground,title,drawing) in enumerate(scenes(k,l),1):
-            jobs.append((f'{STORE}/{NAMES[k.name,l].format(i)}',f'<body style="background:{ground};width:{w}px;height:{h}px"><div class=stage style="left:{(w-1920*scale)/2:.1f}px;height:{k.stage}px;transform:scale({scale})"><h1>{title}</h1>{drawing}</div><div class=b style="height:{34*scale:.0f}px"><i style="width:{i*12.5}%"></i></div>',w,h))
-        if k.name=='android':
-            words='100 façons de la remplir.' if l=='fr' else '100 ways to fill it.'
-            jobs.append((f'{STORE}/'+('fr-FR/presentation.png' if l=='fr' else 'en-US/feature.png'),f'<body style="background:#FFD23F;width:1024px;height:500px"><div style="position:absolute;left:56px;top:128px;font-size:84px;letter-spacing:-4px">Progressbar</div><div style="position:absolute;left:60px;top:254px;width:440px;height:26px;background:#0b0b0c2e"><i style="display:block;width:72%;height:100%;background:#0b0b0c"></i></div><div style="position:absolute;left:58px;top:308px;font-size:36px;letter-spacing:-1.5px">{words}</div>{k.screen("18",860,250,540,-15,op=.22,z=1)}{k.screen("18",860,250,540,-3)}',1024,500))
+    if wanted and k.name not in wanted: continue
+    for l in spoken or TEXTS:
+        for i,drawing in enumerate(images(k,l),1):
+            jobs.append((f'{STORE}/{name(k.name,l,i)}',l,f'<div class=stage style="width:{k.wide:.1f}px;height:{k.high}px;transform:scale({k.scale})">{drawing}</div>',*k.size))
+        if k.name=='android': jobs.append((f'{STORE}/{name(k.name,l,0)}',l,f'<div class=stage style="width:1024px;height:500px">{banner(k,l)}</div>',1024,500))
 with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as work, ThreadPoolExecutor(4) as pool:
     list(pool.map(lambda job:render(work,*job),jobs))

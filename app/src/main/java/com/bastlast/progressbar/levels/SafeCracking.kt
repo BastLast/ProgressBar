@@ -31,8 +31,13 @@ import kotlin.math.sin
  * notches are not shown but felt, as [SafeLock] tells, in the hand first, then by the pointer, the ring around the dial
  * and a faint noise. Staying on one draws its bolt and fills a third of the bar. Gravity tells how far the phone is
  * turned, or the gyroscope when it lies flat. A finger does not turn the dial: the safe leans, as the phone should.
+ *
+ * HARDCORE: a watchman goes by, now and then. His light is seen under the door first; as long as it is in the room, the
+ * phone must be still. See SafeCrackingHard.
  */
 class SafeCracking : SensorLevel(Sensor.TYPE_ACCELEROMETER, Sensor.TYPE_GYROSCOPE) {
+    override val isStepFelt = false
+
     private val scene: Scene by lazy { Scene(this, R.string.scene89, step = ::step, draw = { paint() }, touch = ::touch) }
     private val vibrator by lazy { getSystemService<Vibrator>() }
 
@@ -56,6 +61,11 @@ class SafeCracking : SensorLevel(Sensor.TYPE_ACCELEROMETER, Sensor.TYPE_GYROSCOP
     private var ring = 0f
     private var clack = 0f
     private var opening = 0f
+    private val raccoon by lazy { Raccoon(scene) }
+
+    @VisibleForTesting
+    internal val watchman by lazy { if (isHard) Watchman(scene) else null }
+    override val fuse = 75
     private val bolts = FloatArray(lock.notches.size) { 1f }
 
     /** The dial gives way a little under the finger, never more, and the safe leans with it. */
@@ -168,6 +178,8 @@ class SafeCracking : SensorLevel(Sensor.TYPE_ACCELEROMETER, Sensor.TYPE_GYROSCOP
         }
         leaning += seconds / LEANING_SECONDS
         invite(seconds)
+        raccoon.live(seconds, angle, kick, isGlad = clack > 0.1f || lock.isOpen, isAfraid = watchman?.isNear == true)
+        watchman?.let { if (!lock.isOpen && it.sees(angle, seconds)) fall() }
         if (lock.isOpen) {
             opening += seconds
             if (opening >= OPENING_SECONDS) filled = FULL
@@ -214,9 +226,19 @@ class SafeCracking : SensorLevel(Sensor.TYPE_ACCELEROMETER, Sensor.TYPE_GYROSCOP
 
     private fun Canvas.paint() {
         val lean = if (leaning < 1) leaningWay * LEAN * sin(2 * PI.toFloat() * leaning) * (1 - leaning * 0.5f) * calm else 0f
+        floor()
+        watchman?.room(this)
+        if (watchman == null) sack(scene, (opening - 0.5f).coerceIn(0f, 1f))
         withTranslation(0f, DIAL_Y) {
             withRotation(lean + give * 0.4f) { safe(lean) }
         }
+        raccoon.draw(this, lock.near)
+        watchman?.light(this)
+    }
+
+    private fun Canvas.floor() {
+        drawRect(scene.edges.left, 216f, scene.edges.right, scene.edges.bottom, scene.solid(scene.shade(0.12f)))
+        drawLine(scene.edges.left, 216f, scene.edges.right, 216f, scene.line(scene.shade(0.24f), 3f))
     }
 
     /** Around the middle of its dial. */

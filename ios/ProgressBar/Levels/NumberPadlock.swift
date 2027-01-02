@@ -1,32 +1,26 @@
 import UIKit
 
 /// A padlock whose code has been on the screen all along: the number of the level, written as in every other one.
-/// Only who has tried many codes sees it nod.
+/// Only who has tried many codes sees it nod; and a parrot says it all along.
+///
+/// In the hard version the number changes, and the code with it. It trembles before it does.
 final class NumberPadlock: Level {
+    private lazy var chest = ParrotChest(self, behind: true)
     private var digits: [Key] = []
     private var values = [0, 0]
     private var changed = 0.0, isWaiting = false
     /// How many times the player stopped on a wrong code.
     private var misses = 0
-    private let lock = UIView(), shackle = Shape()
+    /// What the number says, which opens it, and seconds before it changes, in the hard version.
+    private(set) lazy var code = String(place)
+    private static let changes = 7.0
+    private var changing = changes
+    override var fuse: Double { 30 }
 
     override func build() {
-        add(lock.sized(184, 158), W / 2, below)
-        shackle.shape.fillColor = nil
-        shackle.shape.strokeColor = paint.ink.cgColor
-        shackle.shape.lineWidth = 12
-        shackle.draw { path in
-            path.move(to: CGPoint(x: -32, y: 40))
-            path.addLine(to: CGPoint(x: -32, y: 0))
-            path.addArc(withCenter: .zero, radius: 32, startAngle: .pi, endAngle: 0, clockwise: true)
-            path.addLine(to: CGPoint(x: 32, y: 40))
-        }
-        lock.addSubview(shackle)
-        shackle.at(92, 38)
-        let body = UIView(frame: CGRect(x: 0, y: 58, width: 184, height: 100))
-        body.backgroundColor = paint.fill
-        body.layer.cornerRadius = 28
-        lock.addSubview(body)
+        bar.isHidden = true
+        bar.center.y = barY + chest.bar
+        chest.step(0)
         digits = values.indices.map { index in
             let digit = Key("0", paint, size: 42).named("digit\(index)")
             digit.sized(74, 76)
@@ -42,9 +36,9 @@ final class NumberPadlock: Level {
                 self.changed = self.time
                 self.isWaiting = true
             }
-            body.addSubview(digit)
-            return digit.at(92 + (CGFloat(index) - 0.5) * 86, 50)
+            return add(digit, W / 2 + (CGFloat(index) - 0.5) * 84, barY + chest.wheels)
         }
+        if isHard { change() }
     }
 
     /// The new digit settles from below.
@@ -55,18 +49,41 @@ final class NumberPadlock: Level {
         label.layer.add(roll, forKey: "roll")
     }
 
+    /// Never further than a few presses from what is dialled, and never there already.
+    private func change() {
+        changing = NumberPadlock.changes
+        // Never that of the game itself, which would be won without looking
+        repeat {
+            let first = Int.random(in: 2...5), turns = [first, .random(in: 5...8) - first + 1].shuffled()
+            code = zip(values, turns).map { String(($0 + $1) % 10) }.joined()
+        } while code == String(place)
+        number.set(code)
+        number.fit()
+        changed = time
+        chest.speak()
+    }
+
+    override func advance(_ dt: Double) { super.advance(dt); if isEnded { chest.full = CGFloat(filled) / 100; chest.step(dt) } }
+
     override func tick(_ dt: Double) {
+        if isHard && !chest.isOpen {
+            changing -= dt
+            chest.alarm = CGFloat((1 - changing).clamped(0, 1))
+            number.transform = changing < 1 ? .init(translationX: .random(in: -3.5...3.5), y: 0) : .identity
+            if changing < 0 { change() }
+        }
+        chest.step(dt)
         guard isWaiting else { return }
-        let isRight = values.map(String.init).joined() == String(place)
+        let isRight = values.map(String.init).joined() == code
         if isRight && time - changed > 0.2 {
-            UIView.animate(withDuration: 0.18) { self.shackle.center.y -= 18 }
+            chest.isOpen = true
             filled = 100
         }
         if !isRight && time - changed > 1.5 {
             isWaiting = false
             // The shackle holds
-            shackle.hop(8)
-            shake(lock)
+            chest.resist()
+            shake()
             misses += 1
             // Downwards: a nod
             if misses % 6 == 0 { number.hop(-7, 0.5) }

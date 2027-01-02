@@ -5,11 +5,20 @@ import UIKit
 ///
 /// Above the bar, there is `plenty` times what it takes and none of it can miss: however it is scratched, the level can
 /// be won.
+///
+/// HARDCORE: there are stones in the coat, which would break the bar: the finger on one is a fall. And hardly more is
+/// left around them than it takes.
 final class ScratchCoat: Level {
     /// How wide the finger scratches, and how much sharper than the canvas the coat is.
     private static let brush: CGFloat = 32, cell: CGFloat = 7, margin: CGFloat = 14, sharp: CGFloat = 2
     /// How much more there is above the bar than it takes to fill it.
     private static let plenty: CGFloat = 1.5
+    private lazy var plenty = hard(ScratchCoat.plenty, 1.3)
+    private lazy var brush = hard(ScratchCoat.brush, 26)
+    override var fuse: Double { 45 }
+    /// In the HARDCORE mode, where they are and how large.
+    static let stone: CGFloat = 15
+    private(set) lazy var stones: [CGPoint] = !isHard ? [] : ([(-0.78, 0.42), (-0.4, 0.68), (0.36, 0.34), (0.74, 0.62)] as [(CGFloat, CGFloat)]).map { CGPoint(x: W / 2 + $0 * half + .random(in: -20...20), y: area.minY + (top - area.minY) * $1) }
     /// How high the inside of the bar is, and from there to the middle of its outline.
     private static let high: CGFloat = 32, edge: CGFloat = 6.5
     private static let columns = 48
@@ -57,6 +66,7 @@ final class ScratchCoat: Level {
         rain.isUserInteractionEnabled = false
         addSubview(rain)
         spread()
+        stones.forEach(layStone)
         // A corner is already scratched, where the bar ends
         scratch(CGPoint(x: W / 2 + half - 40, y: barY + 3), CGPoint(x: W / 2 + half + 2, y: barY + 3), ScratchCoat.high + 24, falls: false)
         refresh()
@@ -112,7 +122,7 @@ final class ScratchCoat: Level {
         across = Int(area.width / cell)
         cells = [Bool](repeating: true, count: across * Int(area.height / cell))
         for index in cells.indices { cells[index] = middle(index).distance(to: back) > bite }
-        needed = CGFloat(cells.indices.filter { cells[$0] && isAbove(middle($0)) }.count) / ScratchCoat.plenty
+        needed = CGFloat(cells.indices.filter { cells[$0] && isAbove(middle($0)) && isFree(middle($0)) }.count) / plenty
         guard let paper else { return }
         // From here on, in the points of the screen
         paper.translateBy(x: 0, y: CGFloat(paper.height))
@@ -131,14 +141,44 @@ final class ScratchCoat: Level {
         paper.fillEllipse(in: CGRect(x: back.x - bite, y: back.y - bite, width: bite * 2, height: bite * 2))
     }
 
+    /// Darker than the coat, and in relief: it is seen from the start.
+    private func layStone(_ p: CGPoint) {
+        let stone = UIView(), size = ScratchCoat.stone
+        stone.isUserInteractionEnabled = false
+        stone.disc(0, 0, size + 3, paint.ground)
+        stone.piece(fill: paint.ink.over(paint.ground, 0.45)) { $0.chain([(-size, 2), (-size * 0.6, -size * 0.8), (size * 0.3, -size), (size, -size * 0.2), (size * 0.7, size * 0.8), (-size * 0.5, size * 0.9)], closed: true) }
+        stone.line(-size * 0.5, -size * 0.45, size * 0.15, -size * 0.6, paint.ink.over(paint.ground, 0.75), 3)
+        addSubview(stone.at(p.x, p.y))
+    }
+
+    /// Whether no stone lies there.
+    private func isFree(_ p: CGPoint) -> Bool { stones.allSatisfy { $0.distance(to: p) > ScratchCoat.stone } }
+
+    /// The bar would not survive it. By the middle of the finger alone, which hides what is around it.
+    private func hits(_ a: CGPoint, _ b: CGPoint) -> Bool {
+        stones.contains { stone in
+            let way = b - a, along = (((stone.x - a.x) * way.x + (stone.y - a.y) * way.y) / max(0.01, way.x * way.x + way.y * way.y)).clamped(0, 1)
+            return stone.distance(to: CGPoint(x: a.x + way.x * along, y: a.y + way.y * along)) < ScratchCoat.stone
+        }
+    }
+
+    private func crash() {
+        from = nil
+        Sounds.shared.play(.knock)
+        trough.shakeSideways(8)
+        fall()
+    }
+
     override func down(_ p: CGPoint) {
+        if hits(p, p) { crash(); return }
         from = p
-        scratch(p, p, ScratchCoat.brush)
+        scratch(p, p, brush)
     }
 
     override func move(_ p: CGPoint) {
         guard let from else { return }
-        scratch(from, p, ScratchCoat.brush)
+        if hits(from, p) { crash(); return }
+        scratch(from, p, brush)
         self.from = p
     }
 

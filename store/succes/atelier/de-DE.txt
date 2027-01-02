@@ -1,0 +1,5 @@
+Hausgemacht | Baue ein Level und gewinne es.
+Weit und breit kein Balken | Baue und gewinne ein Level ganz ohne Balken.
+Kettenreaktion | Schließe eine Kette aus mindestens drei Leveln ab.
+Du bist dran | Teile ein Level oder eine Kette.
+Sie haben Post | Erhalte ein Level oder eine Kette über einen Code.

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hard_short">Tous les niveaux, en pire</string>
+    <string name="hard_rules">Les mêmes niveaux, en pire. Une faute et le niveau recommence. Le moins de barres cassées gagne.</string>
+    <string name="hard_record">Record de barres cassées : %1$d · %2$s</string>
+    <string name="hard_new_record">Nouveau record !</string>
+    <string name="hard_falls">Barres cassées</string>
+    <string name="hard_falls_count">Barres cassées : %1$d</string>
+    <string name="hard_none">Indemne</string>
+    <string name="hard_skip">Passer ce niveau ?\nBarres cassées comptées : %1$d.</string>
+    <string name="hard_restart_sure">Recommencer au premier niveau ? Cette partie sera oubliée.</string>
+    <string name="hard_practice">S’entraîner</string>
+</resources>

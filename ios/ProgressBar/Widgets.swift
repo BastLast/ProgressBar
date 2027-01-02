@@ -48,6 +48,17 @@ extension UIView {
         layer.add(beat, forKey: "beat")
     }
 
+    /// Comes out of nothing, a little too large at first.
+    func pop(after delay: Double = 0) {
+        let pop = CAKeyframeAnimation(keyPath: "transform.scale")
+        pop.values = [0.01, 1.12, 1]
+        pop.keyTimes = [0, 0.65, 1]
+        pop.duration = 0.24
+        pop.beginTime = CACurrentMediaTime() + delay
+        pop.fillMode = .backwards
+        layer.add(pop, forKey: "pop")
+    }
+
     /// As sharp as the screen allows, although the whole game is drawn on a small canvas then enlarged.
     func sharpenAll() {
         if self is Text || self is Shape || self is Cat || self is Zip || self is Smear {
@@ -152,6 +163,9 @@ final class Bar: UIView {
         lay()
     }
 
+    func dye(_ color: UIColor) { inner.backgroundColor = color }
+    var colour: UIColor? { inner.backgroundColor }
+
     /// From 0 to 100. Small steps are drawn at once, as they are already a movement.
     func set(_ new: Double, animated: Bool = true) {
         let far = abs(new - value) > 2.5
@@ -215,7 +229,7 @@ final class Key: UIControl {
     private var isLate: Bool {
         var view = superview
         while let one = view, !(one is Level) { view = one.superview }
-        return (view as? Level)?.isWon ?? false
+        return (view as? Level)?.isEnded ?? false
     }
 
     override func sendAction(_ action: Selector, to target: Any?, for event: UIEvent?) {
@@ -226,7 +240,7 @@ final class Key: UIControl {
 
     override var isEnabled: Bool {
         didSet {
-            alpha = isEnabled ? 1 : 0.3
+            alpha = isEnabled ? 1 : 0.45
             accessibilityTraits = isEnabled ? .button : [.button, .notEnabled]
         }
     }
@@ -317,22 +331,6 @@ func symbol(_ name: String, _ size: CGFloat, _ color: UIColor) -> UIImageView {
     view.sized(image?.size.width ?? size, image?.size.height ?? size)
     view.contentMode = .center
     return view
-}
-
-/// A ball resting at the left of its slide.
-func slide(_ level: Level) -> UIView {
-    let paint = level.paint, slide = UIView().sized(260, 56), ball = UIView().sized(40, 40)
-    slide.isUserInteractionEnabled = false
-    slide.layer.borderColor = paint.ink.cgColor
-    slide.layer.borderWidth = 2
-    slide.layer.cornerRadius = 28
-    slide.isAccessibilityElement = true
-    slide.accessibilityLabel = text("swipe")
-    ball.backgroundColor = paint.fill
-    ball.layer.cornerRadius = 20
-    slide.addSubview(ball)
-    level.add(slide, level.W / 2, level.below)
-    return ball.at(28, 28)
 }
 
 func length(_ vector: SIMD3<Double>) -> Double { (vector * vector).sum().squareRoot() }

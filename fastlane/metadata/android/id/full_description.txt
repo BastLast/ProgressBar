@@ -6,10 +6,12 @@ Tentu kamu harus menekan. Tapi juga mengguncang, memiringkan, membalik, mematika
 • Teka-teki dengan kompas, giroskop, cahaya, atau baterai
 • Petunjuk saat kamu buntu, dan token untuk melewati level
 • Semua level favoritmu bisa dimainkan lagi
+• Mode HARDCORE setelah game tamat: 100 level yang sama, masing-masing dengan satu aturan kejam
+• Setelah satu speedrun, ada bengkel untuk membuat level sendiri dan memainkannya berurutan
 • Tiga gaya visual untuk dipilih
 • Tanpa iklan. Menu hanya memuat tautan ke Crownicles, game lain dari pembuatnya
-• Tanpa akun, tanpa koneksi, dan tanpa izin yang harus diberikan
+• Tanpa akun, tanpa izin yang harus diberikan, dan bisa dimainkan offline
 
 Jika ponselmu tidak punya suatu sensor, level yang membutuhkannya dilewati.
 
-Punya ide level? Bagikan di Discord: discord.gg/SQqX39r
+Punya ide level? Bagikan di Discord: discord.gg/UTjWH8NRvH

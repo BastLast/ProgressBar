@@ -81,41 +81,93 @@
 
     <LinearLayout
         android:id="@+id/hints"
-        android:layout_width="220dp"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="14dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/behind_clues"
         android:gravity="end"
         android:orientation="vertical"
+        android:paddingStart="10dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="10dp"
+        android:translationX="10dp"
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="@id/bar"
         app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/hint_before"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:alpha="0.55"
+            android:gravity="end"
+            android:maxWidth="220dp"
+            android:textColor="?attr/ink"
+            android:textSize="15sp"
+            android:visibility="gone" />
 
         <TextView
             android:id="@+id/hint"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="end"
+            android:maxWidth="220dp"
             android:textColor="?attr/ink"
             android:textSize="15sp" />
 
-        <TextView
-            android:id="@+id/more"
+        <!-- Side by side where the bar is too high for both -->
+        <LinearLayout
+            android:id="@+id/ways"
             android:layout_width="wrap_content"
-            android:layout_height="48dp"
-            android:gravity="center"
-            android:onClick="help"
-            android:text="@string/more_help"
-            android:textSize="14sp" />
+            android:layout_height="wrap_content"
+            android:divider="@drawable/gap_small"
+            android:gravity="end"
+            android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/skip"
-            android:layout_width="wrap_content"
-            android:layout_height="48dp"
-            android:gravity="center"
-            android:onClick="skip"
-            android:text="@string/skip"
-            android:textSize="14sp" />
+            <TextView
+                android:id="@+id/more"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:gravity="center"
+                android:onClick="help"
+                android:text="@string/more_help"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/skip"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:gravity="center"
+                android:onClick="skip"
+                android:text="@string/skip"
+                android:textSize="14sp" />
+        </LinearLayout>
     </LinearLayout>
+
+    <include
+        layout="@layout/back_sign"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Over the colour of the win, when it brings a token back -->
+    <TextView
+        style="@style/Heavy"
+        android:id="@+id/token_back"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:elevation="9dp"
+        android:outlineProvider="none"
+        android:text="@string/code_good"
+        android:textColor="?attr/on_fill"
+        android:textSize="36sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <!-- Only in a run: small, and out of the way of the fingers -->
     <TextView

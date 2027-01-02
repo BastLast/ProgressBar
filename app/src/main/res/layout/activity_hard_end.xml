@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:paddingHorizontal="24dp"
+    android:paddingVertical="6dp">
+
+    <TextView
+        style="@style/Heavy"
+        android:id="@+id/hard_count"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:includeFontPadding="false"
+        android:textColor="?attr/ink"
+        android:textSize="92sp"
+        tools:text="61" />
+
+    <TextView
+        android:id="@+id/hard_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textColor="?attr/ink"
+        android:textSize="18sp"
+        tools:text="Falls · 1:35" />
+
+    <!-- One bar per level, in as many pieces as falls -->
+    <com.bastlast.progressbar.Wall
+        android:id="@+id/wall"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:importantForAccessibility="no" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:divider="@drawable/gap_small"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:showDividers="middle">
+
+        <Button
+            style="@style/Key"
+            android:onClick="share"
+            android:text="@string/share" />
+
+        <Button
+            style="@style/Key"
+            android:onClick="restart"
+            android:text="@string/run_restart" />
+
+        <Button
+            style="@style/Key"
+            android:onClick="leave"
+            android:text="@string/back" />
+
+        <include layout="@layout/ranking_hard" />
+    </LinearLayout>
+</LinearLayout>

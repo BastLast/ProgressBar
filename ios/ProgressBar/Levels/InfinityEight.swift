@@ -1,63 +1,53 @@
 import UIKit
 
-/// A million, eight by eight, takes for ever: laid on its side, the 8 is infinity.
+/// Sheep to be counted, eight by eight: a million takes for ever. But the 8 of the sign is held by a single nail: laid on
+/// its side it is infinity, and then a single press will do.
+///
+/// HARDCORE: there is a spring in the nail. The 8 has to be held down with a finger, and the sign pressed with another.
 final class InfinityEight: Level {
-    private static let million = 1_000_000.0
-    private lazy var button = Key("+8", paint)
-    private let eight = Shape(), grip = Grip()
-    private var count = 0.0, race: Double?, before = 0.0
-    private var score: Text!
+    private static let million = 1_000_000.0, crossing: CGFloat = 1.5, eightX: CGFloat = 44, middle: CGFloat = 118
+    private let button = UIControl()
+    private let grip = Grip()
+    private var count = 0.0, race: Double?, before = 0.0, nextSheep = 0.0
+    private lazy var score = Text("", Fonts.heavy(23), paint.ink)
+    private var sign: Picture!, air: Picture!
+    /// How old each sheep on its way is; what is left of a press, and of the shake it gives to the 8.
+    private var flock: [CGFloat] = [], pressed: CGFloat = 0, shaken: CGFloat = 0
+    private var reach: CGFloat { barWidth / 2 }
     /// In degrees, clockwise: where the finger turned it, and where it settles.
-    private var angle = 0.0, goal = 0.0, from = (angle: 0.0, finger: 0.0, point: CGPoint.zero), isTurning = false
+    private var angle = 0.0, rest = 0.0, from = (angle: 0.0, finger: 0.0, point: CGPoint.zero), isTurning = false
+    override var fuse: Double { 15 }
     private let numbers = NumberFormatter()
-    private var isLying: Bool { abs(goal.truncatingRemainder(dividingBy: 180)) == 90 }
+    private var isLying: Bool { InfinityEight.isLying(isHard ? angle : rest) }
+    private static func isLying(_ angle: Double) -> Bool { abs(abs(angle.truncatingRemainder(dividingBy: 180)) - 90) < 35 }
 
     override func build() {
         numbers.numberStyle = .decimal
         numbers.maximumFractionDigits = 0
         numbers.locale = Locale(identifier: Bundle.main.preferredLocalizations.first ?? "en")
-        let y = below + 14
-        score = words("", 20, W / 2, barY + 33)
-        button.named("key").sized(230, 112)
-        button.layer.cornerRadius = 28
-        // Drawn, not written: two equal loops make as good an infinity as an 8
-        button.label.isHidden = true
-        button.onPress = { [unowned self] in self.press() }
-        let plus = Shape(stroke: paint.onFill, width: 13)
-        plus.draw { path in
-            path.move(to: CGPoint(x: -19, y: 0))
-            path.addLine(to: CGPoint(x: 19, y: 0))
-            path.move(to: CGPoint(x: 0, y: -19))
-            path.addLine(to: CGPoint(x: 0, y: 19))
+        let night = CGRect(x: -W / 2, y: 10, width: W, height: H - barY - 10)
+        _ = Picture(self, night, behind: true) { [unowned self] in Crayon(on: $0, time: 0).meadow(self.reach, self.W / 2, self.H - self.barY) }
+        sign = Picture(self, CGRect(x: -116, y: 56, width: 232, height: 172)) { [unowned self] in
+            Crayon(on: $0, time: 0).signOfEight(CGFloat(self.angle) + sin(self.shaken * 20) * self.shaken * 9, self.pressed)
         }
-        button.addSubview(plus)
-        plus.at(62, 56)
-        eight.shape.strokeColor = paint.onFill.cgColor
-        eight.shape.fillColor = nil
-        eight.shape.lineWidth = 13
-        eight.draw { path in
-            path.move(to: .zero)
-            for side in [-1, 1] as [CGFloat] {
-                path.addCurve(to: CGPoint(x: 0, y: 34 * side), controlPoint1: CGPoint(x: 26 * -side, y: 11 * side), controlPoint2: CGPoint(x: 26 * -side, y: 34 * side))
-                path.addCurve(to: .zero, controlPoint1: CGPoint(x: 26 * side, y: 34 * side), controlPoint2: CGPoint(x: 26 * side, y: 11 * side))
-            }
-        }
-        button.addSubview(eight)
-        eight.at(151, 56)
-        add(button, W / 2, y)
-        grip.sized(104, 108).named("eight")
-        add(grip, W / 2 + 36, y)
+        air = Picture(self, CGRect(x: -W / 2, y: -barY, width: W, height: barY)) { [unowned self] in self.drawFlock(Crayon(on: $0, time: 0)) }
+        // The sign, but for its 8
+        button.named("key").sized(100, 114)
+        button.isAccessibilityElement = true
+        button.accessibilityTraits = .button
+        button.accessibilityLabel = "+8"
+        button.addTarget(self, action: #selector(press), for: .touchDown)
+        add(button, W / 2 - 62, barY + InfinityEight.middle)
+        grip.sized(104, 112).named("eight")
+        add(grip, W / 2 + InfinityEight.eightX, barY + InfinityEight.middle)
         grip.onStart = { [unowned self] finger in
             self.isTurning = false
             self.from = (self.angle, self.direction(finger), finger)
-            self.button.isHighlighted = true
             Sounds.shared.touched()
         }
         grip.onMove = { [unowned self] _, finger in self.turn(finger) }
-        grip.onEnd = { [unowned self] _, _, _ in
-            self.button.isHighlighted = false
-            if self.isTurning { self.settle() } else { self.press() }
-        }
+        grip.onEnd = { [unowned self] _, _, _ in if self.isTurning { self.settle() } else { self.press() } }
+        addSubview(score)
         show()
     }
 
@@ -68,7 +58,6 @@ final class InfinityEight: Level {
         if !isTurning {
             guard finger.distance(to: from.point) > 8 else { return }
             isTurning = true
-            button.isHighlighted = false
         }
         // Taken by its middle, it has no direction to follow: it rolls
         if from.point.distance(to: grip.center) < 16 {
@@ -83,41 +72,70 @@ final class InfinityEight: Level {
     private func settle() {
         isTurning = false
         let lying = 90 + 180 * ((angle - 90) / 180).rounded()
-        goal = abs(angle - lying) < 50 ? lying : 180 * (angle / 180).rounded()
+        rest = abs(angle - lying) < 50 ? lying : 180 * (angle / 180).rounded()
+        // The spring, as soon as it is let go
+        if isHard { rest = 180 * (angle / 180).rounded(); Sounds.shared.play(.knock, share: 0.4); return }
         button.accessibilityLabel = isLying ? "+∞" : "+8"
         if isLying { tap(.medium); Sounds.shared.play(.click) }
     }
 
-    private func press() {
-        guard race == nil else { return }
+    @objc private func press() {
+        guard race == nil, !isEnded else { return }
+        pressed = 1
+        shaken = isLying ? 0 : 1
         if isLying {
             race = 0
             before = count
             tap(.medium)
         } else {
             count += 8
-            score.beat(1.08, 0.14)
+            flock.append(0)
             show()
-            filled = count / InfinityEight.million * 100
         }
     }
 
     private func show() {
         let all = [count, InfinityEight.million].map { numbers.string(from: NSNumber(value: $0)) ?? "" }
-        score.set(all.joined(separator: " / "))
-        score.fit()
+        score.set(race == 1 ? "∞" : all.joined(separator: " / "))
+        score.fit().at(W / 2 + 104 - reach, barY + 44)
+        filled = count / InfinityEight.million * 100
     }
 
     override func tick(_ dt: Double) {
-        if !isTurning { angle += (goal - angle) * min(1, dt * 14) }
-        let isAtRest = !grip.isHeld && !isLying && race == nil
-        let rock = isAtRest ? sin(time * 2.2) * max(0, sin(time * 0.8)) * 16 : 0
-        eight.transform = .init(rotationAngle: CGFloat((angle + rock) * .pi / 180))
-        guard let race else { return }
-        let now = min(1, race + dt / 0.9)
-        self.race = now
-        count = before + (InfinityEight.million - before) * now * now
-        show()
-        filled = count / InfinityEight.million * 100
+        if !isTurning && !(isHard && race != nil) { angle += (rest - angle) * min(1, dt * 14) }
+        if let race {
+            let now = min(1, race + dt / 0.9)
+            self.race = now
+            count = before + (InfinityEight.million - before) * now * now
+            nextSheep -= dt
+            if nextSheep <= 0 {
+                nextSheep = 0.06
+                flock.append(0)
+            }
+            show()
+        }
+        lay(dt)
+    }
+
+    /// The flock goes on while the bar is won.
+    override func advance(_ dt: Double) {
+        super.advance(dt)
+        if isWon { lay(dt) }
+    }
+
+    private func lay(_ dt: Double) {
+        pressed = max(0, pressed - CGFloat(dt) * 6)
+        shaken = max(0, shaken - CGFloat(dt) * 1.6)
+        flock = flock.map { $0 + CGFloat(dt) }.filter { $0 < InfinityEight.crossing }
+        sign.redraw()
+        air.redraw()
+    }
+
+    /// They run along the bar, and leap over the number.
+    private func drawFlock(_ crayon: Crayon) {
+        for age in flock {
+            let x = -W / 2 - 30 + age / InfinityEight.crossing * (W + 60), over = max(0, 1 - abs(x) / 150)
+            crayon.sheep(x, -24 - 128 * over * (2 - over) - (over == 0 ? abs(sin(age * 22)) * 4 : 0), over > 0 ? x * 0.16 : 0)
+        }
     }
 }

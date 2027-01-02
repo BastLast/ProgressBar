@@ -4,11 +4,16 @@ import android.app.Activity
 import android.content.Intent
 import android.os.SystemClock
 import android.view.View
+import android.view.ViewGroup
 import android.widget.TextView
+import androidx.core.view.children
 import com.bastlast.progressbar.levels.GameAsleep
 import com.bastlast.progressbar.levels.LEVELS
 import com.bastlast.progressbar.levels.Level
+import com.bastlast.progressbar.levels.LostPercent
+import com.bastlast.progressbar.levels.NinetyNine
 import com.bastlast.progressbar.levels.OneButton
+import com.bastlast.progressbar.levels.Scene
 import com.bastlast.progressbar.levels.TwoButtons
 import com.bastlast.progressbar.levels.id
 import com.bastlast.progressbar.levels.isPlayableOn
@@ -28,6 +33,7 @@ class SpeedrunTest : Player() {
         kept.edit().clear().commit()
         context.getSharedPreferences("end", 0).edit().putBoolean("asked_for_stars", true).commit()
         reach(null)
+        LostPercent.write(context, LostPercent.HOME)
     }
 
     private fun Activity.press(id: Int) = onScreen { findViewById<View>(id).performClick() }
@@ -106,6 +112,20 @@ class SpeedrunTest : Player() {
         startRun(GameAsleep::class.java).sleep(5_500)
         val next = LEVELS.drop(LEVELS.indexOf(GameAsleep::class.java) + 1).first { it.isPlayableOn(context) }
         assertTrue(waitFor(next).shows(R.id.clock))
+    }
+
+    /** There the list is out of reach: the door of 99 opens; and nobody is left behind by a new run. */
+    @Test fun theLostPercentIsBehindItsDoor() {
+        LostPercent.write(context, LostPercent.FLED)
+        val level = startRun(NinetyNine::class.java) as NinetyNine
+        assertEquals(LostPercent.HOME, LostPercent.of(context))
+        assertTrue(waitUntil { onScreen { level.phase } == NinetyNine.Phase.GONE })
+        fun touch(place: Pair<Float, Float>) = tap(onScreen { (level.findViewById<ViewGroup>(R.id.level)).children.filterIsInstance<Scene>().first().toScreen(place.first, place.second) })
+        touch(onScreen { level.doorAt })
+        assertTrue(waitUntil { onScreen { level.isRoomOpen } })
+        touch(NinetyNine.LOST_AT)
+        assertTrue("the run goes on", waitUntil { !Run.isPlaying(context, 99) })
+        assertEquals("nothing of it is written down", LostPercent.HOME, LostPercent.of(context))
     }
 
     @Test fun theLastLevelTellsTheTimeAndKeepsTheRecord() {

@@ -1,6 +1,8 @@
 import UIKit
 
 /// A cat sleeps on the bar. One does not move a cat, one makes it want to come: wiggle a finger further away.
+///
+/// HARDCORE: it is soon bored, and then goes back to its bar, which takes its time: keep it busy.
 final class SleepingCat: Level {
     private lazy var cat = Cat(paint)
     private let light = Shape()
@@ -15,13 +17,17 @@ final class SleepingCat: Level {
     private let throb = UIImpactFeedbackGenerator(style: .soft)
     /// Seconds of purring it takes, and those it purrs without a finger.
     private static let enough = 3.0, lingers = 0.35
+    override var fuse: Double { 45 }
+    private var bed: CGPoint { CGPoint(x: W / 2, y: line - 5 - shift) }
+    /// In the hard version, nothing is as good as its bar.
+    private var isGoingHome: Bool { isHard && awake <= 0 && at.distance(to: bed) > 6 }
     private var line: CGFloat { H - 84 }
     /// From its middle to its paws.
     private let shift: CGFloat = 34
 
     override func build() {
         bar.center.y = line
-        at = CGPoint(x: W / 2, y: line - 5 - shift)
+        at = bed
         addSubview(cat)
         light.shape.fillColor = paint.fill.cgColor
         light.shape.strokeColor = paint.fill.withAlphaComponent(0.25).cgColor
@@ -52,7 +58,7 @@ final class SleepingCat: Level {
         finger = p
         if isStroked && isNearCat(p) { wiggled = 0; return }
         wiggled += p.distance(to: before)
-        if wiggled > 90 && !isOnCat(p) { awake = 1.4; isStroked = false }
+        if wiggled > 90 && !isOnCat(p) { awake = hard(1.4, 0.7); isStroked = false }
     }
 
     override func up(_ p: CGPoint) { finger = nil; wiggled = 0; isStroked = false }
@@ -87,7 +93,7 @@ final class SleepingCat: Level {
         rolled = 0
         stroked = 0
         tap(.heavy)
-        game.achievements.earn(.purr)
+        earn(.purr)
         // There and then: the next screen may be far
         game.achievements.send()
     }
@@ -96,15 +102,15 @@ final class SleepingCat: Level {
         awake -= dt
         purr(dt)
         light.isHidden = finger == nil || isStroked
-        cat.up = (cat.up + CGFloat(awake > 0 ? dt : -dt) / 0.45).clamped(0, 1)
+        cat.up = (cat.up + CGFloat(awake > 0 || isGoingHome ? dt : -dt) / 0.45).clamped(0, 1)
         var speed: CGFloat = 0
-        if let finger {
-            light.center = finger
-            let way = CGPoint(x: finger.x - at.x, y: finger.y - at.y), far = hypot(way.x, way.y)
+        if let finger { light.center = finger }
+        if let goal = isGoingHome ? bed : finger {
+            let way = CGPoint(x: goal.x - at.x, y: goal.y - at.y), far = hypot(way.x, way.y)
             // It gets up first, and stops with its nose on the light, not its belly
-            if awake > 0 && cat.up == 1 && hypot(way.x / 2.2, way.y) > 44 {
+            if (awake > 0 && hypot(way.x / 2.2, way.y) > 44 || isGoingHome) && cat.up == 1 {
                 speed = min(340, 110 + far * 1.6)
-                let step = speed * CGFloat(dt)
+                let step = min(far, speed * CGFloat(dt))
                 at = CGPoint(x: (at.x + way.x / far * step).clamped(100, W - 100), y: (at.y + way.y / far * step).clamped(112, H - 48))
                 if abs(way.x) > 24 { to = way.x > 0 ? 1 : -1 }
                 // Up and down it leaps rather than walks
@@ -118,7 +124,7 @@ final class SleepingCat: Level {
         cat.hurry += (speed / 340 - cat.hurry) * soon
         cat.walked += speed * CGFloat(dt)
         // Heavy as it is, the bar only fills once it is off
-        filled += dt * (isOnBar ? -60 : 75)
+        filled += dt * (isOnBar ? -60 : hard(75, 17))
         lay()
     }
 
@@ -126,7 +132,7 @@ final class SleepingCat: Level {
 
     private func lay() {
         cat.time = CGFloat(time)
-        cat.isAwake = awake > 0
+        cat.isAwake = awake > 0 || isGoingHome
         cat.isPurring = purring > 0
         cat.rolled = rolled.map { CGFloat($0) }
         cat.leap = sin(leap.truncatingRemainder(dividingBy: 1) * .pi) * 34

@@ -1,0 +1,30 @@
+{
+ "id": 74, "verdict": "close",
+ "lost": "The room always slides from the same angle, instead of from how the phone was first held, and to the sides too if the phone leans; who starts under the phone finds no floor.",
+ "recipe": {"format": 1, "clue": "lift phone … look up", "colour": 29,
+  "things": [
+   {"id": 8, "kind": "box", "y": 0, "w": 8, "h": 8, "isHidden": true},
+   {"id": 9, "kind": "box", "y": 374, "w": 8, "h": 8, "isHidden": true},
+   {"id": 10, "kind": "box", "y": 0, "w": 8, "h": 8, "isHidden": true},
+   {"id": 11, "kind": "box", "y": 620, "w": 8, "h": 8, "isHidden": true},
+   {"id": 5, "kind": "box", "y": 0, "w": 1000, "h": 8, "tint": "ink"},
+   {"id": 12, "kind": "box", "y": 90, "w": 1000, "h": 8, "tint": "line"},
+   {"id": 13, "kind": "box", "y": 0, "w": 1000, "h": 8, "tint": "line"},
+   {"id": 6, "kind": "box", "y": 428, "w": 8, "h": 8, "isHidden": true},
+   {"id": 1, "kind": "bar", "y": 428, "w": 650},
+   {"id": 2, "kind": "number", "y": 214, "w": 160, "h": 100, "value": 29, "tint": "ink"},
+   {"id": 7, "kind": "words", "y": 714, "w": 160, "h": 44, "words": "up …", "tint": "ink"},
+   {"id": 4, "kind": "number", "y": 620, "w": 100, "h": 40, "turn": 90, "isHidden": true, "words": "look up"},
+   {"id": 3, "kind": "button", "y": 0, "w": 120, "h": 64, "isHidden": true, "words": "ok"}
+  ],
+  "rules": [
+   {"when": {"kind": "after", "amount": 0}, "goesOn": true, "then": [{"kind": "lean", "thing": 8, "amount": 800}, {"kind": "goTo", "thing": 9, "other": 8}, {"kind": "goTo", "thing": 11, "other": 8}, {"kind": "stick", "thing": 10, "other": 9}, {"kind": "measure", "thing": 4, "other": 11}]},
+   {"when": {"kind": "after", "amount": 0}, "goesOn": true, "ifs": [{"when": {"kind": "atMost", "thing": 1, "amount": 99}}], "then": [{"kind": "stick", "thing": 1, "other": 10}, {"kind": "stick", "thing": 2, "other": 10}, {"kind": "stick", "thing": 5, "other": 10}, {"kind": "stick", "thing": 12, "other": 11}, {"kind": "stick", "thing": 13, "other": 11}, {"kind": "stick", "thing": 3, "other": 11}]},
+   {"when": {"kind": "atLeast", "thing": 4, "amount": 60}, "then": [{"kind": "show", "thing": 3}, {"kind": "hide", "thing": 7}, {"kind": "buzz"}]},
+   {"when": {"kind": "atMost", "thing": 4, "amount": 59}, "then": [{"kind": "hide", "thing": 3}, {"kind": "show", "thing": 7}]},
+   {"when": {"kind": "press", "thing": 3}, "then": [{"kind": "goTo", "thing": 1, "other": 6}, {"kind": "set", "thing": 1, "amount": 100}]},
+   {"when": {"kind": "atLeast", "thing": 1, "amount": 100}, "wait": 0.3, "then": [{"kind": "win"}]}
+  ]},
+ "play": [{"wait": 0.5}, {"up": [0, 0.98, 0.17], "wait": 0.5}, {"press": 3}, {"wait": 0.6}],
+ "wrong": [{"times": 6, "then": [{"slide": [[400, 250], [400, 850]]}, {"press": 3}, {"wait": 0.3}]}, {"up": [0, 0.7, 0.7], "wait": 1}, {"press": 3}, {"wait": 1}]
+}

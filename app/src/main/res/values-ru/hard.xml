@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hard_short">Все уровни, только хуже</string>
+    <string name="hard_rules">Те же уровни, только хуже. Одна ошибка — и уровень начинается заново. Побеждает тот, у кого меньше сломанных полосок.</string>
+    <string name="hard_record">Меньше всего сломанных полосок: %1$d · %2$s</string>
+    <string name="hard_new_record">Новый рекорд!</string>
+    <string name="hard_falls">Сломанные полоски</string>
+    <string name="hard_falls_count">Сломанные полоски: %1$d</string>
+    <string name="hard_none">Ни царапины</string>
+    <string name="hard_skip">Пропустить этот уровень?\nЗа него засчитают сломанных полосок: %1$d.</string>
+    <string name="hard_restart_sure">Начать с первого уровня? Эта игра будет забыта.</string>
+    <string name="hard_practice">Тренировка</string>
+</resources>

@@ -6,7 +6,9 @@ Elbette basman gerekecek. Ama sallaman, eğmen, ters çevirmen, kilitlemen, şar
 • Pusula, hareket sensörleri, ses düğmeleri veya pil kullanan bulmacalar
 • Takıldığında ipuçları ve bölüm atlamak için jetonlar
 • Sevdiğin tüm bölümleri yeniden oyna
+• Oyun bitince HARDCORE modu: aynı 100 bölüm, her birinde acımasız bir kural
+• Bir speedrun’dan sonra, kendi bölümlerini yapıp art arda oynayabileceğin bir atölye. Paylaşmak için altı karakterlik bir kod yeter
 • Seçebileceğin üç görsel stil
-• Hesap yok, bağlantı yok, verilecek izin yok. İsteğe bağlı olan ve başta kapalı duran Game Center başarılarını açmadıkça hiçbir şey gönderilmez
+• Hesap yok, verilecek izin yok, çevrimdışı oynanır. İnternet yalnızca sen istediğinde bölüm alıp vermek ve isteğe bağlı olan, başta kapalı duran Game Center başarıları için kullanılır
 
-Bölüm fikrin mi var? Discord’da paylaş: discord.gg/SQqX39r
+Bölüm fikrin mi var? Discord’da paylaş: discord.gg/UTjWH8NRvH

@@ -2,24 +2,20 @@
 <resources>
     <string name="play">Gioca</string>
     <string name="levels">Livelli</string>
-    <string name="explain">Info</string>
     <string name="settings">Opzioni</string>
     <string name="back">Indietro</string>
     <string name="help">Un indizio</string>
     <string name="skip">Salta questo livello ›</string>
     <string name="play_again">Rigioca un livello</string>
-    <string name="look">Stile</string>
     <string name="look_colour">Un colore per livello</string>
     <string name="look_mono">Bianco e nero</string>
     <string name="look_full">Tutto colore</string>
     <string name="sound">Suoni</string>
     <string name="slider">Un cursore</string>
     <string name="plug">Una spina elettrica</string>
-    <string name="swipe">Una pallina nella sua guida</string>
     <string name="frame">Una cornice da riempire</string>
     <string name="same_author">Dallo stesso autore</string>
     <string name="crownicles">Crownicles, un gioco d’avventura medievale</string>
     <string name="the_end">Bravo, tutte le barre sono piene!\nGrazie per aver giocato. Arriveranno altri livelli.</string>
-    <string name="rules">Riempi la barra per passare al livello successivo. Si riempie ogni volta in modo diverso: scopri come, con le dita o con il telefono.\n\nBloccato? Prima o poi appare un «?».</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 </resources>

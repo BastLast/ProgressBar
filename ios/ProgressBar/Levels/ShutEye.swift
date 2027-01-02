@@ -1,41 +1,45 @@
 import UIKit
 
-/// Move while the eye is shut, freeze as soon as it opens.
+/// Take a thief along the bar, under the only eye of the monster that guards a gem, while it is shut; freeze as soon as it
+/// opens: standing still, it is a plant.
+///
+/// HARDCORE: the monster has ears: whoever runs is caught as well.
 final class ShutEye: Level {
-    private enum Eye { case open, shut, warning, caught }
-    private let ball = Grip(), lid = Shape(), white = Shape(), iris = UIView(), eye = UIView()
-    private var state = Eye.open, left = 1.1, openness = 1.0
-    private var x: CGFloat = 0, seen: CGFloat = 0, kept: CGFloat = 0, slack: CGFloat = 10, misses = 0
+    enum Eye { case open, shut, warning, caught }
+    private let ball = Grip()
+    private(set) var state = Eye.open
+    private var left = 1.1
+    /// How open the eye is, from 0 to 1.
+    private(set) var openness = 1.0
+    private(set) var x: CGFloat = 0
+    private var seen: CGFloat = 0, kept: CGFloat = 0, slack: CGFloat = 10, misses = 0
     private var from: CGFloat { barLeft + 14 }
     private var to: CGFloat { barLeft + barWidth - 14 }
+    /// How much noise it makes, from 0 to 1, in the hard version; how far it has walked, and is hidden behind its plant.
+    private(set) var noise: CGFloat = 0, walked: CGFloat = 0, cover: CGFloat = 1
+    private var before: CGFloat = 0, haste: CGFloat = 0
+    /// Points in a second that nobody hears.
+    static let quiet: CGFloat = 230
+    private(set) var taken = 0.0, life = 0.0
+    var eye: Picture!, mouth: Picture!, track: Picture!, gem: Picture!, thief: Picture!
+
+    override var fuse: Double { 40 }
+    var share: CGFloat { (x - from) / (to - from) }
 
     override func build() {
-        number.at(barLeft + number.bounds.width / 2, barY / 2 + 2)
-        eye.isUserInteractionEnabled = false
-        eye.sized(180, 120)
-        add(eye, W / 2, barY / 2 - 4)
-        white.shape.fillColor = paint.ink.cgColor
-        iris.sized(46, 46)
-        iris.backgroundColor = paint.ground
-        iris.layer.cornerRadius = 23
-        lid.shape.strokeColor = paint.ink.cgColor
-        lid.shape.fillColor = nil
-        lid.shape.lineWidth = 5
-        for part in [white, iris, lid] as [UIView] { eye.addSubview(part) }
+        bar.isHidden = true
         x = from
         seen = x
         kept = x
+        before = x
+        draw()
+        // The monster wears it
+        number.at(W / 2, barY + 132)
+        bringSubviewToFront(number)
         ball.sized(80, 80).named("ball")
-        let round = UIView(frame: CGRect(x: 18, y: 18, width: 44, height: 44))
-        round.backgroundColor = paint.ink
-        round.layer.cornerRadius = 22
-        round.layer.borderColor = paint.ground.cgColor
-        round.layer.borderWidth = 3
-        round.isUserInteractionEnabled = false
-        ball.addSubview(round)
         add(ball, x, barY)
         ball.onMove = { [unowned self] centre, _ in self.push(centre.x.clamped(self.from, self.to)) }
-        look()
+        show()
     }
 
     /// For the tests, which cannot see the eye.
@@ -50,9 +54,10 @@ final class ShutEye: Level {
         misses += 1
         if misses > 1 { slack = 22 }
         x = kept
-        shake(ball)
+        shake(thief)
         state = .caught
         left = 0.7
+        fall()
     }
 
     override func tick(_ dt: Double) {
@@ -66,25 +71,36 @@ final class ShutEye: Level {
         }
         // Where a third was passed, one never goes back before it
         for third in [1, 2] as [CGFloat] { let mark = from + (to - from) * third / 3; if x > mark { kept = max(kept, mark) } }
-        let goal = state == .shut ? 0 : state == .warning ? 0.28 + sin(time * 34) * 0.12 : 1
-        openness += (goal - openness) * min(1, dt * 14)
-        look()
+        live(dt)
         ball.center = CGPoint(x: x, y: barY)
-        filled = Double((x - from) / (to - from)) * 101
+        filled = Double(share) * 101
     }
 
-    private func look() {
-        let open = CGFloat(openness) * 62
-        func almond(_ path: UIBezierPath) {
-            path.move(to: CGPoint(x: -84, y: 0))
-            path.addQuadCurve(to: CGPoint(x: 84, y: 0), controlPoint: CGPoint(x: 0, y: -open * 1.6))
-            path.addQuadCurve(to: CGPoint(x: -84, y: 0), controlPoint: CGPoint(x: 0, y: open * 1.6))
-        }
-        white.draw(almond)
-        lid.draw(almond)
-        for part in [white, lid] { part.at(90, 60) }
-        iris.center = CGPoint(x: 90 + ((x - from) / (to - from) - 0.5) * 60, y: 60)
-        iris.transform = .init(scaleX: 1, y: max(0.02, min(1, CGFloat(openness) * 1.1)))
-        iris.alpha = openness < 0.12 ? 0 : 1
+    override func advance(_ dt: Double) {
+        super.advance(dt)
+        if isWon { taken += dt; live(dt) }
+    }
+
+    private func live(_ dt: Double) {
+        life += dt
+        let goal = state == .shut ? 0 : state == .warning ? 0.28 + sin(life * 34) * 0.12 : state == .caught ? 0.66 : 1
+        openness += (goal - openness) * min(1, dt * 14)
+        let pace = abs(x - before) / CGFloat(max(dt, 0.001))
+        walked += x - before
+        before = x
+        cover = cover.towards(pace > 12 || state == .caught || isWon ? 0 : 1, 14, dt)
+        if isHard && dt > 0 { listen(pace, dt) }
+        show()
+    }
+
+    /// It hears who runs for long: the noise is seen to grow before that.
+    private func listen(_ pace: CGFloat, _ dt: Double) {
+        // Over a moment, for a phone that draws by fits and starts
+        haste = haste.towards(pace, 5, dt)
+        noise = (noise + (haste - ShutEye.quiet) / ShutEye.quiet * 3.4 * CGFloat(dt)).clamped(0, 1)
+        guard noise == 1, state != .caught else { return }
+        state = .caught
+        left = 0.7
+        fall()
     }
 }

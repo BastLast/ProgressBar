@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The HARDCORE mode: each level in a harder version, in a row, for the fewest falls. Its name is the same everywhere -->
+    <string name="hardcore" translatable="false">HARDCORE</string>
+    <string name="hard_short">Every level, worse</string>
+    <string name="hard_rules">The same levels, worse. One fault and the level starts again. Fewest broken bars wins.</string>
+    <string name="hard_record">Fewest broken bars: %1$d · %2$s</string>
+    <string name="hard_new_record">A new best!</string>
+    <string name="hard_falls">Broken bars</string>
+    <string name="hard_falls_count">Broken bars: %1$d</string>
+    <string name="hard_none">Unscathed</string>
+    <string name="hard_skip">Skip this level?\nBroken bars counted for it: %1$d.</string>
+    <string name="hard_restart_sure">Start again from the first level? This run will be forgotten.</string>
+    <string name="hard_practice">Practice</string>
+</resources>

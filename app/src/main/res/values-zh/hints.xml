@@ -1,164 +1,198 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The clues of a level, from the vaguest to the plainest: where to look, then what to do. Most of the first levels have
-     only one. hints_27 is for the level whose id is 27 in Levels.kt, not for the one that shows 27 -->
+<!-- The two clues of a level: where to look, then what to think of, without ever telling the whole move.
+     hints_27 is for the level whose id is 27 in Levels.kt, not for the one that shows 27 -->
 <resources>
     <string-array name="hints_1">
-        <item>按按钮就行。</item>
+        <item>能碰的东西只有一个。</item>
+        <item>就是那个按钮，而且不止一次。</item>
     </string-array>
     <string-array name="hints_2">
-        <item>不要连续两次按同一个。</item>
+        <item>光靠一个按钮可不够。</item>
+        <item>别连着两次按同一个。</item>
     </string-array>
     <string-array name="hints_3">
-        <item>耐心点：等按钮重新亮起。</item>
+        <item>这个按钮需要喘口气。</item>
+        <item>再按之前，先看看它够不够亮。</item>
     </string-array>
     <string-array name="hints_4">
-        <item>手指向右滑。</item>
+        <item>这颗小球就等着滚起来呢。</item>
+        <item>手指也可以滑动，但方向不能乱来。</item>
     </string-array>
     <string-array name="hints_5">
-        <item>再快点！</item>
+        <item>你一歇，进度条就往下掉。</item>
+        <item>别给它往下掉的机会。</item>
     </string-array>
     <string-array name="hints_6">
         <item>进度条喜欢黑暗。</item>
+        <item>手机能感觉到周围的光。别让它见光。</item>
     </string-array>
     <string-array name="hints_7">
-        <item>必须正好到 100。</item>
+        <item>正好 100 才会开。还能再上一个，轻一点的。</item>
+        <item>谁还没上来？</item>
     </string-array>
     <string-array name="hints_8">
+        <item>边滑边盯着上面的进度条。</item>
         <item>滑块的尽头并不是正确的位置。</item>
     </string-array>
     <string-array name="hints_9">
-        <item>抓住它。</item>
+        <item>它闲不住，你也别闲着。</item>
+        <item>你碰它，它才跑。追上去，要快。</item>
     </string-array>
     <string-array name="hints_10">
-        <item>向右一次，向左一次。</item>
+        <item>这次，小球不会自己回来。</item>
+        <item>它从哪儿来，就送它回哪儿去。</item>
     </string-array>
     <string-array name="hints_11">
-        <item>把手机竖起来。</item>
+        <item>手机一动，进度条也跟着动。</item>
+        <item>侧躺着可不行。站起来！</item>
     </string-array>
     <string-array name="hints_12">
-        <item>按住，别松手。</item>
+        <item>光点几下可不够。</item>
+        <item>你一松手，就全停了。</item>
     </string-array>
     <string-array name="hints_13">
-        <item>一次一个数字：越接近，进度条越满。</item>
+        <item>每换一个数字，都看看进度条。</item>
+        <item>越接近，它就越满。一次只换一个数字。</item>
     </string-array>
     <string-array name="hints_14">
-        <item>插上充电器，再拔掉。</item>
+        <item>它在找插座。</item>
+        <item>插上，就完成一半了。那另一半呢？</item>
     </string-array>
     <string-array name="hints_15">
-        <item>右边一次，左边两次。</item>
+        <item>一条线，两条线：这可不是巧合。</item>
+        <item>每个按钮有几条线就按几下，然后再来一遍。</item>
     </string-array>
     <string-array name="hints_16">
         <item>这个屏幕有点暗。</item>
+        <item>你的手机里也有这个太阳，就在一个滑块旁边。</item>
     </string-array>
     <string-array name="hints_17">
-        <item>手机侧面的按键。</item>
+        <item>这个音符想让人听见。</item>
+        <item>按钮不一定都在屏幕上。</item>
     </string-array>
     <string-array name="hints_18">
         <item>它在抖。你呢？</item>
+        <item>手指帮不上忙，得让整部手机动起来。</item>
     </string-array>
     <string-array name="hints_19">
         <item>没有按钮。真的吗？</item>
+        <item>屏幕上有样东西，时不时跳一下。</item>
     </string-array>
     <string-array name="hints_20">
+        <item>这个按钮是个陷阱。</item>
         <item>如果什么都不做呢？</item>
     </string-array>
     <string-array name="hints_21">
-        <item>用手在屏幕上方来回晃几次。</item>
+        <item>隔着车窗，互相道别。</item>
+        <item>把手贴在对方的手上，停留片刻。</item>
     </string-array>
     <string-array name="hints_22">
-        <item>用两根手指拉开。</item>
+        <item>它要是再长点就好了。</item>
+        <item>用两根手指，就像放大照片那样。</item>
     </string-array>
     <string-array name="hints_23">
-        <item>N 代表北方。</item>
+        <item>这个字母代表一个方向。</item>
+        <item>拿着手机转一转，就当它是指南针。</item>
     </string-array>
     <string-array name="hints_24">
-        <item>需要两只手。</item>
+        <item>一根手指不够用。</item>
+        <item>两个按钮，少了谁都不行。</item>
     </string-array>
     <string-array name="hints_25">
-        <item>把它放在桌上，转一整圈。</item>
+        <item>箭头在转。还有什么也能转？</item>
+        <item>手机自己。平放着，跟箭头同一个方向。</item>
     </string-array>
     <string-array name="hints_26">
-        <item>先看，再重复。</item>
+        <item>这些方块在跟你说话。</item>
+        <item>按同样的顺序，把话说回给它们。</item>
     </string-array>
     <string-array name="hints_27">
-        <item>印章上的字是反的。你的屏幕也是。</item>
-        <item>把手机翻过来，屏幕朝下。不需要桌子。</item>
+        <item>它能看到你的牌，你却看不到它的。</item>
+        <item>你的牌，就是你手里拿着的那张。像它那样出牌吧。</item>
     </string-array>
     <string-array name="hints_28">
-        <item>把它放得完全水平。</item>
+        <item>这个气泡就是不肯待在圈里。</item>
+        <item>换成桌子来做，一定很拿手。</item>
     </string-array>
     <string-array name="hints_29">
-        <item>让它睡一会儿：关掉屏幕。</item>
+        <item>它困了。可你一直盯着它……</item>
+        <item>它只在黑暗中入睡，屏幕也要暗下来。</item>
     </string-array>
     <string-array name="hints_30">
         <item>飞机被手机困住了。</item>
-        <item>打开飞行模式；如果本来就开着，就关掉。之后可以再调回来。</item>
+        <item>飞机和手机有个共同的模式。之后可以再调回来。</item>
     </string-array>
     <string-array name="hints_31">
-        <item>复制，粘贴。</item>
+        <item>只有一块，可你需要两块。</item>
+        <item>手指按住它别动：你的手机可会复制了。</item>
     </string-array>
     <string-array name="hints_32">
-        <item>进度条跟着秒数走。整分钟时按下。</item>
+        <item>先看看时间，再按。</item>
+        <item>进度条跟着秒数走。什么时候会满呢？</item>
     </string-array>
     <string-array name="hints_33">
-        <item>返回吧，别怕。</item>
+        <item>这个箭头，你早就见过。</item>
+        <item>放心返回吧，别怕。而且不止一次。</item>
     </string-array>
     <string-array name="hints_34">
-        <item>已经满了？它在撒谎。把它推回起点。</item>
+        <item>已经满了？它在撒谎。</item>
+        <item>它的末端推得动。能推到哪儿呢？</item>
     </string-array>
     <string-array name="hints_35">
-        <item>看按钮闪烁，然后重复：短按或长按。</item>
+        <item>手机在给你发信号。看看按钮。</item>
+        <item>原样发回去：短，或者长。</item>
     </string-array>
     <string-array name="hints_36">
-        <item>在下坠的电梯里，它没有重量。握紧手机，快速向下移动几次。</item>
+        <item>在下坠的电梯里，它就没有重量了。</item>
+        <item>握紧了，猛地往下一沉，多来几次。</item>
     </string-array>
     <string-array name="hints_37">
         <item>这根进度条少了点什么。</item>
-        <item>把按钮拖进缺口里。</item>
+        <item>那个按钮的大小刚刚好。</item>
     </string-array>
     <string-array name="hints_38">
         <item>有人在敲门。回应一下。</item>
-        <item>在手机背面敲三下。</item>
+        <item>不是在屏幕上，是在背面。对方敲几下，你就敲几下。</item>
     </string-array>
     <string-array name="hints_39">
         <item>它会自己卷回去。</item>
-        <item>按下刹车，再把卷尺拉到头。</item>
+        <item>它身上有个东西，能把尺子固定住。</item>
     </string-array>
     <string-array name="hints_40">
         <item>总是另一队走得更快。</item>
-        <item>推下面那一队。</item>
+        <item>那就去推另一队。</item>
     </string-array>
     <string-array name="hints_41">
         <item>它漏水了。</item>
-        <item>用手指按住漏洞一秒，然后按住下一个。</item>
+        <item>手指是个好塞子。多给它点时间。</item>
     </string-array>
     <string-array name="hints_42">
         <item>这个游戏从一开始就藏着一根条。</item>
-        <item>从屏幕上边缘向下滑。</item>
+        <item>它就在屏幕上方等着呢。</item>
     </string-array>
     <string-array name="hints_43">
         <item>会不会是进度条太长了？</item>
-        <item>用手指切断进度条，就在填满部分的末端。</item>
+        <item>你的手指能当刀用。只留下满的部分。</item>
     </string-array>
     <string-array name="hints_44">
         <item>这个数字挺重的。</item>
-        <item>把数字搬到进度条的另一头。</item>
+        <item>玩跷跷板时，重的那个要坐得离中间近一些。</item>
     </string-array>
     <string-array name="hints_45">
+        <item>一个键一个键地按，是行不通的。</item>
         <item>一根手指就够了，只要不抬起来。</item>
-        <item>从琴键的一头一口气滑到另一头。</item>
     </string-array>
     <string-array name="hints_46">
         <item>嘘，它快睡着了。</item>
-        <item>轻轻地左右摇晃手机。</item>
+        <item>像哄宝宝那样，轻轻摇一摇。</item>
     </string-array>
     <string-array name="hints_47">
-        <item>也要留意它的邻居。</item>
-        <item>点那个正在跳动的格子。</item>
+        <item>每朵花都会带动旁边的花。</item>
+        <item>碰一下那朵在跳动的花。</item>
     </string-array>
     <string-array name="hints_48">
         <item>看看碎屑掉到哪里去了。</item>
-        <item>刮进度条上方的涂层，让碎屑掉进去。</item>
+        <item>刮对了地方，进度条就能接住它们。</item>
     </string-array>
     <string-array name="hints_49">
         <item>这可不太安全。</item>
@@ -166,171 +200,171 @@
     </string-array>
     <string-array name="hints_50">
         <item>沙子在下面。</item>
-        <item>把手机上下颠倒，然后等一等。</item>
+        <item>沙漏漏完了，该拿它怎么办？</item>
     </string-array>
     <string-array name="hints_51">
-        <item>进度条去哪儿了？</item>
-        <item>自己画一条：从一个点到另一个点，手指别抬起来。</item>
+        <item>笔是空的。可是白板上有墨水。</item>
+        <item>它总是画不到头。但画好的会留下。</item>
     </string-array>
     <string-array name="hints_52">
         <item>密码就在你眼前。每一关里都有。</item>
-        <item>就是本关的数字。</item>
+        <item>它写得很大。特别大。</item>
     </string-array>
     <string-array name="hints_53">
         <item>下雨了，进度条却是干的。</item>
-        <item>把雨伞翻过来：向上拉。</item>
+        <item>雨伞翻过来，就是个好碗。</item>
     </string-array>
     <string-array name="hints_54">
         <item>它会滚动。而你的屏幕上有个洞。</item>
-        <item>倾斜手机，让弹珠滚进摄像头。</item>
+        <item>它顺着坡走。而那个洞正看着你。</item>
     </string-array>
     <string-array name="hints_55">
         <item>退后一步看看。</item>
-        <item>用两根手指在屏幕上捏合，就像看地图那样。</item>
+        <item>就像看地图时，想看得更广一点。</item>
     </string-array>
     <string-array name="hints_56">
-        <item>等它平静下来。</item>
-        <item>一直按住，等不再爆开时松手。</item>
+        <item>火太小了，就差有人搭把手。</item>
+        <item>只要还在爆，就别离火。但也别再久了。</item>
     </string-array>
     <string-array name="hints_57">
         <item>它不喜欢被催。</item>
-        <item>非常慢地拖动它。</item>
+        <item>陪它一起走。慢一点。再慢一点。</item>
     </string-array>
     <string-array name="hints_58">
         <item>这个钟不准。</item>
-        <item>把它调到现在的时间。</item>
+        <item>你自己的表可是准的。</item>
     </string-array>
     <string-array name="hints_59">
         <item>它们怕你的手指。</item>
-        <item>别碰到它们，把它们赶进围栏。</item>
+        <item>那就好好利用：从它们背后过去。</item>
     </string-array>
     <string-array name="hints_60">
         <item>一个球，一张网……</item>
-        <item>把球投进零里。</item>
+        <item>网在更上面，就在数字里。</item>
     </string-array>
     <string-array name="hints_61">
         <item>找你的。</item>
-        <item>把手机放到耳边。</item>
+        <item>像从前那样接电话，别开免提。</item>
     </string-array>
     <string-array name="hints_62">
-        <item>按钮在水里。真的吗？</item>
-        <item>那只是倒影：按上面，它本来该在的地方。</item>
+        <item>它在水里。真的吗？</item>
+        <item>那只是倒影。真正的它会在哪里？</item>
     </string-array>
     <string-array name="hints_63">
         <item>看看角落。</item>
-        <item>拉住翘起的那个角，把这层纸撕下来。</item>
+        <item>有一个角快掉下来了。</item>
     </string-array>
     <string-array name="hints_64">
         <item>好长啊。你平时会怎么做？</item>
-        <item>快速点两下屏幕右侧。</item>
+        <item>快进十秒，跟看别的视频一样：快速点两下。</item>
     </string-array>
     <string-array name="hints_65">
         <item>你的手指不是箭头。</item>
-        <item>滑动来移动箭头，轻点来点击。</item>
+        <item>就像用笔记本电脑：先滑，再点。</item>
     </string-array>
     <string-array name="hints_66">
         <item>骰子有六个面。你的手机也是。</item>
-        <item>把每一面都转一遍，屏幕朝下也算。</item>
+        <item>让每一面都朝一次地，屏幕也不例外。</item>
     </string-array>
     <string-array name="hints_67">
         <item>慢慢来反而更疼。</item>
-        <item>一口气撕下来。</item>
+        <item>长痛不如短痛。</item>
     </string-array>
     <string-array name="hints_68">
         <item>还剩一个。</item>
-        <item>看看那个数字：里面藏着一个泡泡。</item>
+        <item>它正假装自己是数字的一部分。</item>
     </string-array>
     <string-array name="hints_69">
         <item>这里一片漆黑。</item>
-        <item>打开手机的手电筒。</item>
+        <item>你的手机自带一盏灯，就在背面。</item>
     </string-array>
     <string-array name="hints_70">
         <item>正是你要的那一块。</item>
-        <item>点一下让它竖起来，再滑进空的那一列。</item>
+        <item>竖起来会更好放。</item>
     </string-array>
     <string-array name="hints_71">
         <item>这个数字真的对吗？</item>
-        <item>交换两个数字的位置。还差的那一点，就在上面。</item>
+        <item>把数字的顺序摆对。其中一个还能派上用场。</item>
     </string-array>
     <string-array name="hints_72">
         <item>别被看见。</item>
-        <item>眼睛闭上时前进，一睁开就停下。</item>
+        <item>它看着的时候，一动也别动。</item>
     </string-array>
     <string-array name="hints_73">
         <item>你玩得太好了。</item>
-        <item>故意犯错：一直按同一个按钮。</item>
+        <item>要不，这回输一次？</item>
     </string-array>
     <string-array name="hints_74">
         <item>更高的地方有东西。</item>
-        <item>把手机举向天花板，然后按下按钮。</item>
+        <item>抬头看看，带上手机一起。</item>
     </string-array>
     <string-array name="hints_75">
         <item>结束了？所有进度条真的都满了吗？</item>
-        <item>点那根没满的进度条。</item>
+        <item>仔细看：还剩一根。</item>
     </string-array>
     <string-array name="hints_76">
         <item>你在找密码。真的有密码吗？</item>
-        <item>它没锁上：把锁梁往上拉。</item>
+        <item>谁告诉你它锁着了？</item>
     </string-array>
     <string-array name="hints_77">
-        <item>这里有个按钮，只是你看不见。</item>
-        <item>移动手指：跳得越快，离得越近。</item>
+        <item>沙子下面有东西。看不见，但感觉得到。</item>
+        <item>移动探测器：跳得越快，离得越近。然后停在那里。</item>
     </string-array>
     <string-array name="hints_78">
         <item>卡住了。拉链都这样。</item>
-        <item>往回拉一点，再继续。</item>
+        <item>卡住了就别硬来，给它松一松。</item>
     </string-array>
     <string-array name="hints_79">
         <item>它很有弹性。</item>
-        <item>把进度条尽量往下拉，然后松手。</item>
+        <item>拉一下，再松手。还得更用力。</item>
     </string-array>
     <string-array name="hints_80">
         <item>换个角度看看。</item>
-        <item>慢慢倾斜手机，直到碎片连成一线。</item>
+        <item>轻轻倾斜：这些碎片远近不一。</item>
     </string-array>
     <string-array name="hints_81">
         <item>你确定插对了吗？</item>
-        <item>翻个面再试一次。然后再来一次。</item>
+        <item>换一面试试。被拒绝一次，也别放弃。</item>
     </string-array>
     <string-array name="hints_82">
         <item>它不会自己过来。</item>
-        <item>把路一次又一次地拉向自己：移动的是你。</item>
+        <item>那就你过去吧。路是可以拉动的。</item>
     </string-array>
     <string-array name="hints_83">
         <item>按钮不在游戏里。</item>
-        <item>在主屏幕上长按这个游戏的图标。</item>
+        <item>它藏在图标里。按得比平时久一点。</item>
     </string-array>
     <string-array name="hints_84">
         <item>求助并不丢人。</item>
         <item>再来！再按一次“？”。</item>
     </string-array>
     <string-array name="hints_85">
-        <item>零不值钱。不过，要看放在哪儿。</item>
-        <item>把两个零放到 1 的右边。</item>
+        <item>少了一个零。</item>
+        <item>抬头看：有一个已经在发光了。</item>
     </string-array>
     <string-array name="hints_86">
         <item>里面还有呢。</item>
-        <item>把手机上下颠倒，然后拍一拍。</item>
+        <item>不管碎没碎，硬币都往下掉。哪边是下？</item>
     </string-array>
     <string-array name="hints_87">
         <item>满是满了，就是太细。</item>
-        <item>把进度条往下拉，直到填满屏幕。</item>
+        <item>它还差点高度。差得多了。</item>
     </string-array>
     <string-array name="hints_88">
         <item>照这个速度，你明天才能到。</item>
-        <item>把 8 放倒，然后按下。</item>
+        <item>躺下的 8，可比 8 大多了。</item>
     </string-array>
     <string-array name="hints_89">
         <item>用手去感受。</item>
-        <item>像转方向盘一样慢慢转动手机，在震动最强的地方停住。</item>
+        <item>像方向盘那样慢慢转。转对了，手能感觉到。</item>
     </string-array>
     <string-array name="hints_90">
         <item>这边走不通。另一边呢？</item>
-        <item>向左滑动。</item>
+        <item>从一边出去，从另一边回来。</item>
     </string-array>
     <string-array name="hints_91">
         <item>越拉越紧。</item>
-        <item>拉绳头，别拉绳圈。</item>
+        <item>蝴蝶结要从绳头解开。</item>
     </string-array>
     <string-array name="hints_92">
         <item>它从不减速。</item>
@@ -338,34 +372,36 @@
     </string-array>
     <string-array name="hints_93">
         <item>有人比你先来过。找找光线。</item>
-        <item>倾斜手机，指印就会显现。顺着它一笔画完。</item>
+        <item>倾斜手机看看：手指会留下痕迹。</item>
     </string-array>
     <string-array name="hints_94">
         <item>这根进度条会留住它得到的光。</item>
-        <item>让灯照遍整根进度条，然后关灯。</item>
+        <item>把它整个照一遍。要等黑了才看得出来。</item>
     </string-array>
     <string-array name="hints_95">
         <item>什么都挤不出来？看看另一头。</item>
-        <item>先取下盖子，再从牙膏管的最底部一直挤到开口。</item>
+        <item>盖子是能取下来的。牙膏嘛，要从底部挤。</item>
     </string-array>
     <string-array name="hints_96">
         <item>进度条里的水也能倒出来。</item>
-        <item>把进度条倒进大杯，用小杯把它加满，再把大杯倒回进度条。</item>
+        <item>小杯用来把大杯加满。最后，全都倒回进度条。</item>
     </string-array>
     <string-array name="hints_97">
         <item>猫是挪不动的。</item>
-        <item>在远一点的地方晃动手指，它会过来抓。</item>
+        <item>得让它自己想动。猫爱追什么呢？</item>
     </string-array>
     <string-array name="hints_98">
         <item>它已经按下去了。</item>
-        <item>把按钮往上拉，然后按下。</item>
+        <item>它卡在下面了。帮它上来吧。</item>
     </string-array>
     <string-array name="hints_99">
-        <item>卡住了。这种事你在别处也遇到过。</item>
-        <item>试过先退出，再回来吗？</item>
+        <item>少了百分之一。它溜到哪儿去了？</item>
+        <item>它回到了一切开始的地方。去把它找回来吧。</item>
     </string-array>
     <string-array name="hints_100">
         <item>你早就全会了。</item>
         <item>重复当初的那个动作。</item>
     </string-array>
+    <string name="lost_hint_1">看，进度条上坐着一个小家伙。</string>
+    <string name="lost_hint_2">它就是第99关少掉的那百分之一。抓住它！</string>
 </resources>

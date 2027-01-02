@@ -1,0 +1,279 @@
+{
+ "id": 37,
+ "verdict": "same",
+ "lost": "",
+ "recipe": {
+  "format": 1,
+  "colour": 13,
+  "clue": "drag button inside",
+  "things": [
+   {
+    "id": 1,
+    "kind": "bar",
+    "x": 245,
+    "y": 428,
+    "w": 266,
+    "h": 48,
+    "value": 100
+   },
+   {
+    "id": 2,
+    "kind": "number",
+    "value": 13,
+    "y": 214,
+    "w": 160,
+    "h": 100,
+    "tint": "ink"
+   },
+   {
+    "id": 3,
+    "kind": "bar",
+    "x": 755,
+    "y": 428,
+    "w": 266,
+    "h": 48
+   },
+   {
+    "id": 4,
+    "kind": "box",
+    "y": 428,
+    "w": 122,
+    "h": 48,
+    "isHidden": true
+   },
+   {
+    "id": 5,
+    "kind": "button",
+    "y": 714,
+    "w": 122,
+    "h": 48,
+    "words": "more",
+    "loose": "free"
+   },
+   {
+    "id": 8,
+    "kind": "box",
+    "y": 714,
+    "w": 122,
+    "h": 48,
+    "isHidden": true
+   },
+   {
+    "id": 6,
+    "kind": "number",
+    "value": -50,
+    "isHidden": true,
+    "x": 500,
+    "y": 428,
+    "w": 96,
+    "h": 40
+   },
+   {
+    "id": 7,
+    "kind": "number",
+    "value": -50,
+    "isHidden": true,
+    "x": 500,
+    "y": 428,
+    "w": 96,
+    "h": 40,
+    "turn": 90
+   }
+  ],
+  "rules": [
+   {
+    "when": {
+     "kind": "start"
+    },
+    "then": [
+     {
+      "kind": "goTo",
+      "thing": 1,
+      "other": 4
+     },
+     {
+      "kind": "left",
+      "thing": 1,
+      "amount": 194
+     },
+     {
+      "kind": "goTo",
+      "thing": 3,
+      "other": 4
+     },
+     {
+      "kind": "right",
+      "thing": 3,
+      "amount": 194
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "press",
+     "thing": 5
+    },
+    "then": [
+     {
+      "kind": "paint",
+      "thing": 1,
+      "tint": "ink"
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "press",
+     "thing": 5
+    },
+    "wait": 0.3,
+    "then": [
+     {
+      "kind": "paint",
+      "thing": 1,
+      "tint": "fill"
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "after",
+     "amount": 0
+    },
+    "goesOn": true,
+    "then": [
+     {
+      "kind": "measure",
+      "thing": 6,
+      "other": 5
+     },
+     {
+      "kind": "measure",
+      "thing": 7,
+      "other": 5
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "release",
+     "thing": 5
+    },
+    "then": [
+     {
+      "kind": "goTo",
+      "thing": 5,
+      "other": 8
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "release",
+     "thing": 5
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 6,
+       "amount": 0
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 6,
+       "amount": 100
+      }
+     },
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 7,
+       "amount": 0
+      }
+     },
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 7,
+       "amount": 100
+      }
+     }
+    ],
+    "then": [
+     {
+      "kind": "hide",
+      "thing": 5
+     },
+     {
+      "kind": "show",
+      "thing": 4
+     },
+     {
+      "kind": "buzz"
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "visible",
+     "thing": 4
+    },
+    "goesOn": true,
+    "then": [
+     {
+      "kind": "add",
+      "thing": 3,
+      "amount": 385
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 3,
+     "amount": 100
+    },
+    "then": [
+     {
+      "kind": "win"
+     }
+    ]
+   }
+  ]
+ },
+ "play": [
+  {
+   "drag": 5,
+   "to": [
+    512,
+    410
+   ]
+  },
+  {
+   "wait": 0.6
+  }
+ ],
+ "wrong": [
+  {
+   "times": 5,
+   "then": [
+    {
+     "press": 5
+    }
+   ]
+  },
+  {
+   "drag": 5,
+   "to": [
+    600,
+    428
+   ]
+  },
+  {
+   "wait": 1
+  }
+ ]
+}

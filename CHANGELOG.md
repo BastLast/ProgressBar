@@ -2,6 +2,26 @@
 
 What each version brought to the players, with the date it reached Google Play. Since 2.4.0, the iPhone and iPad game has the same versions; its first one is under [iPhone](#iphone).
 
+## 2.5.0 (2027-01-02)
+
+Your turn to make the levels, and the same ones but worse
+
+- The workshop: make levels of your own, out of things on the screen, ten characters, six backdrops and rules said in plain words, with the sensors and the buttons of the phone. It opens after a speedrun
+- Won levels can be played in a row, as a chain
+- A code of six characters gives a level or a chain to anyone, between Android and iPhone too. Codes can be played from the very first day; the game of F-Droid has none yet
+- HARDCORE, once the game is finished: the same 100 levels, each with one cruel rule. One mistake breaks the bar and the level starts over; the fewest broken bars wins, and it has a ranking of its own
+- Ten broken bars on a level and it can be left behind; any level behind can be practised
+- Nearly 80 levels drawn anew: a lift that will not take everyone, a seesaw with a child up in the air, a fox who plays cards…
+- Several puzzles reworked, and a few that changed places, for an order with fewer bumps
+- New puzzles at levels 8, 37, 45, 47, 66 and 99
+- On Android, levels 31 and 32 are played as on iPhone, and levels 7, 18 and 77 can be won on more phones
+- What is seen to make a noise is heard: the cuckoo, the parrot, the accordion, the trombone
+- Two hints for every level, offered after a minute and found again as they were left
+- A level skipped for a token is easier to find again: win it and the token comes back
+- Level 92 can be gone about in another way
+- A speedrun, a run of HARDCORE or the end of the game can be shared, as a picture with the time and where to get the game
+- 10 new achievements: 5 for the workshop, 5 for HARDCORE
+
 ## 2.4.3 (2026-12-31)
 
 A ball that goes in, and an iPhone that folds

@@ -27,4 +27,12 @@
         android:textSize="28sp"
         android:layout_gravity="center"
         android:text="@string/zero" />
+
+    <Button
+        android:id="@+id/digit4"
+        style="@style/Key"
+        android:textSize="28sp"
+        android:layout_gravity="center"
+        android:text="@string/zero"
+        android:visibility="gone" />
 </LinearLayout>

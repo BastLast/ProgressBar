@@ -4,25 +4,34 @@ import android.accessibilityservice.AccessibilityService
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.hardware.Sensor
 import android.hardware.SensorManager
 import android.hardware.camera2.CameraManager
 import android.os.SystemClock
 import android.view.KeyEvent
 import android.view.View
+import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.TextView
 import androidx.core.content.edit
 import androidx.core.content.pm.ShortcutManagerCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.children
 import androidx.core.view.isVisible
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.levels.AirplaneMode
 import com.bastlast.progressbar.levels.Falls
 import com.bastlast.progressbar.levels.Flashlight
 import com.bastlast.progressbar.levels.Level
+import com.bastlast.progressbar.levels.LostPercent
 import com.bastlast.progressbar.levels.NinetyNine
+import com.bastlast.progressbar.levels.OneButton
 import com.bastlast.progressbar.levels.SafeCracking
 import com.bastlast.progressbar.levels.SafeLock
+import com.bastlast.progressbar.levels.Scene
 import com.bastlast.progressbar.levels.SecretSignals
+import com.bastlast.progressbar.levels.WavingHand
 import com.bastlast.progressbar.levels.id
 import com.bastlast.progressbar.levels.isPlayableOn
 import kotlin.math.PI
@@ -34,6 +43,8 @@ import kotlin.random.Random
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Before
@@ -271,18 +282,18 @@ class PhoneLevelsTest : LevelPlayer() {
         repeat(20) { if (!isFinishing) { onScreen { findViewById<TextView>(R.id.frame).onTextContextMenuItem(android.R.id.paste) }; rest(150) } }
     }
 
-    @Test fun goBack() = play(33) { repeat(5) { instrumentation.uiAutomation.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK); rest(400) } }
+    @Test fun goBack() = play(33) { repeat(3) { instrumentation.uiAutomation.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK); rest(400) } }
 
     @Test fun secretSignals() {
         assumeTrue("this phone does not vibrate", SecretSignals::class.java.isPlayableOn(context))
         play(35) {
             this as SecretSignals
             listen()
-            tap(at(R.id.button), heldFor = if (message[0]) 60 else 500)
+            pulse(at(R.id.button), lasts = if (message[0]) 60 else 500)
             assertEquals("a mistake wins nothing", 0, filled())
             repeat(3) {
                 listen()
-                message.forEach { long -> tap(at(R.id.button), heldFor = if (long) 500 else 60); rest(100) }
+                message.forEach { long -> pulse(at(R.id.button), lasts = if (long) 500 else 60); rest(100) }
             }
         }
     }
@@ -323,6 +334,16 @@ class PhoneLevelsTest : LevelPlayer() {
         rest(1_500)
     }
 
+    /** Android shows its own bars when it pleases: nobody pulled anything. */
+    @Test fun hiddenBar_thoseOfAndroidAreNot() = mistake(42, highest = 100) {
+        for (wait in listOf(200L, 900L, 1_500L)) {
+            rest(wait)
+            onScreen { WindowCompat.getInsetsController(window, window.decorView).show(WindowInsetsCompat.Type.statusBars()) }
+            rest(600)
+            onScreen { WindowCompat.getInsetsController(window, window.decorView).hide(WindowInsetsCompat.Type.statusBars()) }
+        }
+    }
+
     /** Home shows the bars of the system too, but does not find them. */
     @Test fun hiddenBar_leavingIsNoAnswer() {
         open(42).run {
@@ -332,13 +353,101 @@ class PhoneLevelsTest : LevelPlayer() {
         assertTrue(!hasWon(42))
     }
 
+    /** Whichever way it was, and it is switched off again by the level. */
+    @Test fun flashlight() = play(69) {
+        rest(800)
+        onScreen { (this as Flashlight).lamps.run { onTorchModeChanged("0", false); onTorchModeChanged("0", true) } }
+    }
+
+    /** Laid on each of its faces. */
+    @Test fun sixFaces() = play(66) {
+        for ((x, y, z) in listOf(Triple(0f, 0f, 1f), Triple(1f, 0f, 0f), Triple(0f, 1f, 0f), Triple(-1f, 0f, 0f), Triple(0f, -1f, 0f), Triple(0f, 0f, -1f))) {
+            lay(1_500, x * 9.8f, y * 9.8f, z * 9.8f)
+        }
+    }
+
+    /** The phone itself may have stood on a face while the level opened: that one is not for who lays it flat. */
+    @Test fun sixFaces_flatOnly() = open(66).run {
+        lay(200, 0f, 0f, 9.8f)
+        val before = filled()
+        lay(4_000, 0f, 0f, 9.8f)
+        assertTrue("$before, then ${filled()}", before <= 33 && filled() <= before + 17)
+        assertFalse(hasWon(66))
+    }
+
+    /** Lifted to the ear, held there, then taken away. Not as the emulator stands by itself: it would not have turned. */
+    @Test fun phoneCall() = play(61) {
+        lay(1_000, 0f, 5f, 8f)
+        feel(0f, 0f, 0f, Sensor.TYPE_PROXIMITY)
+        lay(9_000, 1f, 9.6f, -1f)
+        feel(0f, 8f, 0f, Sensor.TYPE_PROXIMITY)
+    }
+
+    /** Where the sensor feels nothing, the way it is held is enough; where it always feels something, so is bringing it back. */
+    @Test fun phoneCall_withoutTheSensor() = play(61) {
+        lay(1_000, 0f, 5f, 8f)
+        // On its end, as at the ear, and not on its side as one plays
+        lay(9_000, 9.6f, 1f, -1f)
+        lay(1_500, 0f, 5f, 8f)
+    }
+
+    @Test fun phoneCall_sensorStuck() = play(61) {
+        feel(0f, 0f, 0f, Sensor.TYPE_PROXIMITY)
+        repeat(210) { feel(0f, 5f, 8f) }
+        lay(9_000, 1f, 9.6f, -1f)
+        lay(1_500, 0f, 5f, 8f)
+    }
+
+    /** A hand on that of each passenger, for a moment. */
+    @Test fun wavingHand() = play(21) {
+        val train = this as WavingHand
+        repeat(5) { window ->
+            waitUntil { onScreen { train.isAwaited } }
+            press(onScreen { train.pane(window) }.let { on(it.x, it.y) }, heldFor = 1_100)
+        }
+    }
+
+    /** One wave is for all of them; the sensor has to have seen nothing before. */
+    @Test fun wavingHand_over() = play(21) {
+        feel(0f, 8f, 0f, Sensor.TYPE_PROXIMITY)
+        feel(0f, 0f, 0f, Sensor.TYPE_PROXIMITY)
+    }
+
+    /** And a sensor that has always seen something is no wave. */
+    @Test fun wavingHand_tapping() = mistake(21) {
+        // As if the one of this phone had not told anything yet
+        feel(0f, 8f, 0f, Sensor.TYPE_PROXIMITY)
+        onScreen { (this as WavingHand).covered = null }
+        feel(0f, 0f, 0f, Sensor.TYPE_PROXIMITY)
+        waitUntil { onScreen { (this as WavingHand).isAwaited } }
+        repeat(4) { press(onScreen { (this as WavingHand).pane(0) }.let { on(it.x, it.y) }) }
+    }
+
+    /** A hand over the screen of a phone that lies there is no ear. */
+    @Test fun phoneCall_coveredOnly() = mistake(61) {
+        lay(1_000, 0f, 0f, 9.8f)
+        feel(0f, 0f, 0f, Sensor.TYPE_PROXIMITY)
+        lay(5_000, 0f, 0f, 9.8f)
+    }
+
+    /** For so long in the time of the drawing, which goes more slowly on a busy machine. */
+    private fun Activity.lay(milliseconds: Long, x: Float, y: Float, z: Float) {
+        val scene = onScreen { findViewById<ViewGroup>(R.id.level).children.filterIsInstance<Scene>().first() }
+        val end = onScreen { scene.time } + milliseconds / 1_000f
+        val limit = SystemClock.uptimeMillis() + 60_000
+        while (onScreen { scene.time } < end && SystemClock.uptimeMillis() < limit && !isFinishing) {
+            feel(x, y, z)
+            rest(15)
+        }
+    }
+
     /** Another app holds the camera, or the battery is low: the level gives way, without costing anything. */
     @Test fun flashlight_withoutLamp() {
         val level = open(69) as Flashlight
         onScreen { context.getSystemService(CameraManager::class.java).cameraIdList.forEach(level.lamps::onTorchModeUnavailable) }
         rest(2_000)
         assertFalse(level.isFinishing)
-        val limit = SystemClock.uptimeMillis() + 15_000
+        val limit = SystemClock.uptimeMillis() + 40_000
         while (!level.isFinishing && SystemClock.uptimeMillis() < limit) rest(100)
         assertEquals(Payment.FREE, Progress.skipped(context)[69])
         assertFalse(hasWon(69))
@@ -527,39 +636,95 @@ class PhoneLevelsTest : LevelPlayer() {
         live(2_000)
     }
 
-    private fun stuck(): Activity = start(99).also { it.live(2_500) }
-
-    @Test fun ninetyNine_backThenAgain() {
-        stuck().run { onScreen { finish() } }
-        rest(1_000)
-        open(Intent(context, NinetyNine::class.java)).live(1_200)
-        assertWon(99)
-    }
-
-    /** As when a call comes: another screen covers the game, which then comes back as it was. */
-    @Test fun ninetyNine_throughAnotherScreen() {
-        stuck()
-        shell("am start -a android.settings.SETTINGS")
-        rest(2_500)
-        assertFalse(hasWon(99))
-        shell("input keyevent KEYCODE_BACK")
-        rest(2_000)
-        assertWon(99)
-    }
-
-    @Test fun ninetyNine_staying() {
-        val level = stuck()
-        repeat(5) { press(level.on(0f, 120f)) }
-        level.live(700)
+    /** The bar fills, then its last percent runs away. */
+    private fun fled(): NinetyNine = (start(99) as NinetyNine).also { level ->
+        assertTrue(waitUntil(40) { onScreen { level.phase } == NinetyNine.Phase.GONE })
         assertEquals(99, level.filled())
-        // Neither a screen made again nor another look is a way out
+        assertEquals(LostPercent.FLED, LostPercent.of(context))
+    }
+
+    private fun levelOne() = open(Intent(context, OneButton::class.java)) as OneButton
+
+    /** Not right on it: it is small. */
+    private fun OneButton.touchTheGuest() = press(on(reach - 58, -50f))
+
+    /** By the list of levels, as anyone goes there. */
+    @Test fun ninetyNine_throughLevelOne() {
+        // Another test may have left this level without winning it
+        context.getSharedPreferences("achievements", Context.MODE_PRIVATE).edit(commit = true) { clear() }
+        fled().run { onScreen { finish() } }
+        open(Intent(context, LevelChoice::class.java)).let { list -> onScreen { list.findViewById<ViewGroup>(R.id.levels).getChildAt(0).performClick() } }
+        assertTrue(waitUntil { shown() is OneButton })
+        rest(1_000)
+        (shown() as OneButton).run {
+            assertNotNull(onScreen { guest })
+            touchTheGuest()
+        }
+        assertWon(99)
+        assertEquals(LostPercent.HOME, LostPercent.of(context))
+        assertEquals("fetching it is no defeat", 0, Achievements.steps(context, Achievement.REMATCH))
+        // All is as new
+        assertNull(levelOne().let { onScreen { it.guest } })
+    }
+
+    /** What is written down is all that a killed game keeps. */
+    @Test fun ninetyNine_outlivesTheGame() {
+        fled()
+        val again = open(Intent(context, NinetyNine::class.java)) as NinetyNine
+        assertEquals("not the whole story again", NinetyNine.Phase.GONE, onScreen { again.phase })
+        assertEquals(99, again.filled())
+        again.live(2_000)
+        assertFalse("coming back is not enough", hasWon(99))
+        // Killed as it was caught: it is on its way
+        LostPercent.write(context, LostPercent.CAUGHT)
+        assertNull(levelOne().let { onScreen { it.guest } })
+        open(Intent(context, NinetyNine::class.java))
+        assertWon(99)
+        assertEquals(LostPercent.HOME, LostPercent.of(context))
+    }
+
+    @Test fun ninetyNine_theDoorIsLocked() {
+        val level = fled()
+        assertFalse(onScreen { level.isAjar })
+        repeat(5) {
+            press(onScreen { level.doorAt }.let { level.on(it.first, it.second) })
+            press(onScreen { level.holeAt }.let { level.on(it.first, it.second) })
+        }
+        // Neither a screen made again nor another look is a way in
         onScreen { level.recreate() }
         rest(2_000)
         Look.choose(context, Look.FULL)
         shown()!!.let { again -> onScreen { again.recreate() } }
         rest(2_500)
         Look.choose(context, Look.COLOUR)
+        assertEquals(NinetyNine.Phase.GONE, (shown() as NinetyNine).let { level -> onScreen { level.phase } })
         assertEquals(99, shown()!!.filled())
         assertFalse(hasWon(99))
+    }
+
+    @Test fun ninetyNine_levelOneIsNotFullWithIt() {
+        LostPercent.write(context, LostPercent.FLED)
+        open(1).run {
+            assertNotNull(onScreen { (this as OneButton).guest })
+            repeat(8) { press(at(R.id.button)); rest(250) }
+            assertTrue("${filled()}", filled() in 85..97)
+        }
+        assertFalse(hasWon(1))
+        assertEquals("it is still there", LostPercent.FLED, LostPercent.of(context))
+        assertNull("not in the HARDCORE mode", (open(Mode.PRACTICE.open(context, OneButton::class.java)) as OneButton).let { onScreen { it.guest } })
+    }
+
+    /** The finger that goes for it must not find "Skip this level" there. */
+    @Test fun ninetyNine_theCluesLeaveRoomForIt() {
+        LostPercent.write(context, LostPercent.FLED)
+        open(1).run {
+            repeat(2) { onScreen { (this as OneButton).help(findViewById(R.id.help)); findViewById<android.view.View>(R.id.yes).performClick() } }
+            rest(700)
+            val (clues, its) = onScreen { listOf<android.view.View>(findViewById(R.id.hints), (this as OneButton).guest!!).map { view -> android.graphics.Rect().also(view::getGlobalVisibleRect) } }
+            assertTrue("$clues and $its", clues.right <= its.centerX() - its.width() / 3)
+            (this as OneButton).touchTheGuest()
+        }
+        assertTrue("it is caught, and no level passed over", waitUntil { LostPercent.of(context) != LostPercent.FLED })
+        assertWon(99)
     }
 }

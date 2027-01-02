@@ -9,6 +9,7 @@ import android.os.Bundle
 import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.View
+import android.widget.ImageView
 import android.widget.SeekBar
 import android.widget.TextView
 import androidx.annotation.VisibleForTesting
@@ -37,9 +38,17 @@ import kotlin.math.tan
  * slides along a rail and lights a fifth of the bar; its chain is pulled, or touched, to switch it. It is taken all
  * along the bar, then switched off. The glow lasts [GLOW] seconds, far more than a quiet stroll of the lamp: too late,
  * the lamp comes back on and lights again what has faded.
+ *
+ * HARDCORE: its light is narrower and the glow does not last: too slow, the first end is out before the last is lit, and
+ * too fast, nothing is stored.
  */
 class GlowInTheDark : Level() {
     private val scene: Scene by lazy { Scene(this, R.string.scene94, step = ::step, draw = { paint() }, touch = ::touch) }
+
+    private val wide get() = hard(WIDE, 0.16f)
+    private val lasting get() = hard(GLOW, 4.5f)
+    private val charging get() = hard(CHARGING, 0.3f)
+    override val fuse = 30
 
     /** The wall is lit or dark in any look; the light and the darkness are those of the theme. */
     private val night by lazy { if (scene.isInkDark) scene.ink else scene.ground }
@@ -97,7 +106,7 @@ class GlowInTheDark : Level() {
     private fun lit(dark: Int, bright: Int) = mix(dark, bright, light)
 
     /** The farthest the lamp goes: its light then reaches a little beyond the end of the bar. */
-    private val farthest get() = scene.reach * (1 - WIDE * 0.7f)
+    private val farthest get() = scene.reach * (1 - wide * 0.7f)
 
     /** Where the light falls on the bar, the lamp hanging as it does. */
     private val spot get() = lamp + tan(tilt) * (BAR_Y - RAIL_Y)
@@ -175,7 +184,7 @@ class GlowInTheDark : Level() {
 
     private fun shine(seconds: Float, at: Float = spot) {
         for (piece in left.indices) {
-            if (abs(middle(piece) - at) < scene.reach * WIDE) left[piece] = min(GLOW, left[piece] + seconds * GLOW / CHARGING)
+            if (abs(middle(piece) - at) < scene.reach * wide) left[piece] = min(lasting, left[piece] + seconds * lasting / charging)
         }
     }
 
@@ -211,12 +220,16 @@ class GlowInTheDark : Level() {
     private fun recolour() {
         val ink = if (scene.isInkDark) lit(scene.ground, scene.ink) else scene.ink
         WORDS.forEach { findViewById<TextView>(it).setTextColor(ink) }
+        if (!scene.isInkDark) return
+        // So does what is behind it, and the way back
+        findViewById<View>(R.id.hints).background.mutate().setTint(lit(scene.ink, scene.ground).faded(BEHIND))
+        findViewById<ImageView>(R.id.back).setColorFilter(ink)
     }
 
     /** From 0 to 1, how brightly a piece of the bar glows. It is seen to go out when it no longer counts. */
     private fun glowOf(piece: Int): Float {
         val seconds = left[piece]
-        val own = ((seconds - FADED / 2) / FADED).coerceIn(0f, 1f) * (0.45f + 0.55f * seconds / GLOW)
+        val own = ((seconds - FADED / 2) / FADED).coerceIn(0f, 1f) * (0.45f + 0.55f * seconds / lasting)
         return max(own, (enjoyed / ENJOYING * 1.6f).coerceAtMost(1f))
     }
 
@@ -234,7 +247,7 @@ class GlowInTheDark : Level() {
     /** It stops at the bar, which takes it all. */
     private fun Canvas.beam() {
         val mouth = lamp + sin(tilt) * (MOUTH_Y - RAIL_Y)
-        val half = scene.reach * WIDE
+        val half = scene.reach * wide
         PATH.run {
             rewind()
             moveTo(mouth - MOUTH, MOUTH_Y)
@@ -253,8 +266,8 @@ class GlowInTheDark : Level() {
         drawRoundRect(-reach + 5, BAR_Y - THICK + 9, reach + 5, BAR_Y + THICK + 9, THICK, THICK, scene.solid(mix(wall, night, 0.35f).faded(light)))
         val off = lit(mix(night, white, 0.13f), mix(wall, white, 0.16f))
         val on = lit(off, mix(beam, white, 0.5f))
-        val start = ((spot - reach * WIDE + reach) / (2 * reach)).coerceIn(0f, 1f)
-        val end = ((spot + reach * WIDE + reach) / (2 * reach)).coerceIn(0f, 1f)
+        val start = ((spot - reach * wide + reach) / (2 * reach)).coerceIn(0f, 1f)
+        val end = ((spot + reach * wide + reach) / (2 * reach)).coerceIn(0f, 1f)
         stripe(0f, intArrayOf(off, off, on, on, off, off), floatArrayOf(0f, start, start, end, end, 1f))
     }
 
@@ -387,7 +400,10 @@ class GlowInTheDark : Level() {
         private const val PULLED = 26f
 
         private val HALOS = listOf(38f to 0.04f, 30f to 0.05f, 23f to 0.06f, 16f to 0.08f, 10f to 0.1f, 5f to 0.14f, 0f to 1f)
-        private val WORDS = listOf(R.id.help, R.id.hint, R.id.more, R.id.skip)
+        private val WORDS = listOf(R.id.help, R.id.hint_before, R.id.hint, R.id.more, R.id.skip)
+
+        /** As in behind_clues. */
+        private const val BEHIND = 0.82f
         private val PATH = Path()
     }
 }

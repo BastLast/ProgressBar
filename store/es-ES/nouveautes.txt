@@ -1,2 +1,7 @@
-El nivel 80 por fin es divertido
-• Apunta al cero y la pelota entra: ya no hace falta medir la fuerza
+Ahora los niveles los haces tú
+• El taller se abre tras un speedrun: crea niveles y juégalos seguidos. Basta un código para compartirlos
+• El modo HARDCORE se abre al terminar el juego: los mismos 100 niveles, cada uno con una regla cruel. Un fallo y la barra se rompe
+• Casi 80 niveles dibujados de nuevo y varios enigmas revisados
+• El cuco, el loro, el acordeón: lo que hace ruido ahora se oye
+• Dos pistas en cada nivel
+• 10 logros más

@@ -8,7 +8,6 @@ final class Zip: UIView {
     var time: CGFloat = 0, place: CGFloat = 0, strain: CGFloat = 0, lean: CGFloat = 0
     /// Seconds since the thread sprang out.
     var sprung: CGFloat = 9
-    var thread: CGFloat?, isStuck = false
 
     init(_ paint: Paint, reach: CGFloat) {
         self.paint = paint
@@ -23,9 +22,9 @@ final class Zip: UIView {
 
     override func didMoveToWindow() { super.didMoveToWindow(); sharpen() }
 
-    private var x: CGFloat { (place * 2 - 1) * reach }
+    var x: CGFloat { (place * 2 - 1) * reach }
     /// How far each side is from the middle, there.
-    private func gap(_ there: CGFloat) -> CGFloat { there <= x ? 0 : 46 * (1 - exp(-(there - x) / 110)) * (1 - 0.25 * strain) }
+    func gap(_ there: CGFloat) -> CGFloat { there <= x ? 0 : 46 * (1 - exp(-(there - x) / 110)) * (1 - 0.25 * strain) }
 
     private func stroke(_ path: UIBezierPath, _ color: UIColor, _ width: CGFloat) {
         path.lineWidth = width
@@ -52,7 +51,6 @@ final class Zip: UIView {
         line(CGPoint(x: first, y: 0), CGPoint(x: max(first, x), y: 0), paint.fill, Zip.wide)
         sides()
         teeth()
-        curl()
         slider(on)
     }
 
@@ -82,18 +80,6 @@ final class Zip: UIView {
             there += Zip.tooth
             side = -side
         }
-    }
-
-    /// The thread is seen once it is bitten; then it flies off.
-    private func curl() {
-        let seen = isStuck ? 1 : 1 - sprung / 0.5
-        guard let thread, seen > 0 else { return }
-        let fly = isStuck ? 0 : (1 - seen) * 60, at = (thread * 2 - 1) * reach + fly * 0.5
-        let curl = UIBezierPath()
-        curl.move(to: CGPoint(x: at + 6, y: -4 - fly))
-        curl.addCurve(to: CGPoint(x: at + 40, y: -34 - fly), controlPoint1: CGPoint(x: at + 22 + strain * 10, y: -30 - fly), controlPoint2: CGPoint(x: at + 44, y: -4 - fly))
-        curl.addCurve(to: CGPoint(x: at + 62, y: -40 - fly), controlPoint1: CGPoint(x: at + 38, y: -52 - fly), controlPoint2: CGPoint(x: at + 58, y: -52 - fly))
-        stroke(curl, paint.ink.withAlphaComponent(seen), 3)
     }
 
     private func slider(_ on: CGContext) {

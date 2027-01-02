@@ -10,15 +10,17 @@
         android:layout_width="match_parent"
         android:layout_height="48dp"
         android:layout_gravity="center_vertical"
-        android:layout_marginStart="56dp"
+        android:layout_marginStart="88dp"
         android:background="@drawable/outline"
         android:imeOptions="actionDone|flagNoExtractUi|flagNoFullscreen|flagNoPersonalizedLearning"
+        android:hint="abc"
         android:importantForAutofill="no"
         android:inputType="textNoSuggestions"
         android:maxLines="1"
         android:paddingHorizontal="14dp"
         android:saveEnabled="false"
         android:textColor="?attr/ink"
+        android:textColorHint="?attr/line_color"
         android:textSize="22sp"
-        tools:ignore="LabelFor" />
+        tools:ignore="HardcodedText,LabelFor" />
 </FrameLayout>

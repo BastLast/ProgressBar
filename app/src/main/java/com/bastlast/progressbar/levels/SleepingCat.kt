@@ -12,7 +12,6 @@ import androidx.core.graphics.withScale
 import androidx.core.graphics.withTranslation
 import androidx.core.view.doOnLayout
 import com.bastlast.progressbar.Achievement
-import com.bastlast.progressbar.Achievements
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.Sound
 import com.bastlast.progressbar.Sounds
@@ -30,6 +29,8 @@ import kotlin.math.sin
  * light, which the cat gets up to chase; once it is off the bar, the bar fills.
  *
  * Stroked for a while, for nothing, it is more and more pleased, and ends up on its back: a secret achievement.
+ *
+ * HARDCORE: it is soon bored, and then goes back to its bar, which takes its time: keep it busy.
  */
 class SleepingCat : Level() {
     @VisibleForTesting
@@ -44,7 +45,11 @@ class SleepingCat : Level() {
     internal var y = ON_THE_BAR
         private set
 
-    private var facing = 1f
+    @VisibleForTesting
+    internal var facing = 1f
+
+    // Which way it is to face: it always ends its turn, even with nothing left to run after, or it would stay flat.
+    private var side = 1f
 
     /** Seconds before it falls asleep again; how far it is up, from 0 lying to 1 standing. */
     private var awake = 0f
@@ -85,6 +90,8 @@ class SleepingCat : Level() {
         scene.doOnLayout { bar.translationY = BAR_Y * scene.unit }
     }
 
+    override val fuse = 45
+
     private fun touch(action: Int, finger: PointF) {
         when (action) {
             MotionEvent.ACTION_DOWN -> {
@@ -102,7 +109,7 @@ class SleepingCat : Level() {
                 wriggled += hypot(finger.x - before.x, finger.y - before.y)
                 before.set(finger.x, finger.y)
                 if (wriggled > ENTICING && awake > 0 || wriggled > ENTICING && !isOnTheCat(finger)) {
-                    awake = CURIOSITY
+                    awake = hard(CURIOSITY, CURIOSITY / 2)
                 }
                 if (awake <= 0) awake = 0f
             }
@@ -119,33 +126,38 @@ class SleepingCat : Level() {
 
     private fun step(seconds: Float) {
         awake -= seconds
-        up = (up + (if (awake > 0) seconds else -seconds) / RISING_SECONDS).coerceIn(0f, 1f)
+        up = (up + (if (awake > 0 || isGoingHome) seconds else -seconds) / RISING_SECONDS).coerceIn(0f, 1f)
         chase(seconds)
         purr(seconds)
         val isOnTheBar = abs(y - ON_THE_BAR) < CLEAR && abs(x) < scene.reach + 50
-        amount = (amount + seconds * if (isOnTheBar) -60 else 75).coerceIn(0f, FULL.toFloat())
+        amount = (amount + seconds * if (isOnTheBar) -60 else hard(75, 17)).coerceIn(0f, FULL.toFloat())
         filled = amount.toInt()
     }
 
+    /** In the hard version, nothing is as good as its bar. */
+    private val isGoingHome get() = isHard && awake <= 0 && hypot(x, y - ON_THE_BAR) > 6
+
     private fun chase(seconds: Float) {
-        val target = spot
+        val target = if (isGoingHome) PointF(0f, ON_THE_BAR - 34) else spot
         var speed = 0f
-        if (target != null && awake > 0 && up == 1f) {
+        if (target != null && (awake > 0 || isGoingHome) && up == 1f) {
             val edges = scene.edges
             val toX = target.x.coerceIn(edges.left + 120, edges.right - 120) - x
             val toY = (target.y + 34).coerceIn(edges.top + 140, edges.bottom - 14) - y
             val distance = hypot(toX, toY)
             if (abs(target.x - x) > 24) {
-                facing = facing.towards(if (target.x > x) 1f else -1f, 14f, seconds)
+                side = if (target.x > x) 1f else -1f
             }
-            if (distance > CAUGHT) {
+            if (distance > CAUGHT || isGoingHome) {
                 speed = min(FASTEST, 110 + distance * 1.6f)
-                x += toX / distance * speed * seconds
-                y += toY / distance * speed * seconds
+                val step = min(distance, speed * seconds)
+                x += toX / distance * step
+                y += toY / distance * step
                 // Up and down it leaps rather than walks
                 leap += seconds * 2.2f * abs(toY) / distance
             }
         }
+        facing = facing.towards(side, 14f, seconds)
         if (speed == 0f || leap % 1 > 0.94f) {
             leap = if (leap % 1 > 0.06f && leap % 1 < 0.94f) leap + seconds * 3 else 0f
         }
@@ -185,7 +197,7 @@ class SleepingCat : Level() {
         rolled = 0f
         stroked = 0f
         scene.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
-        Achievements.earn(this, Achievement.PURR)
+        earn(Achievement.PURR)
         TheShop.count(this)
     }
 

@@ -22,6 +22,7 @@ object Sharing {
     /** What Google has already been told since the game was started. */
     private val sent = mutableMapOf<Achievement, Int>()
     private var sentTime: Long? = null
+    private var sentClimb: Long? = null
 
     private fun kept(context: Context) = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
@@ -41,6 +42,7 @@ object Sharing {
             kept(activity).edit { putBoolean(ON, true) }
             sent.clear()
             sentTime = null
+            sentClimb = null
             send(activity)
         }
         answer(connected)
@@ -61,6 +63,9 @@ object Sharing {
                 Run.rankedTime(activity)?.takeIf { it != sentTime }?.let { time ->
                     games.rank(activity, time) { given -> if (given) sentTime = time }
                 }
+                Hard.ranked(activity)?.takeIf { it != sentClimb }?.let { climb ->
+                    games.rankClimb(activity, climb) { given -> if (given) sentClimb = climb }
+                }
             }
         }
     }
@@ -70,6 +75,9 @@ object Sharing {
 
     /** The best times of the run, likewise. */
     fun ranking(activity: Activity, answer: (Intent?) -> Unit) = open(activity, answer, games::ranking)
+
+    /** The best climbs of the HARDCORE mode. */
+    fun rankingOfClimbs(activity: Activity, answer: (Intent?) -> Unit) = open(activity, answer, games::rankingOfClimbs)
 
     private fun open(activity: Activity, answer: (Intent?) -> Unit, screen: (Activity, (Intent?) -> Unit) -> Unit) {
         val open = { connected: Boolean -> if (connected) screen(activity, answer) else answer(null) }
@@ -93,4 +101,9 @@ interface Games {
     fun rank(activity: Activity, time: Long, answer: (Boolean) -> Unit)
 
     fun ranking(activity: Activity, answer: (Intent?) -> Unit)
+
+    /** The best climb of the HARDCORE mode, in one number, and where those of others are: nothing, where there is no such ranking. */
+    fun rankClimb(activity: Activity, climb: Long, answer: (Boolean) -> Unit) = answer(false)
+
+    fun rankingOfClimbs(activity: Activity, answer: (Intent?) -> Unit) = answer(null)
 }

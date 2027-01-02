@@ -2,24 +2,20 @@
 <resources>
     <string name="play">开始</string>
     <string name="levels">关卡</string>
-    <string name="explain">说明</string>
     <string name="settings">设置</string>
     <string name="back">返回</string>
     <string name="help">提示</string>
     <string name="skip">跳过本关 ›</string>
     <string name="play_again">重玩一关</string>
-    <string name="look">风格</string>
     <string name="look_colour">每关一种颜色</string>
     <string name="look_mono">黑白</string>
     <string name="look_full">全彩</string>
     <string name="sound">声音</string>
     <string name="slider">滑块</string>
     <string name="plug">电源插头</string>
-    <string name="swipe">滑槽里的小球</string>
     <string name="frame">待填满的框</string>
     <string name="same_author">同一作者的作品</string>
     <string name="crownicles">Crownicles，一款中世纪冒险游戏</string>
     <string name="the_end">太棒了，所有进度条都满了！\n感谢游玩，还会有更多关卡。</string>
-    <string name="rules">填满进度条，进入下一关。每次填满的方法都不同：用手指或手机，自己找出来吧。\n\n卡住了吗？“？”最后会出现的。</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 </resources>

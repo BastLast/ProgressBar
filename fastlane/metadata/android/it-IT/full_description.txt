@@ -6,10 +6,12 @@ Bisognerà premere, certo. Ma anche scuotere, inclinare, capovolgere, spegnere, 
 • Enigmi che usano la bussola, il giroscopio, la luce o la batteria
 • Indizi quando sei bloccato, e gettoni per saltare un livello
 • Tutti i tuoi livelli preferiti da rigiocare
+• Una modalità HARDCORE a gioco finito: gli stessi 100 livelli, ognuno con una regola crudele
+• Un’officina, dopo uno speedrun, per creare i tuoi livelli e giocarli di fila
 • Tre stili grafici a scelta
 • Senza pubblicità. Il menu ha solo un link a Crownicles, l'altro gioco dell'autore
-• Nessun account, nessuna connessione e nessuna autorizzazione
+• Nessun account, nessuna autorizzazione, e si gioca anche offline
 
 Se al tuo telefono manca un sensore, il livello che lo usa viene saltato.
 
-Hai un’idea per un livello? Proponila su Discord: discord.gg/SQqX39r
+Hai un’idea per un livello? Proponila su Discord: discord.gg/UTjWH8NRvH

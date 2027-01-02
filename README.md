@@ -25,17 +25,19 @@
 </p>
 
 <p align="center">
-  <img src="store/en-US/screenshot-2.png" alt="A level to shake" width="32%">
-  <img src="store/en-US/screenshot-6.png" alt="A cat to negotiate with" width="32%">
-  <img src="store/en-US/screenshot-7.png" alt="A basket to score" width="32%">
+  <img src="store/en-US/screenshot-1.png" alt="Fill the bar" width="32%">
+  <img src="store/en-US/screenshot-4.png" alt="Your phone is the controller" width="32%">
+  <img src="store/en-US/screenshot-6.png" alt="Speedrun and HARDCORE" width="32%">
 </p>
 
 Press, of course. But also shake, tilt, turn over, plug in, knock… or do nothing at all. Nobody tells you how.
 
 - **100 levels**, each with an idea of its own, and hints when you are stuck
 - A **speedrun** of them all once the game is finished, with a world ranking
+- A **HARDCORE** mode: the same 100 levels, each with one cruel rule, for the fewest broken bars
+- A **workshop** to make levels of your own, play them in a row and share them with a code
 - 14 languages, three looks, sounds made for the game
-- No account, no ad network, no permission to grant. Nothing is sent unless you turn on Google Play Games or Game Center
+- No account, no ad network, no permission to grant. Nothing is sent unless you turn on Google Play Games or Game Center, share a level or type a code ([what is sent](PRIVACY.md#english))
 - A level whose sensor is missing on your phone is skipped
 
 Started in 2019 to learn Kotlin, finished seven years later.
@@ -49,7 +51,7 @@ Each [release](https://github.com/BastLast/ProgressBar/releases/latest) has two,
 
 | | `-play.apk` | `-foss.apk` |
 |---|---|---|
-| Google | Play Games: achievements and world ranking | Nothing of Google; achievements inside the game, no ranking |
+| Google | Play Games: achievements and world ranking | Nothing of Google; achievements inside the game, no ranking, and no codes to swap levels yet |
 | Signed by | Google, as on Google Play | BastLast |
 | Obtainium | [Add the Play version](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.bastlast.progressbar%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FBastLast%2FProgressBar%22%2C%22author%22%3A%22BastLast%22%2C%22name%22%3A%22ProgressBar%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%20%5C%22%5E%28%3F%21.%2A-foss%29.%2A%5C%5C%5C%5C.apk%24%5C%22%7D%22%7D) | [Add the FOSS version](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.bastlast.progressbar%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FBastLast%2FProgressBar%22%2C%22author%22%3A%22BastLast%22%2C%22name%22%3A%22ProgressBar%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%20%5C%22-foss%5C%5C%5C%5C.apk%24%5C%22%7D%22%7D) |
 
@@ -72,7 +74,7 @@ F-Droid builds the FOSS version by itself and signs it with its own key. Android
 | [`store/`](store) | The listings of both stores, their images and the [achievements](store/succes/README.md); `store/fdroid` makes [`fastlane/`](fastlane/metadata/android), the listing F-Droid reads, out of them |
 | [`scripts/`](scripts) | Players that move an emulator for the levels with sensors |
 
-The texts of both games are those of `app/src/main/res/values*`: `python3 ios/scripts/strings.py` turns them into those of the iPhone.
+The texts of both games are those of `app/src/main/res/values*`: `python3 ios/scripts/strings.py` turns them into those of the iPhone. Those of the workshop go the other way: `python3 scripts/workshop-texts.py` brings them from `ios/scripts/texts.json`.
 
 ## Build and test
 
@@ -106,16 +108,25 @@ Every push runs all of it on GitHub ([CI](.github/workflows/ci.yml)): the tests 
 
 1. The version, the same for both games: `versionName` in `app/build.gradle` and `MARKETING_VERSION` in the Xcode project. Each has its own build number, `versionCode` and `CURRENT_PROJECT_VERSION`, which goes up every time.
 2. What is new: `CHANGELOG.md`, which TestFlight and GitHub show, `store/*/nouveautes.txt` for Google Play and `store/appstore/*/whatsnew.txt` for the App Store. `python3 scripts/release.py check` tells what is missing. Then `python3 store/fdroid/make.py` carries it over to F-Droid, which builds the game by itself from each tag `v*`.
-3. Merge into `master`. Once the CI is green, the version that has no tag yet waits for an approval on GitHub, then goes to its store, and gets its tag and [its release](https://github.com/BastLast/ProgressBar/releases), with both APKs, which go to [itch.io](https://bastlast.itch.io/progressbar) too ([how](.github/workflows/release.yml)).
+3. Merge into `master`, which sends nothing by itself.
+4. Make the tag on GitHub, from `master`: that is the release. The CI runs once more, each store waits for an approval, then the game goes there and [its release](https://github.com/BastLast/ProgressBar/releases) gets its notes and both APKs, which go to [itch.io](https://bastlast.itch.io/progressbar) too ([how](.github/workflows/release.yml)).
 
-| New | Goes to | Tag |
-|---|---|---|
-| Android version | Google Play, for everyone | `v2.4.0` |
-| iPhone version or build | TestFlight; the App Store is then up to App Store Connect | `ios-v2.4.0-12` |
+| Tag | Sends |
+|---|---|
+| `v2.5.0` | Android to Google Play, for everyone; the iPhone build to TestFlight as well, if it is new |
+| `ios-v2.5.0-26` | This iPhone build alone, to TestFlight; the App Store is then up to App Store Connect |
 
-No tag is made by hand. A push without a new version sends nothing. Started by hand, the workflow builds, signs and asks both stores whether they would let it in, without sending.
+A tag that is not the version in the code, or not on `master`, is refused, and the keys of the stores open to these tags only. Started by hand on one of them, the workflow builds, signs and asks both stores whether they would let it in, without sending.
 
 The keys are secrets of the two environments of the repository, `google-play` and `app-store`, set by `scripts/set-release-secrets.sh`; that of itch.io, `BUTLER_API_KEY`, by `gh secret set BUTLER_API_KEY --env google-play`. They never go into the repository.
+
+## The workshop
+
+Where players make levels of their own, and swap them for codes. On both games it has the same parts, under the same names: `Recipe` (the format, for ever), `Machine` (what makes it live), `Words`, `Shelf`, `Templates`, then the screens.
+
+- A level made on one has to be won on the other: any change to `Recipe` or `Machine` is made twice. The hundred levels made again in `ios/ProgressBarTests/Remakes` are played by both, and `./gradlew testPlayDebugUnitTest` compares the names of the two formats.
+- On Android, all that is not a screen is plain Kotlin, without Android, and tested without a phone.
+- The game of Google Play asks [the server](https://levels.bastlast.com) itself. That of F-Droid may not use the internet: it goes through the browser, by a page [still to be made](app/src/fdroid/SHARING.md). Until then it has no codes.
 
 ## Add a level
 

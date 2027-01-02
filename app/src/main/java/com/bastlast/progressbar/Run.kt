@@ -6,6 +6,7 @@ import android.os.SystemClock
 import androidx.core.content.edit
 import com.bastlast.progressbar.levels.LEVELS
 import com.bastlast.progressbar.levels.Level
+import com.bastlast.progressbar.levels.LostPercent
 import com.bastlast.progressbar.levels.id
 import com.bastlast.progressbar.levels.isPlayableOn
 import java.util.Locale
@@ -36,7 +37,7 @@ object Run {
 
     private fun kept(context: Context) = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
-    private fun levels(context: Context) = LEVELS.filter { it.isPlayableOn(context) }
+    internal fun levels(context: Context) = LEVELS.filter { it.isPlayableOn(context) }
 
     fun isUnlocked(context: Context) = Progress.current(context) == null
 
@@ -54,6 +55,8 @@ object Run {
             putLong(ELAPSED, 0)
             putInt(PASSED, 0)
         }
+        // All is as new: nobody is still hiding on the bar of the first level
+        LostPercent.write(context, LostPercent.HOME)
         return goOn(context)
     }
 
@@ -120,6 +123,9 @@ object Run {
     /** The best time made on as many levels as there are now. */
     fun record(context: Context): Long? =
         kept(context).run { getLong(RECORD, 0).takeIf { it > 0 && getInt(RECORD_LEVELS, 0) == levels(context).size } }
+
+    /** Whether a run was ever brought to its end, even with fewer levels than there are now. */
+    fun wasFinished(context: Context) = kept(context).getLong(RECORD, 0) > 0
 
     /** The record as others see it: the levels this phone cannot play count as passed over, for all to run as far. */
     fun rankedTime(context: Context): Long? = record(context)?.let { it + (LEVELS.size - levels(context).size) * PENALTY_MS }

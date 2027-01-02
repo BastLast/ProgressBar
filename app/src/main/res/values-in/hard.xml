@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hard_short">Semua level, lebih parah</string>
+    <string name="hard_rules">Level yang sama, lebih parah. Sekali salah, level diulang. Paling sedikit bar patah, menang.</string>
+    <string name="hard_record">Bar patah paling sedikit: %1$d · %2$s</string>
+    <string name="hard_new_record">Rekor baru!</string>
+    <string name="hard_falls">Bar patah</string>
+    <string name="hard_falls_count">Bar patah: %1$d</string>
+    <string name="hard_none">Tanpa luka</string>
+    <string name="hard_skip">Lewati level ini?\nBar patah yang dihitung: %1$d.</string>
+    <string name="hard_restart_sure">Mulai lagi dari level pertama? Permainan ini akan dilupakan.</string>
+    <string name="hard_practice">Latihan</string>
+</resources>

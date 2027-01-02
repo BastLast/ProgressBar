@@ -29,7 +29,9 @@ import kotlin.random.Random
 /**
  * A bar of 5 that holds 3, an empty glass of 5 and a full glass of 3. The bar is poured as the glasses are: into the
  * big one, topped up with the small one, then back. The small one into the bar is one part too many: it overflows, and
- * all is as it was. Drag what is to be poured, or touch it, then what it goes into.
+ * all is as it was. Drag what is to be poured, or touch it, then what it goes into. The barman hates to spill.
+ *
+ * HARDCORE: glasses of 4 and 3, which hold 1 and 3: two more pours. Overflowing is a fall.
  */
 class PouringGlasses : Level() {
     /** What holds water: its [place] is its middle, and a part of water has the same size in all of them. */
@@ -69,12 +71,17 @@ class PouringGlasses : Level() {
     private class Drop(val place: PointF, val speed: PointF, val size: Float, val floor: Float)
 
     private val scene: Scene by lazy { Scene(this, R.string.scene96, step = ::step, draw = { paint() }, touch = ::touch) }
-    private val vessels = listOf(
-        Vessel(5, 3, 5 * WIDE, PART, PointF(0f, 0f)),
-        Vessel(5, 0, WIDE, 5 * PART + BRIM, PointF(-APART, FLOOR - (5 * PART + BRIM) / 2)),
-        Vessel(3, 3, WIDE, 3 * PART + BRIM, PointF(APART, FLOOR - (3 * PART + BRIM) / 2))
-    )
-    private val tube = vessels[BAR]
+    private val crayon by lazy { Crayon(scene) }
+    override val fuse = 90
+    private val vessels by lazy { listOf(Vessel(5, 3, 5 * WIDE, PART, PointF(0f, 0f)), glass(hard(5, 4), hard(0, 1), -APART), glass(3, 3, APART)) }
+    private val tube get() = vessels[BAR]
+
+    private fun glass(size: Int, start: Int, x: Float) = (size * PART + BRIM).let { Vessel(size, start, WIDE, it, PointF(x, FLOOR - it / 2)) }
+
+    /** What the barman feels: how worried he is, then how glad. */
+    private var worry = 0f
+    private var glad = 0f
+    private val eyes = PointF()
     private var chosen: Int? = null
     private var dragged: Int? = null
     private var aimed: Int? = null
@@ -194,6 +201,7 @@ class PouringGlasses : Level() {
 
     private fun step(seconds: Float) {
         pour?.let { flow(it, seconds) }
+        feel(seconds)
         vessels.forEachIndexed { index, vessel ->
             if (pour?.from != index) rest(index, vessel, seconds)
             stir(index, vessel, seconds)
@@ -214,6 +222,14 @@ class PouringGlasses : Level() {
             it.place.offset(it.speed.x * seconds, it.speed.y * seconds)
             it.speed.y > 0 && it.place.y > it.floor
         }
+    }
+
+    /** His eyes go with what is carried, and he already fears for it. */
+    private fun feel(seconds: Float) {
+        val eyed = vessels.getOrNull(pour?.from ?: dragged ?: chosen ?: -1)
+        eyes.set(eyes.x.towards(((eyed?.place?.x ?: 0f) / 120).coerceIn(-1f, 1f), 9f, seconds), eyes.y.towards(if (eyed == null) 0.2f else ((eyed.place.y - MAN) / 90).coerceIn(-1f, 1f), 9f, seconds))
+        worry = worry.towards(if (spilling > 0) 1f else if (pour?.to == BAR && tube.shown > 4.2f && filled < FULL) 0.5f else 0f, 10f, seconds)
+        glad = glad.towards(if (tube.held == tube.size) 1f else 0f, 12f, seconds)
     }
 
     /** Goes back to its place, or follows the finger. */
@@ -290,7 +306,7 @@ class PouringGlasses : Level() {
         if (pour.arrived > 0 && pour.arrived < pour.amount) splash(pour, seconds)
         if (pour.to == BAR && spilling == 0f && target.shown > tube.size + 0.02f) {
             spilling = 0.001f
-            shake()
+            if (isHard) fall() else shake()
         }
         if (pour.isOver) {
             source.held -= pour.amount
@@ -350,6 +366,11 @@ class PouringGlasses : Level() {
     }
 
     private fun Canvas.paint() {
+        crayon.run {
+            canvas = this@paint
+            cups(-scene.reach + 6, scene.reach - 6, -64f)
+            barman(scene.numberX, MAN, eyes.x, eyes.y, worry * (1 - glad), glad)
+        }
         val shelf = FLOOR + EDGE + 4.5f
         drawLine(-APART - 74, shelf, APART + 74, shelf, scene.line(scene.shade(0.6f), 4f))
         val front = pour?.from ?: dragged
@@ -523,6 +544,9 @@ class PouringGlasses : Level() {
         const val LIFT_SECONDS = 0.32f
         const val FALL_SECONDS = 0.13f
         const val SPILL_SECONDS = 1.1f
+
+        /** The middle of the head of the barman, over the number. */
+        const val MAN = 62f
         const val NOD_SECONDS = 0.35f
         val SPILLS = floatArrayOf(-184f, -138f, -94f, 77f, 123f, 167f)
     }

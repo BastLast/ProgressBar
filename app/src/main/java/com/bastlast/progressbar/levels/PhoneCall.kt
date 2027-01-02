@@ -12,9 +12,11 @@ import android.os.VibrationAttributes
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.view.MotionEvent
+import androidx.annotation.VisibleForTesting
 import androidx.core.content.getSystemService
 import androidx.core.graphics.withRotation
 import androidx.core.graphics.withTranslation
+import androidx.core.view.doOnLayout
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.Sound
 import com.bastlast.progressbar.Sounds
@@ -22,12 +24,16 @@ import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.acos
 import kotlin.math.cos
+import kotlin.math.max
 import kotlin.math.sin
 import kotlin.math.sqrt
 
 /**
  * The phone rings: answer it. A hand over the sensor is not an ear, so the phone also has to have turned since
  * the level opened, and not to lie flat. The next level waits for the phone to come back in front of the eyes.
+ * Not all phones feel an ear: holding it still, upright and turned, as one does there, counts too, in a little longer.
+ *
+ * HARDCORE: it does not always ring, and nobody is there between two calls.
  */
 class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) {
     private val vibrator by lazy { getSystemService<Vibrator>() }
@@ -35,14 +41,40 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
 
     private var covered = false
     private var atTheEar = false
+
+    /** As at the ear, whatever the sensor says, and for how long. */
+    private var isUpright = false
+    private var uprightFor = 0f
+    private var isRaised = false
     private var answered = false
+
+    /** Whether the sensor felt the ear, which then tells when it is gone. */
+    private var isFelt = false
     private var listened = 0f
 
     private val gravity = FloatArray(3)
     private var readings = 0
     private var atFirst: FloatArray? = null
 
-    private var ring = 0f
+    /** How the phone was held at the ear. */
+    private var heardAt: FloatArray? = null
+
+    private var ring = RING_EVERY
+
+    /** How loud it rings, from 0 to 1, for who has to live beside it. */
+    private var noise = 0f
+
+    /** In the hard version: whether the last call was taken. */
+    private var isTaken = false
+
+    /** Seconds since the last call, in the hard version, where a silence comes before the first one. */
+    private val sinceCall get() = (scene.time - SILENCE).let { if (it < 0) Float.MAX_VALUE else it % (CALL + SILENCE) }
+
+    /** Whether somebody is calling. */
+    @VisibleForTesting
+    internal val isCalling get() = !isHard || sinceCall < CALL
+
+    override val fuse = 40
     private var lifted = 0f
 
     /** Barely a murmur for the win: the phone has only just left the ear. */
@@ -55,6 +87,7 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         scene.keepScreenOn = true
+        scene.doOnLayout { bar.translationY = TABLE * scene.unit }
     }
 
     override fun onPause() {
@@ -62,6 +95,7 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
         vibrator?.cancel()
         covered = false
         atTheEar = false
+        isUpright = false
     }
 
     override fun onSensorChanged(event: SensorEvent) {
@@ -73,15 +107,25 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
         } else {
             val kept = if (readings++ == 0) 0f else SMOOTHING
             gravity.indices.forEach { gravity[it] = gravity[it] * kept + event.values[it] * (1 - kept) }
-            if (readings == SETTLED) {
+            // Not at the ear, as after a fall: it could never be brought back there
+            // Unless the sensor always sees something there
+            if (atFirst == null && readings >= (if (covered) STUCK else SETTLED)) {
                 atFirst = gravity.clone()
+                // Already standing on its end: at the ear it lies on its side
+                isRaised = abs(gravity[1]) > UPRIGHT * length(gravity)
             }
         }
-        atTheEar = covered && hasTurned() && abs(gravity[2]) < FLAT * length(gravity)
+        val isTurned = hasTurned()
+        val size = length(gravity)
+        isUpright = isTurned && abs(gravity[if (isRaised) 0 else 1]) > UPRIGHT * size && abs(gravity[2]) < LEANING * size
+        atTheEar = covered && isTurned && abs(gravity[2]) < FLAT * size || isUpright && uprightFor > UPRIGHT_SOON
     }
 
-    private fun hasTurned(): Boolean {
-        val before = atFirst ?: return false
+    private fun hasTurned() = isFarFrom(atFirst)
+
+    /** Whether the phone is held quite another way than it was then. */
+    private fun isFarFrom(then: FloatArray?): Boolean {
+        val before = then ?: return false
         val both = (length(before) * length(gravity)).coerceAtLeast(0.01f)
         val cosine = gravity.indices.sumOf { (before[it] * gravity[it]).toDouble() } / both
         return acos(cosine.coerceIn(-1.0, 1.0)) * 180 / PI > TURNED_DEGREES
@@ -91,11 +135,11 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
 
     /** The cheek touches the screen: nothing it presses counts. */
     override fun dispatchTouchEvent(event: MotionEvent): Boolean =
-        covered && event.actionMasked != MotionEvent.ACTION_CANCEL || super.dispatchTouchEvent(event)
+        covered && hasTurned() && event.actionMasked != MotionEvent.ACTION_CANCEL || super.dispatchTouchEvent(event)
 
     /** Picked up with a finger, the handset falls back and rings again. */
     private fun touch(action: Int, finger: PointF) {
-        if (action == MotionEvent.ACTION_DOWN && lifted == 0f && finger.y > 0) {
+        if (action == MotionEvent.ACTION_DOWN && lifted == 0f && abs(finger.x) < 110 && finger.y > 30) {
             lifted = 1f
             Sounds.stop(Sound.RING)
             vibrator?.cancel()
@@ -103,8 +147,12 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
     }
 
     private fun step(seconds: Float) {
+        uprightFor = if (isUpright) uprightFor + seconds else max(0f, uprightFor - seconds * 2)
+        noise = noise.towards(if (ringing) 1f else 0f, 14f, seconds)
+        if (isHard && !mind()) return
         if (answered) {
-            if (!covered) {
+            // A sensor that always sees something does not tell that it is back: the way it is held does, were it not the first one
+            if (if (isFelt) !covered || !hasTurned() || isFarFrom(heardAt) else !isUpright) {
                 filled = FULL
             }
             return
@@ -113,9 +161,13 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
             if (listened == 0f) {
                 vibrator?.cancel()
             }
-            listened += seconds
+            // Without the sensor, it takes longer to be sure
+            listened += if (covered) seconds else seconds * LISTEN_SECONDS / UPRIGHT_SECONDS
             if (listened >= LISTEN_SECONDS) {
                 answered = true
+                isSettled = true
+                isFelt = covered
+                heardAt = gravity.clone()
                 vibrate(longArrayOf(0, 60, 90, 260))
             }
         } else {
@@ -123,6 +175,20 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
         }
         filled = (listened / LISTEN_SECONDS * (FULL - 1)).toInt().coerceAtMost(FULL - 1)
         ringOn(seconds)
+    }
+
+    /**
+     * Picked up while it rings, or hardly later: whether all goes well so far. A call taken stays so until the next one,
+     * even where the ear is lost.
+     */
+    private fun mind(): Boolean {
+        if (isCalling) {
+            isTaken = atTheEar
+        } else if (atTheEar && !isTaken) {
+            if (sinceCall > CALL + LATE) return false.also { fall() }
+            isTaken = true
+        }
+        return true
     }
 
     private fun ringOn(seconds: Float) {
@@ -135,7 +201,7 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
             return
         }
         ring += seconds
-        if (ring >= RING_EVERY) {
+        if (ring >= hard(RING_EVERY, RING_OFTEN) && isCalling) {
             ring = 0f
             vibrate(longArrayOf(0, 380, 160, 380))
             ringOut()
@@ -164,7 +230,8 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
         vibrator.vibrate(timings, -1, game)
     }
 
-    private fun Canvas.paint(): Unit = withTranslation(0f, 160f) {
+    private fun Canvas.paint(): Unit = withTranslation(0f, TABLE - 8) {
+        company(scene, noise, lifted)
         telephone()
         val up = sin(lifted * PI.toFloat())
         withTranslation(up * 14, -78 - up * 34 - if (ringing) abs(sin(scene.time * 40)) * 4 else 0f) {
@@ -233,10 +300,30 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
 
         /** Beyond this part of its weight on its face or its back, the phone lies on a table. */
         const val FLAT = 0.9f
+
+        /** Shares of the gravity: along the phone when it stands on its end, and across its screen at most. */
+        const val UPRIGHT = 0.6f
+        const val LEANING = 0.75f
+
+        /** Seconds upright before it is taken for an ear, and to hear the whole of it that way. */
+        const val UPRIGHT_SOON = 0.3f
+        const val UPRIGHT_SECONDS = 2.5f
+
+        /** Readings with something near before the sensor is no more believed. */
+        const val STUCK = 200
         const val LISTEN_SECONDS = 1.5f
         const val RING_EVERY = 2.6f
         const val SECOND_RING_MS = 540L
         const val RINGING = 0.95f
         const val FALL_SECONDS = 0.7f
+
+        /** From the place of a bar, down to the one that is the table. */
+        const val TABLE = 168f
+
+        /** In the hard version, in seconds: how long it rings and is silent, how often; and how late one may be. */
+        const val CALL = 4.5f
+        const val SILENCE = 2.8f
+        const val RING_OFTEN = 1.5f
+        const val LATE = 0.8f
     }
 }

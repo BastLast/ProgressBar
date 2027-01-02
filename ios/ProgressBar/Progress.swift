@@ -116,6 +116,11 @@ final class Progress {
 
     func asked(_ id: Int) { store.set(true, forKey: "asked.\(id)") }
 
+    /// How many clues of a level were read, over all the visits.
+    func cluesRead(_ id: Int) -> Int { store.integer(forKey: "clues.\(id)") }
+
+    func read(_ rank: Int, of id: Int) { store.set(max(rank, cluesRead(id)), forKey: "clues.\(id)") }
+
     // MARK: Settings
 
     var look: Look {
@@ -129,10 +134,12 @@ final class Progress {
         set { store.set(newValue, forKey: "asleep") }
     }
 
-    /// Whether the player left the level that jams at 99 %: it only goes on once started again.
-    var isJammed: Bool {
-        get { store.bool(forKey: "jammed") }
-        set { store.set(newValue, forKey: "jammed") }
+    /// Where the last percent of NinetyNine is: in its bar, behind the door of the first level, or on its way back.
+    enum LostPercent: Int { case home, fled, caught }
+
+    var lostPercent: LostPercent {
+        get { LostPercent(rawValue: store.integer(forKey: "lostPercent")) ?? .home }
+        set { newValue == .home ? store.removeObject(forKey: "lostPercent") : store.set(newValue.rawValue, forKey: "lostPercent") }
     }
 
     private func save(_ id: Int, _ payment: Payment) {

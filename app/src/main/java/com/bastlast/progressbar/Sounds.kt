@@ -3,6 +3,8 @@ package com.bastlast.progressbar
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.SoundPool
+import android.os.Handler
+import android.os.Looper
 import android.os.SystemClock
 import androidx.annotation.RawRes
 import androidx.annotation.VisibleForTesting
@@ -28,7 +30,20 @@ enum class Sound(@param:RawRes val file: Int, val volume: Float) {
     PEEL(R.raw.level_63_peel, 0.45f),
     CLICK(R.raw.level_65_click, 0.5f),
     PURR(R.raw.level_97_purr_sleepy, 1.0f),
-    PURR_ACTIVE(R.raw.level_97_purr_active, 0.7f)
+    PURR_ACTIVE(R.raw.level_97_purr_active, 0.7f),
+    TROMBONE(R.raw.level_8_trombone, 0.4f),
+    POP(R.raw.level_12_pop, 0.6f),
+    WHISTLE(R.raw.level_13_whistle, 0.4f),
+    DRUM(R.raw.level_15_drum, 0.6f),
+    CYMBAL(R.raw.level_15_cymbal, 0.4f),
+    ACCORDION(R.raw.level_22_accordion, 0.35f),
+    BELL(R.raw.level_32_bell, 0.7f),
+    HORN(R.raw.level_37_horn, 0.4f),
+    PARROT(R.raw.level_52_parrot, 0.45f),
+    CUCKOO(R.raw.level_58_cuckoo, 0.55f),
+    SPARK(R.raw.level_66_spark, 0.3f),
+    BRAY(R.raw.level_78_bray, 0.4f),
+    TUNE(R.raw.level_84_tune, 0.3f)
 }
 
 /**
@@ -46,6 +61,9 @@ object Sounds {
 
     /** How long the loudspeaker may still move the phone after a short sound was asked for. */
     private const val ECHO_MS = 300L
+
+    private const val FADES = 6
+    private val fading = Handler(Looper.getMainLooper())
 
     private var pool: SoundPool? = null
     private val loaded = mutableMapOf<Sound, Int>()
@@ -105,8 +123,8 @@ object Sounds {
         }
     }
 
-    /** Keeps a sound going round, at a [share] of its volume: to be told again as it changes, and 0 stops it. */
-    fun loop(context: Context, sound: Sound, share: Float) {
+    /** Keeps a sound going round, at a [share] of its volume and [speed] times as fast: to be told again as it changes, and 0 stops it. */
+    fun loop(context: Context, sound: Sound, share: Float, speed: Float = 1f) {
         if (share <= 0 || screens == 0 || !isOn(context)) {
             stop(sound)
             return
@@ -114,12 +132,27 @@ object Sounds {
         val volume = sound.volume * share
         streams[sound]?.let {
             pool?.setVolume(it, volume, volume)
+            pool?.setRate(it, speed)
             return
         }
-        val stream = pool?.play(loaded.getValue(sound), volume, volume, 2, -1, 1f) ?: 0
+        val stream = pool?.play(loaded.getValue(sound), volume, volume, 2, -1, speed) ?: 0
         if (stream != 0) {
             streams[sound] = stream
-            listener?.invoke(sound, 1f)
+            listener?.invoke(sound, speed)
+        }
+    }
+
+    /** Plays the beginning of a sound, which fades away. */
+    fun playShort(context: Context, sound: Sound, speed: Float, milliseconds: Long) {
+        play(context, sound, speed)
+        val stream = streams[sound] ?: return
+        for (step in 1..FADES) {
+            fading.postDelayed({
+                if (streams[sound] == stream) {
+                    val volume = sound.volume * (1 - step.toFloat() / FADES)
+                    if (step == FADES) stop(sound) else pool?.setVolume(stream, volume, volume)
+                }
+            }, milliseconds / 2 + milliseconds / 2 * step / FADES)
         }
     }
 

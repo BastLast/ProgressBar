@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share">Поделиться</string>
+    <string name="share_levels">Все уровни: %1$d</string>
+    <string name="share_in">Уровней: %1$d, время: %2$s</string>
+    <string name="share_on">Сыграно на %1$s</string>
+    <string name="share_run">Пройдено уровней Progressbar: %1$d, время: %2$s. Сможешь лучше?</string>
+    <string name="share_hard">Пройдено уровней Progressbar в режиме HARDCORE: %1$d, время: %2$s. Сломанные полоски: %3$d. Сможешь лучше?</string>
+    <string name="share_end">Пройдено уровней Progressbar: %1$d. Твоя очередь!</string>
+</resources>

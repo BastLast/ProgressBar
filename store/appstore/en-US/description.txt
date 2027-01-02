@@ -6,7 +6,9 @@ You will have to press, of course. But also shake, tilt, turn over, lock, plug i
 • Puzzles that use the compass, the motion sensors, the volume buttons or the battery
 • Hints when you are stuck, and tokens to skip a level
 • All your favourite levels to play again
+• A HARDCORE mode once the game is finished: the same 100 levels, each with one cruel rule
+• A workshop, after a speedrun, to make levels of your own and play them in a row. A code of six characters is all it takes to share them
 • Three looks to choose from
-• No account, no connection and no permission to grant. Nothing is sent unless you turn on the Game Center achievements, which are optional and off to begin with
+• No account, no permission to grant, and playable offline. The internet is only used to swap levels, when you ask for it, and for the Game Center achievements, which are optional and off to begin with
 
-Got an idea for a level? Come and share it on Discord: discord.gg/SQqX39r
+Got an idea for a level? Come and share it on Discord: discord.gg/UTjWH8NRvH

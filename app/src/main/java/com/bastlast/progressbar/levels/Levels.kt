@@ -18,7 +18,7 @@ private class Entry(val id: Int, val level: Class<out Level>, @param:ArrayRes va
  * Every level, in the order they are played, each with its id. The place where it is played, which is the number the
  * player sees, is only its rank here: it is the comment at the end of the line.
  *
- * The id is for ever, and means nothing else: the save, the achievements and the texts (hints_27, scene27, sign6) go
+ * The id is for ever, and means nothing else: the save, the achievements and the texts (hints_27, scene27, sign17) go
  * by it, so that levels can be moved or slipped in between two versions. A new level takes the next free id.
  *
  * Some need a place of their own: 60 has a zero, 68 a digit with a loop, 52 has two different digits, SwappedDigits
@@ -30,14 +30,14 @@ private val ENTRIES = listOf(
     Entry(2, TwoButtons::class.java, R.array.hints_2), // 2
     Entry(3, SlowButton::class.java, R.array.hints_3), // 3
     Entry(4, RollingBall::class.java, R.array.hints_4), // 4
-    Entry(5, FastButton::class.java, R.array.hints_5), // 5
-    Entry(6, InTheDark::class.java, R.array.hints_6), // 6
-    Entry(7, ExactSum::class.java, R.array.hints_7), // 7
-    Entry(8, SliderStop::class.java, R.array.hints_8), // 8
-    Entry(9, RunawayButton::class.java, R.array.hints_9), // 9
-    Entry(10, PingPong::class.java, R.array.hints_10), // 10
-    Entry(18, ShakePhone::class.java, R.array.hints_18), // 11
-    Entry(19, NumberButton::class.java, R.array.hints_19), // 12
+    Entry(19, NumberButton::class.java, R.array.hints_19), // 5
+    Entry(5, FastButton::class.java, R.array.hints_5), // 6
+    Entry(6, InTheDark::class.java, R.array.hints_6), // 7
+    Entry(7, ExactSum::class.java, R.array.hints_7), // 8
+    Entry(8, SliderStop::class.java, R.array.hints_8), // 9
+    Entry(9, RunawayButton::class.java, R.array.hints_9), // 10
+    Entry(10, PingPong::class.java, R.array.hints_10), // 11
+    Entry(18, ShakePhone::class.java, R.array.hints_18), // 12
     Entry(37, MissingPiece::class.java, R.array.hints_37), // 13
     Entry(17, VolumeUp::class.java, R.array.hints_17), // 14
     Entry(11, StandUp::class.java, R.array.hints_11), // 15
@@ -60,9 +60,9 @@ private val ENTRIES = listOf(
     Entry(21, WavingHand::class.java, R.array.hints_21), // 32
     Entry(70, LongBrick::class.java, R.array.hints_70), // 33
     Entry(53, Umbrella::class.java, R.array.hints_53), // 34
-    Entry(31, CopyPaste::class.java, R.array.hints_31), // 35
+    Entry(79, RubberBand::class.java, R.array.hints_79), // 35
     Entry(62, PondReflection::class.java, R.array.hints_62), // 36
-    Entry(27, RubberStamp::class.java, R.array.hints_27), // 37
+    Entry(27, CardGame::class.java, R.array.hints_27), // 37
     Entry(57, SlowSnail::class.java, R.array.hints_57), // 38
     Entry(33, GoBack::class.java, R.array.hints_33), // 39
     Entry(41, LeakyBar::class.java, R.array.hints_41), // 40
@@ -70,7 +70,7 @@ private val ENTRIES = listOf(
     Entry(25, SpinPhone::class.java, R.array.hints_25), // 42
     Entry(56, Popcorn::class.java, R.array.hints_56), // 43
     Entry(63, Sticker::class.java, R.array.hints_63), // 44
-    Entry(47, LinkedPieces::class.java, R.array.hints_47), // 45
+    Entry(51, DrawBar::class.java, R.array.hints_51), // 45
     Entry(30, AirplaneMode::class.java, R.array.hints_30), // 46
     Entry(44, Seesaw::class.java, R.array.hints_44), // 47
     Entry(32, MinuteStrike::class.java, R.array.hints_32), // 48
@@ -86,12 +86,12 @@ private val ENTRIES = listOf(
     Entry(68, BubbleWrap::class.java, R.array.hints_68), // 58
     Entry(38, KnockKnock::class.java, R.array.hints_38), // 59
     Entry(58, WrongClock::class.java, R.array.hints_58), // 60
-    Entry(79, RubberBand::class.java, R.array.hints_79), // 61
+    Entry(31, CopyPaste::class.java, R.array.hints_31), // 61
     Entry(36, Weightless::class.java, R.array.hints_36), // 62
     Entry(40, OtherQueue::class.java, R.array.hints_40), // 63
     Entry(35, SecretSignals::class.java, R.array.hints_35), // 64
     Entry(65, MouseArrow::class.java, R.array.hints_65), // 65
-    Entry(85, TwoZeros::class.java, R.array.hints_85), // 66
+    Entry(85, MissingZero::class.java, R.array.hints_85), // 66
     Entry(92, BehindTheWall::class.java, R.array.hints_92), // 67
     Entry(49, PasswordStrength::class.java, R.array.hints_49), // 68
     Entry(64, VideoBar::class.java, R.array.hints_64), // 69
@@ -104,7 +104,7 @@ private val ENTRIES = listOf(
     Entry(69, Flashlight::class.java, R.array.hints_69), // 76
     Entry(61, PhoneCall::class.java, R.array.hints_61), // 77
     Entry(73, WrongOnPurpose::class.java, R.array.hints_73), // 78
-    Entry(96, PouringGlasses::class.java, R.array.hints_96), // 79
+    Entry(98, StuckButton::class.java, R.array.hints_98), // 79
     Entry(60, ZeroBasket::class.java, R.array.hints_60), // 80
     Entry(72, ShutEye::class.java, R.array.hints_72), // 81
     Entry(88, InfinityEight::class.java, R.array.hints_88), // 82
@@ -113,12 +113,12 @@ private val ENTRIES = listOf(
     Entry(67, Plaster::class.java, R.array.hints_67), // 85
     Entry(84, AskForHelp::class.java, R.array.hints_84), // 86
     Entry(89, SafeCracking::class.java, R.array.hints_89), // 87
-    Entry(51, DrawBar::class.java, R.array.hints_51), // 88
+    Entry(47, LinkedPieces::class.java, R.array.hints_47), // 88
     Entry(94, GlowInTheDark::class.java, R.array.hints_94), // 89
     Entry(77, BlindSearch::class.java, R.array.hints_77), // 90
     Entry(76, UnlockedPadlock::class.java, R.array.hints_76), // 91
     Entry(86, PiggyBank::class.java, R.array.hints_86), // 92
-    Entry(98, StuckButton::class.java, R.array.hints_98), // 93
+    Entry(96, PouringGlasses::class.java, R.array.hints_96), // 93
     Entry(82, FarAwayBar::class.java, R.array.hints_82), // 94
     Entry(71, SwappedDigits::class.java, R.array.hints_71), // 95
     Entry(95, Toothpaste::class.java, R.array.hints_95), // 96
@@ -135,7 +135,7 @@ private val ENTRY_OF: Map<Class<out Level>, Entry> = ENTRIES.associateBy { it.le
 /** What the save and the texts know a level by: not the number the player sees. */
 val Class<out Level>.id: Int get() = ENTRY_OF.getValue(this).id
 
-/** The clues of a level, from the vaguest to the plainest; most of the first levels have only one. */
+/** The clues of a level, two each: where to look, then what to think of. */
 fun Class<out Level>.hints(context: Context): List<String> = context.resources.getStringArray(ENTRY_OF.getValue(this).hints).toList()
 
 /** The sensors a level cannot be played without. */
@@ -143,17 +143,16 @@ private val NEEDED_SENSORS: Map<Class<out Level>, List<Int>> = mapOf(
     InTheDark::class.java to listOf(Sensor.TYPE_LIGHT),
     StandUp::class.java to listOf(Sensor.TYPE_ACCELEROMETER),
     ShakePhone::class.java to listOf(Sensor.TYPE_ACCELEROMETER),
-    WavingHand::class.java to listOf(Sensor.TYPE_PROXIMITY),
     Compass::class.java to listOf(Sensor.TYPE_ACCELEROMETER, Sensor.TYPE_MAGNETIC_FIELD),
     SpinPhone::class.java to listOf(Sensor.TYPE_GYROSCOPE),
-    RubberStamp::class.java to listOf(Sensor.TYPE_ACCELEROMETER),
+    CardGame::class.java to listOf(Sensor.TYPE_ACCELEROMETER),
     SpiritLevel::class.java to listOf(Sensor.TYPE_ACCELEROMETER),
     Weightless::class.java to listOf(Sensor.TYPE_ACCELEROMETER),
     KnockKnock::class.java to listOf(Sensor.TYPE_ACCELEROMETER),
     Lullaby::class.java to listOf(Sensor.TYPE_ACCELEROMETER),
     Hourglass::class.java to listOf(Sensor.TYPE_ACCELEROMETER),
     CameraHole::class.java to listOf(Sensor.TYPE_ACCELEROMETER),
-    PhoneCall::class.java to listOf(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER),
+    PhoneCall::class.java to listOf(Sensor.TYPE_ACCELEROMETER),
     SixFaces::class.java to listOf(Sensor.TYPE_ACCELEROMETER),
     CeilingButton::class.java to listOf(Sensor.TYPE_ACCELEROMETER),
     FloatingPieces::class.java to listOf(Sensor.TYPE_ACCELEROMETER),
@@ -164,10 +163,6 @@ private val NEEDED_SENSORS: Map<Class<out Level>, List<Int>> = mapOf(
 /** Whether this phone has what the level is played with. */
 fun Class<out Level>.isPlayableOn(context: Context): Boolean {
     if ((this == SecretSignals::class.java || this == BlindSearch::class.java) && context.getSystemService<Vibrator>()?.hasVibrator() != true) {
-        return false
-    }
-    // Before Android 11, nothing tells for sure that the player pulled the bars of the system down
-    if (this == HiddenBar::class.java && Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
         return false
     }
     if (this == Flashlight::class.java && !context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH)) {

@@ -8,6 +8,7 @@
     <string name="plus" translatable="false">+</string>
     <string name="once" translatable="false">—</string>
     <string name="twice" translatable="false">— —</string>
+    <string name="thrice" translatable="false">— — —</string>
     <string name="zero" translatable="false">0</string>
     <string name="number58" translatable="false">58</string>
     <string name="number29" translatable="false">29</string>
@@ -18,14 +19,6 @@
     <string name="square3" translatable="false">3</string>
     <string name="square4" translatable="false">4</string>
     <string name="help_sign" translatable="false">\?</string>
-    <string name="sign6" translatable="false">☾</string>
-    <string name="sign16" translatable="false">☀\uFE0E</string>
-    <string name="sign17" translatable="false">♪</string>
-    <string name="sign21" translatable="false">◉</string>
-    <string name="sign22" translatable="false">←    →</string>
-    <string name="sign25" translatable="false">↻</string>
-    <string name="sign29" translatable="false">z z z</string>
-    <string name="sign33" translatable="false">↩\uFE0E</string>
-    <string name="piece" translatable="false">█████</string>
+    <string name="piece" translatable="false">██████████</string>
     <string name="crownicles_site" translatable="false">crownicles.com</string>
 </resources>

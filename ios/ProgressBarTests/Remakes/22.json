@@ -1,0 +1,23 @@
+{
+ "id": 22, "verdict": "close",
+ "lost": "The bar fills by thirds, as the fingers get further apart, instead of following them all along.",
+ "recipe": {"format": 1, "clue": "pull with 2 finger", "colour": 27,
+  "things": [
+   {"id": 1, "kind": "bar", "w": 654, "y": 428},
+   {"id": 2, "kind": "number", "value": 27, "tint": "ink", "y": 216, "w": 160, "h": 100},
+   {"id": 3, "kind": "sign", "words": "arrowshape.right", "x": 455, "y": 714, "w": 50, "h": 50, "isMirrored": true},
+   {"id": 4, "kind": "sign", "words": "arrowshape.right", "x": 545, "y": 714, "w": 50, "h": 50},
+   {"id": 5, "kind": "number", "value": 0, "words": "finger elsewhere", "isHidden": true, "w": 40, "h": 40, "x": 300, "y": 900}
+  ],
+  "rules": [
+   {"when": {"kind": "pinchOut"}, "then": [{"kind": "add", "thing": 5, "amount": 34}]},
+   {"when": {"kind": "pinchIn"}, "then": [{"kind": "take", "thing": 5, "amount": 34}]},
+   {"when": {"kind": "more", "thing": 5, "other": 1}, "goesOn": true, "then": [{"kind": "add", "thing": 1, "amount": 300}]},
+   {"when": {"kind": "more", "thing": 1, "other": 5}, "goesOn": true, "then": [{"kind": "copy", "thing": 1, "other": 5}]},
+   {"when": {"kind": "after", "amount": 0}, "goesOn": true, "ifs": [{"when": {"kind": "finger"}, "isNot": true}], "then": [{"kind": "set", "thing": 5, "amount": 0}, {"kind": "set", "thing": 1, "amount": 0}]},
+   {"when": {"kind": "atMost", "thing": 5, "amount": -1}, "goesOn": true, "then": [{"kind": "set", "thing": 5, "amount": 0}]},
+   {"when": {"kind": "atLeast", "thing": 1, "amount": 100}, "then": [{"kind": "win"}]}
+  ]},
+ "play": [{"hold": 2}, {"times": 3, "then": [{"event": "pinchOut"}, {"wait": 0.1}]}, {"wait": 0.5}],
+ "wrong": [{"times": 4, "then": [{"hold": 2}, {"event": "pinchOut"}, {"event": "pinchOut"}, {"wait": 0.4}, {"release": 2}, {"wait": 0.1}]}]
+}

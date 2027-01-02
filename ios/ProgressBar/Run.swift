@@ -16,6 +16,8 @@ final class Run {
     }
 
     var isUnlocked: Bool { progress.current == nil }
+    /// Whether a run was ever brought to its end, even with fewer levels than there are now.
+    var wasFinished: Bool { store.double(forKey: "run.record") > 0 }
 
     /// The level a run left halfway goes on with, by its id; nil when none is under way.
     var next: Int? {
@@ -41,6 +43,8 @@ final class Run {
         store.set(progress.possible.first ?? 0, forKey: "run.next")
         elapsed = 0
         passed = 0
+        // All is as new: nobody is still hiding on the bar of the first level
+        progress.lostPercent = .home
         save()
         return goOn()
     }
@@ -85,6 +89,21 @@ final class Run {
 
     /// The record as others see it: the levels this device cannot play count as passed over, for all to run as far.
     var rankedTime: TimeInterval? { record.map { $0 + Double(Levels.order.count - progress.possible.count) * Run.penalty } }
+
+    /// As 1 h 4 min 5 s, in the language of the game: nobody takes minutes for seconds.
+    static func words(_ time: TimeInterval, _ units: NSCalendar.Unit = [.hour, .minute, .second]) -> String {
+        let writer = DateComponentsFormatter()
+        var calendar = Calendar.current
+        calendar.locale = Locale(identifier: Bundle.main.preferredLocalizations.first ?? "en")
+        writer.calendar = calendar
+        writer.unitsStyle = .short
+        // One by one: together they would be joined as in a sentence
+        let whole = Int(time), parts = [(NSCalendar.Unit.hour, 3600, whole / 3600), (.minute, 60, whole / 60 % 60), (.second, 1, whole % 60)]
+        return parts.filter { units.contains($0.0) && $0.2 > 0 }.compactMap { unit, lasts, count in
+            writer.allowedUnits = unit
+            return writer.string(from: Double(count * lasts))?.replacingOccurrences(of: "\u{a0}", with: " ").replacingOccurrences(of: "\u{202f}", with: " ")
+        }.joined(separator: " ")
+    }
 
     /// As 4:05.3, or 1:04:05.3.
     static func write(_ time: TimeInterval) -> String {

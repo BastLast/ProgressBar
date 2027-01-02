@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share">Bagikan</string>
+    <string name="share_levels">Ke-%1$d level</string>
+    <string name="share_in">%1$d level dalam %2$s</string>
+    <string name="share_on">Dimainkan di %1$s</string>
+    <string name="share_run">Aku menamatkan %1$d level Progressbar dalam %2$s. Bisa lebih baik?</string>
+    <string name="share_hard">Aku menamatkan %1$d level Progressbar dalam mode HARDCORE, dalam %2$s. Bar patah: %3$d. Bisa lebih baik?</string>
+    <string name="share_end">Aku menamatkan %1$d level Progressbar. Giliranmu!</string>
+</resources>

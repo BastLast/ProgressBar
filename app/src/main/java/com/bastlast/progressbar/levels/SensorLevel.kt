@@ -4,6 +4,8 @@ import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
+import android.os.Bundle
+import android.view.WindowManager
 import androidx.annotation.LayoutRes
 import androidx.annotation.StringRes
 import androidx.core.content.getSystemService
@@ -15,6 +17,12 @@ abstract class SensorLevel(
     @StringRes sign: Int = 0
 ) : Level(controls, sign), SensorEventListener {
     private val sensors by lazy { getSystemService<SensorManager>() }
+
+    /** Nobody touches the screen: it must not go out. */
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+    }
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
 

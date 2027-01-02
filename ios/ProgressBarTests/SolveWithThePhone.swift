@@ -60,14 +60,21 @@ extension SolveTests {
         case 18: wait(4) { t in Motion(up: [0, 0.5, 0.87], force: SIMD3(0, 0.5, 0.87) * (Int(t * 6) % 2 == 0 ? 2.4 : 0.8)) }
         case 21:
             sensors.near = true; wait(0.4); XCTAssertEqual(l.filled, 20); sensors.near = false; wait(0.4)
-            for _ in 0..<4 { swipe(400); wait(0.3) }
+            let train = l as! WavingHand
+            for window in 1..<5 {
+                wait(1.6)
+                let pane = train.pane(window)
+                // A tap is no goodbye
+                tap(pane); wait(0.3); XCTAssertEqual(l.filled, Double(window) * 20)
+                l.down(pane); wait(0.9); l.up(pane)
+            }
         case 23: wait(4) { t in Motion(heading: max(0, 150 - t * 80)) }
         case 25: hold.spin = -3; wait(3)
         case 27: hold = held(0, 0, -1); wait(2.5)
         case 28: hold = held(0.01, 0.02, 1); wait(3.5)
         case 29: wait(1); l.slept(); l.woke(after: 6)
         case 31: let field = find("frame") as! UITextField; field.text = String(repeating: "█", count: 20); field.sendActions(for: .editingChanged)
-        case 33: for _ in 0..<5 { drag([at(l.whole.minX + 6, H / 2), at(l.whole.minX + 190, H / 2)]) }
+        case 33: for _ in 0..<3 { drag([at(l.whole.minX + 6, H / 2), at(l.whole.minX + 190, H / 2)]) }
         case 35:
             let level = l as! SecretSignals, key = find("key") as! Key
             for _ in 0..<3 where !isWon {
@@ -132,12 +139,8 @@ extension SolveTests {
             }
         case 89: crack(isFlat: W > 800, at: 20)
         case 99:
-            wait(6)
-            XCTAssertEqual(Int(l.filled), 99)
-            game.menu()
-            game.play(99)
-            sensors.stopMotion()
-            wait(2)
+            letItFlee()
+            fetchItInLevelOne()
         default: return false
         }
         return true
@@ -145,6 +148,7 @@ extension SolveTests {
 
     var phoneMistakes: [Int: () -> Void] {
         [
+            21: { self.wait(2); for turn in 0..<9 { self.swipe(turn % 2 == 0 ? 400 : -400); self.tap(self.at(self.level.W / 2 - 100 + CGFloat(turn) * 20, 250)); self.wait(0.3) } },
             38: { for _ in 0..<4 { self.wait(2) { _ in Motion() }; for _ in 0..<3 { self.tap(self.at(200, 300)) } } },
             46: { self.wait(12) { t in self.held(sin(t * 20) * 0.5, 0.5, 0.7) } },
             49: { self.write("123456"); self.wait(1); self.write("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"); self.wait(1) },
@@ -162,6 +166,10 @@ extension SolveTests {
             },
             83: { self.drag([self.middle("icon"), self.middle("icon")], in: 1); self.wait(3) },
             86: {
+                // Not broken yet, and beside it is not on it
+                let pig = self.at(self.level.W / 2, self.level.H - 90)
+                for _ in 0..<27 { self.tap(pig); self.wait(0.12) }
+                for _ in 0..<12 { self.tap(self.at(60, self.level.H - 60)); self.wait(0.1) }
                 self.wait(5) { t in Motion(up: [0, 0.5, 0.87], force: SIMD3(0, 0.5, 0.87) * (Int(t * 8) % 2 == 0 ? 2.4 : 0.8)) }
                 self.hold = self.held(0, -0.95, 0.2)
                 self.wait(6)
@@ -176,7 +184,12 @@ extension SolveTests {
                 let y = self.level.barY + 126
                 for _ in 0..<4 { self.drag([self.at(self.level.W / 2, y - 60), self.at(self.level.W / 2 + 60, y), self.at(self.level.W / 2, y + 60), self.at(self.level.W / 2 - 60, y)], in: 0.5) }
             },
-            99: { for _ in 0..<20 { self.tap(self.at(300, 300)); self.wait(0.7) } }
+            99: {
+                self.letItFlee()
+                let level = self.level as! NinetyNine
+                for _ in 0..<12 { self.tap(level.doorAt); self.wait(0.4); self.tap(level.holeAt); self.wait(0.4); self.tap(level.lostAt); self.wait(0.3) }
+                XCTAssertEqual(level.phase, .gone, "the door is locked")
+            }
         ]
     }
 
@@ -218,17 +231,60 @@ extension SolveTests {
         XCTAssertTrue(isWon)
     }
 
-    /// Leaving the whole game counts as well, a mere pause does not.
-    func testTheJammedBarAndThePhone() {
-        open(99)
+    /// Brought back by the system for a field that is no longer there, a keyboard would cover the keys for good.
+    func testAKeyboardThatBelongsToNothingGoes() {
+        open(1)
+        let stray = UITextField()
+        window.addSubview(stray)
+        XCTAssertTrue(stray.becomeFirstResponder())
+        NotificationCenter.default.post(name: UIResponder.keyboardDidShowNotification, object: nil)
+        XCTAssertFalse(stray.isFirstResponder)
+        // That of a field on the screen stays
+        level.addSubview(stray)
+        XCTAssertTrue(stray.becomeFirstResponder())
+        NotificationCenter.default.post(name: UIResponder.keyboardDidShowNotification, object: nil)
+        XCTAssertTrue(stray.isFirstResponder)
+    }
+
+    /// In a speedrun, turning it over at once must win over breaking it, even with ten blows a second.
+    func testBreakingThePiggyBankIsSlower() {
+        func seconds(_ first: () -> Void) -> Double {
+            open(86)
+            wait(0.5)
+            let start = level.time
+            first()
+            hold = held(0, -0.95, 0.2)
+            while !isWon && level.time - start < 20 {
+                wait(0.05) { _ in
+                    var now = self.hold
+                    if self.level.time.truncatingRemainder(dividingBy: 0.25) < 0.03 { now.force += [0, 0.1, 0.4]; now.up.y = 0.1 }
+                    return now
+                }
+            }
+            return level.time - start
+        }
+        let shaken = seconds {}
+        let broken = seconds {
+            let pig = at(level.W / 2, level.H - 90)
+            for _ in 0..<80 where (level as! PiggyBank).loose.isEmpty { tap(pig); wait(0.05) }
+        }
+        XCTAssertLessThan(shaken, 20)
+        XCTAssertGreaterThan(broken, shaken + 0.7)
+    }
+
+    /// Who would rather break the piggy bank may.
+    func testThePiggyBankBreaks() {
+        open(86)
+        wait(0.5)
+        let pig = at(level.W / 2, level.H - 90)
+        for _ in 0..<28 { tap(pig); wait(0.12) }
         wait(6)
-        NotificationCenter.default.post(name: UIApplication.didBecomeActiveNotification, object: nil)
-        wait(3)
+        XCTAssertEqual(level.filled, 0, "the coins lie on the floor")
+        for index in 0..<2 { drag([middle("coin\(index)"), at(level.W / 2, level.barY)], in: 0.4); wait(0.3) }
+        XCTAssertEqual(level.filled, 0, "no finger takes them")
         XCTAssertFalse(isWon)
-        level.slept()
-        level.woke(after: 1)
-        wait(2)
+        hold = held(0, -0.95, 0.2)
+        wait(2.5)
         XCTAssertTrue(isWon)
-        XCTAssertFalse(game.progress.isJammed)
     }
 }

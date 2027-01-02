@@ -2,24 +2,20 @@
 <resources>
     <string name="play">Spielen</string>
     <string name="levels">Level</string>
-    <string name="explain">Info</string>
     <string name="settings">Optionen</string>
     <string name="back">Zurück</string>
     <string name="help">Ein Tipp</string>
     <string name="skip">Level überspringen ›</string>
     <string name="play_again">Level wiederholen</string>
-    <string name="look">Stil</string>
     <string name="look_colour">Eine Farbe pro Level</string>
     <string name="look_mono">Schwarz-weiß</string>
     <string name="look_full">Volle Farbe</string>
     <string name="sound">Ton</string>
     <string name="slider">Ein Schieberegler</string>
     <string name="plug">Ein Netzstecker</string>
-    <string name="swipe">Eine Kugel in ihrer Bahn</string>
     <string name="frame">Ein Rahmen zum Füllen</string>
     <string name="same_author">Vom selben Entwickler</string>
     <string name="crownicles">Crownicles, ein mittelalterliches Abenteuerspiel</string>
     <string name="the_end">Bravo, alle Balken sind voll!\nDanke fürs Spielen. Weitere Level folgen.</string>
-    <string name="rules">Fülle den Balken, um ins nächste Level zu kommen. Er füllt sich jedes Mal anders: Finde heraus wie, mit den Fingern oder mit dem Handy.\n\nHängst du fest? Irgendwann erscheint ein „?“.</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 </resources>

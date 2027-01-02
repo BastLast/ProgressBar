@@ -15,13 +15,28 @@ YELLOW, CORAL, BLUE, GREEN, VIOLET, ORANGE, PINK = '#FFD23F', '#FF6B5E', '#4CC9F
 INK = '#0B0B0C'
 
 # icon, steps (0: all at once), hidden, points
-ACHIEVEMENTS = [
+GAME = [
     ('first-drop', 0, False, 5), ('a-handful', 5, False, 5), ('on-the-rise', 10, False, 10), ('a-little-nudge', 0, False, 5),
     ('change-of-outfit', 3, False, 10), ('a-quarter-full', 25, False, 25), ('half-full', 50, False, 50), ('full-to-the-brim', 0, False, 150),
     ('no-safety-net', 0, False, 25), ('high-wire', 0, False, 60), ('against-the-clock', 0, False, 30), ('stubborn', 0, False, 30),
     ('rematch', 0, False, 25), ('practice-makes-perfect', 100, False, 20), ('just-for-fun', 10, False, 15),
     ('cool-head', 0, True, 15), ('steady-hand', 0, True, 20), ('purr', 0, True, 10), ('in-good-company', 0, True, 10),
 ]
+# Those of the workshop, whose texts are in atelier/
+WORKSHOP = [
+    ('home-made', 0, False, 10), ('not-a-bar-in-sight', 0, False, 20),
+    ('chain-reaction', 0, False, 25), ('your-turn', 0, False, 15),
+    ('you-have-mail', 0, False, 10),
+]
+# Those of the HARDCORE mode, whose texts are in hardcore/
+HARDCORE = [
+    ('ouch', 0, False, 5), ('unbreakable', 0, False, 80),
+    ('not-a-scratch', 0, False, 25), ('tenth-round', 0, False, 15), ('masterstroke', 0, False, 50),
+]
+# In the order of both games: the secret ones of the game itself come last
+SECRETS = 4
+def ordered(game, workshop, hardcore): return game[:-SECRETS] + workshop + hardcore + game[-SECRETS:]
+ACHIEVEMENTS = ordered(GAME, WORKSHOP, HARDCORE)
 
 # The drawings, on a square of 512 whose corners Android hides under a circle
 LINE = f'fill="none" stroke="{INK}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"'
@@ -49,21 +64,34 @@ DRAWINGS = {
     'steady-hand': (GREEN, f'<rect x="86" y="222" width="206" height="68" rx="34" fill="{INK}"/><rect x="250" y="222" width="42" height="68" fill="{INK}"/><path d="M340 254h92" stroke="{INK}" stroke-width="68" opacity=".25" transform="rotate(18 340 254)"/><path d="M316 116V396" {LINE} stroke-dasharray="34 40"/>'),
     'purr': (CORAL, f'<path d="M136 340C122 270 122 180 140 126c4-12 16-12 24-4l52 48q40-8 80 0l52-48c8-8 20-8 24 4 18 54 18 144 4 214-14 62-226 62-240 0Z" fill="{INK}"/><path d="M178 266q22 24 44 0M290 266q22 24 44 0" fill="none" stroke="{CORAL}" stroke-width="14" stroke-linecap="round"/><path d="M242 306h28l-14 16z" fill="{CORAL}"/><path d="M228 338q16 14 28-6 12 20 28 6" fill="none" stroke="{CORAL}" stroke-width="10" stroke-linecap="round"/>'),
     'in-good-company': (VIOLET, f'<path d="M124 350V178l72 62 60-104 60 104 72-62V350Z" fill="{INK}" stroke="{INK}" stroke-width="22" stroke-linejoin="round"/><path d="M130 402H382" {LINE}/>'),
+    'home-made': (GREEN, f'<path d="M112 262L256 132l144 130" {LINE}/><path d="M152 240V384H360V240" {LINE}/>' + bar(.6, 318, 190, 132, 40)),
+    'not-a-bar-in-sight': (VIOLET, f'<rect x="86" y="224" width="340" height="64" rx="32" {LINE} stroke-dasharray="4 40"/><path d="M220 168a36 36 0 1 1 54 32c-14 8-18 14-18 24" {LINE} transform="translate(0 -36)"/><path d="M190 364q66 40 132 0" {LINE}/>'),
+    'chain-reaction': (ORANGE, ''.join(f'<rect x="{x}" y="206" width="136" height="100" rx="50" {LINE}/>' for x in (82, 188, 294))),
+    'your-turn': (PINK, f'<path d="M256 312V120M186 184l70-68 70 68" {LINE}/><path d="M150 262H126V396H386V262H362" {LINE}/>'),
+    'you-have-mail': (BLUE, f'<rect x="100" y="156" width="312" height="208" rx="24" {LINE}/><path d="M108 174L256 284 404 174" {LINE}/>'),
+    'ouch': (CORAL, f'<path d="M86 288a32 32 0 0 1 32-32H232l-26 32 22 32H118a32 32 0 0 1-32-32Z" fill="{INK}" transform="rotate(10 160 288)"/><path d="M426 288a32 32 0 0 0-32-32H284l-24 32 20 32H394a32 32 0 0 0 32-32Z" fill="{INK}" transform="rotate(-10 350 288)"/><path d="M256 206V120M194 216l-44-60M318 216l44-60" {LINE}/>'),
+    'unbreakable': (YELLOW, f'<path d="M84 388L226 176l60 86 34-44L428 388Z" fill="{INK}" stroke="{INK}" stroke-width="22" stroke-linejoin="round"/><path d="M226 176V92" {LINE}/><path d="M226 92l76 26-76 26Z" fill="{INK}"/>'),
+    'not-a-scratch': (GREEN, f'<path d="M256 104l126 42v98c0 82-54 132-126 166-72-34-126-84-126-166v-98Z" {LINE}/><path d="M198 250l42 42 76-82" {LINE}/>'),
+    'tenth-round': (PINK, f'<path d="M132 330c0-130 40-196 124-196s124 66 124 196Z" fill="{INK}"/><path d="M104 340H408M256 134v-34" {LINE}/><circle cx="256" cy="386" r="28" fill="{INK}"/><path d="M86 214q-22 34-20 74M426 214q22 34 20 74" {LINE}/>'),
+    'masterstroke': (VIOLET, f'<path d="M196 90l60 104 60-104" {LINE}/><circle cx="256" cy="300" r="104" {LINE}/><path d="M256 240l18 38 42 5-31 29 8 42-37-21-37 21 8-42-31-29 42-5Z" fill="{INK}"/>'),
 }
+
+def read(file, achievements):
+    with open(file, encoding='utf8') as lines:
+        rows = [line.rstrip('\n').split(' | ') for line in lines if line.strip()]
+    assert len(rows) == len(achievements) and all(len(row) == 2 for row in rows), file
+    assert len({name for name, _ in rows}) == len(rows), f'{file}: a name is there twice'
+    for name, description in rows:
+        assert ',' not in name + description and '"' not in name + description, (file, name)
+        assert 0 < len(name) <= 100 and 0 < len(description) <= 500, (file, name)
+    return rows
 
 def texts():
     """Name and description of each achievement, in each language: one file per language, one line per achievement."""
     found = {}
     for file in sorted(os.listdir(f'{HERE}/textes')):
-        with open(f'{HERE}/textes/{file}', encoding='utf8') as lines:
-            rows = [line.rstrip('\n').split(' | ') for line in lines if line.strip()]
         locale = file.removesuffix('.txt')
-        assert len(rows) == len(ACHIEVEMENTS) and all(len(row) == 2 for row in rows), locale
-        assert len({name for name, _ in rows}) == len(rows), f'{locale}: a name is there twice'
-        for name, description in rows:
-            assert ',' not in name + description and '"' not in name + description, (locale, name)
-            assert 0 < len(name) <= 100 and 0 < len(description) <= 500, (locale, name)
-        found[locale] = rows
+        found[locale] = ordered(read(f'{HERE}/textes/{file}', GAME), read(f'{HERE}/atelier/{file}', WORKSHOP), read(f'{HERE}/hardcore/{file}', HARDCORE))
     assert set(found) == {folder for folder in os.listdir(f'{HERE}/..') if os.path.exists(f'{HERE}/../{folder}/fiche.txt')}, 'the languages of the store'
     return found
 
@@ -83,6 +111,7 @@ if __name__ == '__main__':
     languages = texts()
     english = languages[DEFAULT]
     assert all(points % 5 == 0 and 5 <= points <= 200 for *_, points in ACHIEVEMENTS)
+    assert sum(points for *_, points in ACHIEVEMENTS) <= 1000, 'neither store takes more'
     if '--csv' not in sys.argv:
         os.makedirs(f'{HERE}/icones', exist_ok=True)
         with ThreadPoolExecutor(4) as pool:

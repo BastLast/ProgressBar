@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What who cannot drag does to a thing of the workshop -->
+    <item name="move_left" type="id" />
+    <item name="move_right" type="id" />
+    <item name="move_up" type="id" />
+    <item name="move_down" type="id" />
+    <item name="make_wider" type="id" />
+    <item name="make_narrower" type="id" />
+    <!-- The menu a key opens -->
+    <item name="choices" type="id" />
+    <!-- The fuse and the falls of the HARDCORE mode, over the top of a level -->
+    <item name="hard_signs" type="id" />
+</resources>

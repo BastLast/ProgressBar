@@ -1,0 +1,5 @@
+Ai | Quebre sua primeira barra em uma partida HARDCORE.
+Inquebrável | Chegue ao fim de uma partida HARDCORE.
+Sem um arranhão | Vença dez níveis seguidos sem quebrar uma barra em uma partida HARDCORE.
+Décimo assalto | Em uma partida HARDCORE vença um nível que quebrou nove barras ou mais.
+Mão de mestre | Termine uma partida HARDCORE com menos de 50 barras quebradas.

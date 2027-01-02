@@ -2,7 +2,9 @@ import UIKit
 
 /// A bar of 5 that holds 3, an empty glass of 5 and a full glass of 3. The bar is poured as the glasses are: into the
 /// big one, topped up with the small one, then back. The small one into the bar is one part too many: it overflows, and
-/// all is as it was. Drag what is to be poured, or touch it, then what it goes into.
+/// all is as it was. Drag what is to be poured, or touch it, then what it goes into. The barman hates to spill.
+///
+/// HARDCORE: glasses of 4 and 3, which hold 1 and 3: two more pours. Overflowing is a fall.
 final class PouringGlasses: Level {
     /// A part of water, as wide and as high in the glasses as in the bar.
     private static let wide: CGFloat = 96, part: CGFloat = 30
@@ -60,9 +62,13 @@ final class PouringGlasses: Level {
 
     private struct Drop { var place: CGPoint, speed: CGPoint, size: CGFloat, floor: CGFloat }
 
-    private let vessels = [
+    override var fuse: Double { 90 }
+    /// What the barman feels: how worried he is, then how glad; the middle of his head, over the number.
+    private var worry: CGFloat = 0, glad: CGFloat = 0, look = CGPoint(x: 0, y: 0.2), man: Picture!
+    private static let head: CGFloat = 62
+    private lazy var vessels = [
         Vessel(5, 3, wide: 5 * PouringGlasses.wide, high: PouringGlasses.part, home: .zero),
-        PouringGlasses.glass(5, 0, x: -PouringGlasses.apart),
+        PouringGlasses.glass(hard(5, 4), hard(0, 1), x: -PouringGlasses.apart),
         PouringGlasses.glass(3, 3, x: PouringGlasses.apart)
     ]
     private static func glass(_ size: Int, _ start: Int, x: CGFloat) -> Vessel {
@@ -90,6 +96,11 @@ final class PouringGlasses: Level {
         bar.isHidden = true
         // The number stands between the glasses, and leaves room above the bar to pour into it
         number.center.y = barY + floor + edge - number.font.ascender + number.bounds.height / 2
+        let reach = barWidth / 2
+        _ = Picture(self, CGRect(x: -reach, y: -150, width: barWidth, height: 92), behind: true) { Crayon(on: $0, time: 0).cups(-reach + 6, reach - 6, -64) }
+        man = Picture(self, CGRect(x: -74, y: 10, width: 148, height: 120)) { [unowned self] in
+            Crayon(on: $0, time: CGFloat(self.time + self.cheered)).barman(0, PouringGlasses.head, self.look.x, self.look.y, self.worry * (1 - self.glad), self.glad)
+        }
         stage.isUserInteractionEnabled = false
         add(stage, W / 2, barY)
         let shelf = Shape(stroke: paint.ink.over(paint.ground, 0.6), width: 4)
@@ -240,6 +251,7 @@ final class PouringGlasses: Level {
     override func tick(_ dt: Double) {
         let seconds = CGFloat(dt)
         if pour != nil { flow(seconds) }
+        feel(seconds)
         for (index, vessel) in vessels.enumerated() {
             if pour?.from != index { rest(index, vessel, seconds) }
             stir(index, vessel, seconds)
@@ -264,6 +276,25 @@ final class PouringGlasses: Level {
         lay()
         // Once the last drop is seen in the bar
         if pour == nil && spilling == 0 && tube.held == tube.size { tell() }
+    }
+
+    /// Seconds since it was won, when the time of the level stands still.
+    private var cheered = 0.0
+
+    override func advance(_ dt: Double) {
+        super.advance(dt)
+        if isWon { cheered += dt; feel(CGFloat(dt)) }
+    }
+
+    /// His eyes go with what is carried, and he already fears for it.
+    private func feel(_ seconds: CGFloat) {
+        let eyed = (pour?.from ?? dragged ?? chosen).map { vessels[$0] }
+        look.x = near(look.x, ((eyed?.place.x ?? 0) / 120).clamped(-1, 1), 9, seconds)
+        look.y = near(look.y, eyed.map { (($0.place.y - PouringGlasses.head) / 90).clamped(-1, 1) } ?? 0.2, 9, seconds)
+        let isNear = pour?.to == PouringGlasses.tube && tube.shown > 4.2
+        worry = near(worry, spilling > 0 ? 1 : isNear && !isWon ? 0.5 : 0, 10, seconds)
+        glad = near(glad, tube.held == tube.size ? 1 : 0, 12, seconds)
+        man.redraw()
     }
 
     /// Goes towards a goal, faster when it is far.
@@ -336,7 +367,7 @@ final class PouringGlasses: Level {
         if pour.arrived > 0 && pour.arrived < CGFloat(pour.amount) { splash(pour, seconds) }
         if target === tube && spilling == 0 && target.shown > CGFloat(target.size) + 0.02 {
             spilling = 0.001
-            shake()
+            if isHard { fall() } else { shake() }
         }
         if pour.isOver {
             source.held -= pour.amount

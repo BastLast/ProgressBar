@@ -1,0 +1,5 @@
+Ev yapımı | Bir bölüm yap ve kazan.
+Çubuk nerede? | Hiç çubuğu olmayan bir bölüm yap ve kazan.
+Zincirleme reaksiyon | En az üç bölümlük bir zinciri bitir.
+Sıra sende | Bir bölüm ya da zincir paylaş.
+Mektubun var | Kod sayesinde bir bölüm ya da zincir al.

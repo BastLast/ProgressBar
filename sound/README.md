@@ -1,9 +1,9 @@
 # Les sons
 
-Fabriqués par `make.py`, à partir de sinusoïdes et de bruit, sauf le ronron, qui est celui d'un vrai chat (voir [plus bas](#le-ronron)). WAV mono, 16 bits, 44,1 kHz (22,05 pour le ronron), moins de 950 Ko en tout.
+Fabriqués par `make.py`, à partir de sinusoïdes et de bruit, sauf le ronron, qui est celui d'un vrai chat (voir [plus bas](#le-ronron)). WAV mono, 16 bits, 44,1 kHz (22,05 pour le ronron), moins de 1,6 Mo en tout.
 
 ```bash
-python3 sound/make.py          # refait les sons, ce tableau et la copie d'Android (res/raw)
+python3 sound/make.py          # refait les sons, ce tableau et les copies d'Android et de l'iPhone
 python3 sound/make.py --check  # mesure seulement les fichiers présents
 ```
 
@@ -28,6 +28,19 @@ Il faut `numpy`. Le script refuse un son trop fort, trop faible, décalé ou qui
 | `level_61_ring` | 61 : le téléphone sonne ; coupé dès que le capteur est couvert | 0.45 | 280 ms | -11.5 dB |
 | `level_63_peel` | 63 : l'autocollant se décolle | 0.45 | 170 ms | -7.3 dB |
 | `level_65_click` | 65 : la souris clique | 0.5 | 45 ms | -6.5 dB |
+| `level_12_pop` | 12 : le bouchon saute | 0.6 | 240 ms | -6.2 dB |
+| `level_13_whistle` | 13 : la bouilloire siffle | 0.4 | 850 ms | -16.1 dB |
+| `level_15_drum` | 15 : le tambour ; 17 : les haut-parleurs de la radio | 0.6 | 200 ms | -3.3 dB |
+| `level_15_cymbal` | 15 : la cymbale | 0.4 | 400 ms | -8.1 dB |
+| `level_22_accordion` | 22 : l'accordéon, une note à chaque fois qu'il en sort une | 0.35 | 340 ms | -11.6 dB |
+| `level_32_bell` | 32 : la cloche, quand on la frappe | 0.7 | 1300 ms | -8.5 dB |
+| `level_37_horn` | 37 : la camionnette klaxonne | 0.4 | 420 ms | -8.8 dB |
+| `level_52_parrot` | 52 : le perroquet dit le nombre | 0.45 | 600 ms | -9.2 dB |
+| `level_58_cuckoo` | 58 : le coucou chante la bonne heure | 0.55 | 560 ms | -16.3 dB |
+| `level_66_spark` | 66 : l'enseigne grésille | 0.3 | 150 ms | -4.2 dB |
+| `level_78_bray` | 78 : la mule brait, quand on la touche ou qu'elle recule | 0.4 | 250 ms | -7.3 dB |
+| `level_84_tune` | 84 : le naufragé sifflote | 0.3 | 420 ms | -17.5 dB |
+| `level_8_trombone` | 8 : le trombone, tant qu'on tient sa coulisse ; plus elle est longue, plus il est grave, en boucle | 0.4 | 517 ms | -9.8 dB |
 | `level_97_purr_sleepy` | 97 : le chat endormi ronronne sous la caresse, en boucle | 1 | 5654 ms | -2.5 dB |
 | `level_97_purr_active` | 97 : il ronronne de plus belle avant de rouler sur le dos, en boucle | 0.7 | 8313 ms | -2.1 dB |
 <!-- /table -->
@@ -46,6 +59,7 @@ Il faut `numpy`. Le script refuse un son trop fort, trop faible, décalé ou qui
 - Ne coupe ni ne baisse jamais la musique du joueur.
 - Rien quand le jeu n'est plus à l'écran.
 - Aucun niveau n'a besoin du son.
+- Un objet qu'on voit faire du bruit s'entend, au moment où on le voit.
 
 ## Les niveaux à part
 

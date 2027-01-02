@@ -20,17 +20,23 @@ extension SolveTests {
         case 4: for _ in 0..<5 { swipe(200); wait(0.4) }
         case 8:
             let thumb = middle("thumb")
-            drag([thumb, at(thumb.x + 320 * 0.8, thumb.y)])
+            drag([thumb, at(thumb.x + SliderStop.travel * 0.62, thumb.y)])
         case 10: for turn in 0..<6 { swipe(turn % 2 == 0 ? 200 : -200); wait(0.2) }
         case 22: l.filled = 100 // Two fingers: played by the interface tests
-        case 34: drag([at(l.barLeft + l.barWidth, l.barY), at(l.barLeft, l.barY)], in: 0.5)
-        case 43: let x = l.barLeft + l.barWidth * 0.63; drag([at(x, l.barY - 60), at(x, l.barY + 60)]); wait(1.2)
+        case 34: drag([at(l.barLeft + l.barWidth, l.barY), at(l.barLeft, l.barY)], in: 0.5); wait(0.7)
+        case 43: let x = l.barLeft + l.barWidth * (l.isHard ? 0.63 : (l as! SliceBar).content + 0.02); drag([at(x, l.barY - 60), at(x, l.barY + 60)]); wait(1.2)
         case 45: wait(1); drag([middle("note0"), middle("note6")], in: 0.4); wait(0.1)
         case 48: scratch(stride(from: l.barY - 30, to: 24, by: -26)); wait(3)
-        case 51: drag([middle("dot0"), middle("dot1")], in: 0.6); wait(0.6)
+        case 51:
+            let a = middle("dot0"), b = middle("dot1")
+            // The pen is dry long before the other end, and there is as much ink there
+            drag([a, b], in: 0.6); wait(0.6)
+            XCTAssertFalse(isWon)
+            XCTAssertEqual(l.filled, 60, accuracy: 3)
+            drag([b, at((a.x + b.x) / 2, a.y + 20)], in: 0.5); wait(0.6)
         case 55:
             wait(1.6)
-            for _ in 0..<3 { let p = at(W / 2, H / 2); tap(p); wait(0.1); tap(p); wait(0.7) }
+            for _ in 0..<5 where !isWon { let p = at(W / 2, H / 2); tap(p); wait(0.1); tap(p); wait(0.7) }
             wait(0.5)
         case 57:
             // Slowly, in small steps, with a rest halfway
@@ -39,9 +45,10 @@ extension SolveTests {
                 drag((0...30).map { at(from.x + l.barWidth * share * CGFloat($0) / 30, from.y) }, in: 6)
                 wait(0.5)
             }
-        case 60: for _ in 0..<3 {
-            let ball = middle("ball"), hoop = at(l.number.frame.maxX - 34, l.number.center.y)
-            drag([ball, at(ball.x + (hoop.x - ball.x) * 0.3, ball.y + (hoop.y - ball.y) * 0.3)], in: 0.09); wait(2.5)
+        // Straight, in a lob and too flat: no hand aims better than that
+        case 60: for askew in [0, 0.55, 1.5] as [CGFloat] {
+            let ball = middle("ball"), hoop = at(l.number.frame.maxX - 34, l.number.center.y), wide = askew == 0 ? 1 : askew
+            drag([ball, at(ball.x + (hoop.x - ball.x) * 0.3 * wide, ball.y + (hoop.y - ball.y) * 0.3)], in: 0.09); wait(2.5)
         }
         case 79: wait(0.5); drag([at(W / 2, l.barY), at(W / 2 + 20, l.barY + 140)]); wait(1)
         case 82:
@@ -55,7 +62,7 @@ extension SolveTests {
         case 87:
             let y = W > 800 ? l.whole.maxY - 30 : l.whole.minY + 30
             drag([at(W / 2, l.barY), at(W / 2 + 10, y)], in: 0.5)
-        case 90: swipe(-200); wait(4)
+        case 90: for way in [-200, 200, -200, 200] as [CGFloat] { swipe(way); wait(2) }; wait(1)
         case 93:
             let level = l as! GreasyPattern
             // Either way round
@@ -72,11 +79,26 @@ extension SolveTests {
             48: { self.scratch(stride(from: self.level.barY, to: self.level.H - 15, by: 26)); self.wait(3); XCTAssertLessThan(self.level.filled, 3) },
             51: {
                 let a = self.middle("dot0"), b = self.middle("dot1")
+                let middle = self.at((a.x + b.x) / 2, a.y)
                 self.tap(a); self.wait(0.5); self.tap(b); self.wait(0.5)
-                self.drag([a, self.at((a.x + b.x) / 2, a.y)]); self.wait(1)
-                self.drag([self.at((a.x + b.x) / 2, a.y), b]); self.wait(1)
+                // The same half again and again, then from where it stopped
+                for _ in 0..<3 { self.drag([a, b]); self.wait(0.5) }
+                self.drag([self.at(a.x + (b.x - a.x) * 0.58, a.y), b]); self.wait(1)
+                self.drag([middle, b]); self.drag([middle, a]); self.wait(1)
+                // A doodle drinks the ink up: from both ends, the halves are far from each other
+                for (dot, way) in [(a, 1.0), (b, -1.0)] { self.drag((0..<16).map { self.at(dot.x + CGFloat($0) * way * 12, a.y + ($0 % 2 == 0 ? 0 : 60)) }); self.wait(0.5) }
+                XCTAssertLessThan(self.level.filled, 75)
+                // The eraser wipes both, and scribbling draws nothing
+                self.tap(self.at(self.level.W / 2 + Board.eraser, self.level.barY + Board.tray - 15)); self.wait(0.6)
+                XCTAssertEqual(self.level.filled, 0)
+                var dice = Dice(51)
+                for _ in 0..<40 {
+                    let points = (0..<5).map { _ in self.at(.random(in: a.x + 60...b.x - 60, using: &dice), .random(in: 60...self.level.barY + 130, using: &dice)) }
+                    self.drag(points); self.wait(0.1)
+                }
+                XCTAssertEqual(self.level.filled, 0)
             },
-            55: { self.wait(2); for _ in 0..<6 { self.tap(self.at(300, 200)); self.wait(0.6) }; self.drag([self.at(300, 100), self.at(300, 300)]); self.wait(1) },
+            55: { self.wait(2); for _ in 0..<12 { self.tap(self.at(300, 200)); self.wait(0.12) }; self.wait(1); for _ in 0..<6 { self.tap(self.at(300, 200)); self.wait(0.6) }; self.drag([self.at(300, 100), self.at(300, 300)]); self.wait(1) },
             57: { for _ in 0..<4 { let p = self.middle("snail"); self.drag([p, self.at(p.x + self.level.barWidth, p.y)], in: 0.5); self.wait(1) } },
             60: { let ball = self.middle("ball"); for _ in 0..<2 { self.drag([ball, self.at(ball.x - 40, ball.y - 70)], in: 0.09); self.wait(3) } },
             79: { for _ in 0..<6 { self.drag([self.at(300, self.level.barY), self.at(300, self.level.barY + 70)]); self.wait(0.2) }; self.wait(2) },
@@ -95,7 +117,16 @@ extension SolveTests {
                 let l = self.level
                 for _ in 0..<5 { self.drag([self.at(l.barLeft + l.barWidth, l.barY), self.at(l.barLeft, l.barY)], in: 0.4); self.tap(self.at(l.W / 2, l.barY)); self.wait(0.2) }
             },
-            90: { for _ in 0..<5 { self.swipe(200); self.wait(5) } },
+            90: {
+                for _ in 0..<5 { self.swipe(200); self.wait(4) }
+                XCTAssertEqual(self.level.filled, 0)
+                let l = self.level
+                for x in [l.W / 2, l.barLeft + l.barWidth - 84, l.barLeft + 50] { for _ in 0..<2 { self.tap(self.at(x, l.barY + 110)); self.wait(0.5) } }
+                XCTAssertEqual(l.filled, 0)
+                // To the cheese, then the same way again: the cat is on that side now
+                for _ in 0..<2 { self.swipe(-200); self.wait(4) }
+                XCTAssertEqual(l.filled, 25)
+            },
             93: { let level = self.level as! GreasyPattern; for _ in 0..<4 { self.drag([0, 1, 2, 5, 8].map(level.spot)); self.wait(0.5) } }
         ]
     }

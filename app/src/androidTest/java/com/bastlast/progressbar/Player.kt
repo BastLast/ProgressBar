@@ -21,6 +21,11 @@ abstract class Player {
     protected val instrumentation = InstrumentationRegistry.getInstrumentation()
     protected val context = instrumentation.targetContext
 
+    /** The first time a game takes the whole screen, Android says so over it, and takes the touches. */
+    init {
+        shell("settings put secure immersive_mode_confirmations confirmed")
+    }
+
     /** Opens a level by its id, which is not the number it shows, as a player who has won all those before it. */
     protected fun open(id: Int): Activity {
         val level = LEVELS.first { it.id == id }
@@ -39,12 +44,32 @@ abstract class Player {
     protected fun open(intent: Intent): Activity {
         context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
         val limit = SystemClock.uptimeMillis() + 30_000
+        var patience = SystemClock.uptimeMillis() + 5_000
         while (SystemClock.uptimeMillis() < limit) {
             rest(100)
+            // The notifications, which an earlier test pulled down, would cover all those that follow
+            if (SystemClock.uptimeMillis() > patience) {
+                shell("cmd statusbar collapse")
+                // A level won a moment ago may have opened the next one over this one
+                if (shown().let { it != null && it.componentName != intent.component }) context.startActivity(intent)
+                patience += 5_000
+            }
             // Until its window has the focus, touches go to the one before
-            shown()?.takeIf { it.componentName == intent.component && onScreen { it.hasWindowFocus() } }?.let { return it.also { rest(500) } }
+            // Every screen of the game lies on its side: one still upright is about to be made again
+            val screen = shown()?.takeIf { it.componentName == intent.component && onScreen { it.hasWindowFocus() && it.window.decorView.run { width > height } } } ?: continue
+            screen.comeIn()
+            // A phone that turns to its side meanwhile makes the screen again: the first one is no more
+            if (shown() === screen && !screen.isDestroyed) return screen
+            // A simulated phone may stand as a level asks: won by itself, it has opened all the same
+            if (screen is Level && screen.javaClass.id in Progress.won(context) && shown() !== screen && !screen.isChangingConfigurations) return screen
         }
         throw AssertionError("${intent.component?.shortClassName} did not open")
+    }
+
+    /** The bar grows as a level comes in: until it has, nothing is measured on it where it will be. */
+    private fun Activity.comeIn() {
+        rest(500)
+        waitUntil(5) { onScreen { findViewById<View>(R.id.bar)?.let { it.isLaidOut && it.scaleX == 1f } ?: true } }
     }
 
     protected fun shown(): Activity? = onScreen {
@@ -105,8 +130,25 @@ abstract class Player {
         val properties = Array(fingers.size) { MotionEvent.PointerProperties().apply { id = it; toolType = MotionEvent.TOOL_TYPE_FINGER } }
         val places = Array(fingers.size) { MotionEvent.PointerCoords().apply { x = fingers[it].first; y = fingers[it].second; pressure = 1f; size = 1f } }
         val event = MotionEvent.obtain(down, at, action, fingers.size, properties, places, 0, 0, 1f, 1f, 0, 0, InputDevice.SOURCE_TOUCHSCREEN, 0)
-        instrumentation.uiAutomation.injectInputEvent(event, true)
+        val isHeard = instrumentation.uiAutomation.injectInputEvent(event, true)
+        // Android refuses every new touch after a test that was stopped with its fingers on the screen
+        if (!isHeard && action == MotionEvent.ACTION_DOWN) {
+            liftAll()
+            instrumentation.uiAutomation.injectInputEvent(event, true)
+        }
         event.recycle()
+    }
+
+    /** Takes away the one or two fingers that Android may still believe down. */
+    private fun liftAll() {
+        for (count in 1..2) {
+            val now = SystemClock.uptimeMillis()
+            val properties = Array(count) { MotionEvent.PointerProperties().apply { id = it; toolType = MotionEvent.TOOL_TYPE_FINGER } }
+            val places = Array(count) { MotionEvent.PointerCoords().apply { x = 1f; y = 1f; pressure = 1f; size = 1f } }
+            val event = MotionEvent.obtain(now, now, MotionEvent.ACTION_CANCEL, count, properties, places, 0, 0, 1f, 1f, 0, 0, InputDevice.SOURCE_TOUCHSCREEN, 0)
+            instrumentation.uiAutomation.injectInputEvent(event, true)
+            event.recycle()
+        }
     }
 
     protected fun tap(place: Pair<Float, Float>, heldFor: Long = 0) {
@@ -114,7 +156,13 @@ abstract class Player {
         send(MotionEvent.ACTION_DOWN, down, place)
         rest(heldFor)
         send(MotionEvent.ACTION_UP, down, place)
-        instrumentation.waitForIdleSync()
+        letItAnswer()
+    }
+
+    /** Until the click that follows a touch has been done: not until the screen is still, which a drawing that lives never is. */
+    protected fun letItAnswer() {
+        rest(30)
+        onScreen { }
     }
 
     /** Holds until something happens, however slow the machine. */

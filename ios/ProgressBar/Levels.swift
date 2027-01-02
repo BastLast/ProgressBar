@@ -17,14 +17,14 @@ enum Levels {
         (2, TwoButtons.self), // 2
         (3, SlowButton.self), // 3
         (4, RollingBall.self), // 4
-        (5, FastButton.self), // 5
-        (91, ShoeLace.self), // 6
-        (7, ExactSum.self), // 7
-        (8, SliderStop.self), // 8
-        (9, RunawayButton.self), // 9
-        (10, PingPong.self), // 10
-        (18, ShakePhone.self), // 11
-        (19, NumberButton.self), // 12
+        (19, NumberButton.self), // 5
+        (5, FastButton.self), // 6
+        (91, ShoeLace.self), // 7
+        (7, ExactSum.self), // 8
+        (8, SliderStop.self), // 9
+        (9, RunawayButton.self), // 10
+        (10, PingPong.self), // 11
+        (18, ShakePhone.self), // 12
         (37, MissingPiece.self), // 13
         (17, VolumeUp.self), // 14
         (11, StandUp.self), // 15
@@ -47,9 +47,9 @@ enum Levels {
         (21, WavingHand.self), // 32
         (70, LongBrick.self), // 33
         (53, Umbrella.self), // 34
-        (31, CopyPaste.self), // 35
+        (79, RubberBand.self), // 35
         (62, PondReflection.self), // 36
-        (27, RubberStamp.self), // 37
+        (27, CardGame.self), // 37
         (57, SlowSnail.self), // 38
         (33, GoBack.self), // 39
         (41, LeakyBar.self), // 40
@@ -57,7 +57,7 @@ enum Levels {
         (25, SpinPhone.self), // 42
         (56, Popcorn.self), // 43
         (63, Sticker.self), // 44
-        (47, LinkedPieces.self), // 45
+        (51, DrawBar.self), // 45
         (102, PicketFence.self), // 46
         (44, Seesaw.self), // 47
         (32, MinuteStrike.self), // 48
@@ -73,12 +73,12 @@ enum Levels {
         (68, BubbleWrap.self), // 58
         (38, KnockKnock.self), // 59
         (58, WrongClock.self), // 60
-        (79, RubberBand.self), // 61
+        (31, CopyPaste.self), // 61
         (36, Weightless.self), // 62
         (40, OtherQueue.self), // 63
         (35, SecretSignals.self), // 64
         (65, MouseArrow.self), // 65
-        (85, TwoZeros.self), // 66
+        (85, MissingZero.self), // 66
         (92, BehindTheWall.self), // 67
         (49, PasswordStrength.self), // 68
         (64, VideoBar.self), // 69
@@ -91,7 +91,7 @@ enum Levels {
         (101, MirrorBalls.self), // 76
         (61, PhoneCall.self), // 77
         (73, WrongOnPurpose.self), // 78
-        (96, PouringGlasses.self), // 79
+        (98, StuckButton.self), // 79
         (60, ZeroBasket.self), // 80
         (72, ShutEye.self), // 81
         (88, InfinityEight.self), // 82
@@ -100,12 +100,12 @@ enum Levels {
         (67, Plaster.self), // 85
         (84, AskForHelp.self), // 86
         (89, SafeCracking.self), // 87
-        (51, DrawBar.self), // 88
+        (47, LinkedPieces.self), // 88
         (94, GlowInTheDark.self), // 89
         (77, BlindSearch.self), // 90
         (76, UnlockedPadlock.self), // 91
         (86, PiggyBank.self), // 92
-        (98, StuckButton.self), // 93
+        (96, PouringGlasses.self), // 93
         (82, FarAwayBar.self), // 94
         (71, SwappedDigits.self), // 95
         (95, Toothpaste.self), // 96
@@ -120,9 +120,8 @@ enum Levels {
 
     static func type(_ id: Int) -> Level.Type? { all.first { $0.id == id }?.type }
 
-    /// The first levels have one clue, those of an id over 36 two; so have the dark mode, which hides in the phone,
-    /// and the phone to lay on its face.
-    static func hints(_ id: Int) -> Int { id <= 36 && ![6, 27].contains(id) ? 1 : 2 }
+    /// The first clue tells where to look, the second what to think of: neither is the solution.
+    static func hints(_ id: Int) -> Int { 2 }
 
     /// Played with the way the phone is held: every iPhone and iPad can, but not a Mac running the game.
     private static let needMotion: Set<Int> = [11, 18, 23, 25, 27, 28, 36, 38, 46, 50, 54, 61, 66, 74, 86, 89]

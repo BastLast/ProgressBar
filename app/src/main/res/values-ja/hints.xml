@@ -1,164 +1,198 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The clues of a level, from the vaguest to the plainest: where to look, then what to do. Most of the first levels have
-     only one. hints_27 is for the level whose id is 27 in Levels.kt, not for the one that shows 27 -->
+<!-- The two clues of a level: where to look, then what to think of, without ever telling the whole move.
+     hints_27 is for the level whose id is 27 in Levels.kt, not for the one that shows 27 -->
 <resources>
     <string-array name="hints_1">
-        <item>ボタンを押すだけ。</item>
+        <item>触れるものは、一つしかありません。</item>
+        <item>ボタンです。1回じゃ足りません。</item>
     </string-array>
     <string-array name="hints_2">
+        <item>ボタン一つだけでは足りません。</item>
         <item>同じボタンを続けて押さないで。</item>
     </string-array>
     <string-array name="hints_3">
-        <item>あせらずに。ボタンがまた光るまで待って。</item>
+        <item>このボタン、ひと息つきたいみたい。</item>
+        <item>次に押す前に、ちゃんと光っているか見て。</item>
     </string-array>
     <string-array name="hints_4">
-        <item>指を右へすべらせて。</item>
+        <item>この玉、転がりたくてうずうずしています。</item>
+        <item>指はすべらせることもできます。ただし、向きが大事。</item>
     </string-array>
     <string-array name="hints_5">
-        <item>もっと速く！</item>
+        <item>ひと休みすると、すぐ減っていきます。</item>
+        <item>減るひまを与えないで。</item>
     </string-array>
     <string-array name="hints_6">
         <item>バーは暗いところが好き。</item>
+        <item>スマホはまわりの明るさを感じています。光をあげないで。</item>
     </string-array>
     <string-array name="hints_7">
-        <item>ぴったり100にしよう。</item>
+        <item>ぴったり100でないと動きません。あとひとり、軽いのが乗れます。</item>
+        <item>まだ乗っていないのは誰？</item>
     </string-array>
     <string-array name="hints_8">
+        <item>すべらせながら、上のバーから目を離さないで。</item>
         <item>スライダーの端は正解ではありません。</item>
     </string-array>
     <string-array name="hints_9">
-        <item>つかまえて。</item>
+        <item>じっとしていません。あなたもじっとしていないで。</item>
+        <item>逃げるのは、さわられたときだけ。すばやく追いかけて。</item>
     </string-array>
     <string-array name="hints_10">
-        <item>右に1回、左に1回。</item>
+        <item>今度の玉は、ひとりでには戻ってきません。</item>
+        <item>来たほうへ、送り返してあげて。</item>
     </string-array>
     <string-array name="hints_11">
-        <item>スマホを立ててみて。</item>
+        <item>スマホが動くと、バーも動きます。</item>
+        <item>横に寝たままではだめ。さあ、起きて！</item>
     </string-array>
     <string-array name="hints_12">
-        <item>押したら、はなさないで。</item>
+        <item>ちょんと押すだけでは足りません。</item>
+        <item>はなしたとたん、全部止まります。</item>
     </string-array>
     <string-array name="hints_13">
-        <item>1けたずつ。近づくとバーが教えてくれます。</item>
+        <item>数字を変えるたびに、バーを見て。</item>
+        <item>近づくとバーが伸びます。1けたずつ。</item>
     </string-array>
     <string-array name="hints_14">
-        <item>充電器につないで、それからぬいて。</item>
+        <item>コンセントを探しています。</item>
+        <item>つないだら、半分は完了。残りの半分は？</item>
     </string-array>
     <string-array name="hints_15">
-        <item>右を1回、左を2回。</item>
+        <item>線が1本、線が2本。偶然ではありません。</item>
+        <item>それぞれ、線の数だけ押して。そして、くり返し。</item>
     </string-array>
     <string-array name="hints_16">
         <item>この画面、ちょっと暗いね。</item>
+        <item>この太陽、スマホの中にもいます。スライダーのそばに。</item>
     </string-array>
     <string-array name="hints_17">
-        <item>スマホの横にあるボタン。</item>
+        <item>この音符、聞いてほしいみたい。</item>
+        <item>ボタンは画面の中だけとは限りません。</item>
     </string-array>
     <string-array name="hints_18">
         <item>ふるえています。あなたは？</item>
+        <item>指では何も起きません。動くのはスマホごと。</item>
     </string-array>
     <string-array name="hints_19">
         <item>ボタンがない。本当に？</item>
+        <item>画面のどこかが、ときどき脈打っています。</item>
     </string-array>
     <string-array name="hints_20">
+        <item>このボタンは罠です。</item>
         <item>何もしなかったら？</item>
     </string-array>
     <string-array name="hints_21">
-        <item>画面の上で、手を何度か動かして。</item>
+        <item>窓ガラスをはさんだ、お別れの場面です。</item>
+        <item>相手の手に自分の手を重ねて、少しそのままで。</item>
     </string-array>
     <string-array name="hints_22">
-        <item>2本の指で広げて。</item>
+        <item>もう少し長いほうがよさそう。</item>
+        <item>指2本で。写真を大きくするときのように。</item>
     </string-array>
     <string-array name="hints_23">
-        <item>Nは北。</item>
+        <item>この文字は、方角です。</item>
+        <item>スマホを持って回ってみて。コンパスみたいに。</item>
     </string-array>
     <string-array name="hints_24">
-        <item>両手が必要です。</item>
+        <item>指1本では足りません。</item>
+        <item>どちらのボタンも、片方だけでは働きません。</item>
     </string-array>
     <string-array name="hints_25">
-        <item>机に置いて、ぐるりと1回転。</item>
+        <item>矢印が回っています。ほかに回れるものは？</item>
+        <item>スマホそのもの。平らに置いて、矢印と同じ向きに。</item>
     </string-array>
     <string-array name="hints_26">
-        <item>よく見て、まねして。</item>
+        <item>四角たちが、何か伝えようとしています。</item>
+        <item>同じ順番で、言い返してあげて。</item>
     </string-array>
     <string-array name="hints_27">
-        <item>スタンプの文字は裏返しです。この画面も同じです。</item>
-        <item>スマホを裏返して、画面を下に向けてください。机はいりません。</item>
+        <item>相手にはあなたのカードが見えています。あなたには相手のカードが見えません。</item>
+        <item>あなたのカードは、いま手に持っているもの。相手と同じように出しましょう。</item>
     </string-array>
     <string-array name="hints_28">
-        <item>完全に水平に置いて。</item>
+        <item>この気泡、円の中でじっとしてくれません。</item>
+        <item>机なら、とても上手にできるのに。</item>
     </string-array>
     <string-array name="hints_29">
-        <item>少し眠らせて。画面を消してみよう。</item>
+        <item>眠そうです。でも、ずっと見られていると…</item>
+        <item>真っ暗でないと眠れません。画面もです。</item>
     </string-array>
     <string-array name="hints_30">
         <item>飛行機が動けないのは、このスマホのせい。</item>
-        <item>機内モードをオンに。すでにオンならオフに。あとで元に戻せるよ。</item>
+        <item>飛行機とスマホには、同じ名前のモードが。あとで戻せます。</item>
     </string-array>
     <string-array name="hints_31">
-        <item>コピーして、貼り付け。</item>
+        <item>かけらは一つだけ。二つ必要です。</item>
+        <item>指を置いたままにして。スマホは複製が得意です。</item>
     </string-array>
     <string-array name="hints_32">
-        <item>バーは秒を追いかけます。ちょうど0秒で押して。</item>
+        <item>押す前に、時間を見て。</item>
+        <item>バーは秒を追いかけます。満タンになるのはいつ？</item>
     </string-array>
     <string-array name="hints_33">
-        <item>戻ってみて。こわくないよ。</item>
+        <item>この矢印、見覚えがありますよね。</item>
+        <item>こわがらずに戻って。1回だけじゃなく。</item>
     </string-array>
     <string-array name="hints_34">
-        <item>もう満タン？ それはうそ。はじめまで押し戻して。</item>
+        <item>もう満タン？ それはうそ。</item>
+        <item>バーの端は押せます。どこまで？</item>
     </string-array>
     <string-array name="hints_35">
-        <item>ボタンの点滅を見て、まねしよう。短く、または長く。</item>
+        <item>スマホがメッセージを送っています。ボタンを見て。</item>
+        <item>同じものを送り返して。短く、または長く。</item>
     </string-array>
     <string-array name="hints_36">
-        <item>落ちるエレベーターの中では重さゼロ。しっかり握ったまま、何度かすばやく下げてみて。</item>
+        <item>落ちるエレベーターの中なら、重さはゼロ。</item>
+        <item>しっかり握って、一気に下げて。何度か。</item>
     </string-array>
     <string-array name="hints_37">
         <item>このバーには何かが足りません。</item>
-        <item>ボタンを穴までドラッグしましょう。</item>
+        <item>ボタンの大きさが、ちょうどぴったり。</item>
     </string-array>
     <string-array name="hints_38">
         <item>誰かがノックしています。返事をして。</item>
-        <item>スマホの背面を3回ノックしましょう。</item>
+        <item>画面ではなく、背中に。相手と同じ回数だけ。</item>
     </string-array>
     <string-array name="hints_39">
         <item>ひとりでに巻き戻ります。</item>
-        <item>ブレーキを押してから、テープを端まで引き出しましょう。</item>
+        <item>テープを止めるものが、本体についています。</item>
     </string-array>
     <string-array name="hints_40">
         <item>いつも、となりの列のほうが進みます。</item>
-        <item>下の列を押しましょう。</item>
+        <item>それなら、もう一つの列を押しましょう。</item>
     </string-array>
     <string-array name="hints_41">
         <item>もれています。</item>
-        <item>穴を指で1秒ふさいで、次の穴も同じように。</item>
+        <item>指はいい栓になります。少し時間をあげて。</item>
     </string-array>
     <string-array name="hints_42">
         <item>このゲームは最初からバーを一つ隠しています。</item>
-        <item>画面の上端から下にスワイプしましょう。</item>
+        <item>画面のすぐ上で待っています。</item>
     </string-array>
     <string-array name="hints_43">
         <item>もしバーが長すぎるとしたら？</item>
-        <item>中身が終わるところで、バーを指で切りましょう。</item>
+        <item>指は刃物にもなります。満たされた分だけ残して。</item>
     </string-array>
     <string-array name="hints_44">
         <item>この数字、かなり重いです。</item>
-        <item>数字をバーの反対側まで運びましょう。</item>
+        <item>シーソーでは、重いほうが真ん中の近くに座ります。</item>
     </string-array>
     <string-array name="hints_45">
+        <item>一つずつ弾いていては、どうにもなりません。</item>
         <item>離さなければ、指は1本で足ります。</item>
-        <item>鍵盤の端から端まで、一気になぞりましょう。</item>
     </string-array>
     <string-array name="hints_46">
         <item>しーっ。眠りかけています。</item>
-        <item>スマホをゆっくり、左右にゆらしましょう。</item>
+        <item>赤ちゃんをあやすように、ゆらしてあげて。</item>
     </string-array>
     <string-array name="hints_47">
-        <item>となりのマスにも気をつけて。</item>
-        <item>脈打っているマスをタッチしましょう。</item>
+        <item>どの花も、となりの花を道連れにする。</item>
+        <item>脈打っている花にさわって。</item>
     </string-array>
     <string-array name="hints_48">
         <item>かけらがどこに落ちるか見てみましょう。</item>
-        <item>バーの上のほうをこすって、中に落としましょう。</item>
+        <item>うまい場所をこすれば、バーが受け止めてくれるかも。</item>
     </string-array>
     <string-array name="hints_49">
         <item>あまり強くないですね。</item>
@@ -166,171 +200,171 @@
     </string-array>
     <string-array name="hints_50">
         <item>砂は下にあります。</item>
-        <item>スマホを上下さかさまにして、待ちましょう。</item>
+        <item>砂時計が終わったら、ふつうどうする？</item>
     </string-array>
     <string-array name="hints_51">
-        <item>バーはどこへ行った？</item>
-        <item>点から点まで、指を離さずに描きましょう。</item>
+        <item>ペンは空っぽ。でも、ボードの上にインクがある。</item>
+        <item>最後まで届くことはない。でも、描いたものは残る。</item>
     </string-array>
     <string-array name="hints_52">
         <item>暗証番号は目の前にあります。どのレベルにもありました。</item>
-        <item>このレベルの番号です。</item>
+        <item>大きく書いてあります。とても大きく。</item>
     </string-array>
     <string-array name="hints_53">
         <item>雨なのに、バーは濡れません。</item>
-        <item>傘を裏返しましょう。上に引っぱって。</item>
+        <item>裏返った傘は、いい器になります。</item>
     </string-array>
     <string-array name="hints_54">
         <item>転がります。そして画面には穴が一つ。</item>
-        <item>スマホを傾けて、玉をカメラまで転がしましょう。</item>
+        <item>坂があれば転がります。そして穴は、あなたを見ています。</item>
     </string-array>
     <string-array name="hints_55">
         <item>少し離れて見てみましょう。</item>
-        <item>地図のように、2本の指で画面をつまみましょう。</item>
+        <item>地図で、もっと広く見たいときのように。</item>
     </string-array>
     <string-array name="hints_56">
-        <item>落ち着くまで待って。</item>
-        <item>押し続けて、はじけなくなったら離しましょう。</item>
+        <item>火がとても弱い。手を貸してあげて。</item>
+        <item>はじけているうちは、火にかけておいて。それ以上はだめ。</item>
     </string-array>
     <string-array name="hints_57">
         <item>せかされるのが苦手です。</item>
-        <item>とてもゆっくりドラッグしましょう。</item>
+        <item>いっしょに歩いてあげて。もっとゆっくり。もっともっと。</item>
     </string-array>
     <string-array name="hints_58">
         <item>この時計、合っていません。</item>
-        <item>今の時刻に合わせましょう。</item>
+        <item>あなたの時計なら、合っているはず。</item>
     </string-array>
     <string-array name="hints_59">
         <item>あなたの指をこわがっています。</item>
-        <item>さわらずに、囲いの中へ追いこみましょう。</item>
+        <item>それを利用しましょう。後ろから回りこんで。</item>
     </string-array>
     <string-array name="hints_60">
         <item>ボールと、ネット…</item>
-        <item>ボールをゼロの中に投げ入れましょう。</item>
+        <item>ネットはもっと上、数字の中に。</item>
     </string-array>
     <string-array name="hints_61">
         <item>あなたにです。</item>
-        <item>スマホを耳に当てましょう。</item>
+        <item>昔ながらの出かたで。スピーカーは使わずに。</item>
     </string-array>
     <string-array name="hints_62">
-        <item>ボタンは水の中。本当に？</item>
-        <item>それは映った影です。本物があるはずの、上を押して。</item>
+        <item>水の中にいます。本当に？</item>
+        <item>それはただの映り込み。本物はどこにいるはず？</item>
     </string-array>
     <string-array name="hints_63">
         <item>すみっこを見てみましょう。</item>
-        <item>めくれた角を引っぱって、シートをはがしましょう。</item>
+        <item>一つ、はがれかけています。</item>
     </string-array>
     <string-array name="hints_64">
         <item>長いですね。いつもはどうしていますか？</item>
-        <item>画面の右側をすばやく2回タップしましょう。</item>
+        <item>10秒先へ。どの動画でも同じ、すばやく2回タップ。</item>
     </string-array>
     <string-array name="hints_65">
         <item>あなたの指は矢印ではありません。</item>
-        <item>スライドで矢印を動かし、タップでクリック。</item>
+        <item>ノートパソコンと同じ。すべらせて、タップ。</item>
     </string-array>
     <string-array name="hints_66">
         <item>サイコロには6つの面。スマホにも。</item>
-        <item>すべての面に向けましょう。画面を床に向けるのも忘れずに。</item>
+        <item>どの面も、一度は地面に向けて。画面もです。</item>
     </string-array>
     <string-array name="hints_67">
         <item>ゆっくりだと、もっと痛い。</item>
-        <item>一気にはがしましょう。</item>
+        <item>ひと思いに終わらせましょう。</item>
     </string-array>
     <string-array name="hints_68">
         <item>あと一つ残っています。</item>
-        <item>数字を見て。泡が一つ隠れています。</item>
+        <item>数字の一部のふりをしています。</item>
     </string-array>
     <string-array name="hints_69">
         <item>ここは真っ暗です。</item>
-        <item>スマホのライトをつけましょう。</item>
+        <item>スマホの背中には、明かりがついています。</item>
     </string-array>
     <string-array name="hints_70">
         <item>ちょうど欲しかったピースです。</item>
-        <item>タップして立てたら、空いている列へ動かしましょう。</item>
+        <item>立てたほうが、うまく入りそう。</item>
     </string-array>
     <string-array name="hints_71">
         <item>その番号、本当に合っていますか？</item>
-        <item>数字を入れ替えましょう。まだ足りない分は、上にあります。</item>
+        <item>数字を正しい順に。そのうち一つは、まだ役に立ちます。</item>
     </string-array>
     <string-array name="hints_72">
         <item>見つからないように。</item>
-        <item>目が閉じている間に進み、開いたらすぐ止まりましょう。</item>
+        <item>見られている間は、ぴくりとも動かないで。</item>
     </string-array>
     <string-array name="hints_73">
         <item>上手すぎます。</item>
-        <item>わざと間違えよう。ずっと同じボタンで。</item>
+        <item>たまには、負けてみませんか？</item>
     </string-array>
     <string-array name="hints_74">
         <item>もっと上に何かあります。</item>
-        <item>スマホを天井に向けて上げ、ボタンを押しましょう。</item>
+        <item>見上げてみて。スマホもいっしょに。</item>
     </string-array>
     <string-array name="hints_75">
         <item>おしまい？本当に全部のバーが満タン？</item>
-        <item>満タンでないバーをタッチしましょう。</item>
+        <item>よく見て。まだ一つ残っています。</item>
     </string-array>
     <string-array name="hints_76">
         <item>暗証番号を探していますね。本当にあるのでしょうか？</item>
-        <item>鍵はかかっていません。つるを上に引っぱりましょう。</item>
+        <item>鍵がかかっているなんて、誰が言いました？</item>
     </string-array>
     <string-array name="hints_77">
-        <item>ボタンがあります。見えないだけ。</item>
-        <item>指を動かしましょう。振動が速いほど、近くにあります。</item>
+        <item>砂の下に何かある。見えないけれど、感じられる。</item>
+        <item>探知機を動かしてみて。脈が速いほど近い。そして、そこにとどまって。</item>
     </string-array>
     <string-array name="hints_78">
         <item>引っかかる。ファスナーはみんなそう。</item>
-        <item>少し戻してから、もう一度進めて。</item>
+        <item>引っかかったら、無理は禁物。少しゆるめてあげて。</item>
     </string-array>
     <string-array name="hints_79">
         <item>よく伸びます。</item>
-        <item>バーを思いきり下に引っぱって、離しましょう。</item>
+        <item>引っぱって、離す。もっと思いきり。</item>
     </string-array>
     <string-array name="hints_80">
         <item>別の角度から見てみましょう。</item>
-        <item>かけらが一列にそろうまで、スマホをゆっくり傾けましょう。</item>
+        <item>そっと傾けて。かけらまでの距離は、みんなちがいます。</item>
     </string-array>
     <string-array name="hints_81">
         <item>本当に向きは合っていますか？</item>
-        <item>裏返してもう一度。それから、さらにもう一度。</item>
+        <item>逆向きも試して。一度断られても、あきらめないで。</item>
     </string-array>
     <string-array name="hints_82">
         <item>向こうからは来てくれません。</item>
-        <item>道を手前に、何度も引きましょう。動くのは自分のほうです。</item>
+        <item>なら、こちらから行きましょう。道は引っぱれます。</item>
     </string-array>
     <string-array name="hints_83">
         <item>ボタンはゲームの中にはありません。</item>
-        <item>ホーム画面で、このゲームのアイコンを長押ししましょう。</item>
+        <item>アイコンが隠しています。いつもより長く押して。</item>
     </string-array>
     <string-array name="hints_84">
         <item>助けを求めるのは、恥ずかしくありません。</item>
         <item>もっと！「？」をもう一度押しましょう。</item>
     </string-array>
     <string-array name="hints_85">
-        <item>ゼロに価値はありません。場所によりますが。</item>
-        <item>二つのゼロを1の右に置きましょう。</item>
+        <item>ゼロがひとつ足りません。</item>
+        <item>見上げてください。もう光っているのがひとつあります。</item>
     </string-array>
     <string-array name="hints_86">
         <item>中にまだ入っています。</item>
-        <item>スマホを上下さかさまにして、軽くたたきましょう。</item>
+        <item>割れても割れなくても、コインは下に落ちます。下はどちら？</item>
     </string-array>
     <string-array name="hints_87">
         <item>満タン。でも、とても細い。</item>
-        <item>画面いっぱいになるまで、バーを下に引っぱりましょう。</item>
+        <item>高さが足りません。ぜんぜん足りません。</item>
     </string-array>
     <string-array name="hints_88">
         <item>この調子だと、着くのは明日です。</item>
-        <item>8を横に倒してから、押しましょう。</item>
+        <item>横になった8は、8よりずっと大きい。</item>
     </string-array>
     <string-array name="hints_89">
         <item>手で感じてみましょう。</item>
-        <item>スマホをハンドルのようにゆっくり回し、いちばん強く震えるところで止めて。</item>
+        <item>ハンドルのように、ゆっくり回して。当たりは手に伝わります。</item>
     </string-array>
     <string-array name="hints_90">
         <item>こちらは行き止まり。では、反対側は？</item>
-        <item>左へスワイプ。</item>
+        <item>片方の端から出て、反対の端から戻ってくる。</item>
     </string-array>
     <string-array name="hints_91">
         <item>引っぱるほど、固くなります。</item>
-        <item>輪ではなく、端を引っぱりましょう。</item>
+        <item>ちょう結びは、端からほどけます。</item>
     </string-array>
     <string-array name="hints_92">
         <item>速さはずっと変わりません。</item>
@@ -338,34 +372,36 @@
     </string-array>
     <string-array name="hints_93">
         <item>あなたより前に、誰かが来ています。光を当ててみましょう。</item>
-        <item>スマホを傾けると、指のあとが見えます。一筆でなぞりましょう。</item>
+        <item>スマホを傾けて。指はあとを残します。</item>
     </string-array>
     <string-array name="hints_94">
         <item>このバーは、受けた光をためます。</item>
-        <item>ランプをバー全体に当ててから、消しましょう。</item>
+        <item>すみずみまで照らして。見えるのは、暗くなってから。</item>
     </string-array>
     <string-array name="hints_95">
         <item>何も出てこない？反対のはしを見てみましょう。</item>
-        <item>キャップをはずして、チューブのおしりから口まで、しぼりましょう。</item>
+        <item>キャップは、はずせます。チューブは、おしりから押すもの。</item>
     </string-array>
     <string-array name="hints_96">
         <item>バーの中身も注げる。</item>
-        <item>バーの中身を大きいグラスに移し、小さいグラスで満たしてから、大きいほうをバーに戻す。</item>
+        <item>小さいグラスで大きいほうを満たす。最後は全部バーへ。</item>
     </string-array>
     <string-array name="hints_97">
         <item>猫は動かせません。</item>
-        <item>少し離れたところで指を動かすと、追いかけてきます。</item>
+        <item>その気にさせないと。猫は何を追いかける？</item>
     </string-array>
     <string-array name="hints_98">
         <item>もう押されています。</item>
-        <item>ボタンを上に引っぱってから、押しましょう。</item>
+        <item>下で引っかかっています。上がるのを手伝って。</item>
     </string-array>
     <string-array name="hints_99">
-        <item>止まりました。ほかでも経験がありますよね。</item>
-        <item>一度出て、戻ってみましたか？</item>
+        <item>1パーセント足りません。どこへ逃げたのでしょう？</item>
+        <item>すべてが始まった場所に戻っています。迎えに行って。</item>
     </string-array>
     <string-array name="hints_100">
         <item>もう全部知っています。</item>
         <item>あのときの動きを、もう一度。</item>
     </string-array>
+    <string name="lost_hint_1">おや、バーに誰かが座っています。</string>
+    <string name="lost_hint_2">レベル99で足りない1パーセントです。つかまえて！</string>
 </resources>

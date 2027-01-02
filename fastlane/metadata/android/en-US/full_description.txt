@@ -6,10 +6,12 @@ You will have to press, of course. But also shake, tilt, turn over, switch off, 
 • Puzzles that use the compass, the gyroscope, the light or the battery
 • Hints when you are stuck, and tokens to skip a level
 • All your favourite levels to play again
+• A HARDCORE mode once the game is finished: the same 100 levels, each with one cruel rule
+• A workshop, after a speedrun, to make levels of your own and play them in a row
 • Three looks to choose from
 • No ads. The menu only has a link to Crownicles, the author's other game
-• No account, no connection and no permission to grant
+• No account, no permission to grant, and playable offline
 
 If your phone lacks a sensor, the level that needs it is skipped.
 
-Got an idea for a level? Come and share it on Discord: discord.gg/SQqX39r
+Got an idea for a level? Come and share it on Discord: discord.gg/UTjWH8NRvH

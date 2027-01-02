@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share">Udostępnij</string>
+    <string name="share_levels">Wszystkie poziomy: %1$d</string>
+    <string name="share_in">Poziomy: %1$d, czas: %2$s</string>
+    <string name="share_on">Urządzenie: %1$s</string>
+    <string name="share_run">Ukończone poziomy Progressbar: %1$d, czas: %2$s. Pobijesz to?</string>
+    <string name="share_hard">Ukończone poziomy Progressbar w trybie HARDCORE: %1$d, czas: %2$s. Złamane paski: %3$d. Pobijesz to?</string>
+    <string name="share_end">Ukończone poziomy Progressbar: %1$d. Teraz ty!</string>
+</resources>

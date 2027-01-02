@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hard_short">Alle levels, maar erger</string>
+    <string name="hard_rules">Dezelfde levels, maar erger. Eén fout en het level begint opnieuw. Wie de minste balken breekt, wint.</string>
+    <string name="hard_record">Minste gebroken balken: %1$d · %2$s</string>
+    <string name="hard_new_record">Nieuw record!</string>
+    <string name="hard_falls">Gebroken balken</string>
+    <string name="hard_falls_count">Gebroken balken: %1$d</string>
+    <string name="hard_none">Ongedeerd</string>
+    <string name="hard_skip">Dit level overslaan?\nGetelde gebroken balken: %1$d.</string>
+    <string name="hard_restart_sure">Opnieuw beginnen bij het eerste level? Deze ronde gaat verloren.</string>
+    <string name="hard_practice">Oefenen</string>
+</resources>

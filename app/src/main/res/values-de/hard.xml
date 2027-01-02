@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hard_short">Alle Level, nur schlimmer</string>
+    <string name="hard_rules">Dieselben Level, nur schlimmer. Ein Fehler, und das Level beginnt von vorn. Die wenigsten kaputten Balken gewinnen.</string>
+    <string name="hard_record">Wenigste kaputte Balken: %1$d · %2$s</string>
+    <string name="hard_new_record">Neuer Rekord!</string>
+    <string name="hard_falls">Kaputte Balken</string>
+    <string name="hard_falls_count">Kaputte Balken: %1$d</string>
+    <string name="hard_none">Unversehrt</string>
+    <string name="hard_skip">Dieses Level überspringen?\nDafür gezählte kaputte Balken: %1$d.</string>
+    <string name="hard_restart_sure">Wieder beim ersten Level anfangen? Dieser Durchlauf geht verloren.</string>
+    <string name="hard_practice">Üben</string>
+</resources>

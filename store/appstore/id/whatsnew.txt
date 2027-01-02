@@ -1,3 +1,7 @@
-Siap untuk iPhone lipat
-• Lipat atau buka di tengah level: permainan tetap berlanjut
-• Level 56 menemukan kameranya
+Sekarang giliranmu membuat level
+• Bengkel terbuka setelah satu speedrun: buat level dan mainkan berurutan. Cukup satu kode untuk membagikannya
+• Mode HARDCORE terbuka setelah game tamat: 100 level yang sama, masing-masing dengan satu aturan kejam. Sekali salah, bar patah
+• Hampir 80 level digambar ulang, beberapa teka-teki diperbaiki
+• Burung kukuk, beo, akordeon: yang berisik kini terdengar
+• Dua petunjuk di setiap level
+• 10 pencapaian baru

@@ -1,0 +1,107 @@
+{
+ "id": 9,
+ "verdict": "same",
+ "lost": "",
+ "recipe": {
+  "format": 1,
+  "colour": 9,
+  "clue": "fast !",
+  "things": [
+   {
+    "id": 1,
+    "kind": "bar",
+    "y": 428,
+    "w": 654
+   },
+   {
+    "id": 2,
+    "kind": "number",
+    "value": 9,
+    "y": 214,
+    "w": 160,
+    "h": 100,
+    "tint": "ink"
+   },
+   {
+    "id": 3,
+    "kind": "button",
+    "x": 500,
+    "y": 714,
+    "w": 104,
+    "h": 64,
+    "words": "more"
+   }
+  ],
+  "rules": [
+   {
+    "when": {
+     "kind": "press",
+     "thing": 3
+    },
+    "then": [
+     {
+      "kind": "add",
+      "thing": 1,
+      "amount": 12
+     },
+     {
+      "kind": "jump",
+      "thing": 3
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "after",
+     "amount": 0
+    },
+    "goesOn": true,
+    "then": [
+     {
+      "kind": "take",
+      "thing": 1,
+      "amount": 7
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 1,
+     "amount": 100
+    },
+    "then": [
+     {
+      "kind": "win"
+     }
+    ]
+   }
+  ]
+ },
+ "play": [
+  {
+   "times": 12,
+   "then": [
+    {
+     "press": 3
+    },
+    {
+     "wait": 0.2
+    }
+   ]
+  }
+ ],
+ "wrong": [
+  {
+   "times": 15,
+   "then": [
+    {
+     "press": 3
+    },
+    {
+     "wait": 1.8
+    }
+   ]
+  }
+ ]
+}

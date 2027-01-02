@@ -1,0 +1,41 @@
+{
+ "id": 32,
+ "verdict": "same",
+ "lost": "",
+ "recipe": {
+  "format": 1,
+  "colour": 48,
+  "clue": "press now ?",
+  "things": [
+   {"id":1,"kind":"bar","y":428,"w":654},
+   {"id":99,"kind":"number","value":48,"y":214},
+   {"id":3,"kind":"number","words":"number now","value":0,"x":430,"y":714,"w":90,"h":48},
+   {"id":2,"kind":"button","words":"+","x":570,"y":714,"w":104},
+   {"id":4,"kind":"number","value":0,"words":"count","x":80,"y":940,"w":50,"h":30,"isHidden":true}
+  ],
+  "rules": [
+   {"when":{"kind":"after","amount":0},"goesOn":true,"then":[{"kind":"readSeconds","thing":3}]},
+   {"when":{"kind":"atLeast","thing":3,"amount":2},"then":[{"kind":"set","thing":4,"amount":0},{"kind":"set","thing":1,"amount":0}]},
+   {"when":{"kind":"more","thing":3,"other":4},"goesOn":true,"ifs":[{"when":{"kind":"atLeast","thing":3,"amount":2}}],"then":[{"kind":"add","thing":4,"amount":30},{"kind":"add","thing":1,"amount":50}]},
+   {"when":{"kind":"atMost","thing":3,"amount":1},"goesOn":true,"then":[{"kind":"set","thing":1,"amount":100}]},
+   {"when":{"kind":"press","thing":2},"ifs":[{"when":{"kind":"atMost","thing":3,"amount":1}}],"then":[{"kind":"win"}]},
+   {"when":{"kind":"press","thing":2},"ifs":[{"when":{"kind":"atLeast","thing":3,"amount":2}}],"then":[{"kind":"fail"}]}
+  ]
+ },
+ "play": [
+  {"seconds":58},
+  {"wait":2.5},
+  {"press":2},
+  {"seconds":0},
+  {"wait":0.5},
+  {"press":2}
+ ],
+ "wrong": [
+  {"seconds":30},
+  {"wait":1},
+  {"press":2},
+  {"seconds":59},
+  {"wait":1},
+  {"times":5,"then":[{"press":2}]}
+ ]
+}

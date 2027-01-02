@@ -29,10 +29,10 @@ object Trophies {
 
     fun isEarned(context: Context, achievement: Achievement) = steps(context, achievement) == achievement.steps
 
-    fun countEarned(context: Context) = Achievement.entries.count { isEarned(context, it) }
+    fun countEarned(context: Context) = Achievements.all(context).count { isEarned(context, it) }
 
     /** The first one earned that the player does not know of. */
-    fun untold(context: Context): Achievement? = told(context).let { told -> Achievement.entries.firstOrNull { it.name !in told && isEarned(context, it) } }
+    fun untold(context: Context): Achievement? = told(context).let { told -> Achievements.all(context).firstOrNull { it.name !in told && isEarned(context, it) } }
 
     fun tell(context: Context, achievement: Achievement) = kept(context).edit { putStringSet(TOLD, told(context) + achievement.name) }
 

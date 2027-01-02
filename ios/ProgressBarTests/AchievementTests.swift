@@ -38,6 +38,63 @@ final class AchievementTests: XCTestCase {
 
     private func has(_ achievement: Achievement) -> Bool { achievements.steps(achievement) == achievement.steps }
 
+    // MARK: The workshop
+
+    private func own(_ how: (inout Recipe) -> Void = { $0.colour = 3; $0.rules[0].then[0].amount = 50 }) -> Shelf.Item {
+        var recipe = Recipe.first()
+        how(&recipe)
+        return Shelf.Item([recipe])
+    }
+
+    func testMakingLevels() {
+        // A template as it came, whatever its colour, is nobody's work
+        for template in Templates.all { achievements.wonOwn(Shelf.Item([template.recipe])) }
+        achievements.wonOwn(own { $0.colour = 6 })
+        XCTAssertFalse(has(.homeMade))
+        let item = own()
+        achievements.wonOwn(item)
+        XCTAssertTrue(has(.homeMade))
+        XCTAssertFalse(has(.noBar))
+    }
+
+    func testALevelWithoutABar() {
+        achievements.wonOwn(own { $0.remove(1); $0.rules = [Rule(when: When(kind: .shake), then: [Step(kind: .win)]), Rule(when: When(kind: .knock), then: [Step(kind: .buzz)])] })
+        XCTAssertTrue(has(.noBar))
+    }
+
+    func testGivingAndReceiving() {
+        achievements.shared()
+        XCTAssertTrue(has(.yourTurn))
+        XCTAssertFalse(has(.mail))
+        achievements.received()
+        XCTAssertTrue(has(.mail))
+        achievements.finishedChain(of: 2)
+        XCTAssertFalse(has(.chainReaction))
+        achievements.finishedChain(of: 3)
+        XCTAssertTrue(has(.chainReaction))
+    }
+
+    /// Played for real, from the workshop, the example that came with the game being nobody's.
+    func testThePlaysOfTheWorkshopAreCounted() {
+        func instant() -> Recipe { var recipe = Recipe(); recipe.rules = [Rule(when: When(kind: .start), then: [Step(kind: .win)])]; return recipe }
+        let screen = show(nil), game = screen.game, file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString), shelf = Shelf(file)
+        defer { try? FileManager.default.removeItem(at: file) }
+        func play(_ item: Shelf.Item) {
+            shelf.save(item)
+            Workshop.play(item, from: game.screen, on: shelf) { game.show(Workshop(game)) }
+            (game.sensors as? FakeSensors)?.stopMotion()
+            for _ in 0..<600 where game.screen is MadeLevel { game.screen.advance(1 / 60) }
+        }
+        play(Shelf.Item([instant()], isReceived: true))
+        var chain = Shelf.Item([instant(), instant(), instant()], isChain: true, isReceived: true)
+        chain.code = "K7QM2X"
+        play(chain)
+        XCTAssertTrue(has(.chainReaction))
+        XCTAssertFalse(has(.homeMade))
+        play(Shelf.Item([instant()]))
+        XCTAssertTrue(has(.homeMade))
+    }
+
     func testNothingIsAskedOfAppleUntilTurnedOn() {
         win(1)
         achievements.send()

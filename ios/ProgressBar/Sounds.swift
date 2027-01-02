@@ -25,6 +25,11 @@ final class Sounds {
         case ring = "level_61_ring", peel = "level_63_peel", click = "level_65_click"
         /// A real cat, asleep then about to roll over; they go round, one giving way to the other.
         case purr = "level_97_purr_sleepy", purrActive = "level_97_purr_active"
+        /// Goes round too, as high as its slide is short.
+        case trombone = "level_8_trombone"
+        case pop = "level_12_pop", whistle = "level_13_whistle", drum = "level_15_drum", cymbal = "level_15_cymbal", accordion = "level_22_accordion"
+        case bell = "level_32_bell", horn = "level_37_horn", parrot = "level_52_parrot", cuckoo = "level_58_cuckoo"
+        case spark = "level_66_spark", bray = "level_78_bray", tune = "level_84_tune"
 
         var volume: Float {
             switch self {
@@ -34,7 +39,13 @@ final class Sounds {
             case .net: return 0.55
             case .ring, .peel: return 0.45
             case .purr: return 1
-            case .purrActive: return 0.7
+            case .purrActive, .bell: return 0.7
+            case .trombone, .whistle, .cymbal, .horn, .bray: return 0.4
+            case .drum, .pop: return 0.6
+            case .accordion: return 0.35
+            case .parrot: return 0.45
+            case .cuckoo: return 0.55
+            case .spark, .tune: return 0.3
             }
         }
     }
@@ -43,6 +54,8 @@ final class Sounds {
 
     /// How loud the level on screen lets each noise be, from 0 to 1; nil outside of the levels.
     var level: ((Name) -> Float)?
+    /// Whether the bar sings lower, in the HARDCORE mode.
+    var isLow = false
 
     #if DEBUG
     /// What a test listens to.
@@ -57,7 +70,7 @@ final class Sounds {
     private var voices: [(player: AVAudioPlayerNode, pitch: AVAudioUnitVarispeed)] = []
     private var turn = 0
     /// Apart from the voices, for no other noise to take its place.
-    private let looped: [Noise: AVAudioPlayerNode] = [.purr: AVAudioPlayerNode(), .purrActive: AVAudioPlayerNode()]
+    private let looped = Dictionary(uniqueKeysWithValues: [Noise.purr, .purrActive, .trombone].map { ($0, (player: AVAudioPlayerNode(), pitch: AVAudioUnitVarispeed())) })
     /// Those that go round, and when each was last told of.
     private(set) var looping: [Noise: CFTimeInterval] = [:]
     /// That of their files, untouched: turning them into another would leave a gap where they loop.
@@ -89,15 +102,19 @@ final class Sounds {
 
     func play(_ name: Name, share: Float = 1, degree: Int = 0) {
         let volume = name.volume * share * (level?(name) ?? 1)
-        play(file: name.rawValue, volume, degree, every: name == .step ? 0.09 : 0.04)
+        play(file: name.rawValue, volume, degree, every: name == .step ? 0.09 : 0.04, lower: isLow && [.step, .win].contains(name) ? Hardcore.lower : 0)
     }
+
+    /// A fall of the HARDCORE mode: a mistake, lower and shorter.
+    func playFall(share: Float = 1) { play(file: Name.fail.rawValue, Name.fail.volume * share, 0, every: 0.04, lower: Hardcore.fallLower, cut: Hardcore.fallLasts) }
 
     func play(_ noise: Noise, share: Float = 1, degree: Int = 0) { play(file: noise.rawValue, noise.volume * share, degree, every: noise == .ring ? 0.28 : 0.09) }
 
     /// Keeps a noise going round, at a share of its volume: to be told again at each frame, and 0 stops it. Told
-    /// nothing more, as when the level is left or frozen, it falls silent by itself.
-    func loop(_ noise: Noise, share: Float) {
-        guard isOn, share > 0, let player = looped[noise] else { endLoop(noise); return }
+    /// nothing more, as when the level is left or frozen, it falls silent by itself. Higher or lower by some semitones.
+    func loop(_ noise: Noise, share: Float, semitones: Float = 0) {
+        guard isOn, share > 0, let (player, pitch) = looped[noise] else { endLoop(noise); return }
+        pitch.rate = pow(2, semitones / 12)
         let isNew = looping[noise] == nil
         looping[noise] = CACurrentMediaTime()
         if !isNew { player.volume = noise.volume * share; return }
@@ -120,7 +137,7 @@ final class Sounds {
     }
 
     private func endLoop(_ noise: Noise) {
-        guard looping.removeValue(forKey: noise) != nil, let player = looped[noise], player.engine != nil else { return }
+        guard looping.removeValue(forKey: noise) != nil, let player = looped[noise]?.player, player.engine != nil else { return }
         player.stop()
     }
 
@@ -133,21 +150,33 @@ final class Sounds {
     /// Played faster, so higher, along a major scale.
     static func rate(_ degree: Int) -> Float { pow(2, [0, 2, 4, 5, 7, 9, 11][degree.clamped(0, 6)] / 12) }
 
-    private func play(file: String, _ volume: Float, _ degree: Int, every pause: Double) {
+    private func play(file: String, _ volume: Float, _ degree: Int, every pause: Double, lower: Float = 0, cut: Double? = nil) {
         let now = CACurrentMediaTime()
         guard isOn, volume > 0, now - (lastPlayed[file] ?? 0) >= pause else { return }
         #if DEBUG
         onPlay?(file)
         #endif
-        guard UIApplication.shared.applicationState == .active, let buffer = buffer(file), start() else { return }
+        guard UIApplication.shared.applicationState == .active, var buffer = buffer(file), start() else { return }
+        if let cut { buffer = shortened(buffer, to: cut, as: file) }
         lastPlayed[file] = now
         turn = (turn + 1) % voices.count
         let voice = voices[turn]
         voice.player.stop()
         voice.player.volume = volume
-        voice.pitch.rate = Sounds.rate(degree)
+        voice.pitch.rate = Sounds.rate(degree) * pow(2, lower / 12)
         voice.player.scheduleBuffer(buffer)
         voice.player.play()
+    }
+
+    /// Its beginning, which fades away.
+    private func shortened(_ whole: AVAudioPCMBuffer, to seconds: Double, as file: String) -> AVAudioPCMBuffer {
+        let name = file + ".short", frames = min(whole.frameLength, AVAudioFrameCount(seconds * whole.format.sampleRate))
+        if let known = buffers[name], let known { return known }
+        guard let short = AVAudioPCMBuffer(pcmFormat: whole.format, frameCapacity: frames), let from = whole.floatChannelData?[0], let to = short.floatChannelData?[0] else { return whole }
+        short.frameLength = frames
+        for frame in 0..<Int(frames) { to[frame] = from[frame] * min(1, 2 * (1 - Float(frame) / Float(frames))) }
+        buffers[name] = .some(short)
+        return short
     }
 
     private func start() -> Bool {
@@ -158,7 +187,7 @@ final class Sounds {
                 engine.attach(voice.pitch)
                 voices.append(voice)
             }
-            looped.values.forEach(engine.attach)
+            for one in looped.values { engine.attach(one.player); engine.attach(one.pitch) }
             connect()
         }
         if engine.isRunning { return true }
@@ -172,7 +201,10 @@ final class Sounds {
             engine.connect(voice.player, to: voice.pitch, format: format)
             engine.connect(voice.pitch, to: engine.mainMixerNode, format: format)
         }
-        for player in looped.values { engine.connect(player, to: engine.mainMixerNode, format: loopFormat) }
+        for one in looped.values {
+            engine.connect(one.player, to: one.pitch, format: loopFormat)
+            engine.connect(one.pitch, to: engine.mainMixerNode, format: loopFormat)
+        }
         #if DEBUG && targetEnvironment(simulator)
         // Played in full, but not on the speakers of who runs the tests
         if !UserDefaults.standard.bool(forKey: "heard") { engine.mainMixerNode.outputVolume = 0 }
@@ -182,12 +214,14 @@ final class Sounds {
     /// Headphones came or went.
     @objc private func rebuilt() { DispatchQueue.main.async { if !self.voices.isEmpty { self.connect() } } }
 
+    /// At once: the phone may put the game to sleep before anything that waits for its turn.
     @objc private func hush() {
-        DispatchQueue.main.async {
-            self.voices.forEach { $0.player.stop() }
-            Array(self.looping.keys).forEach(self.endLoop)
-            self.engine.pause()
-        }
+        guard Thread.isMainThread else { DispatchQueue.main.async { self.hush() }; return }
+        voices.forEach { $0.player.stop() }
+        Array(looping.keys).forEach(endLoop)
+        engine.pause()
+        // A busy phone may not have heard it
+        if engine.isRunning { engine.stop() }
     }
 
     /// Read once, and brought to the one format of the voices; a file that is not there makes no noise.

@@ -20,7 +20,7 @@ object Banner {
     private const val EDGE = 0.03f
 
     /** What it must not hide, the most important first. */
-    private val AVOIDED = listOf(R.id.bar, R.id.number, R.id.clock, R.id.help, R.id.hints, R.id.controls)
+    private val AVOIDED = listOf(R.id.bar, R.id.number, R.id.clock, R.id.help, R.id.hints, R.id.controls, R.id.hard_signs)
 
     /** One after the other; those there is no time for wait for the next screen. */
     fun announce(screen: Screen) {
@@ -51,7 +51,7 @@ object Banner {
         screen.play(Sound.ACHIEVEMENT)
         // The card of this very screen, if it has one
         screen.findViewById<TextView>(R.id.achievements_count)?.text =
-            screen.getString(R.string.achievements_count, Trophies.countEarned(screen), Achievement.entries.size)
+            screen.getString(R.string.achievements_count, Trophies.countEarned(screen), Achievements.all(screen).size)
     }
 
     /** In the first corner where it hides nothing, or else where it hides what matters least. */

@@ -2,24 +2,20 @@
 <resources>
     <string name="play">Spelen</string>
     <string name="levels">Levels</string>
-    <string name="explain">Info</string>
     <string name="settings">Opties</string>
     <string name="back">Terug</string>
     <string name="help">Een hint</string>
     <string name="skip">Dit level overslaan ›</string>
     <string name="play_again">Level opnieuw spelen</string>
-    <string name="look">Stijl</string>
     <string name="look_colour">Een kleur per level</string>
     <string name="look_mono">Zwart-wit</string>
     <string name="look_full">Volle kleur</string>
     <string name="sound">Geluid</string>
     <string name="slider">Een schuifregelaar</string>
     <string name="plug">Een stekker</string>
-    <string name="swipe">Een bal in zijn gleuf</string>
     <string name="frame">Een kader om te vullen</string>
     <string name="same_author">Van dezelfde maker</string>
     <string name="crownicles">Crownicles, een middeleeuws avonturenspel</string>
     <string name="the_end">Bravo, alle balken zijn vol!\nBedankt voor het spelen. Er komen meer levels.</string>
-    <string name="rules">Vul de balk om naar het volgende level te gaan. Hij vult zich elke keer anders: ontdek hoe, met je vingers of met de telefoon.\n\nZit je vast? Uiteindelijk verschijnt er een ‘?’.</string>
     <string name="crownicles_url">https://crownicles.com/en/</string>
 </resources>

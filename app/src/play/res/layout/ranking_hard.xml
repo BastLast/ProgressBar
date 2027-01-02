@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The world ranking of the HARDCORE mode, once there is one -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/ranking_hard"
+    android:layout_width="wrap_content"
+    android:layout_height="48dp"
+    android:gravity="center"
+    android:paddingHorizontal="16dp"
+    android:text="@string/run_ranking"
+    android:textColor="?attr/ink"
+    android:textSize="16sp"
+    android:visibility="gone" />

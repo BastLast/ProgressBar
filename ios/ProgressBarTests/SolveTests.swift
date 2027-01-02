@@ -104,7 +104,7 @@ final class SolveTests: XCTestCase {
             wait(0.3)
             switch expected {
             case .press: press("key")
-            case .swipe: swipe(200)
+            case .swipe: swipe(200); wait(0.3)
             case .hold: (find("key") as! Key).isHighlighted = true; wait(1.5)
             case .number: press("number")
             case .stretch: last.stretched(1.2); last.stretched(1.8)
@@ -331,6 +331,45 @@ final class SolveTests: XCTestCase {
         }
     }
 
+    /// One set only weighs 100, and the number is in it: wherever the level is, and however the weights are dealt.
+    func testTheLiftLeavesInOneWayOnly() {
+        for place in 1...30 {
+            let weights = Load.inTheGame(place).map(\.1)
+            XCTAssertEqual(Load.exact(weights, place), [[weights[0], weights[1], place]], "\(place)")
+        }
+        for seed in 0..<200 {
+            var dice = Dice(UInt64(seed))
+            let weights = Load.dealt(8, using: &dice).map(\.1), right = Load.exact(weights, 8)
+            XCTAssertEqual(right.count, 1)
+            XCTAssertEqual(right[0].last, 8)
+            XCTAssertFalse(weights.contains(8))
+        }
+    }
+
+    /// The number may get in first, and anybody may get out again; too many are thrown out, and may come back.
+    func testWhoTakesTheLift() {
+        open(7)
+        press("eight"); wait(1)
+        XCTAssertEqual(level.filled, 8)
+        press("eight"); wait(1.2)
+        XCTAssertEqual(level.filled, 0)
+        XCTAssertEqual(level.number.center.y, level.barY / 2 + 2, accuracy: 1, "back in its place")
+        for name in ["penguin", "hippo"] { press(name); wait(0.8) }
+        XCTAssertEqual(level.filled, 87)
+        press("eight"); wait(1)
+        XCTAssertEqual(level.filled, 95)
+        press("giraffe"); wait(0.6)
+        XCTAssertEqual(level.filled, 0)
+        XCTAssertTrue(find("hippo").accessibilityTraits.contains(.selected))
+        wait(1.5)
+        XCTAssertFalse(find("hippo").accessibilityTraits.contains(.selected))
+        for name in ["hippo", "giraffe"] { press(name); wait(0.8) }
+        wait(8)
+        XCTAssertEqual(level.filled, 92, "the best two are not enough")
+        press("eight"); wait(2.5)
+        XCTAssertTrue(isWon)
+    }
+
     /// A wrong code says nothing; the number only nods at the sixth stop.
     func testTheNumberNodsAfterSixWrongCodes() {
         open(52)
@@ -348,7 +387,7 @@ final class SolveTests: XCTestCase {
 
     func testColdBloodSteadyHandAndPurr() {
         open(20)
-        wait(9)
+        wait(11)
         XCTAssertTrue(isWon)
         XCTAssertTrue(has(.coolHead))
         open(20)
@@ -362,6 +401,8 @@ final class SolveTests: XCTestCase {
         open(43)
         let x = level.barLeft + level.barWidth * 0.8
         drag([at(x, level.barY - 60), at(x, level.barY + 60)])
+        wait(0.7)
+        XCTAssertEqual((level as! SliceBar).content, 0.77, accuracy: 0.02, "shorter, so fuller")
         solve(43)
         XCTAssertTrue(isWon)
         XCTAssertFalse(has(.steadyHand))
@@ -532,13 +573,13 @@ final class SolveTests: XCTestCase {
         XCTAssertEqual(level.loudness(of: .win), 0.25)
         XCTAssertEqual(Set(heard(38) { solve(38) }), ["level_38_knock", "win"])
         XCTAssertFalse(heard(35) { solve(35) }.contains("press"))
-        XCTAssertEqual(heard(20) { wait(9) }, ["win"])
+        XCTAssertEqual(heard(20) { wait(11) }, ["win"])
     }
 
     func testWhatIsHeardInALevel() {
         XCTAssertEqual(heard(5) { wait(3) }, [])
         XCTAssertEqual(heard(1) { wait(0.1); press("key") }, ["press", "step"])
-        XCTAssertEqual(heard(7) { wait(0.1); press("key58"); press("key58") }.last, "fail")
+        XCTAssertEqual(heard(7) { wait(0.1); for name in ["hippo", "giraffe", "penguin"] { press(name) }; wait(0.8) }.last, "fail")
         XCTAssertEqual(heard(13) {}, [])
         // Little by little: one note after the other, never the same twice
         XCTAssertLessThanOrEqual(heard(12) { solve(12) }.filter { $0 == "step" }.count, 6)
@@ -556,7 +597,7 @@ final class SolveTests: XCTestCase {
 
     func testCluesComeOneAfterTheOther() {
         open(37)
-        wait(89)
+        wait(59)
         XCTAssertNil(level.helpSign)
         wait(2)
         XCTAssertNotNil(level.helpSign)
@@ -569,11 +610,43 @@ final class SolveTests: XCTestCase {
         press("hint_yes")
         XCTAssertTrue(has(.nudge))
         XCTAssertEqual((find("clue") as! Text).text, text("hint_37_1"))
-        (level.clues!.subviews.compactMap { $0 as? HelpSign }.first)!.onPress!()
+        (find("more") as! Link).onPress!()
         XCTAssertEqual((find("clue") as! Text).text, text("hint_37_1"))
         press("hint_yes")
         XCTAssertEqual((find("clue") as! Text).text, text("hint_37_2"))
-        XCTAssertTrue(level.clues!.subviews.compactMap { $0 as? HelpSign }.isEmpty)
+        XCTAssertEqual((find("clue_before") as! Text).text, text("hint_37_1"), "the first one stays in sight")
+        XCTAssertFalse(level.clues!.subviews.contains { $0 is Link })
+    }
+
+    /// Who leaves a level and comes back does not wait for its clues all over again, and finds those already read where they were.
+    func testTheCluesAreThereForWhoComesBack() {
+        open(37)
+        wait(40)
+        level.closed()
+        game.play(37)
+        wait(10)
+        XCTAssertNil(level.helpSign)
+        wait(15)
+        press("help")
+        press("hint_yes")
+        game.play(37)
+        wait(1)
+        XCTAssertNil(level.question)
+        XCTAssertEqual((find("clue") as! Text).text, text("hint_37_1"))
+        (find("more") as! Link).onPress!()
+        XCTAssertNotNil(level.question, "the second one was not read yet")
+    }
+
+    /// Nothing that helps lies on the bar, whether one clue is shown or both.
+    func testTheCluesStayAboveTheBar() {
+        for id in Levels.order where ![84, 100, 75].contains(id) {
+            open(id)
+            level.offerHelp()
+            for _ in 1...2 {
+                level.help()
+                XCTAssertLessThan(level.clues!.frame.maxY, level.clueFloor + 10, "\(id)")
+            }
+        }
     }
 
     func testSkippingAsksFirst() {
@@ -590,6 +663,22 @@ final class SolveTests: XCTestCase {
         press("leave")
         XCTAssertEqual(game.progress.tokens, 0)
         XCTAssertEqual(level.id, 2)
+    }
+
+    /// Without a token, the game leads to the level that holds it, and tells when it comes back.
+    func testTheWayToTheTokenLent() {
+        open(1)
+        game.progress.skip(1)
+        game.play(2)
+        wait(91)
+        press("help")
+        press("hint_yes")
+        press("skip")
+        press("go_to_level")
+        XCTAssertEqual(level.id, 1)
+        for _ in 0..<5 { press("key") }
+        XCTAssertTrue(isWon)
+        XCTAssertEqual(game.progress.tokens, 1)
     }
 
     /// The button on the icon wins its level again and again, but takes nobody there once it is won.
@@ -615,6 +704,16 @@ final class SolveTests: XCTestCase {
         level.slept()
         level.woke(after: 2)
         XCTAssertTrue(game.screen is Menu)
+    }
+
+    func testTheWayBackLeadsWhereTheLevelWasOpened() {
+        open(1)
+        (find("back") as! BackSign).onPress!()
+        XCTAssertTrue(game.screen is Menu)
+        game.show(LevelChoice(game))
+        game.play(1)
+        (find("back") as! BackSign).onPress!()
+        XCTAssertTrue(game.screen is LevelChoice)
     }
 
     func testTheListIsFoundWhereItWasLeft() {
@@ -658,6 +757,7 @@ final class SolveTests: XCTestCase {
 
     func testTheChoiceIsDimUntilALevelIsBehind() {
         open(1)
+        game.hard.isOn = false
         func choice() -> Key { game.menu(); return search(game.screen, "levels") as! Key }
         XCTAssertFalse(choice().isEnabled)
         game.progress.skip(1)
@@ -694,5 +794,34 @@ final class SolveTests: XCTestCase {
         press("skip")
         press("leave")
         XCTAssertEqual(game.progress.skipped[2], .free)
+    }
+
+    /// On the right note, but for the little way a finger slips as it leaves.
+    func testTheSlideForgivesAFingerThatSlips() {
+        for (slip, isEnough) in [(20, true), (-60, false)] as [(CGFloat, Bool)] {
+            open(8)
+            wait(0.5)
+            let thumb = middle("thumb"), right = at(thumb.x + SliderStop.travel * 0.62, thumb.y)
+            drag([thumb, right], in: 0.4, up: false)
+            wait(isEnough ? 0.05 : 0.5)
+            let grip = find("thumb") as! Grip
+            grip.move(at(right.x + slip, right.y), clock)
+            if !isEnough { wait(0.3) }
+            grip.end(at(right.x + slip, right.y), clock)
+            wait(0.3)
+            XCTAssertEqual(isWon, isEnough)
+        }
+    }
+
+    /// A stroke need not go from one side of the bar to the other.
+    func testAShortStrokeCutsTheBar() {
+        for (top, bottom) in [(-40, 5), (-5, 50), (30, -8)] as [(CGFloat, CGFloat)] {
+            open(43)
+            wait(0.3)
+            let x = level.barLeft + level.barWidth * 0.63
+            drag([at(x, level.barY + top), at(x, level.barY + bottom)], in: 0.1)
+            wait(1.2)
+            XCTAssertTrue(isWon, "\(top) to \(bottom)")
+        }
     }
 }

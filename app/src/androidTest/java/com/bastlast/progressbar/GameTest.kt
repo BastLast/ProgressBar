@@ -7,11 +7,14 @@ import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import androidx.core.content.edit
+import androidx.core.view.children
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.levels.GrandFinale
 import com.bastlast.progressbar.levels.GrandFinale.Move
 import com.bastlast.progressbar.levels.LEVELS
+import com.bastlast.progressbar.levels.Scene
 import com.bastlast.progressbar.levels.hints
 import com.bastlast.progressbar.levels.id
 import com.bastlast.progressbar.levels.isPlayableOn
@@ -27,11 +30,11 @@ class GameTest : LevelPlayer() {
     /** The save goes by these ids. One may be added or moved, but never given to another level. */
     @Test fun theIdsAndTheirOrderAreThoseOfTheSaves() {
         val ids = listOf(
-            1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 18, 19, 37, 17, 11, 13, 12, 16, 20, 90,
-            23, 15, 34, 24, 26, 28, 22, 14, 74, 45, 42, 21, 70, 53, 31, 62, 27, 57, 33, 41,
-            91, 25, 56, 63, 47, 30, 44, 32, 81, 50, 29, 59, 46, 52, 39, 54, 43, 68, 38, 58,
-            79, 36, 40, 35, 65, 85, 92, 49, 64, 66, 75, 55, 80, 78, 97, 69, 61, 73, 96, 60,
-            72, 88, 48, 83, 67, 84, 89, 51, 94, 77, 76, 86, 98, 82, 71, 95, 93, 87, 99, 100
+            1, 2, 3, 4, 19, 5, 6, 7, 8, 9, 10, 18, 37, 17, 11, 13, 12, 16, 20, 90,
+            23, 15, 34, 24, 26, 28, 22, 14, 74, 45, 42, 21, 70, 53, 79, 62, 27, 57, 33, 41,
+            91, 25, 56, 63, 51, 30, 44, 32, 81, 50, 29, 59, 46, 52, 39, 54, 43, 68, 38, 58,
+            31, 36, 40, 35, 65, 85, 92, 49, 64, 66, 75, 55, 80, 78, 97, 69, 61, 73, 98, 60,
+            72, 88, 48, 83, 67, 84, 89, 47, 94, 77, 76, 86, 96, 82, 71, 95, 93, 87, 99, 100
         )
         assertEquals(ids, LEVELS.map { it.id })
     }
@@ -47,7 +50,12 @@ class GameTest : LevelPlayer() {
     }
 
     @Test fun everyLevelOpens_andTheGameEnds() {
-        LEVELS.filter { it.isPlayableOn(context) }.forEach { open(it.id) }
+        LEVELS.filter { it.isPlayableOn(context) }.forEach {
+            val level = open(it.id)
+            // A drawing that nothing calls for is never there; the few that have none play with their number or their bar
+            val isThereSomething = it.id in listOf(19, 75) || onScreen { level.findViewById<ViewGroup>(R.id.level).children.any { it is Scene } || level.findViewById<ViewGroup>(R.id.controls).childCount > 0 }
+            assertTrue("there is nothing in $it but its number and its bar", isThereSomething)
+        }
         reach(null)
         assertEquals(TheEnd::class.java, open(Progress.resume(context)).javaClass)
     }
@@ -78,13 +86,14 @@ class GameTest : LevelPlayer() {
             for (look in listOf(Look.FULL, Look.MONO, Look.COLOUR)) {
                 Look.choose(context, Look.entries.first { it != look })
                 context.startActivity(Intent(context, Settings::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
-                instrumentation.waitForIdleSync()
+                letItAnswer()
                 rest(1_500)
                 val settings = shown()!!
                 onScreen { settings.findViewById<ViewGroup>(R.id.looks).getChildAt(look.ordinal).performClick() }
                 rest(1_000)
                 assertEquals(look, Look.of(context))
-                val level = open(8)
+                // The colour goes by the place: coral at the eighth
+                val level = open(LEVELS[7].id)
                 val tint = onScreen { level.getColor(R.color.coral) }
                 assertEquals(if (look == Look.FULL) tint else onScreen { level.getColor(R.color.black) }, onScreen { level.paint(R.attr.ground) })
                 assertEquals(look == Look.COLOUR, onScreen { level.paint(R.attr.fill) } == tint)
@@ -121,8 +130,14 @@ class GameTest : LevelPlayer() {
         assertEquals(0, Tokens.left(context))
         assertTrue(!hasWon(1))
         assertEquals(LEVELS[1], Progress.current(context))
-        shown()!!.run { click(R.id.skip); rest(500); assertTrue("no token, no way out", !onScreen { findViewById<View>(R.id.yes).isShown }) }
-        open(Intent(context, LEVELS[0])).run { repeat(5) { tap(at(R.id.button)) } }
+        // No token, no way out, but the way to the level that holds it
+        shown()!!.run { click(R.id.skip); rest(500); click(R.id.yes) }
+        assertTrue("level 1 is back", waitUntil { shown()?.let { it.javaClass == LEVELS[0] && onScreen { it.hasWindowFocus() } } == true })
+        rest(500)
+        shown()!!.run {
+            repeat(5) { tap(at(R.id.button)) }
+            assertTrue("the token is seen coming back", waitUntil { onScreen { findViewById<View>(R.id.token_back).isShown } })
+        }
         assertWon(1)
         assertEquals(1, Tokens.left(context))
         Tokens.giveBack(context, 1)
@@ -134,8 +149,7 @@ class GameTest : LevelPlayer() {
         Tokens.spend(context)
         context.getSharedPreferences("patience", 0).edit().putInt("20", Patience.LIMIT_SECONDS).commit()
         open(20).run {
-            rest(5_000)
-            assertTrue("the game asks", onScreen { findViewById<View>(R.id.question).isShown })
+            assertTrue("the game asks", waitUntil { onScreen { findViewById<View>(R.id.question).isShown } })
             val before = filled()
             tap(at(R.id.no))
             assertTrue("the answer is not a move of the level", filled() >= before)
@@ -158,6 +172,26 @@ class GameTest : LevelPlayer() {
         level.click(R.id.yes)
         assertEquals(Payment.FREE, Progress.skipped(context)[14])
         assertEquals(1, Tokens.left(context))
+    }
+
+    /** Two clues each, asked for one by one, that stay in sight; who comes back finds those already read at once. */
+    @Test fun theCluesStayAndAreFoundAgain() {
+        forgetTokens()
+        LEVELS.forEach { assertEquals("$it", 2, it.hints(context).size) }
+        val hints = LEVELS[0].hints(context)
+        fun Activity.text(id: Int) = onScreen { findViewById<TextView>(id).takeIf { it.isShown }?.text?.toString() }
+        open(1).run {
+            click(R.id.help); click(R.id.yes)
+            assertEquals(hints[0], text(R.id.hint))
+            assertEquals(null, text(R.id.hint_before))
+            click(R.id.more); click(R.id.yes)
+            assertEquals(hints[0], text(R.id.hint_before))
+            assertEquals(hints[1], text(R.id.hint))
+            assertEquals(null, text(R.id.more))
+        }
+        open(1).run {
+            assertTrue("as they were left", waitUntil { text(R.id.hint) == hints[1] && text(R.id.hint_before) == hints[0] })
+        }
     }
 
     @Test fun theCodeOfCrowniclesIsWorthOneToken() {

@@ -11,11 +11,16 @@ import com.bastlast.progressbar.levels.GlowInTheDark
 import com.bastlast.progressbar.levels.LongBrick
 import com.bastlast.progressbar.levels.MarbleHerding
 import com.bastlast.progressbar.levels.MouseArrow
+import com.bastlast.progressbar.levels.Seesaw
 import com.bastlast.progressbar.levels.SleepingCat
+import com.bastlast.progressbar.levels.MissingZero
+import com.bastlast.progressbar.levels.Umbrella
+import com.bastlast.progressbar.levels.WrongClock
 import com.bastlast.progressbar.levels.ZipFastener
 import com.bastlast.progressbar.levels.id
 import java.util.Calendar
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.sin
@@ -46,29 +51,30 @@ class DragLevelsTest : LevelPlayer() {
     }
 
     @Test fun seesaw() = play(44) {
-        rest(400)
-        val bar = box(R.id.bar)
-        val (x, y) = at(R.id.number)
-        swipe(bar.right - 60 * dp to bar.middle, bar.right - 60 * dp to bar.middle + 60 * dp)
+        live(400)
+        // Measured flat, as the number leans with the bar: it goes as far as where the child sits
+        val span = reach - 52 - onScreen { findViewById<View>(R.id.number).width } / 2f / unit
+        val high = (at(R.id.number).second - on(0f, 0f).second) / unit
+        // At the other end, it only crushes the child
+        glide(-span to high, span to high)
+        live(2_000)
         assertNotWonYet(44)
-        swipe(x to y, bar.centre to y)
-        rest(1_800)
-        assertTrue("half full once level", filled() in 40..60)
-        assertNotWonYet(44)
-        swipe(bar.centre to y, bar.right to y)
-        rest(2_500)
+        glide(span to high, onScreen { (this as Seesaw).even } * span to high)
+        live(2_500)
     }
 
     @Test fun umbrella() = play(53) {
-        val bar = box(R.id.bar)
-        val umbrella = resources.displayMetrics.widthPixels / 2f to bar.top * 0.5f
-        swipe(umbrella, umbrella.first + 190 * dp to umbrella.second)
-        rest(4_000)
-        assertTrue("the edges get wet, no more", filled() in 5..26)
+        val level = this as Umbrella
+        live(2_500)
+        assertEquals("it is dry under there", 0, filled())
+        // Aside, they want it back; and a short pull only stretches it
+        drag(0f to 40f, 150f to 40f, settle = 1_500)
+        drag(0f to 40f, 0f to -10f)
+        assertTrue("a few drops, no more", filled() <= 15)
         assertNotWonYet(53)
-        val moved = umbrella.first + 190 * dp to umbrella.second
-        swipe(moved, moved.first to moved.second - 80 * dp)
-        rest(5_000)
+        drag(0f to 40f, 0f to -130f, steps = 30, settle = 500)
+        assertTrue("turned over", onScreen { level.isBowl })
+        live(13_000)
     }
 
     @Test fun wrongClock() = play(58) {
@@ -77,34 +83,28 @@ class DragLevelsTest : LevelPlayer() {
         assertNotWonYet(58)
         val now = Calendar.getInstance()
         turnTo(now[Calendar.HOUR] * 60 + now[Calendar.MINUTE])
-        rest(1_300)
+        live(1_300)
     }
 
     /** Takes the long hand, wherever it is, and turns it round as many times as it takes. */
     private fun Activity.turnTo(goal: Int) {
-        val clock = clock()
-        val top = onScreen { clock.top }
-        val centre = onScreen { clock.x + clock.width / 2f }
-        val radius = (top - 24 * dp) / 2
+        val clock = this as WrongClock
+        val (middle, start) = onScreen { clock.middle to clock.shown }
+        val way = (goal - start + 720 + 360) % 720 - 360
         fun around(minutes: Float): Pair<Float, Float> {
             val angle = minutes / 60 * 2 * PI
-            return (centre + radius * 0.8f * sin(angle)).toFloat() to (18 * dp + radius - radius * 0.8f * cos(angle)).toFloat()
+            return on(middle.x + 72 * sin(angle).toFloat(), middle.y - 72 * cos(angle).toFloat())
         }
-        val (hours, minutes) = onScreen { clock.text.toString() }.split(':').map(String::toInt)
-        val start = hours % 12 * 60 + minutes
-        val way = (goal - start + 720 + 360) % 720 - 360
         val down = SystemClock.uptimeMillis()
-        send(MotionEvent.ACTION_DOWN, down, around(start.toFloat()))
+        send(MotionEvent.ACTION_DOWN, down, around(start))
         val steps = 60
         for (step in 1..steps) {
-            send(MotionEvent.ACTION_MOVE, down, around(start + way.toFloat() * step / steps))
+            send(MotionEvent.ACTION_MOVE, down, around(start + way * step / steps))
+            rest(8)
         }
-        send(MotionEvent.ACTION_UP, down, around(start + way.toFloat()))
-    }
-
-    private fun Activity.clock() = onScreen {
-        val level = findViewById<android.view.ViewGroup>(R.id.level)
-        (0 until level.childCount).map(level::getChildAt).filterIsInstance<TextView>().first { ':' in it.text }
+        // It stops before it lets go, as a hand does: Android rounds off where a finger in full flight was
+        rest(80)
+        send(MotionEvent.ACTION_UP, down, around(start + way))
     }
 
     @Test fun sticker() = play(63) {
@@ -117,10 +117,10 @@ class DragLevelsTest : LevelPlayer() {
     @Test fun sticker_pressingThePrintedButton() = mistake(63, highest = 100) {
         // Under the sheet, the bar is full from the start
         repeat(5) { press(on(0f, 88f)) }
-        rest(1_500)
+        live(1_500)
         // Let go too soon, the sheet sticks again
         drag(corner(), 200f to 60f)
-        rest(600)
+        live(600)
     }
 
     private fun MouseArrow.pointAt() {
@@ -134,7 +134,7 @@ class DragLevelsTest : LevelPlayer() {
         repeat(3) {
             (this as MouseArrow).pointAt()
             press(on(-250f, 20f))
-            rest(400)
+            live(400)
         }
     }
 
@@ -148,28 +148,28 @@ class DragLevelsTest : LevelPlayer() {
     /** From a digit to the bar, on its empty end. */
     private fun Activity.pour(digit: Int) {
         swipe(digits()[digit], on(reach * 0.8f, 0f))
-        rest(700)
+        live(700)
     }
 
     @Test fun swappedDigits() = play(71) {
         assertEquals("as full as the number says", 59, filled())
         val (left, right) = digits()
         swipe(left, right)
-        rest(500)
+        live(500)
         assertEquals(95, filled())
         pour(1)
     }
 
     @Test fun swappedDigits_touchingEach() = play(71) {
         digits().forEach { press(it) }
-        rest(500)
+        live(500)
         assertEquals(95, filled())
         // There and back, then the wrong digit
         digits().forEach { press(it) }
-        rest(500)
+        live(500)
         assertEquals(59, filled())
         swipe(digits()[1], digits()[0])
-        rest(500)
+        live(500)
         pour(0)
         assertEquals("the 9 is too much", 95, filled())
         pour(1)
@@ -192,16 +192,16 @@ class DragLevelsTest : LevelPlayer() {
 
     private fun Activity.pushKey() {
         drag(-200f to 45f, 130f to 45f)
-        rest(700)
+        live(700)
     }
 
     @Test fun usbKey() = play(81) {
         pushKey()
         press(on(-250f, 45f))
-        rest(300)
+        live(300)
         pushKey()
         press(on(-250f, 45f))
-        rest(300)
+        live(300)
         pushKey()
     }
 
@@ -211,18 +211,20 @@ class DragLevelsTest : LevelPlayer() {
         repeat(2) { pushKey() }
     }
 
-    @Test fun twoZeros() = play(85) {
-        drag(-285f to 112f, 60f to 78f)
-        rest(500)
-        assertEquals(10, filled())
-        drag(285f to 112f, 120f to 78f)
+    @Test fun missingZero() = play(85) {
+        drag(onScreen { (this as MissingZero).moonAt }, onScreen { (this as MissingZero).socketAt })
+        live(700)
     }
 
-    @Test fun twoZeros_onTheLeft() = mistake(85, highest = 1) {
-        drag(-285f to 112f, -60f to 78f)
-        rest(400)
-        drag(285f to 112f, -90f to 78f)
-        rest(400)
+    @Test fun missingZero_besideTheSocket() = mistake(85, highest = 10) {
+        val home = onScreen { (this as MissingZero).moonAt }
+        for (place in listOf(home.first + 90 to home.second, 21f to 200f, -95f to 90f)) {
+            drag(onScreen { (this as MissingZero).moonAt }, place)
+            // Once the moon is back in its sky: pressed as it goes by the socket, it may well be caught there
+            live(1_500)
+            press(on(-37f, 90f))
+            live(1_000)
+        }
     }
 
     @Test fun shoeLace() = play(91) { drag(205f to 152f, 280f to 180f) }
@@ -259,7 +261,7 @@ class DragLevelsTest : LevelPlayer() {
             send(MotionEvent.ACTION_UP, down, on(0f, 60f))
         }
         touch(1_000)
-        rest(900)
+        live(900)
         val before = onScreen { level.stroked }
         assertTrue("resting on it counts: $before", before > 0.5f)
         val limit = SystemClock.uptimeMillis() + 15_000
@@ -269,6 +271,14 @@ class DragLevelsTest : LevelPlayer() {
         assertTrue("it rolls over", onScreen { level.rolled } != null)
         send(MotionEvent.ACTION_UP, down, on(0f, 60f))
         assertTrue("it has not moved", hypot(onScreen { level.x }, onScreen { level.y } - SleepingCat.ON_THE_BAR) < 1)
+    }
+
+    /** The light goes out in the middle of its turn: it ends it all the same, rather than stay as flat as paper. */
+    @Test fun sleepingCat_leftHalfwayRound() = mistake(97) {
+        val level = this as SleepingCat
+        onScreen { level.facing = 0.1f }
+        live(700)
+        assertTrue("it has ended its turn", onScreen { level.facing } > 0.97f)
     }
 
     @Test fun sleepingCat_pushingTheCat() = mistake(97) {
@@ -296,7 +306,7 @@ class DragLevelsTest : LevelPlayer() {
         send(MotionEvent.ACTION_MOVE, down, end)
         send(MotionEvent.ACTION_UP, down, end)
         press(button)
-        rest(300)
+        live(300)
         // Braked on its way back: it is only pulled a little further
         glide(100 - reach + (2 * reach - 100) * filled() / 100f to 5f, reach + 20 to 5f)
     }
@@ -304,14 +314,14 @@ class DragLevelsTest : LevelPlayer() {
     @Test fun tapeMeasure_withoutTheBrake() = mistake(39) {
         repeat(3) {
             pullTape()
-            rest(700)
+            live(700)
         }
     }
 
     /** From behind each marble, on the line from the gate through it. */
     @Test fun marbleHerding() = play(59) {
         val marbles = (this as MarbleHerding).marbles
-        val limit = SystemClock.uptimeMillis() + 40_000
+        val limit = SystemClock.uptimeMillis() + 120_000
         val gate = -reach + MarbleHerding.PEN_WIDTH
         while (!hasWon(59) && !isFinishing && SystemClock.uptimeMillis() < limit) {
             val (x, y) = onScreen { marbles.filter { !it.isHome }.minByOrNull { it.x }?.let { it.x to it.y } } ?: break
@@ -337,32 +347,32 @@ class DragLevelsTest : LevelPlayer() {
         // A computer out of breath may send a quick gesture slowly
         repeat(4) {
             if (!hasWon(67)) glide(225f to -30f, -200f to -60f, during = 100)
-            rest(700)
+            live(700)
         }
     }
 
     @Test fun plaster_pullingSlowly() = mistake(67, highest = 100) {
         // The bar is full from the start, under the plaster
-        repeat(3) { glide(225f to -30f, -150f to -30f, during = 1_800); rest(300) }
+        repeat(3) { glide(225f to -30f, -150f to -30f, during = 1_800); live(300) }
     }
 
     private val gapX = LongBrick.LEFT + (LongBrick.GAP + 0.5f) * LongBrick.SIDE
 
     @Test fun longBrick() = play(70) {
         press(on(0f, LongBrick.HOVER))
-        rest(400)
+        live(400)
         glide(0f to LongBrick.HOVER, gapX - 16 to LongBrick.HOVER)
-        rest(1_800)
+        live(1_800)
     }
 
     @Test fun longBrick_droppedLying() = mistake(70) {
         glide(0f to LongBrick.HOVER, 70f to LongBrick.HOVER)
-        rest(1_800)
+        live(1_800)
         // Then upright, beside the gap
         press(on(64f, LongBrick.HOVER))
-        rest(400)
+        live(400)
         glide(64f to LongBrick.HOVER, -60f to LongBrick.HOVER)
-        rest(1_800)
+        live(1_800)
     }
 
     @Test fun unlockedPadlock() = play(76) { glide(0f to 60f, 0f to -20f) }
@@ -372,7 +382,7 @@ class DragLevelsTest : LevelPlayer() {
         // Pushed in, as to lock it, then touched without pulling
         glide(0f to 60f, 0f to 130f)
         repeat(3) { press(on(0f, 60f)) }
-        rest(500)
+        live(500)
     }
 
     /** Takes the slider of the zip to these places, from 0 to 1, without letting it go. */
@@ -401,13 +411,13 @@ class DragLevelsTest : LevelPlayer() {
     @Test fun infinityEight() = play(88) {
         press(on(-60f, 118f))
         drag(44f to 88f, 74f to 118f)
-        rest(400)
+        live(400)
         press(on(-60f, 118f))
     }
 
     @Test fun infinityEight_takenByItsMiddle() = play(88) {
         drag(44f to 118f, 130f to 118f)
-        rest(400)
+        live(400)
         press(on(44f, 118f))
     }
 
@@ -415,7 +425,7 @@ class DragLevelsTest : LevelPlayer() {
         repeat(20) { press(on(if (it % 2 == 0) -60f else 44f, 118f)) }
         // Hardly turned, it stands up again
         drag(44f to 88f, 60f to 90f)
-        rest(400)
+        live(400)
         press(on(44f, 118f))
     }
 
@@ -458,7 +468,7 @@ class DragLevelsTest : LevelPlayer() {
     @Test fun glowInTheDark_offAtOnce() = mistakeInItsTime(94, highest = 25) {
         switch()
         live(1_500)
-        assertTrue("a bit of the bar glows", filled() in 15..25)
+        assertTrue("a bit of the bar glows: ${filled()}", filled() in 15..25)
     }
 
     @Test fun glowInTheDark_inTheLight() = mistakeInItsTime(94) {

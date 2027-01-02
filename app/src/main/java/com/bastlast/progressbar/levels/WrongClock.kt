@@ -1,33 +1,46 @@
 package com.bastlast.progressbar.levels
 
 import android.graphics.Canvas
+import android.graphics.PointF
 import android.os.Bundle
-import android.view.Gravity
 import android.view.MotionEvent
-import android.view.ViewGroup
-import android.widget.TextView
+import android.view.View
+import androidx.annotation.VisibleForTesting
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.constraintlayout.widget.ConstraintLayout.LayoutParams.UNSET
-import androidx.constraintlayout.widget.ConstraintLayout.LayoutParams.WRAP_CONTENT
-import androidx.core.graphics.withRotation
+import androidx.core.view.doOnLayout
 import androidx.core.view.updateLayoutParams
 import com.bastlast.progressbar.R
+import com.bastlast.progressbar.Sound
 import java.util.Calendar
 import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.hypot
+import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sin
 import kotlin.random.Random
 
-/** The clock of the game is wrong: turn its hands to the time it really is. */
+/**
+ * The cuckoo clock of the game is wrong: turn its hands to the time it really is. Its cuckoo comes out now and then to
+ * see, shakes its head at any other time, and sings at the right one.
+ *
+ * HARDCORE: the clock is seen in a mirror, its hands go the other way round, and no plate tells the time they show.
+ */
 class WrongClock : Level() {
-    private val sketch by lazy { Sketch(this, R.string.scene58, ::step) { drawLevel(it) } }
-    private val digits by lazy { TextView(this) }
+    private val scene: Scene by lazy { Scene(this, R.string.scene58, behind = true, step = ::step, draw = { paint() }, touch = ::touch) }
+    private val crayon by lazy { Crayon(scene) }
 
     /** What the hands show, in minutes since noon or midnight: at first at least three hours away. */
-    private var shown = (now() + Random.nextInt(185, 535)) % HALF_DAY
+    @VisibleForTesting
+    internal var shown = (now() + Random.nextInt(185, 535)) % HALF_DAY
+        private set
+
+    /** Which way the hands go round for the finger. */
+    @VisibleForTesting
+    internal val way get() = hard(1, -1)
+    override val fuse = 50
 
     /** How far round a turn of the hand held goes, in minutes; none is held at 0. */
     private var turning = 0
@@ -36,36 +49,27 @@ class WrongClock : Level() {
 
     /** For how long it has been right, in seconds. */
     private var correctFor = 0f
-    private var hiccup = 0f
+
+    /** The cuckoo: how far out of its door, how much it still says no, and when it comes to see. */
+    private var out = 0f
+    private var no = 0f
+    private var nextLook = 2.5f
 
     /** In the middle, or a little to the left on a small screen, where the clues would cover it. */
-    private val centreX get() = min(bar.left + bar.width / 2f, bar.right - CLUES_DP * sketch.dp - radius)
-    private val radius get() = (digits.top - 24 * sketch.dp) / 2
-    private val centreY get() = 18 * sketch.dp + radius
+    @VisibleForTesting
+    internal val middle get() = PointF(min(0f, scene.reach - CLUES - RADIUS), 8f)
+    private val low get() = scene.edges.bottom - BAR_UP
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        bar.updateLayoutParams<ConstraintLayout.LayoutParams> {
-            topToTop = UNSET
-            bottomMargin = (52 * sketch.dp).toInt()
-        }
         number.updateLayoutParams<ConstraintLayout.LayoutParams> {
             startToStart = R.id.bar
             endToEnd = UNSET
             verticalBias = 0.08f
         }
-        digits.textSize = 24f
-        digits.gravity = Gravity.CENTER
-        val place = ConstraintLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply {
-            startToStart = R.id.bar
-            endToEnd = R.id.bar
-            bottomToTop = R.id.bar
-            bottomMargin = (6 * sketch.dp).toInt()
-        }
-        findViewById<ViewGroup>(R.id.level).addView(digits, 0, place)
-        sketch.keepScreenOn = true
-        sketch.show()
-        every(Sketch.FRAME_MS) { sketch.tick() }
+        number.textSize = 76f
+        scene.keepScreenOn = true
+        findViewById<View>(R.id.level).doOnLayout { bar.translationY = low * scene.unit }
     }
 
     private fun now(): Float {
@@ -75,14 +79,16 @@ class WrongClock : Level() {
 
     private fun away() = abs(shown - now()).let { min(it, HALF_DAY - it) }
 
-    override fun onTouchEvent(event: MotionEvent): Boolean {
-        val x = event.x - centreX
-        val y = event.y - centreY
+    private fun touch(action: Int, finger: PointF) {
+        val x = (finger.x - middle.x) * way
+        val y = finger.y - middle.y
         val angle = Math.toDegrees(atan2(x, -y).toDouble()).toFloat()
-        when (event.actionMasked) {
+        when (action) {
             MotionEvent.ACTION_DOWN -> {
-                turning = if (hypot(x, y) < radius * 1.25f) handAt(angle, hypot(x, y)) else 0
+                turning = if (hypot(x, y) < RADIUS * 1.35f) handAt(angle, hypot(x, y)) else 0
                 moved = false
+                // Poked in its door, it comes to see who it is
+                if (turning == 0 && abs(x) < 34 && y < -RADIUS) nextLook = 0f
             }
             MotionEvent.ACTION_MOVE -> if (turning > 0) {
                 shown = (shown + between(lastAngle, angle) / 360 * turning + HALF_DAY) % HALF_DAY
@@ -90,67 +96,61 @@ class WrongClock : Level() {
             }
             MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                 if (turning > 0 && moved && away() > CLOSE_ENOUGH) {
-                    hiccup = 1f
+                    no = 1f
+                    play(Sound.CLICK)
                 }
                 turning = 0
             }
         }
         lastAngle = angle
-        return true
     }
 
     /** The closest hand, but the short one is out of reach near the edge. */
     private fun handAt(angle: Float, distance: Float): Int {
         val hours = abs(between(shown / 2, angle))
         val minutes = abs(between(shown * 6 % 360, angle))
-        return if (distance < radius * 0.65f && hours < minutes) HALF_DAY else HOUR
+        return if (distance < RADIUS * 0.65f && hours < minutes) HALF_DAY else HOUR
     }
 
     /** The shortest way from an angle to another. */
     private fun between(from: Float, to: Float) = ((to - from) % 360 + 540) % 360 - 180
 
-    private fun step(elapsed: Float) {
-        hiccup = (hiccup - elapsed / 0.6f).coerceAtLeast(0f)
-        correctFor = if (away() <= CLOSE_ENOUGH) correctFor + elapsed else 0f
+    private fun step(seconds: Float) {
+        if (away() <= CLOSE_ENOUGH && correctFor == 0f) play(Sound.CUCKOO)
+        correctFor = if (away() <= CLOSE_ENOUGH) correctFor + seconds else 0f
         filled = (correctFor * FULL).toInt()
+        no = max(0f, no - seconds / 1.1f)
+        nextLook -= seconds
+        if (nextLook < -LOOKING) nextLook = 3f + Random.nextFloat() * 3
+        out = out.towards(if (correctFor > 0) 1f else if (no > 0.1f) 0.9f else if (nextLook < 0) 0.72f else 0f, if (correctFor > 0) 7f else 11f, seconds)
+    }
+
+    private fun Canvas.paint() = crayon.run {
+        canvas = this@paint
+        val (x, y) = middle.x to middle.y
+        pendulum(x, y + RADIUS + 16, low - 42)
+        chalet(x, y, RADIUS, !isHard)
+        val song = if (correctFor > 0) min(1f, correctFor * 3) else 0f
+        cuckoo(x, y - RADIUS - 8, out, if (song > 0) 0f else sin(time * 2.6f) * way, no, song)
+        if (song > 0) cuckooSong(x, y - RADIUS - 30, song)
+        cuckooDial(x, y, RADIUS, isHard)
+        carvedHand(x, y, shown / 2 * way, RADIUS * 0.55f, 8f, ink)
+        carvedHand(x, y, shown * 6 * way, RADIUS * 0.84f, 5f, fill)
+        at(x, y, turn = Calendar.getInstance()[Calendar.SECOND] * 6f * way) { line(0f, 14f, 0f, -RADIUS + 8, shade(0.6f), 2f) }
+        disc(x, y, 6f, ink)
+        disc(x, y, 2.5f, ground)
         val minutes = shown.toInt()
-        val text = String.format(Locale.getDefault(), "%d:%02d", (minutes / HOUR + 11) % 12 + 1, minutes % HOUR)
-        digits.translationX = centreX - bar.left - bar.width / 2f
-        if (digits.text.toString() != text) {
-            digits.text = text
-        }
+        if (!isHard) write(String.format(Locale.getDefault(), "%d:%02d", (minutes / HOUR + 11) % 12 + 1, minutes % HOUR), x, y + RADIUS + 19, 18f, ink)
     }
 
-    private fun Sketch.drawLevel(canvas: Canvas) {
-        canvas.drawCircle(centreX, centreY, radius, stroke(ink, 4f))
-        for (hour in 0 until 12) {
-            canvas.withRotation(hour * 30f, centreX, centreY) {
-                val long = if (hour % 3 == 0) 16 else 8
-                canvas.drawLine(centreX, centreY - radius + 8 * dp, centreX, centreY - radius + (8 + long) * dp, stroke(ink, 3f))
-            }
-        }
-        drawHand(canvas, shown / 2, 0.5f, 11f, ink)
-        drawHand(canvas, shown * 6, 0.8f, 6f, fill)
-        // Alive, and startled when the hands are let go at the wrong time
-        val second = Calendar.getInstance()[Calendar.SECOND] * 6 + sin(hiccup * 22) * hiccup * 14
-        canvas.withRotation(second, centreX, centreY) {
-            canvas.drawLine(centreX, centreY + radius * 0.16f, centreX, centreY - radius * 0.86f, stroke(ink, 1.5f))
-        }
-        canvas.drawCircle(centreX, centreY, 7 * dp, solid(ink))
-        canvas.drawCircle(centreX, centreY, 2.5f * dp, solid(ground))
-    }
-
-    private fun Sketch.drawHand(canvas: Canvas, angle: Float, length: Float, thickness: Float, color: Int) {
-        canvas.withRotation(angle, centreX, centreY) {
-            canvas.drawLine(centreX, centreY, centreX, centreY - radius * length, stroke(ground, thickness + 4))
-            canvas.drawLine(centreX, centreY, centreX, centreY - radius * length, stroke(color, thickness))
-        }
-    }
-
-    private companion object {
-        const val CLUES_DP = 232
-        const val HOUR = 60
-        const val HALF_DAY = 720
-        const val CLOSE_ENOUGH = 4f
+    internal companion object {
+        /** The width of the clues, from the end of the bar; how far that one is from the bottom of the screen. */
+        const val CLUES = 262f
+        const val BAR_UP = 24f
+        const val RADIUS = 88f
+        private const val LOOKING = 1.3f
+        private const val HOUR = 60
+        private const val HALF_DAY = 720
+        private const val CLOSE_ENOUGH = 4f
     }
 }

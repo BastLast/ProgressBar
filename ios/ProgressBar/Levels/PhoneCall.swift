@@ -4,6 +4,8 @@ import UIKit
 ///
 /// The sensor above the screen says when an ear is there, but an iPhone may keep it asleep while a game lies on
 /// its side, and an iPad has none: holding it still, upright and turned, as one does at the ear, counts too.
+///
+/// HARDCORE: it does not always ring, and nobody is there between two calls.
 final class PhoneCall: Level {
     /// The end is only murmured: an ear is there.
     override func loudness(of sound: Sounds.Name) -> Float { sound == .win ? 0.25 : 0 }
@@ -11,15 +13,28 @@ final class PhoneCall: Level {
     private let handset = Shape()
     private var waves: [Shape] = []
     /// How long the handset still has to fall back, from 1 to 0.
-    private var lifted = 0.0
+    private(set) var lifted = 0.0, life = 0.0
+    /// How loud it rings, from 0 to 1, for who has to live beside it.
+    private(set) var noise: CGFloat = 0
+    private var neighbours: [Picture] = []
+    /// In the hard version: whether the last call was taken.
+    private var isTaken = false
+    /// In seconds: how long it rings and is silent, and how late one may be.
+    private static let call = 4.5, silence = 2.8, late = 0.8
+    override var fuse: Double { 40 }
     private var first: SIMD3<Double>?, up = SIMD3<Double>(0, 0.5, 0.87)
     private var standing: Standing?, raised = 0.0
     private var near = 0.0, upright = 0.0, ring = 0.6
     /// Where the telephone stands.
-    private var ground: CGFloat { below + 46 }
+    private var ground: CGFloat { barY + 160 }
     override var usesMotion: Bool { true }
 
     override func build() {
+        bar.center.y = ground + 8
+        for (x, area, draw) in [(0, CGRect(x: -barWidth / 2, y: 160, width: barWidth, height: 60), shelf), (-0.55, CGRect(x: -62, y: -30, width: 124, height: 192), parrot), (0.55, CGRect(x: -44, y: 0, width: 100, height: 162), vase)] as [(CGFloat, CGRect, (Picture) -> Void)] {
+            let place = x * barWidth / 2
+            neighbours.append(Picture(self, area.offsetBy(dx: place, dy: 0)) { on in on.at(place, 160) { draw(on) } })
+        }
         waves = (0..<4).map { _ in add(Shape(stroke: paint.ink, width: 5), W / 2, ground - 58) }
         waves.forEach { $0.shape.fillColor = nil }
         add(telephone(), W / 2, ground)
@@ -86,8 +101,14 @@ final class PhoneCall: Level {
         path.close()
     }
 
+    /// Seconds since the first call, which a silence comes before in the hard version, then since the last one.
+    private var since: Double { hard(time, time - PhoneCall.silence) }
+    private var sinceCall: Double { since.truncatingRemainder(dividingBy: PhoneCall.call + PhoneCall.silence) }
+    /// Whether somebody is calling.
+    var isCalling: Bool { !isHard || since >= 0 && sinceCall < PhoneCall.call }
+
     /// Twice, then a silence.
-    private var isRinging: Bool { let beat = time.truncatingRemainder(dividingBy: 3); return lifted == 0 && (beat < 0.6 || (beat > 0.9 && beat < 1.5)) }
+    private var isRinging: Bool { let beat = since.truncatingRemainder(dividingBy: hard(3, 1.5)); return lifted == 0 && isCalling && (beat < 0.6 || (beat > 0.9 && beat < 1.5)) }
 
     /// The handset jumps on its hooks, and the noise spreads on both sides.
     private func drawRinging() {
@@ -104,6 +125,13 @@ final class PhoneCall: Level {
 
     override func closed() { super.closed(); game.sensors.watchProximity(false) }
 
+    /// Picked up while it rings, or hardly later. A call taken stays so until the next one, even where the ear is lost.
+    private func mind(_ isAtEar: Bool) {
+        if isCalling { isTaken = isAtEar; return }
+        guard isAtEar && !isTaken else { return }
+        if since >= 0 && sinceCall < PhoneCall.call + PhoneCall.late { isTaken = true } else { fall() }
+    }
+
     override func down(_ p: CGPoint) {
         // Picked up with a finger, the handset falls back
         if lifted == 0 && abs(p.x - W / 2) < 104 && p.y > ground - 128 && p.y < ground + 14 { lifted = 1 }
@@ -111,12 +139,16 @@ final class PhoneCall: Level {
 
     override func moved(_ motion: Motion, _ dt: Double) {
         up = motion.held
-        if first == nil && time > 0.5 { first = up; standing = Standing(motion) }
+        // Not at the ear, as after a fall: it could never be brought back there
+        if first == nil && time > 0.5 && !game.sensors.isNear { first = up; standing = Standing(motion) }
         raised = standing?.share(motion) ?? 0
     }
 
     override func tick(_ dt: Double) {
         lifted = max(0, lifted - dt / 0.7)
+        life += dt
+        noise = noise.towards(isRinging ? 1 : 0, 14, dt)
+        neighbours.dropFirst().forEach { $0.redraw() }
         drawRinging()
         ring -= dt
         if ring <= 0 && isRinging && !game.sensors.isNear { ring = 0.12; tap(.heavy) }
@@ -126,10 +158,13 @@ final class PhoneCall: Level {
         }
         let turned = acos((first * up).sum().clamped(-1, 1)) * 180 / .pi
         // Near something and turned since it arrived: a hand on the sensor is not an ear
-        near = game.sensors.isNear && turned > 35 && abs(up.z) < 0.9 ? near + dt : 0
-        upright = raised > 0.6 && abs(up.z) < 0.75 && turned > 35 ? upright + dt : 0
+        let isNear = game.sensors.isNear && turned > 35 && abs(up.z) < 0.9, isUpright = raised > 0.6 && abs(up.z) < 0.75 && turned > 35
+        // A sensor that loses the ear for an instant does not cost all that was heard
+        near = isNear ? near + dt : max(0, near - dt * 2)
+        upright = isUpright ? upright + dt : max(0, upright - dt * 2)
         // Silent as soon as it is picked up
         if isRinging && turned < 20 && !game.sensors.isNear { Sounds.shared.play(.ring) }
+        if isHard { mind(isNear || isUpright && upright > 0.3) }
         filled = max(near / 1.5, upright / 2.5) * 100
         if isWon { UINotificationFeedbackGenerator().notificationOccurred(.success) }
     }

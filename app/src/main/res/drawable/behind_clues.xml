@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Keeps the clues legible over any scene: what is behind steps back -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/behind_clues" />
+    <corners android:radius="14dp" />
+</shape>

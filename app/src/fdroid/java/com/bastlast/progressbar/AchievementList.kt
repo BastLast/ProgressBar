@@ -15,11 +15,11 @@ class AchievementList : Screen(R.layout.activity_achievement_list) {
     override fun onResume() {
         super.onResume()
         findViewById<TextView>(R.id.achievements_title).text =
-            getString(R.string.achievements_title, Trophies.countEarned(this), Achievement.entries.size)
+            getString(R.string.achievements_title, Trophies.countEarned(this), Achievements.all(this).size)
         val list = findViewById<GridLayout>(R.id.trophies)
-        Achievement.entries.forEach { achievement ->
-            if (list.childCount <= achievement.ordinal) layoutInflater.inflate(R.layout.achievement_row, list)
-            fill(list.getChildAt(achievement.ordinal) as ViewGroup, achievement)
+        Achievements.all(this).forEachIndexed { index, achievement ->
+            if (list.childCount <= index) layoutInflater.inflate(R.layout.achievement_row, list)
+            fill(list.getChildAt(index) as ViewGroup, achievement)
         }
     }
 

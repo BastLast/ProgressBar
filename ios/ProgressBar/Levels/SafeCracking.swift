@@ -5,12 +5,23 @@ import UIKit
 /// notches are not shown but felt, as `SafeLock` tells, in the hand first, then by the pointer, the ring around the dial
 /// and a faint noise. Staying on one draws its bolt and fills a third of the bar. Gravity tells how far the phone is
 /// turned, or the gyroscope when it lies flat. A finger does not turn the dial: the safe leans, as the phone should.
+///
+/// HARDCORE: a watchman goes by, now and then. His light is seen under the door first; as long as it is in the room, the
+/// phone must be still. See SafeCrackingHard.
 final class SafeCracking: Level {
+    override var isStepFelt: Bool { false }
+
     /// How much faster than the phone the dial turns.
     private static let gear = 3.0
     private(set) var lock = SafeLock()
     /// How far the phone is turned clockwise, in degrees.
     private var angle = 0.0, before: Double?
+
+    private lazy var stage = Scenery(self)
+    private lazy var raccoon = Raccoon(stage, paint)
+    private(set) lazy var watchman: Watchman? = isHard ? Watchman(stage, paint, over: self) : nil
+    private let sack = UIView()
+    override var fuse: Double { 75 }
 
     /// All is drawn around the middle of the dial; the door is 360 wide and 186 high.
     private let safe = UIView(), treasure = UIView(), door = UIView(), dial = UIView(), knob = UIView()
@@ -35,6 +46,9 @@ final class SafeCracking: Level {
         func box(_ x: CGFloat, _ y: CGFloat, _ width: CGFloat, _ height: CGFloat, _ round: CGFloat) -> (UIBezierPath) -> Void {
             { $0.append(UIBezierPath(roundedRect: CGRect(x: x, y: y, width: width, height: height), cornerRadius: round)) }
         }
+        stage.box(-stage.right - 20, 216, stage.right + 20, stage.low + 20, stage.shade(0.12))
+        stage.line(-stage.right - 20, 216, stage.right + 20, 216, stage.shade(0.24), 3)
+        _ = watchman
         for view in [safe, treasure, door, dial] { view.isUserInteractionEnabled = false }
         add(safe, W / 2, barY + 122 * size)
         // What was worth so many bolts: bars
@@ -91,7 +105,29 @@ final class SafeCracking: Level {
         pointer.piece(size, stroke: metal, width: 5, triangle)
         pointer.piece(size, fill: paint.ink, triangle)
         dial.addSubview(pointer.at(0, -88 * size))
+        buildSack()
+        insertSubview(raccoon, aboveSubview: safe)
+        raccoon.at(W / 2, barY)
+        if let watchman { watchman.light.at(W / 2, barY); addSubview(watchman.light) }
         lay()
+    }
+
+    /// Still empty.
+    private func buildSack() {
+        func cloth(_ path: UIBezierPath) {
+            path.move(to: CGPoint(x: -26, y: -4))
+            path.bend(-34, -34, -8, -38, -9, -42)
+            path.addLine(to: CGPoint(x: 9, y: -42))
+            path.bend(8, -38, 34, -34, 26, -4)
+            path.addQuadCurve(to: CGPoint(x: -26, y: -4), controlPoint: CGPoint(x: 0, y: 6))
+        }
+        sack.piece(fill: stage.shade(0.42), cloth)
+        sack.facet(stage.shade(0.42), (-11, -52), (0, -42), (11, -52))
+        sack.line(-9, -38, 9, -38, paint.fill, 5)
+        sack.box(-15, -22, 15, -14, round: 4, paint.ground)
+        sack.isUserInteractionEnabled = false
+        // The watchman has his door there
+        if !isHard { stage.addSubview(sack.at(262, 216)) }
     }
 
     override func moved(_ motion: Motion, _ dt: Double) {
@@ -145,8 +181,12 @@ final class SafeCracking: Level {
             drawn[index] += (CGFloat(goal) - drawn[index]) * CGFloat(1 - exp(-dt * 18))
         }
         leaning = min(1, leaning + dt / 1.5)
+        raccoon.live(CGFloat(dt), angle: CGFloat(angle), felt: CGFloat(kick), near: CGFloat(lock.near), isGlad: clack > 0.1 || lock.isOpen, isAfraid: watchman?.isNear == true)
+        let loot = CGFloat((opening - 0.5) * 2).clamped(0, 1)
+        sack.transform = .init(scaleX: 1 + 0.45 * loot, y: 1 + 0.75 * loot)
         invite(dt)
         if lock.isOpen { opening += dt }
+        if let watchman, !lock.isOpen, watchman.sees(angle, dt) { fall(); return }
         lay()
         // The last point is that of the door
         let share = opening >= 1.1 ? 100 : (Double(lock.drawn) + lock.held) * 33
@@ -170,6 +210,12 @@ final class SafeCracking: Level {
         teeth.impactOccurred(intensity: CGFloat(tooth))
         teeth.prepare()
         Sounds.shared.play(.press, share: Float(tooth * 0.8), degree: Int(lock.held * 5))
+    }
+
+    /// It is still glad while the bar is won.
+    override func advance(_ dt: Double) {
+        super.advance(dt)
+        if isWon { raccoon.live(CGFloat(dt), angle: CGFloat(angle), felt: 0, near: 0, isGlad: true, isAfraid: false) }
     }
 
     private func lay() {

@@ -13,7 +13,17 @@ Stubborn,Win a level after spending ten minutes on it.,False,,Revealed,30,12
 Rematch,Come back and win a level you had left.,False,,Revealed,25,13
 Practice Makes Perfect,Make 100 mistakes.,True,100,Revealed,20,14
 Just for Fun,Replay and win 10 levels you had already won.,True,10,Revealed,15,15
-Cool Head,The button was tempting.,False,,Hidden,15,16
-Steady Hand,One move was enough.,False,,Hidden,20,17
-Purr,It was no use at all. It was kind.,False,,Hidden,10,18
-In Good Company,It came in handy after all.,False,,Hidden,10,19
+Home made,Make a level and win it.,False,,Revealed,10,16
+Not a bar in sight,Make and win a level that has no bar at all.,False,,Revealed,20,17
+Chain reaction,Finish a chain of three levels or more.,False,,Revealed,25,18
+Your turn,Share a level or a chain.,False,,Revealed,15,19
+You have mail,Receive a level or a chain thanks to a code.,False,,Revealed,10,20
+Ouch,Break your first bar in a HARDCORE run.,False,,Revealed,5,21
+Unbreakable,Reach the end of a HARDCORE run.,False,,Revealed,80,22
+Not a scratch,Win ten levels in a row without breaking a bar in a HARDCORE run.,False,,Revealed,25,23
+Tenth round,In a HARDCORE run win a level that broke nine bars or more.,False,,Revealed,15,24
+Masterstroke,Finish a HARDCORE run with fewer than 50 broken bars.,False,,Revealed,50,25
+Cool Head,The button was tempting.,False,,Hidden,15,26
+Steady Hand,One move was enough.,False,,Hidden,20,27
+Purr,It was no use at all. It was kind.,False,,Hidden,10,28
+In Good Company,It came in handy after all.,False,,Hidden,10,29

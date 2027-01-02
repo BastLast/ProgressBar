@@ -18,7 +18,12 @@ import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.sin
 
-/** A USB key never goes in at the first try, nor once flipped: it has to be flipped again. The bar is its socket. */
+/**
+ * A USB key never goes in at the first try, nor once flipped: it has to be flipped again. The bar is the battery of a
+ * robot, which sleeps until the key is in its side.
+ *
+ * HARDCORE: it is refused four times, a lamp for each, and never twice by the same side: the robot would not forgive it.
+ */
 class UsbKey : Level() {
     private val scene: Scene by lazy { Scene(this, R.string.scene81, step = ::step, draw = { paint() }, touch = ::touch) }
 
@@ -36,6 +41,16 @@ class UsbKey : Level() {
     private var moved = false
     private var bump = 0f
     private var inside = false
+
+    /** How many times it was refused, by which side the last time, and how many lamps that is worth in the hard version. */
+    private var refused = 0
+    private var last: Boolean? = null
+    private val robot by lazy { Robot(scene, lamps = if (isHard) REFUSALS else 0) }
+
+    override val fuse = 25
+
+    /** Until the robot has stretched. */
+    override val isWinSeen get() = filled < FULL || robot.awakeFor > 0.9f
     private var flow = 0f
 
     private val home get() = -scene.reach + BODY / 2
@@ -72,7 +87,7 @@ class UsbKey : Level() {
 
     private fun flip() {
         isFaceUp = !isFaceUp
-        ready = tried.size == 2
+        ready = tried.size == 2 && refused >= hard(2, REFUSALS)
     }
 
     private fun push(to: Float) {
@@ -84,6 +99,12 @@ class UsbKey : Level() {
         if (ready) {
             inside = true
         } else {
+            if (isHard && last == isFaceUp) {
+                fall()
+                return
+            }
+            last = isFaceUp
+            refused++
             tried += isFaceUp
             bump = 1f
             shake()
@@ -91,6 +112,7 @@ class UsbKey : Level() {
     }
 
     private fun step(seconds: Float) {
+        robot.step(seconds, bump, isAwake = flow == 1f, isCross = isHard && last == isFaceUp && way > contact * 0.35f)
         turned = turned.towards(if (isFaceUp) 0f else 1f, 12f, seconds)
         bump = (bump - seconds * 2.4f).coerceAtLeast(0f)
         if (inside) {
@@ -109,9 +131,10 @@ class UsbKey : Level() {
     private fun Canvas.paint() {
         val jolt = sin(bump * 6 * PI.toFloat()) * bump * 6
         withTranslation(0f, MIDDLE) {
+            robot.run { paint(SOCKET, scene.reach, jolt / 2, refused) }
             withTranslation(jolt / 2) { socket(behind = true) }
             // After two failures the key fidgets, as if to ask for one more try
-            val begging = if (tried.size == 2 && !ready && grip == null) max(0f, sin(scene.time * 2.4f) - 0.6f) * sin(scene.time * 42) * 9 else 0f
+            val begging = if (tried.size == 2 && refused >= hard(2, REFUSALS) && !ready && grip == null) max(0f, sin(scene.time * 2.4f) - 0.6f) * sin(scene.time * 42) * 9 else 0f
             withTranslation(home + way - abs(jolt)) {
                 withRotation(begging) { withScale(1f, max(0.05f, abs(cos(turned * PI.toFloat())))) { key(turned < 0.5f) } }
             }
@@ -189,6 +212,7 @@ class UsbKey : Level() {
         const val PLUG = 66f
         const val SOCKET = 20f
         const val STILL = 9f
+        const val REFUSALS = 4
 
         /** How much further than the socket the finger goes before the key butts. */
         const val FORCE = 6f

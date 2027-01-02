@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share">共有</string>
+    <string name="share_levels">全%1$dレベル</string>
+    <string name="share_in">%1$dレベルを%2$sで</string>
+    <string name="share_on">%1$sでプレイ</string>
+    <string name="share_run">Progressbarの全%1$dレベルを%2$sでクリアしました。これを超えられる？</string>
+    <string name="share_hard">ProgressbarのHARDCOREモード全%1$dレベルを%2$sでクリアしました。壊れたバー：%3$d。これを超えられる？</string>
+    <string name="share_end">Progressbarの全%1$dレベルをクリアしました。次はあなたの番！</string>
+</resources>

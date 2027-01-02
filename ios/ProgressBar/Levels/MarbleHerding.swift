@@ -1,8 +1,12 @@
 import UIKit
 
-/// The balls are afraid of the finger: they are not caught, they are driven into the pen.
+/// It is washing day, and the socks, rolled into balls, are afraid of the finger: they are not caught, they are driven
+/// into the machine.
+///
+/// HARDCORE: one of them is not white, and would dye all the others: it must stay out.
 final class MarbleHerding: Level {
-    private struct Ball { let body: Shape, eyes: Shape, pupils: Shape; var at: CGPoint, speed = CGPoint.zero, isIn = false, fear: CGFloat = 0 }
+    private struct Ball { let body: Picture, isDyed: Bool; var at: CGPoint, speed = CGPoint.zero, isIn = false, fear: CGFloat = 0 }
+    private var laundry: Laundry!
     private var balls: [Ball] = [], finger: CGPoint?
     private var penLeft: CGFloat { W - 204 }
     private var penRight: CGFloat { W - 48 }
@@ -13,33 +17,27 @@ final class MarbleHerding: Level {
     private var half: CGFloat { max(70, (bottom - top) * 0.27) }
     /// The balls still out.
     var strays: [CGPoint] { balls.filter { !$0.isIn }.map(\.at) }
+    var whites: [CGPoint] { balls.filter { !$0.isIn && !$0.isDyed }.map(\.at) }
+    var dyed: CGPoint? { balls.first(where: \.isDyed)?.at }
+    private lazy var white = hard(3, 4)
+    override var fuse: Double { 45 }
+
+    override var clueFloor: CGFloat { top - 8 }
 
     override func build() {
         number.font = Fonts.heavy(66)
         number.fit().at(W / 2, 48)
         bar.center.y = H - 38
-        let fence = Shape(stroke: paint.ink, width: 5)
-        fence.draw { path in
-            path.move(to: CGPoint(x: self.penLeft, y: self.door.y - self.half))
-            for p in [CGPoint(x: self.penLeft, y: self.top), CGPoint(x: self.penRight, y: self.top), CGPoint(x: self.penRight, y: self.bottom),
-                      CGPoint(x: self.penLeft, y: self.bottom), CGPoint(x: self.penLeft, y: self.door.y + self.half)] { path.addLine(to: p) }
-        }
-        add(fence, 0, 0)
-        let posts = Shape(fill: paint.ink, stroke: paint.ground, width: 2.5), middle = (penLeft + penRight) / 2
-        posts.draw { path in
-            var places = [CGPoint(x: self.penLeft, y: self.door.y - self.half), CGPoint(x: self.penLeft, y: self.door.y + self.half), CGPoint(x: self.penRight, y: self.door.y)]
-            for x in [self.penLeft, middle, self.penRight] { places += [CGPoint(x: x, y: self.top), CGPoint(x: x, y: self.bottom)] }
-            for post in places { path.append(UIBezierPath(ovalIn: CGRect(x: post.x - 8, y: post.y - 8, width: 16, height: 16))) }
-        }
-        add(posts, 0, 0)
-        for (index, place) in [(0.31, 0.27), (0.39, 0.77), (0.54, 0.46)].enumerated() {
-            let body = Shape(fill: paint.ink, stroke: paint.ground, width: 3), eyes = Shape(fill: paint.ground), pupils = Shape(fill: paint.ink)
-            body.draw { $0.append(UIBezierPath(ovalIn: CGRect(x: -20.5, y: -20.5, width: 41, height: 41))) }
-            body.addSubview(eyes)
-            body.addSubview(pupils)
+        laundry = Laundry(self, CGRect(x: penLeft, y: top - 8, width: penRight - penLeft, height: bottom - top + 16), gate: door.y - half...door.y + half, count: white)
+        laundry.build()
+        let places = [(0.31, 0.27), (0.39, 0.77), (0.54, 0.46)] + hard([], [(0.2, 0.6), (0.47, 0.12)])
+        for (index, place) in places.enumerated() {
             let at = CGPoint(x: W * CGFloat(place.0), y: top + (bottom - top) * CGFloat(place.1))
-            balls.append(Ball(body: add(body, at.x, at.y).named("ball\(index)"), eyes: eyes, pupils: pupils, at: at))
+            let body = Picture(self, CGRect(x: -32, y: -32, width: 64, height: 64)) { [unowned self] in self.draw($0, index) }
+            body.center = at
+            balls.append(Ball(body: body.named("ball\(index)"), isDyed: isHard && index == 4, at: at))
         }
+        balls.forEach { $0.body.redraw() }
     }
 
     override func down(_ p: CGPoint) { finger = p }
@@ -52,36 +50,34 @@ final class MarbleHerding: Level {
         for ball in balls {
             // Afraid, they shiver
             ball.body.center = ball.at + CGPoint(x: sin(CGFloat(time) * 70 + ball.at.x) * ball.fear * 1.6, y: 0)
-            if !ball.isIn { look(ball) }
+            ball.body.redraw()
+        }
+        laundry.live(time)
+        if balls.contains(where: { $0.isIn && $0.isDyed }) { fall() }
+    }
+
+    /// One turn of the drum, and they are clean.
+    override func advance(_ dt: Double) {
+        guard isWon, laundry.washing < 1.1 else { super.advance(dt); return }
+        laundry.wash(dt, time + laundry.washing)
+        let turn = CGFloat(min(7, laundry.washing * 11) * dt), middle = laundry.drum
+        for index in balls.indices where balls[index].isIn {
+            let way = balls[index].at - middle
+            balls[index].at = middle + CGPoint(x: way.x * cos(turn) - way.y * sin(turn), y: way.x * sin(turn) + way.y * cos(turn))
+            balls[index].body.center = balls[index].at
+            balls[index].body.redraw()
         }
     }
 
-    /// They keep an eye on the finger, wide open when it is near, or else on the pen.
-    private func look(_ ball: Ball) {
+    /// They keep an eye on the finger, wide open when it is near, or else on the machine. In it, they shut both.
+    private func draw(_ art: Picture, _ index: Int) {
+        let ball = balls[index], isDyed = ball.isDyed || isFallen && ball.isIn, colour = isDyed ? paint.fill : paint.ink, dark = isDyed ? paint.onFill : paint.ground
+        Laundry.sock(art, colour, isDyed: isDyed, kind: index, turn: ball.at.x / 20)
         let way = finger.map { $0 - ball.at } ?? CGPoint(x: 1, y: 0), far = max(1, hypot(way.x, way.y))
-        func draw(_ shape: Shape, _ radius: CGFloat, _ shift: CGFloat) {
-            shape.draw { path in
-                for x in [-7.5, 7.5] as [CGFloat] {
-                    path.append(UIBezierPath(ovalIn: CGRect(x: x + way.x / far * shift - radius, y: way.y / far * shift - 2 - radius, width: radius * 2, height: radius * 2)))
-                }
-            }
-        }
-        draw(ball.eyes, 6 + ball.fear * 1.6, 0)
-        draw(ball.pupils, 3.2 - ball.fear, 2.6)
-    }
-
-    /// At home, it has the colour of the bar and its eyes shut.
-    private func rest(_ ball: Ball) {
-        ball.body.shape.fillColor = paint.fill.cgColor
-        ball.pupils.isHidden = true
-        ball.eyes.shape.fillColor = nil
-        ball.eyes.shape.strokeColor = paint.onFill.cgColor
-        ball.eyes.shape.lineWidth = 2.8
-        ball.eyes.draw { path in
-            for x in [-7.5, 7.5] as [CGFloat] {
-                path.move(to: CGPoint(x: x - 4.5, y: 0))
-                path.addQuadCurve(to: CGPoint(x: x + 4.5, y: 0), controlPoint: CGPoint(x: x, y: -7))
-            }
+        for x in [-7.5, 7.5] as [CGFloat] {
+            if ball.isIn { art.stroke(.from(x - 4.5, 0) { $0.bend(x, -7, x + 4.5, 0) }, dark, 2.8); continue }
+            art.circle(x, -2, 6 + ball.fear * 1.6, dark)
+            art.circle(x + way.x / far * 2.6, -2 + way.y / far * 2.6, 3.2 - ball.fear, colour)
         }
     }
 
@@ -133,10 +129,11 @@ final class MarbleHerding: Level {
         let entered = ball.isIn && !balls[index].isIn
         balls[index] = ball
         guard entered else { return }
-        rest(ball)
         ball.body.hop(16)
         tap()
-        let count = balls.filter(\.isIn).count
-        if count < 3 { filled = Double(count) * 33 } else { after(0.35) { [unowned self] in self.filled = 100 } }
+        let count = balls.filter { $0.isIn && !$0.isDyed }.count
+        laundry.takes(count)
+        if ball.isDyed { return }
+        if count < white { filled = Double(count) * hard(33, 25) } else { after(0.35) { [unowned self] in self.filled = 100 } }
     }
 }

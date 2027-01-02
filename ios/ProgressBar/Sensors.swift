@@ -102,6 +102,45 @@ class Sensors {
     }
 }
 
+/// A knock comes out of the blue on a phone held still, is over at once, and pushes the phone away from the finger,
+/// through its screen. A hand that moves does none of the three, and does not count.
+struct KnockEar {
+    private struct Blow {
+        let start: Double
+        var end: Double
+        let wasCalm: Bool
+        /// At its strongest, and how much of it went through the screen.
+        var strength = 0.0, push = 0.0
+    }
+
+    private var blow: Blow?
+    /// The last time the phone was not still.
+    private var stirred = 0.0
+    private var smooth = SIMD3<Double>(0, 0.5, 0.87)
+
+    /// When the knock that has just ended began. Deaf, it still follows the hand.
+    mutating func hear(_ motion: Motion, _ dt: Double, at time: Double, isDeaf: Bool) -> Double? {
+        let jolt = motion.force - smooth, strength = length(jolt), isLoud = strength > 0.18
+        // What is still follows the hand, but hardly the jolts
+        smooth += jolt * min(1, dt * (isLoud ? 1.5 : 12))
+        let calm = time - stirred
+        if strength > 0.13 { stirred = time }
+        guard !isDeaf else { blow = nil; return nil }
+        if isLoud {
+            if blow == nil { blow = Blow(start: time, end: time, wasCalm: calm > 0.06) }
+            blow?.end = time
+            if strength > blow!.strength { blow?.strength = strength; blow?.push = abs(jolt.z) }
+        } else if let one = blow, time - stirred > 0.05 {
+            blow = nil
+            if one.wasCalm && one.end - one.start < 0.1 && one.push > one.strength * 0.5 { return one.start }
+        } else if let one = blow, time - one.start > 0.3 {
+            // Still trembling: it was the hand
+            blow = nil
+        }
+        return nil
+    }
+}
+
 /// How far the device stands up, from 0 to 1: on one of its ends for a game that lies on its side, as iPhones do.
 /// An iPad may be held upright from the start: it stands once raised, or once turned if it already did.
 struct Standing {
@@ -109,7 +148,9 @@ struct Standing {
 
     init(_ first: Motion) { isRaised = first.isPortrait && first.held.y < 0.6 }
 
-    func share(_ motion: Motion) -> Double { abs(isRaised ? motion.held.y : motion.held.x) }
+    func share(_ motion: Motion) -> Double { abs(way(motion)) }
+    /// The same, with its sign for the end it stands on.
+    func way(_ motion: Motion) -> Double { isRaised ? motion.held.y : motion.held.x }
 }
 
 #if DEBUG
@@ -158,6 +199,8 @@ final class FakeSensors: Sensors {
             case "north": now.heading = max(0, 150 - t * 60)
             case "spin": now.spin = -2
             case "face": held(0, 0, -1)
+            // Turned over slowly, then back
+            case "flip": let slope = (t < 4.6 ? max(0, 2.2 - t) : min(2.2, (t - 4.6) * 3)); held(0, sin(slope), -cos(slope))
             case "flat": held(0, 0, 1)
             case "upside": held(0, -0.95, 0.2)
             case "rock": held(sin(t * .pi) * 0.4, 0.4, 0.8)

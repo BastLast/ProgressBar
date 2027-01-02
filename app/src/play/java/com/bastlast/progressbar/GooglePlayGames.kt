@@ -63,14 +63,27 @@ object GooglePlayGames : Games {
         Achievement.REMATCH -> R.string.achievement_rematch
         Achievement.MISTAKES -> R.string.achievement_practice_makes_perfect
         Achievement.FOR_FUN -> R.string.achievement_just_for_fun
+        Achievement.HOME_MADE -> R.string.achievement_home_made
+        Achievement.NO_BAR -> R.string.achievement_not_a_bar_in_sight
+        Achievement.CHAIN_REACTION -> R.string.achievement_chain_reaction
+        Achievement.YOUR_TURN -> R.string.achievement_your_turn
+        Achievement.MAIL -> R.string.achievement_you_have_mail
+        Achievement.OUCH -> R.string.achievement_ouch
+        Achievement.UNBREAKABLE -> R.string.achievement_unbreakable
+        Achievement.NOT_A_SCRATCH -> R.string.achievement_not_a_scratch
+        Achievement.TENTH_ROUND -> R.string.achievement_tenth_round
+        Achievement.MASTERSTROKE -> R.string.achievement_masterstroke
         Achievement.COOL_HEAD -> R.string.achievement_cool_head
         Achievement.STEADY_HAND -> R.string.achievement_steady_hand
         Achievement.PURR -> R.string.achievement_purr
         Achievement.GOOD_COMPANY -> R.string.achievement_in_good_company
     }
 
-    override fun rank(activity: Activity, time: Long, answer: (Boolean) -> Unit) {
-        val id = activity.getString(R.string.leaderboard_speedrun)
+    override fun rank(activity: Activity, time: Long, answer: (Boolean) -> Unit) = submit(activity, activity.getString(R.string.leaderboard_speedrun), time, answer)
+
+    override fun rankClimb(activity: Activity, climb: Long, answer: (Boolean) -> Unit) = submit(activity, activity.getString(R.string.leaderboard_hardcore), climb, answer)
+
+    private fun submit(activity: Activity, id: String, time: Long, answer: (Boolean) -> Unit) {
         if (id.isEmpty()) {
             answer(false)
             return
@@ -78,8 +91,11 @@ object GooglePlayGames : Games {
         PlayGames.getLeaderboardsClient(activity).submitScoreImmediate(id, time).addOnCompleteListener { answer(it.isSuccessful) }
     }
 
-    override fun ranking(activity: Activity, answer: (Intent?) -> Unit) {
-        val id = activity.getString(R.string.leaderboard_speedrun)
+    override fun ranking(activity: Activity, answer: (Intent?) -> Unit) = show(activity, activity.getString(R.string.leaderboard_speedrun), answer)
+
+    override fun rankingOfClimbs(activity: Activity, answer: (Intent?) -> Unit) = show(activity, activity.getString(R.string.leaderboard_hardcore), answer)
+
+    private fun show(activity: Activity, id: String, answer: (Intent?) -> Unit) {
         if (id.isEmpty()) {
             answer(null)
             return

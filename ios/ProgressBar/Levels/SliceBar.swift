@@ -1,132 +1,100 @@
 import UIKit
 
-/// The bar is not too empty, it is too long: slice off what is empty.
+/// The bar is not too empty, it is too long: slice off what is empty. What is left stretches back to its length, fuller each
+/// time. See `CrabCut`. In the hard version there is only
+/// one cut, as near again, and what fills the bar comes and goes.
 final class SliceBar: Level {
-    private var fill: CGFloat = 0, end: CGFloat = 0
+    private lazy var crab = CrabCut(self)
+    /// How full it is, and where it ends while it grows back, as parts of its length.
+    private var full: CGFloat = 0.61, end: CGFloat = 1
+    /// Whether it stretches, after a cut in what was empty, rather than grows again.
+    private var isStretching = false
     private var from: CGPoint?
-    private var isBusy = false, cuts = 0
-    private let track = UIView(), inner = UIView(), scissors = UIView(), blades = [Shape(), Shape()]
-    private var falling: [(view: UIView, speed: CGFloat)] = []
-    override var overflow: CGRect { track.frame }
+    private var rest = 0.0, clock = 0.0, cuts = 0, isSolved = false
+    override var fuse: Double { 15 }
+    /// A long stroke begins at the top of the screen, where iOS has its own.
+    override var edges: UIRectEdge { .all }
+    override var overflow: CGRect { CGRect(x: barLeft, y: barY - 17, width: barWidth, height: 34) }
+
+    /// What fills the bar pushes against the void in jolts; in the hard version it goes and comes back.
+    var content: CGFloat {
+        if isStretching { return full * end }
+        return min(end, full + (isHard ? 0.09 * CGFloat(1 + cos(clock * 1.7)) / 2 : CGFloat(max(0, sin(clock * 4))) * 0.012))
+    }
 
     override func build() {
         bar.isHidden = true
-        fill = barWidth * 0.61
-        end = barWidth
-        track.backgroundColor = paint.track
-        track.clipsToBounds = true
-        track.layer.cornerRadius = 17
-        track.isUserInteractionEnabled = false
-        inner.backgroundColor = paint.fill
-        track.addSubview(inner)
-        addSubview(track)
-        lay(0)
-        drawScissors()
-        // They come and go under the bar, snipping
-        scissors.transform = .init(scaleX: 1.2, y: 1.2)
-        idle(add(scissors, W / 2, below + 8)) { .init(translationX: CGFloat(sin($0 * 1.1)) * 90, y: 0).scaledBy(x: 1.2, y: 1.2) }
-        snip()
+        filled = Double(full) * 100
+        crab.full = content
+        crab.step(0)
     }
 
-    /// Two halves turning around their screw, each with its blade, its shank and its ring.
-    private func drawScissors() {
-        for (blade, side) in zip(blades, [-1, 1] as [CGFloat]) {
-            blade.shape.fillColor = paint.ink.cgColor
-            blade.draw { path in
-                path.move(to: CGPoint(x: -side * 5, y: 6))
-                path.addLine(to: CGPoint(x: side * 4, y: 4))
-                path.addQuadCurve(to: CGPoint(x: -side, y: -48), controlPoint: CGPoint(x: side * 6, y: -26))
-                path.close()
-            }
-            let ring = Shape(stroke: paint.ink, width: 5)
-            ring.draw { path in
-                path.move(to: .zero)
-                path.addLine(to: CGPoint(x: -side * 5, y: 22))
-                path.append(UIBezierPath(ovalIn: CGRect(x: -side * 9 - 10, y: 20, width: 20, height: 26)))
-            }
-            blade.addSubview(ring)
-            scissors.addSubview(blade)
-        }
-        let screw = Shape(fill: paint.ground)
-        screw.draw { $0.append(UIBezierPath(ovalIn: CGRect(x: -2.5, y: -2.5, width: 5, height: 5))) }
-        scissors.addSubview(screw)
-    }
-
-    private func snip() {
-        let open = CGFloat(8 + 14 * abs(sin(time * 3.2))) * .pi / 180
-        blades[0].transform = .init(rotationAngle: -open)
-        blades[1].transform = .init(rotationAngle: open)
-    }
-
-    private func lay(_ push: CGFloat) {
-        track.frame = CGRect(x: barLeft, y: barY - 17, width: end, height: 34)
-        inner.frame = CGRect(x: 0, y: 0, width: min(end, fill + push), height: 34)
-    }
+    override func advance(_ dt: Double) { super.advance(dt); if isEnded { crab.step(dt) } }
 
     override func tick(_ dt: Double) {
-        snip()
-        if !isBusy { lay(CGFloat(max(0, sin(time * 4))) * 9) }
-        for index in falling.indices {
-            falling[index].speed += 1500 * CGFloat(dt)
-            falling[index].view.center.y += falling[index].speed * CGFloat(dt)
-            falling[index].view.transform = falling[index].view.transform.rotated(by: CGFloat(dt) * 0.6)
+        clock += isSolved ? 0 : dt
+        rest -= dt
+        if isSolved && rest < 0 {
+            // Once what was cut off is out of the way, it takes the longest place
+            end += CGFloat(dt) * 2
+        } else if !isSolved && end < 1 && rest < 0 {
+            end = min(1, end + CGFloat(dt) * (isStretching ? 1.6 : 1))
+            if end == 1 { isStretching = false }
         }
-        falling.filter { $0.view.center.y > H + 200 }.forEach { $0.view.removeFromSuperview() }
-        falling.removeAll { $0.view.center.y > H + 200 }
+        crab.end = min(1, end)
+        crab.full = isSolved ? crab.end : content
+        crab.isDone = isSolved
+        crab.step(dt)
+        if isSolved && end >= 1 { filled = 100 }
     }
 
     override func down(_ p: CGPoint) { from = p }
 
     override func move(_ p: CGPoint) {
-        guard let a = from, !isBusy, min(a.y, p.y) < barY - 17, max(a.y, p.y) > barY + 17 else { return }
+        guard isReady, let a = from, min(a.y, p.y) < barY - 17, max(a.y, p.y) > barY + 17 else { return }
         from = nil
         cut(a.x + (p.x - a.x) * (barY - a.y) / (p.y - a.y))
     }
 
-    /// A mere touch on the bar cuts it too, for who does not slice well.
+    /// A stroke that began or ended in the bar cuts it all the same, and so does a mere touch, for who does not slice well.
     override func up(_ p: CGPoint) {
-        if let a = from, !isBusy, abs(p.y - barY) < 30, p.distance(to: a) < 12 { cut(p.x) }
-        from = nil
+        defer { from = nil }
+        guard let a = from else { return }
+        if abs(p.y - a.y) > 20, min(a.y, p.y) < barY + 17, max(a.y, p.y) > barY - 17 {
+            cut(a.x + (p.x - a.x) * ((barY - a.y) / (p.y - a.y)).clamped(0, 1))
+        } else if abs(p.y - barY) < 30, p.distance(to: a) < 24 {
+            cut(p.x)
+        }
     }
 
+    /// Not while it grows back.
+    private var isReady: Bool { !isSolved && end >= 1 }
+
     private func cut(_ x: CGFloat) {
-        let x = x - barLeft
-        guard x > 20, x < end - 6 else { return }
+        let place = (x - barLeft) / barWidth, edge = content
+        guard isReady, place > 0.03, place < end - 0.01 else { return }
         cuts += 1
         Sounds.shared.play(.slice)
         tap(.medium)
-        if x < fill - 14 {
+        guard place >= edge - 0.03 else {
             // What is cut off the full part falls with the rest, then grows again
-            isBusy = true
-            drop(x, end, paint.track)
-            drop(x, fill, paint.fill)
-            let keep = end
-            end = x
-            lay(0)
-            shake(track)
-            after(0.8) { [unowned self] in self.end = keep; self.isBusy = false }
+            if isHard { fall(); return }
+            crab.drop(place, end, false)
+            crab.drop(place, edge, true)
+            end = place
+            rest = 0.6
+            shake()
             return
         }
-        let cut = max(x, fill)
-        drop(cut, end, paint.track)
-        end = cut
-        lay(0)
-        guard end - fill < 32 else { return }
-        if cuts == 1 { game.achievements.earn(.steadyHand) }
-        isBusy = true
-        after(0.35) { [unowned self] in
-            UIView.animate(withDuration: 0.26) { self.end = self.barWidth; self.fill = self.barWidth; self.lay(0) }
-            self.after(0.32) { [unowned self] in self.filled = 100 }
-        }
-    }
-
-    private func drop(_ from: CGFloat, _ to: CGFloat, _ color: UIColor) {
-        guard to - from > 2 else { return }
-        let piece = UIView(frame: CGRect(x: barLeft + from, y: barY - 17, width: to - from, height: 34))
-        piece.backgroundColor = color
-        piece.layer.cornerRadius = 12
-        piece.isUserInteractionEnabled = false
-        insertSubview(piece, belowSubview: track)
-        falling.append((piece, 0))
+        crab.drop(place, end, false)
+        end = place
+        isSolved = place - edge < hard(0.06, 0.05)
+        rest = 0.25
+        if isHard && !isSolved { fall(); return }
+        if isSolved && cuts == 1 { earn(.steadyHand) }
+        guard !isSolved else { return }
+        isStretching = true
+        full = edge / place
+        filled = Double(full) * 100
     }
 }

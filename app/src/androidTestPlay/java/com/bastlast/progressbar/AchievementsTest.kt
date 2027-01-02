@@ -15,6 +15,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.levels.LEVELS
 import com.bastlast.progressbar.levels.Level
 import com.bastlast.progressbar.levels.SleepingCat
+import com.bastlast.progressbar.levels.SliceBar
 import com.bastlast.progressbar.levels.id
 import com.bastlast.progressbar.levels.isPlayableOn
 import org.junit.After
@@ -287,7 +288,7 @@ class AchievementsTest : Player() {
     }
 
     @Test fun twoCutsAreTooMany() {
-        play(43) { slice(0.85f); rest(300); slice(0.625f) }
+        play(43) { slice(0.85f); rest(1_500); slice(onScreen { (this as SliceBar).content } + 0.02f); rest(800) }
         assertNotEarned(Achievement.STEADY_HAND)
     }
 
@@ -388,7 +389,7 @@ class AchievementsTest : Player() {
     @Test fun theCardCountsOnThePhoneAndTurnsItOnWhenTouched() {
         win(1)
         for (screen in listOf(MainActivity::class.java, TheEnd::class.java)) {
-            open(Intent(context, screen)).run { assertTrue(count(), "1/19" in count()) }
+            open(Intent(context, screen)).run { assertTrue(count(), "1/${Achievement.entries.size}" in count()) }
         }
         assertEquals("only counted", 0, games.connections)
         open(Intent(context, MainActivity::class.java)).press(R.id.achievements_card)
@@ -450,7 +451,7 @@ class AchievementsTest : Player() {
                 rest(300)
                 onScreen {
                     val looks = findViewById<ViewGroup>(R.id.looks).children.flatMap { sequenceOf(it.findViewById<View>(R.id.preview), it.findViewById(R.id.name)) }
-                    for (view in looks + listOf(R.id.play_games, R.id.achievements, R.id.tokens, R.id.code).map { findViewById(it) }) {
+                    for (view in looks + listOf(R.id.play_games, R.id.achievements, R.id.tokens).map { findViewById(it) }) {
                         val name = "${resources.getResourceEntryName(view.id)} in $look"
                         val seen = Rect().also(view::getGlobalVisibleRect)
                         assertTrue(name, view.isShown && seen.width() == view.width && seen.height() == view.height)

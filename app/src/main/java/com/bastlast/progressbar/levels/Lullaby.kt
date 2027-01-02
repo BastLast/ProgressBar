@@ -1,27 +1,30 @@
 package com.bastlast.progressbar.levels
 
-import android.graphics.Canvas
-import android.graphics.Path
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.os.Bundle
 import android.os.SystemClock
-import androidx.core.graphics.withClip
-import androidx.core.graphics.withTranslation
+import androidx.core.view.isInvisible
 import com.bastlast.progressbar.R
-import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.hypot
 import kotlin.math.min
-import kotlin.math.sin
 import kotlin.math.sqrt
 
-/** The bar wants to sleep: rock the phone from side to side, as slowly as its cradle. Shaking wakes it up. */
+/**
+ * The bar is a hammock, and its sloth cannot sleep: rock the phone from side to side, as slowly as the lantern. Shaking
+ * wakes it up. In the hard version it takes longer, and whoever wakes it falls.
+ */
 class Lullaby : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
-    private val sketch by lazy { Sketch(this, R.string.scene46, ::step) { drawLevel(it) } }
-    private var seconds = 0f
+    private val scene: Scene by lazy { Scene(this, R.string.scene46, step = ::step, draw = { sloth.draw(this) }) }
+    private val sloth by lazy { Sloth(scene) }
+    override val fuse = 45
+    private val swings get() = hard(SWINGS, HARD_SWINGS)
     private var lastEvent = 0L
+
+    /** For how long it has been shaken, in milliseconds, in the hard version: a single jolt does not wake it. */
+    private var shaken = 0L
 
     /** How far the phone leans to its side, in degrees, and the end of the swing going on. */
     private var lean: Float? = null
@@ -34,14 +37,11 @@ class Lullaby : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private var asleep = 0f
     private var awakeUntil = 0L
 
-    /** How open the eyes are. */
-    private var open = HALF_OPEN
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        sketch.keepScreenOn = true
-        sketch.show(over = true)
-        every(Sketch.FRAME_MS) { sketch.tick() }
+        // Startled once it is lost
+        scene.outlives = true
+        bar.isInvisible = true
     }
 
     override fun onResume() {
@@ -53,7 +53,12 @@ class Lullaby : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         val (right, up) = event.onScreen(this)
         val z = event.values[2]
         val now = event.timestamp / 1_000_000
-        if (abs(sqrt(right * right + up * up + z * z) - GRAVITY) > SHAKEN) {
+        val strength = sqrt(right * right + up * up + z * z)
+        if (isHard) {
+            val passed = (now - lastEvent).coerceAtMost(SHAKEN_MS)
+            shaken = if (strength > HARD_MOST || strength < HARD_LEAST) shaken + passed else (shaken - passed).coerceAtLeast(0)
+            if (shaken > SHAKEN_MS) return fall()
+        } else if (abs(strength - GRAVITY) > SHAKEN) {
             wake()
         }
         val angle = Math.toDegrees(atan2(right, hypot(up, z)).toDouble()).toFloat()
@@ -80,7 +85,7 @@ class Lullaby : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         } else if (abs(angle - end) > TURNED_BACK) {
             val lasted = endTime - lastEndTime
             if (abs(end - lastEnd) in SMALLEST_SWING..LARGEST_SWING && lasted in SHORTEST_SWING_MS..LONGEST_SWING_MS) {
-                asleep += 1f / SWINGS
+                asleep += 1f / swings
                 filled = (asleep * FULL + 0.5f).toInt()
             }
             lastEnd = end
@@ -103,70 +108,12 @@ class Lullaby : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         awakeUntil = now + AWAKE_MS
     }
 
-    private fun step(elapsed: Float) {
-        seconds += elapsed
-        val goal = if (SystemClock.uptimeMillis() < awakeUntil) 1f else HALF_OPEN * (1 - asleep)
-        open += (goal - open) * min(1f, elapsed * if (goal > open) 20 else 4)
-    }
-
-    private fun Sketch.drawLevel(canvas: Canvas) {
-        val swing = sin(seconds * 2 * PI.toFloat() / PERIOD_S)
-        val x = width / 2f
-        val eyes = number.y + number.height * 0.33f
-        for (side in listOf(-1, 1)) {
-            drawEye(canvas, x + side * 27 * dp, eyes)
-        }
-        drawCradle(canvas, x, (bar.bottom + height) / 2f + 52 * dp, swing)
-    }
-
-    /** An eye of the number, its lid as low as it is sleepy. */
-    private fun Sketch.drawEye(canvas: Canvas, x: Float, y: Float) {
-        val radius = 18 * dp
-        canvas.drawCircle(x, y, radius + 4 * dp, solid(ground))
-        val lid = y + radius * (1 - 2 * open)
-        canvas.withClip(x - radius * 2, lid, x + radius * 2, y + radius * 2) {
-            canvas.drawCircle(x, y + 3 * dp, 8 * dp, solid(ink))
-        }
-        canvas.drawCircle(x, y, radius, stroke(ink, 3f))
-        val half = sqrt((radius * radius - (lid - y) * (lid - y)).coerceAtLeast(0f))
-        if (open < 0.95f) {
-            canvas.drawLine(x - half, lid, x + half, lid, stroke(ink, 3f))
-        }
-        if (open < 0.12f) {
-            // Shut, with its lashes
-            for (i in -1..1) {
-                canvas.drawLine(x + i * 7 * dp, y + radius, x + i * 10 * dp, y + radius + 6 * dp, stroke(ink, 2.5f))
-            }
-        }
-    }
-
-    /** It rocks on its curved foot, at the pace the bar falls asleep to. */
-    private fun Sketch.drawCradle(canvas: Canvas, x: Float, floor: Float, swing: Float) {
-        val curve = 150 * dp
-        val angle = swing * 11
-        canvas.withTranslation(Math.toRadians(angle.toDouble()).toFloat() * curve, 0f) {
-            canvas.rotate(angle, x, floor - curve)
-            canvas.drawArc(x - curve, floor - 2 * curve, x + curve, floor, 64f, 52f, false, stroke(ink, 4f))
-            for (side in listOf(-1, 1)) {
-                canvas.drawLine(x + side * 34 * dp, floor - 34 * dp, x + side * 42 * dp, floor - 7 * dp, stroke(ink, 4f))
-            }
-            val hood = Path().apply {
-                moveTo(x - 60 * dp, floor - 66 * dp)
-                cubicTo(x - 66 * dp, floor - 112 * dp, x - 18 * dp, floor - 116 * dp, x - 8 * dp, floor - 66 * dp)
-                close()
-            }
-            canvas.drawPath(hood, solid(ground))
-            canvas.drawPath(hood, stroke(ink, 4f))
-            val basket = Path().apply {
-                moveTo(x - 62 * dp, floor - 66 * dp)
-                lineTo(x + 62 * dp, floor - 66 * dp)
-                cubicTo(x + 58 * dp, floor - 18 * dp, x + 34 * dp, floor - 18 * dp, x, floor - 18 * dp)
-                cubicTo(x - 34 * dp, floor - 18 * dp, x - 58 * dp, floor - 18 * dp, x - 62 * dp, floor - 66 * dp)
-                close()
-            }
-            canvas.drawPath(basket, solid(fill))
-            canvas.drawLine(x - 40 * dp, floor - 52 * dp, x + 40 * dp, floor - 52 * dp, stroke(ground, 3f))
-        }
+    private fun step(seconds: Float) {
+        sloth.sleep = filled / FULL.toFloat()
+        sloth.lean = (-(lean ?: 0f) / 30).coerceIn(-1f, 1f)
+        sloth.isStartled = isFallen || shaken > 0 || SystemClock.uptimeMillis() < awakeUntil
+        sloth.isDone = filled == FULL
+        sloth.step(seconds)
     }
 
     private companion object {
@@ -177,12 +124,16 @@ class Lullaby : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         /** From one side to the other: at least five degrees each way. */
         const val SMALLEST_SWING = 10f
         const val LARGEST_SWING = 90f
-        const val SHORTEST_SWING_MS = 500L
-        const val LONGEST_SWING_MS = 2_600L
+        const val SHORTEST_SWING_MS = 450L
+        const val LONGEST_SWING_MS = 3_500L
         const val TURNED_BACK = 3f
         const val SWINGS = 6
-        const val PERIOD_S = 2.8f
-        const val HALF_OPEN = 0.5f
+        const val HARD_SWINGS = 14
+
+        /** In the hard version: the least and the most it sleeps through, and how long a jolt may last. */
+        const val HARD_LEAST = 0.4f * GRAVITY
+        const val HARD_MOST = 1.4f * GRAVITY
+        const val SHAKEN_MS = 50L
         const val AWAKE_MS = 1_300L
     }
 }

@@ -17,8 +17,15 @@ extension SolveTests {
             let level = l as! MinuteStrike
             level.now = { Date(timeIntervalSince1970: 1_800_000_030) }
             wait(0.2); press("key"); XCTAssertFalse(isWon)
-            level.now = { Date(timeIntervalSince1970: 1_800_000_060) }
-            wait(0.2); press("key")
+            level.now = { Date(timeIntervalSince1970: 1_800_000_058) }
+            wait(2.6); press("key"); XCTAssertFalse(isWon)
+            // Seeing stars, he strikes nothing, but never for so long that the minute is lost
+            level.now = { Date(timeIntervalSince1970: 1_800_000_059) }
+            wait(1); press("key"); XCTAssertFalse(isWon)
+            wait(1.6)
+            // From one second before to one after
+            level.now = { Date(timeIntervalSince1970: 1_800_000_059) }
+            wait(0.2); XCTAssertEqual(l.bar.value, 100); press("key")
         case 56:
             let level = l as! Popcorn, p = at(W / 2, H - 60)
             level.down(p); wait(3); level.up(p); wait(0.5)
@@ -41,7 +48,7 @@ extension SolveTests {
             press("key")
             XCTAssertFalse(isWon)
             wait(1.5)
-            while level.reached < 97 { wait(1.0 / 60) }
+            while level.reached < 97 && !level.isFallen { wait(1.0 / 60) }
             press("key")
             wait(1)
         default: return false
@@ -53,6 +60,9 @@ extension SolveTests {
         [
             56: {
                 let p = self.at(300, 300)
+                // Let go while it pops, it stops there
+                self.level.down(p); self.wait(3); self.level.up(p); self.wait(6)
+                XCTAssertLessThan(self.level.filled, 90)
                 self.level.down(p); self.wait(12); self.level.up(p); self.wait(3)
                 for _ in 0..<5 { self.tap(p); self.wait(0.3) }
             },

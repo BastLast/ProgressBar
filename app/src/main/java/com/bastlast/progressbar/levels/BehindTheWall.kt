@@ -7,24 +7,27 @@ import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.View
 import androidx.annotation.VisibleForTesting
-import androidx.core.graphics.withRotation
-import androidx.core.graphics.withScale
-import androidx.core.graphics.withTranslation
+import androidx.core.view.doOnLayout
 import androidx.core.view.isInvisible
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.Scale
 import com.bastlast.progressbar.Sound
 import kotlin.math.abs
 import kotlin.math.min
+import kotlin.random.Random
 
 /**
- * The bar fills behind a wall: press when it must be full. It never slows down, and beats the time as it passes
- * the first two of four marks: the last two are for the player to count. Pressed right, the wall falls.
+ * Somebody unrolls a carpet, which is the bar, and goes on behind a house: open its door when they get there. They never
+ * slow down, and light a lamp at each of the four beats before the house; the four behind it are for the player to count.
+ * Opened in time, the door is all that is left standing around them.
+ *
+ * HARDCORE: they never walk twice at the same pace. Opened at the wrong time, the door is a fall.
  */
 class BehindTheWall : Level(R.layout.one_button) {
     private enum class State { RUNNING, SEEN, WON }
 
     private val scene: Scene by lazy { Scene(this, R.string.scene92, behind = true, step = ::step, draw = { paint() }) }
+    private val crayon by lazy { Crayon(scene) }
     private var state = State.RUNNING
 
     /** How far the bar is, 1 being its end, which it may pass unseen. */
@@ -33,19 +36,29 @@ class BehindTheWall : Level(R.layout.one_button) {
         private set
     private var seen = 0f
     private var clear = 0f
+    private var open = 0f
     private var misses = 0
     private var fingerDown = false
 
-    /** How lit each mark is. */
-    private val beats = FloatArray(MARKS)
+    /** Seconds from one end to the other. */
+    private val lasts by lazy { hard(FILLING_SECONDS, 100 / (18 + Random.nextFloat() * 14)) }
+    override val fuse = 30
+
+    /** How lit each lamp is. */
+    private val beats = FloatArray(BEATS)
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         scene.keepScreenOn = true
         bar.isInvisible = true
+        val button = findViewById<View>(R.id.button)
+        findViewById<View>(R.id.level).doOnLayout {
+            bar.translationY = GROUND * scene.unit
+            button.translationY = bar.top + bar.height / 2f + (GROUND + KEY_UNDER) * scene.unit - (scene.height + bar.bottom) / 2f
+        }
         // The instant that counts is when the finger lands, not when it leaves
-        findViewById<View>(R.id.button).setOnTouchListener { _, event ->
+        button.setOnTouchListener { _, event ->
             if (event.actionMasked == MotionEvent.ACTION_DOWN) {
                 fingerDown = true
                 stop()
@@ -65,11 +78,11 @@ class BehindTheWall : Level(R.layout.one_button) {
             return
         }
         seen = 0f
-        if (abs(way - 1) <= if (misses == 0) STRICT else LENIENT) {
+        if (abs(way - 1) <= hard(if (misses == 0) STRICT else LENIENT, WINDOW_SECONDS / lasts)) {
             state = State.WON
             play(Sound.CLICK)
         } else {
-            miss()
+            if (isHard) fall() else miss()
         }
     }
 
@@ -82,6 +95,7 @@ class BehindTheWall : Level(R.layout.one_button) {
     private fun step(seconds: Float) {
         beats.indices.forEach { beats[it] = (beats[it] - seconds * 1.6f).coerceAtLeast(0f) }
         clear = clear.towards(if (state == State.SEEN) 1f else 0f, 14f, seconds)
+        open = open.towards(if (state == State.RUNNING) 0f else 1f, 20f, seconds)
         when (state) {
             State.RUNNING -> run(seconds)
             State.SEEN -> {
@@ -100,12 +114,12 @@ class BehindTheWall : Level(R.layout.one_button) {
     }
 
     private fun run(seconds: Float) {
-        val before = (way * MARKS).toInt()
-        way += seconds / FILLING_SECONDS
-        val mark = (way * MARKS).toInt()
-        if (mark > before && mark <= MARKS / 2) {
-            beats[mark - 1] = 1f
-            play(Sound.STEP, Scale.speed(mark * 25), 0.6f)
+        val before = (way * 2 * BEATS).toInt()
+        way += seconds / lasts
+        val beat = (way * 2 * BEATS).toInt()
+        if (beat > before && beat <= BEATS) {
+            beats[beat - 1] = 1f
+            play(Sound.STEP, Scale.speed(beat * 12), 0.6f)
             scene.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
         }
         if (way > 1 + TOO_LATE) {
@@ -113,80 +127,38 @@ class BehindTheWall : Level(R.layout.one_button) {
         }
     }
 
-    private fun Canvas.paint() {
+    private fun Canvas.paint() = crayon.run {
+        canvas = this@paint
         val reach = scene.reach
-        drawRoundRect(-reach, -THICK, reach, THICK, THICK, THICK, scene.solid(scene.track))
+        val floor = GROUND - THICK
         val end = -reach + 2 * reach * min(way, 1f)
-        if (way > 0.01f) {
-            drawRoundRect(-reach, -THICK, maxOf(end, -reach + 2 * THICK), THICK, THICK, THICK, scene.solid(scene.fill))
-        }
-        marks()
-        wall()
-        if (state == State.SEEN) {
-            // Where it was: short of the end, or run out of it
-            val x = (-reach + 2 * reach * way).coerceAtMost(scene.edges.right - 12)
-            if (way > 1) {
-                drawLine(reach + 6, 0f, x, 0f, scene.line(scene.fill, 5f))
-            }
-            drawLine(x, -WALL - 10, x, THICK + 8, scene.line(scene.ground, 13f))
-            drawLine(x, -WALL - 10, x, THICK + 8, scene.line(scene.ink, 6f))
-        }
-    }
-
-    /** Four beats: the first two are seen and heard. After a miss, the hidden ones are written too. */
-    private fun Canvas.marks() {
-        for (mark in 0 until MARKS) {
-            val x = -scene.reach + 2 * scene.reach * (mark + 1) / MARKS - if (mark == MARKS - 1) 8 else 0
-            val lit = beats[mark]
-            if (lit > 0 || misses > 0) {
-                withTranslation(x, MARK_Y) {
-                    withScale(1 + lit * 0.7f, 1 + lit * 0.7f) { drawText("${mark + 1}", 0f, 9f, scene.lettering(scene.shade(0.6f + 0.4f * lit), 25f)) }
-                }
-            } else {
-                drawCircle(x, MARK_Y, 5f, scene.solid(scene.shade(0.6f)))
-            }
-        }
-    }
-
-    private fun Canvas.wall() {
-        val right = scene.reach + 18
-        val opacity = 1 - 0.86f * clear
-        if (state != State.WON) {
-            drawRect(0f, -WALL, right, WALL, scene.solid(scene.ground.faded(opacity)))
-        }
-        val height = 2 * WALL / ROWS
-        val long = right / BRICKS
-        for (row in 0 until ROWS) {
-            var left = 0f
-            var brick = 0
-            while (left < right - 1) {
-                val end = min(right, left + if (row % 2 == 1 && brick == 0) long / 2 else long)
-                // Won, they fall one after the other, from the top
-                val falling = if (state == State.WON) (seen - 0.03f * row - (brick * 7 + row * 5) % 6 * 0.02f).coerceAtLeast(0f) else 0f
-                val aside = ((brick * 5 + row * 3) % 7 - 3) * 34 * falling
-                withTranslation(aside, 1_500 * falling * falling) {
-                    withRotation(aside * 1.3f, (left + end) / 2, -WALL + (row + 0.5f) * height) {
-                        drawRoundRect(left + 1.5f, -WALL + row * height + 1.5f, end - 1.5f, -WALL + (row + 1) * height - 1.5f, 4f, 4f, scene.solid(scene.shade(0.42f).faded(opacity)))
-                    }
-                }
-                left = end
-                brick++
-            }
-        }
+        box(-reach, floor, reach, GROUND + THICK, THICK, track)
+        if (way > 0.01f) box(-reach, floor, maxOf(end, -reach + 2 * THICK), GROUND + THICK, THICK, fill)
+        for (lamp in 0 until BEATS) streetLamp(-reach + reach * (lamp + 1) / BEATS - if (lamp == BEATS - 1) 14 else 0, floor, beats[lamp], way * 2 * BEATS >= lamp + 1)
+        val isWon = state == State.WON
+        // Late, it has run into the end of the house
+        val man = { carpetMan(end, floor, 1 - min(way, 1f), way * 110, if (state == State.SEEN && way > 1.1f) 1f else 0f, if (isWon) min(1f, seen * 5) else 0f) }
+        man()
+        facade(reach + 14, floor, clear, open, if (isWon) seen - 0.18f else 0f, if (way > 0.5f && state == State.RUNNING) 1.3f else 0f, BEATS, reach / BEATS, reach / BEATS)
+        // In the doorway, and then in the middle of nothing
+        if (isWon) man()
     }
 
     private companion object {
         const val FILLING_SECONDS = 4f
-        const val MARKS = 4
+        const val BEATS = 4
         const val STRICT = 0.08f
         const val LENIENT = 0.12f
+
+        /** In the hard version, before or after: as fair at any pace. */
+        const val WINDOW_SECONDS = 0.25f
         const val TOO_LATE = 0.25f
         const val SEEN_SECONDS = 1.5f
         const val FALL_SECONDS = 0.75f
-        const val THICK = 10f
-        const val WALL = 32f
-        const val ROWS = 4
-        const val BRICKS = 7
-        const val MARK_Y = 56f
+        const val THICK = 8f
+
+        /** How low the bar is, and the button under it. */
+        const val GROUND = 112f
+        const val KEY_UNDER = 78f
     }
 }

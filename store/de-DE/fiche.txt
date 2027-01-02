@@ -10,10 +10,12 @@ Drücken gehört natürlich dazu. Aber auch schütteln, neigen, umdrehen, aussch
 • Rätsel mit Kompass, Gyroskop, Licht oder Akku
 • Tipps, wenn du festhängst, und Marken, um ein Level zu überspringen
 • Alle Lieblingslevel noch einmal spielen
+• Ein HARDCORE-Modus, sobald das Spiel geschafft ist: dieselben 100 Level, jedes mit einer gemeinen Regel
+• Nach einem Speedrun eine Werkstatt, um eigene Level zu bauen und hintereinander zu spielen. Zum Teilen genügt ein Code mit sechs Zeichen
 • Drei grafische Stile zur Auswahl
 • Keine Werbung. Im Menü gibt es nur einen Link zu Crownicles, dem anderen Spiel des Autors
-• Kein Konto, keine Verbindung, keine Berechtigungen. Es wird nichts gesendet, solange du die Erfolge von Google Play Spiele nicht einschaltest: Sie sind freiwillig und am Anfang aus
+• Kein Konto, keine Berechtigungen, und offline spielbar. Das Internet wird nur gebraucht, um auf deinen Wunsch Level zu tauschen, und für die Erfolge von Google Play Spiele: Sie sind freiwillig und am Anfang aus
 
 Fehlt deinem Handy ein Sensor, wird das passende Level übersprungen.
 
-Eine Idee für ein Level? Teile sie auf Discord: discord.gg/SQqX39r
+Eine Idee für ein Level? Teile sie auf Discord: discord.gg/UTjWH8NRvH

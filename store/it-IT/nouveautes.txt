@@ -1,2 +1,7 @@
-Il livello 80 è finalmente divertente
-• Mira allo zero e la palla entra: non serve più dosare la forza
+Ora i livelli li crei tu
+• L’officina si apre dopo uno speedrun: crea i tuoi livelli e giocali di fila. Basta un codice per condividerli
+• La modalità HARDCORE si apre a gioco finito: gli stessi 100 livelli, ognuno con una regola crudele. Un errore e la barra si rompe
+• Quasi 80 livelli ridisegnati e diversi enigmi rivisti
+• Il cucù, il pappagallo, la fisarmonica: ciò che fa rumore ora si sente
+• Due indizi per ogni livello
+• Altri 10 obiettivi

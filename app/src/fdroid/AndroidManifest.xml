@@ -3,6 +3,20 @@
 
     <application>
         <activity android:name=".AchievementList" android:screenOrientation="landscape" />
+        <!-- Where the browser brings back the answer of the server: this game may not ask for it itself -->
+        <activity
+            android:name=".workshop.Answer"
+            android:enabled="@bool/levels_page"
+            android:exported="true"
+            android:screenOrientation="landscape"
+            android:theme="@style/Theme.AppCompat.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="progressbar-levels" />
+            </intent-filter>
+        </activity>
     </application>
 
 </manifest>

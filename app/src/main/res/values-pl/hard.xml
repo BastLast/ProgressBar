@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hard_short">Wszystkie poziomy, tylko gorzej</string>
+    <string name="hard_rules">Te same poziomy, tylko gorzej. Jeden błąd i poziom zaczyna się od nowa. Wygrywa najmniej złamanych pasków.</string>
+    <string name="hard_record">Najmniej złamanych pasków: %1$d · %2$s</string>
+    <string name="hard_new_record">Nowy rekord!</string>
+    <string name="hard_falls">Złamane paski</string>
+    <string name="hard_falls_count">Złamane paski: %1$d</string>
+    <string name="hard_none">Bez szwanku</string>
+    <string name="hard_skip">Pominąć ten poziom?\nDoliczone złamane paski: %1$d.</string>
+    <string name="hard_restart_sure">Zacząć od pierwszego poziomu? Ta gra przepadnie.</string>
+    <string name="hard_practice">Trening</string>
+</resources>

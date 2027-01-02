@@ -15,10 +15,10 @@ IOS = Path(__file__).resolve().parent.parent
 ANDROID = IOS.parent / 'app/src/main/res'
 # The stars and the world ranking, which the Android game only has on Google Play
 PLAY = IOS.parent / 'app/src/play/res'
-FILES = ('strings.xml', 'hints.xml', 'tokens.xml', 'scenes.xml', 'run.xml', 'shop.xml')
+FILES = ('strings.xml', 'hints.xml', 'tokens.xml', 'scenes.xml', 'run.xml', 'hard.xml', 'share.xml', 'shop.xml')
 # What only the Android game says: nobody played before on an iPhone, neither the flashlight nor the airplane mode
 # can be read there, and Apple only lets its own words ask for stars
-LEFT_OUT = {'ask_stars', 'start_over', 'start_over_title', 'start_over_go', 'more_help', 'scene30', 'scene30_air', 'scene69', 'hint_30_1', 'hint_30_2', 'hint_69_1', 'hint_69_2'}
+LEFT_OUT = {'ask_stars', 'start_over', 'start_over_title', 'start_over_go', 'scene30', 'scene30_air', 'scene69', 'hint_30_1', 'hint_30_2', 'hint_69_1', 'hint_69_2'}
 # The languages Android spells its own way
 CODES = {'in': 'id', 'zh': 'zh-Hans'}
 
@@ -74,6 +74,8 @@ def main():
         target = IOS / f'ProgressBar/Resources/{code}.lproj/Localizable.strings'
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text('\n'.join(lines) + '\n')
+        # What iOS itself shows when it asks for a permission
+        (target.parent / 'InfoPlist.strings').write_text(f'{lines[0]}\nNSPhotoLibraryAddUsageDescription = {quote(texts.get("save_picture", english["save_picture"]))};\n')
     print(f'{len(folders)} languages, {len(english)} texts')
     for code, lost in missing.items():
         print(f'{code}: {len(lost)} still in English' + (f' ({", ".join(lost)})' if '-v' in sys.argv else ''))

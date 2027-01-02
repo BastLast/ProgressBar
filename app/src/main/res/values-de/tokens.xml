@@ -2,21 +2,23 @@
 <!-- Passing over a level, and starting over -->
 <resources>
     <string name="more_help">Noch ein Tipp ›</string>
-    <string name="skip_for_a_token">Dieses Level für eine Marke überspringen?\nMarken übrig: %1$d</string>
+    <string name="skip_for_a_token">Dieses Level für eine Marke überspringen?\nGewinne es später, dann bekommst du die Marke zurück.\nMarken übrig: %1$d</string>
     <string name="skip_for_free">Dieses Level überspringen? Geht aufs Haus.</string>
     <string name="skip_yes">Überspringen</string>
     <string name="keep_searching">Ich suche weiter</string>
     <string name="no_token">Keine Marken mehr! Gewinne ein übersprungenes Level: Dann bekommst du seine Marke zurück.</string>
+    <string name="go_to_level">Level %1$d ›</string>
     <string name="stuck">Na, hängst du fest?</string>
-    <string name="tokens">Marken: %1$d</string>
+    <string name="tokens">Marken: %1$d. Jede überspringt ein Level und kommt zurück, sobald du es gewinnst.</string>
     <string name="code">Ein Code?</string>
     <string name="code_good">Eine Marke mehr!</string>
     <string name="code_used">Schon benutzt</string>
+    <string name="code_wrong">Dieser Code bewirkt nichts</string>
     <string name="start_over_title">Alles durchgeschüttelt</string>
     <string name="start_over">Überall neue Level, und die alten so umgebaut, dass dein Fortschritt nichts mehr bedeutet hat. Alle fangen von vorne an!\n\nZur Entschädigung gibt es eine Marke mehr, um ein Level zu überspringen.</string>
     <string name="start_over_go">Los geht’s</string>
     <string name="hint_sure">Einen Tipp anzeigen?</string>
-    <string name="hint_sure_again">Noch einen Tipp anzeigen?\nDer hier ist fast die Lösung.</string>
+    <string name="hint_sure_again">Noch einen Tipp anzeigen?\nDer hier verrät mehr.</string>
     <string name="hint_yes">Tipp anzeigen</string>
     <string name="code_crownicles">Oh ja, super Spiel!</string>
 </resources>

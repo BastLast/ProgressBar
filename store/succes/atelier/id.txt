@@ -1,0 +1,5 @@
+Buatan Sendiri | Buat satu level lalu menangkan.
+Mana Barnya? | Buat dan menangkan level yang tidak punya bar sama sekali.
+Reaksi Berantai | Selesaikan rangkaian berisi setidaknya tiga level.
+Giliranmu | Bagikan satu level atau rangkaian.
+Ada Kiriman Untukmu | Terima satu level atau rangkaian lewat kode.

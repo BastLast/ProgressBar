@@ -1,0 +1,141 @@
+{
+ "id": 34,
+ "verdict": "same",
+ "lost": "",
+ "recipe": {
+  "format": 1,
+  "colour": 23,
+  "clue": "bar lie \u2026 drag left",
+  "things": [
+   {
+    "id": 1,
+    "kind": "bar",
+    "w": 654,
+    "y": 428,
+    "value": 100
+   },
+   {
+    "id": 2,
+    "kind": "number",
+    "value": 23,
+    "tint": "ink",
+    "y": 216,
+    "w": 160,
+    "h": 100
+   },
+   {
+    "id": 3,
+    "kind": "box",
+    "x": 920,
+    "y": 428,
+    "w": 16,
+    "h": 16,
+    "loose": "across"
+   }
+  ],
+  "rules": [
+   {
+    "when": {
+     "kind": "start"
+    },
+    "then": [
+     {
+      "kind": "goTo",
+      "thing": 3,
+      "other": 1
+     },
+     {
+      "kind": "right",
+      "thing": 3,
+      "amount": 319
+     },
+     {
+      "kind": "set",
+      "thing": 1,
+      "amount": 100
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "held",
+     "thing": 3
+    },
+    "then": [
+     {
+      "kind": "measure",
+      "thing": 1,
+      "other": 3
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "atMost",
+     "thing": 1,
+     "amount": 2
+    },
+    "then": [
+     {
+      "kind": "set",
+      "thing": 1,
+      "amount": 0
+     },
+     {
+      "kind": "win"
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "release",
+     "thing": 3
+    },
+    "then": [
+     {
+      "kind": "fail"
+     },
+     {
+      "kind": "goTo",
+      "thing": 3,
+      "other": 1
+     },
+     {
+      "kind": "right",
+      "thing": 3,
+      "amount": 319
+     },
+     {
+      "kind": "set",
+      "thing": 1,
+      "amount": 100
+     }
+    ]
+   }
+  ]
+ },
+ "play": [
+  {
+   "drag": 3,
+   "to": [
+    40,
+    428
+   ]
+  }
+ ],
+ "wrong": [
+  {
+   "times": 3,
+   "then": [
+    {
+     "drag": 3,
+     "to": [
+      300,
+      428
+     ]
+    }
+   ]
+  }
+ ]
+}

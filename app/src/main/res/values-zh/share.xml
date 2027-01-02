@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share">分享</string>
+    <string name="share_levels">全部 %1$d 关</string>
+    <string name="share_in">%1$d 关，用时 %2$s</string>
+    <string name="share_on">在 %1$s 上游玩</string>
+    <string name="share_run">我用 %2$s 通关了 Progressbar 的全部 %1$d 关。你能更快吗？</string>
+    <string name="share_hard">我在 HARDCORE 模式下用 %2$s 通关了 Progressbar 的全部 %1$d 关。断掉的进度条：%3$d。你能做得更好吗？</string>
+    <string name="share_end">我通关了 Progressbar 的全部 %1$d 关。轮到你了！</string>
+</resources>

@@ -1,0 +1,5 @@
+Eigen baksel | Maak een level en win het.
+In geen velden of balken | Maak en win een level zonder ook maar één balk.
+Kettingreactie | Voltooi een reeks van minstens drie levels.
+Jouw beurt | Deel een level of een reeks.
+Je hebt post | Ontvang een level of een reeks dankzij een code.

@@ -1,0 +1,267 @@
+{
+ "id": 38,
+ "verdict": "same",
+ "lost": "",
+ "recipe": {
+  "format": 1,
+  "colour": 59,
+  "clue": "knock behind",
+  "things": [
+   {
+    "id": 1,
+    "kind": "bar",
+    "x": 500,
+    "y": 820,
+    "w": 680
+   },
+   {
+    "id": 3,
+    "kind": "box",
+    "x": 500,
+    "y": 400,
+    "w": 190,
+    "h": 290,
+    "tint": "ink"
+   },
+   {
+    "id": 4,
+    "kind": "box",
+    "x": 500,
+    "y": 404,
+    "w": 178,
+    "h": 280,
+    "tint": "line"
+   },
+   {
+    "id": 5,
+    "kind": "box",
+    "x": 590,
+    "y": 430,
+    "w": 34,
+    "h": 10
+   },
+   {
+    "id": 2,
+    "kind": "number",
+    "x": 500,
+    "y": 270,
+    "value": 59,
+    "w": 110,
+    "h": 60
+   },
+   {
+    "id": 10,
+    "kind": "number",
+    "x": 60,
+    "y": 930,
+    "w": 60,
+    "h": 40,
+    "value": 0,
+    "isHidden": true,
+    "tint": "mid"
+   },
+   {
+    "id": 11,
+    "kind": "number",
+    "x": 150,
+    "y": 930,
+    "w": 60,
+    "h": 40,
+    "value": 0,
+    "isHidden": true,
+    "tint": "mid"
+   }
+  ],
+  "rules": [
+   {
+    "when": {
+     "kind": "after"
+    },
+    "then": [
+     {
+      "kind": "add",
+      "thing": 10,
+      "amount": 100
+     },
+     {
+      "kind": "add",
+      "thing": 11,
+      "amount": 100
+     }
+    ],
+    "goesOn": true
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 10,
+     "amount": 80
+    },
+    "then": [
+     {
+      "kind": "fail"
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 10,
+     "amount": 106
+    },
+    "then": [
+     {
+      "kind": "fail"
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 10,
+     "amount": 132
+    },
+    "then": [
+     {
+      "kind": "fail"
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 10,
+     "amount": 600
+    },
+    "then": [
+     {
+      "kind": "set",
+      "thing": 10
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "knock"
+    },
+    "then": [
+     {
+      "kind": "add",
+      "thing": 1,
+      "amount": 34
+     },
+     {
+      "kind": "set",
+      "thing": 11
+     },
+     {
+      "kind": "set",
+      "thing": 10,
+      "amount": 300
+     },
+     {
+      "kind": "right",
+      "thing": 4,
+      "amount": 6
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "knock"
+    },
+    "then": [
+     {
+      "kind": "left",
+      "thing": 4,
+      "amount": 6
+     }
+    ],
+    "wait": 0.1
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 11,
+     "amount": 150
+    },
+    "then": [
+     {
+      "kind": "set",
+      "thing": 1
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "tap"
+    },
+    "then": [
+     {
+      "kind": "turn",
+      "thing": 5,
+      "amount": 25
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "tap"
+    },
+    "then": [
+     {
+      "kind": "turn",
+      "thing": 5,
+      "amount": -25
+     }
+    ],
+    "wait": 0.25
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 1,
+     "amount": 100
+    },
+    "then": [
+     {
+      "kind": "win"
+     }
+    ]
+   }
+  ]
+ },
+ "play": [
+  {
+   "wait": 2
+  },
+  {
+   "times": 3,
+   "then": [
+    {
+     "event": "knock",
+     "wait": 0.35
+    }
+   ]
+  }
+ ],
+ "wrong": [
+  {
+   "times": 6,
+   "then": [
+    {
+     "event": "knock",
+     "wait": 1.8
+    }
+   ]
+  },
+  {
+   "times": 10,
+   "then": [
+    {
+     "event": "tap"
+    }
+   ]
+  }
+ ]
+}

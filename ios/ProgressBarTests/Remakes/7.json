@@ -1,0 +1,434 @@
+{
+ "id": 7,
+ "verdict": "same",
+ "lost": "It is played the same, but buttons stand for the animals: nobody walks, looks up at the number, or is sorry.",
+ "recipe": {
+  "format": 1,
+  "colour": 8,
+  "clue": "1 0 0",
+  "things": [
+   {
+    "id": 1,
+    "kind": "bar",
+    "y": 428,
+    "w": 654
+   },
+   {
+    "id": 2,
+    "kind": "box",
+    "x": 780,
+    "y": 730,
+    "w": 280,
+    "h": 130,
+    "tint": "line"
+   },
+   {
+    "id": 3,
+    "kind": "number",
+    "x": 780,
+    "y": 900,
+    "w": 60,
+    "h": 30,
+    "value": 0,
+    "isHidden": true
+   },
+   {
+    "id": 4,
+    "kind": "box",
+    "x": 880,
+    "y": 730,
+    "w": 10,
+    "h": 10,
+    "isHidden": true
+   },
+   {
+    "id": 5,
+    "kind": "box",
+    "x": 800,
+    "y": 730,
+    "w": 10,
+    "h": 10,
+    "isHidden": true
+   },
+   {
+    "id": 6,
+    "kind": "box",
+    "x": 710,
+    "y": 730,
+    "w": 10,
+    "h": 10,
+    "isHidden": true
+   },
+   {
+    "id": 7,
+    "kind": "box",
+    "x": 650,
+    "y": 730,
+    "w": 10,
+    "h": 10,
+    "isHidden": true
+   },
+   {
+    "id": 8,
+    "kind": "button",
+    "x": 120,
+    "y": 730,
+    "w": 60,
+    "h": 60,
+    "words": "2 9"
+   },
+   {
+    "id": 9,
+    "kind": "button",
+    "x": 270,
+    "y": 730,
+    "w": 60,
+    "h": 60,
+    "words": "3 4"
+   },
+   {
+    "id": 10,
+    "kind": "button",
+    "x": 440,
+    "y": 730,
+    "w": 84,
+    "h": 84,
+    "words": "5 8"
+   },
+   {
+    "id": 12,
+    "kind": "number",
+    "value": 8,
+    "y": 214,
+    "w": 80,
+    "h": 100,
+    "tint": "ink"
+   }
+  ],
+  "rules": [
+   {
+    "when": {
+     "kind": "press",
+     "thing": 8
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "touching",
+       "thing": 8,
+       "other": 2
+      }
+     }
+    ],
+    "then": [
+     {
+      "kind": "home",
+      "thing": 8
+     },
+     {
+      "kind": "take",
+      "thing": 3,
+      "amount": 29
+     },
+     {
+      "kind": "sound",
+      "tune": "click"
+     }
+    ],
+    "orElse": [
+     {
+      "kind": "goTo",
+      "thing": 8,
+      "other": 4
+     },
+     {
+      "kind": "add",
+      "thing": 3,
+      "amount": 29
+     },
+     {
+      "kind": "sound",
+      "tune": "click"
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "press",
+     "thing": 9
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "touching",
+       "thing": 9,
+       "other": 2
+      }
+     }
+    ],
+    "then": [
+     {
+      "kind": "home",
+      "thing": 9
+     },
+     {
+      "kind": "take",
+      "thing": 3,
+      "amount": 34
+     },
+     {
+      "kind": "sound",
+      "tune": "click"
+     }
+    ],
+    "orElse": [
+     {
+      "kind": "goTo",
+      "thing": 9,
+      "other": 5
+     },
+     {
+      "kind": "add",
+      "thing": 3,
+      "amount": 34
+     },
+     {
+      "kind": "sound",
+      "tune": "click"
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "press",
+     "thing": 10
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "touching",
+       "thing": 10,
+       "other": 2
+      }
+     }
+    ],
+    "then": [
+     {
+      "kind": "home",
+      "thing": 10
+     },
+     {
+      "kind": "take",
+      "thing": 3,
+      "amount": 58
+     },
+     {
+      "kind": "sound",
+      "tune": "click"
+     }
+    ],
+    "orElse": [
+     {
+      "kind": "goTo",
+      "thing": 10,
+      "other": 6
+     },
+     {
+      "kind": "add",
+      "thing": 3,
+      "amount": 58
+     },
+     {
+      "kind": "sound",
+      "tune": "click"
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "press",
+     "thing": 12
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "touching",
+       "thing": 12,
+       "other": 2
+      }
+     }
+    ],
+    "then": [
+     {
+      "kind": "home",
+      "thing": 12
+     },
+     {
+      "kind": "take",
+      "thing": 3,
+      "amount": 8
+     },
+     {
+      "kind": "sound",
+      "tune": "click"
+     }
+    ],
+    "orElse": [
+     {
+      "kind": "goTo",
+      "thing": 12,
+      "other": 7
+     },
+     {
+      "kind": "add",
+      "thing": 3,
+      "amount": 8
+     },
+     {
+      "kind": "sound",
+      "tune": "click"
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "always"
+    },
+    "goesOn": true,
+    "then": [
+     {
+      "kind": "copy",
+      "thing": 1,
+      "other": 3
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 3,
+     "amount": 101
+    },
+    "then": [
+     {
+      "kind": "fail"
+     },
+     {
+      "kind": "set",
+      "thing": 3,
+      "amount": 0
+     },
+     {
+      "kind": "home",
+      "thing": 8
+     },
+     {
+      "kind": "home",
+      "thing": 9
+     },
+     {
+      "kind": "home",
+      "thing": 10
+     },
+     {
+      "kind": "home",
+      "thing": 12
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 3,
+     "amount": 100
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 3,
+       "amount": 101
+      },
+      "isNot": true
+     }
+    ],
+    "wait": 0.3,
+    "then": [
+     {
+      "kind": "up",
+      "thing": 2,
+      "amount": 500
+     },
+     {
+      "kind": "win",
+      "after": 4
+     }
+    ]
+   }
+  ]
+ },
+ "play": [
+  {
+   "press": 10
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "press": 9
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "press": 12
+  },
+  {
+   "wait": 1.5
+  }
+ ],
+ "wrong": [
+  {
+   "press": 10
+  },
+  {
+   "wait": 0.3
+  },
+  {
+   "press": 8
+  },
+  {
+   "wait": 0.3
+  },
+  {
+   "press": 8
+  },
+  {
+   "wait": 0.3
+  },
+  {
+   "press": 9
+  },
+  {
+   "wait": 0.3
+  },
+  {
+   "press": 8
+  },
+  {
+   "wait": 1
+  },
+  {
+   "press": 8
+  },
+  {
+   "press": 9
+  },
+  {
+   "press": 12
+  },
+  {
+   "wait": 1
+  }
+ ]
+}

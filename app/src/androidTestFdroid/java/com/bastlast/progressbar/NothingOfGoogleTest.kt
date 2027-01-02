@@ -38,20 +38,20 @@ class NothingOfGoogleTest : Player() {
     @Test fun theMenuOffersNothing() = open(MainActivity::class.java).run {
         rest(1_000)
         assertNull(onScreen { findViewById<View>(R.id.question) })
-        assertEquals(texts(R.string.play, R.string.speedrun, R.string.levels, R.string.explain, R.string.settings), keys())
+        assertEquals(texts(R.string.play, R.string.speedrun, R.string.levels, R.string.settings), keys())
         assertFalse(onScreen { findViewById<View>(R.id.achievements_shop).isShown })
     }
 
     @Test fun theEndDoesNotAskForStars() = open(TheEnd::class.java).run {
         rest(5_500)
         assertNull(onScreen { findViewById<View>(R.id.question) })
-        assertEquals(texts(R.string.play_again, R.string.speedrun), keys())
+        assertEquals(texts(R.string.play_again, R.string.speedrun, R.string.share), keys())
     }
 
     @Test fun theSettingsKeepTheLooksTheSoundAndTheTokens() = open(Settings::class.java).run {
-        assertEquals(texts(R.string.sound) + "" + context.getString(R.string.back), keys())
+        assertEquals(texts(R.string.sound) + "" + texts(R.string.discord, R.string.back), keys())
         assertTrue(onScreen { views().any { it.id == R.id.tokens } })
-        assertTrue(onScreen { views().any { it is TextView && it.text.toString() == context.getString(R.string.look) } })
+        assertTrue(onScreen { views().any { it is TextView && it.text.toString() == context.getString(R.string.settings) } })
     }
 
     @Test fun theRunKeepsItsBestTimeAlone() {
@@ -64,7 +64,7 @@ class NothingOfGoogleTest : Player() {
     }
 
     @Test fun noScreenNamesGoogle() {
-        for (screen in listOf(MainActivity::class.java, About::class.java, AchievementList::class.java, Settings::class.java, Speedrun::class.java, TheEnd::class.java)) {
+        for (screen in listOf(MainActivity::class.java, AchievementList::class.java, Settings::class.java, Speedrun::class.java, TheEnd::class.java)) {
             open(screen).run {
                 assertFalse(screen.simpleName, onScreen { views().any { it is TextView && "google" in it.text.toString().lowercase() } })
             }

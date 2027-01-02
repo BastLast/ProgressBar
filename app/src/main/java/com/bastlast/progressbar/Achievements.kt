@@ -5,6 +5,10 @@ import androidx.core.content.edit
 import com.bastlast.progressbar.levels.LEVELS
 import com.bastlast.progressbar.levels.id
 import com.bastlast.progressbar.levels.isPlayableOn
+import com.bastlast.progressbar.workshop.Samples
+import com.bastlast.progressbar.workshop.Shelf
+import com.bastlast.progressbar.workshop.Templates
+import com.bastlast.progressbar.workshop.Thing
 
 /** What the game rewards. More than one step makes a progressive achievement; both are as in store/succes. */
 enum class Achievement(val steps: Int = 1) {
@@ -23,6 +27,20 @@ enum class Achievement(val steps: Int = 1) {
     REMATCH,
     MISTAKES(100),
     FOR_FUN(10),
+
+    // Those of the workshop: made, chained, shared, received
+    HOME_MADE,
+    NO_BAR,
+    CHAIN_REACTION,
+    YOUR_TURN,
+    MAIL,
+
+    // Those of the HARDCORE mode, told of by Hard
+    OUCH,
+    UNBREAKABLE,
+    NOT_A_SCRATCH,
+    TENTH_ROUND,
+    MASTERSTROKE,
     COOL_HEAD,
     STEADY_HAND,
     PURR,
@@ -46,9 +64,13 @@ object Achievements {
     private const val STUBBORN_SECONDS = 10 * 60
     private const val NO_NET_LEVELS = 10
     private const val HIGH_WIRE_LEVELS = 25
+    private const val LONG_CHAIN = 3
+
+    /** Out of reach without codes, and then not told of. */
+    private val OF_CODES = setOf(Achievement.YOUR_TURN, Achievement.MAIL)
 
     /** Won by leaving them: coming back to them is no rematch. */
-    private val WON_BY_LEAVING = setOf(29, 83)
+    private val WON_BY_LEAVING = setOf(29, 83, 99)
 
     private fun kept(context: Context) = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
@@ -66,6 +88,9 @@ object Achievements {
         }
         context.keep(OPENED, context.all(OPENED) + level)
     }
+
+    /** Left because the game asked for it: nothing to come back to. */
+    fun leave(context: Context, id: Int) = context.keep(OPENED, context.all(OPENED) - id.toString())
 
     fun readHint(context: Context) {
         earn(context, Achievement.NUDGE)
@@ -102,6 +127,26 @@ object Achievements {
         context.keep(LEFT, context.all(LEFT) - level)
     }
 
+    // What happens in the workshop
+
+    /** One's own level is won. One of the templates, untouched, is not one's own yet. */
+    fun wonOwn(context: Context, item: Shelf.Item) {
+        val recipe = item.recipes.singleOrNull()
+        if (item.isReceived || item.isChain || recipe == null || (Templates.ALL.map { it.second } + Samples.ALL).any { it.things == recipe.things && it.rules == recipe.rules }) {
+            return
+        }
+        earn(context, Achievement.HOME_MADE)
+        if (recipe.things.none { it.kind == Thing.Kind.BAR }) earn(context, Achievement.NO_BAR)
+    }
+
+    fun finishedChain(context: Context, count: Int) {
+        if (count >= LONG_CHAIN) earn(context, Achievement.CHAIN_REACTION)
+    }
+
+    fun shared(context: Context) = earn(context, Achievement.YOUR_TURN)
+
+    fun received(context: Context) = earn(context, Achievement.MAIL)
+
     /** When each of the last levels won was. */
     private fun lastWins(context: Context): Map<Int, Long> = context.all(LAST_WINS).associate { entry ->
         entry.split(':').let { (id, time) -> id.toInt() to time.toLong() }
@@ -121,5 +166,8 @@ object Achievements {
         else -> if (achievement.name in context.all(EARNED)) 1 else 0
     }.coerceAtMost(achievement.steps)
 
-    fun countEarned(context: Context): Int = Achievement.entries.count { steps(context, it) == it.steps }
+    /** Those that can be earned in this game. */
+    fun all(context: Context): List<Achievement> = Achievement.entries.filter { it !in OF_CODES || TheMail.isHere(context) }
+
+    fun countEarned(context: Context): Int = all(context).count { steps(context, it) == it.steps }
 }

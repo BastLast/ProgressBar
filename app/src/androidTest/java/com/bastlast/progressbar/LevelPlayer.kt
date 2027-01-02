@@ -1,11 +1,18 @@
 package com.bastlast.progressbar
 
 import android.app.Activity
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
 import android.os.SystemClock
 import android.view.MotionEvent
+import android.view.Surface
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.children
+import com.bastlast.progressbar.levels.ExactSum
+import com.bastlast.progressbar.levels.Kind
 import com.bastlast.progressbar.levels.Scene
 import kotlin.math.min
 import org.junit.Assert.assertFalse
@@ -29,6 +36,11 @@ abstract class LevelPlayer : Player() {
         return middleX - onScreen { bar.translationX } + x * unit to middleY - onScreen { bar.translationY } + y * unit
     }
 
+    /** One of those who wait for the lift of ExactSum, wherever they are. */
+    internal fun Activity.rider(kind: Kind) = onScreen { (this as ExactSum).riders.first { it.kind == kind }.let { it.x to it.y - 30 } }.let { on(it.first, it.second) }
+
+    internal fun Activity.call(kind: Kind) = press(rider(kind))
+
     protected class Box(val left: Float, val top: Float, val right: Float, val bottom: Float) {
         val width = right - left
         val middle = (top + bottom) / 2
@@ -42,12 +54,36 @@ abstract class LevelPlayer : Player() {
 
     protected val Activity.dp get() = resources.displayMetrics.density
 
+    /** Tells the level what a sensor of the phone would, along the axes of the screen; the real ones are not heard any more. */
+    protected fun Activity.feel(x: Float, y: Float, z: Float, type: Int = Sensor.TYPE_ACCELEROMETER) = onScreen {
+        val sensors = getSystemService(SensorManager::class.java)
+        sensors.unregisterListener(this as SensorEventListener)
+        val event = SensorEvent::class.java.getDeclaredConstructor(Int::class.javaPrimitiveType).apply { isAccessible = true }.newInstance(3)
+        val isOnItsLeft = @Suppress("DEPRECATION") windowManager.defaultDisplay.rotation != Surface.ROTATION_270
+        // What is near, or bright, is no axis: it is told as it is, whichever way the phone is held
+        event.values[0] = if (isOnItsLeft || type == Sensor.TYPE_PROXIMITY || type == Sensor.TYPE_LIGHT) y else -y
+        event.values[1] = if (isOnItsLeft) -x else x
+        event.values[2] = z
+        event.sensor = sensors.getDefaultSensor(type)
+        event.timestamp = SystemClock.elapsedRealtimeNanos()
+        onSensorChanged(event)
+    }
+
     /** Without waiting for the screen to be still, as [tap] does: these levels never are. */
     protected fun press(place: Pair<Float, Float>, heldFor: Long = 0) {
         val down = SystemClock.uptimeMillis()
         send(MotionEvent.ACTION_DOWN, down, place)
         rest(heldFor)
         send(MotionEvent.ACTION_UP, down, place)
+        rest(50)
+    }
+
+    /** Held for exactly so long, as the events say it even where they come late. */
+    protected fun pulse(place: Pair<Float, Float>, lasts: Long) {
+        val down = SystemClock.uptimeMillis()
+        send(MotionEvent.ACTION_DOWN, down, down, place)
+        rest((down + lasts - SystemClock.uptimeMillis()).coerceAtLeast(0))
+        send(MotionEvent.ACTION_UP, down, down + lasts, place)
         rest(50)
     }
 
@@ -100,10 +136,11 @@ abstract class LevelPlayer : Player() {
     /** Waits for the drawing to have lived so long: on a busy machine it lives more slowly than the clock. */
     protected fun Activity.live(milliseconds: Long) {
         val screen = findViewById<ViewGroup>(R.id.level)
-        val scene = onScreen { screen.children.filterIsInstance<Scene>().first() }
+        // A level of plain buttons goes by the clock
+        val scene = onScreen { screen.children.filterIsInstance<Scene>().firstOrNull() } ?: return rest(milliseconds)
         val end = onScreen { scene.time } + milliseconds / 1_000f
         val limit = SystemClock.uptimeMillis() + 30_000
-        while (onScreen { scene.time } < end && !isDestroyed && SystemClock.uptimeMillis() < limit) rest(10)
+        while (onScreen { scene.time } < end && !isFinishing && !isDestroyed && SystemClock.uptimeMillis() < limit) rest(10)
     }
 
     protected fun start(id: Int) = open(id).also { it.live(300) }

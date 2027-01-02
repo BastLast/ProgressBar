@@ -6,10 +6,12 @@ Trzeba będzie naciskać, jasne. Ale też potrząsać, przechylać, odwracać, w
 • Zagadki z użyciem kompasu, żyroskopu, światła lub baterii
 • Wskazówki, gdy utkniesz, i żetony na pominięcie poziomu
 • Wszystkie ulubione poziomy do ponownej gry
+• Tryb HARDCORE po ukończeniu gry: te same 100 poziomów, każdy z jedną okrutną zasadą
+• Po speedrunie warsztat, w którym tworzysz własne poziomy i grasz w nie po kolei
 • Trzy style graficzne do wyboru
 • Bez reklam. W menu jest tylko link do Crownicles, innej gry autora
-• Bez konta, bez połączenia i bez uprawnień do przyznania
+• Bez konta, bez uprawnień do przyznania, można grać offline
 
 Jeśli w telefonie brakuje czujnika, poziom, który go wymaga, jest pomijany.
 
-Masz pomysł na poziom? Podziel się nim na Discordzie: discord.gg/SQqX39r
+Masz pomysł na poziom? Podziel się nim na Discordzie: discord.gg/UTjWH8NRvH

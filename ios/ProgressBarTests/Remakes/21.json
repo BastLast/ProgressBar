@@ -1,0 +1,133 @@
+{
+ "id": 21,
+ "verdict": "same",
+ "lost": "",
+ "recipe": {
+  "format": 1,
+  "colour": 32,
+  "clue": "hide screen \u2026 again and again",
+  "things": [
+   {
+    "id": 1,
+    "kind": "bar",
+    "x": 500,
+    "y": 428,
+    "w": 650,
+    "h": 16
+   },
+   {
+    "id": 2,
+    "kind": "number",
+    "x": 500,
+    "y": 214,
+    "w": 160,
+    "h": 100,
+    "value": 32,
+    "tint": "ink"
+   },
+   {
+    "id": 3,
+    "kind": "sign",
+    "x": 500,
+    "y": 714,
+    "w": 80,
+    "h": 80,
+    "words": "eye"
+   }
+  ],
+  "rules": [
+   {
+    "when": {
+     "kind": "near"
+    },
+    "then": [
+     {
+      "kind": "add",
+      "thing": 1,
+      "amount": 20
+     },
+     {
+      "kind": "buzz"
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "swipeLeft"
+    },
+    "then": [
+     {
+      "kind": "add",
+      "thing": 1,
+      "amount": 20
+     },
+     {
+      "kind": "buzz"
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "swipeRight"
+    },
+    "then": [
+     {
+      "kind": "add",
+      "thing": 1,
+      "amount": 20
+     },
+     {
+      "kind": "buzz"
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 1,
+     "amount": 100
+    },
+    "then": [
+     {
+      "kind": "win"
+     }
+    ]
+   }
+  ]
+ },
+ "play": [
+  {
+   "near": true,
+   "wait": 0.4
+  },
+  {
+   "near": false,
+   "wait": 0.4
+  },
+  {
+   "times": 4,
+   "then": [
+    {
+     "event": "swipeRight"
+    },
+    {
+     "wait": 0.3
+    }
+   ]
+  }
+ ],
+ "wrong": [
+  {
+   "near": true,
+   "wait": 5
+  },
+  {
+   "times": 9,
+   "then": [
+    {
+     "event": "tap"
+    }
+   ]
+  }
+ ]
+}

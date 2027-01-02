@@ -1,0 +1,14 @@
+{"id": 85, "verdict": "close", "lost": "The moon stays a moon in the sign, where it should turn into a 0; the sign neither sparks nor flickers.", 
+ "recipe": {"format": 1, "colour": 66, "clue": "look up !", "things": [
+  {"id": 1, "kind": "number", "value": 66, "tint": "ink", "y": 210, "w": 130, "h": 90}, 
+  {"id": 2, "kind": "bar", "w": 654, "y": 428, "value": 10}, 
+  {"id": 3, "kind": "box", "tint": "line", "y": 680, "w": 250, "h": 96}, 
+  {"id": 4, "kind": "number", "value": 10, "tint": "ink", "x": 430, "y": 680, "w": 100, "h": 76}, 
+  {"id": 5, "kind": "box", "tint": "ground", "x": 560, "y": 680, "w": 52, "h": 72}, 
+  {"id": 6, "kind": "disc", "tint": "ink", "x": 270, "y": 210, "w": 58, "h": 58, "loose": "free"}], 
+ "rules": [
+  {"when": {"kind": "release", "thing": 6}, "ifs": [{"when": {"kind": "touching", "thing": 6, "other": 5}}], 
+   "then": [{"kind": "goTo", "thing": 6, "other": 5}, {"kind": "sound", "tune": "click"}, {"kind": "set", "thing": 2, "amount": 100}, {"kind": "win", "after": 4}], 
+   "orElse": [{"kind": "home", "thing": 6}]}]}, 
+ "play": [{"drag": 6, "to": [560, 680]}, {"wait": 1}], 
+ "wrong": [{"drag": 6, "to": [300, 680]}, {"wait": 1}, {"drag": 6, "to": [700, 850]}, {"wait": 1}]}

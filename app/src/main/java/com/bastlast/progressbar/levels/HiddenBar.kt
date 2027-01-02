@@ -1,138 +1,161 @@
 package com.bastlast.progressbar.levels
 
-import android.graphics.Canvas
-import android.graphics.DashPathEffect
-import android.graphics.Path
+import android.graphics.PointF
 import android.os.Bundle
 import android.view.MotionEvent
-import android.view.WindowManager
-import androidx.core.view.ViewCompat
+import android.view.View
+import androidx.annotation.VisibleForTesting
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.WindowInsetsControllerCompat
-import androidx.core.view.isInvisible
-import androidx.core.view.isVisible
+import androidx.core.view.doOnLayout
 import com.bastlast.progressbar.R
 import kotlin.math.abs
-import kotlin.math.sin
+import kotlin.math.min
 
-/** There is no bar left, but for the one of Android, hidden since the first level: pull it down from the top. */
+/**
+ * The game has no bar left: it has been hiding one above the screen, which comes down with the finger. It is the front of
+ * the awning of an ice cream stall: see [IceAwning]. The bars of Android have no part in it, which phones show when they
+ * please.
+ *
+ * In the hard version the awning rolls up again, twice, and must never be down when the wind blows.
+ */
 class HiddenBar : Level() {
-    private val sketch by lazy { Sketch(this, R.string.scene42, ::step) { drawLevel(it) } }
-    private var seconds = 0f
-    private var wave = 0f
-    private var arrow = 0f
-    private var pulled = false
+    private val scene: Scene by lazy { Scene(this, R.string.scene42, behind = true, step = ::step, draw = { awning.draw(this) }, touch = ::touch) }
+    private val awning by lazy { IceAwning(scene) }
+    override val fuse = 30
 
-    /** Bars that were never seen hidden have not been pulled down by the player. */
-    private var hidden = false
-    private var found = false
+    /** Where the finger took it, from the top of the screen, and how far it has come since. */
+    private var from: Float? = null
+    private var pulled = 0f
+
+    /** In the hard version: how many times it was pulled, and when it rolls up. */
+    private var pulls = 0
+    private var isDown = false
+    private var weather = 0f
+
+    /** Seconds before the wind blows again; less than 0, it does. */
+    @VisibleForTesting
+    internal val calmFor get() = CALM + WARNING - weather % WIND_EVERY
+
+    /** Where it hides. */
+    private val home get() = scene.edges.top - ABOVE
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        bar.isInvisible = true
-        // On old phones this flag would keep the bar of the system from staying
-        window.clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.level)) { _, insets ->
-            if (!insets.isVisible(WindowInsetsCompat.Type.statusBars())) {
-                hidden = true
-            } else if (hidden) {
-                find()
-            }
-            insets
-        }
-        sketch.show()
-        every(Sketch.FRAME_MS) { sketch.tick() }
+        bar.progress = FULL
+        // Once all of the screen has its place, and not the drawing alone: the bar would hang halfway, for all to see
+        scene
+        findViewById<View>(R.id.level).doOnLayout { place(home) }
     }
 
-    /** The other levels show the bars of the system for a while without knowing it: this one has to be told. */
-    override fun onWindowFocusChanged(hasFocus: Boolean) {
-        super.onWindowFocusChanged(hasFocus)
-        if (hasFocus) {
-            WindowCompat.getInsetsController(window, window.decorView).systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_DEFAULT
-        }
+    /**
+     * Android slides its own bars in as the finger comes from the edge, and keeps them for a few seconds: the next pull
+     * would open its notifications over the level. They only go sooner if they are asked to come first.
+     */
+    private fun sendBackThoseOfAndroid() {
+        val bars = WindowCompat.getInsetsController(window, window.decorView)
+        bars.show(WindowInsetsCompat.Type.statusBars())
+        after(ASKED_MS) { bars.hide(WindowInsetsCompat.Type.systemBars()) }
     }
 
-    /** Leaving the game shows the bars too, and is no answer. */
     override fun onPause() {
         super.onPause()
-        hidden = false
+        if (from != null) letGo(false)
     }
 
-    /** The bar of the game comes down with that of the system. */
-    private fun find() {
-        if (found) {
-            return
-        }
-        found = true
-        bar.progress = FULL
-        bar.translationY = -(bar.top + bar.height).toFloat()
-        bar.isVisible = true
-        bar.animate().translationY(0f).setDuration(COMING_MS).withEndAction { filled = FULL }
+    private fun place(y: Float) {
+        bar.animate().cancel()
+        // That was its entrance too, where nobody sees it
+        bar.scaleX = 1f
+        bar.translationY = y * scene.unit
     }
 
-    /** Pulling on the dashes only makes them wave, and sends the arrow back to its edge. */
-    override fun onTouchEvent(event: MotionEvent): Boolean {
-        when (event.actionMasked) {
-            MotionEvent.ACTION_DOWN -> pulled = abs(event.y - bar.y - bar.height / 2f) < REACH_DP * sketch.dp
-            MotionEvent.ACTION_UP -> pulled = false
+    private fun slide(y: Float, lasts: Long) = bar.animate().translationY(y * scene.unit).setDuration(lasts).start()
+
+    private fun touch(action: Int, finger: PointF) {
+        val y = finger.y - scene.edges.top
+        when (action) {
+            MotionEvent.ACTION_DOWN -> if (!isDown) {
+                pulled = 0f
+                from = if (y < EDGE) y else null
+                // Pulling on the place of the bar only makes its dashes wave
+                if (from == null && abs(finger.y) < REACH) awning.tug = 1f
+            }
+            MotionEvent.ACTION_MOVE -> from?.let {
+                pulled = y - it
+                place(min(0f, home + pulled * FASTER))
+                if (home + pulled * FASTER > scene.edges.top * NEARLY) land()
+            }
+            MotionEvent.ACTION_UP -> if (from != null) letGo(pulled > ENOUGH)
+            // Android may take the finger for its own bar on the way: it was pulled all the same
+            MotionEvent.ACTION_CANCEL -> if (from != null) letGo(pulled > STOLEN)
         }
-        if (pulled && wave < 0.5f) {
-            wave = 1f
-            arrow = 0f
+    }
+
+    private fun letGo(isFar: Boolean) {
+        from = null
+        if (isFar) land() else slide(home, ROLL_MS)
+    }
+
+    private fun land() {
+        from = null
+        isDown = true
+        slide(0f, LAND_MS)
+        if (isHard && calmFor < 0) return fall()
+        pulls++
+        after(ROLL_MS) {
+            if (!isHard || pulls >= TIMES) {
+                filled = FULL
+            } else {
+                filled = pulls * FULL / TIMES
+                sendBackThoseOfAndroid()
+                bar.progress = FULL
+                // Its spring is worn out
+                after(STAYS_MS) {
+                    isDown = false
+                    slide(home, ROLL_MS)
+                }
+            }
         }
-        return true
     }
 
     private fun step(elapsed: Float) {
-        seconds += elapsed
-        wave = (wave - elapsed / WAVE_S).coerceAtLeast(0f)
-        arrow = (arrow + elapsed / ARROW_S) % 1f
+        if (isHard) blow(elapsed)
+        awning.edge = bar.translationY / scene.unit
+        awning.step(elapsed)
     }
 
-    private fun Sketch.drawLevel(canvas: Canvas) {
-        drawDashes(canvas)
-        val x = width / 2f
-        val y = (bar.bottom + height) / 2f
-        val half = 72 * dp
-        val tall = 40 * dp
-        canvas.drawRoundRect(x - half, y - tall, x + half, y + tall, 12 * dp, 12 * dp, stroke(ink, 3f))
-
-        // Out of the top edge, where it starts and where it is seen the longest
-        val shown = if (arrow < 0.8f) 1f else (1 - arrow) * 5
-        val tip = y - tall + (10 + 40 * (arrow / 0.6f).coerceAtMost(1f)) * dp
-        val paint = stroke(fill, 5f, shown)
-        canvas.drawLine(x, y - tall + 5 * dp, x, tip, paint)
-        canvas.drawLine(x - 9 * dp, tip - 9 * dp, x, tip, paint)
-        canvas.drawLine(x + 9 * dp, tip - 9 * dp, x, tip, paint)
-    }
-
-    private fun Sketch.drawDashes(canvas: Canvas) {
-        val path = Path()
-        val radius = bar.height / 2f
-        val steps = 60
-        fun sway(x: Float) = sin(x / (34 * dp) + seconds * 14) * wave * 9 * dp
-        for (side in listOf(-1, 1)) {
-            for (i in 0..steps) {
-                val x = bar.left + radius + (bar.width - 2 * radius) * i / steps
-                val y = bar.top + radius + side * radius + sway(x)
-                if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
-            }
+    private fun blow(elapsed: Float) {
+        weather += elapsed
+        val now = weather % WIND_EVERY
+        awning.wind = when {
+            now < CALM -> 0f
+            now < CALM + WARNING -> 0.35f
+            else -> 1f
         }
-        for ((x, start) in listOf(bar.left.toFloat() to 90f, bar.right - 2 * radius to -90f)) {
-            val top = bar.top + sway(x + radius)
-            path.addArc(x, top, x + 2 * radius, top + 2 * radius, start, 180f)
-        }
-        val paint = stroke(ink, 2f)
-        paint.pathEffect = DashPathEffect(floatArrayOf(7 * dp, 7 * dp), 0f)
-        canvas.drawPath(path, paint)
-        paint.pathEffect = null
     }
 
     private companion object {
-        const val REACH_DP = 40
-        const val COMING_MS = 420L
-        const val WAVE_S = 0.9f
-        const val ARROW_S = 1.8f
+        const val REACH = 44f
+
+        /** How far above the screen it hides, how near the top it is taken, and how much faster than the finger it comes. */
+        const val ABOVE = 30f
+        const val EDGE = 56f
+        const val FASTER = 1.2f
+
+        /** From where it is down: what is left to go, and how far it was pulled when it is let go of, or taken by Android. */
+        const val NEARLY = 0.2f
+        const val ENOUGH = 60f
+        const val STOLEN = 12f
+        const val LAND_MS = 150L
+        const val ROLL_MS = 200L
+        const val STAYS_MS = 700L
+        const val ASKED_MS = 60L
+        const val TIMES = 3
+
+        /** The wind: how often, and for how long it is calm, then about to blow. */
+        const val WIND_EVERY = 4.2f
+        const val CALM = 2.3f
+        const val WARNING = 0.7f
     }
 }

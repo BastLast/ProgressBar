@@ -1,0 +1,5 @@
+Home made | Make a level and win it.
+Not a bar in sight | Make and win a level that has no bar at all.
+Chain reaction | Finish a chain of three levels or more.
+Your turn | Share a level or a chain.
+You have mail | Receive a level or a chain thanks to a code.

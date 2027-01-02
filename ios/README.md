@@ -1,6 +1,6 @@
 # ProgressBar pour iPhone et iPad
 
-La même idée que le jeu Android, écrite pour iOS : Swift, UIKit, aucune dépendance. iOS 15 au moins, paysage seulement. Aucune autorisation demandée, aucune donnée collectée (`PrivacyInfo.xcprivacy`).
+La même idée que le jeu Android, écrite pour iOS : Swift, UIKit, aucune dépendance. iOS 15 au moins, paysage seulement. Aucune autorisation demandée, aucun pistage (`PrivacyInfo.xcprivacy`). Rien n'est envoyé sans que le joueur le demande : voir `PRIVACY.md`.
 
 ## Compiler et tester
 
@@ -24,7 +24,7 @@ xcodebuild test -project ios/ProgressBar.xcodeproj -scheme ProgressBar -destinat
 ## Comment c'est fait
 
 - `Screen` : chaque écran est dessiné sur une toile d'au moins 760 × 400, agrandie à la taille de l'appareil et centrée dans la fenêtre. Utiliser `W`, `H`, `barY`, `below`, jamais la taille de l'écran.
-- `Level` : la barre, les indices, « Passer », la question avant chaque indice (au bout de 90 secondes), « Hé, ça coince ? ». Un niveau remplit `build()` et `tick()`.
+- `Level` : la barre, les indices, « Passer », la question avant chaque indice (au bout de 60 secondes, comptées d’une visite à l’autre), « Hé, ça coince ? ». Un niveau remplit `build()` et `tick()`.
 - `Paint` : ne jamais écrire une couleur en dur, prendre celles du style.
 - `Sensors` : tout ce que le jeu sent de l'appareil.
 - `Progress` : la sauvegarde, par identifiant de niveau (`id`), qui n’est pas le numéro affiché. Le compte des jetons se déduit : 1, plus 1 avec le code, moins ceux qui sont prêtés.
@@ -35,15 +35,23 @@ L'iPhone reste en paysage. Un iPad, depuis iPadOS 26, ne tient plus compte de `U
 
 `Motion.up` suit l'écran tel qu'il est tourné. `Motion.held` garde les axes de l'ouverture du niveau : à prendre pour un niveau où l'on retourne ou redresse l'appareil, car la fenêtre peut tourner avec lui.
 
+## Le mode HARDCORE
+
+Les mêmes niveaux, en pire, pour le moins de barres cassées. Tout ce qui se règle à la main est dans `Hard/Hardcore.swift` (règles, couleurs, classement) ; sur Android, dans `Hardcore.kt` et `embers.xml`. `Hard` garde l’ascension, à part de la partie.
+
+Un niveau a sa version dure dans son propre fichier : `hard(base, dur)` pour un nombre, `if isHard` pour une règle, `fall()` pour une faute, `fuse` pour la longueur de la mèche. Au-delà d’une quarantaine de lignes, une extension dans `Levels/Hard`. Les jouer : `ProgressBarTests/Hard`. Voir que le jeu de base n’a pas bougé : `python3 scripts/hard-check.py`.
+
+Les versions de test ouvrent le mode tout de suite, et tous les niveaux à l’entraînement.
+
 ## Game Center
 
 Les succès sont ceux d'Android (`store/succes`), avec les mêmes règles, dans `Achievements.swift`. Le jeu les compte seul, sur l'appareil. Game Center est éteint au départ, et proposé une seule fois : aux places 2 à 5 une fois un niveau gagné, ou dans le menu pour qui est plus loin. Rien d'Apple ne démarre avant que le joueur dise oui, touche la carte du menu ou l'interrupteur des Réglages. Tout ce qui est dû part alors, même ancien.
 
 À créer dans App Store Connect, une fois Game Center activé pour l'identifiant du jeu :
 
-- 19 succès, d'identifiant `com.bastlast.progressbar.` suivi du nom de l'icône Android, tirets remplacés par `_` : `com.bastlast.progressbar.first_drop`, `…a_handful`, etc. La liste exacte est l'énumération `Achievement`.
-- Les noms, descriptions et points d'Android, sauf `full_to_the_brim` : 100 points au lieu de 150, le maximum d'Apple. Total : 470 sur 1 000.
-- Cachés : `cool_head`, `steady_hand`, `purr`, `in_good_company`.
+- 29 succès (19 du jeu, 5 de l’atelier, 5 du mode HARDCORE), d'identifiant `com.bastlast.progressbar.` suivi du nom de l'icône Android, tirets remplacés par `_` : `com.bastlast.progressbar.first_drop`, `…a_handful`, etc. La liste exacte est l'énumération `Achievement`.
+- Les noms, descriptions et points d'Android, sauf `full_to_the_brim` : 100 points au lieu de 150, le maximum d'Apple. Total : 945 sur 1 000.
+- Cachés : `own_trap`, `close_call`, `cool_head`, `steady_hand`, `purr`, `in_good_company`.
 - Une image de 1024 × 1024 par succès ; celles d'Android en font 512, à redessiner avec le même script.
 
 ## Textes
@@ -66,18 +74,16 @@ Même ordre et mêmes identifiants que `Levels.kt`, sauf deux niveaux remplacés
 |---|---|---|
 | 46 | 30 Décollage | **remplacé par le 102, La palissade** : rien ne permet de lire le mode avion |
 | 76 | 69 La lampe | **remplacé par le 101, Les billes en miroir** : lire la lampe passe par l'appareil photo, donc par une autorisation |
-| 6 | 91 Le lacet | échange de place avec le 6 : un joueur a trouvé le mode sombre bien trop obscur à cet endroit |
+| 7 | 91 Le lacet | échange de place avec le 6 : un joueur a trouvé le mode sombre bien trop obscur à cet endroit |
 | 41 | 6 Le noir | le capteur de lumière est interdit aux jeux : il faut passer le téléphone en **mode sombre** (ou en sortir) |
 | 14 | 17 Volume | arriver au volume maximum gagne : au-delà, iOS ne signale plus les appuis |
-| 31 | 42 La barre cachée | la barre d'état n'existe pas en paysage : c'est **celle du jeu** qui descend du bord supérieur |
-| 32 | 21 La main au-dessus | capteur de proximité, **ou** la main qui balaie l'écran |
+| 32 | 21 La main au-dessus | **la main posée contre celle du passager**, à travers la vitre : iOS laisse le capteur de proximité endormi quand le jeu est couché (essayé sur un iPhone) |
 | 39 | 33 Demi-tour | pas de bouton retour : le geste de retour, **depuis le bord gauche** ; aucune flèche pour sortir, et le menu si l'on quitte le jeu puis revient |
 | 56 | 54 La bille et le trou | Dynamic Island ou encoche ; ailleurs, un objectif dessiné |
 | 62 | 36 Apesanteur | se gagne **sans lâcher** le téléphone, en le baissant d'un coup : l'App Store refuse les jeux qui le font lancer |
 | 64 | 35 Morse | sans vibreur (iPad), le bouton clignote ; ailleurs aussi, comme sur Android, une fois l'indice demandé |
 | 77 | 61 Allô ? | proximité, **ou** le téléphone tenu redressé et tourné, comme à l'oreille |
 | 84 | 83 Sur l'icône | une action rapide de l'icône, posée à l'ouverture du niveau et retirée à la victoire ; sauté sur un Mac |
-| 99 | 99 99 % | revenir au menu **ou** quitter le jeu ; un appel ou un coup d'œil aux notifications ne compte pas |
 | 100 | 100 Cent | sans capteur de mouvement, le volume et le redressement deviennent des boutons |
 
 Les numéros 101 et 102 n'existent que sur iPhone : ne pas les donner à un niveau d'Android.

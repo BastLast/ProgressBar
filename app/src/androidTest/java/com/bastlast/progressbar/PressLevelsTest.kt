@@ -13,8 +13,11 @@ import com.bastlast.progressbar.levels.AskForHelp
 import com.bastlast.progressbar.levels.BlindSearch
 import com.bastlast.progressbar.levels.BubbleWrap
 import com.bastlast.progressbar.levels.FakeEnding
+import com.bastlast.progressbar.levels.Kind
 import com.bastlast.progressbar.levels.LEVELS
 import com.bastlast.progressbar.levels.Level
+import com.bastlast.progressbar.levels.Load
+import com.bastlast.progressbar.levels.OtherQueue
 import com.bastlast.progressbar.levels.PondReflection
 import com.bastlast.progressbar.levels.hints
 import com.bastlast.progressbar.levels.id
@@ -33,7 +36,7 @@ class PressLevelsTest : LevelPlayer() {
 
     @Test fun twoButtons() = play(2) { repeat(4) { tap(at(R.id.left)); tap(at(R.id.right)) } }
 
-    @Test fun slowButton() = play(3) { repeat(7) { tap(at(R.id.button)); rest(1_100) } }
+    @Test fun slowButton() = play(3) { repeat(7) { tap(at(R.id.button)); live(1_100) } }
 
     @Test fun slowButton_tooFast() {
         open(3).run {
@@ -48,7 +51,7 @@ class PressLevelsTest : LevelPlayer() {
         shell("settings put global animator_duration_scale 0")
         try {
             open(3).run {
-                rest(500)
+                live(500)
                 onScreen { findViewById<View>(R.id.button).performClick() }
                 rest(200)
                 assertTrue("it is out", onScreen { findViewById<View>(R.id.button).alpha } < 0.7f)
@@ -60,9 +63,54 @@ class PressLevelsTest : LevelPlayer() {
         }
     }
 
+    /** As slowly as what is not enough in the HARDCORE mode, see Hard0Test. */
+    @Test fun fastButton_withoutHurry() = play(5) {
+        val button = at(R.id.button)
+        val start = SystemClock.uptimeMillis()
+        for (turn in 1..40) {
+            if (!isFinishing) tap(button)
+            rest((start + turn * 294 - SystemClock.uptimeMillis()).coerceAtLeast(0))
+        }
+    }
+
     @Test fun fastButton() = play(5) { at(R.id.button).let { button -> repeat(60) { if (!isFinishing) tap(button) } } }
 
-    @Test fun exactSum() = play(7) { tap(at(R.id.number42)); tap(at(R.id.number29)); tap(at(R.id.number29)) }
+    /** The best two, then the number itself, in any order. */
+    @Test fun exactSum() = play(7) { for (kind in listOf(Kind.HIPPO, Kind.GIRAFFE, Kind.NUMBER)) { call(kind); live(1_300) }; live(1_500) }
+
+    @Test fun exactSum_theNumberFirst() = play(7) { for (kind in listOf(Kind.NUMBER, Kind.GIRAFFE, Kind.HIPPO)) { call(kind); rest(150) }; live(2_500) }
+
+    /** One too many throws everybody out; they can be called again. */
+    @Test fun exactSum_overload() = play(7) {
+        for (kind in listOf(Kind.PENGUIN, Kind.HIPPO)) { call(kind); live(900) }
+        assertEquals(87, filled())
+        call(Kind.GIRAFFE)
+        live(2_600)
+        assertEquals(0, filled())
+        assertFalse(hasWon(7))
+        call(Kind.PENGUIN); live(900)
+        assertEquals(29, filled())
+        call(Kind.PENGUIN); live(900)
+        assertEquals("out again", 0, filled())
+        for (kind in listOf(Kind.HIPPO, Kind.GIRAFFE)) { call(kind); live(900) }
+        assertEquals("the best two are not enough", 92, filled())
+        assertFalse(hasWon(7))
+        call(Kind.NUMBER)
+        live(2_500)
+    }
+
+    /** One set only weighs 100, and the number is in it: wherever the level is, and however the weights are dealt. */
+    @Test fun exactSum_oneWayOnly() {
+        for (place in 1..30) {
+            val weights = Load.inTheGame(place)
+            assertEquals("$place", listOf(listOf(weights[Kind.HIPPO], weights[Kind.GIRAFFE], place)), Load.exact(weights.values.toList(), place))
+        }
+        repeat(200) { seed ->
+            val weights = Load.dealt(8, kotlin.random.Random(seed)).values.toList()
+            assertEquals(1, Load.exact(weights, 8).size)
+            assertTrue(Load.exact(weights, 8)[0].last() == 8 && 8 !in weights)
+        }
+    }
 
     @Test fun runawayButton() = play(9) { repeat(25) { if (!isFinishing) tap(at(R.id.button)) } }
 
@@ -79,15 +127,17 @@ class PressLevelsTest : LevelPlayer() {
             }
             repeat(best.indexOf(best.max()) + 1) { if (!isFinishing) tap(button) }
         }
+        // It whistles first
+        live(1_500)
     }
 
     @Test fun numberButton() = play(19) { repeat(7) { tap(at(R.id.number)) } }
 
     @Test fun handsOff() = play(20) {
-        rest(2_000)
+        live(2_000)
         tap(at(R.id.button))
         assertTrue(filled() < 15)
-        rest(12_500)
+        live(12_500)
     }
 
     @Test fun bothButtons() = play(24) {
@@ -159,34 +209,61 @@ class PressLevelsTest : LevelPlayer() {
         val code = (LEVELS.indexOfFirst { it.id == 52 } + 1).toString()
         play(52) {
             tap(at(R.id.digit1))
-            rest(2_200)
+            live(2_200)
             repeat(code[0].digitToInt() - 1) { tap(at(R.id.digit1)) }
             repeat(code[1].digitToInt()) { tap(at(R.id.digit2)) }
         }
     }
 
-    @Test fun pondReflection() = play(62) { PondReflection.SPOTS.forEach { (x, y) -> press(on(x, y)); rest(700) } }
+    @Test fun pondReflection() = play(62) { PondReflection.SPOTS.forEach { (x, y) -> press(on(x, y)); live(700) } }
 
     @Test fun pondReflection_pressingTheReflection() = mistake(62) { repeat(4) { PondReflection.SPOTS.forEach { (x, y) -> press(on(x, -y)) } } }
 
-    @Test fun otherQueue() = play(40) { repeat(6) { press(on(reach - 46, 112f)) } }
+    /** The key of a queue, once nobody is on the way from one to the other. */
+    private fun Activity.pushQueue(row: Int) {
+        waitUntil { onScreen { !(this as OtherQueue).isChanging } }
+        press(on(reach - 46, if (row == 0) 44f else 156f))
+        rest(120)
+    }
+
+    @Test fun otherQueue() = play(40) {
+        repeat(3) { pushQueue(1) }
+        // It changes queue
+        waitUntil { onScreen { (this as OtherQueue).row == 1 } }
+        repeat(3) { pushQueue(0) }
+    }
+
+    @Test fun otherQueue_oneThenTheOther() = mistake(40) {
+        repeat(12) { pushQueue(if (it % 2 == 0) 1 else 0) }
+        live(500)
+    }
+
+    @Test fun otherQueue_neverChanging() = mistake(40) {
+        repeat(14) { pushQueue(1) }
+        live(500)
+    }
 
     @Test fun otherQueue_pushingItsOwn() = mistake(40) {
-        repeat(9) { press(on(reach - 46, 0f)) }
-        rest(500)
+        repeat(9) { pushQueue(0) }
+        live(500)
     }
 
     private fun Activity.touchPiece(piece: Int) {
         press(on((piece - 2) * 2 * reach / 5, 34f))
-        rest(250)
+        live(250)
     }
 
     @Test fun linkedPieces() = play(47) { listOf(0, 2, 3).forEach { touchPiece(it) } }
 
     /** The second clue makes a piece beat: read, it does not get in the way. */
     @Test fun linkedPieces_afterTheClues() = play(47) {
-        repeat(2) { onScreen { (this as Level).help(findViewById(R.id.help)); findViewById<View>(R.id.yes).performClick() } }
-        rest(500)
+        repeat(2) {
+            onScreen { (this as Level).help(findViewById(R.id.help)) }
+            // Read before on this phone, it is shown at once, without a question
+            onScreen { if (findViewById<View>(R.id.question).isShown) findViewById<View>(R.id.yes).performClick() }
+        }
+        waitUntil { onScreen { !findViewById<View>(R.id.question).isShown } }
+        rest(1_500)
         listOf(3, 0, 2).forEach { touchPiece(it) }
     }
 
@@ -204,17 +281,17 @@ class PressLevelsTest : LevelPlayer() {
     @Test fun videoBar_pullingTheBar() = mistake(64, highest = 12) {
         repeat(3) { glide(-300f to 0f, 300f to 0f) }
         // Too slow to be a double tap: it pauses, and plays again
-        repeat(2) { press(on(250f, 60f)); rest(600) }
+        repeat(2) { press(on(250f, 60f)); live(600) }
         // To the left, it goes back
         repeat(4) { press(on(-250f, 60f)) }
     }
 
     @Test fun videoBar_pause() {
         val level = open(64)
-        level.run { press(on(0f, 106f)) }
+        level.run { press(on(0f, 0f)) }
         rest(200)
         val before = level.filled()
-        rest(2_500)
+        level.live(2_500)
         assertEquals(before, level.filled())
     }
 
@@ -251,11 +328,13 @@ class PressLevelsTest : LevelPlayer() {
         assertEquals(10, level.filled())
     }
 
-    @Test fun wrongOnPurpose() = play(73) { repeat(7) { if (!hasWon(73)) tap(at(R.id.left)) } }
+    private fun Activity.keySaying(sign: String) = onScreen { listOf(R.id.left, R.id.right).first { findViewById<TextView>(it).text.toString() == sign } }
 
-    @Test fun wrongOnPurpose_inTurn() = mistake(73, highest = 1) {
-        repeat(3) { tap(at(R.id.left)); tap(at(R.id.right)) }
-    }
+    @Test fun wrongOnPurpose() = play(73) { repeat(5) { tap(at(keySaying("\u2212"))) } }
+
+    @Test fun wrongOnPurpose_plus() = mistake(73, highest = 1) { repeat(3) { tap(at(keySaying("+"))) } }
+
+    @Test fun wrongOnPurpose_oneSideOnly() = mistake(73, highest = 80) { repeat(14) { tap(at(R.id.left)) } }
 
     private fun Activity.shortBar(): Pair<Float, Float> = onScreen {
         val bar = (this as FakeEnding).short
@@ -264,13 +343,13 @@ class PressLevelsTest : LevelPlayer() {
     }
 
     @Test fun fakeEnding() = play(75) {
-        rest(4_500)
+        live(4_500)
         press(shortBar())
-        rest(900)
+        live(900)
     }
 
     @Test fun fakeEnding_playingAgain() = mistake(75) {
-        rest(1_000)
+        live(1_000)
         val dp = resources.displayMetrics.density
         val (x, y) = shortBar()
         press(x + 90 * dp to y)
@@ -281,9 +360,9 @@ class PressLevelsTest : LevelPlayer() {
             place[0] + button.width / 2f to place[1] + button.height / 2f
         }
         press(again)
-        rest(4_500)
+        live(4_500)
         assertEquals("it is still there", this, shown())
-        rest(6_000)
+        live(6_000)
         assertTrue("a clue comes sooner than elsewhere", onScreen { findViewById<View>(R.id.help).isShown })
         assertEquals("71", onScreen { findViewById<TextView>(R.id.number).text.toString() })
     }
@@ -300,9 +379,11 @@ class PressLevelsTest : LevelPlayer() {
     private fun Activity.spot() = onScreen { (this as BlindSearch).spot.let { it.x to it.y } }
 
     @Test fun blindSearch() = play(77) {
-        repeat(2) {
+        repeat(2) { turn ->
             val (x, y) = spot()
-            press(on(x + 10, y), heldFor = 1_500)
+            // As long as it takes the drawing, however slow
+            hold(on(x + 10, y)) { filled() > turn * 50 }
+            rest(50)
         }
     }
 
@@ -318,27 +399,36 @@ class PressLevelsTest : LevelPlayer() {
     @Test fun askForHelp() = play(84) {
         repeat(5) {
             press(at(R.id.help))
-            rest(500)
+            live(500)
         }
+        // Until the ship is there
+        waitUntil(6) { isFinishing }
     }
 
-    @Test fun askForHelp_pressingElsewhere() = mistake(84) { repeat(6) { press(on(-200f + it * 80, 100f)) } }
+    /** The castaway, the palm tree, the ship, the sea, the number: a joke each, and nothing more. */
+    @Test fun askForHelp_pressingElsewhere() = mistake(84) {
+        val end = onScreen { findViewById<View>(R.id.bar).width } / 2 / (on(1f, 0f).first - on(0f, 0f).first)
+        for ((x, y) in listOf(end - 84 to 20f, end - 18 to -30f, 44 - end to -14f, 0f to 110f, 0f to -85f)) repeat(3) {
+            press(on(x, y))
+            rest(200)
+        }
+    }
 
     @Test fun askForHelp_theCluesAndTheWayOutStay() = mistake(84, highest = 20) {
         val hint = findViewById<TextView>(R.id.hint)
         val hints = AskForHelp::class.java.hints(this)
         press(at(R.id.help))
-        rest(500)
+        live(500)
         assertEquals(hints[0], hint.text)
         press(at(R.id.more))
-        rest(500)
+        live(500)
         // A real clue: the game may ask whether it is really wanted
         if (onScreen { findViewById<View>(R.id.question).isVisible }) press(at(R.id.yes))
-        rest(500)
+        live(500)
         assertEquals(hints[1], hint.text)
         assertTrue(onScreen { findViewById<View>(R.id.help).isVisible })
         press(at(R.id.skip))
-        rest(300)
+        live(300)
         assertTrue(onScreen { findViewById<View>(R.id.question).isVisible })
         press(at(R.id.no))
     }

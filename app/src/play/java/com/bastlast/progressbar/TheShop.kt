@@ -17,6 +17,8 @@ import androidx.core.view.isVisible
 object TheShop : Shop {
     private const val ASKED = "asked_for_stars"
 
+    override val sign = "Google Play" to R.drawable.google_play
+
     /** What was achieved on the screen before is sent from here. */
     override fun show(screen: Screen) {
         Sharing.send(screen)
@@ -25,6 +27,10 @@ object TheShop : Shop {
         screen.findViewById<View>(R.id.ranking)?.apply {
             isVisible = Sharing.canBeOn(screen)
             setOnClickListener { open(screen, it, Sharing::ranking) }
+        }
+        screen.findViewById<View>(R.id.ranking_hard)?.apply {
+            isVisible = Sharing.canBeOn(screen)
+            setOnClickListener { open(screen, it, Sharing::rankingOfClimbs) }
         }
         screen.findViewById<View>(R.id.rate)?.setOnClickListener { rate(screen) }
     }
@@ -40,7 +46,7 @@ object TheShop : Shop {
             isVisible = true
         }
         screen.findViewById<TextView>(R.id.achievements_count)?.text =
-            screen.getString(R.string.achievements_count, Achievements.countEarned(screen), Achievement.entries.size)
+            screen.getString(R.string.achievements_count, Achievements.countEarned(screen), Achievements.all(screen).size)
     }
 
     /** In the settings. While Google is being asked, which its tag tells, the switch waits where the player put it. */

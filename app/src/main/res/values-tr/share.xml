@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share">Paylaş</string>
+    <string name="share_levels">%1$d bölümün hepsi</string>
+    <string name="share_in">%2$s içinde %1$d bölüm</string>
+    <string name="share_on">Cihaz: %1$s</string>
+    <string name="share_run">Progressbar’ın %1$d bölümünü %2$s içinde bitirdim. Daha iyisini yapar mısın?</string>
+    <string name="share_hard">Progressbar’ın %1$d bölümünü HARDCORE modunda %2$s içinde bitirdim. Kırık çubuk: %3$d. Daha iyisini yapar mısın?</string>
+    <string name="share_end">Progressbar’ın %1$d bölümünü bitirdim. Sıra sende!</string>
+</resources>

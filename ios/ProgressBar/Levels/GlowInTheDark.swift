@@ -12,15 +12,22 @@ private extension UIColor {
 /// slides along a rail and lights a fifth of the bar; its chain is pulled, or touched, to switch it. It is taken all along
 /// the bar, then switched off. The glow lasts far more than a quiet stroll of the lamp: too late, the lamp comes back on and
 /// lights again what has faded.
+///
+/// HARDCORE: its light is narrower and the glow does not last: too slow, the first end is out before the last is lit, and
+/// too fast, nothing is stored.
 final class GlowInTheDark: Level {
     /// The rail and the bar, from where the bar of the other levels is; then the mouth of the lamp.
     static let rail: CGFloat = -16, low: CGFloat = 132, mouth: CGFloat = 38
     private static let half: CGFloat = 27, thick: CGFloat = 10, chainAt: CGFloat = 17, chainLong: CGFloat = 26
     /// The share of the bar that is lit at once, and where the lamp first hangs, to the left.
-    private static let wide: CGFloat = 0.2, start: CGFloat = 0.46
+    private static let start: CGFloat = 0.46
+    private lazy var wide: CGFloat = hard(0.2, 0.16)
     private static let pieces = 96
     /// How long the light takes to be stored, and how long it is given back; under `faded`, a piece is out.
-    private static let charging = 0.2, lasting = 13.0, faded = 1.0
+    private static let faded = 1.0
+    private lazy var charging = hard(0.2, 0.3)
+    private lazy var lasting = hard(13.0, 4.5)
+    override var fuse: Double { 30 }
     /// What counts as the whole bar, and the seconds it is looked at.
     private static let nearly = 0.95, enjoying = 0.9, dimming = 0.4
     /// How far a finger goes before it slides or pulls, and how far the chain is pulled.
@@ -55,7 +62,7 @@ final class GlowInTheDark: Level {
 
     private var reach: CGFloat { barWidth / 2 }
     /// The farthest the lamp goes: its light then reaches a little beyond the end of the bar.
-    private var farthest: CGFloat { reach * (1 - GlowInTheDark.wide * 0.7) }
+    private var farthest: CGFloat { reach * (1 - wide * 0.7) }
     /// Where the light falls on the bar, the lamp hanging as it does.
     private var spot: CGFloat { lamp + tan(tilt) * (GlowInTheDark.low - GlowInTheDark.rail) }
 
@@ -184,7 +191,7 @@ final class GlowInTheDark: Level {
     private func shine(_ seconds: Double, _ at: CGFloat) {
         for piece in left.indices {
             let middle = reach * (2 * (CGFloat(piece) + 0.5) / CGFloat(GlowInTheDark.pieces) - 1)
-            if abs(middle - at) < reach * GlowInTheDark.wide { left[piece] = min(GlowInTheDark.lasting, left[piece] + seconds * GlowInTheDark.lasting / GlowInTheDark.charging) }
+            if abs(middle - at) < reach * wide { left[piece] = min(lasting, left[piece] + seconds * lasting / charging) }
         }
     }
 
@@ -217,7 +224,7 @@ final class GlowInTheDark: Level {
     /// From 0 to 1, how brightly a piece of the bar glows. It is seen to go out when it no longer counts.
     private func glow(of piece: Int) -> CGFloat {
         let seconds = left[piece], faded = GlowInTheDark.faded
-        let own = ((seconds - faded / 2) / faded).clamped(0, 1) * (0.45 + 0.55 * seconds / GlowInTheDark.lasting)
+        let own = ((seconds - faded / 2) / faded).clamped(0, 1) * (0.45 + 0.55 * seconds / lasting)
         return CGFloat(max(own, min(1, enjoyed / GlowInTheDark.enjoying * 1.6)))
     }
 
@@ -230,7 +237,7 @@ final class GlowInTheDark: Level {
         room.backgroundColor = lit(night, wall)
         number.textColor = lit(mix(night, white, 0.13), paint.ink)
         // It stops at the bar, which takes it all
-        let mouth = middle + lamp + sin(tilt) * (GlowInTheDark.mouth - GlowInTheDark.rail), wide = reach * GlowInTheDark.wide, spot = self.spot
+        let mouth = middle + lamp + sin(tilt) * (GlowInTheDark.mouth - GlowInTheDark.rail), wide = reach * self.wide, spot = self.spot
         beam.draw { path in
             path.move(to: CGPoint(x: mouth - GlowInTheDark.half, y: self.barY + GlowInTheDark.mouth))
             for p in [CGPoint(x: mouth + GlowInTheDark.half, y: self.barY + GlowInTheDark.mouth), CGPoint(x: middle + spot + wide, y: y - GlowInTheDark.thick), CGPoint(x: middle + spot - wide, y: y - GlowInTheDark.thick)] { path.addLine(to: p) }

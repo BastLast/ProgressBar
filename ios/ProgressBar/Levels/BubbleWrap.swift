@@ -56,25 +56,44 @@ private final class Bubble: UIView {
     }
 }
 
+/// Nineteen bubbles for a bar of twenty. The last one is the loop of a digit of the number, and what was wrapped points
+/// its nose at it once it is free: see `SausageDog`.
+///
+/// Its hard version: the bubbles swell up again, one after the other. They have to be all flat at once.
 final class BubbleWrap: Level {
+    /// Where one may press, for who hears the screen.
+    private final class Spot: UIView {
+        var onPress: (() -> Void)?
+        override func accessibilityActivate() -> Bool { onPress?(); return true }
+    }
+
+    /// How long a bubble stays flat in the hard version, then takes to swell.
+    private static let flatSeconds: CGFloat = 1.8, swelling: CGFloat = 1
+    override var fuse: Double { 25 }
+
     override func step(_ degree: Int, _ share: Float) { Sounds.shared.play(.click, degree: degree) }
 
-    private var bubbles: [Bubble] = []
+    private lazy var dog = SausageDog(self, CGRect(x: -W / 2, y: -40, width: W, height: H - barY + 40))
+    private var spots: [Spot] = []
+    /// Seconds since each was burst; nothing while it is whole.
+    private var flat = [CGFloat?](repeating: nil, count: 19)
     private var last: Bubble!
-    private var left = 19, since = 0.0
+    private var left: Int { flat.filter { $0 == nil }.count }
+    /// Every one burst once: what they held is free.
+    private var isFree = false
+    private var since = 0.0
+    private var before = CGPoint.zero
 
     override func build() {
-        let apart = min(70, (W - 96 - 56) / 9), sheet = UIView().sized(apart * 10 + 8, 146)
-        sheet.isUserInteractionEnabled = false
-        sheet.backgroundColor = paint.track
-        sheet.layer.cornerRadius = 16
-        add(sheet, W / 2, below)
+        dog.step(0)
         for index in 0..<19 {
-            let bubble = Bubble(paint, radius: 28).named("bubble\(index)")
-            let column = index < 10 ? CGFloat(index) - 4.5 : CGFloat(index) - 14
-            add(bubble, W / 2 + column * apart, below + (index < 10 ? -33 : 33))
-            bubble.onPop = { [unowned self, unowned bubble] in self.press(bubble) }
-            bubbles.append(bubble)
+            let spot = Spot().sized(56, 56).named("bubble\(index)")
+            spot.isUserInteractionEnabled = false
+            spot.isAccessibilityElement = true
+            spot.accessibilityTraits = .button
+            spot.accessibilityLabel = "○"
+            spot.onPress = { [unowned self] in self.press(index) }
+            spots.append(add(spot, W / 2 + dog.placeX(index), barY + dog.placeY(index)))
         }
         let loop = loopOfTheNumber()
         last = Bubble(paint, radius: loop.radius).named("loop")
@@ -124,40 +143,74 @@ final class BubbleWrap: Level {
 
     /// Any finger pops, several at once, and one that slides too.
     override func touched(_ p: CGPoint) {
-        if let bubble = bubble(at: p) { press(bubble) } else if p.distance(to: last.center) < 46 && left == 0 { finish() } else if number.frame.contains(p) { number.beat(1.06) }
+        dog.finger = p.x - W / 2
+        if p.distance(to: last.center) < 46 && isFree { finish() } else if let index = bubble(at: p) { press(index) } else if number.frame.contains(p) { number.beat(1.06) }
     }
 
-    override func move(_ p: CGPoint) { if let bubble = bubble(at: p), !bubble.isFlat { press(bubble) } }
+    override func down(_ p: CGPoint) { before = p }
 
-    private func bubble(at p: CGPoint) -> Bubble? {
-        bubbles.min { $0.center.distance(to: p) < $1.center.distance(to: p) }.flatMap { $0.center.distance(to: p) < 37 ? $0 : nil }
-    }
-
-    private func press(_ bubble: Bubble) {
-        guard !isWon else { return }
-        if bubble.isFlat {
-            bubble.beat(0.9, 0.18)
-            return
+    /// However far the finger went since it was last heard of.
+    override func move(_ p: CGPoint) {
+        let steps = Int(p.distance(to: before) / 20) + 1
+        for step in 1...steps {
+            let way = CGFloat(step) / CGFloat(steps)
+            if let index = bubble(at: CGPoint(x: before.x + (p.x - before.x) * way, y: before.y + (p.y - before.y) * way)), flat[index] == nil { press(index) }
         }
-        bubble.pop()
+        before = p
+    }
+
+    private func bubble(at p: CGPoint) -> Int? {
+        guard !isFree else { return nil }
+        return spots.indices.min { spots[$0].center.distance(to: p) < spots[$1].center.distance(to: p) }.flatMap { spots[$0].center.distance(to: p) < 39 ? $0 : nil }
+    }
+
+    private func press(_ index: Int) {
+        guard !isEnded, !isFree else { return }
+        dog.finger = dog.placeX(index)
+        guard flat[index] == nil else { dog.jolts[index] = 1; return }
+        flat[index] = 0
+        dog.burst(index)
+        spots[index].accessibilityLabel = "–"
         tap(.light)
-        left -= 1
         since = time
-        if left == 0 { last.isAccessibilityElement = true }
+        if left == 0 {
+            isFree = true
+            dog.isFree = true
+            last.isAccessibilityElement = true
+            spots.forEach { $0.isAccessibilityElement = false }
+        }
         filled = Double(19 - left) * 5
     }
 
+    /// It is seen to swell before it is whole again.
+    private func swell(_ dt: Double) {
+        for index in flat.indices {
+            guard let gone = flat[index].map({ $0 + CGFloat(dt) }) else { continue }
+            let air = ((gone - BubbleWrap.flatSeconds) / BubbleWrap.swelling).clamped(0, 1)
+            flat[index] = air == 1 ? nil : gone
+            dog.air[index] = air == 1 ? 1 : air * 0.94
+            guard air == 1 else { continue }
+            spots[index].accessibilityLabel = "○"
+            filled = Double(19 - left) * 5
+        }
+    }
+
     private func finish() {
-        guard left == 0, !last.isFlat else { return }
+        guard isFree, !last.isFlat else { return }
         last.alpha = 1
         last.transform = .identity
         last.pop()
+        dog.isHappy = true
         filled = 100
     }
 
+    override func advance(_ dt: Double) { super.advance(dt); if isWon { dog.step(dt) } }
+
     /// The last one grows in the number, more and more plainly.
     override func tick(_ dt: Double) {
-        guard left == 0 else { return }
+        if isHard && !isFree { swell(dt) }
+        dog.step(dt)
+        guard isFree else { return }
         let wait = time - since
         last.alpha = CGFloat((0.3 + wait / 5).clamped(0, 1))
         let size = 1 + CGFloat(max(0, sin(wait * 4.5))) * (wait > 5 ? 0.35 : 0.15)

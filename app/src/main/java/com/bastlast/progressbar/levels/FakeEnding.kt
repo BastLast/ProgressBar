@@ -25,13 +25,30 @@ import com.bastlast.progressbar.Sound
 import kotlin.math.hypot
 import kotlin.random.Random
 
-/** The end screen, with a bar per level: but one of them never fills, and the number of the level is still there. */
+/**
+ * The end screen, with a bar per level: but one of them never fills, and the number of the level is still there.
+ *
+ * HARDCORE: it is nearly full, another one takes its place every now and then, and a full one touched is a fall. It
+ * trembles before it goes, and a finger on its way there is forgiven.
+ */
 class FakeEnding : Level() {
     private val bars: GridLayout by lazy { findViewById(R.id.level75_bars) }
 
     /** Away from the edges, and from the clue at the top right. */
     @VisibleForTesting
-    internal val short: ProgressBar by lazy { bars.getChildAt(Random.nextInt(1, ROWS - 1) * COLUMNS + Random.nextInt(2, COLUMNS / 2)) as ProgressBar }
+    internal val short: ProgressBar get() = bars.getChildAt(shortest) as ProgressBar
+    private var shortest = Random.nextInt(1, ROWS - 1) * COLUMNS + Random.nextInt(2, COLUMNS / 2)
+
+    /** How many times another one took its place, in the hard version, and whether it was found. */
+    private var moves = 0
+    private var isFound = false
+
+    /** The one before, and when it filled up. */
+    private var before: View? = null
+    private var leftAt = 0L
+    private val stuckAt get() = hard(STUCK_AT, STUCK_HARD_AT)
+    private val hasPoured get() = SystemClock.uptimeMillis() - startedAt > LEVELS.size * CASCADE_MS + FILLING_MS
+    override val fuse = 25
     private var startedAt = 0L
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -60,7 +77,8 @@ class FakeEnding : Level() {
         if (savedInstanceState == null) {
             play(Sound.ACHIEVEMENT)
         }
-        every(HICCUP_MS) { if (SystemClock.uptimeMillis() - startedAt > LEVELS.size * CASCADE_MS + FILLING_MS) hiccup() }
+        every(HICCUP_MS) { if (hasPoured && !isHard) hiccup() }
+        if (isHard) every(TREMBLING_MS) { if (!isFound) watch() }
         cascade()
     }
 
@@ -77,8 +95,8 @@ class FakeEnding : Level() {
 
     override fun onResume() {
         super.onResume()
-        // Sooner than elsewhere: a player may believe it, and close the game
-        after(HELP_MS) { findViewById<View>(R.id.help).isVisible = !findViewById<View>(R.id.hints).isVisible }
+        // Sooner than elsewhere: a player may believe it, and close the game. The HARDCORE mode gives no clue
+        if (!isHard) after(HELP_MS) { findViewById<View>(R.id.help).isVisible = !findViewById<View>(R.id.hints).isVisible }
         every(LOOK_MS, ::makeRoomForTheClue)
     }
 
@@ -87,13 +105,38 @@ class FakeEnding : Level() {
 
     private fun cascade() {
         startedAt = SystemClock.uptimeMillis()
+        moves = 0
         bars.children.forEachIndexed { index, view ->
-            fill(view as ProgressBar, 0, if (view == short) STUCK_AT else FULL).apply { startDelay = index * CASCADE_MS }.start()
+            fill(view as ProgressBar, 0, if (view == short) stuckAt else FULL).apply { startDelay = index * CASCADE_MS }.start()
             view.progress = 0
         }
     }
 
     private fun fill(bar: ProgressBar, vararg way: Int) = ObjectAnimator.ofInt(bar, "progress", *way).setDuration(FILLING_MS).apply { setAutoCancel(true) }
+
+    /** It trembles for a while, then goes. */
+    private fun watch() {
+        val left = startedAt + LEVELS.size * CASCADE_MS + (moves + 1) * STAYS_MS - SystemClock.uptimeMillis()
+        if (left < 0) return move()
+        val aside = if (left / TREMBLING_MS % 2 == 0L) TREMBLING_DP else -TREMBLING_DP
+        short.translationX = if (left < TREMBLES_MS) aside * resources.displayMetrics.density else 0f
+    }
+
+    /** It fills up, and one of the others comes down. */
+    private fun move() {
+        moves++
+        before = short
+        leftAt = SystemClock.uptimeMillis()
+        short.translationX = 0f
+        fill(short, FULL).start()
+        short.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        short.setOnClickListener(null)
+        short.isClickable = false
+        shortest = LEVELS.indices.filter { it != shortest }.random()
+        short.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
+        short.setOnClickListener { complete() }
+        fill(short, stuckAt).start()
+    }
 
     private fun hiccup() = fill(short, STUCK_AT, STUCK_AT + 12, STUCK_AT).start()
 
@@ -107,10 +150,14 @@ class FakeEnding : Level() {
         val nearest = bars.children.minBy(::distance)
         if (distance(nearest) < near) {
             nearest.animate().translationX(nearest.width * 0.12f).setInterpolator(CycleInterpolator(3f)).setDuration(FILLING_MS).withEndAction { nearest.translationX = 0f }
+            val isLate = SystemClock.uptimeMillis() - leftAt < LATE_MS && before?.let { distance(it) < near } == true
+            if (hasPoured && !isLate) fall()
         }
     }
 
     private fun complete() {
+        isFound = true
+        short.translationX = 0f
         fill(short, FULL).start()
         // The colour of the win comes out of its row
         val row = IntArray(2).also(short::getLocationInWindow)[1]
@@ -135,6 +182,14 @@ class FakeEnding : Level() {
         /** The rows are further apart than at the real end, for a finger to choose among them. */
         const val SPREAD = 3
         const val STUCK_AT = 56
+
+        /** In the hard version: how full it is, how long it stays the one and trembles before it goes, how late a finger may be. */
+        const val STUCK_HARD_AT = 80
+        const val STAYS_MS = 4_000L
+        const val TREMBLES_MS = 500L
+        const val LATE_MS = 300L
+        const val TREMBLING_MS = 50L
+        const val TREMBLING_DP = 3
         const val CASCADE_MS = 36L
         const val FILLING_MS = 350L
         const val HICCUP_MS = 1_800L

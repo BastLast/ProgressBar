@@ -1,0 +1,202 @@
+{
+ "id": 3,
+ "verdict": "same",
+ "lost": "",
+ "recipe": {
+  "format": 1,
+  "colour": 3,
+  "clue": "patience",
+  "things": [
+   {
+    "id": 1,
+    "kind": "bar",
+    "y": 428,
+    "w": 654
+   },
+   {
+    "id": 2,
+    "kind": "number",
+    "value": 3,
+    "y": 214,
+    "w": 160,
+    "h": 100,
+    "tint": "ink"
+   },
+   {
+    "id": 3,
+    "kind": "button",
+    "x": 500,
+    "y": 714,
+    "w": 104,
+    "h": 64,
+    "words": "more"
+   },
+   {
+    "id": 4,
+    "kind": "number",
+    "value": -1,
+    "isHidden": true,
+    "x": 60,
+    "y": 940,
+    "w": 40,
+    "h": 40
+   }
+  ],
+  "rules": [
+   {
+    "when": {
+     "kind": "press",
+     "thing": 3
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 4,
+       "amount": 0
+      }
+     }
+    ],
+    "then": [
+     {
+      "kind": "add",
+      "thing": 1,
+      "amount": 20
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "press",
+     "thing": 3
+    },
+    "ifs": [
+     {
+      "when": {
+       "kind": "atMost",
+       "thing": 4,
+       "amount": 0
+      },
+      "isNot": true
+     },
+     {
+      "when": {
+       "kind": "atLeast",
+       "thing": 1,
+       "amount": 1
+      }
+     }
+    ],
+    "then": [
+     {
+      "kind": "fail"
+     },
+     {
+      "kind": "set",
+      "thing": 1,
+      "amount": 0
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "press",
+     "thing": 3
+    },
+    "then": [
+     {
+      "kind": "set",
+      "thing": 4,
+      "amount": 9
+     },
+     {
+      "kind": "paint",
+      "thing": 3,
+      "tint": "line"
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atMost",
+     "thing": 4,
+     "amount": 4
+    },
+    "then": [
+     {
+      "kind": "paint",
+      "thing": 3,
+      "tint": "mid"
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atMost",
+     "thing": 4,
+     "amount": 0
+    },
+    "then": [
+     {
+      "kind": "paint",
+      "thing": 3,
+      "tint": "fill"
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 4,
+     "amount": 0
+    },
+    "goesOn": true,
+    "then": [
+     {
+      "kind": "take",
+      "thing": 4,
+      "amount": 10
+     }
+    ]
+   },
+   {
+    "when": {
+     "kind": "atLeast",
+     "thing": 1,
+     "amount": 100
+    },
+    "then": [
+     {
+      "kind": "win"
+     }
+    ]
+   }
+  ]
+ },
+ "play": [
+  {
+   "times": 5,
+   "then": [
+    {
+     "press": 3
+    },
+    {
+     "wait": 1
+    }
+   ]
+  }
+ ],
+ "wrong": [
+  {
+   "times": 30,
+   "then": [
+    {
+     "press": 3
+    },
+    {
+     "wait": 0.3
+    }
+   ]
+  }
+ ]
+}

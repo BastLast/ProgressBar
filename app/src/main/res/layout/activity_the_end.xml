@@ -25,7 +25,7 @@
         android:textColor="?attr/ink"
         android:textSize="24sp" />
 
-    <LinearLayout
+    <com.bastlast.progressbar.ShrinkingRow
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
@@ -44,8 +44,13 @@
             android:onClick="speedrun"
             android:text="@string/speedrun" />
 
+        <Button
+            style="@style/Key"
+            android:onClick="share"
+            android:text="@string/share" />
+
         <include layout="@layout/rate" />
-    </LinearLayout>
+    </com.bastlast.progressbar.ShrinkingRow>
 
     <include
         layout="@layout/cards"

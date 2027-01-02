@@ -18,6 +18,10 @@ final class Menu: Screen {
     private static var hasRisen = false
     private var time = 0.0
 
+    init(_ game: Game) { super.init(game, paint: game.hard.isShown ? Hardcore.paint(game.hard.place, game.progress.look) : nil) }
+
+    required init?(coder: NSCoder) { nil }
+
     override func advance(_ dt: Double) {
         time += dt
         guard time > 0.9, game.achievements.isToOffer else { return }
@@ -27,6 +31,8 @@ final class Menu: Screen {
     }
 
     override func opened() {
+        showSwitch()
+        if game.hard.isShown { openedHard(); return }
         let y = H / 2
         title("Progressbar", 88, W / 2, y - 118)
         let bar = add(Bar(paint).sized(420, 16), W / 2, y - 48).named("game")
@@ -34,14 +40,13 @@ final class Menu: Screen {
         let keys = [
             key(text("play"), "play") { [game] in game.play(game.progress.current) },
             key(text("levels"), "levels") { [game] in game.show(LevelChoice(game)) },
-            key(text("explain"), "explain") { [game] in game.show(About(game)) },
             key(text("settings"), "settings") { [game] in game.show(Settings(game)) }
         ]
         let isRunOpen = game.run.isUnlocked
         // Nothing to choose from until a first level is behind: every number would be dim
         keys[1].isEnabled = !game.progress.won.isEmpty || !game.progress.skipped.isEmpty
         row(isRunOpen ? [keys[0], key("Speedrun", "speedrun") { [game] in game.show(Speedrun(game)) }] + keys[1...] : keys, gap: 16, y: y + 24)
-        let card = cards(y: y + 122)
+        let card = cards(y: y + 122, first: [workshop()])
         bar.fill(for: 0.7, to: game.progress.share * 100)
         // Only once, not each time the menu comes back
         guard !Menu.hasRisen else { return }
@@ -55,6 +60,13 @@ final class Menu: Screen {
                 view.center.y -= 36
             }
         }
+    }
+
+    func workshop() -> UIView {
+        let card = card(symbol("hammer.fill", 24, paint.ink), text("w_make"), text("w_title") + " ›", paint.ink) { [game] in game.show(Workshop(game)) }.named("workshop")
+        card.layer.borderWidth = 1
+        card.layer.borderColor = paint.line.cgColor
+        return card
     }
 }
 
@@ -86,6 +98,11 @@ final class Speedrun: Screen {
         if isUnderWay {
             keys.insert(key(String(format: text("run_resume"), Run.write(run.elapsed)), "go_on") { [game] in game.playRun() }, at: 0)
         }
+        if isOver {
+            keys.insert(key(text("share"), "share") { [unowned self] in
+                self.share(.run(time: run.elapsed, isRecord: run.isRecord, passed: run.passed), levels: self.game.progress.possible.count)
+            }, at: 0)
+        }
         row(keys, gap: 28, y: H / 2 + 92)
         let ranking = Link(text("run_ranking"), paint).named("ranking")
         ranking.onPress = { [unowned self] in self.game.achievements.ranking(from: self.game) { [weak self] in self?.listed($0) } }
@@ -101,10 +118,10 @@ final class Speedrun: Screen {
 final class Link: UIControl {
     var onPress: (() -> Void)?
 
-    init(_ title: String, _ paint: Paint) {
-        let words = Text(title, Fonts.medium(16), paint.ink).fit()
+    init(_ title: String, _ paint: Paint, size: CGFloat = 16, side: CGFloat = 16, height: CGFloat = 48) {
+        let words = Text(title, Fonts.medium(size), paint.ink).fit()
         super.init(frame: .zero)
-        sized(words.bounds.width + 32, 48)
+        sized(words.bounds.width + 2 * side, height)
         addSubview(words)
         words.at(bounds.midX, bounds.midY)
         isAccessibilityElement = true
@@ -119,13 +136,22 @@ final class Link: UIControl {
     @objc private func pressed() { onPress?() }
 }
 
-/// Every level, to play one again; those not reached yet stay dim.
+/// Every level, to play one again; those passed over are paler, over a bar still to fill, those not reached yet dim.
 final class LevelChoice: Screen {
     /// Where the list was left, and which level was the next one then.
     struct Place { let share: CGFloat, current: Int? }
 
     private var scroll: UIScrollView!
-    private lazy var current = game.progress.current
+    private lazy var current = isPractice ? nil : game.progress.current
+    /// Those of the HARDCORE mode, to train for nothing.
+    private let isPractice: Bool
+
+    init(_ game: Game, isPractice: Bool = false) {
+        self.isPractice = isPractice
+        super.init(game, paint: isPractice ? Hardcore.paint(1, game.progress.look) : nil)
+    }
+
+    required init?(coder: NSCoder) { nil }
 
     override func opened() {
         _ = current
@@ -138,30 +164,41 @@ final class LevelChoice: Screen {
         let high = CGFloat(rows) * cell.height, top = max(12, (H - high) / 2)
         scroll.contentSize = CGSize(width: W, height: high + 2 * top)
         for (index, id) in Levels.order.enumerated() {
-            let own = game.progress.look.paint(index + 1), open = game.progress.isOpen(id)
+            let look = game.progress.look, own = isPractice ? Hardcore.paint(index + 1, look) : look.paint(index + 1)
+            let open = isPractice ? game.hard.canPractise(id) : game.progress.isOpen(id)
             let tile = Tile(String(index + 1), own.fill).sized(cell.width - 6, cell.height - 6).named("level\(index + 1)")
             // The ink of the full look is that of every level: the colour goes behind instead
-            if game.progress.look == .full { tile.backgroundColor = own.ground; tile.layer.cornerRadius = 16 }
+            if look == .full && !isPractice { tile.backgroundColor = own.ground; tile.layer.cornerRadius = 16 }
             tile.isEnabled = open
             if !open { tile.accessibilityTraits = [.button, .notEnabled] }
-            tile.alpha = open ? 1 : 0.25
-            tile.onPress = { [game] in game.play(id) }
+            let isPassed = open && !isPractice && game.progress.skipped[id] != nil && !game.progress.won.contains(id)
+            tile.alpha = isPassed ? 0.7 : open ? 1 : 0.25
+            if isPassed { tile.leaveEmpty(own.fill) }
+            // Where the player is
+            if id == current {
+                tile.layer.cornerRadius = 16
+                tile.layer.borderWidth = 2
+                tile.layer.borderColor = (game.progress.look == .full ? paint.ink : own.fill).cgColor
+            }
+            tile.onPress = { [game, isPractice] in game.play(id, mode: isPractice ? .practice : .base) }
             scroll.addSubview(tile)
             tile.at(W / 2 + (CGFloat(index % columns) - 4.5) * cell.width, top + (CGFloat(index / columns) + 0.5) * cell.height)
             tile.transform = CGAffineTransform(scaleX: 0.01, y: 0.01)
             UIView.animate(withDuration: 0.18, delay: Double(index % 50) * 0.01, options: .allowUserInteraction) { tile.transform = .identity }
         }
-        if let left = game.listLeft, left.current == current {
+        if !isPractice, let left = game.listLeft, left.current == current {
             scroll.contentOffset.y = left.share * max(0, scroll.contentSize.height - H)
         } else if let current, let place = Levels.order.firstIndex(of: current) {
             let y = top + (CGFloat(place / columns) + 0.5) * cell.height - H / 2
             scroll.contentOffset.y = y.clamped(0, max(0, scroll.contentSize.height - H))
         }
-        add(BackSign(self), 34, 34)
+        let back = add(BackSign(self), 34, 34)
+        if isPractice { back.onPress = { [game] in game.menu() } }
     }
 
     override func closed() {
         super.closed()
+        if isPractice { return }
         let room = scroll.contentSize.height - H
         if room > 0 { game.listLeft = Place(share: (scroll.contentOffset.y / room).clamped(0, 1), current: current) }
     }
@@ -197,6 +234,31 @@ final class BackSign: UIControl {
     @objc private func pressed() { onPress?() }
 }
 
+/// Starts a made level over.
+final class AgainSign: UIControl {
+    var onPress: (() -> Void)?
+
+    init(_ paint: Paint) {
+        super.init(frame: .zero)
+        sized(44, 56)
+        let sign = symbol("arrow.counterclockwise", 17, paint.ink)
+        addSubview(sign)
+        sign.at(22, 28)
+        alpha = 0.6
+        isAccessibilityElement = true
+        accessibilityTraits = .button
+        accessibilityLabel = text("run_restart")
+        named("again")
+        addTarget(self, action: #selector(pressed), for: .touchUpInside)
+        addTarget(Sounds.shared, action: #selector(Sounds.touched), for: .touchDown)
+    }
+
+    required init?(coder: NSCoder) { nil }
+
+    @objc private func pressed() { onPress?() }
+    override func accessibilityActivate() -> Bool { onPress?(); return true }
+}
+
 private final class Tile: UIControl {
     var onPress: (() -> Void)?
     private let label: Text
@@ -214,37 +276,38 @@ private final class Tile: UIControl {
 
     required init?(coder: NSCoder) { nil }
 
+    /// A small empty bar under the number: this one is still to be won.
+    func leaveEmpty(_ color: UIColor) {
+        let bar = UIView().sized(30, 7)
+        bar.layer.cornerRadius = 3.5
+        bar.layer.borderWidth = 1.5
+        bar.layer.borderColor = color.cgColor
+        bar.isUserInteractionEnabled = false
+        addSubview(bar)
+        bar.at(bounds.midX, bounds.midY + 22)
+        accessibilityValue = "0 %"
+    }
+
     override func layoutSubviews() { super.layoutSubviews(); label.at(bounds.midX, bounds.midY) }
     @objc private func pressed() { onPress?() }
 }
 
-final class About: Screen {
-    override func opened() {
-        let rules = Text(text("rules"), Fonts.medium(20), paint.ink).fit(W - 130)
-        let high = 58 + 18 + rules.bounds.height + 24 + 64, top = (H - high) / 2
-        title(text("explain"), 48, W / 2, top + 29)
-        add(rules, W / 2, top + 76 + rules.bounds.height / 2)
-        row([key(text("back"), "back") { [game] in game.menu() }], gap: 0, y: top + high - 32)
-    }
-}
-
 /// Where the player chooses how the game looks, each look being shown as a small level painted with it; and
 /// where a secret code gives a token.
-final class Settings: Screen, UITextFieldDelegate {
+final class Settings: Screen {
     /// The place of the level whose colour the previews wear, which is not that of this screen.
     private static let previewed = 36
     private var count: Text!
-    private var field: UITextField!
 
     override func opened() {
         let y = H / 2
-        title(text("look"), 36, W / 2, y - 164)
+        title(text("settings"), 36, W / 2, y - 164)
         showSwitches()
         row(Look.allCases.map(preview), gap: 16, y: y - 56)
         count = words("", 16, W / 2, y + 52)
         write()
         row([
-            key(text("code"), "code") { [unowned self] in self.askCode() },
+            key("Discord", "discord") { if let server = URL(string: text("discord_url")) { UIApplication.shared.open(server) } },
             key(text("back"), "back") { [game] in game.menu() }
         ], gap: 20, y: y + 112)
     }
@@ -290,7 +353,7 @@ final class Settings: Screen, UITextFieldDelegate {
 
     private func write() {
         count.set(String(format: text("tokens"), game.progress.tokens))
-        count.named("tokens").fit().at(W / 2, H / 2 + 52)
+        count.named("tokens").fit(W - 110).at(W / 2, H / 2 + 52)
     }
 
     private func preview(_ look: Look) -> UIView {
@@ -336,74 +399,6 @@ final class Settings: Screen, UITextFieldDelegate {
         }
         return box
     }
-
-    private func askCode() {
-        field = UITextField()
-        field.delegate = self
-        field.font = Fonts.heavy(22)
-        field.textColor = paint.ink
-        field.tintColor = paint.ink
-        field.textAlignment = .center
-        field.layer.borderColor = paint.line.cgColor
-        field.layer.borderWidth = 2
-        field.layer.cornerRadius = 12
-        field.autocorrectionType = .no
-        field.spellCheckingType = .no
-        field.autocapitalizationType = .none
-        field.returnKeyType = .done
-        field.keyboardAppearance = .dark
-        field.accessibilityLabel = text("code")
-        field.accessibilityIdentifier = "field"
-        // Above the keyboard, which covers more than half of the screen
-        ask(text("code"), field: field, atTop: true, [
-            key(text("back"), "close") { [unowned self] in self.dismissQuestion() },
-            key("OK", "ok") { [unowned self] in self.check() }
-        ])
-        field.becomeFirstResponder()
-    }
-
-    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
-        check()
-        return false
-    }
-
-    func play(_ surprise: Surprise) {
-        Sounds.shared.play(.token)
-        switch surprise {
-        case .bananas: addSubview(BananaRain(over: self))
-        case .crownicles:
-            ask(text("code_crownicles"), [
-                key(text("back"), "close") { [unowned self] in self.dismissQuestion() },
-                key("crownicles.com", "site") { [unowned self] in
-                    self.dismissQuestion()
-                    if let site = URL(string: text("crownicles_url")) { UIApplication.shared.open(site) }
-                }
-            ])
-        }
-    }
-
-    /// A wrong code is shaken, as a bar would be.
-    private func check() {
-        if let surprise = Surprise.of(field.text ?? "") {
-            dismissQuestion()
-            play(surprise)
-            return
-        }
-        switch game.progress.enter(code: field.text ?? "") {
-        case .wrong:
-            field.shakeSideways()
-            Sounds.shared.play(.fail)
-            UINotificationFeedbackGenerator().notificationOccurred(.error)
-        case .used, .right:
-            let used = field.text != nil && count.text?.contains("\(game.progress.tokens)") == true
-            dismissQuestion()
-            write()
-            if !used { Sounds.shared.play(.token) }
-            game.achievements.send()
-            count.beat(1.3, 0.5)
-            ask(text(used ? "code_used" : "code_good"), [key("OK", "ok") { [unowned self] in self.dismissQuestion() }])
-        }
-    }
 }
 
 private final class LookChoice: UIControl {
@@ -437,13 +432,14 @@ final class TheEnd: Screen {
         y += words.bounds.height + 20
         var keys = [key(text("play_again"), "again") { [game] in game.show(LevelChoice(game)) }]
         keys.append(key("Speedrun", "speedrun") { [game] in game.show(Speedrun(game)) })
+        keys.append(key(text("share"), "share") { [unowned self] in self.share(.end, levels: Levels.order.count) })
         // Known once the game is in the App Store
         if let id = Bundle.main.object(forInfoDictionaryKey: "AppStoreID") as? String, !id.isEmpty,
            let url = URL(string: "https://apps.apple.com/app/id\(id)?action=write-review") {
             keys.append(key(text("rate"), "rate") { UIApplication.shared.open(url) })
         }
         row(keys, gap: 28, y: y + 32)
-        _ = cards(y: y + 64 + 22 + 27)
+        _ = cards(y: y + 64 + 22 + 27, first: [hardcore()])
         add(BackSign(self), 34, 34)
         // Apple writes the question, and decides whether to ask it
         DispatchQueue.main.asyncAfter(deadline: .now() + Double(Levels.order.count) * 0.02 + 0.95) { [weak self] in
