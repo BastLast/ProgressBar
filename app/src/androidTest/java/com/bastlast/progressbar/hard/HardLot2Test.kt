@@ -171,7 +171,10 @@ class HardLot2Test : HardPlayer() {
             rest(20)
         }
         waitFor { (this as LongBrick).isReady }
-        send(MotionEvent.ACTION_UP, down, on(x, LongBrick.HOVER + 24))
+        // Taken just as it turned, it is held askew: the eye sees it, and the hand follows
+        val aside = x - onScreen { (this as LongBrick).x }
+        if (aside != 0f) send(MotionEvent.ACTION_MOVE, down, on(x + aside, LongBrick.HOVER + 24))
+        send(MotionEvent.ACTION_UP, down, on(x + aside, LongBrick.HOVER + 24))
     }
 
     /** From the very edge: the system hears it, not the level. */
