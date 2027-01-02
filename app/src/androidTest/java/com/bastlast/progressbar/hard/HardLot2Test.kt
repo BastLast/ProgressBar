@@ -90,9 +90,11 @@ class HardLot2Test : HardPlayer() {
         20 to { waitUntil(60) { isOver } },
         // Between two gusts
         42 to {
-            waitFor { (this as HiddenBar).calmFor > 1.5 }
-            if (!isOver) pullDown()
-            rest(1_500)
+            repeat(3) {
+                waitFor { (this as HiddenBar).calmFor > 2 }
+                if (!isOver) pullDown()
+                rest(1_300)
+            }
         }
     )
 

@@ -77,7 +77,6 @@ Même ordre et mêmes identifiants que `Levels.kt`, sauf deux niveaux remplacés
 | 7 | 91 Le lacet | échange de place avec le 6 : un joueur a trouvé le mode sombre bien trop obscur à cet endroit |
 | 41 | 6 Le noir | le capteur de lumière est interdit aux jeux : il faut passer le téléphone en **mode sombre** (ou en sortir) |
 | 14 | 17 Volume | arriver au volume maximum gagne : au-delà, iOS ne signale plus les appuis |
-| 31 | 42 La barre cachée | la barre d'état n'existe pas en paysage : c'est **celle du jeu** qui descend du bord supérieur |
 | 32 | 21 La main au-dessus | **la main posée contre celle du passager**, à travers la vitre : iOS laisse le capteur de proximité endormi quand le jeu est couché (essayé sur un iPhone) |
 | 39 | 33 Demi-tour | pas de bouton retour : le geste de retour, **depuis le bord gauche** ; aucune flèche pour sortir, et le menu si l'on quitte le jeu puis revient |
 | 56 | 54 La bille et le trou | Dynamic Island ou encoche ; ailleurs, un objectif dessiné |

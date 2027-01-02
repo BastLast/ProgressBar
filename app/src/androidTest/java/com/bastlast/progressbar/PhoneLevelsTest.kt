@@ -15,6 +15,8 @@ import android.widget.EditText
 import android.widget.TextView
 import androidx.core.content.edit
 import androidx.core.content.pm.ShortcutManagerCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.children
 import androidx.core.view.isVisible
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -326,6 +328,16 @@ class PhoneLevelsTest : LevelPlayer() {
         val width = resources.displayMetrics.widthPixels
         shell("input swipe ${width / 2} 2 ${width / 2} ${(200 * dp).toInt()} 250")
         rest(1_500)
+    }
+
+    /** Android shows its own bars when it pleases: nobody pulled anything. */
+    @Test fun hiddenBar_thoseOfAndroidAreNot() = mistake(42) {
+        for (wait in listOf(200L, 900L, 1_500L)) {
+            rest(wait)
+            onScreen { WindowCompat.getInsetsController(window, window.decorView).show(WindowInsetsCompat.Type.statusBars()) }
+            rest(600)
+            onScreen { WindowCompat.getInsetsController(window, window.decorView).hide(WindowInsetsCompat.Type.statusBars()) }
+        }
     }
 
     /** Home shows the bars of the system too, but does not find them. */
