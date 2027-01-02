@@ -1,6 +1,6 @@
 # Les sons
 
-Fabriqués par `make.py`, à partir de sinusoïdes et de bruit, sauf le ronron, qui est celui d'un vrai chat (voir [plus bas](#le-ronron)). WAV mono, 16 bits, 44,1 kHz (22,05 pour le ronron), moins de 1,4 Mo en tout.
+Fabriqués par `make.py`, à partir de sinusoïdes et de bruit, sauf le ronron, qui est celui d'un vrai chat (voir [plus bas](#le-ronron)). WAV mono, 16 bits, 44,1 kHz (22,05 pour le ronron), moins de 1,6 Mo en tout.
 
 ```bash
 python3 sound/make.py          # refait les sons, ce tableau et les copies d'Android et de l'iPhone
