@@ -1,8 +1,5 @@
 Ah | Bir HARDCORE oyununda ilk çubuğunu kır.
-Isınıyor | Bir HARDCORE oyununun ilk 25 bölümünü geride bırak.
-Akkor | Bir HARDCORE oyununun ilk 75 bölümünü geride bırak.
 Yıkılmaz | Bir HARDCORE oyununun sonuna ulaş.
 Tek çizik yok | Bir HARDCORE oyununda hiç çubuk kırmadan art arda on bölüm kazan.
 Onuncu raunt | Bir HARDCORE oyununda dokuz veya daha çok çubuk kırdığın bir bölümü kazan.
 Usta eli | Bir HARDCORE oyununu 50’den az kırık çubukla bitir.
-Kıl payı | Geriye ancak bir kıvılcım kalmıştı.

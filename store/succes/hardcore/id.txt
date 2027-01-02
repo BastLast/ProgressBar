@@ -1,8 +1,5 @@
 Aduh | Patahkan bar pertamamu di permainan HARDCORE.
-Mulai Panas | Lewati 25 level pertama di satu permainan HARDCORE.
-Putih Membara | Lewati 75 level pertama di satu permainan HARDCORE.
 Tahan Banting | Capai akhir permainan HARDCORE.
 Tanpa Goresan | Menangkan sepuluh level berturut-turut tanpa mematahkan bar di permainan HARDCORE.
 Ronde Kesepuluh | Di permainan HARDCORE menangkan level yang mematahkan sembilan bar atau lebih.
 Tangan Dingin | Selesaikan permainan HARDCORE dengan kurang dari 50 bar patah.
-Nyaris Saja | Hampir tak ada percikan tersisa.

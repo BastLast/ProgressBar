@@ -64,24 +64,15 @@ object GooglePlayGames : Games {
         Achievement.MISTAKES -> R.string.achievement_practice_makes_perfect
         Achievement.FOR_FUN -> R.string.achievement_just_for_fun
         Achievement.HOME_MADE -> R.string.achievement_home_made
-        Achievement.FOREMAN -> R.string.achievement_foreman
         Achievement.NO_BAR -> R.string.achievement_not_a_bar_in_sight
-        Achievement.SCIENTIST -> R.string.achievement_mad_scientist
-        Achievement.OWN_TRAP -> R.string.achievement_own_trap
         Achievement.CHAIN_REACTION -> R.string.achievement_chain_reaction
         Achievement.YOUR_TURN -> R.string.achievement_your_turn
-        Achievement.ONE_AFTER_ANOTHER -> R.string.achievement_one_after_another
         Achievement.MAIL -> R.string.achievement_you_have_mail
-        Achievement.PARCEL -> R.string.achievement_special_delivery
-        Achievement.AUDIENCE -> R.string.achievement_good_audience
         Achievement.OUCH -> R.string.achievement_ouch
-        Achievement.WARMING_UP -> R.string.achievement_warming_up
-        Achievement.WHITE_HOT -> R.string.achievement_white_hot
         Achievement.UNBREAKABLE -> R.string.achievement_unbreakable
         Achievement.NOT_A_SCRATCH -> R.string.achievement_not_a_scratch
         Achievement.TENTH_ROUND -> R.string.achievement_tenth_round
         Achievement.MASTERSTROKE -> R.string.achievement_masterstroke
-        Achievement.CLOSE_CALL -> R.string.achievement_close_call
         Achievement.COOL_HEAD -> R.string.achievement_cool_head
         Achievement.STEADY_HAND -> R.string.achievement_steady_hand
         Achievement.PURR -> R.string.achievement_purr

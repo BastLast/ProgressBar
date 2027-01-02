@@ -363,7 +363,6 @@ class WorkshopTest : WorkshopPlayer() {
         waitFor(ChainPage::class.java).asks(context.words("w_chain_won", 3))
         assertTrue(kept().chains.single().isWon)
         assertTrue(hasEarned(Achievement.CHAIN_REACTION))
-        assertFalse("each of them had nothing of its own to win", hasEarned(Achievement.FOREMAN))
     }
 
     @Test fun aChainLeftHalfwayGoesOnThere() {
@@ -418,7 +417,7 @@ class WorkshopTest : WorkshopPlayer() {
         waitFor(MadeLevel::class.java).run { drag(stage.middle(1), stage.middle(2)) }
         waitFor(Workshop::class.java)
         assertTrue(waitUntil(5) { kept().received[2].isWon })
-        assertEquals("an example is nobody's", 0, Achievements.steps(context, Achievement.AUDIENCE))
+        assertFalse("an example is nobody's", hasEarned(Achievement.HOME_MADE))
 
         shown()!!.press("example2")
         waitFor(MadeLevel::class.java).run {
@@ -438,7 +437,6 @@ class WorkshopTest : WorkshopPlayer() {
         play(Recipe(rules = listOf(rule(on(When.Kind.VOLUME_DOWN), Step(Step.Kind.WIN)))))
         instrumentation.sendKeyDownUpSync(KeyEvent.KEYCODE_VOLUME_DOWN)
         assertTrue(waitUntil(5) { isWon })
-        assertEquals(1, Achievements.steps(context, Achievement.AUDIENCE))
     }
 
     @Test fun leavingAndComingBackIsFelt() {

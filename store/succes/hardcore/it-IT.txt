@@ -1,8 +1,5 @@
 Ahi | Rompi la tua prima barra in una partita HARDCORE.
-Si scalda | Supera i primi 25 livelli di una partita HARDCORE.
-Al calor bianco | Supera i primi 75 livelli di una partita HARDCORE.
 Indistruttibile | Arriva in fondo a una partita HARDCORE.
 Neanche un graffio | Vinci dieci livelli di fila senza rompere barre in una partita HARDCORE.
 Decimo round | In una partita HARDCORE vinci un livello che ti ha rotto almeno nove barre.
 Mano da maestro | Finisci una partita HARDCORE con meno di 50 barre rotte.
-Per un soffio | Restava a malapena una scintilla.
