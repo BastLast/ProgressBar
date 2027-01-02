@@ -1,10 +1,6 @@
-{"format":1,"colour":5,"clue":"","decor":"circus","things":[
- {"id":1,"kind":"bar","x":500,"y":290,"w":560,"h":22,"value":45},
- {"id":2,"kind":"actor","x":190,"y":690,"w":150,"h":150,"words":"bear","mood":"surprised"},
- {"id":3,"kind":"actor","x":815,"y":690,"w":150,"h":150,"words":"penguin","mood":"happy"},
- {"id":4,"kind":"actor","x":500,"y":640,"w":200,"h":200,"words":"fox","mood":"happy"}],
+{"format":1,"colour":2,"things":[
+ {"id":1,"kind":"bar","value":45},
+ {"id":2,"kind":"button","words":"ok","y":640}],
  "rules":[
- {"when":{"kind":"shake"},"then":[{"kind":"add","thing":1,"amount":5}]},
- {"when":{"kind":"press","thing":4},"then":[{"kind":"jump","thing":4}]},
- {"when":{"kind":"touching","thing":4,"other":3},"then":[{"kind":"set","thing":1,"amount":100}]},
+ {"when":{"kind":"press","thing":2},"then":[{"kind":"add","thing":1,"amount":10}]},
  {"when":{"kind":"atLeast","thing":1,"amount":100},"then":[{"kind":"win"}]}]}

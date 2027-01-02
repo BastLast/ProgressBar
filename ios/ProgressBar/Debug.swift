@@ -6,7 +6,7 @@ import UIKit
 ///     -id 62           opens the level of this id, which is not the number it shows
 ///     -look full          paints the game with this look
 ///     -hard YES           opens it in its HARDCORE version, for nothing; -climb 37 goes on with a climb from this place
-///     -then fall          falls three seconds later, or wins with -then win
+///     -then fall          falls three seconds later, or wins with -then win; -then half stays at 60 %
 ///     -clean YES          forgets every save
 ///     -unlocked YES       every level won
 ///     -gesture shake      a phone held as told by `FakeSensors`
@@ -58,6 +58,7 @@ enum Debug {
             DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
                 guard let level = game.screen as? Level else { return }
                 level.filled = 60
+                guard then != "half" else { return }
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { then == "win" ? level.filled = 100 : level.fall() }
             }
         }

@@ -20,9 +20,9 @@
 </p>
 
 <p align="center">
-  <img src="store/en-US/screenshot-2.png" alt="A full bar that does not win" width="32%">
-  <img src="store/en-US/screenshot-3.png" alt="The HARDCORE mode, where a mistake breaks the bar" width="32%">
-  <img src="store/en-US/screenshot-7.png" alt="Level 98, which looks back at you" width="32%">
+  <img src="store/en-US/screenshot-1.png" alt="Fill the bar" width="32%">
+  <img src="store/en-US/screenshot-4.png" alt="Your phone is the controller" width="32%">
+  <img src="store/en-US/screenshot-6.png" alt="Speedrun and HARDCORE" width="32%">
 </p>
 
 Press, of course. But also shake, tilt, turn over, plug in, knock… or do nothing at all. Nobody tells you how.

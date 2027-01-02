@@ -61,7 +61,7 @@ print('Apple review notes',limit('review notes',notes,4000,octets))
 for l,apple in zip(PLAY,APPLE):
     name,feature=('capture','presentation') if l=='fr-FR' else ('screenshot','feature')
     image(f'{l}/{feature}.png',[(1024,500)])
-    for i in range(1,9):
+    for i in range(1,7):
         image(f'{l}/{name}-{i}.png',[(1920,1080)])
         image(f'appstore/images/{apple}/iphone-{i}.png',[(2868,1320)])
         image(f'appstore/images/{apple}/ipad-{i}.png',[(2752,2064)])

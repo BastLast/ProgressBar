@@ -57,7 +57,8 @@ def listing(code):
         for name, text in (('title', title), ('short_description', short), ('full_description', full), (f'changelogs/{code}', news)):
             write(LISTING / language / f'{name}.txt', text + '\n')
         images = LISTING / language / 'images'
-        for number in range(1, 9):
+        shutil.rmtree(images / 'phoneScreenshots', ignore_errors=True)
+        for number in range(1, 7):
             copy(file.parent / f"{SCREENSHOTS.get(language, 'screenshot')}-{number}.png", images / f'phoneScreenshots/{number}.png')
         copy(file.parent / f"{FEATURE.get(language, 'feature')}.png", images / 'featureGraphic.png')
     copy(ROOT / 'app/src/main/ic_launcher-web.png', LISTING / 'en-US/images/icon.png')
