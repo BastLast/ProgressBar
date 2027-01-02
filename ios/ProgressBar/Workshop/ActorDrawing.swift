@@ -198,8 +198,8 @@ extension Crayon {
             disc(0, 0, 8.8, fill)
         }
         eye(a, 24, 15 + down * 0.6, 4.8, ink, ground, 2)
-        for whisker in [-1, 0, 1] as [CGFloat] { line(33, 28 + sniff, 23, 30 + whisker * 4 + sniff, shade(0.5), 1.6) }
-        mouth(a, 33, 33.5, 4.2, ground)
+        for whisker in [-1, 0, 1] as [CGFloat] { line(33, 25 + sniff, 22, 25 + whisker * 4 + sniff, shade(0.5), 1.6) }
+        mouth(a, 30.5, 31.5, 4, ground)
         disc(42.5, 25 + down * 0.5 + sniff, 6, ground)
         disc(42.5, 25 + down * 0.5 + sniff, 4.4, fill)
         rays(a, 33, -2, 38)

@@ -149,8 +149,8 @@ extension Crayon {
     /// Under the tent, seen from the ring.
     private func circusDecor(_ right: CGFloat, _ low: CGFloat) {
         // The canvas comes together at the top of its pole
-        each(7) { fold in
-            let left = (fold * 2 - 6.5) / 7, next = left + 1 / 7
+        each(5) { fold in
+            let left = (fold * 2 - 4.5) / 5, next = left + 1 / 5
             fill(through(left * 46, -low, next * 46, -low, next * right * 1.9, low, left * right * 1.9, low), shade(0.04))
         }
         // Spotlights that look for somebody

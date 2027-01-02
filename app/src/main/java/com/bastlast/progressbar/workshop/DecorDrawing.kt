@@ -177,9 +177,9 @@ private fun Crayon.streetDecor(right: Float, low: Float) {
 /** Under the tent, seen from the ring. */
 private fun Crayon.circusDecor(right: Float, low: Float) {
     // The canvas comes together at the top of its pole
-    each(7) { fold ->
-        val left = (fold * 2f - 6.5f) / 7f
-        val next = left + 1f / 7f
+    each(5) { fold ->
+        val left = (fold * 2f - 4.5f) / 5f
+        val next = left + 1f / 5f
         fill(through(left * 46f, -low, next * 46f, -low, next * right * 1.9f, low, left * right * 1.9f, low), shade(0.04f))
     }
     // Spotlights that look for somebody
