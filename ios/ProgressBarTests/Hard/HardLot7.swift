@@ -17,8 +17,8 @@ extension SolveTests {
                     let left = level.barLeft + 14, right = level.barLeft + level.barWidth - 14
                     var from = left
                     // A hand that trembles keeps away
-                    for stone in level.stones.sorted(by: { $0.x < $1.x }) where abs(stone.y - y) < 36 {
-                        let away = sqrt(38 * 38 - (stone.y - y) * (stone.y - y))
+                    for stone in level.stones.sorted(by: { $0.x < $1.x }) where abs(stone.y - y) < 26 {
+                        let away = sqrt(28 * 28 - (stone.y - y) * (stone.y - y))
                         if stone.x - away > from + 8 { self.dragHard([self.at(from, y), self.at(stone.x - away, y)], in: 0.4) }
                         from = stone.x + away
                     }
