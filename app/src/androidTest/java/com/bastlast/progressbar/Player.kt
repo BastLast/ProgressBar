@@ -55,7 +55,10 @@ abstract class Player {
                 patience += 5_000
             }
             // Until its window has the focus, touches go to the one before
-            shown()?.takeIf { it.componentName == intent.component && onScreen { it.hasWindowFocus() } }?.let { return it.also { it.comeIn() } }
+            val screen = shown()?.takeIf { it.componentName == intent.component && onScreen { it.hasWindowFocus() } } ?: continue
+            screen.comeIn()
+            // A phone that turns to its side meanwhile makes the screen again: the first one is no more
+            if (shown() === screen && !screen.isDestroyed) return screen
         }
         throw AssertionError("${intent.component?.shortClassName} did not open")
     }

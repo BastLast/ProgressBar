@@ -100,7 +100,10 @@ class DragLevelsTest : LevelPlayer() {
         val steps = 60
         for (step in 1..steps) {
             send(MotionEvent.ACTION_MOVE, down, around(start + way * step / steps))
+            rest(8)
         }
+        // It stops before it lets go, as a hand does: Android rounds off where a finger in full flight was
+        rest(80)
         send(MotionEvent.ACTION_UP, down, around(start + way))
     }
 
@@ -463,7 +466,7 @@ class DragLevelsTest : LevelPlayer() {
     @Test fun glowInTheDark_offAtOnce() = mistakeInItsTime(94, highest = 25) {
         switch()
         live(1_500)
-        assertTrue("a bit of the bar glows", filled() in 15..25)
+        assertTrue("a bit of the bar glows: ${filled()}", filled() in 15..25)
     }
 
     @Test fun glowInTheDark_inTheLight() = mistakeInItsTime(94) {
