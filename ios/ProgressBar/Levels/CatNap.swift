@@ -325,7 +325,7 @@ private final class FatCat: UIView {
             path.bend(50, -62, -40, -58, -78, -88)
         }
         trunk.line(12, -86, 20, -82, coat, 3)
-        front = [limb(), limb(), limb()]
+        front = [limb(), limb()]
         addSubview(head.at(-112, -44))
         buildHead()
     }
@@ -390,11 +390,10 @@ private final class FatCat: UIView {
         bend(behind[0], (112, -50 * up), (150, -76 * up), (148 + sway, -112 * up))
         bend(behind[1], (-22, -96 * up), (-34, -128 * up), (-14 + sway, -138 * up))
         trunk.transform = .init(scaleX: 1, y: up)
-        bend(front[0], (70, -74 * up), (92, -116 * up), (74 - sway, -140 * up))
+        // Later in its sleep, this paw comes down and hangs over the edge
+        func fallen(_ high: CGFloat, _ low: CGFloat) -> CGFloat { high + (low - high) * turned }
+        bend(front[0], (fallen(70, 56), fallen(-74 * up, -36)), (fallen(92, 68), fallen(-116 * up, -6)), (fallen(74 - sway, 58 + sway * 0.6), fallen(-140 * up, 30)))
         bend(front[1], (-64, -84 * up), (-74, -118 * up), (-52 - sway, -126 * up))
-        // Later in its sleep, a paw hangs over the edge
-        bend(front[2], (34, -34), (40, -14 + 10 * turned), (36 + sway * 0.6, -16 + 46 * turned))
-        for view in [front[2].outline, front[2].fur, front[2].paw] { view.isHidden = turned < 0.02 }
         flicking?.transform = .init(rotationAngle: twitch < 0.7 ? CGFloat(sin(twitch * 26) * 0.28 * (1 - twitch / 0.7)) : 0)
         shut.isHidden = eye > 0.15
         open.isHidden = !shut.isHidden

@@ -272,10 +272,10 @@ internal class CatNap(private val scene: Scene) {
         path.cubicTo(50f, -62f * up, -40f, -58f * up, -78f, -88f * up)
         drawPath(path, scene.solid(white))
         drawLine(12f, -86f * up, 20f, -82f * up, scene.line(coat, 3f))
-        limb(70f, -74f * up, 92f, -116f * up, 74f - sway, -140f * up, coat, white)
+        // Later in its sleep, this paw comes down and hangs over the edge
+        fun fallen(high: Float, low: Float) = high + (low - high) * turned
+        limb(fallen(70f, 56f), fallen(-74f * up, -36f), fallen(92f, 68f), fallen(-116f * up, -6f), fallen(74f - sway, 58f + sway * 0.6f), fallen(-140f * up, 30f), coat, white)
         limb(-64f, -84f * up, -74f, -118f * up, -52f - sway, -126f * up, coat, white)
-        // Later in its sleep, a paw hangs over the edge
-        if (turned > 0.02f) limb(34f, -34f, 40f, -14f + 10 * turned, 36f + sway * 0.6f, -16f + 46 * turned, coat, white)
         withTranslation(-112f, -44f) { head(coat, white) }
     }
 
