@@ -9,10 +9,12 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.core.content.edit
+import androidx.core.view.children
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.levels.GrandFinale
 import com.bastlast.progressbar.levels.GrandFinale.Move
 import com.bastlast.progressbar.levels.LEVELS
+import com.bastlast.progressbar.levels.Scene
 import com.bastlast.progressbar.levels.hints
 import com.bastlast.progressbar.levels.id
 import com.bastlast.progressbar.levels.isPlayableOn
@@ -48,7 +50,12 @@ class GameTest : LevelPlayer() {
     }
 
     @Test fun everyLevelOpens_andTheGameEnds() {
-        LEVELS.filter { it.isPlayableOn(context) }.forEach { open(it.id) }
+        LEVELS.filter { it.isPlayableOn(context) }.forEach {
+            val level = open(it.id)
+            // A drawing that nothing calls for is never there
+            val isThereSomething = onScreen { level.findViewById<ViewGroup>(R.id.level).children.any { it is Scene } || level.findViewById<ViewGroup>(R.id.controls).childCount > 0 }
+            assertTrue("there is nothing in $it but its number and its bar", isThereSomething)
+        }
         reach(null)
         assertEquals(TheEnd::class.java, open(Progress.resume(context)).javaClass)
     }
@@ -79,7 +86,7 @@ class GameTest : LevelPlayer() {
             for (look in listOf(Look.FULL, Look.MONO, Look.COLOUR)) {
                 Look.choose(context, Look.entries.first { it != look })
                 context.startActivity(Intent(context, Settings::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
-                instrumentation.waitForIdleSync()
+                letItAnswer()
                 rest(1_500)
                 val settings = shown()!!
                 onScreen { settings.findViewById<ViewGroup>(R.id.looks).getChildAt(look.ordinal).performClick() }
