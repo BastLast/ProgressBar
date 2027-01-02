@@ -58,10 +58,13 @@ final class SoundTests: XCTestCase {
         XCTAssertTrue(Sounds.shared.isRunning)
         XCTAssertEqual(AVAudioSession.sharedInstance().category, .playback, "heard with the silent switch on")
         XCTAssertTrue(AVAudioSession.sharedInstance().categoryOptions.contains(.mixWithOthers))
+        var heard: [String] = []
+        Sounds.shared.onPlay = { heard.append($0) }
+        defer { Sounds.shared.onPlay = nil }
         NotificationCenter.default.post(name: UIApplication.didEnterBackgroundNotification, object: nil)
         let limit = Date().addingTimeInterval(10)
         while Sounds.shared.isRunning, Date() < limit { RunLoop.main.run(until: Date().addingTimeInterval(0.05)) }
-        XCTAssertFalse(Sounds.shared.isRunning)
+        XCTAssertFalse(Sounds.shared.isRunning, "played since: \(heard.prefix(5))")
         XCTAssertTrue(Sounds.shared.looping.isEmpty)
         Sounds.shared.play(.fail)
         XCTAssertTrue(Sounds.shared.isRunning)
