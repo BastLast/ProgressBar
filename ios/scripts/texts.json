@@ -6800,38 +6800,6 @@
     "it": "Torna indietro, senza paura: tutto parte dal bordo sinistro.",
     "pt": "Volte, sem medo: tudo começa na borda esquerda."
   },
-  "hint_21_1": {
-    "en": "It is goodbye, on either side of the window.",
-    "fr": "On se dit au revoir, chacun de son côté de la vitre.",
-    "de": "Ein Abschied, auf beiden Seiten der Scheibe.",
-    "es": "Es una despedida, a ambos lados del cristal.",
-    "it": "È un addio, ai due lati del vetro.",
-    "nl": "Een afscheid, aan weerszijden van het raam.",
-    "pl": "To pożegnanie, po obu stronach szyby.",
-    "pt": "É uma despedida, dos dois lados do vidro.",
-    "id": "Ini perpisahan, di kedua sisi jendela.",
-    "ja": "窓ガラスをはさんだ、お別れの場面です。",
-    "ko": "창문을 사이에 둔 작별이에요.",
-    "ru": "Это прощание по обе стороны стекла.",
-    "tr": "Bu bir veda, camın iki yanında.",
-    "zh-Hans": "隔着车窗，互相道别。"
-  },
-  "hint_21_2": {
-    "en": "Lay your hand on theirs, and leave it there for a moment.",
-    "fr": "Posez votre main sur la sienne, et laissez-la un instant.",
-    "de": "Leg deine Hand auf die andere und lass sie kurz dort.",
-    "es": "Pon tu mano sobre la suya y déjala un momento.",
-    "it": "Posa la mano sulla sua, e lasciala lì un momento.",
-    "nl": "Leg je hand op die andere en laat hem even liggen.",
-    "pl": "Przyłóż dłoń do tej drugiej i przytrzymaj przez chwilę.",
-    "pt": "Ponha a mão sobre a outra e deixe-a ali um instante.",
-    "id": "Letakkan tanganmu di atas tangannya, dan tahan sejenak.",
-    "ja": "相手の手に自分の手を重ねて、少しそのままで。",
-    "ko": "상대의 손에 손을 포개고 잠시 그대로 있어 보세요.",
-    "ru": "Приложите свою ладонь к той, что на стекле, и подержите.",
-    "tr": "Elini onun elinin üstüne koy ve biraz bekle.",
-    "zh-Hans": "把手贴在对方的手上，停留片刻。"
-  },
   "save_picture": {
     "en": "To keep the picture of your feat among your photos.",
     "fr": "Pour garder l’image de votre exploit dans vos photos.",

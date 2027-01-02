@@ -24,12 +24,14 @@ import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.acos
 import kotlin.math.cos
+import kotlin.math.max
 import kotlin.math.sin
 import kotlin.math.sqrt
 
 /**
  * The phone rings: answer it. A hand over the sensor is not an ear, so the phone also has to have turned since
  * the level opened, and not to lie flat. The next level waits for the phone to come back in front of the eyes.
+ * Not all phones feel an ear: holding it still, upright and turned, as one does there, counts too, in a little longer.
  *
  * HARDCORE: it does not always ring, and nobody is there between two calls.
  */
@@ -39,7 +41,15 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
 
     private var covered = false
     private var atTheEar = false
+
+    /** As at the ear, whatever the sensor says, and for how long. */
+    private var isUpright = false
+    private var uprightFor = 0f
+    private var isRaised = false
     private var answered = false
+
+    /** Whether the sensor felt the ear, which then tells when it is gone. */
+    private var isFelt = false
     private var listened = 0f
 
     private val gravity = FloatArray(3)
@@ -82,6 +92,7 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
         vibrator?.cancel()
         covered = false
         atTheEar = false
+        isUpright = false
     }
 
     override fun onSensorChanged(event: SensorEvent) {
@@ -94,11 +105,17 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
             val kept = if (readings++ == 0) 0f else SMOOTHING
             gravity.indices.forEach { gravity[it] = gravity[it] * kept + event.values[it] * (1 - kept) }
             // Not at the ear, as after a fall: it could never be brought back there
-            if (atFirst == null && readings >= SETTLED && !covered) {
+            // Unless the sensor always sees something there
+            if (atFirst == null && readings >= (if (covered) STUCK else SETTLED)) {
                 atFirst = gravity.clone()
+                // Already standing on its end: at the ear it lies on its side
+                isRaised = abs(gravity[1]) > UPRIGHT * length(gravity)
             }
         }
-        atTheEar = covered && hasTurned() && abs(gravity[2]) < FLAT * length(gravity)
+        val isTurned = hasTurned()
+        val size = length(gravity)
+        isUpright = isTurned && abs(gravity[if (isRaised) 0 else 1]) > UPRIGHT * size && abs(gravity[2]) < LEANING * size
+        atTheEar = covered && isTurned && abs(gravity[2]) < FLAT * size || isUpright && uprightFor > UPRIGHT_SOON
     }
 
     private fun hasTurned(): Boolean {
@@ -112,7 +129,7 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
 
     /** The cheek touches the screen: nothing it presses counts. */
     override fun dispatchTouchEvent(event: MotionEvent): Boolean =
-        covered && event.actionMasked != MotionEvent.ACTION_CANCEL || super.dispatchTouchEvent(event)
+        covered && hasTurned() && event.actionMasked != MotionEvent.ACTION_CANCEL || super.dispatchTouchEvent(event)
 
     /** Picked up with a finger, the handset falls back and rings again. */
     private fun touch(action: Int, finger: PointF) {
@@ -124,10 +141,11 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
     }
 
     private fun step(seconds: Float) {
+        uprightFor = if (isUpright) uprightFor + seconds else max(0f, uprightFor - seconds * 2)
         noise = noise.towards(if (ringing) 1f else 0f, 14f, seconds)
         if (isHard && !mind()) return
         if (answered) {
-            if (!covered) {
+            if (if (isFelt) !covered || !hasTurned() else !isUpright) {
                 filled = FULL
             }
             return
@@ -136,9 +154,11 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
             if (listened == 0f) {
                 vibrator?.cancel()
             }
-            listened += seconds
+            // Without the sensor, it takes longer to be sure
+            listened += if (covered) seconds else seconds * LISTEN_SECONDS / UPRIGHT_SECONDS
             if (listened >= LISTEN_SECONDS) {
                 answered = true
+                isFelt = covered
                 vibrate(longArrayOf(0, 60, 90, 260))
             }
         } else {
@@ -271,6 +291,17 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
 
         /** Beyond this part of its weight on its face or its back, the phone lies on a table. */
         const val FLAT = 0.9f
+
+        /** Shares of the gravity: along the phone when it stands on its end, and across its screen at most. */
+        const val UPRIGHT = 0.6f
+        const val LEANING = 0.75f
+
+        /** Seconds upright before it is taken for an ear, and to hear the whole of it that way. */
+        const val UPRIGHT_SOON = 0.3f
+        const val UPRIGHT_SECONDS = 2.5f
+
+        /** Readings with something near before the sensor is no more believed. */
+        const val STUCK = 200
         const val LISTEN_SECONDS = 1.5f
         const val RING_EVERY = 2.6f
         const val SECOND_RING_MS = 540L

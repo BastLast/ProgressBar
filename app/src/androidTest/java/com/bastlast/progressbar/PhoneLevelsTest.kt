@@ -27,6 +27,7 @@ import com.bastlast.progressbar.levels.SafeCracking
 import com.bastlast.progressbar.levels.SafeLock
 import com.bastlast.progressbar.levels.Scene
 import com.bastlast.progressbar.levels.SecretSignals
+import com.bastlast.progressbar.levels.WavingHand
 import com.bastlast.progressbar.levels.id
 import com.bastlast.progressbar.levels.isPlayableOn
 import kotlin.math.PI
@@ -364,6 +365,41 @@ class PhoneLevelsTest : LevelPlayer() {
         feel(0f, 0f, 0f, Sensor.TYPE_PROXIMITY)
         lay(9_000, 1f, 9.6f, -1f)
         feel(0f, 8f, 0f, Sensor.TYPE_PROXIMITY)
+    }
+
+    /** Where the sensor feels nothing, the way it is held is enough; where it always feels something, so is bringing it back. */
+    @Test fun phoneCall_withoutTheSensor() = play(61) {
+        lay(1_000, 0f, 5f, 8f)
+        lay(9_000, 1f, 9.6f, -1f)
+        lay(1_500, 0f, 5f, 8f)
+    }
+
+    @Test fun phoneCall_sensorStuck() = play(61) {
+        feel(0f, 0f, 0f, Sensor.TYPE_PROXIMITY)
+        repeat(210) { feel(0f, 5f, 8f) }
+        lay(9_000, 1f, 9.6f, -1f)
+        lay(1_500, 0f, 5f, 8f)
+    }
+
+    /** A hand on that of each passenger, for a moment. */
+    @Test fun wavingHand() = play(21) {
+        val train = this as WavingHand
+        repeat(5) { window ->
+            waitUntil { onScreen { train.isAwaited } }
+            press(onScreen { train.pane(window) }.let { on(it.x, it.y) }, heldFor = 1_100)
+        }
+    }
+
+    /** One wave is for all of them; the sensor has to have seen nothing before. */
+    @Test fun wavingHand_over() = play(21) {
+        feel(0f, 8f, 0f, Sensor.TYPE_PROXIMITY)
+        feel(0f, 0f, 0f, Sensor.TYPE_PROXIMITY)
+    }
+
+    @Test fun wavingHand_tapping() = mistake(21) {
+        feel(0f, 0f, 0f, Sensor.TYPE_PROXIMITY)
+        waitUntil { onScreen { (this as WavingHand).isAwaited } }
+        repeat(4) { press(onScreen { (this as WavingHand).pane(0) }.let { on(it.x, it.y) }) }
     }
 
     /** A hand over the screen of a phone that lies there is no ear. */
