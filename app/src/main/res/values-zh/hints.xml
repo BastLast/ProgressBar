@@ -402,4 +402,6 @@
         <item>你早就全会了。</item>
         <item>重复当初的那个动作。</item>
     </string-array>
+    <string name="lost_hint_1">看，进度条上坐着一个小家伙。</string>
+    <string name="lost_hint_2">它就是第99关少掉的那百分之一。抓住它！</string>
 </resources>

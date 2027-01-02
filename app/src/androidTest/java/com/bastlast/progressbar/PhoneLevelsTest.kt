@@ -699,13 +699,14 @@ class PhoneLevelsTest : LevelPlayer() {
         assertFalse(hasWon(99))
     }
 
-    @Test fun ninetyNine_levelOneIsPlayedAsAlways() {
+    @Test fun ninetyNine_levelOneIsNotFullWithIt() {
         LostPercent.write(context, LostPercent.FLED)
         open(1).run {
             assertNotNull(onScreen { (this as OneButton).guest })
-            repeat(5) { press(at(R.id.button)) }
+            repeat(8) { press(at(R.id.button)); rest(250) }
+            assertTrue("${filled()}", filled() in 85..97)
         }
-        assertWon(1)
+        assertFalse(hasWon(1))
         assertEquals("it is still there", LostPercent.FLED, LostPercent.of(context))
         assertNull("not in the HARDCORE mode", (open(Mode.PRACTICE.open(context, OneButton::class.java)) as OneButton).let { onScreen { it.guest } })
     }

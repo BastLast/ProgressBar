@@ -306,6 +306,14 @@ internal class LostGuest(private val level: Level, private val tells: () -> Unit
     private var caughtAt = 0L
     val isCaught get() = caughtAt > 0
 
+    /** When the bar last ran into it, and where it stops it, in percent. */
+    private var bumpedAt = 0L
+    val stop get() = ((1 - 58 * unit / bar.width.coerceAtLeast(1)) * 100).toInt()
+
+    fun bump() {
+        bumpedAt = SystemClock.uptimeMillis()
+    }
+
     /** Pixels in a unit, as in a [Scene]. */
     private val unit get() = (parent as? View)?.let { min(it.width / 840f, it.height / 400f) } ?: 1f
 
@@ -352,12 +360,15 @@ internal class LostGuest(private val level: Level, private val tells: () -> Unit
         val now = SystemClock.uptimeMillis()
         easel.time = (now - bornAt) / 1_000f
         val since = if (isCaught) (now - caughtAt) / 1_000f else 0f
+        val bumped = ((now - bumpedAt) / 900f).coerceAtMost(1f)
+        val laugh = if (isCaught) 0f else 1 - bumped
         crayon.canvas = this
         crayon.percent(pose.apply {
             isSeated = true
+            y = -9 * laugh * abs(sin(bumped * 16))
             fright = if (isCaught) fright(since) else 0f
             sad = regret(since)
-            gazeX = if (isCaught) 0f else sin(easel.time * 1.1f)
+            gazeX = if (isCaught) 0f else if (laugh > 0) -0.8f else sin(easel.time * 1.1f)
             gazeY = if (isCaught) 0f else 0.3f * sin(easel.time * 0.7f)
         }, crayon.fill, crayon.onFill)
         postInvalidateOnAnimation()

@@ -402,4 +402,6 @@
         <item>Вы уже всё умеете.</item>
         <item>Повторите движение из прошлого.</item>
     </string-array>
+    <string name="lost_hint_1">Смотрите-ка, на полосе кто-то сидит.</string>
+    <string name="lost_hint_2">Это процент, которого не хватает на уровне 99. Ловите его!</string>
 </resources>

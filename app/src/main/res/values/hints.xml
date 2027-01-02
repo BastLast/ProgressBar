@@ -402,4 +402,7 @@
         <item>You already know it all.</item>
         <item>Make the same move as back then.</item>
     </string-array>
+    <!-- Those of level 1 while the percent lost by level 99 is there -->
+    <string name="lost_hint_1">Look, someone is sitting on the bar.</string>
+    <string name="lost_hint_2">It is the percent missing from level 99. Catch it!</string>
 </resources>

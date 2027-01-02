@@ -237,6 +237,8 @@
 "look_colour" = "A colour per level";
 "look_full" = "Full colour";
 "look_mono" = "Black and white";
+"lost_hint_1" = "Look, someone is sitting on the bar.";
+"lost_hint_2" = "It is the percent missing from level 99. Catch it!";
 "more_help" = "Another clue ›";
 "no_token" = "No tokens left! Go back and win a level you skipped: it will give its token back.";
 "play" = "Play";

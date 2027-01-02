@@ -237,6 +237,8 @@
 "look_colour" = "Een kleur per level";
 "look_full" = "Volle kleur";
 "look_mono" = "Zwart-wit";
+"lost_hint_1" = "Kijk, er zit iemand op de balk.";
+"lost_hint_2" = "Het is het procent dat in level 99 ontbreekt. Pak het!";
 "more_help" = "Nog een hint ›";
 "no_token" = "Geen munten meer! Win een overgeslagen level: dan krijg je de munt terug.";
 "play" = "Spelen";

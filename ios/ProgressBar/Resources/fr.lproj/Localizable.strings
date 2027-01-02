@@ -237,6 +237,8 @@
 "look_colour" = "Une couleur par niveau";
 "look_full" = "Pleine couleur";
 "look_mono" = "Noir et blanc";
+"lost_hint_1" = "Tiens, quelqu'un est assis sur la barre.";
+"lost_hint_2" = "C'est le pour cent qui manque au niveau 99. Attrapez-le !";
 "more_help" = "Un autre indice ›";
 "no_token" = "Plus de jeton ! Revenez gagner un niveau passé : il vous rendra le sien.";
 "play" = "Jouer";

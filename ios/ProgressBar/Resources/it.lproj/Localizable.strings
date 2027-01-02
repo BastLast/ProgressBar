@@ -237,6 +237,8 @@
 "look_colour" = "Un colore per livello";
 "look_full" = "Tutto colore";
 "look_mono" = "Bianco e nero";
+"lost_hint_1" = "Guarda, c'è qualcuno seduto sulla barra.";
+"lost_hint_2" = "È l'uno per cento che manca al livello 99. Prendilo!";
 "more_help" = "Un altro indizio ›";
 "no_token" = "Gettoni finiti! Torna a vincere un livello saltato: ti restituirà il suo.";
 "play" = "Gioca";

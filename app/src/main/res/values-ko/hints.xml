@@ -402,4 +402,6 @@
         <item>이미 다 알고 있어요.</item>
         <item>예전에 했던 동작을 다시 하세요.</item>
     </string-array>
+    <string name="lost_hint_1">어라, 누가 막대 위에 앉아 있어요.</string>
+    <string name="lost_hint_2">레벨 99에서 모자란 1퍼센트예요. 잡으세요!</string>
 </resources>

@@ -237,6 +237,8 @@
 "look_colour" = "Kolor na każdy poziom";
 "look_full" = "Pełny kolor";
 "look_mono" = "Czarno-biały";
+"lost_hint_1" = "O, ktoś siedzi na pasku.";
+"lost_hint_2" = "To procent, którego brakuje na poziomie 99. Złap go!";
 "more_help" = "Kolejna wskazówka ›";
 "no_token" = "Brak żetonów! Wróć i wygraj pominięty poziom, a odzyskasz jego żeton.";
 "play" = "Graj";

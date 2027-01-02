@@ -9,6 +9,7 @@ import android.widget.Button
 import androidx.annotation.VisibleForTesting
 import com.bastlast.progressbar.Achievements
 import com.bastlast.progressbar.R
+import com.bastlast.progressbar.Scale
 import com.bastlast.progressbar.Sound
 import kotlin.random.Random
 
@@ -80,9 +81,26 @@ class OneButton : Level(R.layout.one_button) {
             fall()
             return
         }
+        guest?.let {
+            if (filled + 20 > it.stop) return bump(it)
+        }
         filled += 20
         if (isHard) turnOver(false)
     }
+
+    /** The bar runs into who sits at its end, which finds it funny, and keeps it from being full. */
+    private fun bump(guest: LostGuest) {
+        if (guest.isCaught) return
+        filled = guest.stop - 7
+        after(120) { filled = guest.stop }
+        guest.bump()
+        play(Sound.KNOCK, share = 0.5f)
+        NinetyNine.GIGGLE.forEachIndexed { index, high -> after(200L + index * 130) { play(Sound.CLICK, Scale.higher(high)) } }
+    }
+
+    /** While it is there, the clues are about it. */
+    override fun clues(): List<String> =
+        if (guest?.isCaught == false) listOf(getString(R.string.lost_hint_1), getString(R.string.lost_hint_2)) else super.clues()
 
     private companion object {
         const val MINUS = "−"

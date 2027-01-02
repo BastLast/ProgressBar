@@ -3,6 +3,7 @@ import UIKit
 /// Press the button.
 ///
 /// The last percent of NinetyNine hides on its bar, as long as it is lost: touched, it goes back there.
+/// Sitting at the end of it, it keeps it from being full.
 ///
 /// HARDCORE: its sign changes, and nobody knows when: pressed on a minus, it is a fall.
 final class OneButton: Level {
@@ -38,9 +39,23 @@ final class OneButton: Level {
             if time - turnedAt > OneButton.onItsWay { filled -= 20; fall() }
             return
         }
+        if let guest, filled + 20 > guest.stop { bump(guest); return }
         filled += 20
         if isHard { turnOver(false) }
     }
+
+    /// The bar runs into who sits there, which finds it funny.
+    private func bump(_ guest: LostGuest) {
+        guard !guest.isCaught else { return }
+        filled = guest.stop - 7
+        after(0.12) { [unowned self] in self.filled = guest.stop }
+        guest.bump()
+        Sounds.shared.play(.knock, share: 0.5)
+        for (index, degree) in [5, 6, 4, 6, 5].enumerated() { after(0.2 + Double(index) * 0.13) { Sounds.shared.play(.click, degree: degree) } }
+    }
+
+    /// While it is there, the clues are about it.
+    override func hint(_ rank: Int) -> String { guest?.isCaught == false ? "lost_hint_\(rank)" : super.hint(rank) }
 
     /// The other sign, for a while.
     private func turnOver(_ plus: Bool) {

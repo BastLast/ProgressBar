@@ -237,6 +237,8 @@
 "look_colour" = "Eine Farbe pro Level";
 "look_full" = "Volle Farbe";
 "look_mono" = "Schwarz-weiß";
+"lost_hint_1" = "Sieh an, da sitzt jemand auf dem Balken.";
+"lost_hint_2" = "Das ist das Prozent, das in Level 99 fehlt. Fang es!";
 "more_help" = "Noch ein Tipp ›";
 "no_token" = "Keine Marken mehr! Gewinne ein übersprungenes Level: Dann bekommst du seine Marke zurück.";
 "play" = "Spielen";
