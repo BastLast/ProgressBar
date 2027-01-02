@@ -194,8 +194,8 @@
 "hint_83_2" = "Son icône le cache. Appuyez dessus plus longtemps que d'habitude.";
 "hint_84_1" = "Demander de l'aide n'a rien de honteux.";
 "hint_84_2" = "Encore ! Appuyez encore sur le « ? ».";
-"hint_85_1" = "Un zéro ne vaut rien. Enfin, ça dépend où.";
-"hint_85_2" = "Devant le 1, ils ne comptent pas.";
+"hint_85_1" = "Il manque un zéro.";
+"hint_85_2" = "Levez les yeux : il y en a un qui brille déjà.";
 "hint_86_1" = "Il y en a encore à l’intérieur.";
 "hint_86_2" = "Cassée ou non, ses pièces tombent vers le bas. Où est le bas ?";
 "hint_87_1" = "Pleine, mais toute fine.";
@@ -330,7 +330,7 @@
 "scene82" = "Une route bordée d'arbres jusqu'à l'horizon, une barre minuscule tout au bout, et de larges pointillés au premier plan";
 "scene83" = "L'écran d'accueil d'un téléphone. Un doigt appuie longuement sur l'icône du jeu, et une bulle s'ouvre à côté";
 "scene84" = "Un naufragé sur une île minuscule avec un palmier sifflote comme si tout allait bien ; la barre est l'horizon, et un tout petit bateau est à l'autre bout";
-"scene85" = "Une enseigne au néon sous la barre dit 1 pour cent ; deux zéros en sont tombés sur le trottoir, éteints";
+"scene85" = "Une enseigne au néon sous la barre dit 10 pour cent ; il lui manque le dernier tube, et la place vide fait des étincelles. Au-dessus des toits, la pleine lune";
 "scene86" = "Une tirelire cochon sous la barre, une pièce à moitié sortie de la fente de son dos";
 "scene87" = "Une barre pleine, toute fine, qui gonfle par moments";
 "scene88" = "La nuit, dans un pré. Il faut compter les moutons, jusqu'à un million : un panneau dit « + 8 », et son 8 ne tient que par un clou";

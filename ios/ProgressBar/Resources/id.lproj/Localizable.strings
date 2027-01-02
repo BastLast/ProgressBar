@@ -194,8 +194,8 @@
 "hint_83_2" = "Ikonnya yang menyembunyikan. Tekan lebih lama dari biasanya.";
 "hint_84_1" = "Minta bantuan itu tidak memalukan.";
 "hint_84_2" = "Lagi! Tekan “?” sekali lagi.";
-"hint_85_1" = "Nol tidak bernilai. Yah, tergantung di mana.";
-"hint_85_2" = "Di depan angka 1, mereka tidak dihitung.";
+"hint_85_1" = "Ada satu nol yang hilang.";
+"hint_85_2" = "Lihat ke atas: ada satu yang sudah bersinar.";
 "hint_86_1" = "Di dalam masih ada.";
 "hint_86_2" = "Pecah atau tidak, koinnya jatuh ke bawah. Di mana bawah itu?";
 "hint_87_1" = "Penuh, tapi tipis sekali.";
@@ -330,7 +330,7 @@
 "scene82" = "Jalan yang diapit pepohonan sampai ke cakrawala, bar mungil di ujungnya, dan garis putus-putus lebar di latar depan";
 "scene83" = "Layar utama sebuah ponsel. Sebuah jari menekan ikon gim lama-lama, dan sebuah balon terbuka di sampingnya";
 "scene84" = "Orang terdampar di pulau mungil dengan pohon kelapa bersiul seolah semua baik-baik saja; bar adalah cakrawala, dan kapal mungil ada di ujung lainnya";
-"scene85" = "Papan neon di bawah bar bertuliskan 1 persen; dua angka nol jatuh ke trotoar, padam";
+"scene85" = "Papan neon di bawah bar bertuliskan 10 persen; tabung terakhirnya hilang dan dudukan kosongnya memercikkan api. Di atas atap-atap, bulan purnama";
 "scene86" = "Celengan babi di bawah bilah, sekeping koin separuh keluar dari celah di punggungnya";
 "scene87" = "Bar penuh, sangat tipis, yang sesekali menggembung";
 "scene88" = "Malam di padang rumput. Domba harus dihitung sampai sejuta: sebuah papan bertuliskan “+ 8”, dan angka 8-nya hanya ditahan satu paku";

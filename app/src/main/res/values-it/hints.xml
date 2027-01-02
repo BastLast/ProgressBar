@@ -339,8 +339,8 @@
         <item>Ancora! Premi ancora il «?».</item>
     </string-array>
     <string-array name="hints_85">
-        <item>Uno zero non vale niente. Beh, dipende da dove.</item>
-        <item>Davanti all’1, non contano niente.</item>
+        <item>Manca uno zero.</item>
+        <item>Guarda in alto: ce n’è uno che brilla già.</item>
     </string-array>
     <string-array name="hints_86">
         <item>Dentro ce n’è ancora.</item>

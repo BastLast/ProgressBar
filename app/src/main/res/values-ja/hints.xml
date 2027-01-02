@@ -339,8 +339,8 @@
         <item>もっと！「？」をもう一度押しましょう。</item>
     </string-array>
     <string-array name="hints_85">
-        <item>ゼロに価値はありません。場所によりますが。</item>
-        <item>1の前にあっても、ゼロは数のうちに入りません。</item>
+        <item>ゼロがひとつ足りません。</item>
+        <item>見上げてください。もう光っているのがひとつあります。</item>
     </string-array>
     <string-array name="hints_86">
         <item>中にまだ入っています。</item>

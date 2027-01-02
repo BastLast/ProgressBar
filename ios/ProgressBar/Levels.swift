@@ -78,7 +78,7 @@ enum Levels {
         (40, OtherQueue.self), // 63
         (35, SecretSignals.self), // 64
         (65, MouseArrow.self), // 65
-        (85, TwoZeros.self), // 66
+        (85, MissingZero.self), // 66
         (92, BehindTheWall.self), // 67
         (49, PasswordStrength.self), // 68
         (64, VideoBar.self), // 69

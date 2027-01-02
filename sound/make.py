@@ -205,6 +205,14 @@ def level_58_cuckoo():
     return mix(0.56, (0, 1, flute(G5, 0.18)), (0.24, 1, flute(G5 * 2 ** (-4 / 12), 0.3)))
 
 
+def level_66_spark():
+    # A few cracks of the current, closer and closer, over its hum
+    t = moments(0.15)
+    cracks = sum(np.exp(-np.abs(t - at) / 0.0035) * (t >= at - 0.001) for at in (0.008, 0.05, 0.08, 0.1, 0.113))
+    hum = np.sign(np.sin(2 * np.pi * 100 * t)) * 0.5 + 0.5
+    return hiss(0.15, 1500, 6000, 66) * (cracks + 0.15 * hum * (1 - t / 0.15)) * rise(t, 0.002)
+
+
 def level_84_tune():
     t = moments(0.42)
     pitch = np.where(t < 0.2, 1175 + 225 * rise(t, 0.08), 1400 - 153 * rise(t - 0.2, 0.06)) + 12 * np.sin(2 * np.pi * 6 * t)
@@ -247,6 +255,7 @@ SOUNDS = [
     (level_37_horn, 0.4, "37 : la camionnette klaxonne"),
     (level_52_parrot, 0.45, "52 : le perroquet dit le nombre"),
     (level_58_cuckoo, 0.55, "58 : le coucou chante la bonne heure"),
+    (level_66_spark, 0.3, "66 : l'enseigne grésille"),
     (level_84_tune, 0.3, "84 : le naufragé sifflote"),
 ]
 

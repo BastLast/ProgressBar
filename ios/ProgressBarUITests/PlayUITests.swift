@@ -151,14 +151,7 @@ final class ObjectTests: Player {
         push(); at(x, y).tap(); usleep(400_000); push(); at(x, y).tap(); usleep(400_000); push()
         assertWon(81)
     }
-    func testTwoZeros() {
-        open(85)
-        for index in 0..<2 {
-            let zero = app.otherElements["zero\(index)"], place = zero.frame
-            pull(zero, (at(W / 2 + 140, 0).screenPoint.x - place.midX) / zoom, (at(0, barY + 60).screenPoint.y - place.midY) / zoom)
-        }
-        assertWon(85)
-    }
+    func testMissingZero() { open(85); pull(app.otherElements["moon"], barWidth * 0.26 + 21, 96 + 90); assertWon(85) }
     func testAroundTheScreen() { open(90); drag(W * 0.3, H * 0.25, W * 0.7, H * 0.25); sleep(6); for side in [-0.2, 0.2, -0.2, 0.2] as [CGFloat] { drag(W * (0.5 - side), H * 0.25, W * (0.5 + side), H * 0.25); sleep(3) }; assertWon(90) }
     func testShoeLace() { open(91); drag(W / 2 + 210, barY + 150, W / 2 + 290, H - 20); assertWon(91) }
     /// One too many first, then all by the bar: dragged, then touched.

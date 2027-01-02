@@ -94,7 +94,7 @@ extension SolveTests {
         case 81:
             func push() { drag([middle("plug"), at(W * 0.52, l.barY + 46)]); wait(0.6) }
             push(); press("plug"); push(); XCTAssertFalse(isWon); press("plug"); push()
-        case 85: for index in 0..<2 { drag([middle("zero\(index)"), at(W / 2 + 140, l.barY + 60)]); wait(0.4) }
+        case 85: drag([middle("moon"), at(W / 2 + 21, l.barY + 90)], in: 0.6); wait(0.8)
         case 88:
             press("key")
             XCTAssertFalse(isWon)
@@ -191,6 +191,16 @@ extension SolveTests {
                 for _ in 0..<3 { self.press("shackle"); self.wait(0.2) }
             },
             78: { for _ in 0..<4 { self.zip([1.1]) } },
+            // Left in the sky, on the pavement, and on the wrong side of the number; the sign pressed meanwhile
+            85: {
+                let level = self.level as! MissingZero, socket = level.socket, home = self.middle("moon")
+                for place in [self.at(home.x + 90, home.y), self.at(socket.x, level.H - 15), self.at(socket.x - 116, socket.y)] {
+                    self.drag([self.middle("moon"), place]); self.wait(0.2)
+                    self.tap(self.at(socket.x - 58, socket.y)); self.wait(3)
+                    XCTAssertLessThan(self.middle("moon").distance(to: home), 2, "it floats back to its place")
+                    XCTAssertEqual(level.filled, 10)
+                }
+            },
             88: { for _ in 0..<60 { self.press("key"); self.wait(0.05) } },
             91: { for _ in 0..<6 { let p = self.at(self.level.W / 2 - 90, self.level.barY + 60); self.drag([p, self.at(p.x - 90, p.y)]) } },
             94: {

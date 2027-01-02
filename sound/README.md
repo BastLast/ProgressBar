@@ -36,6 +36,7 @@ Il faut `numpy`. Le script refuse un son trop fort, trop faible, décalé ou qui
 | `level_37_horn` | 37 : la camionnette klaxonne | 0.4 | 420 ms | -8.8 dB |
 | `level_52_parrot` | 52 : le perroquet dit le nombre | 0.45 | 600 ms | -9.2 dB |
 | `level_58_cuckoo` | 58 : le coucou chante la bonne heure | 0.55 | 560 ms | -16.3 dB |
+| `level_66_spark` | 66 : l'enseigne grésille | 0.3 | 150 ms | -4.2 dB |
 | `level_84_tune` | 84 : le naufragé sifflote | 0.3 | 420 ms | -17.5 dB |
 | `level_8_trombone` | 8 : le trombone, tant qu'on tient sa coulisse ; plus elle est longue, plus il est grave, en boucle | 0.4 | 517 ms | -9.8 dB |
 | `level_97_purr_sleepy` | 97 : le chat endormi ronronne sous la caresse, en boucle | 1 | 5654 ms | -2.5 dB |

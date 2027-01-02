@@ -339,8 +339,8 @@
         <item>Nog eens! Druk nog eens op de ‘?’.</item>
     </string-array>
     <string-array name="hints_85">
-        <item>Een nul is niets waard. Nou ja, hangt ervan af waar.</item>
-        <item>Vóór de 1 tellen ze niet mee.</item>
+        <item>Er ontbreekt een nul.</item>
+        <item>Kijk omhoog: er straalt er al een.</item>
     </string-array>
     <string-array name="hints_86">
         <item>Er zit nog meer in.</item>

@@ -130,7 +130,7 @@
         <activity android:name=".levels.SwappedDigits" android:screenOrientation="landscape" />
         <activity android:name=".levels.ShutEye" android:screenOrientation="landscape" />
         <activity android:name=".levels.UsbKey" android:screenOrientation="landscape" />
-        <activity android:name=".levels.TwoZeros" android:screenOrientation="landscape" />
+        <activity android:name=".levels.MissingZero" android:screenOrientation="landscape" />
         <activity android:name=".levels.ShoeLace" android:screenOrientation="landscape" />
         <activity android:name=".levels.SleepingCat" android:screenOrientation="landscape" />
         <activity android:name=".levels.TapeMeasure" android:screenOrientation="landscape" />

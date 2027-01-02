@@ -339,8 +339,8 @@
         <item>再来！再按一次“？”。</item>
     </string-array>
     <string-array name="hints_85">
-        <item>零不值钱。不过，要看放在哪儿。</item>
-        <item>放在 1 的前面，它们什么都不算。</item>
+        <item>少了一个零。</item>
+        <item>抬头看：有一个已经在发光了。</item>
     </string-array>
     <string-array name="hints_86">
         <item>里面还有呢。</item>

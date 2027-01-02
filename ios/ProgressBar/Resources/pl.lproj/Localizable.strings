@@ -194,8 +194,8 @@
 "hint_83_2" = "Kryje się za ikoną. Naciśnij ją dłużej niż zwykle.";
 "hint_84_1" = "Prosić o pomoc to żaden wstyd.";
 "hint_84_2" = "Jeszcze! Naciśnij „?” jeszcze raz.";
-"hint_85_1" = "Zero nic nie jest warte. No, zależy gdzie.";
-"hint_85_2" = "Przed jedynką się nie liczą.";
+"hint_85_1" = "Brakuje jednego zera.";
+"hint_85_2" = "Spójrz w górę: jedno już świeci.";
 "hint_86_1" = "W środku jest więcej.";
 "hint_86_2" = "Rozbita czy nie, monety spadają w dół. Gdzie jest dół?";
 "hint_87_1" = "Pełny, ale cieniutki.";
@@ -330,7 +330,7 @@
 "scene82" = "Droga wysadzana drzewami po horyzont, maleńki pasek na samym jej końcu i szerokie kreski na pierwszym planie";
 "scene83" = "Ekran główny telefonu. Palec długo naciska ikonę gry, a obok otwiera się dymek";
 "scene84" = "Rozbitek na maleńkiej wyspie z palmą pogwizduje, jakby nigdy nic; pasek to horyzont, a na jego drugim końcu widać maleńki statek";
-"scene85" = "Neon pod paskiem głosi 1 procent; dwa zera spadły z niego na chodnik, zgaszone";
+"scene85" = "Neon pod paskiem głosi 10 procent; brakuje mu ostatniej rurki, a puste gniazdo iskrzy. Nad dachami księżyc w pełni";
 "scene86" = "Skarbonka świnka pod paskiem, z monetą wystającą do połowy ze szczeliny na grzbiecie";
 "scene87" = "Pełny, bardzo cienki pasek, który co jakiś czas pęcznieje";
 "scene88" = "Noc na łące. Trzeba liczyć owce, aż do miliona: na tablicy jest „+ 8”, a ósemka trzyma się tylko na jednym gwoździu";
