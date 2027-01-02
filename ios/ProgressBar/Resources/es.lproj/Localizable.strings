@@ -253,6 +253,7 @@
 "run_rules" = "Todos los niveles seguidos, contrarreloj. El tiempo se detiene cuando sales: podrás seguir más tarde.";
 "run_skip" = "¿Saltar este nivel?\nSuma %1$@ a tu tiempo.";
 "same_author" = "Del mismo creador";
+"save_picture" = "Para guardar la imagen de tu hazaña en tus fotos.";
 "scene10" = "Dos bolos juegan al ping-pong sobre la barra; la pelota bota en la pala del de la izquierda";
 "scene100" = "Una barra en diez trozos y, debajo, un pequeño dibujo de un nivel anterior";
 "scene101" = "Dos placas de hielo a cada lado de una grieta, con un pingüino y un agujero de pesca en cada una";

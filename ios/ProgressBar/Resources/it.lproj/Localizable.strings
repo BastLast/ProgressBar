@@ -253,6 +253,7 @@
 "run_rules" = "Tutti i livelli di fila, contro il tempo. Il cronometro si ferma quando esci: potrai riprendere più tardi.";
 "run_skip" = "Saltare questo livello?\nAggiunge %1$@ al tuo tempo.";
 "same_author" = "Dallo stesso autore";
+"save_picture" = "Per conservare l’immagine della tua impresa tra le foto.";
 "scene10" = "Due birilli giocano a ping-pong sulla barra; la pallina rimbalza sulla racchetta di quello a sinistra";
 "scene100" = "Una barra in dieci pezzi e, sotto, un piccolo disegno di un livello precedente";
 "scene101" = "Due lastre di ghiaccio ai lati di una crepa, con un pinguino e un buco da pesca su ognuna";

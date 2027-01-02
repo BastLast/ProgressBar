@@ -253,6 +253,7 @@
 "run_rules" = "Every level in a row, against the clock. It stops whenever you leave: you can go on later.";
 "run_skip" = "Skip this level?\nIt adds %1$@ to your time.";
 "same_author" = "From the same maker";
+"save_picture" = "To keep the picture of your feat among your photos.";
 "scene10" = "Two skittles play table tennis on the bar; the ball bounces on the bat of the one on the left";
 "scene100" = "A bar in ten pieces, and under it a small drawing from an earlier level";
 "scene101" = "Two sheets of ice on each side of a crack, with a penguin and a fishing hole on each";

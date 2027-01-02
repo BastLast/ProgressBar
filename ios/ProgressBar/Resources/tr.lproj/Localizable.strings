@@ -253,6 +253,7 @@
 "run_rules" = "Tüm bölümler art arda, zamana karşı. Çıktığında süre durur: sonra devam edebilirsin.";
 "run_skip" = "Bu bölümü geçmek ister misin?\nSürene %1$@ eklenir.";
 "same_author" = "Aynı geliştiriciden";
+"save_picture" = "Başarının resmini fotoğraflarında saklamak için.";
 "scene10" = "İki lobut çubuğun üzerinde masa tenisi oynuyor; top soldakinin raketinde zıplıyor";
 "scene100" = "On parça hâlinde bir çubuk ve altında önceki bir bölümden küçük bir çizim";
 "scene101" = "Bir çatlağın iki yanında iki buz levhası, her birinde bir penguen ve bir balık deliği";

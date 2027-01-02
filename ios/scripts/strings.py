@@ -74,6 +74,8 @@ def main():
         target = IOS / f'ProgressBar/Resources/{code}.lproj/Localizable.strings'
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text('\n'.join(lines) + '\n')
+        # What iOS itself shows when it asks for a permission
+        (target.parent / 'InfoPlist.strings').write_text(f'{lines[0]}\nNSPhotoLibraryAddUsageDescription = {quote(texts.get("save_picture", english["save_picture"]))};\n')
     print(f'{len(folders)} languages, {len(english)} texts')
     for code, lost in missing.items():
         print(f'{code}: {len(lost)} still in English' + (f' ({", ".join(lost)})' if '-v' in sys.argv else ''))

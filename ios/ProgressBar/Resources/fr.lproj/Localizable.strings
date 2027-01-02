@@ -253,6 +253,7 @@
 "run_rules" = "Tous les niveaux à la suite, contre la montre. Le chrono s’arrête quand vous quittez : vous pourrez reprendre plus tard.";
 "run_skip" = "Passer ce niveau ?\nVotre temps prendra %1$@ de plus.";
 "same_author" = "Du même créateur";
+"save_picture" = "Pour garder l’image de votre exploit dans vos photos.";
 "scene10" = "Deux quilles jouent au ping-pong sur la barre ; la balle rebondit sur la raquette de celle de gauche";
 "scene100" = "Une barre en dix morceaux et, dessous, un petit dessin repris d'un ancien niveau";
 "scene101" = "Deux plaques de glace de chaque côté d’une fissure, avec un pingouin et un trou de pêche sur chacune";

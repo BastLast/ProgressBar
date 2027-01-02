@@ -253,6 +253,7 @@
 "run_rules" = "Wszystkie poziomy po kolei, na czas. Zegar staje, gdy wychodzisz: możesz wrócić później.";
 "run_skip" = "Pominąć ten poziom?\nDolicza %1$@ do twojego czasu.";
 "same_author" = "Od tego samego twórcy";
+"save_picture" = "Aby zachować obraz twojego wyczynu w zdjęciach.";
 "scene10" = "Dwa kręgle grają w ping-ponga na pasku; piłka odbija się na rakietce lewego";
 "scene100" = "Pasek w dziesięciu kawałkach, a pod nim mały rysunek z wcześniejszego poziomu";
 "scene101" = "Dwie tafle lodu po obu stronach szczeliny, na każdej pingwin i przerębel";

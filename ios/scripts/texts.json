@@ -6991,5 +6991,21 @@
     "ru": "Приложите свою ладонь к той, что на стекле, и подержите.",
     "tr": "Elini onun elinin üstüne koy ve biraz bekle.",
     "zh-Hans": "把手贴在对方的手上，停留片刻。"
+  },
+  "save_picture": {
+    "en": "To keep the picture of your feat among your photos.",
+    "fr": "Pour garder l’image de votre exploit dans vos photos.",
+    "de": "Um das Bild deiner Leistung in deinen Fotos zu behalten.",
+    "es": "Para guardar la imagen de tu hazaña en tus fotos.",
+    "id": "Untuk menyimpan gambar pencapaianmu di foto.",
+    "it": "Per conservare l’immagine della tua impresa tra le foto.",
+    "ja": "達成の画像を写真に保存するために使います。",
+    "ko": "기록 이미지를 사진에 저장하기 위해 필요해요.",
+    "nl": "Om de afbeelding van je prestatie in je foto’s te bewaren.",
+    "pl": "Aby zachować obraz twojego wyczynu w zdjęciach.",
+    "pt": "Para guardar a imagem do seu feito nas suas fotos.",
+    "ru": "Чтобы сохранить картинку с вашим достижением в фото.",
+    "tr": "Başarının resmini fotoğraflarında saklamak için.",
+    "zh-Hans": "用于将你的成绩图片保存到照片中。"
   }
 }

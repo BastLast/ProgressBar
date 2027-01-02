@@ -253,6 +253,7 @@
 "run_rules" = "Alle Level hintereinander, gegen die Uhr. Sie hält an, wenn du rausgehst: Du kannst später weitermachen.";
 "run_skip" = "Dieses Level überspringen?\nDas kostet dich %1$@ extra.";
 "same_author" = "Vom selben Entwickler";
+"save_picture" = "Um das Bild deiner Leistung in deinen Fotos zu behalten.";
 "scene10" = "Zwei Kegel spielen auf dem Balken Tischtennis; der Ball hüpft auf dem Schläger des linken";
 "scene100" = "Ein Balken in zehn Stücken und darunter eine kleine Zeichnung aus einem früheren Level";
 "scene101" = "Zwei Eisflächen beiderseits eines Risses, auf jeder ein Pinguin und ein Angelloch";
