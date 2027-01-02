@@ -66,7 +66,7 @@ def images(k,l):
     ]
 
 def banner(k,l):
-    return bar('#FFD23F',58,'Progressbar',158,1024,-6,44,'lang=en')+bar('transparent',58,TEXTS[l][8],38,1024,186,50).replace(NIGHT+' 58%)"></div><div','transparent 58%)"></div><div')+k.screen('1',690,420,600,-3)
+    return bar('#FFD23F',58,'Progressbar',158,1024,-6,44,'lang=en')+bar('transparent',58,TEXTS[l][8],38,1024,203,50).replace(NIGHT+' 58%)"></div><div','transparent 58%)"></div><div')+k.screen('1',690,420,600,-3)
 
 CSS='''@font-face{font-family:I;src:url(inter.woff2)}@font-face{font-family:I;src:url(inter-latin-ext.woff2);unicode-range:U+100-24F}@font-face{font-family:I;src:url(inter-cyrillic.woff2);unicode-range:U+400-45F}
 *{box-sizing:border-box;margin:0}body{overflow:hidden;font-family:I;font-weight:800;background:#0b0b0c}
