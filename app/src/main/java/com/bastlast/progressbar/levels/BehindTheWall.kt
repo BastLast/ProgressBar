@@ -21,8 +21,7 @@ import kotlin.random.Random
  * slow down, and light a lamp at each of the four beats before the house; the four behind it are for the player to count.
  * Opened in time, the door is all that is left standing around them.
  *
- * HARDCORE: they never walk twice at the same pace, and the house no longer tells where its beats are. Opened at the wrong
- * time, the door is a fall.
+ * HARDCORE: they never walk twice at the same pace. Opened at the wrong time, the door is a fall.
  */
 class BehindTheWall : Level(R.layout.one_button) {
     private enum class State { RUNNING, SEEN, WON }
@@ -79,7 +78,7 @@ class BehindTheWall : Level(R.layout.one_button) {
             return
         }
         seen = 0f
-        if (abs(way - 1) <= hard(if (misses == 0) STRICT else LENIENT, UNFORGIVING)) {
+        if (abs(way - 1) <= hard(if (misses == 0) STRICT else LENIENT, WINDOW_SECONDS / lasts)) {
             state = State.WON
             play(Sound.CLICK)
         } else {
@@ -140,7 +139,7 @@ class BehindTheWall : Level(R.layout.one_button) {
         // Late, it has run into the end of the house
         val man = { carpetMan(end, floor, 1 - min(way, 1f), way * 110, if (state == State.SEEN && way > 1.1f) 1f else 0f, if (isWon) min(1f, seen * 5) else 0f) }
         man()
-        facade(reach + 14, floor, clear, open, if (isWon) seen - 0.18f else 0f, if (way > 0.5f && state == State.RUNNING) 1.3f else 0f, if (isHard) 0 else BEATS, reach / BEATS, reach / BEATS)
+        facade(reach + 14, floor, clear, open, if (isWon) seen - 0.18f else 0f, if (way > 0.5f && state == State.RUNNING) 1.3f else 0f, BEATS, reach / BEATS, reach / BEATS)
         // In the doorway, and then in the middle of nothing
         if (isWon) man()
     }
@@ -150,7 +149,9 @@ class BehindTheWall : Level(R.layout.one_button) {
         const val BEATS = 4
         const val STRICT = 0.08f
         const val LENIENT = 0.12f
-        const val UNFORGIVING = 0.05f
+
+        /** In the hard version, before or after: as fair at any pace. */
+        const val WINDOW_SECONDS = 0.25f
         const val TOO_LATE = 0.25f
         const val SEEN_SECONDS = 1.5f
         const val FALL_SECONDS = 0.75f

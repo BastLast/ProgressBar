@@ -4,8 +4,7 @@ import UIKit
 /// slow down, and light a lamp at each of the four beats before the house; the four behind it are for the player to
 /// count. Opened in time, the door is all that is left standing around them.
 ///
-/// HARDCORE: they never walk twice at the same pace, and the house no longer tells where its beats are. Opened at the
-/// wrong time, the door is a fall.
+/// HARDCORE: they never walk twice at the same pace. Opened at the wrong time, the door is a fall.
 final class BehindTheWall: Level {
     private enum State { case running, seen, won }
 
@@ -17,6 +16,8 @@ final class BehindTheWall: Level {
     private var lit = [CGFloat](repeating: 0, count: BehindTheWall.beats)
     private var seen: CGFloat = 0, clear: CGFloat = 0, open: CGFloat = 0, age: CGFloat = 0
     private var tolerance = 8.0
+    /// In the hard version, in seconds, before or after: as fair at any pace.
+    private static let window = 0.25
     /// In hundredths of the bar, each second.
     private lazy var pace = hard(25, Double.random(in: 18...32))
     override var fuse: Double { 30 }
@@ -27,7 +28,11 @@ final class BehindTheWall: Level {
         bar.center.y = barY + BehindTheWall.street
         let street = BehindTheWall.street
         picture = Picture(self, CGRect(x: -W / 2, y: street - 156, width: W, height: H - barY - street + 156)) { [unowned self] in self.paint(Crayon(on: $0, time: self.age)) }
-        add(key("+", "key") { [unowned self] in self.press() }, W / 2, barY + street + 78)
+        // The instant that counts is when the finger lands, not when it leaves: what is left to the key is VoiceOver
+        let door = key("+", "key") { [unowned self] in self.press() }
+        door.removeTarget(nil, action: nil, for: .touchUpInside)
+        door.addTarget(self, action: #selector(press), for: .touchDown)
+        add(door, W / 2, barY + street + 78)
     }
 
     override func tick(_ dt: Double) {
@@ -62,9 +67,9 @@ final class BehindTheWall: Level {
         picture.redraw()
     }
 
-    private func press() {
+    @objc private func press() {
         guard state == .running else { return }
-        if abs(reached - 100) <= hard(tolerance, 5) { tumble() } else if isHard { state = .seen; fall() } else { miss() }
+        if abs(reached - 100) <= hard(tolerance, pace * BehindTheWall.window) { tumble() } else if isHard { state = .seen; fall() } else { miss() }
     }
 
     /// The house falls around the door.
@@ -100,7 +105,7 @@ final class BehindTheWall: Level {
         let isOut = state == .won
         func man() { crayon.carpetMan(-reach + 2 * reach * min(way, 1), floor, 1 - min(way, 1), way * 110, state == .seen && way > 1.1 ? 1 : 0, isOut ? min(1, seen * 5) : 0) }
         man()
-        crayon.facade(reach + 14, floor, clear, open, isOut ? seen - 0.18 : 0, way > 0.5 && state == .running ? 1.3 : 0, isHard ? 0 : lit.count, reach / beats, reach / beats)
+        crayon.facade(reach + 14, floor, clear, open, isOut ? seen - 0.18 : 0, way > 0.5 && state == .running ? 1.3 : 0, lit.count, reach / beats, reach / beats)
         // In the doorway, and then in the middle of nothing
         if isOut { man() }
     }

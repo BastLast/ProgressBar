@@ -167,5 +167,38 @@ extension SolveTests {
         }
     }
 
+    /// It is shown before it costs anything.
+    func testASignThatComesTwice() {
+        openHard(49)
+        wait(1.6)
+        let field = find("field") as! UITextField
+        field.text = "abca"
+        field.sendActions(for: .editingChanged)
+        wait(0.7)
+        XCTAssertEqual(falls, 0)
+        XCTAssertNotNil(field.attributedText?.attribute(.backgroundColor, at: 3, effectiveRange: nil))
+        XCTAssertNil(field.attributedText?.attribute(.backgroundColor, at: 1, effectiveRange: nil))
+        wait(0.4)
+        XCTAssertEqual(falls, 1)
+    }
+
+    /// As fair at any pace, and judged as the finger lands.
+    func testTheDoorIsJudgedInSeconds() {
+        for (early, isFair) in [(0.2, true), (0.32, false)] as [(Double, Bool)] {
+            for _ in 0..<6 {
+                openHard(92)
+                let street = level as! BehindTheWall
+                wait(1)
+                let from = street.reached
+                wait(1)
+                let pace = street.reached - from
+                while street.reached < 100 - pace * early { wait(1 / 60) }
+                (find("key") as! UIControl).sendActions(for: .touchDown)
+                wait(1)
+                XCTAssertEqual(isWon, isFair, "\(early) s early at \(pace)")
+            }
+        }
+    }
+
     func testHardLot5() { check(hard5, old: SolveTests.oldStillWins5) }
 }

@@ -3,6 +3,9 @@ package com.bastlast.progressbar.levels
 import android.graphics.Canvas
 import android.graphics.Rect
 import android.os.Bundle
+import android.text.Spanned
+import android.text.style.BackgroundColorSpan
+import android.text.style.ForegroundColorSpan
 import android.util.TypedValue
 import android.view.View
 import android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING
@@ -24,7 +27,8 @@ import kotlin.math.min
  * Lying down, a phone leaves little room above its keyboard: everything is at the top of the screen. The padlock works
  * out as the word gets stronger, and the bar is its barbell.
  *
- * HARDCORE: no sign may be used twice. Those already typed are written on the bar; one of them again is a fall.
+ * HARDCORE: no sign may be used twice. Those already typed are written on the bar; one of them again
+ * lights up wherever it is, then is a fall.
  */
 class PasswordStrength : Level(R.layout.level49_field) {
     private val scene: Scene by lazy { Scene(this, R.string.scene49, behind = true, step = ::step, draw = { paint() }) }
@@ -36,6 +40,9 @@ class PasswordStrength : Level(R.layout.level49_field) {
 
     /** The signs of what is typed, once each. */
     private var typed = emptyList<String>()
+
+    /** The one that came twice: it is shown for a while, and nothing more is typed. */
+    private var twice: String? = null
     override val fuse = 75
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -81,6 +88,7 @@ class PasswordStrength : Level(R.layout.level49_field) {
     }
 
     private fun judge(password: String) {
+        if (twice != null) return
         val before = strength
         val signs = password.codePoints().toArray()
         val different = signs.distinct().size
@@ -88,7 +96,7 @@ class PasswordStrength : Level(R.layout.level49_field) {
             typed = signs.distinct().map { String(Character.toChars(it)) }
             bar.invalidate()
             if (signs.size > different) {
-                fall()
+                expose(typed.first { sign -> password.indexOf(sign) != password.lastIndexOf(sign) })
                 return
             }
         }
@@ -101,6 +109,21 @@ class PasswordStrength : Level(R.layout.level49_field) {
             refusal = 1f
         }
         filled = strength
+    }
+
+    /** Lit in the field and on the bar, for long enough to be seen. */
+    private fun expose(sign: String) {
+        twice = sign
+        bar.invalidate()
+        val written = findViewById<EditText>(R.id.secret).text
+        var at = written.indexOf(sign)
+        while (at >= 0) {
+            for (colour in listOf(BackgroundColorSpan(scene.ink), ForegroundColorSpan(scene.ground))) {
+                written.setSpan(colour, at, at + sign.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            }
+            at = written.indexOf(sign, at + sign.length)
+        }
+        after(SHOWN_MS, ::fall)
     }
 
     /** Capitals do not count apart: several languages of the game have none. */
@@ -130,8 +153,12 @@ class PasswordStrength : Level(R.layout.level49_field) {
     /** What has been typed already, written on the bar: never again. */
     private fun Canvas.used(box: Rect) {
         val size = box.height() * 0.8f
-        val writing = scene.lettering(scene.onFill, size)
-        typed.forEachIndexed { index, sign -> drawText(sign, box.height() * (0.7f + index * 0.92f), box.exactCenterY() + size * 0.36f, writing) }
+        typed.forEachIndexed { index, sign ->
+            val x = box.height() * (0.7f + index * 0.92f)
+            val isLit = sign == twice
+            if (isLit) drawRect(x - size * 0.55f, box.top.toFloat(), x + size * 0.55f, box.bottom.toFloat(), scene.solid(scene.ink))
+            drawText(sign, x, box.exactCenterY() + size * 0.36f, if (isLit) scene.lettering(scene.ground, size) else scene.lettering(scene.onFill, size))
+        }
     }
 
     private companion object {
@@ -140,6 +167,7 @@ class PasswordStrength : Level(R.layout.level49_field) {
         /** The width of the clues and a gap. */
         const val CLUES_DP = 232
         const val LOCK_DP = 42
+        const val SHOWN_MS = 900L
 
         val SIGNS = listOf(
             Character.CONNECTOR_PUNCTUATION, Character.DASH_PUNCTUATION, Character.START_PUNCTUATION, Character.END_PUNCTUATION,

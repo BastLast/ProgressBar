@@ -23,6 +23,8 @@ import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.sin
 import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Test
 import org.junit.runner.RunWith
 
 /** Lot 5 of the great redraw: 58 40 65 85 92 49 64, and 25 30 32 29 31. See [HardPlayer], and [Hard0Test] for examples. */
@@ -147,12 +149,24 @@ class HardLot5Test : HardPlayer() {
         // At the pace seen before the house, whatever it is, and never quite right
         92 to {
             val street = this as BehindTheWall
-            val late = trembles() * 0.05f
-            while (!isOver && onScreen { street.way } < 0.985f + late) rest(4)
+            // In seconds, and a quarter of the way goes by in each
+            val late = trembles() * 0.2f
+            while (!isOver && onScreen { street.way } < 0.985f + late.coerceAtMost(0f) / 4) rest(4)
+            if (late > 0) rest((late * 1_000).toLong())
             tapHard(at(R.id.button))
             rest(1_500)
         }
     )
+
+    @Test fun aSignThatComesTwice() {
+        openHard(49).run {
+            live(1_700)
+            onScreen { findViewById<EditText>(R.id.secret).append("abca") }
+            assertEquals("shown first", 0, falls)
+            rest(1_500)
+        }
+        assertEquals(1, falls)
+    }
 
     override val oldStillWins = mapOf(31 to "nothing harder there: the menu of the phone cannot be made harder, only longer", 85 to "the same gesture, which only asks to wait for the sign: it may just be going by")
 
