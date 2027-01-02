@@ -66,10 +66,15 @@ class MailTest : WorkshopPlayer() {
     }
 
     @Test fun whatThePageSaysIsNotTrusted() {
-        for ((status, body) in listOf(200 to "<html>", 200 to """{"recipes":[{"format":1,"clue":"call me"}],"chain":false}""", 200 to "0".repeat(2_000_000), 404 to "", 0 to "")) {
+        val offline = Post.Trouble.Kind.OFFLINE
+        // What has the shape of a level, but is not one of ours, comes from a later version; the rest is no answer
+        for ((status, body, trouble) in listOf(
+            Triple(200, "<html>", offline), Triple(200, """{"recipes":[{"format":1,"clue":"call me"}],"chain":false}""", Post.Trouble.Kind.NEWER), Triple(200, "0".repeat(2_000_000), offline),
+            Triple(400, "", Post.Trouble.Kind.TOO_NEW), Triple(404, "", Post.Trouble.Kind.UNKNOWN), Triple(0, "", offline)
+        )) {
             val ask = said(carry(Errand.Fetch("K7QM2X"))).getValue("ask")
             val answer = TheMail.hear(context, back(ask, status, body), shelf::find)!!.second as Errand.Answer.Trouble
-            assertEquals(mapOf(200 to Post.Trouble.Kind.TOO_NEW, 404 to Post.Trouble.Kind.UNKNOWN, 0 to Post.Trouble.Kind.OFFLINE)[status], answer.kind)
+            assertEquals("$status ${body.take(20)}", trouble, answer.kind)
         }
     }
 

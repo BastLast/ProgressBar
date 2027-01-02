@@ -220,8 +220,10 @@ class DragLevelsTest : LevelPlayer() {
         val home = onScreen { (this as MissingZero).moonAt }
         for (place in listOf(home.first + 90 to home.second, 21f to 200f, -95f to 90f)) {
             drag(onScreen { (this as MissingZero).moonAt }, place)
+            // Once the moon is back in its sky: pressed as it goes by the socket, it may well be caught there
+            live(1_500)
             press(on(-37f, 90f))
-            live(2_500)
+            live(1_000)
         }
     }
 
