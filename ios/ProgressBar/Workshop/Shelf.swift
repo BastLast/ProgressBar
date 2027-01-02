@@ -126,50 +126,48 @@ final class Shelf {
 
 /// A few levels to begin with, as if received: they show what can be made.
 enum Samples {
-    static var all: [Recipe] { [shaken, runaway, pair] }
+    static var all: [Recipe] { [shaken, runaway, cheese] }
 
-    /// Shake to fill the bar, which leaks; then let it sleep, as level 51 taught: with the screen off.
+    /// Shake to play with the cat, whose bar leaks; then let it sleep, as level 51 taught: with the screen off.
     private static var shaken: Recipe {
-        var recipe = Recipe()
-        recipe.colour = 2
-        recipe.clue = "shake then sleep"
-        let bar = recipe.add(.bar), bolt = recipe.add(.sign), moon = recipe.add(.sign)
-        recipe.things[1].words = "bolt"
-        (recipe.things[2].words, recipe.things[2].x, recipe.things[2].y, recipe.things[2].isHidden) = ("moon", recipe.things[1].x, recipe.things[1].y, true)
-        recipe.rules = [
-            Rule(when: When(kind: .shake), then: [Step(kind: .add, thing: bar, amount: 8)]),
-            Rule(when: When(kind: .atMost, thing: bar, amount: 89), goesOn: true, then: [Step(kind: .take, thing: bar, amount: 5)]),
-            Rule(when: When(kind: .atLeast, thing: bar, amount: 90), then: [Step(kind: .hide, thing: bolt), Step(kind: .show, thing: moon), Step(kind: .buzz)]),
-            Rule(when: When(kind: .comeBack), ifs: [Condition(when: When(kind: .visible, thing: moon))], then: [Step(kind: .win)])
-        ]
-        return recipe
+        Templates.make(2, "bedroom", [.bar, .actor, .sign], clue: "shake then sleep") {
+            $0.things[1].be("cat", 500, 745, 170)
+            $0.things[2].be("moon", 500, 210, 80)
+            $0.things[2].isHidden = true
+            $0.rules = [
+                Rule(when: When(kind: .shake), then: [Step(kind: .add, thing: 1, amount: 8)]),
+                Rule(when: When(kind: .atMost, thing: 1, amount: 89), goesOn: true, then: [Step(kind: .take, thing: 1, amount: 5)]),
+                Rule(when: When(kind: .atLeast, thing: 1, amount: 90), then: [Step(kind: .mood, thing: 2, mood: .happy), Step(kind: .show, thing: 3), Step(kind: .buzz)]),
+                Rule(when: When(kind: .comeBack), ifs: [Condition(when: When(kind: .visible, thing: 3))], then: [Step(kind: .mood, thing: 2, mood: .asleep), Step(kind: .win, after: 8)])
+            ]
+        }
     }
 
-    /// A button that runs away each time it is pressed.
+    /// A crab that runs away each time it is pressed.
     private static var runaway: Recipe {
-        var recipe = Recipe()
-        recipe.colour = 4
-        recipe.clue = "fast !"
-        let bar = recipe.add(.bar), button = recipe.add(.button)
-        recipe.rules = [
-            Rule(when: When(kind: .press, thing: button), then: [Step(kind: .add, thing: bar, amount: 20), Step(kind: .jump, thing: button)]),
-            Rule(when: When(kind: .always), goesOn: true, then: [Step(kind: .take, thing: bar, amount: 12)]),
-            Rule(when: When(kind: .atLeast, thing: bar, amount: 100), then: [Step(kind: .win)])
-        ]
-        return recipe
+        Templates.make(4, "sea", [.bar, .actor], clue: "fast !") {
+            $0.things[1].be("crab", 500, 720, 130)
+            $0.rules = [
+                Rule(when: When(kind: .press, thing: 2), then: [Step(kind: .add, thing: 1, amount: 20), Step(kind: .jump, thing: 2)]),
+                Rule(when: When(kind: .always), goesOn: true, then: [Step(kind: .take, thing: 1, amount: 12)]),
+                Rule(when: When(kind: .atLeast, thing: 1, amount: 100), then: [Step(kind: .win)])
+            ]
+        }
     }
 
-    /// Two discs to bring together, without a bar.
-    private static var pair: Recipe {
-        var recipe = Recipe()
-        recipe.colour = 5
-        recipe.clue = "together"
-        let sun = recipe.add(.sign), moon = recipe.add(.sign)
-        recipe.things[0].words = "sun.max"
-        (recipe.things[0].x, recipe.things[0].y, recipe.things[0].loose) = (200, 500, .free)
-        recipe.things[1].words = "moon"
-        (recipe.things[1].x, recipe.things[1].y, recipe.things[1].tint) = (800, 500, .ink)
-        recipe.rules = [Rule(when: When(kind: .touching, thing: sun, other: moon), then: [Step(kind: .win)])]
-        return recipe
+    /// The mouse to bring to its cheese, past a cat that walks up and down.
+    private static var cheese: Recipe {
+        Templates.make(5, "bedroom", [.actor, .disc, .actor, .disc, .disc], clue: "patience") {
+            $0.things[0].be("mouse", 150, 500, 90)
+            $0.things[0].loose = .free
+            $0.things[1].be("", 850, 500, 100)
+            $0.things[2].be("cat", 500, 500, 110)
+            ($0.things[2].roam, $0.things[2].pace) = (.upAndDown, 500)
+            Templates.pierce(&$0, [3, 4])
+            $0.rules = [
+                Rule(when: When(kind: .touching, thing: 1, other: 2), then: [Step(kind: .mood, thing: 1, mood: .happy), Step(kind: .win, after: 8)]),
+                Rule(when: When(kind: .touching, thing: 3, other: 1), then: [Step(kind: .home, thing: 1), Step(kind: .fail)])
+            ]
+        }
     }
 }

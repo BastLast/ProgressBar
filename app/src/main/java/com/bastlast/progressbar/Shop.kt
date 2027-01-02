@@ -8,6 +8,9 @@ import android.view.View
  * along with the pieces of layout and the texts it needs: where the achievements are kept, a ranking, stars.
  */
 interface Shop {
+    /** Its name and its logo, for who is shown the game by a friend. */
+    val sign: Pair<String, Int>
+
     /** A screen is in front, or has just changed. */
     fun show(screen: Screen) = Unit
 

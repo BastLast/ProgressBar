@@ -104,7 +104,7 @@ internal fun Crayon.mouth(half: Float, up: Float, low: Float, isJaw: Boolean) {
     val grown = min(1f, max(0f, (high - 34) / 110))
     if (grown <= 0) { return }
     val dark = onFill.faded(0.22f)
-    val tooth = pick(scene.isInkDark, onFill, ink)
+    val tooth = pick(isInkDark, onFill, ink)
     clip(-half, up, half, low) {
         // The throat, then the tongue, which trembles
         oval(-half * 0.62f * grown, up + high * 0.16f, half * 0.62f * grown, low + high * 0.2f, dark)

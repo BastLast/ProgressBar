@@ -118,13 +118,11 @@ final class Hard {
         save()
     }
 
-    /// Won with so many seconds left to burn.
-    func win(_ id: Int, left: Double = .infinity) {
+    func win(_ id: Int) {
         progress.win(id)
         row = falls[id, default: 0] == 0 ? row + 1 : 0
         if row >= Hardcore.spotless { earn(.notAScratch) }
         if falls[id, default: 0] >= Hardcore.tenthRound { earn(.tenthRound) }
-        if left < Hardcore.close { earn(.closeCall) }
         leave(id)
     }
 
@@ -145,10 +143,6 @@ final class Hard {
         let place = levels.firstIndex(of: id) ?? levels.count
         next = place + 1 < levels.count ? levels[place + 1] : nil
         save()
-        // By the places: those left to go on, or that this device cannot play, are behind too
-        let behind = next.flatMap { Levels.order.firstIndex(of: $0) } ?? Levels.order.count
-        if behind >= Hardcore.warm { earn(.warmingUp) }
-        if behind >= Hardcore.whiteHot { earn(.whiteHot) }
         guard next == nil else { return }
         earn(.unbreakable)
         if total < Hardcore.masterly { earn(.masterstroke) }

@@ -3,6 +3,7 @@ package com.bastlast.progressbar.workshop
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
+import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.RectF
 import android.media.AudioAttributes
@@ -22,6 +23,7 @@ import android.widget.EditText
 import android.widget.FrameLayout
 import androidx.annotation.VisibleForTesting
 import androidx.core.content.getSystemService
+import androidx.core.graphics.withTranslation
 import androidx.core.view.doOnLayout
 import com.bastlast.progressbar.Achievements
 import com.bastlast.progressbar.R
@@ -29,6 +31,7 @@ import com.bastlast.progressbar.Scale
 import com.bastlast.progressbar.Sound
 import com.bastlast.progressbar.Sounds
 import com.bastlast.progressbar.TheShop
+import kotlin.math.min
 
 /**
  * Plays a made level: one of the shelf, alone or in its chain, or the one being made. It is none of the hundred: it
@@ -48,6 +51,7 @@ class MadeLevel : LevelPage() {
     internal lateinit var stage: LevelStage
         private set
     private lateinit var senses: Senses
+    private var backdrop: Backdrop? = null
     private val inks by lazy { Inks.of(this, recipe.colour) }
 
     /** The level whose colour still covers the screen. */
@@ -85,11 +89,16 @@ class MadeLevel : LevelPage() {
             stage.beat(id, 0.92f, 180)
         }
         over.addView(stage, 0)
+        if (recipe.decor.isNotEmpty()) backdrop = Backdrop(this, recipe.decor, board, inks).also { over.addView(it, 0) }
         stage.keepScreenOn = senses.usesMotion
         addSigns()
         // Comes in as the levels of the game do
         stage.alpha = 0f
         stage.animate().alpha(1f).duration = ENTRANCE_MS
+        backdrop?.run {
+            alpha = 0f
+            animate().alpha(1f).duration = ENTRANCE_MS
+        }
         val bar = recipe.things.firstOrNull { it.kind == Thing.Kind.BAR }
         curtain?.close((bar?.y ?: 500) / 1000f) { dropCurtain() }
         if (isHere) start()
@@ -173,9 +182,12 @@ class MadeLevel : LevelPage() {
 
     private fun advance(seconds: Double) {
         if (isLeft) return
+        backdrop?.advance(seconds)
         if (game.isOver) {
             val before = wonFor
             wonFor += seconds
+            // The joy of a character goes on meanwhile
+            stage.invalidate()
             if (before < OVERFLOW_AFTER && wonFor >= OVERFLOW_AFTER) overflow()
             if (before < END_AFTER && wonFor >= END_AFTER) end()
             return
@@ -289,7 +301,7 @@ class MadeLevel : LevelPage() {
         }
         // It may have been won, changed or thrown away meanwhile
         val now = shelf.find(item?.id) ?: return finish()
-        if (now.isReceived) now.code?.let { Achievements.wonReceived(this, it, now.reached) } else Achievements.wonOwn(this, now)
+        Achievements.wonOwn(this, now)
         shelf.save(now.won())
         if (now.isAtItsEnd) {
             if (now.isChain) Achievements.finishedChain(this, now.recipes.size)
@@ -308,10 +320,6 @@ class MadeLevel : LevelPage() {
 
     /** Before its end, whichever way. */
     override fun finish() {
-        if (!isLeft && draft != null && ::game.isInitialized && !game.isOver) {
-            Achievements.lostOwn(this)
-            TheShop.count(this)
-        }
         isLeft = true
         super.finish()
     }
@@ -365,12 +373,47 @@ class MadeLevel : LevelPage() {
     }
 }
 
+/** What is behind a made level, up to the very edges of the screen. As large as that, it is not drawn again at each frame. */
+@SuppressLint("ViewConstructor")
+class Backdrop(context: Context, private val name: String, private val board: Board, inks: Inks) : View(context) {
+    private val painter = Painter(inks, context)
+    private var age = Painter.AWAKE
+    private var drawn = 0f
+
+    init {
+        importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
+    }
+
+    fun advance(seconds: Double) {
+        age += seconds.toFloat()
+        if (age - drawn < BETWEEN) return
+        drawn = age
+        invalidate()
+    }
+
+    override fun onDraw(canvas: Canvas) = canvas.withTranslation(width / 2f, height / 2f) {
+        val zoom = min(width / board.width, height / board.height).toFloat()
+        scale(zoom, zoom)
+        painter.backdrop(this, name, width / zoom, height / zoom, age)
+    }
+
+    private companion object {
+        const val BETWEEN = 0.08f
+    }
+}
+
 /** A made level, alive. */
 @SuppressLint("ViewConstructor")
 class LevelStage(context: Context, private val play: Play, board: Board, inks: Inks) : Stage(context, board, inks) {
     init {
+        decor = play.recipe.decor
         show(play.recipe.things, play.machine.states)
     }
+
+    override val life get() = play.machine
+
+    /** It has a view of its own, [Backdrop]. */
+    override fun drawBackdrop(canvas: Canvas) = Unit
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent): Boolean {

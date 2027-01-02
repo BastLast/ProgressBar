@@ -37,9 +37,6 @@ object Hardcore {
 
     // The ranking
 
-    /** What the Play Console calls it: whole numbers with three decimals, the lowest first. Empty, there is no ranking. */
-    const val RANKING = ""
-
     /** Twelve falls in 95 minutes are 12095: the minutes, never more than that, only tell equals apart. */
     fun score(falls: Int, time: Long): Long = falls * 1_000L + (time / 60_000).coerceAtMost(999)
 
@@ -47,10 +44,6 @@ object Hardcore {
     const val SOONEST_MS = 20 * 60_000L
 
     // The achievements: what their texts say of them is in store/succes/hardcore
-
-    /** How many of the first levels have to be behind, once then twice. */
-    const val WARM = 25
-    const val WHITE_HOT = 75
 
     /** Levels won in a row without a fall. */
     const val SPOTLESS = 10
@@ -60,9 +53,6 @@ object Hardcore {
 
     /** A whole climb with fewer falls than that. */
     const val MASTERLY = 50
-
-    /** What is left of the fuse when a level is won, at most. */
-    const val CLOSE_MS = 1_000L
 
     // What it sounds like
 

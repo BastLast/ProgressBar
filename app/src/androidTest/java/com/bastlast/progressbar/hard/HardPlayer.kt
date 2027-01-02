@@ -7,6 +7,7 @@ import com.bastlast.progressbar.Hardcore
 import com.bastlast.progressbar.LevelPlayer
 import com.bastlast.progressbar.levels.LEVELS
 import com.bastlast.progressbar.levels.Level
+import com.bastlast.progressbar.levels.SensorLevel
 import com.bastlast.progressbar.levels.id
 import com.bastlast.progressbar.levels.isPlayableOn
 import kotlin.random.Random
@@ -91,6 +92,19 @@ abstract class HardPlayer : LevelPlayer() {
         return open(Hard.goOn(context))
     }
 
+    /** The first moments forgive, and start the level again for nothing: they go by its own time, which a busy machine slows down. */
+    protected fun Activity.pastTheGrace() {
+        waitUntil(60) { isOver || onScreen { (this as Level).lived } > Hardcore.GRACE_MS }
+    }
+
+    /** Started again for nothing, as when the bell of 32 strikes while it opens, it is the new try that is played. */
+    protected fun openPastTheGrace(id: Int): Activity {
+        val level = openHard(id).also { it.pastTheGrace() }
+        if (!(level as Level).isFallen || falls > 0) return level
+        assertTrue("$id does not start again", waitUntil { shown().let { it !== level && it is Level && it.javaClass.id == id && onScreen { it.hasWindowFocus() } } })
+        return shown()!!.also { it.pastTheGrace() }
+    }
+
     // The phone
 
     /** Held so for a while. */
@@ -105,12 +119,17 @@ abstract class HardPlayer : LevelPlayer() {
     // What is asked of every level
 
     private fun win(id: Int): Boolean {
-        openHard(id).run { ways.getValue(id)() }
+        // What moves with the phone is first told how it is held, by its own way
+        val level = if (SensorLevel::class.java.isAssignableFrom(LEVELS.first { it.id == id })) openHard(id) else openPastTheGrace(id)
+        level.run { ways.getValue(id)() }
         waitUntil(3) { hasWonHard(id) || falls > 0 }
         return hasWonHard(id) && falls == 0
     }
 
-    @Test fun aHandWinsEach() = ids.forEach { id -> assertTrue("$id: $falls falls", win(id)) }
+    @Test fun aHandWinsEach() = ids.forEach { id ->
+        val hasWon = win(id)
+        assertTrue("$id: $falls falls", hasWon)
+    }
 
     @Test fun aClumsyHandWinsToo() = ids.forEach { id ->
         reaction = 250
@@ -149,9 +168,7 @@ abstract class HardPlayer : LevelPlayer() {
     }
 
     @Test fun oneFallAtATimeAndItStartsAgain() = ids.forEach { id ->
-        val level = openHard(id) as Level
-        // That time slows down with a phone that lags
-        waitUntil(30) { onScreen { level.lived } > Hardcore.GRACE_MS }
+        val level = openPastTheGrace(id) as Level
         onScreen {
             level.fall()
             level.fall()

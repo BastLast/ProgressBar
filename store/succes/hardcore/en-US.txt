@@ -1,8 +1,5 @@
 Ouch | Break your first bar in a HARDCORE run.
-Warming up | Get past the first 25 levels of a HARDCORE run.
-White hot | Get past the first 75 levels of a HARDCORE run.
 Unbreakable | Reach the end of a HARDCORE run.
 Not a scratch | Win ten levels in a row without breaking a bar in a HARDCORE run.
 Tenth round | In a HARDCORE run win a level that broke nine bars or more.
 Masterstroke | Finish a HARDCORE run with fewer than 50 broken bars.
-Close call | There was hardly a spark left.

@@ -1,8 +1,5 @@
 Aïe | Cassez votre première barre dans une partie HARDCORE.
-Ça chauffe | Dépassez les 25 premiers niveaux d’une partie HARDCORE.
-Chauffé à blanc | Dépassez les 75 premiers niveaux d’une partie HARDCORE.
 Increvable | Allez au bout d’une partie HARDCORE.
 Sans une égratignure | Gagnez dix niveaux de suite sans casser de barre dans une partie HARDCORE.
 Dixième round | Dans une partie HARDCORE gagnez un niveau qui vous a cassé neuf barres ou plus.
 Main de maître | Terminez une partie HARDCORE avec moins de 50 barres cassées.
-Il était moins une | Il restait à peine une étincelle.

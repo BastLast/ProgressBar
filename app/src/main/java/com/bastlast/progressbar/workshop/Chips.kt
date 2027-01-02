@@ -1,6 +1,7 @@
 package com.bastlast.progressbar.workshop
 
 import android.content.Context
+import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.text.Spannable
@@ -16,14 +17,15 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.widget.PopupMenu
+import androidx.core.graphics.drawable.toDrawable
 import androidx.core.view.MenuCompat
 import com.bastlast.progressbar.Look
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.paint
 import kotlin.math.roundToInt
 
-/** A sign among letters, in the middle of their line. */
-private class SignSpan(private val name: String, private val size: Float) : ReplacementSpan() {
+/** A sign, or a picture, among letters, in the middle of their line. */
+private class SignSpan(private val name: String?, private val picture: Bitmap?, private val size: Float) : ReplacementSpan() {
     private val paint = Signs.paint()
 
     override fun getSize(letters: Paint, text: CharSequence?, start: Int, end: Int, metrics: Paint.FontMetricsInt?): Int {
@@ -35,7 +37,8 @@ private class SignSpan(private val name: String, private val size: Float) : Repl
     override fun draw(canvas: Canvas, text: CharSequence?, start: Int, end: Int, x: Float, top: Int, y: Int, bottom: Int, letters: Paint) {
         canvas.save()
         canvas.translate(x, y + (letters.ascent() + letters.descent()) / 2 - size / 2)
-        Signs.draw(canvas, name, size, paint.apply { color = letters.color })
+        if (picture != null) canvas.drawBitmap(picture, 0f, 0f, null)
+        if (name != null) Signs.draw(canvas, name, size, paint.apply { color = letters.color })
         canvas.restore()
     }
 }
@@ -46,6 +49,8 @@ private fun SpannableStringBuilder.span(span: Any, start: Int) = apply { setSpan
 class Choice(
     val title: String,
     val sign: String? = null,
+    /** In the place of a sign. */
+    val picture: Bitmap? = null,
     /** More about it, paler. */
     val note: String? = null,
     /** Whether it is the one chosen now, among others of which one is. */
@@ -57,13 +62,16 @@ class Choice(
     val isApart: Boolean = false,
     val inside: List<Choice>? = null,
     val act: () -> Unit = {}
-)
+) {
+    /** The same, kept apart from those above. */
+    fun apart() = Choice(title, sign, picture, note, isOn, isOff, colour, true, inside, act)
+}
 
 /** A small key of the workshop, which does something at once or opens a menu. Found by its [name] in the tests. */
-fun Page.chip(title: String, name: String? = null, sign: String? = null, isStrong: Boolean = false, said: String? = null, act: ((View) -> Unit)? = null): Button =
+fun Page.chip(title: String, name: String? = null, sign: String? = null, isStrong: Boolean = false, said: String? = null, picture: Bitmap? = null, act: ((View) -> Unit)? = null): Button =
     (layoutInflater.inflate(R.layout.chip, null, false) as Button).apply {
         tag = name
-        label(title, sign)
+        label(title, sign, picture)
         if (said != null) contentDescription = said
         if (isStrong) {
             setBackgroundResource(R.drawable.chip_strong)
@@ -75,10 +83,10 @@ fun Page.chip(title: String, name: String? = null, sign: String? = null, isStron
 /** A letter a sign takes the place of: a blank would not be drawn at the end of a line. */
 private const val OBJECT = "\uFFFC"
 
-fun TextView.label(title: String, sign: String?) {
+fun TextView.label(title: String, sign: String?, picture: Bitmap? = null) {
     if (title.isNotEmpty()) contentDescription = title
-    text = if (sign == null) title else SpannableStringBuilder(OBJECT).also {
-        it.span(SignSpan(sign, textSize * if (title.isEmpty()) 1.35f else 1.15f), 0)
+    text = if (sign == null && picture == null) title else SpannableStringBuilder(OBJECT).also {
+        it.span(SignSpan(if (picture == null) sign else null, picture, picture?.width?.toFloat() ?: (textSize * if (title.isEmpty()) 1.35f else 1.15f)), 0)
         if (title.isNotEmpty()) it.append("  ").append(title)
     }
 }
@@ -122,6 +130,7 @@ private fun fill(menu: Menu, choices: List<Choice>, context: Context) {
         val item = if (choice.inside == null) menu.add(group, index, index, title) else menu.addSubMenu(group, index, index, title).also { fill(it, choice.inside, context) }.item
         when {
             choice.colour != null -> item.icon = SignDrawable("disc", choice.colour, size)
+            choice.picture != null -> item.icon = choice.picture.toDrawable(context.resources)
             choice.sign != null -> item.icon = SignDrawable(choice.sign, 0xFFFFFFFF.toInt(), size)
         }
         item.isEnabled = !choice.isOff && choice.inside?.isEmpty() != true

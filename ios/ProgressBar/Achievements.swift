@@ -9,12 +9,9 @@ enum Achievement: String, CaseIterable {
     case noNet = "no_safety_net", highWire = "high_wire", quick = "against_the_clock", stubborn, rematch
     case mistakes = "practice_makes_perfect", forFun = "just_for_fun"
     // Those of the workshop: made, chained, shared, received
-    case homeMade = "home_made", foreman, noBar = "not_a_bar_in_sight", scientist = "mad_scientist", ownTrap = "own_trap"
-    case chainReaction = "chain_reaction", yourTurn = "your_turn", oneAfterAnother = "one_after_another"
-    case mail = "you_have_mail", parcel = "special_delivery", audience = "good_audience"
+    case homeMade = "home_made", noBar = "not_a_bar_in_sight", chainReaction = "chain_reaction", yourTurn = "your_turn", mail = "you_have_mail"
     // Those of the HARDCORE mode, told of by Hard
-    case ouch, warmingUp = "warming_up", whiteHot = "white_hot", unbreakable
-    case notAScratch = "not_a_scratch", tenthRound = "tenth_round", masterstroke, closeCall = "close_call"
+    case ouch, unbreakable, notAScratch = "not_a_scratch", tenthRound = "tenth_round", masterstroke
     case coolHead = "cool_head", steadyHand = "steady_hand", purr, goodCompany = "in_good_company"
 
     var id: String { "com.bastlast.progressbar.\(rawValue)" }
@@ -22,8 +19,8 @@ enum Achievement: String, CaseIterable {
     /// More than one makes a progressive achievement.
     var steps: Int {
         switch self {
-        case .handful, .foreman: return 5
-        case .rising, .forFun, .audience: return 10
+        case .handful: return 5
+        case .rising, .forFun: return 10
         case .outfits: return 3
         case .quarter: return 25
         case .half: return 50
@@ -105,23 +102,12 @@ final class Achievements {
     func wonOwn(_ item: Shelf.Item) {
         guard !item.isReceived, !item.isChain, let recipe = item.recipes.first, !(Templates.all.map(\.recipe) + Samples.all).contains(where: { $0.things == recipe.things && $0.rules == recipe.rules }) else { return }
         earn(.homeMade)
-        add(item.id.uuidString, to: "made")
         if !recipe.things.contains(where: { $0.kind == .bar }) { earn(.noBar) }
-        if recipe.sensors.count >= 3 { earn(.scientist) }
     }
-
-    /// Tried one's own level without winning it.
-    func lostOwn() {
-        store.set(store.integer(forKey: key("traps")) + 1, forKey: key("traps"))
-        if store.integer(forKey: key("traps")) >= 10 { earn(.ownTrap) }
-    }
-
-    /// A level that came by a code is won, alone or in its chain.
-    func wonReceived(_ code: String, _ rank: Int) { add("\(code) \(rank)", to: "received") }
 
     func finishedChain(of count: Int) { if count >= 3 { earn(.chainReaction) } }
-    func shared(_ item: Shelf.Item) { earn(item.isChain ? .oneAfterAnother : .yourTurn) }
-    func received(_ item: Shelf.Item) { earn(item.isChain ? .parcel : .mail) }
+    func shared() { earn(.yourTurn) }
+    func received() { earn(.mail) }
 
     /// How many steps of an achievement are done.
     func steps(_ achievement: Achievement) -> Int {
@@ -131,8 +117,6 @@ final class Achievements {
         case .outfits: done = all("looks").count
         case .mistakes: done = store.integer(forKey: key("mistakes"))
         case .forFun: done = all("replayed").count
-        case .foreman: done = all("made").count
-        case .audience: done = all("received").count
         case .goodCompany: done = progress.isCodeUsed ? 1 : 0
         // Once earned, it stays so whatever levels come later
         case .brim: done = all("earned").contains(achievement.rawValue) || progress.isFull() ? 1 : 0

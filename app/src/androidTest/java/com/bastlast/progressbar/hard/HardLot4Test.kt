@@ -43,7 +43,6 @@ class HardLot4Test : HardPlayer() {
         },
         46 to { rock(28_000) },
         52 to {
-            rest(1_600)
             react()
             val code = onScreen { (this as NumberPadlock).code }
             for ((index, id) in listOf(R.id.digit1, R.id.digit2).withIndex()) {
@@ -193,7 +192,7 @@ class HardLot4Test : HardPlayer() {
 
     @Test fun theTapeWithoutItsBrake() {
         openHard(39).run {
-            live(1_700)
+            pastTheGrace()
             drag(100 - reach to 5f, 0f to 5f)
             rest(300)
         }
@@ -202,7 +201,7 @@ class HardLot4Test : HardPlayer() {
 
     @Test fun theBarrierIsDown() {
         openHard(33).run {
-            live(1_600)
+            pastTheGrace()
             waitFor { (this as GoBack).isUp }
             waitFor { !(this as GoBack).isUp }
             goBack()

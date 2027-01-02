@@ -116,7 +116,7 @@ class Hard0Test : HardPlayer() {
         }
         assertEquals("whoever pulls falls", 1, falls)
         openHard(76).run {
-            rest(1_500)
+            pastTheGrace()
             // No code opens it
             for ((digit, presses) in listOf(2 to 9, 3 to 1)) repeat(presses) { press(on((digit - 1.5f) * 76, 186f)) }
             rest(1_000)

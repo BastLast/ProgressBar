@@ -11,7 +11,7 @@ class Post(private val ask: (Request) -> Answer?) {
     class Answer(val status: Int, val body: String)
 
     class Trouble(val kind: Kind) : Exception(kind.name) {
-        enum class Kind : Named { UNKNOWN, GONE, TOO_MANY, TOO_NEW, OFFLINE }
+        enum class Kind : Named { UNKNOWN, GONE, TOO_MANY, TOO_NEW, NEWER, OFFLINE }
     }
 
     data class Receipt(val code: String, val key: String?)
@@ -75,13 +75,22 @@ class Post(private val ask: (Request) -> Answer?) {
 
         internal fun receipt(from: Fields): Receipt = Receipt(from.stringOrNull("code")?.takeIf { read(it) == it } ?: throw Json.Broken("code"), from.stringOrNull("key"))
 
-        /** Never trusted: what comes is checked as anything typed by a stranger. */
-        fun open(code: String, body: String): Shelf.Item = try {
-            Fields(Json.read(body)).run {
-                Shelf.Item(listOrNull("recipes", Recipe::of) ?: throw Json.Broken("recipes"), get("chain") as? Boolean ?: throw Json.Broken("chain"), isReceived = true, code = code)
-            }.takeIf { it.isSound && it.recipes.isNotEmpty() } ?: throw Json.Broken("unsound")
-        } catch (_: Json.Broken) {
-            throw Trouble(Trouble.Kind.TOO_NEW)
+        /**
+         * Never trusted: what comes is checked as anything typed by a stranger. The server only keeps what some version of
+         * the game can play, which it checks as we do: what has the shape of a level, but not one of ours, is from a later one.
+         */
+        fun open(code: String, body: String): Shelf.Item {
+            val (recipes, isChain) = try {
+                Fields(Json.read(body)).run { (list("recipes") { one -> one.also { Fields(it).int("format") } }) to (get("chain") as? Boolean ?: throw Json.Broken("chain")) }
+            } catch (_: Json.Broken) {
+                throw Trouble(Trouble.Kind.OFFLINE)
+            }
+            if (if (isChain) recipes.isEmpty() else recipes.size != 1) throw Trouble(Trouble.Kind.OFFLINE)
+            return try {
+                Shelf.Item(recipes.map(Recipe::of), isChain, isReceived = true, code = code).takeIf { it.isSound }
+            } catch (_: Json.Broken) {
+                null
+            } ?: throw Trouble(Trouble.Kind.NEWER)
         }
     }
 }

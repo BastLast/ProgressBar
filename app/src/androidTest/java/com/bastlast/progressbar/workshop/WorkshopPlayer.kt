@@ -70,7 +70,7 @@ abstract class WorkshopPlayer : Player() {
             assertTrue("$name can be pressed", key.isEnabled)
             key.performClick()
         }
-        instrumentation.waitForIdleSync()
+        letItAnswer()
     }
 
     /** Chooses in the menu of a key, as if it were open: each name is a step further in. */
@@ -83,7 +83,7 @@ abstract class WorkshopPlayer : Player() {
                 if (index < path.size - 1) choices = choice.inside!! else choice.act()
             }
         }
-        instrumentation.waitForIdleSync()
+        letItAnswer()
     }
 
     protected fun Activity.reads(name: String, rank: Int = 0) = key(name, rank).let { onScreen { (it as TextView).text.toString() } }.replace("\uFFFC", "").trim()
@@ -109,7 +109,7 @@ abstract class WorkshopPlayer : Player() {
             rest(10)
         }
         send(MotionEvent.ACTION_UP, down, to)
-        instrumentation.waitForIdleSync()
+        letItAnswer()
     }
 
     protected fun words(key: String) = context.words(key)

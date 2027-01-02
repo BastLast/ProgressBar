@@ -689,7 +689,7 @@ class Level: Screen {
 
     private func winHard() {
         burner.isHidden = true
-        if mode == .climb { game.hard.win(id, left: fuseLasts - burnt) }
+        if mode == .climb { game.hard.win(id) }
     }
 
     /// Whether the next level of the climb burns hotter.

@@ -6,6 +6,7 @@ import android.view.MotionEvent
 import android.view.View
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.levels.BehindTheWall
+import com.bastlast.progressbar.levels.Melody
 import com.bastlast.progressbar.levels.ShutEye
 import com.bastlast.progressbar.levels.id
 import org.junit.Assert.assertEquals
@@ -51,11 +52,21 @@ class TimingLevelsTest : LevelPlayer() {
     @Test fun melody() = play(26) {
         val squares = listOf(R.id.square1, R.id.square2, R.id.square3, R.id.square4)
         fun lit() = onScreen { squares.indexOfFirst { findViewById<View>(it).alpha == 1f } }
+        // Each lights up for 350 ms, in the dark for 250 between two: looked at often enough for none to be missed
+        fun see(isLit: Boolean): Int? {
+            val limit = SystemClock.uptimeMillis() + 3_000
+            while (SystemClock.uptimeMillis() < limit) {
+                val now = lit()
+                if (now >= 0 == isLit) return now
+                rest(5)
+            }
+            return null
+        }
         fun listen(length: Int): List<Int> {
             val heard = mutableListOf<Int>()
-            while (heard.size < length && waitUntil(3) { lit() >= 0 }) {
-                heard += lit()
-                waitUntil(1) { lit() < 0 }
+            while (heard.size < length) {
+                heard += see(isLit = true) ?: break
+                see(isLit = false)
             }
             return heard
         }
@@ -63,8 +74,8 @@ class TimingLevelsTest : LevelPlayer() {
         var guess = 0
         while (!hasWon(26) && SystemClock.uptimeMillis() < limit) {
             val length = 3 + filled() / 34
-            val heard = listen(length).filter { it >= 0 }
-            rest(700)
+            val heard = listen(length)
+            waitUntil { onScreen { (this as Melody).listening } }
             if (heard.size == length) heard.forEach { tap(at(squares[it])) } else tap(at(squares[guess++ % 4]))
             rest(400)
         }

@@ -1,11 +1,5 @@
 Eigen baksel | Maak een level en win het.
-Werkplaatschef | Win vijf zelfgemaakte levels.
 In geen velden of balken | Maak en win een level zonder ook maar één balk.
-Gekke geleerde | Gebruik drie verschillende sensoren in een van je levels en win het.
-In je eigen val getrapt | Faal tien keer in je eigen levels.
 Kettingreactie | Voltooi een reeks van minstens drie levels.
-Jouw beurt | Deel een level.
-Van het een komt het ander | Deel een reeks.
-Je hebt post | Ontvang een level dankzij een code.
-Speciale bezorging | Ontvang een reeks dankzij een code.
-Dankbaar publiek | Win tien ontvangen levels.
+Jouw beurt | Deel een level of een reeks.
+Je hebt post | Ontvang een level of een reeks dankzij een code.

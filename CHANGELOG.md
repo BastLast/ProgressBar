@@ -6,7 +6,7 @@ What each version brought to the players, with the date it reached Google Play. 
 
 Your turn to make the levels, and the same ones but worse
 
-- The workshop: make levels of your own, out of things on the screen and of rules said in plain words, with the sensors and the buttons of the phone. It opens after a speedrun
+- The workshop: make levels of your own, out of things on the screen, ten characters, six backdrops and rules said in plain words, with the sensors and the buttons of the phone. It opens after a speedrun
 - Won levels can be played in a row, as a chain
 - A code of six characters gives a level or a chain to anyone, between Android and iPhone too. Codes can be played from the very first day; the game of F-Droid has none yet
 - HARDCORE, once the game is finished: the same 100 levels, each with one cruel rule. One mistake breaks the bar and the level starts over; the fewest broken bars wins, and it has a ranking of its own
@@ -19,7 +19,7 @@ Your turn to make the levels, and the same ones but worse
 - Level 18 can be won on phones whose screen is made for a brighter sun
 - The piggy bank of level 92 can be broken, for who would rather
 - A speedrun, a run of HARDCORE or the end of the game can be shared, as a picture with the time and where to get the game
-- 19 new achievements: 11 for the workshop, 8 for HARDCORE
+- 10 new achievements: 5 for the workshop, 5 for HARDCORE
 
 ## 2.4.3 (2026-12-31)
 

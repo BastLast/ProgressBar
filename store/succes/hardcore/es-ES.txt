@@ -1,8 +1,5 @@
 Ay | Rompe tu primera barra en una partida HARDCORE.
-Esto se calienta | Supera los 25 primeros niveles de una partida HARDCORE.
-Al rojo blanco | Supera los 75 primeros niveles de una partida HARDCORE.
 Irrompible | Llega al final de una partida HARDCORE.
 Sin un rasguño | Gana diez niveles seguidos sin romper una barra en una partida HARDCORE.
 Décimo asalto | En una partida HARDCORE gana un nivel que te haya roto nueve barras o más.
 Mano maestra | Termina una partida HARDCORE con menos de 50 barras rotas.
-Por los pelos | Apenas quedaba una chispa.

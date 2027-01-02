@@ -1,11 +1,5 @@
 Hausgemacht | Baue ein Level und gewinne es.
-Werkstattmeister | Gewinne fünf selbst gebaute Level.
 Weit und breit kein Balken | Baue und gewinne ein Level ganz ohne Balken.
-Verrückter Professor | Verwende drei verschiedene Sensoren in einem deiner Level und gewinne es.
-Selbst reingefallen | Scheitere zehnmal an deinen eigenen Leveln.
 Kettenreaktion | Schließe eine Kette aus mindestens drei Leveln ab.
-Du bist dran | Teile ein Level.
-Eins nach dem anderen | Teile eine Kette.
-Sie haben Post | Erhalte ein Level über einen Code.
-Sonderlieferung | Erhalte eine Kette über einen Code.
-Dankbares Publikum | Gewinne zehn erhaltene Level.
+Du bist dran | Teile ein Level oder eine Kette.
+Sie haben Post | Erhalte ein Level oder eine Kette über einen Code.

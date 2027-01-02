@@ -27,8 +27,8 @@ tilt() { sensor acceleration 0:9.7:1; }
 plug() { $ADB emu power ac on > /dev/null; sleep 3; $ADB emu power ac off > /dev/null; }
 shake() { for _ in $(seq 12); do sensor acceleration 25:0:9.81; sleep 0.13; sensor acceleration -25:0:9.81; sleep 0.13; done; }
 wave() { for _ in 1 2 3 4 5; do sensor proximity 0; sleep 0.3; sensor proximity 1; sleep 0.3; done; }
-# Facing east first: the top of a landscape screen is one long side of the phone
-compass() { for field in 30:0:-40 0:30:-40 -30:0:-40 0:-30:-40; do sensor magnetic-field $field; sleep 3; won 23 && return; done; }
+# Facing east first: the top of a landscape screen is one long side of the phone. Twice round, for a game slow to open
+compass() { for field in 30:0:-40 0:30:-40 -30:0:-40 0:-30:-40 30:0:-40 0:30:-40 -30:0:-40; do sensor magnetic-field $field; sleep 3; won 23 && return; done; }
 spin() { sensor gyroscope 0:0:-3.2; soon 25; sensor gyroscope 0:0:0; }
 face_down() { sensor acceleration 0:0:-9.81; sleep 3; }
 # Leaning one way only, whichever it is, is not flat

@@ -4,17 +4,20 @@ import UIKit
 final class Chip: UIButton {
     static let high: CGFloat = 40
 
-    init(_ title: String, _ paint: Paint, sign: String? = nil, isStrong: Bool = false, widest: CGFloat = 240, menu: UIMenu? = nil, _ action: (() -> Void)? = nil) {
+    init(_ title: String, _ paint: Paint, sign: String? = nil, picture: UIImage? = nil, isStrong: Bool = false, widest: CGFloat = 240, menu: UIMenu? = nil, _ action: (() -> Void)? = nil) {
         super.init(frame: .zero)
         let colour = isStrong ? paint.onFill : paint.ink
         backgroundColor = isStrong ? paint.fill : paint.track
         layer.cornerRadius = 12
-        setTitle(sign == nil || title.isEmpty ? title : "  " + title, for: .normal)
+        setTitle(sign == nil && picture == nil || title.isEmpty ? title : "  " + title, for: .normal)
         setTitleColor(colour, for: .normal)
         titleLabel?.font = Fonts.heavy(14)
         titleLabel?.lineBreakMode = .byTruncatingTail
         var width = ceil((title as NSString).size(withAttributes: [.font: Fonts.heavy(14)]).width) + 24
-        if let sign {
+        if let picture {
+            setImage(picture, for: .normal)
+            width += title.isEmpty ? 14 : picture.size.width + 8
+        } else if let sign {
             setImage(UIImage(systemName: sign, withConfiguration: UIImage.SymbolConfiguration(pointSize: 14, weight: .bold)), for: .normal)
             tintColor = colour
             width += title.isEmpty ? 20 : 26
@@ -39,11 +42,11 @@ final class Chip: UIButton {
 
 /// The menus of the workshop.
 enum Choose {
-    static func item(_ title: String, sign: String? = nil, subtitle: String? = nil, isOn: Bool = false, isOff: Bool = false, isBad: Bool = false, _ action: @escaping () -> Void) -> UIAction {
+    static func item(_ title: String, sign: String? = nil, picture: UIImage? = nil, subtitle: String? = nil, isOn: Bool = false, isOff: Bool = false, isBad: Bool = false, _ action: @escaping () -> Void) -> UIAction {
         var attributes: UIMenuElement.Attributes = []
         if isOff { attributes.insert(.disabled) }
         if isBad { attributes.insert(.destructive) }
-        return UIAction(title: title, subtitle: subtitle, image: sign.flatMap { UIImage(systemName: $0) }, attributes: attributes, state: isOn ? .on : .off) { _ in action() }
+        return UIAction(title: title, subtitle: subtitle, image: picture ?? sign.flatMap { UIImage(systemName: $0) }, attributes: attributes, state: isOn ? .on : .off) { _ in action() }
     }
 
     /// Kept apart from the others by a line.

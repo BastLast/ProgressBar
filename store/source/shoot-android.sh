@@ -32,8 +32,8 @@ size=$($ADB shell wm size | tail -1 | grep -oE '[0-9]+x[0-9]+'); low=${size%x*} 
 for l in fr en de es pt-BR it nl pl tr ru id ja ko zh-CN; do
 	busy && exit 1
 	$ADB shell cmd locale set-app-locales $PKG --locales $l
-	# A touch on the hare, for its tools to show
-	shot "workshop-${l%%-*}" ".workshop.Editor --es draft $ID" "$((long * 59 / 100)) $((low * 46 / 100))"
+	# A touch on the fox, for its tools to show
+	shot "workshop-${l%%-*}" ".workshop.Editor --es draft $ID" "$((long * 58 / 100)) $((low * 50 / 100))"
 done
 for name in 18 34 52 71 73 84 87 90 hard-7 workshop-{fr,en,de,es,pt,it,nl,pl,tr,ru,id,ja,ko,zh}; do [ -s "$out/$name.png" ] || { echo "$name is missing"; lacking=1; }; done
 exit ${lacking:-0}

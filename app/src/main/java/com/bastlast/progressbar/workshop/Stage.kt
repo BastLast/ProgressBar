@@ -2,6 +2,7 @@ package com.bastlast.progressbar.workshop
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Rect
@@ -14,13 +15,18 @@ import android.view.ContextThemeWrapper
 import android.view.MotionEvent
 import android.view.View
 import android.widget.TextView
+import androidx.core.graphics.createBitmap
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.withSave
+import androidx.core.graphics.withScale
+import androidx.core.graphics.withTranslation
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.customview.widget.ExploreByTouchHelper
 import com.bastlast.progressbar.Look
 import com.bastlast.progressbar.R
+import com.bastlast.progressbar.levels.Crayon
+import com.bastlast.progressbar.levels.LooseEasel
 import com.bastlast.progressbar.paint
 import kotlin.math.PI
 import kotlin.math.abs
@@ -71,6 +77,32 @@ class Painter(val inks: Inks, private val context: Context) {
     private val paint = Signs.paint()
     private val letters = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER }
     private val box = RectF()
+    private val easel = LooseEasel(inks.ground, inks.ink, inks.fill, inks.onFill, inks.track, inks.heavy)
+    private val crayon = Crayon(easel)
+
+    /** What is behind everything, as large as that, around where the canvas is. */
+    fun backdrop(canvas: Canvas, name: String, width: Float, height: Float, time: Float = AWAKE) {
+        if (name.isEmpty()) return
+        easel.time = time
+        crayon.canvas = canvas
+        crayon.decor(name, width, height)
+    }
+
+    /** A character of this size, which has been there for so many seconds. */
+    fun actor(canvas: Canvas, name: String, mood: Thing.Mood, size: Float, gait: Gait, time: Float = AWAKE) = canvas.withScale(size / 100 * gait.facing.toFloat(), size / 100) {
+        easel.time = time
+        crayon.canvas = this
+        crayon.actor(name, mood.key, gait.since.toFloat(), gait.walk.toFloat(), gait.gaze.x.toFloat(), gait.gaze.y.toFloat())
+    }
+
+    /** In small, for a menu or a key: on the black it is made for. */
+    fun portrait(name: String, mood: Thing.Mood, size: Int): Bitmap = createBitmap(size, size).also {
+        Canvas(it).run {
+            translate(size / 2f, size / 2f)
+            round(size.toFloat(), size.toFloat(), size / 4f, inks.ground)
+            actor(this, name, mood, size * 0.94f, Gait())
+        }
+    }
 
     private fun Canvas.round(width: Float, height: Float, corner: Float, colour: Int) {
         box.set(-width / 2, -height / 2, width / 2, height / 2)
@@ -80,8 +112,8 @@ class Painter(val inks: Inks, private val context: Context) {
     /** What is written on a thing. */
     fun text(thing: Thing, state: Machine.State): String = if (thing.kind == Thing.Kind.NUMBER) state.value.roundToInt().toString() else context.read(state.words)
 
-    /** From the middle of the thing, which is where the canvas is; [value] is how full a bar is shown. */
-    fun draw(canvas: Canvas, thing: Thing, state: Machine.State, value: Double, opacity: Float = 1f): Unit = canvas.run {
+    /** From the middle of the thing, which is where the canvas is; [value] is how full a bar is shown, and [gait] how a character carries itself, at this [time]. */
+    fun draw(canvas: Canvas, thing: Thing, state: Machine.State, value: Double, opacity: Float = 1f, gait: Gait = Gait(), time: Float = AWAKE): Unit = canvas.run {
         val w = state.w.toFloat()
         val h = state.h.toFloat()
         val least = min(w, h)
@@ -107,6 +139,12 @@ class Painter(val inks: Inks, private val context: Context) {
                 translate(-least / 2, -least / 2)
                 Signs.draw(this, thing.words, least, paint.apply { color = colour })
             }
+            Thing.Kind.ACTOR -> {
+                // All of it at once: its parts lie one over another
+                val layer = if (opacity < 1) saveLayerAlpha(-least, -least, least, least, (255 * opacity).toInt()) else save()
+                actor(this, thing.words, state.mood, least, gait, time)
+                restoreToCount(layer)
+            }
         }
     }
 
@@ -119,6 +157,11 @@ class Painter(val inks: Inks, private val context: Context) {
         if (long > width) letters.textSize = size * max(0.2f, width.coerceAtLeast(1f) / long)
         drawText(text, 0f, -(letters.ascent() + letters.descent()) / 2, letters)
     }
+
+    companion object {
+        /** An instant for what is drawn still: nobody blinks then. */
+        const val AWAKE = 1.3f
+    }
 }
 
 private fun Int.faded(opacity: Float) = if (opacity >= 1) this else ColorUtils.setAlphaComponent(this, (255 * opacity).toInt())
@@ -130,6 +173,9 @@ open class Stage(context: Context, val board: Board, val inks: Inks) : View(cont
     protected var things: List<Thing> = emptyList()
         private set
     private var states: Map<Int, Machine.State> = emptyMap()
+
+    /** What is behind them. */
+    protected var decor = ""
     protected val painter = Painter(inks, context)
 
     /** Whether what is hidden is shown all the same, paler: to who makes it. */
@@ -150,6 +196,20 @@ open class Stage(context: Context, val board: Board, val inks: Inks) : View(cont
     private val shown = mutableMapOf<Int, Double>()
     private var last = 0L
 
+    private val gaits = mutableMapOf<Int, Gait>()
+    private var age = Painter.AWAKE
+
+    /** What makes the characters breathe, walk and look around; they stand still without it. */
+    protected open val life: Machine? = null
+
+    private fun gait(thing: Thing, state: Machine.State, seconds: Double): Gait {
+        val gait = gaits.getOrPut(thing.id) { Gait() }
+        val machine = life ?: return gait
+        val target = machine.world.finger ?: state.goal?.let { machine.frame(it).middle }
+        gait.follow(state, machine.frame(thing.id).middle, thing.isMirrored, target, machine.time, seconds)
+        return gait
+    }
+
     fun show(things: List<Thing>, states: Map<Int, Machine.State>) {
         this.things = things
         this.states = states
@@ -160,6 +220,7 @@ open class Stage(context: Context, val board: Board, val inks: Inks) : View(cont
     fun show(recipe: Recipe) {
         val still = Machine(recipe.copy(things = recipe.things.map { it.copy(roam = Thing.Roam.NO) }), board.width, board.height)
         shown.clear()
+        decor = recipe.decor
         show(recipe.things, still.states)
     }
 
@@ -224,6 +285,8 @@ open class Stage(context: Context, val board: Board, val inks: Inks) : View(cont
         canvas.withSave {
             translate(left, top)
             scale(zoom, zoom)
+            if (life != null) age += seconds.toFloat()
+            drawBackdrop(this)
             drawUnder(this)
             for (thing in things) {
                 val state = states[thing.id] ?: continue
@@ -234,12 +297,18 @@ open class Stage(context: Context, val board: Board, val inks: Inks) : View(cont
                     rotate(state.turn.toFloat())
                     val size = size(thing.id, now)
                     scale(if (thing.isMirrored) -size else size, size)
-                    painter.draw(this, thing, state, if (thing.kind == Thing.Kind.BAR) full(thing.id, state.value, seconds) else 0.0, if (state.isHidden) HIDDEN else 1f)
+                    painter.draw(this, thing, state, if (thing.kind == Thing.Kind.BAR) full(thing.id, state.value, seconds) else 0.0, if (state.isHidden) HIDDEN else 1f,
+                        if (thing.kind == Thing.Kind.ACTOR) gait(thing, state, seconds) else STANDING, age)
                 }
             }
             drawOver(this, now)
         }
         if (pulses.isNotEmpty() || shaken < 1) postInvalidateOnAnimation()
+    }
+
+    /** As large as the board. */
+    protected open fun drawBackdrop(canvas: Canvas) = canvas.withTranslation(board.width.toFloat() / 2, board.height.toFloat() / 2) {
+        painter.backdrop(this, decor, board.width.toFloat(), board.height.toFloat())
     }
 
     protected open fun drawUnder(canvas: Canvas) = Unit
@@ -256,6 +325,7 @@ open class Stage(context: Context, val board: Board, val inks: Inks) : View(cont
     protected open fun said(thing: Thing, state: Machine.State): String = when (thing.kind) {
         Thing.Kind.BAR -> "${context.words("w_bar")} ${state.value.toInt()} %"
         Thing.Kind.SIGN -> context.words("w_sign_${thing.words}")
+        Thing.Kind.ACTOR -> context.words("w_actor_${thing.words}") + ", " + context.words("w_mood_${state.mood.key}").lowercase()
         Thing.Kind.BOX, Thing.Kind.DISC -> context.words("w_${thing.kind.key}")
         else -> painter.text(thing, state)
     }
@@ -313,6 +383,7 @@ open class Stage(context: Context, val board: Board, val inks: Inks) : View(cont
 
     protected companion object {
         val HERE = Spot(0.0, 0.0)
+        private val STANDING = Gait()
         const val HIDDEN = 0.3f
         private const val SHAKE_MS = 280L
         private const val SHAKE_WIDE = 14f

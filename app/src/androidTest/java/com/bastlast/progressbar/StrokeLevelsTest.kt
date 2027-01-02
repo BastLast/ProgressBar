@@ -71,7 +71,7 @@ class StrokeLevelsTest : LevelPlayer() {
         val (middle, y) = at(R.id.bar)
         val half = onScreen { findViewById<View>(R.id.bar).width } / 2f
         swipe(middle + half to y, middle to y)
-        rest(600)
+        live(600)
         assertEquals("let go halfway, the bar fills again", 100, filled())
         swipe(middle + half to y, middle - half to y)
     }
@@ -85,15 +85,15 @@ class StrokeLevelsTest : LevelPlayer() {
         assertTrue("shorter, so fuller", filled() in 69..75)
         slice(0.3f)
         assertNotWonYet(43)
-        rest(1_200)
+        live(1_200)
         slice(onScreen { (this as SliceBar).content } + 0.02f)
-        rest(800)
+        live(800)
     }
 
     @Test fun sliceBar_aTouchCutsToo() = play(43) {
         val bar = box(R.id.bar)
         tap(bar.left + bar.width * 0.62f to bar.middle)
-        rest(800)
+        live(800)
     }
 
     /** Throws the ball towards the zero, that much beside it, and as fast as told, in units a second. */
@@ -114,7 +114,7 @@ class StrokeLevelsTest : LevelPlayer() {
         live(1_800)
         // On a busy machine it is still in the air
         waitUntil { onScreen { !(this as ZeroBasket).isFlying } }
-        rest(300)
+        live(300)
     }
 
     /** Soft, hard, too flat or in a lob, as hands throw: towards the zero, it goes in. */
@@ -142,7 +142,7 @@ class StrokeLevelsTest : LevelPlayer() {
                 rest(120)
             }
         }
-        rest(1_800)
+        live(1_800)
     }
 
     /** Who would rather break it than turn it over may, but no finger takes the coins: they are still to be poured. */
@@ -158,7 +158,7 @@ class StrokeLevelsTest : LevelPlayer() {
     @Test fun piggyBank_brokenThenLeft() = mistake(86) {
         breakThePig()
         repeat(4) { press(onScreen { (this as PiggyBank).coinsOnTheFloor.first() }.let { on(it.first, it.second) }) }
-        rest(1_500)
+        live(1_500)
     }
 
     @Test fun piggyBank_crackedOnly() = mistake(86) {
@@ -170,7 +170,7 @@ class StrokeLevelsTest : LevelPlayer() {
 
     @Test fun pianoKeys_tapping() = mistake(45, highest = 86) {
         repeat(3) { for (key in -3..3) { press(on(key * 84f, 120f)); rest(70) } }
-        rest(900)
+        live(900)
         assertEquals(0, filled())
     }
 
@@ -187,24 +187,24 @@ class StrokeLevelsTest : LevelPlayer() {
 
     @Test fun scratchCoat_scratchingTheBarAndUnderIt() = mistake(48, highest = 3) {
         scratch(0f, 30f, 60f, 90f, 120f, 150f, 180f)
-        rest(1500)
+        live(1500)
     }
 
     @Test fun scratchCoat_aSingleStroke() = mistake(48, highest = 50) {
         scratch(-100f)
         waitUntil(5) { filled() > 20 }
-        rest(1500)
+        live(1500)
         val once = filled()
         assertTrue("filled $once", once > 20)
         // Nothing is left to fall from there
         scratch(-100f)
-        rest(1500)
+        live(1500)
         assertEquals(once.toFloat(), filled().toFloat(), 2f)
     }
 
     @Test fun drawBar() = play(51) {
         glide(12 - reach to 0f, 0f to 40f, reach - 12 to 5f, during = 400)
-        rest(300)
+        live(300)
         assertFalse("never in one stroke", hasWon(51))
         assertEquals(59f, filled().toFloat(), 4f)
         glide(reach - 12 to 0f, 0f to 20f, during = 400)
@@ -252,29 +252,30 @@ class StrokeLevelsTest : LevelPlayer() {
     }
 
     @Test fun stepBack() = play(55) {
-        rest(FALL_MS)
+        live(FALL_MS)
         repeat(5) { if (!hasWon(55)) pinch(240f, 70f) }
     }
 
     @Test fun stepBack_tappingTwice() = play(55) {
-        rest(FALL_MS)
+        live(FALL_MS)
         repeat(5) {
             if (!hasWon(55)) repeat(2) { press(on(0f, 60f)) }
-            rest(800)
+            live(800)
         }
     }
 
-    @Test fun stepBack_banging() = mistake(55) {
-        rest(FALL_MS)
+    /** The first two are a double tap, which is one step; after them, without a rest, no other. */
+    @Test fun stepBack_banging() = mistake(55, highest = 30) {
+        live(FALL_MS)
         repeat(12) { press(on(0f, 60f)) }
-        rest(1_000)
+        live(1_000)
     }
 
     @Test fun stepBack_spreading() = mistake(55) {
-        rest(FALL_MS)
+        live(FALL_MS)
         repeat(3) { pinch(70f, 240f) }
         press(on(0f, 60f))
-        rest(1_500)
+        live(1_500)
     }
 
     /** On a slow emulator the snail stays behind the finger: it is taken again where it is, as a player does. */
@@ -288,7 +289,7 @@ class StrokeLevelsTest : LevelPlayer() {
 
     @Test fun slowSnail_pullingFast() = mistake(57, highest = 45) {
         repeat(4) { glide(62 - reach to 60f, reach - 30 to 60f, during = 600) }
-        rest(500)
+        live(500)
     }
 
     @Test fun rubberBand() = play(79) { drag(40f to 0f, 60f to bottom * 0.75f) }
@@ -298,7 +299,7 @@ class StrokeLevelsTest : LevelPlayer() {
     @Test fun rubberBand_notFarEnough() = mistake(79) {
         repeat(4) { drag(0f to 0f, 0f to 70f) }
         // It empties at once
-        rest(1_500)
+        live(1_500)
         assertEquals(0, filled())
         drag(-300f to 0f, 300f to 0f)
     }
@@ -312,7 +313,7 @@ class StrokeLevelsTest : LevelPlayer() {
 
     @Test fun farAwayBar_upwards() = play(82) {
         pullRoad(2)
-        rest(800)
+        live(800)
         val before = filled()
         // Not from the very edge, which belongs to Android
         drag(-200f to bottom - 60, -200f to 20f)
@@ -328,10 +329,10 @@ class StrokeLevelsTest : LevelPlayer() {
 
     @Test fun farAwayBar_leftAlone() = mistake(82, highest = 60) {
         pullRoad(2)
-        rest(500)
+        live(500)
         val before = filled()
         assertTrue("filled $before", before > 10)
-        rest(9_000)
+        live(9_000)
         assertTrue("it rolls back", filled() < before)
     }
 
@@ -343,7 +344,7 @@ class StrokeLevelsTest : LevelPlayer() {
         drag(reach - 5 to 0f, -reach to 0f)
         repeat(4) { press(on(0f, 0f)) }
         drag(0f to 0f, 0f to 80f)
-        rest(1_000)
+        live(1_000)
     }
 
     /** To the cheese and back, twice: always away from the cat. */

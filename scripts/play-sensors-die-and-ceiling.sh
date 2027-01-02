@@ -35,12 +35,12 @@ six_faces() { five_faces; hold 0:0:-9.8 2.5; }
 in_between() { for side in 7:0:7 0:7:7 0:-7:7 -7:0:7 -7:0:-7 7:0:-7; do hold $side 1; done; }
 touch_the_cells() { for x in 550 610 665 720; do tap $x 690; done; tap 610 580; tap 610 810; }
 
-# The button is in the middle of the screen, 50 degrees above where the phone looked at first
-raise_and_press() { hold 9.77:0:-0.85 2; tap 500 428; }
-lower_and_press() { hold 9.8:0:0.2 2; tap 500 428; }
+# The balloon is at the height of the bar, 186 units to the left of its middle, 50 degrees above where the phone looked at first
+raise_and_press() { hold 9.77:0:-0.85 2; tap 291 428; }
+lower_and_press() { hold 9.8:0:0.2 2; tap 291 428; }
 raise_only() { hold 9.77:0:-0.85 2; }
-press_at_once() { tap 500 428; tap 500 200; tap 500 690; }
-scroll() { for _ in 1 2 3; do $ADB shell input swipe $((LONG / 2)) $((SHORT / 4)) $((LONG / 2)) $((SHORT * 4 / 5)) 200; tap 500 428; done; }
+press_at_once() { tap 291 428; tap 291 200; tap 291 690; }
+scroll() { for _ in 1 2 3; do $ADB shell input swipe $((LONG / 2)) $((SHORT / 4)) $((LONG / 2)) $((SHORT * 4 / 5)) 200; tap 291 428; done; }
 
 # Held in landscape in front of the eyes, the back of the phone looking 45 degrees below the horizon
 SITTING=6.93:0:6.93

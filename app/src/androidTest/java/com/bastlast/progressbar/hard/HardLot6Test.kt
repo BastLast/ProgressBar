@@ -6,6 +6,7 @@ import android.os.SystemClock
 import android.view.MotionEvent
 import android.widget.ProgressBar
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.bastlast.progressbar.Hardcore
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.levels.FakeEnding
 import com.bastlast.progressbar.levels.Flashlight
@@ -76,7 +77,6 @@ class HardLot6Test : HardPlayer() {
             }
         },
         55 to {
-            live(1_500)
             while (!isOver) {
                 react()
                 // Full, it is over: one more would be for the next level
@@ -126,7 +126,8 @@ class HardLot6Test : HardPlayer() {
         },
         61 to {
             val phone = this as PhoneCall
-            held(800, 0f, 5f, 8f)
+            feel(0f, 5f, 8f)
+            while (!isOver && onScreen { lived } <= Hardcore.GRACE_MS) held(50, 0f, 5f, 8f)
             waitFor { phone.isCalling }
             answer { findViewById<ProgressBar>(R.id.bar).progress >= 99 }
             react()
@@ -247,11 +248,11 @@ class HardLot6Test : HardPlayer() {
         send(MotionEvent.ACTION_UP, down, far)
     }
 
-    /** Held at the ear, for as long as there is something to hear. */
+    /** Held at the ear, not as the emulator stands by itself, which would not be a turn: as long as there is something to hear. */
     private fun Activity.answer(isOverThere: () -> Boolean) {
         feel(0f, 0f, 0f, Sensor.TYPE_PROXIMITY)
         val limit = SystemClock.uptimeMillis() + 6_000
-        while (!isOver && !onScreen(isOverThere) && SystemClock.uptimeMillis() < limit) held(50, -9f, 1f, 3f)
+        while (!isOver && !onScreen(isOverThere) && SystemClock.uptimeMillis() < limit) held(50, 1f, 9.6f, -1f)
     }
 
     /** Takes the slider there, one place after the other, without letting it go. */

@@ -49,7 +49,7 @@ Les succès sont ceux d'Android (`store/succes`), avec les mêmes règles, dans 
 
 À créer dans App Store Connect, une fois Game Center activé pour l'identifiant du jeu :
 
-- 38 succès (19 du jeu, 11 de l’atelier, 8 du mode HARDCORE), d'identifiant `com.bastlast.progressbar.` suivi du nom de l'icône Android, tirets remplacés par `_` : `com.bastlast.progressbar.first_drop`, `…a_handful`, etc. La liste exacte est l'énumération `Achievement`.
+- 29 succès (19 du jeu, 5 de l’atelier, 5 du mode HARDCORE), d'identifiant `com.bastlast.progressbar.` suivi du nom de l'icône Android, tirets remplacés par `_` : `com.bastlast.progressbar.first_drop`, `…a_handful`, etc. La liste exacte est l'énumération `Achievement`.
 - Les noms, descriptions et points d'Android, sauf `full_to_the_brim` : 100 points au lieu de 150, le maximum d'Apple. Total : 945 sur 1 000.
 - Cachés : `own_trap`, `close_call`, `cool_head`, `steady_hand`, `purr`, `in_good_company`.
 - Une image de 1024 × 1024 par succès ; celles d'Android en font 512, à redessiner avec le même script.

@@ -153,14 +153,12 @@ object Hard {
 
     private fun breakRow(context: Context) = kept(context).edit { remove(ROW) }
 
-    /** Won with so many milliseconds [left] to burn. */
-    fun win(context: Context, id: Int, left: Long = Long.MAX_VALUE) {
+    fun win(context: Context, id: Int) {
         val falls = fallsOn(context, id)
         val row = if (falls == 0) kept(context).getInt(ROW, 0) + 1 else 0
         kept(context).edit { putInt(ROW, row) }
         if (row >= Hardcore.SPOTLESS) Achievements.earn(context, Achievement.NOT_A_SCRATCH)
         if (falls >= Hardcore.TENTH_ROUND) Achievements.earn(context, Achievement.TENTH_ROUND)
-        if (left < Hardcore.CLOSE_MS) Achievements.earn(context, Achievement.CLOSE_CALL)
         leave(context, id)
     }
 
@@ -184,10 +182,6 @@ object Hard {
             putInt(NEXT, next?.id ?: 0)
             putStringSet(DONE, (ids(context, DONE) + id).map(Int::toString).toSet())
         }
-        // By the places: those left to go on, or that this phone cannot play, are behind too
-        val behind = if (next == null) LEVELS.size else LEVELS.indexOf(next)
-        if (behind >= Hardcore.WARM) Achievements.earn(context, Achievement.WARMING_UP)
-        if (behind >= Hardcore.WHITE_HOT) Achievements.earn(context, Achievement.WHITE_HOT)
         if (next != null) return
         val falls = total(context)
         Achievements.earn(context, Achievement.UNBREAKABLE)
