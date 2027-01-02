@@ -1,0 +1,11 @@
+{"format":1,"colour":5,"clue":"","things":[
+ {"id":1,"kind":"bar","x":500,"y":250,"w":560,"h":22,"value":45},
+ {"id":2,"kind":"sign","x":180,"y":620,"w":120,"h":120,"words":"tortoise","tint":"fill"},
+ {"id":3,"kind":"sign","x":800,"y":640,"w":90,"h":90,"words":"leaf","tint":"mid"},
+ {"id":5,"kind":"sign","x":500,"y":600,"w":130,"h":130,"words":"hare","tint":"ink","isMirrored":false},
+ {"id":4,"kind":"box","x":500,"y":880,"w":640,"h":8,"tint":"line"}],
+ "rules":[
+ {"when":{"kind":"shake"},"then":[{"kind":"add","thing":1,"amount":5}]},
+ {"when":{"kind":"press","thing":2},"then":[{"kind":"right","thing":2,"amount":40}]},
+ {"when":{"kind":"touching","thing":2,"other":3},"then":[{"kind":"set","thing":1,"amount":100}]},
+ {"when":{"kind":"atLeast","thing":1,"amount":100},"then":[{"kind":"win"}]}]}

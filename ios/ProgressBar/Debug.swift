@@ -11,7 +11,7 @@ import UIKit
 ///     -unlocked YES       every level won
 ///     -gesture shake      a phone held as told by `FakeSensors`
 ///     -clues 2            that many clues already asked for
-///     -screen settings    opens a screen
+///     -screen settings    opens a screen; -draft /a/level.json with -screen editor opens that level in the workshop
 ///     -offer YES          lets the game propose Game Center, which would cover the rest
 ///     -heard YES          lets the noises out of the simulator, mute otherwise
 ///     -recipes /a/folder  draws each made level of its .json files (see `Remake`) beside it, then stops
@@ -76,6 +76,11 @@ enum Debug {
         case "templates": return TemplatesPage(game)
         case "chain": return ChainPage(game, Shelf.Item(Samples.all, isChain: true))
         case "editor", "rules":
+            if let path = options.string(forKey: "draft"), let data = FileManager.default.contents(atPath: path), let recipe = try? JSONDecoder().decode(Recipe.self, from: data) {
+                let draft = Draft(Shelf.Item([recipe]), on: Shelf(FileManager.default.temporaryDirectory.appendingPathComponent("debug.json")))
+                draft.selected = recipe.things.map(\.id).max()
+                return name == "editor" ? Editor(game, draft) : RulesPage(game, draft)
+            }
             let draft = Draft(Shelf.Item([Samples.all[0]]), on: Shelf(FileManager.default.temporaryDirectory.appendingPathComponent("debug.json")))
             draft.selected = 1
             // Something that goes about, to see it do so
