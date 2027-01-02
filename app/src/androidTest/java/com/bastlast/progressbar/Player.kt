@@ -55,7 +55,8 @@ abstract class Player {
                 patience += 5_000
             }
             // Until its window has the focus, touches go to the one before
-            val screen = shown()?.takeIf { it.componentName == intent.component && onScreen { it.hasWindowFocus() } } ?: continue
+            // Every screen of the game lies on its side: one still upright is about to be made again
+            val screen = shown()?.takeIf { it.componentName == intent.component && onScreen { it.hasWindowFocus() && it.window.decorView.run { width > height } } } ?: continue
             screen.comeIn()
             // A phone that turns to its side meanwhile makes the screen again: the first one is no more
             if (shown() === screen && !screen.isDestroyed) return screen
