@@ -15,6 +15,9 @@ import androidx.core.view.isVisible
 
 /** Google Play: its achievements and its ranking, for who wants them, and the stars. Its views are in the layouts of this folder. */
 object TheShop : Shop {
+    override val name = "Google Play"
+    override val logo = R.drawable.google_play
+
     private const val ASKED = "asked_for_stars"
 
     /** What was achieved on the screen before is sent from here. */
