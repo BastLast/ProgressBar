@@ -1,6 +1,6 @@
 # ProgressBar pour iPhone et iPad
 
-La même idée que le jeu Android, écrite pour iOS : Swift, UIKit, aucune dépendance. iOS 15 au moins, paysage seulement. Aucune autorisation demandée, aucune donnée collectée (`PrivacyInfo.xcprivacy`).
+La même idée que le jeu Android, écrite pour iOS : Swift, UIKit, aucune dépendance. iOS 15 au moins, paysage seulement. Aucune autorisation demandée, aucun pistage (`PrivacyInfo.xcprivacy`). Rien n'est envoyé sans que le joueur le demande : voir `PRIVACY.md`.
 
 ## Compiler et tester
 
@@ -37,7 +37,7 @@ L'iPhone reste en paysage. Un iPad, depuis iPadOS 26, ne tient plus compte de `U
 
 ## Le mode HARDCORE
 
-Les mêmes niveaux, en pire, pour le moins de chutes. Tout ce qui se règle à la main est dans `Hard/Hardcore.swift` (règles, couleurs, classement) ; sur Android, dans `Hardcore.kt` et `embers.xml`. `Hard` garde l’ascension, à part de la partie.
+Les mêmes niveaux, en pire, pour le moins de barres cassées. Tout ce qui se règle à la main est dans `Hard/Hardcore.swift` (règles, couleurs, classement) ; sur Android, dans `Hardcore.kt` et `embers.xml`. `Hard` garde l’ascension, à part de la partie.
 
 Un niveau a sa version dure dans son propre fichier : `hard(base, dur)` pour un nombre, `if isHard` pour une règle, `fall()` pour une faute, `fuse` pour la longueur de la mèche. Au-delà d’une quarantaine de lignes, une extension dans `Levels/Hard`. Les jouer : `ProgressBarTests/Hard`. Voir que le jeu de base n’a pas bougé : `python3 scripts/hard-check.py`.
 
