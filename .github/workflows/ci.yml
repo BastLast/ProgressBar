@@ -5,6 +5,11 @@ on:
     branches: [master]
   pull_request:
   workflow_call:
+    inputs:
+      # What takes minutes, and not the tests on phones: a release does not wait for them, master runs them
+      quick:
+        type: boolean
+        default: false
   workflow_dispatch:
 
 permissions:
@@ -94,6 +99,7 @@ jobs:
   # Every level won by touch, and its most likely mistake made, on eight emulators that share the work
   android-tests:
     name: Android tests ${{ matrix.shard }}
+    if: ${{ !inputs.quick }}
     needs: android
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -119,6 +125,7 @@ jobs:
   # The levels won with the sensors, by moving the emulator
   android-sensors:
     name: Android sensors
+    if: ${{ !inputs.quick }}
     needs: android
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -135,6 +142,7 @@ jobs:
   # The 100 levels played with a clock of their own and a pretended phone, then real gestures on some of them
   iphone:
     name: iPhone ${{ matrix.name }}
+    if: ${{ !inputs.quick }}
     runs-on: xcode-27
     timeout-minutes: 45
     strategy:
@@ -193,6 +201,7 @@ jobs:
 
   iphone-release:
     name: iPhone build
+    if: ${{ !inputs.quick }}
     runs-on: xcode-27
     timeout-minutes: 30
     steps:
@@ -208,4 +217,4 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - run: ${{ !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') && !contains(needs.*.result, 'skipped') }}
+      - run: ${{ !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') && (inputs.quick || !contains(needs.*.result, 'skipped')) }}

@@ -1,7 +1,8 @@
 name: Release
 
 # A tag is what releases. v2.5.0 sends the Android game to Google Play, and the iPhone build to TestFlight if it is new;
-# ios-v2.5.0-26 sends that iPhone build alone. The whole CI passes first, and each store waits for its approval.
+# ios-v2.5.0-26 sends that iPhone build alone. The texts and the builds are checked first,
+# the tests on phones run on master without holding anything back, and each store waits for its approval.
 # By hand, builds and signs both games to see that it still can be done, and sends nothing.
 on:
   push:
@@ -47,6 +48,8 @@ jobs:
     needs: plan
     if: github.event_name == 'push'
     uses: ./.github/workflows/ci.yml
+    with:
+      quick: true
 
   android:
     name: Android
