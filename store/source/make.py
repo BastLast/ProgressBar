@@ -78,16 +78,14 @@ CSS='''@font-face{font-family:I;src:url(inter.woff2)}@font-face{font-family:I;sr
 .device b,.device em{position:absolute;background:#000}.device em{font-style:normal;letter-spacing:-.02em;line-height:1;color:#fff;background:none}'''
 # Words too long for the image are written smaller
 FIT='<script>document.fonts.ready.then(()=>document.querySelectorAll("[data-wide]").forEach(e=>{const most=e.dataset.wide,wide=e.querySelector("span").offsetWidth;if(wide>most)e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*most/wide+"px"}))</script>'
+# Chrome sometimes spoils the foot of a page: it gets some more, which is then cut off
+SPARE=300
 def render(work,out,lang,html,w,h):
     page=tempfile.mkdtemp(dir=work)
     with open(page+'/page.html','w') as file: file.write(f'<!doctype html><html lang={lang}><meta charset=utf-8><base href="file://{HERE}/"><style>{CSS}</style>{html}{FIT}')
     os.makedirs(os.path.dirname(out),exist_ok=True)
-    # Chrome sometimes leaves the foot of the page out: the left edge is of one colour on all of them
-    for _ in range(5):
-        subprocess.run([C,'--headless=new','--disable-gpu','--hide-scrollbars','--allow-file-access-from-files',f'--user-data-dir={page}/profile',f'--window-size={w},{h}','--virtual-time-budget=2000',f'--screenshot={out}',f'file://{page}/page.html'],capture_output=True,timeout=50,check=True)
-        with Image.open(out) as image: whole=image.size==(w,h) and image.getpixel((4,4))==image.getpixel((4,h-4))
-        if whole: return
-    sys.exit(f'{out} is not whole')
+    subprocess.run([C,'--headless=new','--disable-gpu','--hide-scrollbars','--allow-file-access-from-files',f'--user-data-dir={page}/profile',f'--window-size={w},{h+SPARE}','--virtual-time-budget=2000',f'--screenshot={page}/page.png',f'file://{page}/page.html'],capture_output=True,timeout=50,check=True)
+    with Image.open(page+'/page.png') as image: image.convert('RGB').crop((0,0,w,h)).save(out,optimize=True)
 
 KINDS=[
  Kind('android',(1920,1080),1080,.45,188,1130,785,800,740),
