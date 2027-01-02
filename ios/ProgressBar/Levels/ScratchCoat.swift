@@ -6,8 +6,8 @@ import UIKit
 /// Above the bar, there is `plenty` times what it takes and none of it can miss: however it is scratched, the level can
 /// be won.
 ///
-/// HARDCORE: there are stones in the coat, which would break the bar: scratching one is a fall. And hardly more is left
-/// around them than it takes.
+/// HARDCORE: there are stones in the coat, which would break the bar: the finger on one is a fall. And hardly more is
+/// left around them than it takes.
 final class ScratchCoat: Level {
     /// How wide the finger scratches, and how much sharper than the canvas the coat is.
     private static let brush: CGFloat = 32, cell: CGFloat = 7, margin: CGFloat = 14, sharp: CGFloat = 2
@@ -151,14 +151,14 @@ final class ScratchCoat: Level {
         addSubview(stone.at(p.x, p.y))
     }
 
-    /// Whether the finger can scratch there without touching a stone.
-    private func isFree(_ p: CGPoint) -> Bool { stones.allSatisfy { $0.distance(to: p) > ScratchCoat.stone + 6 } }
+    /// Whether no stone lies there.
+    private func isFree(_ p: CGPoint) -> Bool { stones.allSatisfy { $0.distance(to: p) > ScratchCoat.stone } }
 
-    /// The bar would not survive it.
+    /// The bar would not survive it. By the middle of the finger alone, which hides what is around it.
     private func hits(_ a: CGPoint, _ b: CGPoint) -> Bool {
         stones.contains { stone in
             let way = b - a, along = (((stone.x - a.x) * way.x + (stone.y - a.y) * way.y) / max(0.01, way.x * way.x + way.y * way.y)).clamped(0, 1)
-            return stone.distance(to: CGPoint(x: a.x + way.x * along, y: a.y + way.y * along)) < ScratchCoat.stone + brush / 2 - 3
+            return stone.distance(to: CGPoint(x: a.x + way.x * along, y: a.y + way.y * along)) < ScratchCoat.stone
         }
     }
 

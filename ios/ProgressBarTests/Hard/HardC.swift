@@ -55,6 +55,20 @@ extension SolveTests {
         XCTAssertEqual(falls, 0, "the fuse is punishment enough")
     }
 
+    /// There is room between what holds and what spills.
+    func testALeaningBowlKeepsItsWater() {
+        openHard(53)
+        let umbrella = level as! Umbrella, p = at(level.W / 2, level.barY + 40)
+        drag([p, at(p.x, p.y - 150)], in: 0.4)
+        waitFor { umbrella.isWarned }
+        umbrella.down(p)
+        umbrella.move(at(p.x + umbrella.wind * 60, p.y))
+        wait(1.6)
+        XCTAssertTrue(umbrella.isBowl)
+        XCTAssertEqual(abs(umbrella.lean), 12, accuracy: 0.5)
+        XCTAssertLessThan(abs(umbrella.lean), umbrella.spills)
+    }
+
     /// What nobody tightens bursts again, and the bar goes down to it.
     func testTheClampsWorkLoose() {
         openHard(41)

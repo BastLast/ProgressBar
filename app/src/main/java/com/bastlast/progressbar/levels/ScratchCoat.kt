@@ -38,8 +38,8 @@ import kotlin.random.Random
  * Above the bar, there is [PLENTY] times what it takes and none of it can miss: however it is scratched, the level can
  * be won.
  *
- * HARDCORE: there are stones in the coat, which would break the bar: scratching one is a fall. And hardly more is left
- * around them than it takes.
+ * HARDCORE: there are stones in the coat, which would break the bar: the finger on one is a fall. And hardly more is
+ * left around them than it takes.
  */
 class ScratchCoat : Level() {
     /** What fell from [worth] cells of the coat: into the bar, or in front of it. */
@@ -127,12 +127,12 @@ class ScratchCoat : Level() {
         }
     }
 
-    /** The bar would not survive it. */
+    /** The bar would not survive it. By the middle of the finger alone, which hides what is around it. */
     private fun hits(from: PointF, to: PointF): Boolean = stones.any {
         val wayX = to.x - from.x
         val wayY = to.y - from.y
         val along = (((it.x - from.x) * wayX + (it.y - from.y) * wayY) / max(0.01f, wayX * wayX + wayY * wayY)).coerceIn(0f, 1f)
-        hypot(it.x - from.x - wayX * along, it.y - from.y - wayY * along) < STONE + brush / 2 - 3
+        hypot(it.x - from.x - wayX * along, it.y - from.y - wayY * along) < STONE
     }
 
     private fun crash() {
@@ -141,8 +141,8 @@ class ScratchCoat : Level() {
         fall()
     }
 
-    /** Whether the finger can scratch there without touching a stone. */
-    private fun isFree(x: Float, y: Float) = stones.all { hypot(it.x - x, it.y - y) > STONE + 6 }
+    /** Whether no stone lies there. */
+    private fun isFree(x: Float, y: Float) = stones.all { hypot(it.x - x, it.y - y) > STONE }
 
     private fun middleX(column: Int) = area.left + (column + 0.5f) * CELL
     private fun middleY(row: Int) = area.top + (row + 0.5f) * CELL

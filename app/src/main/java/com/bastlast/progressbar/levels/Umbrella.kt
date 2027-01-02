@@ -24,7 +24,7 @@ import kotlin.random.Random
  * It rains, and somebody small and grumpy keeps the bar dry under an umbrella, which the wind nearly turns over. Pulled
  * up, it does turn over: a bowl, which fills with what falls in it, and runs down its handle into the bar.
  *
- * HARDCORE: the wind turns it back, unless it is leaned into it; but a bowl that leans spills.
+ * HARDCORE: the wind turns it back, unless it is leaned into it; but a bowl that leans too far spills.
  */
 class Umbrella : Level() {
     internal class Drop(var x: Float, var y: Float, val speed: Float) {
@@ -53,6 +53,9 @@ class Umbrella : Level() {
     /** In degrees, how far it leans, and seconds since it was pulled aside. */
     internal var lean = 0f
     private var aside = 0f
+
+    /** Beyond what the bowl spills. */
+    private val spills get() = hard(7f, 14f)
 
     /** From 0 to 1, how far the finger stretches the cloth. */
     internal var stretch = 0f
@@ -286,7 +289,7 @@ class Umbrella : Level() {
     }
 
     private fun flow(seconds: Float) {
-        if (isBowl && abs(lean) > 7) spill(bowl * (abs(lean) - 7) * 0.06f * seconds, sign(lean))
+        if (isBowl && abs(lean) > spills) spill(bowl * (abs(lean) - spills) * 0.06f * seconds, sign(lean))
         val down = if (isBowl) min(bowl, bowl * 1.4f * seconds) else 0f
         bowl -= down
         running += down

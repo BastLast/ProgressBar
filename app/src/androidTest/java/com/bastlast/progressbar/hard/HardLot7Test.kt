@@ -300,6 +300,19 @@ class HardLot7Test : HardPlayer() {
         }
     )
 
+    /** Beside a stone the finger hides it, but is not on it. */
+    @Test fun theStones() {
+        for ((away, expected) in listOf(20f to 0, 0f to 1)) {
+            openHard(48).run {
+                live(1_700)
+                val stone = onScreen { (this as ScratchCoat).stones.first() }
+                stroke(stone.x - 80 to stone.y + away, stone.x + 80 to stone.y + away)
+                rest(300)
+            }
+            assertEquals(expected, falls)
+        }
+    }
+
     @Test fun theOtherSumsAreFalls() {
         for (isMore in listOf(false, true)) {
             openHard(83)

@@ -143,13 +143,24 @@ extension SolveTests {
         let level = self.level as! ScratchCoat, stone = level.stones[0]
         drag([at(stone.x - 80, stone.y), at(stone.x + 80, stone.y)])
         XCTAssertEqual(falls, 1)
+        // Beside one, the finger hides it but is not on it
+        openHard(48)
+        wait(1.6)
+        let other = (self.level as! ScratchCoat).stones[0]
+        drag([at(other.x - 80, other.y + 20), at(other.x + 80, other.y + 20)])
+        XCTAssertEqual(falls, 0)
     }
 
     func testTheFlareNobodySees() {
         openHard(84)
         let level = self.level as! AskForHelp
         wait(1.6)
+        while !level.isLooking { wait(0.05) }
         while level.isLooking { wait(0.05) }
+        wait(0.1)
+        press("help")
+        XCTAssertEqual(falls, 0, "fired as the lamp went out")
+        wait(0.3)
         press("help")
         XCTAssertEqual(falls, 1)
     }
