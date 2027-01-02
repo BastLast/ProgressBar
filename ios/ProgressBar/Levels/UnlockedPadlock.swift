@@ -25,6 +25,8 @@ final class UnlockedPadlock: Level {
     override var fuse: Double { 40 }
     /// Whether it is unlocked for now, and for how many seconds more it stays as it is.
     private(set) var isLoose = false
+    /// Whether it was loose since the hand took it.
+    private var holds = false
     private var stays = 1.6
     private static let loose = 0.75, locked = 0.9...1.8
 
@@ -86,7 +88,7 @@ final class UnlockedPadlock: Level {
         add(grip, W / 2, top - 64)
         grip.onStart = { [unowned self] in self.from = $0.y; if !self.isHard { self.jump(UnlockedPadlock.lowest) } }
         grip.onMove = { [unowned self] _, finger in self.pull(self.from - finger.y) }
-        grip.onEnd = { [unowned self] _, _, _ in self.pulled = 0 }
+        grip.onEnd = { [unowned self] _, _, _ in self.pulled = 0; self.holds = false }
     }
 
     /// The number of the level opened the padlock before: not this one, it says so, once.
@@ -127,7 +129,9 @@ final class UnlockedPadlock: Level {
     private func pull(_ by: CGFloat) {
         guard !isOpen else { return }
         pulled = (by / 56).clamped(0, 1)
-        if isHard && !isLoose { resist(); return }
+        // Taken in time, it is held: the hand may end its move
+        holds = holds || isLoose
+        if isHard && !holds { resist(); return }
         guard pulled == 1 else { return }
         release()
     }

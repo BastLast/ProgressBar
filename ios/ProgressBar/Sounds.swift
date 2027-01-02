@@ -214,14 +214,14 @@ final class Sounds {
     /// Headphones came or went.
     @objc private func rebuilt() { DispatchQueue.main.async { if !self.voices.isEmpty { self.connect() } } }
 
+    /// At once: the phone may put the game to sleep before anything that waits for its turn.
     @objc private func hush() {
-        DispatchQueue.main.async {
-            self.voices.forEach { $0.player.stop() }
-            Array(self.looping.keys).forEach(self.endLoop)
-            self.engine.pause()
-            // A busy phone may not have heard it
-            if self.engine.isRunning { self.engine.stop() }
-        }
+        guard Thread.isMainThread else { DispatchQueue.main.async { self.hush() }; return }
+        voices.forEach { $0.player.stop() }
+        Array(looping.keys).forEach(endLoop)
+        engine.pause()
+        // A busy phone may not have heard it
+        if engine.isRunning { engine.stop() }
     }
 
     /// Read once, and brought to the one format of the voices; a file that is not there makes no noise.
