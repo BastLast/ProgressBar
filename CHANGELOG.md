@@ -18,6 +18,7 @@ Your turn to make the levels, and the same ones but worse
 - A level skipped for a token is easier to find again: win it and the token comes back
 - Level 18 can be won on phones whose screen is made for a brighter sun
 - The piggy bank of level 92 can be broken, for who would rather
+- A speedrun, a run of HARDCORE or the end of the game can be shared, as a picture with the time and where to get the game
 - 19 new achievements: 11 for the workshop, 8 for HARDCORE
 
 ## 2.4.3 (2026-12-31)
