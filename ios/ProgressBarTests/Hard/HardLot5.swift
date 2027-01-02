@@ -26,14 +26,12 @@ extension SolveTests {
                     self.wait(0.5)
                 }
             },
-            // The sign goes by, on its way
+            // The sign goes by: the moon is let go where it turns back
             85: {
-                let sign = self.level as! TwoZeros
-                for index in 0..<2 {
-                    self.waitFor { sign.one < 60 && sign.one > -140 }
-                    self.dragHard([self.middle("zero\(index)"), self.at(self.level.W / 2 + sign.one + 90, self.level.barY + 90)], in: 0.3)
-                    self.wait(0.4)
-                }
+                let sign = self.level as! MissingZero
+                self.waitFor { sign.socket.x < self.level.W / 2 - 135 }
+                self.dragHard([self.middle("moon"), sign.socket], in: 0.3)
+                self.wait(0.8)
             },
             // One turn, then back as soon as the arrow says so
             25: {
@@ -165,6 +163,18 @@ extension SolveTests {
             wait(1)
             XCTAssertEqual(falls, 1)
         }
+    }
+
+    /// The sky holds it, whoever changes their mind; not the street.
+    func testTheMoonFallsBesideTheSign() {
+        openHard(85)
+        wait(1.6)
+        let moon = middle("moon"), socket = (level as! MissingZero).socket
+        drag([moon, at(moon.x + 60, moon.y)]); wait(0.5)
+        XCTAssertEqual(falls, 0)
+        drag([middle("moon"), at(socket.x + 150, socket.y)]); wait(0.1)
+        XCTAssertEqual(falls, 1)
+        XCTAssertFalse(isWon)
     }
 
     func testHardLot5() { check(hard5, old: SolveTests.oldStillWins5) }

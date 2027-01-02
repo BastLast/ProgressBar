@@ -195,8 +195,8 @@
 "hint_83_2" = "Onu oyunun simgesi saklıyor. Ona her zamankinden uzun bas.";
 "hint_84_1" = "Yardım istemek ayıp değil.";
 "hint_84_2" = "Bir daha! “?” düğmesine bir daha bas.";
-"hint_85_1" = "Sıfırın değeri yoktur. Yani, yerine bağlı.";
-"hint_85_2" = "1’in önünde hiçbir değerleri yok.";
+"hint_85_1" = "Bir sıfır eksik.";
+"hint_85_2" = "Yukarı bak: biri zaten parlıyor.";
 "hint_86_1" = "İçinde daha var.";
 "hint_86_2" = "Kırık ya da değil, paralar aşağı düşer. Aşağısı neresi?";
 "hint_87_1" = "Dolu ama incecik.";
@@ -330,7 +330,7 @@
 "scene82" = "Ufka uzanan ağaçlı bir yol, en ucunda minicik bir çubuk ve ön planda geniş kesik çizgiler";
 "scene83" = "Bir telefonun ana ekranı. Bir parmak oyunun simgesine uzun uzun basıyor ve yanında bir balon açılıyor";
 "scene84" = "Palmiyeli minik bir adada kazazede, her şey yolundaymış gibi ıslık çalıyor; çubuk ufuk çizgisi, öbür ucunda minik bir gemi var";
-"scene85" = "Çubuğun altındaki neon tabelada yüzde 1 yazıyor; iki sıfır kaldırıma düşmüş, sönük";
+"scene85" = "Çubuğun altındaki neon tabelada yüzde 10 yazıyor; son tüpü eksik, boş yuvası kıvılcım saçıyor. Çatıların üstünde dolunay var";
 "scene86" = "Çubuğun altında bir domuz kumbara, sırtındaki delikten yarısı çıkmış bir madeni para";
 "scene87" = "Ara sıra şişen, dolu ve incecik bir çubuk";
 "scene88" = "Gece, bir çayırda. Koyunlar bir milyona kadar sayılacak: tabelada “+ 8” yazıyor ve 8 yalnızca bir çiviyle tutuyor";

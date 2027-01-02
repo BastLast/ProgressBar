@@ -195,8 +195,8 @@
 "hint_83_2" = "Quem o esconde é o ícone. Aperte-o por mais tempo que de costume.";
 "hint_84_1" = "Pedir ajuda não é vergonha nenhuma.";
 "hint_84_2" = "De novo! Aperte o “?” de novo.";
-"hint_85_1" = "Um zero não vale nada. Bem, depende de onde.";
-"hint_85_2" = "Na frente do 1, eles não contam.";
+"hint_85_1" = "Falta um zero.";
+"hint_85_2" = "Olhe para cima: já tem um brilhando.";
 "hint_86_1" = "Ainda tem mais lá dentro.";
 "hint_86_2" = "Quebrado ou não, as moedas caem para baixo. Onde fica embaixo?";
 "hint_87_1" = "Cheia, mas bem fininha.";
@@ -330,7 +330,7 @@
 "scene82" = "Uma estrada ladeada de árvores até o horizonte, uma barra minúscula lá no fim, e faixas largas em primeiro plano";
 "scene83" = "A tela inicial de um telefone. Um dedo pressiona o ícone do jogo por um bom tempo, e um balão se abre ao lado";
 "scene84" = "Um náufrago em uma ilha minúscula com uma palmeira assobia como se estivesse tudo bem; a barra é o horizonte, e na outra ponta há um navio minúsculo";
-"scene85" = "Um letreiro de neon embaixo da barra diz 1 por cento; dois zeros caíram dele na calçada, apagados";
+"scene85" = "Um letreiro de neon embaixo da barra diz 10 por cento; falta o último tubo, e o encaixe vazio solta faíscas. Acima dos telhados, a lua cheia";
 "scene86" = "Um cofrinho de porquinho sob a barra, com uma moeda meio para fora da fenda nas costas";
 "scene87" = "Uma barra cheia, bem fina, que incha de vez em quando";
 "scene88" = "Noite, num pasto. É preciso contar carneiros até um milhão: uma placa diz “+ 8”, e o 8 está preso só por um prego";

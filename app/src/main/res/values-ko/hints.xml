@@ -339,8 +339,8 @@
         <item>한 번 더! “?”를 또 누르세요.</item>
     </string-array>
     <string-array name="hints_85">
-        <item>0은 아무 가치가 없어요. 뭐, 자리에 따라 다르지만요.</item>
-        <item>1 앞에 있으면 있으나 마나예요.</item>
+        <item>0이 하나 모자라요.</item>
+        <item>위를 보세요. 이미 빛나는 게 하나 있어요.</item>
     </string-array>
     <string-array name="hints_86">
         <item>안에 더 들어 있어요.</item>

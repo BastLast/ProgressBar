@@ -195,8 +195,8 @@
 "hint_83_2" = "Er steckt hinter dem Symbol. Drück länger darauf als sonst.";
 "hint_84_1" = "Um Hilfe zu bitten ist keine Schande.";
 "hint_84_2" = "Noch mal! Drück noch mal auf das „?“.";
-"hint_85_1" = "Eine Null ist nichts wert. Kommt drauf an, wo.";
-"hint_85_2" = "Vor der 1 zählen sie nichts.";
+"hint_85_1" = "Da fehlt eine Null.";
+"hint_85_2" = "Schau nach oben: Eine leuchtet schon.";
 "hint_86_1" = "Da ist noch was drin.";
 "hint_86_2" = "Zerbrochen oder nicht: Die Münzen fallen nach unten. Wo ist unten?";
 "hint_87_1" = "Voll, aber hauchdünn.";
@@ -330,7 +330,7 @@
 "scene82" = "Eine von Bäumen gesäumte Straße bis zum Horizont, ganz hinten ein winziger Balken und vorne breite Striche";
 "scene83" = "Der Startbildschirm eines Handys. Ein Finger drückt lange auf das Symbol des Spiels, und daneben öffnet sich eine Blase";
 "scene84" = "Eine gestrandete Person auf einer winzigen Insel mit Palme pfeift, als wäre alles in Ordnung; der Balken ist der Horizont, an seinem anderen Ende ein winziges Schiff";
-"scene85" = "Eine Leuchtreklame unter dem Balken sagt 1 Prozent; zwei Nullen sind davon auf den Gehweg gefallen und leuchten nicht";
+"scene85" = "Eine Leuchtreklame unter dem Balken sagt 10 Prozent; ihre letzte Röhre fehlt, und die leere Fassung sprüht Funken. Über den Dächern steht der Vollmond";
 "scene86" = "Ein Sparschwein unter dem Balken, eine Münze ragt halb aus dem Schlitz auf seinem Rücken";
 "scene87" = "Ein voller, ganz dünner Balken, der ab und zu anschwillt";
 "scene88" = "Nacht über einer Wiese. Schafe sind zu zählen, bis zu einer Million: Auf einem Schild steht „+ 8“, und die 8 hält nur an einem Nagel";

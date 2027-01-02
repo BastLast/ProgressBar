@@ -91,7 +91,7 @@ private val ENTRIES = listOf(
     Entry(40, OtherQueue::class.java, R.array.hints_40), // 63
     Entry(35, SecretSignals::class.java, R.array.hints_35), // 64
     Entry(65, MouseArrow::class.java, R.array.hints_65), // 65
-    Entry(85, TwoZeros::class.java, R.array.hints_85), // 66
+    Entry(85, MissingZero::class.java, R.array.hints_85), // 66
     Entry(92, BehindTheWall::class.java, R.array.hints_92), // 67
     Entry(49, PasswordStrength::class.java, R.array.hints_49), // 68
     Entry(64, VideoBar::class.java, R.array.hints_64), // 69

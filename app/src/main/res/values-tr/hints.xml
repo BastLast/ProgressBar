@@ -339,8 +339,8 @@
         <item>Bir daha! “?” düğmesine bir daha bas.</item>
     </string-array>
     <string-array name="hints_85">
-        <item>Sıfırın değeri yoktur. Yani, yerine bağlı.</item>
-        <item>1’in önünde hiçbir değerleri yok.</item>
+        <item>Bir sıfır eksik.</item>
+        <item>Yukarı bak: biri zaten parlıyor.</item>
     </string-array>
     <string-array name="hints_86">
         <item>İçinde daha var.</item>

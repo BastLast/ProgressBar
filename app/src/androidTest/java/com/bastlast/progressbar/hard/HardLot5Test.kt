@@ -13,7 +13,7 @@ import com.bastlast.progressbar.levels.BehindTheWall
 import com.bastlast.progressbar.levels.MouseArrow
 import com.bastlast.progressbar.levels.OtherQueue
 import com.bastlast.progressbar.levels.SpinPhone
-import com.bastlast.progressbar.levels.TwoZeros
+import com.bastlast.progressbar.levels.MissingZero
 import com.bastlast.progressbar.levels.VideoBar
 import com.bastlast.progressbar.levels.WrongClock
 import java.util.Calendar
@@ -133,16 +133,13 @@ class HardLot5Test : HardPlayer() {
                 rest(450)
             }
         },
-        // The sign goes by, on its way
+        // The sign goes by: the moon is let go where it turns back
         85 to {
-            val sign = this as TwoZeros
-            for (index in 0..1) {
-                waitFor { sign.oneAt.first in -140f..60f }
-                if (isOver) break
-                val (from, one) = onScreen { sign.zerosAt[index] to sign.oneAt }
-                glide(from, one.first + 90 to one.second)
-                rest(400)
-            }
+            val sign = this as MissingZero
+            waitFor { sign.socketAt.first < -135 }
+            val (moon, socket) = onScreen { sign.moonAt to sign.socketAt }
+            glide(moon, socket)
+            rest(800)
         },
         // At the pace seen before the house, whatever it is, and never quite right
         92 to {

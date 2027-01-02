@@ -339,8 +339,8 @@
         <item>Ещё! Нажмите на «?» ещё раз.</item>
     </string-array>
     <string-array name="hints_85">
-        <item>Ноль ничего не стоит. Ну, смотря где.</item>
-        <item>Перед единицей они ничего не значат.</item>
+        <item>Не хватает одного нуля.</item>
+        <item>Посмотрите вверх: один уже светится.</item>
     </string-array>
     <string-array name="hints_86">
         <item>Внутри ещё что-то есть.</item>

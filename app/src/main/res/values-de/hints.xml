@@ -339,8 +339,8 @@
         <item>Noch mal! Drück noch mal auf das „?“.</item>
     </string-array>
     <string-array name="hints_85">
-        <item>Eine Null ist nichts wert. Kommt drauf an, wo.</item>
-        <item>Vor der 1 zählen sie nichts.</item>
+        <item>Da fehlt eine Null.</item>
+        <item>Schau nach oben: Eine leuchtet schon.</item>
     </string-array>
     <string-array name="hints_86">
         <item>Da ist noch was drin.</item>

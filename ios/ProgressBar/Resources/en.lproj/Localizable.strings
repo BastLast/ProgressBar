@@ -195,8 +195,8 @@
 "hint_83_2" = "Its icon is hiding it. Press it for longer than usual.";
 "hint_84_1" = "There is no shame in asking for help.";
 "hint_84_2" = "More! Press the “?” again.";
-"hint_85_1" = "A zero is worth nothing. Well, that depends where.";
-"hint_85_2" = "In front of the 1, they count for nothing.";
+"hint_85_1" = "A zero is missing.";
+"hint_85_2" = "Look up: one is already shining.";
 "hint_86_1" = "There is more inside.";
 "hint_86_2" = "Broken or not, its coins fall down. Where is down?";
 "hint_87_1" = "Full, but ever so thin.";
@@ -330,7 +330,7 @@
 "scene82" = "A road lined with trees, to the horizon, a tiny bar at the far end of it, and wide dashes in the foreground";
 "scene83" = "The home screen of a phone. A finger presses the icon of the game for a long time, and a bubble opens beside it";
 "scene84" = "A castaway on a tiny island with a palm tree, whistling as if all were well; the bar is the horizon, and a tiny ship is at its other end";
-"scene85" = "A neon sign under the bar says 1 percent; two zeros have fallen from it onto the pavement, unlit";
+"scene85" = "A neon sign under the bar says 10 percent; its last tube is missing, and the empty socket sparks. Above the roofs, a full moon";
 "scene86" = "A piggy bank standing under the bar, a coin half out of the slot on its back";
 "scene87" = "A full bar, very thin, that swells now and then";
 "scene88" = "Night, over a meadow. Sheep are to be counted, up to a million: a sign says “+ 8”, and its 8 is only held by a nail";

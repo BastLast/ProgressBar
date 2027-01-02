@@ -339,8 +339,8 @@
         <item>De novo! Aperte o “?” de novo.</item>
     </string-array>
     <string-array name="hints_85">
-        <item>Um zero não vale nada. Bem, depende de onde.</item>
-        <item>Na frente do 1, eles não contam.</item>
+        <item>Falta um zero.</item>
+        <item>Olhe para cima: já tem um brilhando.</item>
     </string-array>
     <string-array name="hints_86">
         <item>Ainda tem mais lá dentro.</item>

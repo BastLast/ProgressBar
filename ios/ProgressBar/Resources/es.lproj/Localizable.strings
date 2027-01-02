@@ -195,8 +195,8 @@
 "hint_83_2" = "Lo esconde su icono. Púlsalo más tiempo que de costumbre.";
 "hint_84_1" = "Pedir ayuda no es ninguna vergüenza.";
 "hint_84_2" = "¡Otra vez! Pulsa otra vez el «?».";
-"hint_85_1" = "Un cero no vale nada. Bueno, depende de dónde.";
-"hint_85_2" = "Delante del 1, no cuentan.";
+"hint_85_1" = "Falta un cero.";
+"hint_85_2" = "Mira hacia arriba: hay uno que ya brilla.";
 "hint_86_1" = "Dentro queda más.";
 "hint_86_2" = "Rota o no, las monedas caen hacia abajo. ¿Dónde está abajo?";
 "hint_87_1" = "Llena, pero muy finita.";
@@ -330,7 +330,7 @@
 "scene82" = "Una carretera bordeada de árboles hasta el horizonte, una barra diminuta al fondo, y rayas anchas en primer plano";
 "scene83" = "La pantalla de inicio de un teléfono. Un dedo mantiene pulsado el icono del juego y se abre un globo al lado";
 "scene84" = "Un náufrago en una isla diminuta con una palmera silba como si nada; la barra es el horizonte, y en la otra punta hay un barco diminuto";
-"scene85" = "Un letrero de neón bajo la barra dice 1 por ciento; dos ceros se han caído a la acera, apagados";
+"scene85" = "Un letrero de neón bajo la barra dice 10 por ciento; le falta el último tubo y el hueco vacío echa chispas. Sobre los tejados, la luna llena";
 "scene86" = "Una hucha con forma de cerdito bajo la barra, con una moneda asomando por la ranura del lomo";
 "scene87" = "Una barra llena, muy fina, que se hincha de vez en cuando";
 "scene88" = "De noche, en un prado. Hay que contar ovejas, hasta un millón: un cartel dice «+ 8», y su 8 solo cuelga de un clavo";

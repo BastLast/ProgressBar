@@ -28,7 +28,8 @@ final class Sounds {
         /// Goes round too, as high as its slide is short.
         case trombone = "level_8_trombone"
         case whistle = "level_13_whistle", drum = "level_15_drum", cymbal = "level_15_cymbal", accordion = "level_22_accordion"
-        case bell = "level_32_bell", horn = "level_37_horn", parrot = "level_52_parrot", cuckoo = "level_58_cuckoo", tune = "level_84_tune"
+        case bell = "level_32_bell", horn = "level_37_horn", parrot = "level_52_parrot", cuckoo = "level_58_cuckoo"
+        case spark = "level_66_spark", tune = "level_84_tune"
 
         var volume: Float {
             switch self {
@@ -44,7 +45,7 @@ final class Sounds {
             case .accordion: return 0.35
             case .parrot: return 0.45
             case .cuckoo: return 0.55
-            case .tune: return 0.3
+            case .spark, .tune: return 0.3
             }
         }
     }

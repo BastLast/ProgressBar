@@ -195,8 +195,8 @@
 "hint_83_2" = "Lo nasconde la sua icona. Premila più a lungo del solito.";
 "hint_84_1" = "Chiedere aiuto non è una vergogna.";
 "hint_84_2" = "Ancora! Premi ancora il «?».";
-"hint_85_1" = "Uno zero non vale niente. Beh, dipende da dove.";
-"hint_85_2" = "Davanti all’1, non contano niente.";
+"hint_85_1" = "Manca uno zero.";
+"hint_85_2" = "Guarda in alto: ce n’è uno che brilla già.";
 "hint_86_1" = "Dentro ce n’è ancora.";
 "hint_86_2" = "Rotto o no, le monete cadono verso il basso. Dov'è il basso?";
 "hint_87_1" = "Piena, ma sottile sottile.";
@@ -330,7 +330,7 @@
 "scene82" = "Una strada fiancheggiata da alberi fino all’orizzonte, una barra minuscola in fondo, e larghi trattini in primo piano";
 "scene83" = "La schermata iniziale di un telefono. Un dito tiene premuta l’icona del gioco e accanto si apre un fumetto";
 "scene84" = "Un naufrago su un'isoletta con una palma fischietta come se niente fosse; la barra è l'orizzonte, e all'altro capo c'è una minuscola nave";
-"scene85" = "Un’insegna al neon sotto la barra dice 1 per cento; due zeri sono caduti sul marciapiede, spenti";
+"scene85" = "Un’insegna al neon sotto la barra dice 10 per cento; le manca l’ultimo tubo, e il posto vuoto fa scintille. Sopra i tetti, la luna piena";
 "scene86" = "Un salvadanaio a forma di maialino sotto la barra, con una moneta che sporge dalla fessura sul dorso";
 "scene87" = "Una barra piena, sottilissima, che ogni tanto si gonfia";
 "scene88" = "Di notte, in un prato. Bisogna contare le pecore, fino a un milione: un cartello dice «+ 8», e il suo 8 è retto da un solo chiodo";

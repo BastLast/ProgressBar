@@ -13,7 +13,7 @@ import com.bastlast.progressbar.levels.MarbleHerding
 import com.bastlast.progressbar.levels.MouseArrow
 import com.bastlast.progressbar.levels.Seesaw
 import com.bastlast.progressbar.levels.SleepingCat
-import com.bastlast.progressbar.levels.TwoZeros
+import com.bastlast.progressbar.levels.MissingZero
 import com.bastlast.progressbar.levels.Umbrella
 import com.bastlast.progressbar.levels.WrongClock
 import com.bastlast.progressbar.levels.ZipFastener
@@ -207,21 +207,18 @@ class DragLevelsTest : LevelPlayer() {
         repeat(2) { pushKey() }
     }
 
-    @Test fun twoZeros() = play(85) {
-        fun zero(index: Int) = onScreen { (this as TwoZeros).zerosAt[index] }
-        drag(zero(0), 60f to 88f)
-        rest(500)
-        assertEquals(10, filled())
-        drag(zero(1), 120f to 88f)
-        rest(300)
+    @Test fun missingZero() = play(85) {
+        drag(onScreen { (this as MissingZero).moonAt }, onScreen { (this as MissingZero).socketAt })
+        rest(700)
     }
 
-    @Test fun twoZeros_onTheLeft() = mistake(85, highest = 1) {
-        fun zero(index: Int) = onScreen { (this as TwoZeros).zerosAt[index] }
-        drag(zero(0), -90f to 88f)
-        rest(400)
-        drag(zero(1), -90f to 88f)
-        rest(400)
+    @Test fun missingZero_besideTheSocket() = mistake(85, highest = 10) {
+        val home = onScreen { (this as MissingZero).moonAt }
+        for (place in listOf(home.first + 90 to home.second, 21f to 200f, -95f to 90f)) {
+            drag(onScreen { (this as MissingZero).moonAt }, place)
+            press(on(-37f, 90f))
+            rest(2_500)
+        }
     }
 
     @Test fun shoeLace() = play(91) { drag(205f to 152f, 280f to 180f) }

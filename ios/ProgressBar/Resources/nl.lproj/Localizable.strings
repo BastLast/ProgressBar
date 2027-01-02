@@ -195,8 +195,8 @@
 "hint_83_2" = "Hij zit achter het icoon. Druk er langer op dan anders.";
 "hint_84_1" = "Om hulp vragen is geen schande.";
 "hint_84_2" = "Nog eens! Druk nog eens op de ‘?’.";
-"hint_85_1" = "Een nul is niets waard. Nou ja, hangt ervan af waar.";
-"hint_85_2" = "Vóór de 1 tellen ze niet mee.";
+"hint_85_1" = "Er ontbreekt een nul.";
+"hint_85_2" = "Kijk omhoog: er straalt er al een.";
 "hint_86_1" = "Er zit nog meer in.";
 "hint_86_2" = "Kapot of niet, de munten vallen naar beneden. Waar is beneden?";
 "hint_87_1" = "Vol, maar flinterdun.";
@@ -330,7 +330,7 @@
 "scene82" = "Een weg met bomen erlangs tot aan de horizon, een piepkleine balk helemaal achteraan, en brede strepen op de voorgrond";
 "scene83" = "Het beginscherm van een telefoon. Een vinger drukt lang op het icoon van het spel, en ernaast gaat een ballonnetje open";
 "scene84" = "Een schipbreukeling op een piepklein eiland met een palmboom fluit alsof er niets aan de hand is; de balk is de horizon, met aan het andere eind een piepklein schip";
-"scene85" = "Een neonreclame onder de balk zegt 1 procent; twee nullen zijn ervan af gevallen op de stoep, uit";
+"scene85" = "Een neonreclame onder de balk zegt 10 procent; de laatste buis ontbreekt en de lege houder vonkt. Boven de daken staat de volle maan";
 "scene86" = "Een spaarvarken onder de balk, met een munt half uit de gleuf op zijn rug";
 "scene87" = "Een volle, heel dunne balk, die af en toe opzwelt";
 "scene88" = "Nacht boven een weide. Er moeten schapen geteld worden, tot een miljoen: op een bord staat “+ 8”, en de 8 hangt maar aan één spijker";
