@@ -24,8 +24,8 @@ enum Hardcore {
 
     // MARK: The ranking
 
-    /// The identifier in App Store Connect, whose scores are whole numbers, the lowest first. Empty, there is no ranking.
-    static let ranking = ""
+    /// The identifier in App Store Connect, whose scores are numbers with three decimals, the lowest first. Empty, there is no ranking.
+    static let ranking = "com.bastlast.progressbar.hardcore"
     /// Twelve falls in 95 minutes are 12095: the minutes, never more than that, only tell equals apart.
     static func score(falls: Int, time: TimeInterval) -> Int { falls * 1000 + min(999, Int(time / 60)) }
     /// No climb is shorter than that, whoever plays: it is not sent.

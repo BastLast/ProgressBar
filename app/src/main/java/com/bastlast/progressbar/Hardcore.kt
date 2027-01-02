@@ -38,7 +38,7 @@ object Hardcore {
     // The ranking
 
     /** What the Play Console calls it: whole numbers with three decimals, the lowest first. Empty, there is no ranking. */
-    const val RANKING = ""
+    const val RANKING = "CgkI14yi64wTEAIQHw"
 
     /** Twelve falls in 95 minutes are 12095: the minutes, never more than that, only tell equals apart. */
     fun score(falls: Int, time: Long): Long = falls * 1_000L + (time / 60_000).coerceAtMost(999)
