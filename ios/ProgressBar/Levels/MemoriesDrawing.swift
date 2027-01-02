@@ -166,8 +166,8 @@ extension Crayon {
         write(third, 190, y, size, ink)
     }
 
-    /// 48: the dial of the tower, until the fog hides it, and its bell.
-    func smallTower(_ x: CGFloat, _ y: CGFloat, _ turn: CGFloat, _ hidden: CGFloat, _ ring: CGFloat) {
+    /// 48: the dial of the tower, and its bell.
+    func smallTower(_ x: CGFloat, _ y: CGFloat, _ turn: CGFloat, _ ring: CGFloat) {
         at(x, y) {
             fill(through(-46, -44, 0, -72, 46, -44), fill)
             box(-40, -44, 40, 62, 5, shade(0.3))
@@ -186,10 +186,6 @@ extension Crayon {
                     $0.bend(11, 14, 18, 20)
                     $0.close()
                 }, fill)
-            }
-            if hidden > 0.02 {
-                each(9) { puff in disc(-44 + mod(puff, 3) * 44 + (1 - hidden) * 190 + 4 * sin(time + puff), -52 + (puff - mod(puff, 3)) / 3 * 46, 36, shade(0.26)) }
-                write("?", (1 - hidden) * 190, 0, 44, shade(0.6))
             }
         }
     }

@@ -138,6 +138,8 @@ final class StretchBar: Level {
     private func sing() {
         silent = wanted == 0 ? StretchBar.breath * 0.7 : 0.09
         sung += 1
+        // Opened, it climbs; left alone, it only sighs
+        Sounds.shared.play(.accordion, share: wanted == 0 ? 0.45 : 1, degree: wanted == 0 ? sung % 2 * 2 : Int(open * 6))
         let note = UIView(), x = max(84, half * (0.35 + 0.6 * abs(CGFloat(sin(clock * 37)))))
         stage.insertSubview(note, belowSubview: body)
         note.piece(fill: paint.fill) { $0.disc(0, 0, 8, 6); $0.apply(.init(rotationAngle: -0.35)) }

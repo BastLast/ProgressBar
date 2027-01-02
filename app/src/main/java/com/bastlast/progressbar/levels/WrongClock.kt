@@ -116,6 +116,7 @@ class WrongClock : Level() {
     private fun between(from: Float, to: Float) = ((to - from) % 360 + 540) % 360 - 180
 
     private fun step(seconds: Float) {
+        if (away() <= CLOSE_ENOUGH && correctFor == 0f) play(Sound.CUCKOO)
         correctFor = if (away() <= CLOSE_ENOUGH) correctFor + seconds else 0f
         filled = (correctFor * FULL).toInt()
         no = max(0f, no - seconds / 1.1f)

@@ -172,8 +172,8 @@ internal fun Crayon.threeNumbers(y: Float, first: String, second: String, third:
     write(third, 190f, y, size, ink)
 }
 
-/** 48: the dial of the tower, until the fog hides it, and its bell. */
-internal fun Crayon.smallTower(x: Float, y: Float, turn: Float, hidden: Float, ring: Float) {
+/** 48: the dial of the tower, and its bell. */
+internal fun Crayon.smallTower(x: Float, y: Float, turn: Float, ring: Float) {
     at(x, y) {
         fill(through(-46f, -44f, 0f, -72f, 46f, -44f), fill)
         box(-40f, -44f, 40f, 62f, 5f, shade(0.3f))
@@ -192,10 +192,6 @@ internal fun Crayon.smallTower(x: Float, y: Float, turn: Float, hidden: Float, r
                 bend(11f, 14f, 18f, 20f)
                 close()
             }, fill)
-        }
-        if (hidden > 0.02f) {
-            each(9) { puff -> disc(-44 + mod(puff, 3f) * 44 + (1 - hidden) * 190 + 4 * sin(time + puff), -52 + (puff - mod(puff, 3f)) / 3 * 46, 36f, shade(0.26f)) }
-            write("?", (1 - hidden) * 190, 0f, 44f, shade(0.6f))
         }
     }
 }

@@ -21,6 +21,8 @@ final class DrumStand: Chalk {
     func hit(_ which: Int) {
         hits[which] = 1
         beat = 1
+        // The one of three strokes is small, so higher
+        Sounds.shared.play(strokes[which] == 1 ? .cymbal : .drum, degree: strokes[which] == 3 ? 4 : 0)
     }
 
     /// Out of rhythm: nobody moves any more.

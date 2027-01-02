@@ -160,6 +160,8 @@ final class VolumeUp: Level {
     private func live(_ dt: CGFloat) {
         age += dt
         loud = loud.towards(CGFloat(filled) / 100, 9, dt)
+        // Hardly heard: the phone itself is being turned up
+        if Int(beat + dt * 2) != Int(beat) { Sounds.shared.play(.drum, share: Float(0.12 + 0.2 * loud), degree: Int(beat) % 4 == 3 ? 4 : 0) }
         beat += dt * 2
         spread += dt * (0.35 + 0.35 * loud)
         reel += dt * (50 + 130 * loud) * .pi / 180

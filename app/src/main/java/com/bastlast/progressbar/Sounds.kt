@@ -30,7 +30,17 @@ enum class Sound(@param:RawRes val file: Int, val volume: Float) {
     PEEL(R.raw.level_63_peel, 0.45f),
     CLICK(R.raw.level_65_click, 0.5f),
     PURR(R.raw.level_97_purr_sleepy, 1.0f),
-    PURR_ACTIVE(R.raw.level_97_purr_active, 0.7f)
+    PURR_ACTIVE(R.raw.level_97_purr_active, 0.7f),
+    TROMBONE(R.raw.level_8_trombone, 0.4f),
+    WHISTLE(R.raw.level_13_whistle, 0.4f),
+    DRUM(R.raw.level_15_drum, 0.6f),
+    CYMBAL(R.raw.level_15_cymbal, 0.4f),
+    ACCORDION(R.raw.level_22_accordion, 0.35f),
+    BELL(R.raw.level_32_bell, 0.7f),
+    HORN(R.raw.level_37_horn, 0.4f),
+    PARROT(R.raw.level_52_parrot, 0.45f),
+    CUCKOO(R.raw.level_58_cuckoo, 0.55f),
+    TUNE(R.raw.level_84_tune, 0.3f)
 }
 
 /**
@@ -110,8 +120,8 @@ object Sounds {
         }
     }
 
-    /** Keeps a sound going round, at a [share] of its volume: to be told again as it changes, and 0 stops it. */
-    fun loop(context: Context, sound: Sound, share: Float) {
+    /** Keeps a sound going round, at a [share] of its volume and [speed] times as fast: to be told again as it changes, and 0 stops it. */
+    fun loop(context: Context, sound: Sound, share: Float, speed: Float = 1f) {
         if (share <= 0 || screens == 0 || !isOn(context)) {
             stop(sound)
             return
@@ -119,12 +129,13 @@ object Sounds {
         val volume = sound.volume * share
         streams[sound]?.let {
             pool?.setVolume(it, volume, volume)
+            pool?.setRate(it, speed)
             return
         }
-        val stream = pool?.play(loaded.getValue(sound), volume, volume, 2, -1, 1f) ?: 0
+        val stream = pool?.play(loaded.getValue(sound), volume, volume, 2, -1, speed) ?: 0
         if (stream != 0) {
             streams[sound] = stream
-            listener?.invoke(sound, 1f)
+            listener?.invoke(sound, speed)
         }
     }
 

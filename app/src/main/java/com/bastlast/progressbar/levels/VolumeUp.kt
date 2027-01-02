@@ -10,6 +10,8 @@ import androidx.annotation.VisibleForTesting
 import androidx.core.graphics.withRotation
 import androidx.core.graphics.withTranslation
 import com.bastlast.progressbar.R
+import com.bastlast.progressbar.Scale
+import com.bastlast.progressbar.Sound
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.exp
@@ -92,6 +94,8 @@ class VolumeUp : Level() {
             if (waited > PATIENCE) fall()
         }
         loud = loud.towards(filled / FULL.toFloat(), 9f, seconds)
+        // Hardly heard, as on iPhone
+        if ((beat + seconds * 2).toInt() != beat.toInt()) play(Sound.DRUM, Scale.higher(if (beat.toInt() % 4 == 3) 7 else 0), 0.12f + 0.2f * loud)
         beat += seconds * 2
         rings += seconds * (0.35f + 0.35f * loud)
         reels += seconds * (50 + 130 * loud)

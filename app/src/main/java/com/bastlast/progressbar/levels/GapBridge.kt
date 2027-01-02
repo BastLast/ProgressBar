@@ -1,5 +1,6 @@
 package com.bastlast.progressbar.levels
 
+import com.bastlast.progressbar.Sound
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
@@ -33,7 +34,11 @@ internal class GapBridge(scene: Scene) : Chalk(scene) {
     /** The horn: a van that is asked nothing waits with patience, then less. */
     private val honks: Float get() = pick(!isFitted && !calm && mod(time, 4.2f) > 3.7f, 1f, 0f)
 
+    private var wasHonking = false
+
     override fun live(seconds: Float) {
+        if (honks > 0f && !wasHonking) noise(Sound.HORN)
+        wasHonking = honks > 0f
         glow = max(0f, glow - seconds * 1.3f)
         splash = max(0f, splash - seconds * 1.4f)
         hop = near(hop, pick(gone > 0f && gone < 1f, 1f, honks), 12f, seconds)

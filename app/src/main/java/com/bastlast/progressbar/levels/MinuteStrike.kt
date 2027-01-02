@@ -10,6 +10,7 @@ import androidx.core.graphics.withTranslation
 import androidx.core.view.doOnLayout
 import androidx.core.view.updateLayoutParams
 import com.bastlast.progressbar.R
+import com.bastlast.progressbar.Sound
 import java.util.TimeZone
 import kotlin.math.PI
 import kotlin.math.abs
@@ -70,6 +71,7 @@ class MinuteStrike : Level(R.layout.clock) {
         struck = 0f
         isRung = strikes()
         if (isRung) {
+            play(Sound.BELL)
             // He is there, were it a little early
             if (isHard) x = bell - 54
             filled = FULL

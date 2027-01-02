@@ -26,7 +26,11 @@ final class GapBridge: Chalk {
     /// The horn: a van that is asked nothing waits with patience, then less.
     private var honks: CGFloat { pick(!isFitted && !calm && mod(time, 4.2) > 3.7, 1, 0) }
 
+    private var wasHonking = false
+
     override func live(_ seconds: CGFloat) {
+        if honks > 0 && !wasHonking { Sounds.shared.play(.horn) }
+        wasHonking = honks > 0
         glow = max(0, glow - seconds * 1.3)
         splash = max(0, splash - seconds * 1.4)
         hop = near(hop, pick(gone > 0 && gone < 1, 1, honks), 12, seconds)

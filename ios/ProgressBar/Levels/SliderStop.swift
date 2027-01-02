@@ -70,6 +70,8 @@ final class SliderStop: Level {
         right = right.towards(value >= SliderStop.almostFull ? 1 : CGFloat(value) / 160, 14, dt)
         horn.redraw()
         air.redraw()
+        // The longer its slide, the lower it goes
+        Sounds.shared.loop(.trombone, share: thumb.isHeld && !isEnded ? Float(blow * (0.6 + 0.4 * right)) : 0, semitones: -7 * Float(shown))
     }
 
     private func paint(_ crayon: Crayon) {

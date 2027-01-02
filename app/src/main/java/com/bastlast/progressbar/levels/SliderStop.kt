@@ -8,7 +8,10 @@ import androidx.annotation.VisibleForTesting
 import androidx.core.view.doOnLayout
 import androidx.core.view.updateLayoutParams
 import com.bastlast.progressbar.R
+import com.bastlast.progressbar.Sound
+import com.bastlast.progressbar.Sounds
 import kotlin.math.min
+import kotlin.math.pow
 import kotlin.math.sin
 
 /**
@@ -56,6 +59,7 @@ class SliderStop : Level(R.layout.slider) {
 
             override fun onStopTrackingTouch(seekBar: SeekBar) {
                 isHeld = false
+                Sounds.stop(Sound.TROMBONE)
                 if (isHard) {
                     fall()
                     return
@@ -64,6 +68,12 @@ class SliderStop : Level(R.layout.slider) {
                 filled = if (value >= ALMOST_FULL) FULL else value.toInt()
             }
         })
+    }
+
+    override fun onPause() {
+        super.onPause()
+        isHeld = false
+        Sounds.stop(Sound.TROMBONE)
     }
 
     /** Under the finger, the slider of the phone is the slide of the trombone. */
@@ -85,6 +95,8 @@ class SliderStop : Level(R.layout.slider) {
         shown = shown.towards(position, 26f, seconds)
         blow = blow.towards(if (isHeld || filled == FULL) 1f else 0f, 12f, seconds)
         right = right.towards(if (value >= ALMOST_FULL) 1f else value / 160, 14f, seconds)
+        // The longer its slide, the lower it goes
+        Sounds.loop(this, Sound.TROMBONE, if (isHeld) blow * (0.6f + 0.4f * right) else 0f, 2f.pow(-7 * shown / 12))
         if (!isHard || !isHeld || filled == FULL) return
         listen()
         held = if (value >= GOOD) held + seconds else (held - seconds).coerceAtLeast(0f)

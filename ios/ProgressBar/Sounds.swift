@@ -25,6 +25,10 @@ final class Sounds {
         case ring = "level_61_ring", peel = "level_63_peel", click = "level_65_click"
         /// A real cat, asleep then about to roll over; they go round, one giving way to the other.
         case purr = "level_97_purr_sleepy", purrActive = "level_97_purr_active"
+        /// Goes round too, as high as its slide is short.
+        case trombone = "level_8_trombone"
+        case whistle = "level_13_whistle", drum = "level_15_drum", cymbal = "level_15_cymbal", accordion = "level_22_accordion"
+        case bell = "level_32_bell", horn = "level_37_horn", parrot = "level_52_parrot", cuckoo = "level_58_cuckoo", tune = "level_84_tune"
 
         var volume: Float {
             switch self {
@@ -34,7 +38,13 @@ final class Sounds {
             case .net: return 0.55
             case .ring, .peel: return 0.45
             case .purr: return 1
-            case .purrActive: return 0.7
+            case .purrActive, .bell: return 0.7
+            case .trombone, .whistle, .cymbal, .horn: return 0.4
+            case .drum: return 0.6
+            case .accordion: return 0.35
+            case .parrot: return 0.45
+            case .cuckoo: return 0.55
+            case .tune: return 0.3
             }
         }
     }
@@ -59,7 +69,7 @@ final class Sounds {
     private var voices: [(player: AVAudioPlayerNode, pitch: AVAudioUnitVarispeed)] = []
     private var turn = 0
     /// Apart from the voices, for no other noise to take its place.
-    private let looped: [Noise: AVAudioPlayerNode] = [.purr: AVAudioPlayerNode(), .purrActive: AVAudioPlayerNode()]
+    private let looped = Dictionary(uniqueKeysWithValues: [Noise.purr, .purrActive, .trombone].map { ($0, (player: AVAudioPlayerNode(), pitch: AVAudioUnitVarispeed())) })
     /// Those that go round, and when each was last told of.
     private(set) var looping: [Noise: CFTimeInterval] = [:]
     /// That of their files, untouched: turning them into another would leave a gap where they loop.
@@ -100,9 +110,10 @@ final class Sounds {
     func play(_ noise: Noise, share: Float = 1, degree: Int = 0) { play(file: noise.rawValue, noise.volume * share, degree, every: noise == .ring ? 0.28 : 0.09) }
 
     /// Keeps a noise going round, at a share of its volume: to be told again at each frame, and 0 stops it. Told
-    /// nothing more, as when the level is left or frozen, it falls silent by itself.
-    func loop(_ noise: Noise, share: Float) {
-        guard isOn, share > 0, let player = looped[noise] else { endLoop(noise); return }
+    /// nothing more, as when the level is left or frozen, it falls silent by itself. Higher or lower by some semitones.
+    func loop(_ noise: Noise, share: Float, semitones: Float = 0) {
+        guard isOn, share > 0, let (player, pitch) = looped[noise] else { endLoop(noise); return }
+        pitch.rate = pow(2, semitones / 12)
         let isNew = looping[noise] == nil
         looping[noise] = CACurrentMediaTime()
         if !isNew { player.volume = noise.volume * share; return }
@@ -125,7 +136,7 @@ final class Sounds {
     }
 
     private func endLoop(_ noise: Noise) {
-        guard looping.removeValue(forKey: noise) != nil, let player = looped[noise], player.engine != nil else { return }
+        guard looping.removeValue(forKey: noise) != nil, let player = looped[noise]?.player, player.engine != nil else { return }
         player.stop()
     }
 
@@ -175,7 +186,7 @@ final class Sounds {
                 engine.attach(voice.pitch)
                 voices.append(voice)
             }
-            looped.values.forEach(engine.attach)
+            for one in looped.values { engine.attach(one.player); engine.attach(one.pitch) }
             connect()
         }
         if engine.isRunning { return true }
@@ -189,7 +200,10 @@ final class Sounds {
             engine.connect(voice.player, to: voice.pitch, format: format)
             engine.connect(voice.pitch, to: engine.mainMixerNode, format: format)
         }
-        for player in looped.values { engine.connect(player, to: engine.mainMixerNode, format: loopFormat) }
+        for one in looped.values {
+            engine.connect(one.player, to: one.pitch, format: loopFormat)
+            engine.connect(one.pitch, to: engine.mainMixerNode, format: loopFormat)
+        }
         #if DEBUG && targetEnvironment(simulator)
         // Played in full, but not on the speakers of who runs the tests
         if !UserDefaults.standard.bool(forKey: "heard") { engine.mainMixerNode.outputVolume = 0 }

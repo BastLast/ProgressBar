@@ -59,6 +59,7 @@ final class MinuteStrike: Level {
         struck = 0
         isRung = strikes
         if strikes {
+            after(MinuteStrike.swing) { Sounds.shared.play(.bell) }
             // He is there, were it a little early
             if isHard { x = bell - 54 }
             filled = 100

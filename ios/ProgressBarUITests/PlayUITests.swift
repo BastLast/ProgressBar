@@ -3,7 +3,7 @@ import XCTest
 /// Real fingers on the real game. The points are those of its canvas, as the levels are drawn on it.
 class Player: XCTestCase {
     let app = XCUIApplication()
-    private var zoom: CGFloat = 1, corner = CGPoint.zero
+    var zoom: CGFloat = 1, corner = CGPoint.zero
     var W: CGFloat = 0, H: CGFloat = 0
     var barY: CGFloat { (H * 0.428).rounded() }
     var below: CGFloat { barY + (H - barY) / 2 }
@@ -55,6 +55,12 @@ class Player: XCTestCase {
         XCTFail("the game does not leave the screen")
     }
 
+    /// Something drawn where it pleases, taken by its middle and moved by so much.
+    func pull(_ element: XCUIElement, _ x: CGFloat, _ y: CGFloat) {
+        let from = element.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        from.press(forDuration: 0.3, thenDragTo: from.withOffset(CGVector(dx: x * zoom, dy: y * zoom)))
+    }
+
     func at(_ x: CGFloat, _ y: CGFloat) -> XCUICoordinate {
         app.windows.firstMatch.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: corner.x + x * zoom, dy: corner.y + y * zoom))
     }
@@ -68,7 +74,7 @@ final class FirstTouchTests: Player {
     func testOneButton() { open(1); for _ in 0..<5 { app.buttons["key"].tap() }; assertWon(1) }
     func testTwoButtons() { open(2); for turn in 0..<8 { app.buttons[turn % 2 == 0 ? "left" : "right"].tap() }; assertWon(2) }
     func testRollingBall() { open(4); for _ in 0..<5 { drag(W * 0.3, H * 0.8, W * 0.6, H * 0.8) }; assertWon(4) }
-    func testSliderStop() { open(8); drag(W / 2 - 160, below, W / 2 - 160 + 256, below, hold: 0.3); assertWon(8) }
+    func testSliderStop() { open(8); pull(app.otherElements["thumb"], 220 * 0.62, 0); assertWon(8) }
     /// The system gives its keyboard back to a field on the way in, even one that has just left the screen.
     func testTheKeyboardGoesWithItsLevel() {
         for mode in [["-hard", "YES"], []] {
@@ -126,7 +132,7 @@ final class ObjectTests: Player {
     }
     func testSticker() { open(63); drag(W - 45, H - 35, W * 0.25, H * 0.25); assertWon(63) }
     func testSwappedDigits() { open(71); sleep(2); drag(W / 2 - 33, barY / 2, W / 2 + 45, barY / 2); sleep(1); drag(W / 2 + 33, barY / 2, W / 2 + 120, barY); assertWon(71) }
-    func testWrongOnPurpose() { open(73); for _ in 0..<6 { app.buttons["left"].tap() }; assertWon(73) }
+    func testWrongOnPurpose() { open(73); for _ in 0..<5 { app.buttons[app.buttons["left"].label == "−" ? "left" : "right"].tap() }; assertWon(73) }
     func testUnlockedPadlock() {
         open(76)
         let here = number.label
@@ -147,11 +153,13 @@ final class ObjectTests: Player {
     }
     func testTwoZeros() {
         open(85)
-        drag(W * 0.24, H - 76, W / 2 + 150, barY + 34)
-        drag(W * 0.76, H - 76, W / 2 + 150, barY + 34)
+        for index in 0..<2 {
+            let zero = app.otherElements["zero\(index)"], place = zero.frame
+            pull(zero, (at(W / 2 + 140, 0).screenPoint.x - place.midX) / zoom, (at(0, barY + 60).screenPoint.y - place.midY) / zoom)
+        }
         assertWon(85)
     }
-    func testAroundTheScreen() { open(90); drag(W * 0.3, H * 0.25, W * 0.7, H * 0.25); sleep(4); for side in [-0.2, 0.2, -0.2, 0.2] as [CGFloat] { drag(W * (0.5 - side), H * 0.25, W * (0.5 + side), H * 0.25); sleep(2) }; assertWon(90) }
+    func testAroundTheScreen() { open(90); drag(W * 0.3, H * 0.25, W * 0.7, H * 0.25); sleep(6); for side in [-0.2, 0.2, -0.2, 0.2] as [CGFloat] { drag(W * (0.5 - side), H * 0.25, W * (0.5 + side), H * 0.25); sleep(3) }; assertWon(90) }
     func testShoeLace() { open(91); drag(W / 2 + 210, barY + 150, W / 2 + 290, H - 20); assertWon(91) }
     /// One too many first, then all by the bar: dragged, then touched.
     func testPouringGlasses() {
@@ -295,7 +303,7 @@ final class UprightTests: Player {
 
     func testMissingPiece() { open(37); snap("37"); drag(W / 2, below, W / 2 + 10, barY); assertWon(37) }
     func testGoBack() { open(33); snap("33"); for _ in 0..<3 { drag(4, H / 2, W * 0.4, H / 2) }; assertWon(33) }
-    func testAroundTheScreen() { open(90); snap("90"); for side in [-0.2, 0.2, -0.2, 0.2] as [CGFloat] { drag(W * (0.5 - side), H * 0.25, W * (0.5 + side), H * 0.25); sleep(2) }; assertWon(90) }
+    func testAroundTheScreen() { open(90); snap("90"); for side in [-0.2, 0.2, -0.2, 0.2] as [CGFloat] { drag(W * (0.5 - side), H * 0.25, W * (0.5 + side), H * 0.25); sleep(3) }; assertWon(90) }
 
     /// From the edge of the screen itself, well above the level.
     func testHiddenBar() {
@@ -380,7 +388,7 @@ final class SystemTests: Player {
         launch()
         let cup = app.buttons["cup"]
         XCTAssertTrue(cup.waitForExistence(timeout: 30))
-        XCTAssertTrue(cup.label.contains("0/19"))
+        XCTAssertTrue(cup.label.contains("0/38"))
         cup.tap()
         // Never silence: either the sign-in of Apple, which is another process, or the words of the game
         let words = app.staticTexts["Game Center did not connect"]

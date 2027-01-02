@@ -1,5 +1,6 @@
 package com.bastlast.progressbar.levels
 
+import com.bastlast.progressbar.Sound
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
@@ -31,6 +32,7 @@ internal class ParrotChest(scene: Scene) : Chalk(scene) {
 
     fun speak() {
         word = 1f
+        noise(Sound.PARROT)
     }
 
     override fun live(seconds: Float) {
@@ -39,7 +41,7 @@ internal class ParrotChest(scene: Scene) : Chalk(scene) {
         nextWord -= seconds
         if (nextWord < 0f && !isOpen) {
             nextWord = 3.2f
-            word = 1f
+            speak()
         }
         open = pick(isOpen, min(1f, open + seconds * 4.5f), 0f)
         flight = pick(isOpen, flight + seconds, 0f)

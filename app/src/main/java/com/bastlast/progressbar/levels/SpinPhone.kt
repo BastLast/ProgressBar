@@ -14,6 +14,7 @@ import androidx.core.graphics.withTranslation
 import androidx.core.view.doOnLayout
 import androidx.core.view.isInvisible
 import com.bastlast.progressbar.R
+import com.bastlast.progressbar.Scale
 import com.bastlast.progressbar.Sound
 import kotlin.math.PI
 import kotlin.math.abs
@@ -51,6 +52,7 @@ class SpinPhone : SensorLevel(Sensor.TYPE_GYROSCOPE) {
     private var bump = 0f
     private val notes = mutableListOf<Note>()
     private var nextNote = 1f
+    private var played = 0
 
     private val middle get() = -scene.reach + 152
 
@@ -129,6 +131,7 @@ class SpinPhone : SensorLevel(Sensor.TYPE_GYROSCOPE) {
         nextNote -= seconds * if (isWon) 6f else max(0f, pace) * 0.9f
         if (nextNote <= 0) {
             nextNote = 1f
+            play(Sound.ACCORDION, Scale.higher(TUNE[played++ % TUNE.size]), 0.5f)
             notes += Note(tip().first + 50, tip().second - 40, if (notes.size % 2 == 0) -0.25f else 0.2f)
         }
         notes.removeAll {
@@ -226,6 +229,8 @@ class SpinPhone : SensorLevel(Sensor.TYPE_GYROSCOPE) {
     }
 
     private companion object {
+        val TUNE = listOf(0, 4, 7, 4, 9, 7)
+
         const val NANOSECONDS = 1e9
 
         /** What is enough of a turn in the HARDCORE mode, and how much further it may go: a hand does not stop at once. */

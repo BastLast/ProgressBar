@@ -12,6 +12,8 @@ import androidx.core.graphics.withTranslation
 import androidx.core.view.doOnLayout
 import androidx.core.view.isInvisible
 import com.bastlast.progressbar.R
+import com.bastlast.progressbar.Scale
+import com.bastlast.progressbar.Sound
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -45,6 +47,7 @@ class StretchBar : Level() {
     private var from: Float? = null
     private val notes = mutableListOf<Note>()
     private var nextNote = 1f
+    private var sung = 0
     private val path = Path()
 
     /** From its middle to where the bellows end. */
@@ -109,6 +112,9 @@ class StretchBar : Level() {
         nextNote -= seconds
         if (nextNote < 0 && speed > 0.03f) {
             nextNote = if (wanted == 0f) BREATH_SECONDS * 0.7f else 0.09f
+            // Opened, it climbs; left alone, it only sighs
+            sung++
+            if (wanted == 0f) play(Sound.ACCORDION, Scale.higher(sung % 2 * 4), 0.45f) else play(Sound.ACCORDION, Scale.speed((open * 100).toInt()))
             val side = if (notes.size % 2 == 0) 1 else -1
             notes += Note(side * (half * (0.35f + 0.6f * abs(sin(scene.time * 37)))).coerceAtLeast(84f), notes.size % 3 != 1)
         }

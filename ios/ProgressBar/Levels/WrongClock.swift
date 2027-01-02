@@ -88,6 +88,7 @@ final class WrongClock: Level {
 
     override func tick(_ dt: Double) {
         reading.set(String(format: "%d:%02d", minutes < 60 ? 12 : Int(minutes) / 60, Int(minutes) % 60))
+        if off <= 4 && right == 0 { Sounds.shared.play(.cuckoo) }
         right = off <= 4 ? right + dt : 0
         filled = right * 100
         live(dt)

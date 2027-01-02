@@ -62,7 +62,7 @@ final class HardFinale {
         case .numbers:
             for one in 0..<3 where abs(p.x - CGFloat(one - 1) * 190) < 90 && abs(p.y - HardFinale.y) < 56 { press(one == place, 0.34, then: deal); break }
         case .ledges where p.distance(to: button) < 52: press(true, 0.26, then: leave)
-        case .bell where isOn(p, HardFinale.key): press(abs(second - HardFinale.strikes) <= 1, 1) {}
+        case .bell where isOn(p, HardFinale.key): press(abs(second - HardFinale.strikes) <= 0.5, 1) {}
         // A moment of grace: the finger may still be on its way from the one before
         case .hands where waited > 0.7: fall()
         default: break
@@ -242,8 +242,7 @@ final class HardFinale {
             on.buddy(button.x, button.y, 0.8, (goal / 90).clamped(-1, 1), 0.3, 0, stayed * 16, jump < 1 ? 1 : 0, done)
             on.plainKey(button.x, button.y, "+", on.fill, 0.8)
         case .bell:
-            let hidden = ((second - 4) * 3).clamped(0, 1) * (1 - ((second - HardFinale.strikes - 1) * 4).clamped(0, 1))
-            on.smallTower(-90, y - 4, second / HardFinale.strikes, hidden, 0)
+            on.smallTower(-90, y - 4, second / HardFinale.strikes, 0)
             on.plainKey(HardFinale.key, y, "+", on.fill, small)
         case .hands:
             let more = min(1, waited / 2)

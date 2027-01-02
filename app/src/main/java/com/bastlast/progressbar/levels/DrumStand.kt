@@ -1,5 +1,6 @@
 package com.bastlast.progressbar.levels
 
+import com.bastlast.progressbar.Sound
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.sin
@@ -27,6 +28,8 @@ internal class DrumStand(scene: Scene) : Chalk(scene) {
     fun hit(which: Int) {
         hits[which] = 1f
         beat = 1f
+        // The one of three strokes is small, so higher
+        noise(if (strokes[which] == 1) Sound.CYMBAL else Sound.DRUM, semitones = if (strokes[which] == 3) 7 else 0)
     }
 
     /** Out of rhythm: nobody moves any more. */

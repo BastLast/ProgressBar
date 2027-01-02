@@ -14,6 +14,8 @@ import androidx.core.graphics.withTranslation
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import com.bastlast.progressbar.R
+import com.bastlast.progressbar.Scale
+import com.bastlast.progressbar.Sound
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -130,6 +132,9 @@ class AskForHelp : Level() {
     private fun puff(big: Boolean) {
         for (ring in 0 until if (big) 3 else 1) puffs += Puff(shipX - bow * 8 * size - ring * 7 * size, shipY - 66 * size - ring * 6 * size, (if (big) 9 else 4) * size)
     }
+
+    /** The last phrase the castaway whistled. */
+    private var phrase = 0
 
     private fun step(seconds: Float) {
         quiet += seconds
@@ -359,6 +364,9 @@ class AskForHelp : Level() {
     }
 
     private fun Canvas.whistle() {
+        val whistled = (scene.time / 1.6f).toInt()
+        if (whistled != phrase) play(Sound.TUNE, Scale.higher(listOf(0, 4, 2, 0)[whistled % 4]))
+        phrase = whistled
         for (note in 0..1) {
             val way = (scene.time / 1.6f + note * 0.5f) % 1
             val colour = scene.fill.faded(1.5f * (1 - way))

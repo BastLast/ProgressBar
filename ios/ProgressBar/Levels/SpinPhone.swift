@@ -23,7 +23,7 @@ final class SpinPhone: Level {
     private var angle: CGFloat = 0, speed = SpinPhone.turn, grip: CGFloat?
     /// How far the arm is along its way, from 0 to 1, and how high it jumps.
     private var way: CGFloat = 0, bump: CGFloat = 0
-    private var notes: [Note] = [], nextNote: CGFloat = 1
+    private var notes: [Note] = [], nextNote: CGFloat = 1, played = 0
 
     private var reach: CGFloat { barWidth / 2 }
     private var middle: CGFloat { 152 - reach }
@@ -106,6 +106,8 @@ final class SpinPhone: Level {
         nextNote -= CGFloat(dt) * (isWon ? 6 : max(0, pace) * 0.9)
         if nextNote <= 0 {
             nextNote = 1
+            Sounds.shared.play(.accordion, share: 0.5, degree: [0, 2, 4, 2, 5, 4][played % 6])
+            played += 1
             let lean = self.lean * .pi / 180
             notes.append(Note(x: pivot - long * cos(lean) + 50, y: SpinPhone.pivotY - long * sin(lean) - 40, lean: notes.count % 2 == 0 ? -14 : 11))
         }
@@ -114,10 +116,10 @@ final class SpinPhone: Level {
             notes[index].y -= 90 * CGFloat(dt)
             notes[index].x += sin(CGFloat(notes[index].age) * 5 + notes[index].lean * 0.16) * 40 * CGFloat(dt)
         }
-        let played = !notes.isEmpty
+        let wasPlaying = !notes.isEmpty
         notes.removeAll { $0.age > SpinPhone.noteSeconds }
         arm.redraw()
-        if played { air.redraw() }
+        if wasPlaying { air.redraw() }
     }
 
     private func disc(_ on: Picture) {

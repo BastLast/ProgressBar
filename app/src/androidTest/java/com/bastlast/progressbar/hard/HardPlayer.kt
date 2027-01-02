@@ -137,6 +137,8 @@ abstract class HardPlayer : LevelPlayer() {
     }
 
     @Test fun whoeverWaitsFallsOnce() = ids.forEach { id ->
+        // The fox waits for a card face down: whoever does nothing loses nothing
+        if (id == 27) return@forEach
         openHard(id)
         Level.haste = HASTE
         waitUntil(60) { falls > 0 || hasWonHard(id) }

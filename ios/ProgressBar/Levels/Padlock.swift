@@ -56,7 +56,7 @@ final class Padlock: Level {
         isBoiling = away == 0
         // The last hundredth is for it to whistle
         filled = Double(min(99, 100 - away * 100 / (digits.count * 5)))
-        if isBoiling { tap(.medium); Sounds.shared.play(.click) }
+        if isBoiling { tap(.medium); Sounds.shared.play(.whistle) }
     }
 
     override func tick(_ dt: Double) {

@@ -24,6 +24,7 @@ final class ParrotChest: Chalk {
 
     func speak() {
         word = 1
+        Sounds.shared.play(.parrot)
     }
 
     override func live(_ seconds: CGFloat) {
@@ -32,7 +33,7 @@ final class ParrotChest: Chalk {
         nextWord -= seconds
         if nextWord < 0 && !isOpen {
             nextWord = 3.2
-            word = 1
+            speak()
         }
         open = pick(isOpen, min(1, open + seconds * 4.5), 0)
         flight = pick(isOpen, flight + seconds, 0)

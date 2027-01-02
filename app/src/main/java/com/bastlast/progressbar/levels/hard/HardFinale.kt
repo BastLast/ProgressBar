@@ -91,7 +91,7 @@ internal class HardFinale(private val fall: () -> Unit, private val tap: () -> U
             }
             Memory.NUMBERS -> for (one in 0..2) if (abs(at.x - (one - 1) * 190) < 90 && abs(at.y - Y) < 56) press(one == place, 0.34f, ::deal)
             Memory.LEDGES -> if (hypot(at.x - button.x, at.y - button.y) < 52) press(true, 0.26f, ::leave)
-            Memory.BELL -> if (isOn(at, KEY)) press(second in STRIKES - 1..STRIKES + 1, 1f) {}
+            Memory.BELL -> if (isOn(at, KEY)) press(second in STRIKES - 0.5f..STRIKES + 0.5f, 1f) {}
             // A moment of grace: the finger may still be on its way from the one before
             Memory.HANDS -> if (waited > 0.7f) fall()
             else -> Unit
@@ -289,8 +289,7 @@ internal class HardFinale(private val fall: () -> Unit, private val tap: () -> U
                 plainKey(button.x, button.y, "+", fill, 0.8f)
             }
             Memory.BELL -> {
-                val hidden = ((second - 4) * 3).coerceIn(0f, 1f) * (1 - ((second - STRIKES - 1) * 4).coerceIn(0f, 1f))
-                smallTower(-90f, Y - 4, second / STRIKES, hidden, 0f)
+                smallTower(-90f, Y - 4, second / STRIKES, 0f)
                 plainKey(KEY, Y, "+", fill, 1 - 0.08f * beat)
             }
             Memory.HANDS -> {

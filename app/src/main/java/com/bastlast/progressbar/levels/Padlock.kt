@@ -63,7 +63,7 @@ class Padlock : Level(R.layout.padlock) {
         isBoiling = away == 0
         // The last hundredth is for it to whistle
         filled = min(FULL - 1, FULL - away * FULL / (digits.size * DIGITS / 2))
-        if (isBoiling) play(Sound.CLICK)
+        if (isBoiling) play(Sound.WHISTLE)
     }
 
     private fun step(seconds: Float) {

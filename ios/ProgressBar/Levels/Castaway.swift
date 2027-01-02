@@ -12,7 +12,7 @@ final class Castaway: UIView {
     private let chest = UIView(), face = UIView(), stars = UIView(), tune = UIView(), fishing = UIView()
     private let behind = [Shape(), Shape()], front = [Shape(), Shape()], gun = Shape(), rod = Shape(), string = Shape(), boot = Shape(), float = Shape()
     private let open = Shape(), shut = Shape(), mouth = Shape()
-    private var clock = 0.0
+    private var clock = 0.0, phrase = 0
     /// Whistling, then fishing.
     private static let acts = 12.0
 
@@ -110,6 +110,9 @@ final class Castaway: UIView {
         gun.isHidden = !isFiring
         layFishing(isFishing, act - half, isCalm)
         tune.isHidden = !isIdle
+        let whistled = Int(clock / 1.6)
+        if isIdle && whistled != phrase { Sounds.shared.play(.tune, degree: [0, 2, 1, 0][whistled % 4]) }
+        phrase = whistled
         for (index, note) in tune.subviews.enumerated() {
             let way = CGFloat((clock / 1.6 + Double(index) * 0.5).truncatingRemainder(dividingBy: 1))
             note.center = CGPoint(x: -22 - way * 26, y: Castaway.head + 6 - way * 8 + sin(way * 9) * 3)

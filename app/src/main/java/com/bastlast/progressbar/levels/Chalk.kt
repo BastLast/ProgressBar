@@ -4,6 +4,9 @@ import android.graphics.Canvas
 import android.graphics.Path
 import androidx.core.graphics.withClip
 import androidx.core.graphics.withTranslation
+import com.bastlast.progressbar.Scale
+import com.bastlast.progressbar.Screen
+import com.bastlast.progressbar.Sound
 import kotlin.math.PI
 import kotlin.math.max
 import kotlin.math.min
@@ -50,6 +53,11 @@ internal abstract class Chalk(protected val scene: Scene) {
 
     /** How fast what flies falls faster. */
     protected var weight = 0f
+
+    /** What something drawn is seen to say. */
+    protected fun noise(sound: Sound, share: Float = 1f, semitones: Int = 0) {
+        (scene.context as? Screen)?.play(sound, Scale.higher(semitones), share)
+    }
 
     protected abstract fun picture()
     protected abstract fun live(seconds: Float)
