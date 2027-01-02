@@ -165,10 +165,6 @@ fun Class<out Level>.isPlayableOn(context: Context): Boolean {
     if ((this == SecretSignals::class.java || this == BlindSearch::class.java) && context.getSystemService<Vibrator>()?.hasVibrator() != true) {
         return false
     }
-    // Before Android 11, nothing tells for sure that the player pulled the bars of the system down
-    if (this == HiddenBar::class.java && Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
-        return false
-    }
     if (this == Flashlight::class.java && !context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH)) {
         return false
     }
