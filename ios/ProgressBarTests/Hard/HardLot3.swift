@@ -135,13 +135,23 @@ extension SolveTests {
                 }
             },
             34: {
-                let W = self.level.W, wide = self.level.barWidth, y = self.level.barY
-                self.wait(0.6)
-                for side in [1, -1] as [CGFloat] where !self.isOver {
-                    self.react()
-                    self.dragHard([self.at(W / 2 + side * wide / 2, y), self.at(W / 2 - side * (wide / 2 + 20), y)], in: 0.8)
-                    self.wait(0.3)
+                let level = self.level as! LyingBar
+                var x = level.barLeft + level.barWidth - 4
+                // Goes on for a while once he opens his mouth, then holds still as well as it can
+                func push(for seconds: Double = .infinity, while isSo: () -> Bool = { true }) {
+                    var time = 0.0
+                    while !self.isOver, !level.isHonest, time < seconds, isSo() { x -= 5; level.move(self.near(self.at(x, level.barY))); self.wait(1 / 60); time += 1 / 60 }
                 }
+                self.wait(0.6)
+                self.react()
+                level.down(self.near(self.at(x, level.barY)))
+                while !self.isOver, !level.isHonest {
+                    push { !level.isBreathing }
+                    push(for: self.late())
+                    while !self.isOver, level.isBreathing || level.isSpeaking { level.move(self.near(self.at(x, level.barY))); self.wait(1 / 60) }
+                    self.react()
+                }
+                self.wait(0.7)
             }
         ]
     }
@@ -228,19 +238,38 @@ extension SolveTests {
         XCTAssertEqual(falls, 1)
     }
 
-    func testTheLyingBarPushesBack() {
-        openHard(34)
-        wait(2)
-        let end = at(level.barLeft + level.barWidth, level.barY), half = at(level.W / 2, level.barY)
-        drag([end, half], in: 0.5, up: false)
-        wait(0.4)
-        XCTAssertEqual(falls, 0, "it is seen first")
-        wait(0.5)
-        XCTAssertEqual(falls, 1, "slipped")
-        openHard(34)
-        wait(2)
-        drag([at(level.barLeft + level.barWidth, level.barY), half], in: 0.5)
+    func testThePuppetTellsAnotherLie() {
+        /// Pushed until he speaks, a little further than the nose goes.
+        func speak() -> LyingBar {
+            openHard(34)
+            wait(2)
+            let level = level as! LyingBar
+            var x = level.barLeft + level.barWidth - 4
+            level.down(at(x, level.barY))
+            while !level.isBreathing { x -= 5; level.move(at(x, level.barY)); wait(1 / 60) }
+            waitFor { level.isSpeaking }
+            wait(0.15)
+            return level
+        }
+        var liar = speak()
+        let stuck = liar.bar.value, x = liar.barLeft + liar.barWidth * 0.5
+        XCTAssertTrue((70...84).contains(stuck), "\(stuck)")
+        waitFor { !liar.isSpeaking }
+        XCTAssertEqual(liar.bar.value, stuck, "it does not grow back")
+        XCTAssertEqual(falls, 0, "held still")
+        liar.move(at(x, liar.barY))
+        XCTAssertLessThan(liar.bar.value, stuck, "then it goes on")
+        liar = speak()
+        liar.move(at(x, liar.barY))
+        XCTAssertEqual(falls, 1, "pushed while he speaks")
+        liar = speak()
+        liar.up(at(x, liar.barY))
         XCTAssertEqual(falls, 1, "let go")
+        // However fast, he has his say
+        openHard(34)
+        wait(2)
+        drag([at(level.barLeft + level.barWidth, level.barY), at(0, level.barY)], in: 0.1, up: false)
+        XCTAssertGreaterThan(level.bar.value, 69)
     }
 
     func testTheTuneIsPlayedInOneGo() {

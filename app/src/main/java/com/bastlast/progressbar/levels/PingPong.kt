@@ -1,7 +1,6 @@
 package com.bastlast.progressbar.levels
 
 import android.graphics.Canvas
-import android.os.Build
 import android.os.Bundle
 import android.view.HapticFeedbackConstants
 import android.view.View
@@ -45,14 +44,9 @@ class PingPong : SwipeLevel() {
     /** Whether the ball may be sent. */
     @VisibleForTesting
     internal val isThere get() = way >= hard(0f, if (returns == 0) 0f else SOON)
-    /** How far a camera in the screen comes in from a side, on both: the phone may be turned round. */
-    private val camera: Float get() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return 0f
-        return window.decorView.rootWindowInsets?.displayCutout?.let { max(it.safeInsetLeft, it.safeInsetRight) / scene.unit } ?: 0f
-    }
 
     /** Where the players stand, clear of it. */
-    private val table get() = min(scene.reach + 50, scene.edges.right - max(37f, camera + 26))
+    private val table get() = min(scene.reach + 50, scene.edges.right - max(37f, scene.camera + 26))
     private val bat get() = table - 44
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -61,7 +55,7 @@ class PingPong : SwipeLevel() {
         findViewById<View>(R.id.level).doOnLayout { level ->
             bar.translationY = TABLE * scene.unit
             // The table is shorter where they would stand behind it
-            val room = (level.width - 2 * (max(37f, camera + 26) + 37) * scene.unit) / level.width
+            val room = (level.width - 2 * (max(37f, scene.camera + 26) + 37) * scene.unit) / level.width
             if (room < BAR_SHARE) level.post { bar.updateLayoutParams<ConstraintLayout.LayoutParams> { matchConstraintPercentWidth = room } }
         }
     }

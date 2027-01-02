@@ -6,6 +6,7 @@ import android.graphics.Paint
 import android.graphics.PointF
 import android.graphics.Rect
 import android.graphics.RectF
+import android.os.Build
 import android.text.TextPaint
 import android.view.MotionEvent
 import android.view.View
@@ -17,6 +18,7 @@ import androidx.core.graphics.withTranslation
 import androidx.core.view.isInvisible
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.paint
+import kotlin.math.max
 import kotlin.math.min
 
 /**
@@ -73,6 +75,13 @@ class Scene(
 
     /** The edges of the screen. */
     val edges: RectF get() = RectF(-middleX / unit, -middleY / unit, (width - middleX) / unit, (height - middleY) / unit)
+
+    /** How far a camera in the screen comes in from a side, on both: the phone may be turned round. */
+    val camera: Float
+        get() {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return 0f
+            return rootWindowInsets?.displayCutout?.let { max(it.safeInsetLeft, it.safeInsetRight) / unit } ?: 0f
+        }
 
     /** Before the view is added below: when a screen is made again, its window is there at once. */
     private val tick = object : Runnable {

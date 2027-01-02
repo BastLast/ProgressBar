@@ -20,7 +20,8 @@ extension SolveTests {
     static var dice = Dice(0)
 
     /// A hand of flesh: late to answer to what it sees.
-    func react() { if SolveTests.reaction > 0 { wait(SolveTests.reaction * .random(in: 0.8...1.3, using: &SolveTests.dice)) } }
+    func react() { if SolveTests.reaction > 0 { wait(late()) } }
+    func late() -> Double { SolveTests.reaction * .random(in: 0.8...1.3, using: &SolveTests.dice) }
 
     /// Where a finger really lands.
     func near(_ p: CGPoint) -> CGPoint {
