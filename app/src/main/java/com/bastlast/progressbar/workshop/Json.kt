@@ -166,9 +166,18 @@ object Json {
     private val NUMBER = Regex("-?(0|[1-9][0-9]*)(\\.[0-9]+)?([eE][+-]?[0-9]+)?")
 }
 
-/** What an object of ours says under each name; what is missing is as it is by default, what is of another sort is refused. */
-internal class Fields(value: Any?) {
+/**
+ * What an object of ours says under each name; what is missing is as it is by default, what is of another sort is refused,
+ * and so is what a later version says under a name that is not among the [known] ones, where those are given.
+ */
+internal class Fields(value: Any?, vararg known: String) {
     private val all = value as? Map<*, *> ?: throw Json.Broken("no object")
+
+    init {
+        if (known.isNotEmpty()) all.forEach { (name, one) -> if (name !in known && !isBlank(one)) throw Json.Broken("unknown $name") }
+    }
+
+    private fun isBlank(one: Any?) = one == null || one == false || one == "" || one is Number && one.toDouble() == 0.0 || one is List<*> && one.isEmpty()
 
     private fun wrong(name: String): Nothing = throw Json.Broken(name)
 

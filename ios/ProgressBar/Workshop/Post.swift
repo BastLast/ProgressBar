@@ -12,7 +12,7 @@ final class Post {
         return URL(string: "https://levels.bastlast.com")
     }()
 
-    enum Trouble: String, Error { case unknown, gone, tooMany, tooNew, offline }
+    enum Trouble: String, Error { case unknown, gone, tooMany, tooNew, newer, offline }
     struct Receipt: Decodable { let code: String, key: String? }
 
     private let address: URL
@@ -56,6 +56,11 @@ final class Post {
     }
 
     private struct Parcel: Codable { let recipes: [Recipe], chain: Bool }
+    /// What any version writes of a level.
+    private struct Outline: Decodable {
+        struct One: Decodable { let format: Int }
+        let recipes: [One], chain: Bool
+    }
 
     func share(_ item: Shelf.Item) async throws -> Receipt {
         // The names of the numbers are for their maker
@@ -69,13 +74,15 @@ final class Post {
         return receipt
     }
 
-    /// Never trusted: what comes is checked as anything typed by a stranger.
+    /// Never trusted: what comes is checked as anything typed by a stranger. The server only keeps what some version of the
+    /// game can play, which it checks as we do: what has the shape of a level, but not one of ours, is from a later one.
     func fetch(_ code: String) async throws -> Shelf.Item {
         let data = try await send("GET", "/\(code)")
-        guard let parcel = try? JSONDecoder().decode(Parcel.self, from: data) else { throw Trouble.tooNew }
+        guard let outline = try? JSONDecoder().decode(Outline.self, from: data), outline.chain ? !outline.recipes.isEmpty : outline.recipes.count == 1 else { throw Trouble.offline }
+        guard let parcel = try? JSONDecoder().decode(Parcel.self, from: data) else { throw Trouble.newer }
         var item = Shelf.Item(parcel.recipes, isChain: parcel.chain, isReceived: true)
         item.code = code
-        guard item.isSound, !item.recipes.isEmpty else { throw Trouble.tooNew }
+        guard item.isSound else { throw Trouble.newer }
         return item
     }
 
@@ -113,7 +120,7 @@ extension Screen {
             guard var now = shelf.items.first(where: { $0.id == item.id }), now.recipes == item.recipes else { return }
             now.shared(receipt.code, receipt.key)
             shelf.save(now)
-            self.game.achievements.shared(now)
+            self.game.achievements.shared()
             self.game.achievements.send()
             Sounds.shared.play(.token)
             self.show(receipt.code)
@@ -147,7 +154,7 @@ extension Screen {
         guard let post = Post.shared else { return }
         wait({ try await post.fetch(code) }, then: { [unowned self] item in
             shelf.save(item)
-            self.game.achievements.received(item)
+            self.game.achievements.received()
             self.game.achievements.send()
             Sounds.shared.play(.token)
             then(item)

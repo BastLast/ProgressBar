@@ -246,8 +246,8 @@ class RulesPage : DraftPage() {
     // Menus
 
     /** What is meant, when nothing says it: [about] is the trigger of the rule, where there is one already. */
-    private fun guess(draft: Draft, needsCount: Boolean = false, isTouched: Boolean = false, isMoved: Boolean = false, isShown: Boolean = false, about: When? = null): Int? {
-        val things = draft.recipe.things.filter { !needsCount || it.counts }
+    private fun guess(draft: Draft, suits: (Thing) -> Boolean, isTouched: Boolean = false, isMoved: Boolean = false, isShown: Boolean = false, about: When? = null): Int? {
+        val things = draft.recipe.things.filter(suits)
         fun first(fits: (Thing) -> Boolean) = (things.firstOrNull { it.id == draft.selected && fits(it) } ?: things.firstOrNull(fits))?.id
         fun spoken(fits: (Thing) -> Boolean) = things.firstOrNull { about?.names(it.id) == true && fits(it) }?.id
         // What is shown was hidden
@@ -263,13 +263,19 @@ class RulesPage : DraftPage() {
 
     private fun other(draft: Draft, than: Int?, needsCount: Boolean) = draft.recipe.things.firstOrNull { it.id != than && (!needsCount || it.counts) }?.id ?: than
 
-    private fun things(draft: Draft, now: Int?, needsCount: Boolean, done: (Int) -> Unit): View {
+    private fun things(draft: Draft, now: Int?, suits: (Thing) -> Boolean, done: (Int) -> Unit): View {
         val thing = draft.recipe.thing(now)
-        return chip(draft.name(now, ::words), "thing", if (thing?.kind == Thing.Kind.SIGN) sign(thing) else null).opens {
-            draft.recipe.things.filter { !needsCount || it.counts }.map { Choice(draft.name(it.id, ::words), sign(it), isOn = it.id == now) { done(it.id) } } +
+        return chip(draft.name(now, ::words), "thing", if (thing?.kind == Thing.Kind.SIGN) sign(thing) else null, picture = portrait(thing)).opens {
+            draft.recipe.things.filter(suits).map { Choice(draft.name(it.id, ::words), sign(it), portrait(it), isOn = it.id == now) { done(it.id) } } +
                 // What is missing is made from here, and can be placed later
-                Choice(words("w_add"), "add", isApart = true, inside = if (draft.recipe.things.size >= Recipe.MOST_THINGS) emptyList() else Thing.Kind.entries.filter { !needsCount || it == Thing.Kind.BAR || it == Thing.Kind.NUMBER }.map { kind ->
-                    Choice(words("w_${kind.key}"), kind.key) {
+                Choice(words("w_add"), "add", isApart = true, inside = if (draft.recipe.things.size >= Recipe.MOST_THINGS) emptyList() else Thing.Kind.entries.filter { suits(Thing.of(0, it)) }.map { kind ->
+                    // A character is chosen by its picture first
+                    if (kind == Thing.Kind.ACTOR) Choice(words("w_actor") + "…", "actor") {
+                        pickActor { name ->
+                            draft.addActor(name)
+                            draft.selected?.let(done)
+                        }
+                    } else Choice(words("w_${kind.key}"), kind.key) {
                         draft.add(kind)
                         draft.selected?.let(done)
                     }
@@ -279,8 +285,13 @@ class RulesPage : DraftPage() {
 
     /** What most levels are made of comes first, all the rest one step further. */
     private fun whens(draft: Draft, now: When?, onlyStates: Boolean, about: When? = null, orNot: ((When) -> Unit)? = null, done: (When) -> Unit): List<Choice> {
+        fun moods(done: (When) -> Unit): List<Choice> {
+            val id = (if (now?.kind == When.Kind.MOOD) now.thing else guess(draft, When.Kind.MOOD::suits, about = about)) ?: return emptyList()
+            return moods(now?.mood, draft.recipe.thing(id), { words("w_mood_${it.key}") }) { mood -> done(When(When.Kind.MOOD, id, mood = mood)) }
+        }
+
         fun one(kind: When.Kind, done: (When) -> Unit): Choice {
-            val thing = guess(draft, needsCount = kind.needsCount, isTouched = kind.isTouch, about = about)
+            val thing = guess(draft, kind::suits, isTouched = kind.isTouch, about = about)
             return Choice(pick(kind), note = if (kind in When.ONLY_ANDROID) words("w_only_android") else if (kind in When.RARE) words("w_not_all") else null, isOff = kind.takesThing && thing == null) {
                 // From a bar that fills to a finger that presses, it is rarely the same thing
                 val kept = if (now?.kind?.needsCount == kind.needsCount) draft.recipe.thing(now.thing)?.id else null
@@ -293,23 +304,23 @@ class RulesPage : DraftPage() {
         }
 
         fun groups(done: (When) -> Unit) = When.GROUPS.mapNotNull { (name, all) ->
-            val kinds = all.filter { it.isState || !onlyStates }
-            if (kinds.isEmpty()) null else Choice(words("w_group_$name"), GROUP_SIGNS[name], inside = kinds.map { one(it, done) })
+            val inside = if (name == "actor") moods(done) else all.filter { it.isState || !onlyStates }.map { one(it, done) }
+            if (inside.isEmpty()) null else Choice(words("w_group_$name"), GROUP_SIGNS[name], inside = inside)
         }
         // No more than a phone shows at once: what most levels need, then everything, by sort
         val usual = if (onlyStates) listOf(When.Kind.AT_LEAST) else listOf(When.Kind.PRESS, When.Kind.AT_LEAST)
-        return usual.map { one(it, done) } + groups(done) + listOfNotNull(orNot?.let { Choice(words("w_if_not"), "not", isApart = true, inside = groups(it)) })
+        return (if (now?.kind == When.Kind.MOOD) moods(done) else emptyList()) + usual.mapIndexed { index, kind -> one(kind, done).let { if (index == 0) it.apart() else it } } + groups(done) + listOfNotNull(orNot?.let { Choice(words("w_if_not"), "not", isApart = true, inside = groups(it)) })
     }
 
     /** "Every 2 s" begins its sentence, where the others follow "when". */
     private fun start(kind: When.Kind) = words("w_when_${kind.key}").let { if (kind == When.Kind.EVERY) it.replaceFirstChar(Char::uppercaseChar) else it }
 
     private fun chips(draft: Draft, on: When, onlyStates: Boolean, goesOn: Boolean = false, about: When? = null, done: (When) -> Unit): List<View> {
-        val title = if (onlyStates || goesOn) Texts.find(this, "w_if_${on.kind.key}") ?: words("w_when_${on.kind.key}") else start(on.kind)
-        val all = mutableListOf<View>(chip(title, "when").opens { whens(draft, on, onlyStates, about, done = done) })
+        val title = if (on.kind.takesMood) words("w_when_mood_${(on.mood ?: Thing.Mood.CALM).key}") else if (onlyStates || goesOn) Texts.find(this, "w_if_${on.kind.key}") ?: words("w_when_${on.kind.key}") else start(on.kind)
+        val all = mutableListOf<View>(chip(title, "when", picture = if (on.kind.takesMood) portrait(draft.recipe.thing(on.thing), on.mood) else null).opens { whens(draft, on, onlyStates, about, done = done) })
         // "The bar reaches", but "the finger presses the button"
-        if (on.kind.takesThing) all.add(if (on.kind.isTouch) 1 else 0, things(draft, on.thing, on.kind.needsCount) { done(on.copy(thing = it)) })
-        if (on.kind.takesOther) all += things(draft, on.other, on.kind.needsCount) { done(on.copy(other = it)) }
+        if (on.kind.takesThing) all.add(if (on.kind.isTouch) 1 else 0, things(draft, on.thing, on.kind::suits) { done(on.copy(thing = it)) })
+        if (on.kind.takesOther) all += things(draft, on.other, on.kind::suits) { done(on.copy(other = it)) }
         if (on.kind.isInSeconds) {
             all += chip(amount(on.amount, " s", true), "amount").opens { amounts(on.amount, listOf(5, 10, 20, 30, 50, 100), " s", isInTenths = true) { done(on.copy(amount = it.coerceIn(0, 1000))) } }
         } else if (on.kind.takesAmount) {
@@ -323,11 +334,11 @@ class RulesPage : DraftPage() {
         fun one(kind: Step.Kind): Choice {
             val writes = kind == Step.Kind.WRITE
             val thing = if (writes) draft.recipe.things.firstOrNull { it.kind == Thing.Kind.WORDS || it.kind == Thing.Kind.BUTTON }?.id
-            else guess(draft, needsCount = kind.needsCount, isMoved = kind.isMove, isShown = kind == Step.Kind.SHOW, about = about)
+            else guess(draft, kind::suits, isMoved = kind.isMove, isShown = kind == Step.Kind.SHOW, about = about)
             return Choice(pick(kind), isOff = kind.takesThing && thing == null) {
                 // From counting to moving, it is rarely the same thing
                 val isAlike = now != null && !writes && now.kind.takesThing && kind != Step.Kind.SHOW && now.kind.needsCount == kind.needsCount
-                val what = if (!kind.takesThing) null else (if (isAlike) draft.recipe.thing(now.thing)?.takeIf { it.counts || !kind.needsCount }?.id else null) ?: thing
+                val what = if (!kind.takesThing) null else (if (isAlike) draft.recipe.thing(now.thing)?.takeIf(kind::suits)?.id else null) ?: thing
                 done(Step(
                     kind, what, if (kind.takesOther) other(draft, what, kind.otherCounts) else null,
                     if (!kind.takesAmount) 0 else if ((kind == Step.Kind.ADD || kind == Step.Kind.TAKE) && draft.recipe.thing(what)?.kind == Thing.Kind.NUMBER) 1 else usual(kind),
@@ -335,10 +346,15 @@ class RulesPage : DraftPage() {
                 ))
             }
         }
+        fun moods(): List<Choice> {
+            val id = (if (now?.kind == Step.Kind.MOOD) now.thing else guess(draft, Step.Kind.MOOD::suits, about = about)) ?: return emptyList()
+            return moods(now?.mood, draft.recipe.thing(id), { words("w_do_mood_${it.key}").trimEnd(':', '：') }) { mood -> done(Step(Step.Kind.MOOD, id, mood = mood)) }
+        }
         // Nobody thinks of setting to nothing what is to be emptied
-        val empty = guess(draft, needsCount = true, about = about)?.let { id -> Choice(words("w_pick_empty")) { done(Step(Step.Kind.SET, id)) } }
-        return listOf(one(Step.Kind.WIN), one(Step.Kind.RESET)) + Step.GROUPS.map { (name, kinds) ->
-            Choice(words("w_steps_$name"), GROUP_SIGNS[name], inside = (if (name == "count") listOfNotNull(empty) else emptyList()) + kinds.map(::one))
+        val empty = guess(draft, Thing::counts, about = about)?.let { id -> Choice(words("w_pick_empty")) { done(Step(Step.Kind.SET, id)) } }
+        return (if (now?.kind == Step.Kind.MOOD) moods() else emptyList()) + listOf(one(Step.Kind.WIN).apart(), one(Step.Kind.RESET)) + Step.GROUPS.mapNotNull { (name, kinds) ->
+            val inside = if (name == "actor") moods() else (if (name == "count") listOfNotNull(empty) else emptyList()) + kinds.map(::one)
+            if (inside.isEmpty()) null else Choice(words("w_steps_$name"), GROUP_SIGNS[name], inside = inside)
         }
     }
 
@@ -355,10 +371,10 @@ class RulesPage : DraftPage() {
     private fun chips(draft: Draft, step: Step, goesOn: Boolean, about: When?, remove: (() -> Unit)?, done: (Step) -> Unit): List<View> {
         val kind = step.kind
         val isEmptying = kind == Step.Kind.SET && step.amount == 0
-        val title = if (!isEmptying) "w_do_${kind.key}" else if (draft.recipe.thing(step.thing)?.kind == Thing.Kind.BAR) "w_empty_bar" else "w_empty"
-        val all = mutableListOf<View>(chip(words(title), "step", isStrong = kind == Step.Kind.NOTHING).opens { steps(draft, step, about, done) })
-        if (kind.takesThing) all.add(if (kind.comesAfter) 0 else 1, things(draft, step.thing, kind.needsCount) { done(step.copy(thing = it)) })
-        if (kind.takesOther) all += things(draft, step.other, kind.otherCounts) { done(step.copy(other = it)) }
+        val title = if (kind.takesMood) "w_do_mood_${(step.mood ?: Thing.Mood.CALM).key}" else if (!isEmptying) "w_do_${kind.key}" else if (draft.recipe.thing(step.thing)?.kind == Thing.Kind.BAR) "w_empty_bar" else "w_empty"
+        val all = mutableListOf<View>(chip(words(title), "step", picture = if (kind.takesMood) portrait(draft.recipe.thing(step.thing), step.mood) else null, isStrong = kind == Step.Kind.NOTHING).opens { steps(draft, step, about, done) })
+        if (kind.takesThing) all.add(if (kind.comesAfter) 0 else 1, things(draft, step.thing, kind::suits) { done(step.copy(thing = it)) })
+        if (kind.takesOther) all += things(draft, step.other, { !kind.otherCounts || it.counts }) { done(step.copy(other = it)) }
         if (kind.takesAmount && !isEmptying) {
             val isInPoints = kind == Step.Kind.TOWARD || kind == Step.Kind.WIDEN || kind == Step.Kind.HEIGHTEN || kind in Step.Kind.LEFT..Step.Kind.DOWN
             val isInTime = goesOn && kind != Step.Kind.SET && kind != Step.Kind.RANDOM && kind != Step.Kind.DRIFT && kind != Step.Kind.LEAN
@@ -385,7 +401,7 @@ class RulesPage : DraftPage() {
         private const val LEAVE_MS = 160L
         private val GROUP_SIGNS = mapOf(
             "finger" to "button", "hand" to "turn", "phone" to "iphone", "time" to "clock", "screen" to "shown",
-            "count" to "bar", "move" to "loose", "look" to "shown", "read" to "level", "feel" to "music.note"
+            "count" to "bar", "move" to "loose", "look" to "shown", "actor" to "actor", "read" to "level", "feel" to "music.note"
         )
     }
 }

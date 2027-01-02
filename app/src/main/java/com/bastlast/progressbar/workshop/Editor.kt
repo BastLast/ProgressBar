@@ -3,8 +3,10 @@ package com.bastlast.progressbar.workshop
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.RectF
 import android.os.Bundle
 import android.os.SystemClock
@@ -17,6 +19,7 @@ import android.widget.FrameLayout
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import androidx.annotation.VisibleForTesting
+import androidx.core.graphics.createBitmap
 import androidx.core.graphics.withSave
 import androidx.core.view.doOnLayout
 import com.bastlast.progressbar.R
@@ -50,6 +53,16 @@ abstract class DraftPage : LevelPage() {
 
     /** What stands for a thing in a menu. */
     protected fun sign(thing: Thing?): String? = thing?.let { if (it.kind == Thing.Kind.SIGN) it.words else it.kind.key }
+
+    private val painter by lazy { Painter(Inks.of(this, colour), this) }
+
+    /** What a thing looks like, where its name alone would not tell: a character, as it feels at first or in another [mood]. */
+    protected fun portrait(thing: Thing?, mood: Thing.Mood? = null, size: Int = 28): Bitmap? =
+        if (thing?.kind == Thing.Kind.ACTOR) painter.portrait(thing.words, mood ?: thing.mood, dp(size)) else null
+
+    /** Each with its picture, and the word for it. */
+    protected fun moods(now: Thing.Mood?, thing: Thing?, name: (Thing.Mood) -> String, done: (Thing.Mood) -> Unit): List<Choice> =
+        Thing.Mood.entries.map { mood -> Choice(name(mood), picture = portrait(thing, mood), isOn = now?.let { it == mood }) { done(mood) } }
 
     override fun won(id: String?, colour: Int) {
         super.won(id, colour)
@@ -136,8 +149,10 @@ class Editor : DraftPage() {
             refresh()
             stage.arrive()
         }
-        return Thing.Kind.entries.map { kind -> Choice(words("w_${kind.key}"), kind.key) { added { draft.add(kind) } } } +
-            Choice(words("w_enemy"), "ladybug", words("w_enemy_does"), isApart = true) { added(draft::addEnemy) }
+        // The characters first: a list may be longer than a phone is high
+        return listOf(Choice(words("w_actor") + "…", "actor") { pickActor { name -> added { draft.addActor(name) } } }) +
+            (Thing.Kind.entries - Thing.Kind.ACTOR).mapIndexed { index, kind -> Choice(words("w_${kind.key}"), kind.key, isApart = index == 0) { added { draft.add(kind) } } } +
+            Choice(words("w_enemy"), "ladybug", note = words("w_enemy_does"), isApart = true) { added(draft::addEnemy) }
     }
 
     private fun undo() {
@@ -155,14 +170,20 @@ class Editor : DraftPage() {
         val draft = draft ?: return emptyList()
         val recipe = draft.recipe
         return listOfNotNull(
-            Choice(words("w_clue"), "clue", if (recipe.clue.isEmpty()) words("w_no_clue") else read(recipe.clue), act = ::writeClue),
+            Choice(words("w_clue"), "clue", note = if (recipe.clue.isEmpty()) words("w_no_clue") else read(recipe.clue), act = ::writeClue),
             Choice(words("w_colour"), "colour", inside = (1..7).map { place ->
                 Choice(words("w_colour_$place"), isOn = recipe.colour == place, colour = Inks.of(this, place).fill) {
                     draft.change { it.copy(colour = place) }
                     recreate()
                 }
             }),
-            if (TheMail.isHere(this)) Choice(words("w_share"), "share", if (draft.item.isWon) null else words("w_not_won")) { share(draft.item) } else null,
+            Choice(words("w_decor") + "…", "decor", note = words("w_decor_" + recipe.decor.ifEmpty { "none" })) {
+                pickDecor(recipe) { name ->
+                    draft.change { it.copy(decor = name) }
+                    refresh()
+                }
+            },
+            if (TheMail.isHere(this)) Choice(words("w_share"), "share", note = if (draft.item.isWon) null else words("w_not_won")) { share(draft.item) } else null,
             Choice(words("w_delete_level"), "trash", isApart = true) {
                 ask(words("w_delete_sure"), Key(getString(R.string.back), "stay"), Key(words("w_delete"), "delete") {
                     draft.delete()
@@ -206,6 +227,17 @@ class Editor : DraftPage() {
             Thing.Kind.SIGN -> put(chip(words("w_sign_which"), "sign", thing.words).opens {
                 Thing.SIGNS.map { sign -> Choice(words("w_sign_$sign"), sign, isOn = sign == thing.words) { change { it.copy(words = sign) } } }
             })
+            Thing.Kind.ACTOR -> {
+                put(chip(words("w_sign_which"), "actor", picture = portrait(thing)) {
+                    pickActor(thing.words) { name ->
+                        change { it.copy(words = name) }
+                        stage.arrive()
+                    }
+                })
+                put(chip(words("w_mood_${thing.mood.key}"), "mood", "mood", isStrong = thing.mood != Thing.Mood.CALM).opens {
+                    moods(thing.mood, thing, { words("w_mood_${it.key}") }) { mood -> change { it.copy(mood = mood) } }
+                })
+            }
             else -> Unit
         }
         put(chip("", "hidden", if (thing.isHidden) "hidden" else "shown", isStrong = thing.isHidden, said = words("w_hidden")) { change { it.copy(isHidden = !it.isHidden) } }.apply { isSelected = thing.isHidden })
@@ -221,7 +253,8 @@ class Editor : DraftPage() {
                     Choice(words("w_pace_$name"), isOn = pace == thing.pace, isOff = thing.roam == Thing.Roam.NO, isApart = index == 0) { change { it.copy(pace = pace) } }
                 }
         })
-        put(chip(words("w_colour"), "tint", "colour").opens { tints(thing.tint) { tint -> change { it.copy(tint = tint) } } })
+        // A character has colours of its own
+        if (thing.kind != Thing.Kind.ACTOR) put(chip(words("w_colour"), "tint", "colour").opens { tints(thing.tint) { tint -> change { it.copy(tint = tint) } } })
         put(chip("${thing.turn}°", "turn", "turn").opens {
             listOf(0, 15, 30, 45, 90, 135, 180, 270).map { turn -> Choice("$turn°", isOn = turn == thing.turn) { change { it.copy(turn = turn) } } }
         })
@@ -289,6 +322,7 @@ class EditorStage(context: Context, private val draft: Draft, board: Board, inks
     private var isInMiddle = false
     private val paint = Signs.paint()
     private val box = RectF()
+    private val edges = Path().apply { addRoundRect(0f, 0f, board.width.toFloat(), board.height.toFloat(), 14f, 14f, Path.Direction.CW) }
     private val right = Spot(board.width - 34, 33.0)
 
     init {
@@ -429,6 +463,24 @@ class EditorStage(context: Context, private val draft: Draft, board: Board, inks
         strokeWidth = width
         color = colour
     })
+
+    /** Drawn once: what goes about before it is drawn again at each frame. */
+    private var backdrop: Pair<String, Bitmap>? = null
+
+    override fun drawBackdrop(canvas: Canvas) {
+        if (decor.isEmpty()) return
+        val size = (board.width * zoom).roundToInt() to (board.height * zoom).roundToInt()
+        val picture = backdrop?.takeIf { (name, one) -> name == decor && one.width to one.height == size }?.second ?: createBitmap(size.first, size.second).also { new ->
+            Canvas(new).run {
+                scale(zoom, zoom)
+                clipPath(edges)
+                super.drawBackdrop(this)
+            }
+            backdrop = decor to new
+        }
+        box.set(0f, 0f, board.width.toFloat(), board.height.toFloat())
+        canvas.drawBitmap(picture, null, box, null)
+    }
 
     override fun drawUnder(canvas: Canvas) {
         box.set(1f, 1f, board.width.toFloat() - 1, board.height.toFloat() - 1)

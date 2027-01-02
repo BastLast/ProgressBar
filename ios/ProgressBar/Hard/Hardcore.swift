@@ -24,8 +24,8 @@ enum Hardcore {
 
     // MARK: The ranking
 
-    /// The identifier in App Store Connect, whose scores are whole numbers, the lowest first. Empty, there is no ranking.
-    static let ranking = ""
+    /// The identifier in App Store Connect, whose scores are numbers with three decimals, the lowest first. Empty, there is no ranking.
+    static let ranking = "com.bastlast.progressbar.hardcore"
     /// Twelve falls in 95 minutes are 12095: the minutes, never more than that, only tell equals apart.
     static func score(falls: Int, time: TimeInterval) -> Int { falls * 1000 + min(999, Int(time / 60)) }
     /// No climb is shorter than that, whoever plays: it is not sent.
@@ -33,16 +33,12 @@ enum Hardcore {
 
     // MARK: The achievements. What their texts say of them is in store/succes/hardcore
 
-    /// How many of the first levels have to be behind, once then twice.
-    static let warm = 25, whiteHot = 75
     /// Levels won in a row without a fall.
     static let spotless = 10
     /// Falls on a level, then won all the same.
     static let tenthRound = 9
     /// A whole climb with fewer falls than that.
     static let masterly = 50
-    /// Seconds left of the fuse when a level is won, at most.
-    static let close = 1.0
 
     // MARK: What it sounds like
 

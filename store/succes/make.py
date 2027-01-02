@@ -11,7 +11,6 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 DEFAULT = 'en-US'
-WHITE_HOT = '#FFF0CF'
 YELLOW, CORAL, BLUE, GREEN, VIOLET, ORANGE, PINK = '#FFD23F', '#FF6B5E', '#4CC9F0', '#7AE582', '#C49BFF', '#FF9F45', '#FF8FC7'
 INK = '#0B0B0C'
 
@@ -25,14 +24,14 @@ GAME = [
 ]
 # Those of the workshop, whose texts are in atelier/
 WORKSHOP = [
-    ('home-made', 0, False, 10), ('foreman', 5, False, 25), ('not-a-bar-in-sight', 0, False, 20), ('mad-scientist', 0, False, 30),
-    ('own-trap', 0, True, 15), ('chain-reaction', 0, False, 25), ('your-turn', 0, False, 15), ('one-after-another', 0, False, 20),
-    ('you-have-mail', 0, False, 10), ('special-delivery', 0, False, 15), ('good-audience', 10, False, 40),
+    ('home-made', 0, False, 10), ('not-a-bar-in-sight', 0, False, 20),
+    ('chain-reaction', 0, False, 25), ('your-turn', 0, False, 15),
+    ('you-have-mail', 0, False, 10),
 ]
 # Those of the HARDCORE mode, whose texts are in hardcore/
 HARDCORE = [
-    ('ouch', 0, False, 5), ('warming-up', 0, False, 20), ('white-hot', 0, False, 40), ('unbreakable', 0, False, 80),
-    ('not-a-scratch', 0, False, 25), ('tenth-round', 0, False, 15), ('masterstroke', 0, False, 50), ('close-call', 0, True, 15),
+    ('ouch', 0, False, 5), ('unbreakable', 0, False, 80),
+    ('not-a-scratch', 0, False, 25), ('tenth-round', 0, False, 15), ('masterstroke', 0, False, 50),
 ]
 # In the order of both games: the secret ones of the game itself come last
 SECRETS = 4
@@ -66,24 +65,15 @@ DRAWINGS = {
     'purr': (CORAL, f'<path d="M136 340C122 270 122 180 140 126c4-12 16-12 24-4l52 48q40-8 80 0l52-48c8-8 20-8 24 4 18 54 18 144 4 214-14 62-226 62-240 0Z" fill="{INK}"/><path d="M178 266q22 24 44 0M290 266q22 24 44 0" fill="none" stroke="{CORAL}" stroke-width="14" stroke-linecap="round"/><path d="M242 306h28l-14 16z" fill="{CORAL}"/><path d="M228 338q16 14 28-6 12 20 28 6" fill="none" stroke="{CORAL}" stroke-width="10" stroke-linecap="round"/>'),
     'in-good-company': (VIOLET, f'<path d="M124 350V178l72 62 60-104 60 104 72-62V350Z" fill="{INK}" stroke="{INK}" stroke-width="22" stroke-linejoin="round"/><path d="M130 402H382" {LINE}/>'),
     'home-made': (GREEN, f'<path d="M112 262L256 132l144 130" {LINE}/><path d="M152 240V384H360V240" {LINE}/>' + bar(.6, 318, 190, 132, 40)),
-    'foreman': (YELLOW, f'<path d="M116 322a140 140 0 0 1 280 0Z" fill="{INK}"/><rect x="84" y="312" width="344" height="46" rx="23" fill="{INK}"/><path d="M222 190v72M290 190v72" stroke="{YELLOW}" stroke-width="18" stroke-linecap="round"/>'),
     'not-a-bar-in-sight': (VIOLET, f'<rect x="86" y="224" width="340" height="64" rx="32" {LINE} stroke-dasharray="4 40"/><path d="M220 168a36 36 0 1 1 54 32c-14 8-18 14-18 24" {LINE} transform="translate(0 -36)"/><path d="M190 364q66 40 132 0" {LINE}/>'),
-    'mad-scientist': (BLUE, f'<path d="M216 112V216L130 364a24 24 0 0 0 21 36H361a24 24 0 0 0 21-36L296 216V112M196 112H316" {LINE}/><path d="M176 318H336L372 384H140Z" fill="{INK}"/><circle cx="246" cy="272" r="14" fill="{INK}"/><circle cx="278" cy="238" r="10" fill="{INK}"/>'),
-    'own-trap': (CORAL, f'<circle cx="256" cy="190" r="52" fill="{INK}"/><path d="M96 300l40 60 40-60 40 60 40-60 40 60 40-60 40 60 40-60" {LINE}/><path d="M96 384H416" {LINE}/>'),
     'chain-reaction': (ORANGE, ''.join(f'<rect x="{x}" y="206" width="136" height="100" rx="50" {LINE}/>' for x in (82, 188, 294))),
     'your-turn': (PINK, f'<path d="M256 312V120M186 184l70-68 70 68" {LINE}/><path d="M150 262H126V396H386V262H362" {LINE}/>'),
-    'one-after-another': (GREEN, ''.join(bar(f, y, 110, 210, 48) for f, y in ((1, 156), (.7, 256), (.35, 356))) + f'<path d="M372 156V356M340 322l32 36 32-36" {LINE}/>'),
     'you-have-mail': (BLUE, f'<rect x="100" y="156" width="312" height="208" rx="24" {LINE}/><path d="M108 174L256 284 404 174" {LINE}/>'),
-    'special-delivery': (YELLOW, f'<path d="M256 110L396 180V336L256 406 116 336V180Z" {LINE}/><path d="M116 180L256 250 396 180M256 250V406" {LINE}/><path d="M186 145L326 215V262" {LINE}/>'),
-    'good-audience': (VIOLET, ''.join(f'<circle cx="{x}" cy="{y}" r="{s}" fill="{INK}"/><path d="M{x - 1.6 * s} {y + 3 * s}a{1.6 * s} {1.6 * s} 0 0 1 {3.2 * s} 0Z" fill="{INK}"/>' for x, y, s in ((150, 216, 36), (362, 216, 36), (256, 250, 48)))),
     'ouch': (CORAL, f'<path d="M86 288a32 32 0 0 1 32-32H232l-26 32 22 32H118a32 32 0 0 1-32-32Z" fill="{INK}" transform="rotate(10 160 288)"/><path d="M426 288a32 32 0 0 0-32-32H284l-24 32 20 32H394a32 32 0 0 0 32-32Z" fill="{INK}" transform="rotate(-10 350 288)"/><path d="M256 206V120M194 216l-44-60M318 216l44-60" {LINE}/>'),
-    'warming-up': (ORANGE, f'<path d="M268 92c8 58 92 100 92 190a104 104 0 0 1-208 4c0-50 26-80 44-110 10 24 18 36 34 44 2-50 8-92 38-128Z" fill="{INK}"/><path d="M262 262c-6 36-44 46-44 78a40 36 0 0 0 80 0c0-32-28-42-36-78Z" fill="{ORANGE}"/>'),
-    'white-hot': (WHITE_HOT, bar(1, 330, h=84) + ''.join(f'<path d="M{x} 242q-26-30 0-60t0-60" {LINE}/>' for x in (166, 256, 346))),
     'unbreakable': (YELLOW, f'<path d="M84 388L226 176l60 86 34-44L428 388Z" fill="{INK}" stroke="{INK}" stroke-width="22" stroke-linejoin="round"/><path d="M226 176V92" {LINE}/><path d="M226 92l76 26-76 26Z" fill="{INK}"/>'),
     'not-a-scratch': (GREEN, f'<path d="M256 104l126 42v98c0 82-54 132-126 166-72-34-126-84-126-166v-98Z" {LINE}/><path d="M198 250l42 42 76-82" {LINE}/>'),
     'tenth-round': (PINK, f'<path d="M132 330c0-130 40-196 124-196s124 66 124 196Z" fill="{INK}"/><path d="M104 340H408M256 134v-34" {LINE}/><circle cx="256" cy="386" r="28" fill="{INK}"/><path d="M86 214q-22 34-20 74M426 214q22 34 20 74" {LINE}/>'),
     'masterstroke': (VIOLET, f'<path d="M196 90l60 104 60-104" {LINE}/><circle cx="256" cy="300" r="104" {LINE}/><path d="M256 240l18 38 42 5-31 29 8 42-37-21-37 21 8-42-31-29 42-5Z" fill="{INK}"/>'),
-    'close-call': (BLUE, f'<circle cx="232" cy="300" r="112" fill="{INK}"/><rect x="290" y="176" width="64" height="52" rx="12" fill="{INK}" transform="rotate(45 322 202)"/><path d="M338 186l18-18" {LINE}/><path d="M384 140l26-26M374 112v-32M412 152h32" {LINE}/>'),
 }
 
 def read(file, achievements):

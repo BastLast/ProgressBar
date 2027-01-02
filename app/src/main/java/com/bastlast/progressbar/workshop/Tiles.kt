@@ -28,10 +28,15 @@ class Tile(private val page: Page, private val wide: Int, private val high: Int)
         private set
     private var tick: View? = null
 
-    init {
+    /** What has an edge: a name may stand below it. */
+    private val board = FrameLayout(page).apply {
         clipToOutline = true
-        isFocusable = true
         foreground = ContextCompat.getDrawable(page, R.drawable.tile)
+    }
+
+    init {
+        isFocusable = true
+        addView(board, LayoutParams(wide, high))
         layoutParams = GridLayout.LayoutParams().apply {
             width = wide
             height = high
@@ -41,14 +46,14 @@ class Tile(private val page: Page, private val wide: Int, private val high: Int)
     }
 
     private fun ground(colour: Int) {
-        background = GradientDrawable().apply {
+        board.background = GradientDrawable().apply {
             setColor(colour)
             cornerRadius = page.dp(14).toFloat()
         }
     }
 
     private fun put(view: View, gravity: Int, width: Int = LayoutParams.WRAP_CONTENT, height: Int = LayoutParams.WRAP_CONTENT, start: Int = 0, top: Int = 0, end: Int = 0, bottom: Int = 0) =
-        addView(view, LayoutParams(width, height, gravity).apply { setMargins(start, top, end, bottom) })
+        board.addView(view, LayoutParams(width, height, gravity).apply { setMargins(start, top, end, bottom) })
 
     private fun sign(name: String, size: Int, colour: Int) = ImageView(page).apply { setImageDrawable(SignDrawable(name, colour, page.dp(size))) }
 
@@ -70,7 +75,7 @@ class Tile(private val page: Page, private val wide: Int, private val high: Int)
     fun key(name: String, title: String) = apply {
         val onFill = page.paint(R.attr.on_fill)
         ground(page.paint(R.attr.fill))
-        foreground = null
+        board.foreground = null
         put(sign(name, 30, onFill), Gravity.CENTER, bottom = page.dp(12))
         put(caption(title, onFill), Gravity.BOTTOM, LayoutParams.MATCH_PARENT, page.dp(25))
         contentDescription = title
@@ -83,11 +88,12 @@ class Tile(private val page: Page, private val wide: Int, private val high: Int)
         if (recipe != null) {
             val picture = Stage(page, page.board, inks).apply { show(recipe) }
             ViewCompat.setImportantForAccessibility(picture, ViewCompat.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS)
-            // A little higher and smaller where there is a name to read below
-            val share = if (caption == null) 1f else 0.76f
-            put(picture, Gravity.TOP or Gravity.CENTER_HORIZONTAL, (wide * share).roundToInt(), (high * share).roundToInt())
+            put(picture, Gravity.TOP or Gravity.CENTER_HORIZONTAL, wide, high)
         }
-        if (caption != null) put(caption(caption, inks.ink), Gravity.BOTTOM, LayoutParams.MATCH_PARENT, page.dp(25))
+        if (caption != null) {
+            layoutParams.height = high + page.dp(CAPTION)
+            addView(caption(caption, inks.ink), LayoutParams(LayoutParams.MATCH_PARENT, page.dp(CAPTION), Gravity.BOTTOM))
+        }
         if (rank != null) badge("$rank", null, inks)
         contentDescription = caption ?: ((if (rank == null) "" else "$rank. ") + (recipe?.clue?.takeIf { it.isNotEmpty() }?.let(page::read) ?: page.words("w_one_level")))
     }
@@ -107,6 +113,15 @@ class Tile(private val page: Page, private val wide: Int, private val high: Int)
             contentDescription = "${page.words("w_chain")} ${item.recipes.size}"
         }
         contentDescription = "$contentDescription, ${page.words(if (item.isWon) "w_is_won" else "w_not_won")}"
+    }
+
+    /** The one chosen now, among others. */
+    fun mark() {
+        isSelected = true
+        board.foreground = GradientDrawable().apply {
+            setStroke(page.dp(3), page.paint(R.attr.fill))
+            cornerRadius = page.dp(14).toFloat()
+        }
     }
 
     private fun badge(text: String, sign: String?, inks: Inks) {
@@ -153,6 +168,7 @@ class Tile(private val page: Page, private val wide: Int, private val high: Int)
 
     private companion object {
         const val GAP = 12
+        const val CAPTION = 24
         const val POP_MS = 240L
         const val CHEER_MS = 450L
     }

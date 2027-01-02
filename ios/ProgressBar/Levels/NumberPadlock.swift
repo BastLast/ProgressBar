@@ -52,8 +52,11 @@ final class NumberPadlock: Level {
     /// Never further than a few presses from what is dialled, and never there already.
     private func change() {
         changing = NumberPadlock.changes
-        let first = Int.random(in: 2...5), turns = [first, .random(in: 5...8) - first + 1].shuffled()
-        code = zip(values, turns).map { String(($0 + $1) % 10) }.joined()
+        // Never that of the game itself, which would be won without looking
+        repeat {
+            let first = Int.random(in: 2...5), turns = [first, .random(in: 5...8) - first + 1].shuffled()
+            code = zip(values, turns).map { String(($0 + $1) % 10) }.joined()
+        } while code == String(place)
         number.set(code)
         number.fit()
         changed = time

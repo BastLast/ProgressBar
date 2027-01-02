@@ -29,6 +29,9 @@ class NumberPadlock : Level(R.layout.level52_padlock) {
     /** What the number says, which opens it. */
     @VisibleForTesting
     internal val code get() = number.text.toString().padStart(digits.size, '0')
+
+    /** The number of the level, before it changes. */
+    private val usual by lazy { code }
     private var lastPress = 0L
     private var opened = false
 
@@ -100,9 +103,13 @@ class NumberPadlock : Level(R.layout.level52_padlock) {
     /** Never further than a few presses from what is dialled, and never there already. */
     private fun change() {
         changing = CHANGES_SECONDS
-        val first = Random.nextInt(2, 6)
-        val turns = listOf(first, Random.nextInt(5, 9) - first + 1).shuffled()
-        number.text = digits.mapIndexed { index, digit -> (digit.text.toString().toInt() + turns[index]) % 10 }.joinToString("")
+        // Never that of the game itself, which would be won without looking
+        val known = usual
+        do {
+            val first = Random.nextInt(2, 6)
+            val turns = listOf(first, Random.nextInt(5, 9) - first + 1).shuffled()
+            number.text = digits.mapIndexed { index, digit -> (digit.text.toString().toInt() + turns[index]) % 10 }.joinToString("")
+        } while (code == known)
         if (lastPress > 0) lastPress = SystemClock.uptimeMillis()
         chest.speak()
     }

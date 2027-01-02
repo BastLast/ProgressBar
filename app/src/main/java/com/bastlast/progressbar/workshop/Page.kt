@@ -60,10 +60,12 @@ abstract class Page : Screen(R.layout.workshop) {
     private val back = object : OnBackPressedCallback(false) {
         override fun handleOnBackPressed() {
             val pad = pad
-            if (pad != null) pad.close() else dismiss()
+            val gallery = gallery
+            if (gallery != null) gallery.close() else if (pad != null) pad.close() else dismiss()
         }
     }
     private var pad: WordPad? = null
+    private var gallery: Gallery? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -242,6 +244,31 @@ abstract class Page : Screen(R.layout.workshop) {
         ViewCompat.setAccessibilityPaneTitle(new, words("w_choose_words"))
     }
 
+    /** Pictures over the screen; [done] is given what the one chosen stands for, if one is. */
+    private fun openGallery(title: String, pictures: List<Gallery.Picture>, now: String?, done: (String) -> Unit) {
+        val new = Gallery(this, title, pictures, now) { key ->
+            over.removeView(gallery)
+            gallery = null
+            back.isEnabled = question != null
+            if (key != null) done(key)
+        }
+        gallery = new
+        back.isEnabled = true
+        over.addView(new)
+        ViewCompat.setAccessibilityPaneTitle(new, title)
+    }
+
+    /** Every character, by its picture. */
+    protected fun pickActor(now: String? = null, done: (String) -> Unit) = openGallery(words("w_actor"), Thing.ACTORS.map { name ->
+        val one = Thing.of(1, Thing.Kind.ACTOR).copy(words = name, x = 500, y = 500, w = 330, h = 330)
+        Gallery.Picture(name, words("w_actor_$name"), Recipe(colour = colour, things = listOf(one)))
+    }, now, done)
+
+    /** Every backdrop, behind the level itself. */
+    protected fun pickDecor(recipe: Recipe, done: (String) -> Unit) = openGallery(words("w_decor"), (listOf("") + Recipe.DECORS).map { name ->
+        Gallery.Picture(name, words("w_decor_" + name.ifEmpty { "none" }), recipe.copy(decor = name))
+    }, recipe.decor, done)
+
     // Levels played from here
 
     private val played = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -327,14 +354,14 @@ abstract class Page : Screen(R.layout.workshop) {
                 val now = shelf.find(errand.item.id)?.takeIf { it.recipes == errand.item.recipes } ?: return
                 val receipt = (answer as Errand.Answer.Code).receipt
                 shelf.save(now.shared(receipt.code, receipt.key))
-                achieve { Achievements.shared(this, now) }
+                achieve { Achievements.shared(this) }
                 changed()
                 show(receipt.code)
             }
             is Errand.Fetch -> {
                 val item = (answer as Errand.Answer.Level).item
                 shelf.save(item)
-                achieve { Achievements.received(this, item) }
+                achieve { Achievements.received(this) }
                 arrived(item)
             }
             is Errand.Report -> tell(words("w_reported"))

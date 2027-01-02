@@ -219,6 +219,8 @@ final class Sounds {
             self.voices.forEach { $0.player.stop() }
             Array(self.looping.keys).forEach(self.endLoop)
             self.engine.pause()
+            // A busy phone may not have heard it
+            if self.engine.isRunning { self.engine.stop() }
         }
     }
 

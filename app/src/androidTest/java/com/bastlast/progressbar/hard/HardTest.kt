@@ -174,8 +174,6 @@ class HardTest : LevelPlayer() {
 
     private fun fall(times: Int = 1) = repeat(times) { Hard.fall(context, Hard.next(context)!!.id) }
 
-    private fun place() = LEVELS.indexOf(Hard.next(context)) + 1
-
     @Test fun theFirstFallIsRewarded() {
         assertEquals(emptyList<Achievement>(), earned)
         Hard.start(context)
@@ -199,20 +197,10 @@ class HardTest : LevelPlayer() {
     }
 
     /** Levels passed over, or that this phone cannot play, prevent nothing. */
-    @Test fun higherAndHotter() {
+    @Test fun toTheTop() {
         Hard.start(context)
         win(10)
         Hard.passOver(context, Hard.next(context)!!.id, isMissing = true)
-        while (place() <= 25) {
-            assertFalse(Achievement.WARMING_UP in earned)
-            win()
-        }
-        assertTrue(Achievement.WARMING_UP in earned)
-        while (place() <= 75) {
-            assertFalse(Achievement.WHITE_HOT in earned)
-            win()
-        }
-        assertTrue(Achievement.WHITE_HOT in earned)
         while (Hard.next(context) != null) {
             assertFalse(Achievement.UNBREAKABLE in earned || Achievement.MASTERSTROKE in earned)
             win()
@@ -238,14 +226,6 @@ class HardTest : LevelPlayer() {
         fall(9)
         win()
         assertTrue(Achievement.TENTH_ROUND in earned)
-    }
-
-    @Test fun theLastSpark() {
-        Hard.start(context)
-        Hard.win(context, 1, left = 1_200)
-        assertFalse(Achievement.CLOSE_CALL in earned)
-        Hard.win(context, 2, left = 800)
-        assertTrue(Achievement.CLOSE_CALL in earned)
     }
 
     /** All that the game wrote down, but for what belongs to the mode, or the reverse. */
@@ -288,8 +268,7 @@ class HardTest : LevelPlayer() {
 
     private companion object {
         val OWN = listOf(
-            Achievement.OUCH, Achievement.WARMING_UP, Achievement.WHITE_HOT, Achievement.UNBREAKABLE,
-            Achievement.NOT_A_SCRATCH, Achievement.TENTH_ROUND, Achievement.MASTERSTROKE, Achievement.CLOSE_CALL
+            Achievement.OUCH, Achievement.UNBREAKABLE, Achievement.NOT_A_SCRATCH, Achievement.TENTH_ROUND, Achievement.MASTERSTROKE
         )
     }
 }

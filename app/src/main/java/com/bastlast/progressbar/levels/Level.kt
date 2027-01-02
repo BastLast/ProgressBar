@@ -826,7 +826,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     }
 
     private fun winHard() {
-        if (mode == Mode.CLIMB) Hard.win(this, javaClass.id, (fuseLasts - burnt).toLong())
+        if (mode == Mode.CLIMB) Hard.win(this, javaClass.id)
         signs.isVisible = false
         leave(Sound.WIN, if (isHeatNew) HEAT_MS else 0) { if (isHeatNew) after(FILLING_MS + CURTAIN_MS, ::showNextHeat) }
     }

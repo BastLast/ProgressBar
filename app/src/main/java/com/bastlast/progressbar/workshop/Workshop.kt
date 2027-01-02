@@ -130,7 +130,7 @@ class Workshop : TilePage() {
                 if (item.code != null) add(Choice(words("w_report"), "report") { report(item) })
             } else {
                 val note = item.share?.let { Post.write(it.code) } ?: if (item.isChanged) words("w_changed") else if (item.isWon) null else words("w_not_won")
-                add(Choice(words("w_share"), "share", note) { share(item) })
+                add(Choice(words("w_share"), "share", note = note) { share(item) })
                 if (item.shares.any { it.key != null }) add(Choice(words("w_take_back"), "undo") { takeBack(item) })
             }
         }

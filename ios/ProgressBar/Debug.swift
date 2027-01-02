@@ -11,7 +11,8 @@ import UIKit
 ///     -unlocked YES       every level won
 ///     -gesture shake      a phone held as told by `FakeSensors`
 ///     -clues 2            that many clues already asked for
-///     -screen settings    opens a screen
+///     -screen settings    opens a screen; the editor, the rules or the level of a template with -made bear
+///     -open add           opens the menu of this key of the screen
 ///     -offer YES          lets the game propose Game Center, which would cover the rest
 ///     -heard YES          lets the noises out of the simulator, mute otherwise
 ///     -recipes /a/folder  draws each made level of its .json files (see `Remake`) beside it, then stops
@@ -44,6 +45,12 @@ enum Debug {
         if options.integer(forKey: "climb") > 0 { game.hard.imagine(upTo: options.integer(forKey: "climb")) }
         if let screen = options.string(forKey: "screen") {
             game.show(self.screen(screen, game))
+            if let name = options.string(forKey: "open"), #available(iOS 17.4, *) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                    func find(_ view: UIView) -> UIButton? { view.accessibilityIdentifier == name ? view as? UIButton : view.subviews.lazy.compactMap(find).first }
+                    find(game.view)?.performPrimaryAction()
+                }
+            }
             return true
         }
         if let then = options.string(forKey: "then") {
@@ -75,17 +82,20 @@ enum Debug {
         case "workshop": return Workshop(game)
         case "templates": return TemplatesPage(game)
         case "chain": return ChainPage(game, Shelf.Item(Samples.all, isChain: true))
-        case "editor", "rules":
-            let draft = Draft(Shelf.Item([Samples.all[0]]), on: Shelf(FileManager.default.temporaryDirectory.appendingPathComponent("debug.json")))
-            draft.selected = 1
-            // Something that goes about, to see it do so
-            draft.change { recipe in
-                let id = recipe.add(.sign)
-                (recipe.things[id - 1].words, recipe.things[id - 1].roam, recipe.things[id - 1].tint) = ("ladybug", .round, .ink)
-                recipe.rules.insert(Rule(when: When(kind: .every, amount: 20), then: [Step(kind: .toggle, thing: id)]), at: 0)
-                draft.selected = id
+        case "editor", "rules", "actors", "decors":
+            // -made bear: one of the templates, or the last sample
+            let made = Templates.all.first { $0.name == options.string(forKey: "made") }?.recipe ?? Samples.all[2]
+            let draft = Draft(Shelf.Item([made]), on: Shelf(FileManager.default.temporaryDirectory.appendingPathComponent("debug.json")))
+            draft.selected = made.things.last { $0.kind == .actor }?.id
+            if name == "rules" { return RulesPage(game, draft) }
+            let editor = Editor(game, draft)
+            DispatchQueue.main.async {
+                if name == "actors" { Gallery.actors(on: editor, made.colour, now: "cat") { _ in } }
+                if name == "decors" { Gallery.decors(on: editor, made) { _ in } }
             }
-            return name == "editor" ? Editor(game, draft) : RulesPage(game, draft)
+            return editor
+        // -screen play -made bear
+        case "play": return MadeLevel(game, Templates.all.first { $0.name == options.string(forKey: "made") }?.recipe ?? Samples.all[options.integer(forKey: "sample")]) { _ in }
         default: return Menu(game)
         }
     }

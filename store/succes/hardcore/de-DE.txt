@@ -1,8 +1,5 @@
 Autsch | Mach in einem HARDCORE-Durchlauf deinen ersten Balken kaputt.
-Es wird heiß | Lass die ersten 25 Level eines HARDCORE-Durchlaufs hinter dir.
-Weißglut | Lass die ersten 75 Level eines HARDCORE-Durchlaufs hinter dir.
 Unverwüstlich | Erreiche das Ende eines HARDCORE-Durchlaufs.
 Ohne einen Kratzer | Gewinne in einem HARDCORE-Durchlauf zehn Level in Folge ohne kaputten Balken.
 Zehnte Runde | Gewinne in einem HARDCORE-Durchlauf ein Level nach mindestens neun kaputten Balken.
 Meisterhand | Beende einen HARDCORE-Durchlauf mit weniger als 50 kaputten Balken.
-Das war knapp | Da war kaum noch ein Funke übrig.

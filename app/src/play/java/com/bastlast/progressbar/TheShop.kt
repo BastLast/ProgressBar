@@ -15,10 +15,9 @@ import androidx.core.view.isVisible
 
 /** Google Play: its achievements and its ranking, for who wants them, and the stars. Its views are in the layouts of this folder. */
 object TheShop : Shop {
-    override val name = "Google Play"
-    override val logo = R.drawable.google_play
-
     private const val ASKED = "asked_for_stars"
+
+    override val sign = "Google Play" to R.drawable.google_play
 
     /** What was achieved on the screen before is sent from here. */
     override fun show(screen: Screen) {
@@ -30,7 +29,7 @@ object TheShop : Shop {
             setOnClickListener { open(screen, it, Sharing::ranking) }
         }
         screen.findViewById<View>(R.id.ranking_hard)?.apply {
-            isVisible = Hardcore.RANKING.isNotEmpty() && Sharing.canBeOn(screen)
+            isVisible = Sharing.canBeOn(screen)
             setOnClickListener { open(screen, it, Sharing::rankingOfClimbs) }
         }
         screen.findViewById<View>(R.id.rate)?.setOnClickListener { rate(screen) }

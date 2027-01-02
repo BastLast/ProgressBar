@@ -6,7 +6,7 @@ import android.widget.TextView
 
 /** F-Droid only hands the game out: the achievements stay on the phone, in a screen of the game, and nothing leaves it. */
 object TheShop : Shop {
-    override val name = "F-Droid"
+    override val sign = "F-Droid" to R.drawable.f_droid
 
     override fun show(screen: Screen) {
         screen.findViewById<View>(R.id.achievements_card)?.setOnClickListener { screen.startActivity(Intent(screen, AchievementList::class.java)) }
