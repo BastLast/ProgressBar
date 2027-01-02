@@ -91,16 +91,16 @@ jobs:
       - name: Nothing of Google in it
         run: scripts/check-fdroid.sh
 
-  # Every level won by touch, and its most likely mistake made, on four emulators that share the work
+  # Every level won by touch, and its most likely mistake made, on eight emulators that share the work
   android-tests:
     name: Android tests ${{ matrix.shard }}
     needs: android
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
@@ -109,7 +109,7 @@ jobs:
           path: app/build/outputs/apk
       - uses: ./.github/actions/emulator
         with:
-          script: scripts/ci-tests.sh ${{ matrix.shard }} 4
+          script: scripts/ci-tests.sh ${{ matrix.shard }} 8
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
