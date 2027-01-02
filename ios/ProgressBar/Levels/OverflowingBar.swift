@@ -14,6 +14,7 @@ final class OverflowingBar: Level {
     private var sides = [0.0, 0.0], pulled: Int?
     private static let shrinks = 2.6, left = 0.15
     override var fuse: Double { 20 }
+    override var edges: UIRectEdge { .all }
     private var from: (point: CGPoint, open: Double)?, isStuck = false
     private var face: Picture!, mouth: Picture!
     /// What is left of the look of its eye and of the burst of its bubble, and when the next one may come.

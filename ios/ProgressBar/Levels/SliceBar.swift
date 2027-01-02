@@ -12,6 +12,8 @@ final class SliceBar: Level {
     private var from: CGPoint?
     private var rest = 0.0, clock = 0.0, cuts = 0, isSolved = false
     override var fuse: Double { 15 }
+    /// A long stroke begins at the top of the screen, where iOS has its own.
+    override var edges: UIRectEdge { .all }
     override var overflow: CGRect { CGRect(x: barLeft, y: barY - 17, width: barWidth, height: 34) }
 
     /// What fills the bar pushes against the void in jolts; in the hard version it goes and comes back.
