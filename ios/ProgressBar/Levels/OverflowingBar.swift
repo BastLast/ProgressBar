@@ -1,9 +1,11 @@
 import simd
 import UIKit
 
-/// The bar is full, but thin. A full bar usually floods the screen: this time, the player does it.
+/// The bar is full, but thin. A full bar usually floods the screen: this time, the player does it. It is the closed mouth of
+/// a huge sleepy face, which yawns as it is pulled.
 ///
-/// HARDCORE: it only gives on the side it is pulled to, and shrinks back at once: up, then down, or the reverse.
+/// HARDCORE: it only gives on the side it is pulled to, and shrinks back at once: up, then down, or the reverse. These are
+/// two jaws, which close again.
 final class OverflowingBar: Level {
     /// How much of the screen it covers, from 0 to 1, and how swollen it is by the last touch.
     private var open = 0.0, swollen = 0.0
@@ -13,14 +15,45 @@ final class OverflowingBar: Level {
     private static let shrinks = 2.6, left = 0.15
     override var fuse: Double { 20 }
     private var from: (point: CGPoint, open: Double)?, isStuck = false
+    private var face: Picture!, mouth: Picture!
+    /// What is left of the look of its eye and of the burst of its bubble, and when the next one may come.
+    private var peek: CGFloat = 0, burst: CGFloat = 0, bubbleAt = 0.0
+    /// How far it is open, above and below.
+    private var up: CGFloat { CGFloat(isHard ? sides[0] : open) }
+    private var low: CGFloat { CGFloat(isHard ? sides[1] : open) }
 
     override func build() {
         bar.set(100, animated: false)
+        let all = CGRect(x: whole.minX - W / 2, y: whole.minY - barY, width: whole.width, height: whole.height)
+        face = Picture(self, CGRect(x: -W / 2, y: -barY, width: W, height: H), behind: true) { [unowned self] in
+            let wide = max(self.up, self.low)
+            Crayon(on: $0, time: CGFloat(self.time)).sleepyFace(self.W / 2, -self.barY, self.H - self.barY, self.up, self.low, self.peek, ((wide - 0.1) * 2.5).clamped(0, 1))
+        }
+        mouth = Picture(self, all) { [unowned self] in self.paintMouth(Crayon(on: $0, time: CGFloat(self.time))) }
+        mouth.layer.zPosition = 5
         bar.layer.zPosition = 4
         tick(0)
     }
 
-    override func touched(_ p: CGPoint) { swollen = 1 }
+    override func touched(_ p: CGPoint) {
+        swollen = 1
+        peek = 1
+        if time > bubbleAt { Sounds.shared.play(.click) }
+        pop()
+    }
+
+    private func pop() {
+        if time > bubbleAt { burst = 1 }
+        bubbleAt = time + 3
+    }
+
+    private func paintMouth(_ crayon: Crayon) {
+        let top = bar.frame.minY - barY, end = bar.frame.maxY - barY, half = bar.frame.width / 2
+        crayon.lips(half, top, end, isHard)
+        crayon.mouth(half, top, end, isHard)
+        // It grows with the mouth, as it breathes
+        if burst > 0 || time > bubbleAt { crayon.snoreBubble(32, -33, CGFloat(max(0, sin(time * 2.2))), burst) }
+    }
 
     override func down(_ p: CGPoint) {
         isStuck = false
@@ -68,7 +101,14 @@ final class OverflowingBar: Level {
             if open < 0.004 { open = 0 }
             swollen *= exp(-dt * 0.9)
         }
+        peek = max(0, peek - CGFloat(dt) * 0.5)
+        burst = max(0, burst - CGFloat(dt) * 3)
+        let wide = Float(max(up, low))
+        if wide > 0.05 { pop() }
+        Sounds.shared.loop(.trombone, share: wide > 0.05 ? min(1, wide * 1.5) : 0, semitones: -12 + 5 * wide)
         lay()
+        face.redraw()
+        mouth.redraw()
     }
 
     private func lay() {
