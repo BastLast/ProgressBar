@@ -6,6 +6,7 @@ import android.graphics.PointF
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.os.Bundle
+import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import androidx.annotation.VisibleForTesting
 import androidx.core.graphics.withClip
@@ -131,6 +132,8 @@ class WavingHand : SensorLevel(Sensor.TYPE_PROXIMITY) {
     private fun touchHands(seconds: Float) {
         val one = passengers[turn]
         val isThere = finger?.let(::isOnThePane) == true
+        // The two hands meet
+        if (isThere && one.palm > THERE && held == 0f) scene.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
         held = if (isThere && one.palm > THERE) held + seconds else max(0f, held - seconds * 2)
         if (isHard) {
             if (one.palm > THERE) met = turn
