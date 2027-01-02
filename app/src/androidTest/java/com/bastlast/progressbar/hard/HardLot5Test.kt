@@ -110,12 +110,13 @@ class HardLot5Test : HardPlayer() {
                 tapHard(right)
                 rest(60)
                 tapHard(right)
-                rest(150)
+                // Until what was skipped is drawn on the bar: it is there that one sees how much is left
+                live(110)
                 while (!isOver && isReady()) {
                     tapHard(right)
-                    rest(150)
+                    live(110)
                 }
-                rest(950)
+                live(950)
             }
         },
         // All of it backwards, and no click before the arrow is there

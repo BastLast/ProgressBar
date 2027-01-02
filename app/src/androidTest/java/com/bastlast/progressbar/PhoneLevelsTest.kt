@@ -358,11 +358,11 @@ class PhoneLevelsTest : LevelPlayer() {
         assertFalse(hasWon(66))
     }
 
-    /** Lifted to the ear, held there, then taken away. */
+    /** Lifted to the ear, held there, then taken away. Not as the emulator stands by itself: it would not have turned. */
     @Test fun phoneCall() = play(61) {
         lay(1_000, 0f, 5f, 8f)
         feel(0f, 0f, 0f, Sensor.TYPE_PROXIMITY)
-        lay(9_000, -9f, 1f, 3f)
+        lay(9_000, 1f, 9.6f, -1f)
         feel(0f, 8f, 0f, Sensor.TYPE_PROXIMITY)
     }
 

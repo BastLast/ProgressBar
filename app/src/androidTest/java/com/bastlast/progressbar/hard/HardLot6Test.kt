@@ -223,11 +223,14 @@ class HardLot6Test : HardPlayer() {
         send(MotionEvent.ACTION_UP, down, far)
     }
 
-    /** Held at the ear, for as long as there is something to hear, and that long at most. */
+    /**
+     * Held at the ear, not as the emulator stands by itself, which the level may have felt first and would not take for a
+     * turn: for as long as there is something to hear, and that long at most.
+     */
     private fun Activity.answer(atMost: Long = 6_000, isOverThere: () -> Boolean) {
         feel(0f, 0f, 0f, Sensor.TYPE_PROXIMITY)
         val limit = SystemClock.uptimeMillis() + atMost
-        while (!isOver && !onScreen(isOverThere) && SystemClock.uptimeMillis() < limit) held(50, -9f, 1f, 3f)
+        while (!isOver && !onScreen(isOverThere) && SystemClock.uptimeMillis() < limit) held(50, 1f, 9.6f, -1f)
     }
 
     /** Takes the slider there, one place after the other, without letting it go. */

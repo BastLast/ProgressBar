@@ -131,6 +131,7 @@ class HardLot2Test : HardPlayer() {
         24 to { hold(9_000) { R.id.left to R.id.right } },
         // Without looking at the flags, which is in the wind more often than not: by luck, it would win
         42 to {
+            pastTheGrace()
             waitFor { (this as HiddenBar).calmFor in -1.5..-0.1 }
             pullDown()
             rest(1_500)
