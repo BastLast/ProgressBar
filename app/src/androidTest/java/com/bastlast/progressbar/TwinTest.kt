@@ -66,6 +66,37 @@ class TwinTest : LevelPlayer() {
 
     private fun Activity.filledNow() = findViewById<ProgressBar>(R.id.bar).progress
 
+    /** As a finger from outside, which Android sees too: the touches of the other tests only go to the game. */
+    private fun Activity.pullFromTheEdge() {
+        val (width, dp) = resources.displayMetrics.run { widthPixels to density }
+        told("input swipe ${width / 2} 1 ${width / 2} ${(240 * dp).toInt()} 250")
+    }
+
+    @Test fun theAwningHidesUntilItIsPulled() = open(42).run {
+        live(300)
+        assertTrue("not seen", onScreen { findViewById<View>(R.id.bar).run { y + height } } <= 0)
+        assertEquals("but whole", 1f, onScreen { findViewById<View>(R.id.bar).scaleX })
+        pullFromTheEdge()
+        assertWon(42)
+    }
+
+    /** The bars that Android slides in at the first pull would open its notifications at the second. */
+    @Test fun threePullsFromTheEdgeOpenNothingOfAndroid() {
+        val level = practise(42) as HiddenBar
+        level.run {
+            live(1_000)
+            for (pull in 1..3) {
+                waitUntil { isFallen || onScreen { calmFor } > 1.6f }
+                pullFromTheEdge()
+                rest(500)
+                assertFalse("the wind, at $pull", isFallen)
+                assertTrue("the level is still in front, at $pull", pull == 3 || onScreen { hasWindowFocus() })
+                live(900)
+            }
+            assertTrue("won", waitUntil(5) { isFinishing || isDestroyed })
+        }
+    }
+
     /** From the level before, whose screen has no bars either, and from the list. */
     @Test fun theHiddenBarWaitsForThePlayerWhereverTheyComeFrom() {
         for (from in listOf(LEVELS[29], LevelChoice::class.java, MainActivity::class.java)) for (mode in listOf(Mode.BASE, Mode.PRACTICE)) repeat(2) {
@@ -78,7 +109,7 @@ class TwinTest : LevelPlayer() {
             assertTrue(waitUntil { shown() is HiddenBar })
             val level = shown()!!
             level.live(1_600)
-            assertTrue("${from.simpleName} $mode", shown() === level && level.filled() == 0 && !(level as Level).isFallen)
+            assertTrue("${from.simpleName} $mode", shown() === level && !level.isFinishing && !hasWon(42) && !(level as Level).isFallen)
         }
     }
 

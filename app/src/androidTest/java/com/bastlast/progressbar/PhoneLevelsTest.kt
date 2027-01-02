@@ -331,7 +331,7 @@ class PhoneLevelsTest : LevelPlayer() {
     }
 
     /** Android shows its own bars when it pleases: nobody pulled anything. */
-    @Test fun hiddenBar_thoseOfAndroidAreNot() = mistake(42) {
+    @Test fun hiddenBar_thoseOfAndroidAreNot() = mistake(42, highest = 100) {
         for (wait in listOf(200L, 900L, 1_500L)) {
             rest(wait)
             onScreen { WindowCompat.getInsetsController(window, window.decorView).show(WindowInsetsCompat.Type.statusBars()) }
