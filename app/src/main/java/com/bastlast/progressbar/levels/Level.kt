@@ -134,7 +134,8 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
             if (isOpen && loudness != null && field < FULL) {
                 play(stepSound, Scale.speed(field), loudness)
             }
-            bar.setProgress(field, true)
+            // Only a step is animated: what fills at each picture would start its animation again each time, and never be seen to move
+            bar.setProgress(field, abs(field - before) >= Scale.LEAP)
             if (field == FULL) {
                 win()
             }

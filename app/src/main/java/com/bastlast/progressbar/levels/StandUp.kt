@@ -75,7 +75,9 @@ class StandUp : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
             lift = (event.values[1] * goal / STANDING).coerceIn(0f, 1f)
             return
         }
-        filled = (event.values[1] * FULL / STANDING).toInt()
+        // On either end: the sky goes where it is
+        if (abs(event.values[1]) > 2.5f) goal = if (event.values[1] > 0) 1f else -1f
+        filled = (event.values[1] * goal * FULL / STANDING).toInt()
     }
 
     /** Standing, it counts; no more, once it counts, it falls. The second one only knows the other end. */

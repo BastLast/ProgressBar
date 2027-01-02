@@ -43,8 +43,11 @@ class HiddenBar : Level() {
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.level)) { _, insets ->
             if (!insets.isVisible(WindowInsetsCompat.Type.statusBars())) {
                 hidden = true
-            } else if (hidden) {
+            } else if (hidden && scene.time > SETTLES) {
                 find()
+            } else {
+                // Shown for an instant while one screen gives way to the other: nobody pulled it
+                hidden = false
             }
             insets
         }
@@ -101,6 +104,7 @@ class HiddenBar : Level() {
 
     private companion object {
         const val REACH = 44f
+        const val SETTLES = 0.6f
         const val COMING_MS = 420L
 
         /** The wind: how often, and for how long it is calm, then about to blow. */
