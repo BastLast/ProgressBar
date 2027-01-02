@@ -11,7 +11,7 @@ import pathlib, re, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PLAY = ROOT / "store"
 # On TestFlight already, sent by hand
-BY_HAND = {"ios-v1.0.0-11", "ios-v2.4.0-15"}
+BY_HAND = {"ios-v1.0.0-11", "ios-v2.4.0-15", "ios-v2.5.0-33"}
 
 
 def fail(*why):

@@ -116,7 +116,7 @@ jobs:
         run: scripts/itch.sh hello
       - name: Send to Google Play
         if: env.SENT == 'true'
-        run: python3 scripts/play.py send app/build/outputs/bundle/playRelease/app-play-release.aab production completed "ProgressBar-${TAG#v}-play.apk"
+        run: python3 scripts/play.py send app/build/outputs/bundle/playRelease/app-play-release.aab production completed "$(sed -nE "s/.*versionCode = ([0-9]+)/\1/p" app/build.gradle)" "ProgressBar-${TAG#v}-play.apk"
       - name: Publish on GitHub
         if: env.SENT == 'true'
         env:
