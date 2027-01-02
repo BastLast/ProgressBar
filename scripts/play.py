@@ -62,8 +62,10 @@ def listing():
         language = page.parent.name
         name, short, full = (part.strip() for part in page.read_text().split("\n---\n"))
         place = f"{API}/edits/{edit}/listings/{language}"
+        # The French page is the eldest, and has names of its own
+        names = ("capture", "presentation") if language == "fr-FR" else ("screenshot", "feature")
         ask("PUT", place, json={"language": language, "title": name, "shortDescription": short, "fullDescription": full})
-        for kind, files in (("phoneScreenshots", sorted(page.parent.glob("capture-*.png"))), ("featureGraphic", [page.parent / "presentation.png"])):
+        for kind, files in (("phoneScreenshots", sorted(page.parent.glob(f"{names[0]}-*.png"))), ("featureGraphic", [page.parent / f"{names[1]}.png"])):
             ask("DELETE", f"{place}/{kind}")
             for file in files:
                 ask("POST", f"{place.replace('.com/', '.com/upload/', 1)}/{kind}?uploadType=media", data=file.read_bytes(), headers={"Content-Type": "image/png"})
