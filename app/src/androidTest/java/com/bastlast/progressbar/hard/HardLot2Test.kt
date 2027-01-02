@@ -92,13 +92,11 @@ class HardLot2Test : HardPlayer() {
             stand(-1, 2)
         },
         20 to { waitUntil(60) { isOver } },
-        // Down and up again, before the wind
+        // Between two gusts
         42 to {
-            repeat(3) {
-                waitFor { (this as HiddenBar).calmFor > 2 && findViewById<View>(R.id.bar).visibility != View.VISIBLE }
-                if (!isOver) pullDown()
-                rest(900)
-            }
+            waitFor { (this as HiddenBar).calmFor > 1.5 }
+            if (!isOver) pullDown()
+            rest(1_500)
         }
     )
 
