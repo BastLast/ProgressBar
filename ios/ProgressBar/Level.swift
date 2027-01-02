@@ -75,6 +75,8 @@ class Level: Screen {
     func loudness(of sound: Sounds.Name) -> Float { 1 }
     /// Which text tells the clue of this rank, from 1.
     func hint(_ rank: Int) -> String { "hint_\(id)_\(rank)" }
+    /// How far the clues stay from the end of the bar, for who is there.
+    var cluesAway: CGFloat { 0 }
     /// How long someone searches before being offered a clue.
     var patience: Double { 60 }
     /// Whether it takes something the player may not have at hand: it can then be passed over soon, and for free.
@@ -488,7 +490,7 @@ class Level: Screen {
         if !isQuiet { Sounds.shared.play(.hint) }
         clues?.removeFromSuperview()
         helpSign?.isHidden = true
-        let box = Clues(), right = barLeft + barWidth, width: CGFloat = 232
+        let box = Clues(), right = barLeft + barWidth - cluesAway, width: CGFloat = cluesAway > 0 ? 184 : 232
         // The ones before stay in sight, paler: each clue follows from the last. Not where the bar is too high for both
         var y: CGFloat = 0
         let texts = (1...rank).map { one in

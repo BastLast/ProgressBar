@@ -54,6 +54,9 @@ final class OneButton: Level {
         for (index, degree) in [5, 6, 4, 6, 5].enumerated() { after(0.2 + Double(index) * 0.13) { Sounds.shared.play(.click, degree: degree) } }
     }
 
+    /// A finger that goes for it would pass over the level, were they over its head.
+    override var cluesAway: CGFloat { guest?.isCaught == false ? 86 : 0 }
+
     /// While it is there, the clues are about it.
     override func hint(_ rank: Int) -> String { guest?.isCaught == false ? "lost_hint_\(rank)" : super.hint(rank) }
 

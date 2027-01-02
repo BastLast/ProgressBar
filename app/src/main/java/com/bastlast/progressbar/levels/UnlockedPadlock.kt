@@ -57,6 +57,9 @@ class UnlockedPadlock : Level() {
         private set
     private var stays = 1.6f
 
+    /** Whether it was loose since the hand took it. */
+    private var holds = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Higher than usual, for a padlock this large
@@ -85,7 +88,9 @@ class UnlockedPadlock : Level() {
             }
             MotionEvent.ACTION_MOVE -> from?.let {
                 pulled = ((it - finger.y) / PULL).coerceIn(0f, 1f)
-                if (isHard && !isLoose) {
+                // Taken in time, it is held: the hand may end its move
+                holds = holds || isLoose
+                if (isHard && !holds) {
                     resist()
                 } else if (pulled == 1f) {
                     isOpen = true
@@ -99,6 +104,7 @@ class UnlockedPadlock : Level() {
             MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                 from = null
                 pulled = 0f
+                holds = false
             }
         }
     }
