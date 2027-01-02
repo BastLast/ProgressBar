@@ -285,6 +285,8 @@ class ScratchCoat : Level() {
                 }
             }
         }
+        // The way back to the menu keeps its corner: in one colour, it would not be seen over the coat
+        PointF(edges.left + scene.dp(28), edges.top + scene.dp(28)).let { scratch(it, it, 2 * scene.dp(25), falls = false) }
         // A corner is already scratched, where the bar ends
         scratch(PointF(half - 40, 3f), PointF(half + 2, 3f), HIGH + 24, falls = false)
     }
