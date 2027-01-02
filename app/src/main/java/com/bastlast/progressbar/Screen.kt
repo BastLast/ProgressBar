@@ -1,25 +1,32 @@
 package com.bastlast.progressbar
 
 import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.media.AudioManager
 import android.os.Build
 import android.os.Bundle
+import android.util.DisplayMetrics
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowManager
 import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.LayoutRes
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.getSystemService
 import androidx.core.net.toUri
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.children
 import androidx.core.view.isVisible
+import kotlin.math.max
+import kotlin.math.min
 
 /** A screen of the game: painted from edge to edge, without the system bars. */
 abstract class Screen(@LayoutRes private val layout: Int) : AppCompatActivity() {
@@ -39,6 +46,21 @@ abstract class Screen(@LayoutRes private val layout: Int) : AppCompatActivity() 
 
     /** Opens a screen of the shop over this one. */
     internal val visit = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {}
+
+    /** On a small phone everything is a little smaller, rather than one thing over another: the drawings shrink, and so do the buttons on them. */
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(base)
+        val whole = DisplayMetrics()
+        @Suppress("DEPRECATION")
+        base.getSystemService<WindowManager>()?.defaultDisplay?.getRealMetrics(whole) ?: return
+        val share = min(max(whole.widthPixels, whole.heightPixels) / LEAST_WIDE, min(whole.widthPixels, whole.heightPixels) / LEAST_HIGH) / whole.density
+        if (share >= 1) return
+        applyOverrideConfiguration(Configuration().apply {
+            // 0 leaves the size of the letters to the player
+            fontScale = 0f
+            densityDpi = (whole.densityDpi * share).toInt()
+        })
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         look = lookNow()
@@ -189,6 +211,9 @@ abstract class Screen(@LayoutRes private val layout: Int) : AppCompatActivity() 
     }
 
     private companion object {
+        /** In dp, what the screens are drawn for. */
+        const val LEAST_WIDE = 820f
+        const val LEAST_HIGH = 384f
         const val VEIL = 0x99000000.toInt()
     }
 }

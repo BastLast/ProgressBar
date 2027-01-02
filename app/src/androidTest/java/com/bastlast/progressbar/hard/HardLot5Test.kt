@@ -51,7 +51,8 @@ class HardLot5Test : HardPlayer() {
         // Counted from the last second that was seen
         32 to {
             fun second() = System.currentTimeMillis() % 20_000
-            waitFor(25) { second() in 3_000L..10_000L }
+            // The next bell is the one to ring, however soon: one that nobody rings is a fall
+            waitFor(25) { second() > 1_000 }
             // The finger is on the button before, and leaves it as it strikes: what a slow emulator hears late would be a fall
             val left = 20_000 - second() - 50 + (trembles() * 120).toLong()
             val strikes = SystemClock.uptimeMillis() + left

@@ -1,5 +1,6 @@
 package com.bastlast.progressbar.hard
 
+import android.hardware.Sensor
 import android.accessibilityservice.AccessibilityService
 import android.app.Activity
 import android.os.SystemClock
@@ -117,6 +118,13 @@ class HardLot4Test : HardPlayer() {
     )
 
     override val old = mapOf<Int, Activity.() -> Unit>(
+        // One wave for everybody
+        21 to {
+            pastTheGrace()
+            waitFor { (this as WavingHand).isAwaited }
+            feel(0f, 8f, 0f, Sensor.TYPE_PROXIMITY)
+            feel(0f, 0f, 0f, Sensor.TYPE_PROXIMITY)
+        },
         46 to { rock(7_500) },
         54 to { steer(9_000, isStraight = true) },
         // The place of the level: that is not what the number says any more

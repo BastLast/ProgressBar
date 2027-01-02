@@ -82,9 +82,10 @@ class Hourglass : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         if (isOver) {
             side = (side + elapsed * 4).coerceAtMost(1f)
             if (!isStuck) gone += elapsed / FLOW_S
-        } else if (down > UPSIDE_DOWN) {
+        } else {
             side = (side - elapsed * 4).coerceAtLeast(0f)
-            gone -= elapsed / FLOW_S * hard(2f, 0.4f)
+            // What has run stays there, but in the hard version
+            if (isHard && down > UPRIGHT) gone -= elapsed / FLOW_S * 0.4f
         }
         gone = gone.coerceIn(0f, 1f)
         filled = HALF + (gone * (FULL - HALF)).toInt()
@@ -92,7 +93,7 @@ class Hourglass : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
 
     private fun watch(elapsed: Float, isOver: Boolean) {
         val before = plug.isStuck
-        plug.step(elapsed, gone, isOver, isUpright = down > UPSIDE_DOWN)
+        plug.step(elapsed, gone, isOver, isUpright = down > UPRIGHT)
         if (before == plug.isStuck) {
             if (plug.isBroken) fall()
             return
@@ -110,10 +111,7 @@ class Hourglass : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
                 withClip(GLASS) {
                     sand(1, (1 - gone) * FULLEST, side)
                     sand(-1, gone * FULLEST, 1 - side)
-                    val way = if (down < 0) -1 else 1
-                    if (!isStuck && (down < -UPSIDE_DOWN && gone < 1f || down > UPSIDE_DOWN && gone > 0f)) {
-                        drawLine(0f, way * -6f, 0f, way * TALL, scene.line(scene.fill, 4f))
-                    }
+                    if (!isStuck && down < -UPSIDE_DOWN && gone < 1f) drawLine(0f, 6f, 0f, -TALL, scene.line(scene.fill, 4f))
                     bather()
                 }
                 if (isHard) plug.run { cracks(scene) }
@@ -151,6 +149,9 @@ class Hourglass : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private companion object {
         const val HALF = 50
         const val UPSIDE_DOWN = 5f
+
+        /** Less than what it takes to turn it over: nobody holds a phone that straight. */
+        const val UPRIGHT = 3f
         const val FLOW_S = 4f
         const val FULLEST = 0.42f
         const val REACH = 120f

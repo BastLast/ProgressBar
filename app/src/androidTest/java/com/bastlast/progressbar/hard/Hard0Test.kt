@@ -57,7 +57,15 @@ class Hard0Test : HardPlayer() {
     override val old = mapOf<Int, Activity.() -> Unit>(
         3 to { repeat(7) { if (!isOver) tap(at(R.id.button)); rest(1_100) } },
         // As fast as it takes in the game, and no faster
-        5 to { at(R.id.button).let { button -> repeat(40) { if (!isOver) tap(button); rest(160) } } },
+        // 3.4 times a second by the clock, whatever the phone: the game is won so, and twice the leak is not
+        5 to {
+            val button = at(R.id.button)
+            val start = SystemClock.uptimeMillis()
+            for (turn in 1..40) {
+                if (!isOver) tap(button)
+                rest((start + turn * 294 - SystemClock.uptimeMillis()).coerceAtLeast(0))
+            }
+        },
         76 to { glide(0f to 60f, 0f to -20f) },
         86 to { shakeTheCoinsOut() }
     )

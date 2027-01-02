@@ -63,6 +63,16 @@ class PressLevelsTest : LevelPlayer() {
         }
     }
 
+    /** As slowly as what is not enough in the HARDCORE mode, see Hard0Test. */
+    @Test fun fastButton_withoutHurry() = play(5) {
+        val button = at(R.id.button)
+        val start = SystemClock.uptimeMillis()
+        for (turn in 1..40) {
+            if (!isFinishing) tap(button)
+            rest((start + turn * 294 - SystemClock.uptimeMillis()).coerceAtLeast(0))
+        }
+    }
+
     @Test fun fastButton() = play(5) { at(R.id.button).let { button -> repeat(60) { if (!isFinishing) tap(button) } } }
 
     /** The best two, then the number itself, in any order. */

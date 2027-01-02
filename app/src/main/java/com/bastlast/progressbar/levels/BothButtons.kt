@@ -35,6 +35,7 @@ class BothButtons : Level(R.layout.two_buttons) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         scene.isVisible = true
+        scene.outlives = true
         if (!isHard) every(30) { filled += if (left.isPressed && right.isPressed) 2 else -4 }
     }
 
@@ -44,7 +45,7 @@ class BothButtons : Level(R.layout.two_buttons) {
         val middle = IntArray(2).also(left::getLocationInWindow)
         cradle.keyX = -scene.toX(middle[0] + left.width / 2f)
         cradle.keyY = scene.toY(middle[1] + left.height / 2f)
-        if (isHard) pull(seconds)
+        if (isHard && !isFallen) pull(seconds)
         cradle.high = filled / FULL.toFloat()
         cradle.lean = when {
             isHard -> leaning * DEGREES

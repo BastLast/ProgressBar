@@ -95,8 +95,8 @@ class FakeEnding : Level() {
 
     override fun onResume() {
         super.onResume()
-        // Sooner than elsewhere: a player may believe it, and close the game
-        after(HELP_MS) { findViewById<View>(R.id.help).isVisible = !findViewById<View>(R.id.hints).isVisible }
+        // Sooner than elsewhere: a player may believe it, and close the game. The HARDCORE mode gives no clue
+        if (!isHard) after(HELP_MS) { findViewById<View>(R.id.help).isVisible = !findViewById<View>(R.id.hints).isVisible }
         every(LOOK_MS, ::makeRoomForTheClue)
     }
 

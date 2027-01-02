@@ -3,7 +3,10 @@ package com.bastlast.progressbar.levels
 import android.graphics.PointF
 import android.os.Bundle
 import android.view.MotionEvent
+import android.view.View
 import androidx.annotation.VisibleForTesting
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnLayout
 import com.bastlast.progressbar.R
 import kotlin.math.abs
@@ -40,7 +43,19 @@ class HiddenBar : Level() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         bar.progress = FULL
-        scene.doOnLayout { place(home) }
+        // Once all of the screen has its place, and not the drawing alone: the bar would hang halfway, for all to see
+        scene
+        findViewById<View>(R.id.level).doOnLayout { place(home) }
+    }
+
+    /**
+     * Android slides its own bars in as the finger comes from the edge, and keeps them for a few seconds: the next pull
+     * would open its notifications over the level. They only go sooner if they are asked to come first.
+     */
+    private fun sendBackThoseOfAndroid() {
+        val bars = WindowCompat.getInsetsController(window, window.decorView)
+        bars.show(WindowInsetsCompat.Type.statusBars())
+        after(ASKED_MS) { bars.hide(WindowInsetsCompat.Type.systemBars()) }
     }
 
     override fun onPause() {
@@ -50,6 +65,8 @@ class HiddenBar : Level() {
 
     private fun place(y: Float) {
         bar.animate().cancel()
+        // That was its entrance too, where nobody sees it
+        bar.scaleX = 1f
         bar.translationY = y * scene.unit
     }
 
@@ -91,6 +108,7 @@ class HiddenBar : Level() {
                 filled = FULL
             } else {
                 filled = pulls * FULL / TIMES
+                sendBackThoseOfAndroid()
                 bar.progress = FULL
                 // Its spring is worn out
                 after(STAYS_MS) {
@@ -132,6 +150,7 @@ class HiddenBar : Level() {
         const val LAND_MS = 150L
         const val ROLL_MS = 200L
         const val STAYS_MS = 700L
+        const val ASKED_MS = 60L
         const val TIMES = 3
 
         /** The wind: how often, and for how long it is calm, then about to blow. */

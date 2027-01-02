@@ -110,7 +110,7 @@ class CodesTest : WorkshopPlayer() {
 
     @Test fun whatGoesWrongIsTold() {
         open(Workshop::class.java).run {
-            for ((given, told) in listOf(Post.Answer(404, "{}") to "unknown", Post.Answer(410, "{}") to "gone", null to "offline", Post.Answer(200, "<html>") to "tooNew", Post.Answer(429, "{}") to "tooMany")) {
+            for ((given, told) in listOf(Post.Answer(404, "{}") to "unknown", Post.Answer(410, "{}") to "gone", null to "offline", Post.Answer(200, "<html>") to "offline", Post.Answer(200, """{"recipes":[{"format":99}],"chain":false}""") to "newer", Post.Answer(400, "{}") to "tooNew", Post.Answer(429, "{}") to "tooMany")) {
                 answer = given
                 press("code")
                 type("K7QM2X")

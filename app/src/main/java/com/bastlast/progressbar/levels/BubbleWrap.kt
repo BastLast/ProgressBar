@@ -33,6 +33,9 @@ class BubbleWrap : Level() {
     private val scene: Scene by lazy { Scene(this, R.string.scene68, step = ::step, draw = { paint() }, touch = { action, _ -> touch(action) }) }
     private val dog by lazy { SausageDog(scene) }
     override val fuse = 25
+
+    /** They pop higher and higher. */
+    override val stepSound = Sound.CLICK
     private val bubbles = List(19) { if (it < 10) Bubble((it - 4.5f) * PITCH, FIRST_ROW) else Bubble((it - 14) * PITCH, SECOND_ROW) }
 
     /** Every one burst once: what they held is free. */

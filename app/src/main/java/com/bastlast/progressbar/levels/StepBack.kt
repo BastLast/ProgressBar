@@ -35,7 +35,6 @@ class StepBack : Level() {
     /** The two fingers were this far apart when the level was this near. */
     private var span = 0f
     private var zoomThen = 1f
-    private var touching = false
     private var lastTap = -1f
     private var lastTouch = -1f
 
@@ -57,7 +56,6 @@ class StepBack : Level() {
         val apart = if (event.pointerCount > 1) hypot(event.getX(0) - event.getX(1), event.getY(0) - event.getY(1)) else 0f
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
-                touching = true
                 // Two taps take a step back too, but not banging on the glass: they come after a rest
                 val isRested = scene.time - lastTouch > hard(REST_SECONDS, REST_HARD_SECONDS)
                 lastTouch = scene.time
@@ -66,6 +64,8 @@ class StepBack : Level() {
                     lastTap = -1f
                 } else {
                     lastTap = if (isRested) scene.time else -1f
+                    // The wrong way, just enough to be felt
+                    if (isOpen && goal > 1) zoom *= 1.03f
                 }
             }
             MotionEvent.ACTION_POINTER_DOWN -> {
@@ -78,11 +78,12 @@ class StepBack : Level() {
                 goal = (zoomThen * (apart / span).pow(1.8f)).coerceIn(1f, near * 1.15f)
                 zoom = goal
             }
-            MotionEvent.ACTION_POINTER_UP -> span = 0f
-            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+            MotionEvent.ACTION_POINTER_UP -> {
+                // It cannot come any nearer
+                if (span > 0 && goal > near * 1.1f) shake()
                 span = 0f
-                touching = false
             }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> span = 0f
         }
     }
 
@@ -93,7 +94,7 @@ class StepBack : Level() {
             goal = near
         }
         if (span == 0f) {
-            if (isHard && isOpen && !touching && goal > 1) goal = min(near, goal * DRAWN_IN.pow(seconds))
+            if (isHard && isOpen && goal > 1) goal = min(near, goal * DRAWN_IN.pow(seconds))
             if (goal > near) goal = near
             if (goal < 1.5f) goal = 1f
             // As fast from the phone as from the planet

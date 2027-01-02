@@ -45,11 +45,11 @@ class NothingOfGoogleTest : Player() {
     @Test fun theEndDoesNotAskForStars() = open(TheEnd::class.java).run {
         rest(5_500)
         assertNull(onScreen { findViewById<View>(R.id.question) })
-        assertEquals(texts(R.string.play_again, R.string.speedrun), keys())
+        assertEquals(texts(R.string.play_again, R.string.speedrun, R.string.share), keys())
     }
 
     @Test fun theSettingsKeepTheLooksTheSoundAndTheTokens() = open(Settings::class.java).run {
-        assertEquals(texts(R.string.sound) + "" + context.getString(R.string.back), keys())
+        assertEquals(texts(R.string.sound) + "" + texts(R.string.discord, R.string.back), keys())
         assertTrue(onScreen { views().any { it.id == R.id.tokens } })
         assertTrue(onScreen { views().any { it is TextView && it.text.toString() == context.getString(R.string.settings) } })
     }

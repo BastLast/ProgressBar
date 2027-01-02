@@ -100,7 +100,10 @@ class DragLevelsTest : LevelPlayer() {
         val steps = 60
         for (step in 1..steps) {
             send(MotionEvent.ACTION_MOVE, down, around(start + way * step / steps))
+            rest(8)
         }
+        // It stops before it lets go, as a hand does: Android rounds off where a finger in full flight was
+        rest(80)
         send(MotionEvent.ACTION_UP, down, around(start + way))
     }
 
@@ -217,8 +220,10 @@ class DragLevelsTest : LevelPlayer() {
         val home = onScreen { (this as MissingZero).moonAt }
         for (place in listOf(home.first + 90 to home.second, 21f to 200f, -95f to 90f)) {
             drag(onScreen { (this as MissingZero).moonAt }, place)
+            // Once the moon is back in its sky: pressed as it goes by the socket, it may well be caught there
+            live(1_500)
             press(on(-37f, 90f))
-            live(2_500)
+            live(1_000)
         }
     }
 
@@ -463,7 +468,7 @@ class DragLevelsTest : LevelPlayer() {
     @Test fun glowInTheDark_offAtOnce() = mistakeInItsTime(94, highest = 25) {
         switch()
         live(1_500)
-        assertTrue("a bit of the bar glows", filled() in 15..25)
+        assertTrue("a bit of the bar glows: ${filled()}", filled() in 15..25)
     }
 
     @Test fun glowInTheDark_inTheLight() = mistakeInItsTime(94) {

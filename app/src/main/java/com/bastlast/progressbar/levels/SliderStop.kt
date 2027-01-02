@@ -1,7 +1,9 @@
 package com.bastlast.progressbar.levels
 
+import android.annotation.SuppressLint
 import android.graphics.Canvas
 import android.os.Bundle
+import android.view.MotionEvent
 import android.view.View
 import android.widget.SeekBar
 import androidx.annotation.VisibleForTesting
@@ -10,6 +12,7 @@ import androidx.core.view.updateLayoutParams
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.Sound
 import com.bastlast.progressbar.Sounds
+import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
@@ -35,6 +38,7 @@ class SliderStop : Level(R.layout.slider) {
     /** How right it was lately, and when: a finger slips as it is lifted. */
     private val lately = ArrayDeque<Pair<Float, Float>>()
     private var isHeld = false
+    private var takenAt = 0f
     private var blow = 0f
     private var right = 0f
 
@@ -45,12 +49,15 @@ class SliderStop : Level(R.layout.slider) {
     @VisibleForTesting
     internal val peak get() = hard(PEAK, PEAK + 0.13f * sin(scene.time * 0.45f))
 
+    @SuppressLint("ClickableViewAccessibility")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         scene.keepScreenOn = true
         slider.max = STEPS
         slider.alpha = 0f
         findViewById<View>(R.id.level).doOnLayout { place() }
+        // It is taken by its slide, which does not jump under a finger that comes down elsewhere
+        slider.setOnTouchListener { _, event -> event.actionMasked == MotionEvent.ACTION_DOWN && abs(event.x - slider.paddingLeft - position * TRAVEL * scene.unit) > GRIP * scene.unit }
         slider.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: SeekBar, position: Int, fromUser: Boolean) {
                 this@SliderStop.position = position / STEPS.toFloat()
@@ -59,13 +66,15 @@ class SliderStop : Level(R.layout.slider) {
 
             override fun onStartTrackingTouch(seekBar: SeekBar) {
                 isHeld = true
+                takenAt = position
             }
 
             override fun onStopTrackingTouch(seekBar: SeekBar) {
                 isHeld = false
                 Sounds.stop(Sound.TROMBONE)
                 if (isHard) {
-                    fall()
+                    // Only touched, it was not played
+                    if (abs(position - takenAt) > MOVED) fall()
                     return
                 }
                 // A finger is not that precise: almost full is full, were it just before it was lifted
@@ -126,6 +135,10 @@ class SliderStop : Level(R.layout.slider) {
         const val LIFTING_S = 0.15f
         const val HOLDING = 2f
         const val STEPS = 1_000
+
+        /** How far from its middle the slide can be taken, and how little it moves under a finger that only touches it. */
+        const val GRIP = 42f
+        const val MOVED = 0.03f
 
         /** Where the slide is at first, how far it goes, and how high it is. */
         const val FIRST = -130f

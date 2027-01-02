@@ -56,6 +56,9 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
     private var readings = 0
     private var atFirst: FloatArray? = null
 
+    /** How the phone was held at the ear. */
+    private var heardAt: FloatArray? = null
+
     private var ring = RING_EVERY
 
     /** How loud it rings, from 0 to 1, for who has to live beside it. */
@@ -118,8 +121,11 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
         atTheEar = covered && isTurned && abs(gravity[2]) < FLAT * size || isUpright && uprightFor > UPRIGHT_SOON
     }
 
-    private fun hasTurned(): Boolean {
-        val before = atFirst ?: return false
+    private fun hasTurned() = isFarFrom(atFirst)
+
+    /** Whether the phone is held quite another way than it was then. */
+    private fun isFarFrom(then: FloatArray?): Boolean {
+        val before = then ?: return false
         val both = (length(before) * length(gravity)).coerceAtLeast(0.01f)
         val cosine = gravity.indices.sumOf { (before[it] * gravity[it]).toDouble() } / both
         return acos(cosine.coerceIn(-1.0, 1.0)) * 180 / PI > TURNED_DEGREES
@@ -145,7 +151,8 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
         noise = noise.towards(if (ringing) 1f else 0f, 14f, seconds)
         if (isHard && !mind()) return
         if (answered) {
-            if (if (isFelt) !covered || !hasTurned() else !isUpright) {
+            // A sensor that always sees something does not tell that it is back: the way it is held does, were it not the first one
+            if (if (isFelt) !covered || !hasTurned() || isFarFrom(heardAt) else !isUpright) {
                 filled = FULL
             }
             return
@@ -158,7 +165,9 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
             listened += if (covered) seconds else seconds * LISTEN_SECONDS / UPRIGHT_SECONDS
             if (listened >= LISTEN_SECONDS) {
                 answered = true
+                isSettled = true
                 isFelt = covered
+                heardAt = gravity.clone()
                 vibrate(longArrayOf(0, 60, 90, 260))
             }
         } else {

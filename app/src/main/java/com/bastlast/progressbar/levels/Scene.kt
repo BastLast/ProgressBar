@@ -57,8 +57,15 @@ class Scene(
     var touchedAt = 0L
         private set
 
+    /** Which of the fingers was lifted, in the order they came. */
+    var lifted = 0
+        private set
+
     /** Where a finger that joins the first one came down. */
     val another = PointF()
+
+    /** Whether it goes on moving once the level is lost. */
+    var outlives = false
 
     /** Seconds the drawing has lived. */
     override var time = 0f
@@ -89,10 +96,11 @@ class Scene(
             val now = System.nanoTime()
             val seconds = ((now - last) / 1e9f).coerceAtMost(LONGEST_STEP)
             last = now
-            if (isLaidOut) {
+            // While the player is being asked something, it holds its breath
+            if (isLaidOut && !level.asking) {
                 time += seconds
-                // Lost, all stands still until it starts again
-                if (!level.isFallen) step(seconds)
+                // Lost, all stands still until it starts again, but for what tells how it was
+                if (!level.isFallen || outlives) step(seconds)
                 invalidate()
             }
             postOnAnimation(this)
@@ -136,6 +144,7 @@ class Scene(
         finger.set(toX(event.x), toY(event.y))
         touchedAt = event.eventTime
         if (event.actionMasked == MotionEvent.ACTION_POINTER_DOWN) another.set(toX(event.getX(event.actionIndex)), toY(event.getY(event.actionIndex)))
+        if (event.actionMasked == MotionEvent.ACTION_POINTER_UP) lifted = event.actionIndex
         touch(event.actionMasked, finger)
         return true
     }

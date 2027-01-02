@@ -92,7 +92,7 @@ class CeilingButton : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         if (burst >= 0) return
         burst = 0f
         popped++
-        filled = if (isHard) popped * FULL / HARD_BALLOONS else FULL
+        if (popped < hard(1, HARD_BALLOONS)) filled = popped * FULL / HARD_BALLOONS
     }
 
     private fun step(seconds: Float) {
@@ -105,7 +105,10 @@ class CeilingButton : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         }
         val before = atFirst ?: return
         val wasAt = slid
-        slid = slid.towards((height - before) * PER_DEGREE, 14f, seconds)
+        // However far the phone is raised, the balloon stays in sight. Once it is over, the room comes back, for the bar to be seen to fill
+        val isOver = popped == hard(1, HARD_BALLOONS)
+        slid = slid.towards(if (isOver) 0f else (height - before).coerceIn(-MOST_DEGREES, MOST_DEGREES) * PER_DEGREE, 14f, seconds)
+        if (isOver && burst > BACK_SECONDS) filled = FULL
         swinging += (-swing * 30 - swinging * 2.2f) * seconds + (slid - wasAt) * 0.25f
         swing += swinging * seconds
         if (burst >= 0) burst += seconds
@@ -273,9 +276,11 @@ class CeilingButton : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     internal companion object {
         const val BUTTON_DEGREES = 50
         private const val PER_DEGREE = 9f
+        private const val MOST_DEGREES = 50f
         private const val TOO_HIGH = 30f
         private const val HARD_BALLOONS = 3
         private const val NEXT_SECONDS = 0.5f
+        private const val BACK_SECONDS = 0.42f
         private const val SMOOTHING = 0.85f
         private const val SETTLED = 10
         private const val GIVING = 0.18f

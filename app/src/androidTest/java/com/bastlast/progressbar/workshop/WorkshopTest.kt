@@ -119,12 +119,11 @@ class WorkshopTest : WorkshopPlayer() {
         assertEquals(Step(Step.Kind.MOOD, 1, mood = Thing.Mood.HAPPY), draft.recipe.rules.single().then.single())
     }
 
-    @Test fun leavingOnesOwnLevelIsATrap() {
+    @Test fun leavingOnesOwnLevelGoesBackToIt() {
         val (editor, _) = edit(Recipe.first())
         editor.press("try")
         waitFor(MadeLevel::class.java).press("back")
         waitFor(Editor::class.java)
-        assertEquals(1, context.getSharedPreferences("achievements", 0).getInt("traps", 0))
     }
 
     @Test fun theEditorMovesResizesAndGoesBack() {
@@ -315,10 +314,10 @@ class WorkshopTest : WorkshopPlayer() {
     }
 
     @Test fun everyScreenOpensWithEveryRule() {
-        fun about(kind: When.Kind) = When(kind, if (kind.takesThing) 1 else null, if (kind.takesOther) 2 else null, 5)
+        fun about(kind: When.Kind) = When(kind, if (kind.takesThing) 1 else null, if (kind.takesOther) 2 else null, 5).let { if (kind.takesMood) it.copy(mood = Thing.Mood.HAPPY) else it }
         val all = Thing.Kind.entries.fold(Recipe.first(), Recipe::plus)
         val whens = all.copy(rules = When.Kind.entries.map { kind -> Rule(about(kind), ifs = if (kind.isState) listOf(Condition(about(kind), isNot = true)) else emptyList(), then = listOf(Step(Step.Kind.ADD, 1, amount = 5), Step(Step.Kind.WIN))) })
-        val steps = all.copy(rules = Step.Kind.entries.map { kind -> rule(When(When.Kind.TAP), Step(kind, if (kind.takesThing) 1 else null, if (kind.takesOther) 2 else null, 5)) })
+        val steps = all.copy(rules = Step.Kind.entries.map { kind -> rule(When(When.Kind.TAP), Step(kind, if (kind.takesThing) 1 else null, if (kind.takesOther) 2 else null, 5).let { if (kind.takesMood) it.copy(mood = Thing.Mood.HAPPY) else it }) })
         for (recipe in listOf(whens, steps)) {
             assertTrue(recipe.isSound)
             val (editor, draft) = edit(recipe)

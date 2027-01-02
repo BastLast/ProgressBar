@@ -61,6 +61,7 @@ class FloatingPieces : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
 
     private var searched = 0f
     private var held = 0f
+    private var isAligned = false
 
     /** 1 once the pieces have locked together. */
     private var locked = 0f
@@ -95,6 +96,12 @@ class FloatingPieces : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         angle.set(degrees(asin(right / weight)), degrees(atan2(up, out)))
         if (readings == SETTLED) {
             atFirst.set(angle)
+        } else if (readings > SETTLED) {
+            // Taken off a table or turned over, it starts again from there
+            val x = angle.x - atFirst.x
+            val y = (angle.y - atFirst.y + 540) % 360 - 180
+            val far = hypot(x, y)
+            if (far > FURTHEST) atFirst.offset(x * (1 - FURTHEST / far), y * (1 - FURTHEST / far))
         }
     }
 
@@ -115,9 +122,10 @@ class FloatingPieces : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         val left = away()
         val away = hypot(left.x, left.y)
         // A hand that shakes ends up being forgiven more
-        val isAligned = away < if (searched > PATIENCE_SECONDS) 6f else 4f
+        val enough = if (searched > PATIENCE_SECONDS) 6f else 4f
+        isAligned = away < enough + if (isAligned) SLACK else 0f
         locked = locked.towards(if (isAligned) 1f else 0f, 9f, seconds)
-        held = if (isAligned) held + seconds else 0f
+        held = if (isAligned) held + seconds else (held - seconds * 3).coerceAtLeast(0f)
         pieces.forEachIndexed { i, piece ->
             val (x, y) = place(i, piece)
             val isPushed = finger?.let { abs(it.x - x) < WIDTH / 2 + 12 && abs(it.y - y) < 44 } == true
@@ -187,7 +195,11 @@ class FloatingPieces : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         const val PARALLAX = 7f
         const val SMOOTHING = 0.85f
         const val SETTLED = 12
-        const val COLD = 40
+
+        /** In degrees: from where it is cold, how far the phone may go from how it was first held, and what a hand that trembles is forgiven. */
+        const val COLD = 15
+        const val FURTHEST = 32f
+        const val SLACK = 1f
         const val WARM = 75
         const val PATIENCE_SECONDS = 20
         const val HOLD_SECONDS = 0.8f

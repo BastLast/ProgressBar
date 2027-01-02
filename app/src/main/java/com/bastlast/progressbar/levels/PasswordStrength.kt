@@ -54,6 +54,8 @@ class PasswordStrength : Level(R.layout.level49_field) {
         findViewById<EditText>(R.id.secret).run {
             requestFocus()
             doAfterTextChanged { judge(it.toString()) }
+            // Sent as it is, it is not strong enough
+            setOnEditorActionListener { _, _, _ -> true.also { if (strength < FULL) refuse() } }
         }
     }
 
@@ -105,10 +107,16 @@ class PasswordStrength : Level(R.layout.level49_field) {
         strength = 3 * different + 2 * min(signs.size, 3 * different) + 15 * kinds
         if (strength >= FULL) {
             WindowCompat.getInsetsController(window, bar).hide(WindowInsetsCompat.Type.ime())
-        } else if (signs.size > 5 && strength in before..before + 2) {
-            refusal = 1f
+        } else if (signs.size > 5 && strength < STARTS_TO_BE && strength <= before + 2) {
+            refuse()
         }
         filled = strength
+    }
+
+    /** It shakes its head. */
+    private fun refuse() {
+        refusal = 1f
+        shake()
     }
 
     /** Lit in the field and on the bar, for long enough to be seen. */
@@ -163,6 +171,9 @@ class PasswordStrength : Level(R.layout.level49_field) {
 
     private companion object {
         const val BAR_TOP_DP = 77
+
+        /** From there on, what hardly helps is no mistake. */
+        const val STARTS_TO_BE = 60
 
         /** The width of the clues and a gap. */
         const val CLUES_DP = 232

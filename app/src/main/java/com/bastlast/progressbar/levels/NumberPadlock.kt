@@ -46,12 +46,14 @@ class NumberPadlock : Level(R.layout.level52_padlock) {
         bar.isInvisible = true
         if (isHard) change()
         scene.isVisible = true
+        scene.outlives = true
         // Once all of the screen has its place, and not the drawing alone
         findViewById<View>(R.id.level).doOnLayout { lay() }
         every(100) {
             if (lastPress > 0 && !opened && SystemClock.uptimeMillis() - lastPress > SETTLED_MS) {
                 lastPress = 0
                 chest.resist()
+                shake()
                 if (++misses % PATIENCE == 0) nod()
             }
         }

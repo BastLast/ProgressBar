@@ -7,6 +7,7 @@ import android.graphics.Path
 import android.graphics.PointF
 import android.graphics.RectF
 import android.os.Bundle
+import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.View
 import androidx.annotation.VisibleForTesting
@@ -88,6 +89,9 @@ class UnlockedPadlock : Level() {
                     resist()
                 } else if (pulled == 1f) {
                     isOpen = true
+                    isSettled = true
+                    play(Sound.CLICK)
+                    scene.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
                     lift = LIFT
                     from = null
                 }
@@ -146,6 +150,7 @@ class UnlockedPadlock : Level() {
         if (stays < 0) {
             isLoose = !isLoose
             stays = if (isLoose) LOOSE_SECONDS else 0.9f + Random.nextFloat() * 0.9f
+            scene.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
             if (isLoose) play(Sound.CLICK) else play(Sound.KNOCK, 1f, 0.5f)
         }
         // Loose, it rattles: daylight shows under it

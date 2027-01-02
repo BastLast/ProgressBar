@@ -17,7 +17,7 @@ import UIKit
 ///     -offer YES          lets the game propose Game Center, which would cover the rest
 ///     -heard YES          lets the noises out of the simulator, mute otherwise
 ///     -recipes /a/folder  draws each made level of its .json files (see `Remake`) beside it, then stops
-///     -shots /a/folder    draws every screen and level into this folder, then stops
+///     -shots /a/folder    draws every screen and level into this folder, then stops; with -hard YES, the hard ones
 enum Debug {
     private static var options: UserDefaults { .standard }
 
@@ -129,6 +129,7 @@ enum Debug {
 
     /// One picture per screen and level, for each look unless one is given.
     private static func shoot(_ game: Game, _ folder: String) {
+        let mode: Mode = options.bool(forKey: "hard") ? .practice : .base
         let looks = options.string(forKey: "look").flatMap(Look.init).map { [$0] } ?? Look.allCases
         let clues = options.integer(forKey: "clues")
         // -only 37,62 for a few levels and no other screen
@@ -141,7 +142,7 @@ enum Debug {
             for (index, id) in Levels.order.enumerated() where only.isEmpty || only.contains(id) {
                 scenes.append((String(format: "%@-%02d-%d", look.rawValue, index + 1, id), {
                     game.progress.look = look
-                    game.play(id)
+                    game.play(id, mode: mode)
                     for _ in 0..<min(clues, Levels.hints(id)) { askForClue(game) }
                 }))
             }

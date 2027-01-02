@@ -77,7 +77,7 @@ class OtherQueue : Level() {
             queue.bump = (queue.bump - seconds * 2.5f).coerceAtLeast(0f)
         }
         if (changes < halfways.size && mine.shown > halfways[changes] && !(change in CHANGING)) {
-            itch += seconds / hard(0.02f, ITCHING_SECONDS)
+            itch += seconds / hard(ITCHING_SECONDS / 2, ITCHING_SECONDS)
             if (itch >= 1) changeQueue()
         }
         if (change > 0) change = (change + seconds / CHANGING_SECONDS).coerceAtMost(1f)

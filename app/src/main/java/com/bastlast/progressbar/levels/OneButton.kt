@@ -32,7 +32,6 @@ class OneButton : Level(R.layout.one_button) {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (isHard) turnOver(true)
         if (!isHard && !inRun && LostPercent.of(this) == LostPercent.FLED) guest = LostGuest(this, ::caught)
     }
 
@@ -59,6 +58,8 @@ class OneButton : Level(R.layout.one_button) {
     /** What was to come is forgotten by a screen that was covered meanwhile. */
     override fun onResume() {
         super.onResume()
+        // The sign starts turning again
+        if (isHard) turnOver(true)
         if (guest?.isCaught == true) goBackWithIt()
     }
 

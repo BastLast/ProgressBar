@@ -335,7 +335,7 @@ class PhoneLevelsTest : LevelPlayer() {
     }
 
     /** Android shows its own bars when it pleases: nobody pulled anything. */
-    @Test fun hiddenBar_thoseOfAndroidAreNot() = mistake(42) {
+    @Test fun hiddenBar_thoseOfAndroidAreNot() = mistake(42, highest = 100) {
         for (wait in listOf(200L, 900L, 1_500L)) {
             rest(wait)
             onScreen { WindowCompat.getInsetsController(window, window.decorView).show(WindowInsetsCompat.Type.statusBars()) }
@@ -412,7 +412,11 @@ class PhoneLevelsTest : LevelPlayer() {
         feel(0f, 0f, 0f, Sensor.TYPE_PROXIMITY)
     }
 
+    /** And a sensor that has always seen something is no wave. */
     @Test fun wavingHand_tapping() = mistake(21) {
+        // As if the one of this phone had not told anything yet
+        feel(0f, 8f, 0f, Sensor.TYPE_PROXIMITY)
+        onScreen { (this as WavingHand).covered = null }
         feel(0f, 0f, 0f, Sensor.TYPE_PROXIMITY)
         waitUntil { onScreen { (this as WavingHand).isAwaited } }
         repeat(4) { press(onScreen { (this as WavingHand).pane(0) }.let { on(it.x, it.y) }) }

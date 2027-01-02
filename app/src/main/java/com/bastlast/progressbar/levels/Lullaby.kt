@@ -39,7 +39,8 @@ class Lullaby : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        scene.keepScreenOn = true
+        // Startled once it is lost
+        scene.outlives = true
         bar.isInvisible = true
     }
 
@@ -123,8 +124,8 @@ class Lullaby : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         /** From one side to the other: at least five degrees each way. */
         const val SMALLEST_SWING = 10f
         const val LARGEST_SWING = 90f
-        const val SHORTEST_SWING_MS = 500L
-        const val LONGEST_SWING_MS = 2_600L
+        const val SHORTEST_SWING_MS = 450L
+        const val LONGEST_SWING_MS = 3_500L
         const val TURNED_BACK = 3f
         const val SWINGS = 6
         const val HARD_SWINGS = 14

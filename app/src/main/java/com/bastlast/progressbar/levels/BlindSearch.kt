@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.os.VibrationAttributes
 import android.os.VibrationEffect
 import android.os.Vibrator
+import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import androidx.annotation.VisibleForTesting
 import androidx.core.content.getSystemService
@@ -104,13 +105,15 @@ class BlindSearch : Level() {
         }
         val distance = hypot(finger.x - spot.x, finger.y - spot.y)
         beat(finger, distance, seconds)
-        held = if (distance < GRIP) held + seconds else 0f
+        // A hand that slips does not lose all of it
+        held = if (distance < GRIP) held + seconds else (held - seconds * 3).coerceAtLeast(0f)
         if (held >= HOLD_SECONDS) {
             held = 0f
             leaving = 1f
             found = spot
             spot = hide(spot)
             desert.find()
+            scene.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
             filled += FULL / treasures
         }
         still = if (hypot(finger.x - stillAt.x, finger.y - stillAt.y) < 9) still + seconds else 0f

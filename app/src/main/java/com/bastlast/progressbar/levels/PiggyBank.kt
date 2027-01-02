@@ -128,6 +128,12 @@ class PiggyBank : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
             carry(action, finger)
             return
         }
+        // On the glass or on the back, a tap is a tap
+        val now = SystemClock.uptimeMillis()
+        if (action == MotionEvent.ACTION_DOWN && upsideDown >= SETTLED_SECONDS && now - lastTap > APART_MS) {
+            lastTap = now
+            tap()
+        }
         if (action == MotionEvent.ACTION_DOWN && hypot(finger.x, finger.y - MIDDLE) < 100) {
             nudge = 1f
             if (burst < 0 && upsideDown == 0f && hard(taps == 0, true)) hit()
