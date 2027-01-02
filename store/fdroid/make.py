@@ -18,9 +18,8 @@ import make as succes
 
 # The languages Android spells its own way, English being that of who has none of the others
 FOLDERS = {'en-US': 'values', 'id': 'values-in'}
-# The other languages show those of English
-SCREENSHOTS = {'en-US': 'screenshot', 'fr-FR': 'capture'}
-FEATURE = {'en-US': 'feature', 'fr-FR': 'presentation'}
+# What the images are called in store/, French having names of its own
+SCREENSHOTS, FEATURE = {'fr-FR': 'capture'}, {'fr-FR': 'presentation'}
 
 
 def write(path, text):
@@ -58,10 +57,10 @@ def listing(code):
         for name, text in (('title', title), ('short_description', short), ('full_description', full), (f'changelogs/{code}', news)):
             write(LISTING / language / f'{name}.txt', text + '\n')
         images = LISTING / language / 'images'
-        if language in SCREENSHOTS:
-            for number in range(1, 9):
-                copy(file.parent / f'{SCREENSHOTS[language]}-{number}.png', images / f'phoneScreenshots/{number}.png')
-            copy(file.parent / f'{FEATURE[language]}.png', images / 'featureGraphic.png')
+        shutil.rmtree(images / 'phoneScreenshots', ignore_errors=True)
+        for number in range(1, 7):
+            copy(file.parent / f"{SCREENSHOTS.get(language, 'screenshot')}-{number}.png", images / f'phoneScreenshots/{number}.png')
+        copy(file.parent / f"{FEATURE.get(language, 'feature')}.png", images / 'featureGraphic.png')
     copy(ROOT / 'app/src/main/ic_launcher-web.png', LISTING / 'en-US/images/icon.png')
 
 

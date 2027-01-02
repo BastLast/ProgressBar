@@ -6,13 +6,14 @@ import UIKit
 ///     -id 62           opens the level of this id, which is not the number it shows
 ///     -look full          paints the game with this look
 ///     -hard YES           opens it in its HARDCORE version, for nothing; -climb 37 goes on with a climb from this place
-///     -then fall          falls three seconds later, or wins with -then win
+///     -then fall          falls three seconds later, or wins with -then win; -then half stays at 60 %
 ///     -clean YES          forgets every save
 ///     -unlocked YES       every level won
 ///     -lost fled          the last percent of 99 has run away already, or is on its way back with -lost caught
 ///     -gesture shake      a phone held as told by `FakeSensors`
 ///     -clues 2            that many clues already asked for
-///     -screen settings    opens a screen; the editor, the rules or the level of a template with -made bear
+///     -screen settings    opens a screen; the editor, the rules or the level of a template with -made bear;
+///                         the editor of any level with -draft /a/level.json
 ///     -open add           opens the menu of this key of the screen
 ///     -offer YES          lets the game propose Game Center, which would cover the rest
 ///     -heard YES          lets the noises out of the simulator, mute otherwise
@@ -59,6 +60,7 @@ enum Debug {
             DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
                 guard let level = game.screen as? Level else { return }
                 level.filled = 60
+                guard then != "half" else { return }
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { then == "win" ? level.filled = 100 : level.fall() }
             }
         }
@@ -86,7 +88,8 @@ enum Debug {
         case "chain": return ChainPage(game, Shelf.Item(Samples.all, isChain: true))
         case "editor", "rules", "actors", "decors":
             // -made bear: one of the templates, or the last sample
-            let made = Templates.all.first { $0.name == options.string(forKey: "made") }?.recipe ?? Samples.all[2]
+            let drafted = options.string(forKey: "draft").flatMap(FileManager.default.contents(atPath:)).flatMap { try? JSONDecoder().decode(Recipe.self, from: $0) }
+            let made = drafted ?? Templates.all.first { $0.name == options.string(forKey: "made") }?.recipe ?? Samples.all[2]
             let draft = Draft(Shelf.Item([made]), on: Shelf(FileManager.default.temporaryDirectory.appendingPathComponent("debug.json")))
             draft.selected = made.things.last { $0.kind == .actor }?.id
             if name == "rules" { return RulesPage(game, draft) }

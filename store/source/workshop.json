@@ -1,0 +1,6 @@
+{"format":1,"colour":2,"things":[
+ {"id":1,"kind":"bar","value":45},
+ {"id":2,"kind":"button","words":"ok","y":640}],
+ "rules":[
+ {"when":{"kind":"press","thing":2},"then":[{"kind":"add","thing":1,"amount":10}]},
+ {"when":{"kind":"atLeast","thing":1,"amount":100},"then":[{"kind":"win"}]}]}
