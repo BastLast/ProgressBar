@@ -250,9 +250,12 @@ class GrandFinale : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         if (isHard) {
             if (!memories.step(seconds)) return
             cheer = 1f
-            if (memories.memory == HardFinale.Memory.PULL && memories.done >= 0.999f) flood = 0.001f
+            if (memories.memory == HardFinale.Memory.PULL && memories.done >= 0.999f) {
+                flood = 0.001f
+                isSettled = true
+            }
             index = memories.index
-            filled = index * FULL / moves.size
+            filled = (index * FULL / HardFinale.Memory.entries.size).coerceAtMost(FULL - 1)
             return
         }
         when (move) {

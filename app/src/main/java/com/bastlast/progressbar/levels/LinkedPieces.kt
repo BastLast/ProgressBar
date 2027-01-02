@@ -4,10 +4,8 @@ import android.graphics.Canvas
 import android.graphics.PointF
 import android.os.Bundle
 import android.view.MotionEvent
-import android.view.View
 import androidx.annotation.VisibleForTesting
 import androidx.core.view.isInvisible
-import androidx.core.view.isVisible
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.Sound
 import kotlin.math.abs
@@ -38,7 +36,7 @@ class LinkedPieces : Level() {
     private val pitch get() = 2 * scene.reach / on.size
 
     /** The second clue: the flower to touch now beats. */
-    private val isBeating get() = findViewById<View>(R.id.hints).isVisible && !findViewById<View>(R.id.more).isVisible
+    private val isBeating get() = clues >= 2
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

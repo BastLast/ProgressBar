@@ -48,6 +48,8 @@ class SliceBar : Level() {
         bar.updateLayoutParams { height = (THICKNESS_DP * resources.displayMetrics.density).toInt() }
         bar.isInvisible = true
         scene.isVisible = true
+        // What was cut off falls
+        scene.outlives = true
         filled = (full * FULL).toInt()
     }
 

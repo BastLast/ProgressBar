@@ -15,7 +15,7 @@ import kotlin.math.sin
 /** The home screen of a phone, where [AppShortcut] is played: nothing is alive on it but the icon of the game, in the middle. */
 internal class HomeScreen(private val scene: Scene, private val icon: Bitmap, private val isHard: Boolean) {
     private val still = Stamp(scene, { scene.edges }, isGround = true) { home(scene) }
-    private val hand = Stamp(scene, { RectF(-26f, -26f, 40f, 250f) }) { hand(scene) }
+    private val hand = Stamp(scene, { RectF(-26f, -26f, 40f, 380f) }) { hand(scene) }
     private val round = Path().apply { addCircle(0f, 0f, SIZE / 2, Path.Direction.CW) }
 
     /** The icon is [gone] down from 0 to 1, or [pressed]; the bar is [full] from 0 to 1, as the battery is. */
@@ -119,8 +119,8 @@ private fun Canvas.hand(scene: Scene) {
     drawRoundRect(-10f, -13f, 10f, 11f, 10f, 10f, scene.solid(scene.shade(0.7f)))
     for (y in listOf(52f, 60f)) drawLine(-9f, y, 9f, y, scene.line(scene.shade(0.6f), 3f))
     // Its sleeve
-    drawRoundRect(-27f, 112f, 27f, 250f, 6f, 6f, scene.solid(scene.ground))
-    drawRoundRect(-24f, 116f, 24f, 250f, 5f, 5f, scene.solid(scene.fill))
+    drawRoundRect(-27f, 112f, 27f, 380f, 6f, 6f, scene.solid(scene.ground))
+    drawRoundRect(-24f, 116f, 24f, 380f, 5f, 5f, scene.solid(scene.fill))
 }
 
 private fun Canvas.home(scene: Scene) {

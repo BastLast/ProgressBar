@@ -9,6 +9,7 @@ import android.os.Bundle
 import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.View
+import android.widget.ImageView
 import android.widget.SeekBar
 import android.widget.TextView
 import androidx.annotation.VisibleForTesting
@@ -219,6 +220,10 @@ class GlowInTheDark : Level() {
     private fun recolour() {
         val ink = if (scene.isInkDark) lit(scene.ground, scene.ink) else scene.ink
         WORDS.forEach { findViewById<TextView>(it).setTextColor(ink) }
+        if (!scene.isInkDark) return
+        // So does what is behind it, and the way back
+        findViewById<View>(R.id.hints).background.mutate().setTint(lit(scene.ink, scene.ground).faded(BEHIND))
+        findViewById<ImageView>(R.id.back).setColorFilter(ink)
     }
 
     /** From 0 to 1, how brightly a piece of the bar glows. It is seen to go out when it no longer counts. */
@@ -395,7 +400,10 @@ class GlowInTheDark : Level() {
         private const val PULLED = 26f
 
         private val HALOS = listOf(38f to 0.04f, 30f to 0.05f, 23f to 0.06f, 16f to 0.08f, 10f to 0.1f, 5f to 0.14f, 0f to 1f)
-        private val WORDS = listOf(R.id.help, R.id.hint, R.id.more, R.id.skip)
+        private val WORDS = listOf(R.id.help, R.id.hint_before, R.id.hint, R.id.more, R.id.skip)
+
+        /** As in behind_clues. */
+        private const val BEHIND = 0.82f
         private val PATH = Path()
     }
 }

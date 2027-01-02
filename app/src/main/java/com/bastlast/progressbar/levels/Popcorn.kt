@@ -118,6 +118,7 @@ class Popcorn : Level() {
         val since = scene.time % CALL_SECONDS
         val call = if (since < CALL_LASTS && poured > 1 && burntAt == NEVER && served == 0f) sin(since / CALL_LASTS * PI.toFloat()) else 0f
         fire = fire.towards(if (holding) 1f else PILOT + call * 0.35f, 13f, seconds)
+        risen += seconds * (0.55f + (scorched / margin).coerceIn(0f, 1f) * 0.3f)
         knob = knob.towards(if (holding) 1f else call * 0.3f, 16f, seconds)
     }
 
@@ -322,13 +323,16 @@ class Popcorn : Level() {
         }
     }
 
+    /** How far the steam has risen: it goes faster as it thickens, and never jumps. */
+    private var risen = 0f
+
     /** White steam while it pops; then smoke, darker and thicker, well before it burns. */
     private fun Canvas.steam() {
         val smoke = (scorched / margin).coerceIn(0f, 1f)
         val steam = ((heat - 0.45f) * 3).coerceIn(0f, 1f) * (1 - smoke)
         if (burntAt != NEVER || served > 0 || max(steam, smoke) < 0.02f) return
         for (puff in 0 until 8) {
-            val way = (scene.time * (0.55f + smoke * 0.3f) + puff * 0.381f) % 1
+            val way = (risen + puff * 0.381f) % 1
             val side = if (puff % 2 == 0) -1 else 1
             val x = side * (138 + way * 16 + sin(way * 7 + puff) * 7)
             val seen = min(1f, way * 5) * (1 - way)

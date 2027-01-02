@@ -92,7 +92,7 @@ class VideoBar : Level() {
 
     private fun letGo() {
         if (grip != null) {
-            bar.animate().translationX(0f).duration = BACK_MS
+            if (abs(bar.translationX) > PULLED * GIVING * scene.unit) shake() else bar.animate().translationX(0f).duration = BACK_MS
         }
         grip = null
     }
@@ -168,6 +168,9 @@ class VideoBar : Level() {
 
     private companion object {
         const val SKIP = 10
+
+        /** How far its bar is pulled before that is a mistake. */
+        const val PULLED = 40f
         const val DOUBLE = 0.36f
 
         /** Once it skips, every tap skips more, without hurry. */

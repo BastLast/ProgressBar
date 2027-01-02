@@ -62,6 +62,9 @@ class SleepingCat : Level() {
     private var wriggled = 0f
     private var pushing = false
 
+    /** Where the finger that strokes it was. */
+    private val stroke = PointF()
+
     /** Whether the finger that strokes it has gone well beyond its body. */
     private var isBeside = false
 
@@ -99,11 +102,17 @@ class SleepingCat : Level() {
                 pushing = isOnTheCat(finger, AROUND)
                 isBeside = false
                 if (!pushing) spot = PointF(finger.x, finger.y)
+                stroke.set(finger)
             }
             MotionEvent.ACTION_MOVE -> {
                 if (pushing) {
                     isBeside = !isOnTheCat(finger, AROUND)
-                    return
+                    wriggled = if (isBeside) wriggled + hypot(finger.x - stroke.x, finger.y - stroke.y) else 0f
+                    stroke.set(finger)
+                    if (wriggled <= ENTICING) return
+                    // Gone off it and wriggling, the finger is no stroke any more: it is to be run after
+                    pushing = false
+                    spot = PointF(finger.x, finger.y)
                 }
                 val before = spot ?: return
                 wriggled += hypot(finger.x - before.x, finger.y - before.y)

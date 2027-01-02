@@ -206,7 +206,7 @@ class RubberBand : Level() {
         private const val GRIP_DP = 52
         private const val TOUCHED = 0.12f
         private const val HIGHEST = 70
-        private const val EMPTYING = 60
+        private const val EMPTYING = 45
         private const val STEPS = 4
         private const val STIFFNESS = 1_600f
         private const val DAMPING = 5f

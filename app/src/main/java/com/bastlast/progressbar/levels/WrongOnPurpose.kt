@@ -95,7 +95,7 @@ class WrongOnPurpose : Level(R.layout.two_buttons) {
         shout = 1f
         // Under the finger as it came down, the sign may have only just changed
         if (index == minus || isHard && index == minusBefore && clock - dealtAt < LATE_MS) {
-            shake()
+            tremble()
             filled += GAIN
         } else {
             filled -= LOSS

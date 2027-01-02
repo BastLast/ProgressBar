@@ -139,6 +139,7 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
             listened += seconds
             if (listened >= LISTEN_SECONDS) {
                 answered = true
+                isSettled = true
                 vibrate(longArrayOf(0, 60, 90, 260))
             }
         } else {

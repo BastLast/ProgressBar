@@ -96,7 +96,10 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     protected open val needsAnObject = false
 
     /** While the player is being asked something, the level holds its breath. */
-    private val asking get() = question.isVisible
+    internal val asking get() = question.isVisible
+
+    /** What a level opens with is no step: it is neither sung nor felt. */
+    private var isOpen = false
 
     protected val bar: ProgressBar by lazy { findViewById(R.id.bar) }
     private val curtain: View by lazy { findViewById(R.id.curtain) }
@@ -124,11 +127,11 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
             }
             val before = field
             field = value.coerceIn(0, FULL)
-            if (field - before >= Scale.LEAP) {
+            val loudness = scale.climb(before, field)
+            if (isOpen && field - before >= Scale.LEAP) {
                 swell()
             }
-            val loudness = scale.climb(before, field)
-            if (loudness != null && field < FULL) {
+            if (isOpen && loudness != null && field < FULL) {
                 play(stepSound, Scale.speed(field), loudness)
             }
             bar.setProgress(field, true)
@@ -204,10 +207,15 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
             Achievements.mistake(this)
             TheShop.count(this)
         }
+        tremble()
+        play(Sound.FAIL)
+    }
+
+    /** The shake of a mistake, for what is none. */
+    protected fun tremble() {
         bar.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
         bar.animate().translationX(SHAKE_PX).setInterpolator(CycleInterpolator(3f)).setDuration(SHAKE_MS)
             .withEndAction { bar.translationX = 0f }
-        play(Sound.FAIL)
     }
 
     /** The bar thickens for an instant when it takes a step; what fills it little by little leaves it still. */
@@ -242,7 +250,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
     protected fun every(milliseconds: Long, action: () -> Unit) {
         repeated += object : Runnable {
             override fun run() {
-                action()
+                if (!asking) action()
                 if (!won) {
                     handler.postDelayed(this, milliseconds)
                 }
@@ -250,12 +258,14 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         }
     }
 
+    /** Later, unless the player leaves meanwhile; once what they are being asked is answered. */
     protected fun after(milliseconds: Long, action: () -> Unit) {
-        handler.postDelayed(action, milliseconds)
+        handler.postDelayed({ if (asking) after(CLOCK_MS, action) else action() }, milliseconds)
     }
 
     override fun onResume() {
         super.onResume()
+        isOpen = true
         if (won) {
             openNext()
             return
@@ -622,7 +632,12 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
      * The fault of a hard level: it starts again at once. The level is over from here on: whatever else goes wrong in the
      * same instant does not count. Does nothing in the game itself.
      */
-    fun fall() = drop(counts = lived > Hardcore.GRACE_MS)
+    fun fall() {
+        if (!asking) drop(counts = lived > Hardcore.GRACE_MS)
+    }
+
+    /** All has been done, and is only still to be seen: nothing can lose the level any more. */
+    protected var isSettled = false
 
     private val signs by lazy { HardSigns(this) }
     private val fuseLasts by lazy { fuse * SECOND_MS * if (Hardcore.isPatient(this)) Hardcore.PATIENT else 1 }
@@ -704,7 +719,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         // A phone that lags draws more slowly than time goes: the fuse waits for the drawing, as on the iPhone
         val passed = (now - tickedAt).toFloat().coerceAtMost(LONGEST_FRAME_MS)
         tickedAt = now
-        if (!asking) {
+        if (!asking && !isSettled) {
             lived += passed
             if (lived > Hardcore.GRACE_MS && hasFuse) burnt += passed * haste
         }
@@ -741,7 +756,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         super.play(sound, if (isHard && (sound == Sound.STEP || sound == Sound.WIN)) speed * Hardcore.lower else speed, share)
 
     private fun drop(counts: Boolean) {
-        if (!isHard || won || isFallen) {
+        if (!isHard || won || isFallen || isSettled) {
             return
         }
         handler.removeCallbacksAndMessages(null)
@@ -778,7 +793,9 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
             y = bar.y
             elevation = bar.elevation
         }
-        findViewById<ViewGroup>(R.id.level).addView(drop, ViewGroup.LayoutParams((bar.width * share).toInt().coerceAtLeast(1), bar.height))
+        // Right over the bar: what hides it goes on hiding it
+        val level = findViewById<ViewGroup>(R.id.level)
+        level.addView(drop, level.indexOfChild(bar) + 1, ViewGroup.LayoutParams((bar.width * share).toInt().coerceAtLeast(1), bar.height))
         drop.animate().translationYBy(if (isCalm) 0f else DRAINED_DP * resources.displayMetrics.density).alpha(0f).setDuration(DRAIN_MS).interpolator = AccelerateInterpolator()
     }
 

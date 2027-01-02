@@ -103,7 +103,7 @@ class StuckButton : Level() {
             return
         }
         pulling = true
-        lift = ((distance - 8) * 0.4f).coerceIn(0f, HEIGHT)
+        lift = ((distance - 8) * 0.7f).coerceIn(0f, HEIGHT)
         if (lift > HEIGHT * 0.65f) {
             up = true
             outFor = 0f
@@ -130,7 +130,8 @@ class StuckButton : Level() {
         cough = cough.towards(if (beat > -0.25f && !up && from == null) 1f else 0f, 14f, seconds)
         relief = relief.towards(if (up || filled == FULL) 1f else 0f, 10f, seconds)
         lean = lean.towards(leans, 9f, seconds)
-        if (isHard && up) swallow(seconds)
+        // Not under the finger that holds it
+        if (isHard && up && from == null) swallow(seconds)
         // What it holds trembles with it
         bar.translationY = (sin(scene.time * 38) * cough * 2.2f - if (filled == FULL) 7 else 0) * scene.unit
     }

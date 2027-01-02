@@ -73,6 +73,9 @@ class SixFaces : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private var joy = 0f
     private var skyBefore = FRONT
 
+    /** Seconds since all of them are won. */
+    private var whole = 0f
+
     /** In the hard version: the faces still to come, in their order; how long a wrong one was held; the one it lay on when asked. */
     private val order by lazy { faces.shuffled().toMutableList() }
     private var wrong = 0f
@@ -132,11 +135,19 @@ class SixFaces : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
                     order.removeAt(0)
                     excused = face
                 }
+                if (faces.all { it.isDone }) {
+                    // And a somersault to finish with
+                    whole = 0.001f
+                    isSettled = true
+                    filled = 95
+                    break
+                }
                 filled = faces.count { it.isDone } * FULL / faces.size
-                if (filled == FULL) break
             }
         }
-        if (isHard && filled < FULL) mind(facing, seconds)
+        if (isHard && whole == 0f) mind(facing, seconds)
+        if (whole > 0) whole += seconds
+        if (whole > SOMERSAULT_SECONDS) filled = FULL
         balance(seconds)
     }
 
@@ -159,7 +170,7 @@ class SixFaces : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         skyBefore = sky
         rush = rush.towards((turned / seconds.coerceAtLeast(0.001f) / 1.6f).coerceIn(0f, 1f), 7f, seconds)
         ran += (4 + 15 * rush) * seconds * if (rush > 0.06f) 1 else 0
-        joy = (joy - seconds * if (filled == FULL) 0f else 1.1f).coerceAtLeast(0f)
+        joy = (joy - seconds * if (whole > 0) 0f else 1.1f).coerceAtLeast(0f)
     }
 
     /** How high above its middle the die is, standing as it does. */
@@ -177,7 +188,7 @@ class SixFaces : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         phone()
         faces.forEach { tile(it, it == up) }
         val near = (CORNER + sky * -CORNER.dot(sky)).unit()
-        withTranslation(0f, middle(near) - tall - 2) { acrobat(scene, ran, rush, joy, (wrong / WRONG_SECONDS).coerceAtMost(1f), filled == FULL) }
+        withTranslation(0f, middle(near) - tall - 2) { acrobat(scene, ran, rush, joy, (wrong / WRONG_SECONDS).coerceAtMost(1f), whole > 0) }
     }
 
     /** A sixth of the bar. */
@@ -291,6 +302,7 @@ class SixFaces : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
 
         /** How long a wrong face may be held, in the hard version. */
         const val WRONG_SECONDS = 1.1f
+        const val SOMERSAULT_SECONDS = 0.85f
 
         val PIPS = listOf(
             listOf(0 to 0),

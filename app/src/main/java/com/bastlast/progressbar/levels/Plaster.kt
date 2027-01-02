@@ -122,7 +122,7 @@ class Plaster : Level() {
         const val HALF = 240f
         const val THICKNESS_DP = 30
         const val SPEED_DP = 900f
-        const val SLOWEST_DP = 380f
+        const val SLOWEST_DP = 350f
         const val FAR_DP = 130
         const val LATELY_MS = 120L
         const val MOVE_MS = 16L

@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.os.SystemClock
 import android.view.MotionEvent
 import androidx.annotation.VisibleForTesting
+import androidx.core.view.isInvisible
 import com.bastlast.progressbar.R
 import kotlin.math.abs
 import kotlin.math.hypot
@@ -69,6 +70,7 @@ class ShutEye : Level() {
         super.onCreate(savedInstanceState)
         scene.keepScreenOn = true
         scene.takeNumber()
+        bar.isInvisible = true
     }
 
     /** The monster wears it. */
@@ -91,7 +93,8 @@ class ShutEye : Level() {
         asked = to
         when (eye) {
             Eye.SHUT, Eye.WAKING -> way = to.coerceIn(kept, 1f)
-            Eye.OPEN -> if (abs(to - seenAt) * length > SLACK * if (misses > 1) 2 else 1) caught()
+            // Until it really sees, it is not too late to stop
+            Eye.OPEN -> if (lid < SEES) seenAt = to else if (abs(to - seenAt) * length > SLACK * if (misses > 1) 2 else 1) caught()
             Eye.ANGRY -> Unit
         }
         if (way > 2 / 3f) kept = 2 / 3f else if (way > 1 / 3f) kept = max(kept, 1 / 3f)
@@ -157,6 +160,9 @@ class ShutEye : Level() {
     internal companion object {
         const val GRIP = 72f
         const val SLACK = 10f
+
+        /** How open the eye is when it sees. */
+        const val SEES = 0.8f
 
         /** Units in a second that nobody hears. */
         const val QUIET = 230f

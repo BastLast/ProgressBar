@@ -2,6 +2,7 @@ package com.bastlast.progressbar.levels
 
 import android.os.Bundle
 import android.view.MotionEvent
+import android.view.WindowManager
 import android.widget.Button
 import com.bastlast.progressbar.Achievement
 import com.bastlast.progressbar.R
@@ -30,15 +31,17 @@ class HandsOff : Level(R.layout.one_button) {
     private var stuck = 0f
     private val button by lazy { findViewById<Button>(R.id.button) }
 
-    /** Silence, as nothing is to be done. */
+    /** Silence, as nothing is to be done: only what is no part of it is heard. */
     override fun play(sound: Sound, speed: Float, share: Float) {
-        if (sound == Sound.FAIL || sound == Sound.WIN) {
+        if (sound != Sound.PRESS && sound != Sound.STEP) {
             super.play(sound, speed, share)
         }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Nobody touches the screen, which would go out before the bar is full
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         every(STEP_MS) {
             calm += STEP_MS / 1_000f
             if (isHard) tempt()

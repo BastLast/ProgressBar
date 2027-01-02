@@ -30,8 +30,10 @@ class SlowSnail : Level() {
     /** Seconds before the bird is over it again; less than 0, it is. */
     @VisibleForTesting
     internal val safeFor get() = CYCLE - STAYS - scene.time % CYCLE
-    private val tooFast get() = hard(TOO_FAST, HARD_TOO_FAST)
-    private val fastest get() = hard(FASTEST, HARD_FASTEST)
+    /** Speeds are in lengths of the bar, which goes a little further than the snail. */
+    private val bars get() = 2 * scene.reach / length
+    private val tooFast get() = hard(TOO_FAST, HARD_TOO_FAST) * bars
+    private val fastest get() = hard(FASTEST, HARD_FASTEST) * bars
 
     /** How far it is, from 0 to 1, as is the finger, whose speed is in bars per second. */
     private var way = 0f
@@ -89,7 +91,7 @@ class SlowSnail : Level() {
                 }
                 val lasted = scene.touchedAt - movedAt
                 if (lasted >= MEASURED_MS) {
-                    ownSpeed = abs(at - moved) * 1_000 / lasted
+                    ownSpeed = (at - moved) * 1_000 / lasted
                     moved = at
                     movedAt = scene.touchedAt
                 }
@@ -104,25 +106,25 @@ class SlowSnail : Level() {
         val now = SystemClock.uptimeMillis()
         val elapsed = ((now - measured) / 1000f).coerceAtLeast(0.001f)
         measured = now
-        speed = speed.towards(if (finger == null) 0f else abs(finger - last) / elapsed, 9f, elapsed)
+        speed = speed.towards(if (finger == null) 0f else (finger - last) / elapsed, 9f, elapsed)
         last = finger ?: last
         if (isHard) speed = if (finger == null || now - movedAt > 3 * MEASURED_MS) 0f else ownSpeed
         if (speed > tooFast) {
-            if (isHard) fall()
+            if (isHard) fall() else if (afraid == 0f) shake()
             afraid = FEAR_SECONDS
         }
-        if (isHard && safeFor < 0 && speed > STILL) {
+        if (isHard && safeFor < 0 && abs(speed) > STILL) {
             afraid = FEAR_SECONDS
             fall()
         }
         afraid = (afraid - seconds).coerceAtLeast(0f)
         out = out.towards(if (afraid > 0) 0f else 1f, if (afraid > 0) 22f else 5f, seconds)
-        horns = horns.towards(if (finger == null) 0.6f else 1.15f - speed / tooFast, 10f, seconds)
+        horns = horns.towards(if (finger == null) 0.6f else 1.15f - abs(speed) / tooFast, 10f, seconds)
 
         var step = 0f
         if (finger != null) {
-            // It neither catches up with a finger gone ahead, nor goes back
-            grip = grip.coerceIn(finger - way - AHEAD, finger - way)
+            // It catches up at its own pace with a finger gone ahead, and never goes back
+            grip = grip.coerceAtMost(finger - way)
             if (afraid > 0 || out < 0.8f) {
                 grip = finger - way
             } else {
@@ -250,11 +252,10 @@ class SlowSnail : Level() {
         const val BAR_Y = 92f
         const val MARGIN = 62f
         const val SIZE = 1.15f
-        const val AHEAD = 0.05f
 
         /** Bars per second, for a tablet to be crossed in the same time as a phone. */
-        const val FASTEST = 0.19f
-        const val TOO_FAST = 0.36f
+        const val FASTEST = 0.29f
+        const val TOO_FAST = 0.43f
         const val HARD_FASTEST = 0.16f
         const val HARD_TOO_FAST = 0.235f
 

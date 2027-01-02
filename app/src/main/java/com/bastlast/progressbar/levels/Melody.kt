@@ -1,7 +1,6 @@
 package com.bastlast.progressbar.levels
 
 import android.os.Bundle
-import android.view.HapticFeedbackConstants
 import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.VisibleForTesting
@@ -33,11 +32,17 @@ class Melody : Level(R.layout.melody) {
     @VisibleForTesting
     internal var listening = false
         private set
+    /** The squares are the notes here. */
+    override fun play(sound: Sound, speed: Float, share: Float) {
+        if (sound != Sound.PRESS) super.play(sound, speed, share)
+    }
+
     private val noteLasts get() = hard(NOTE_MS, HARD_NOTE_MS)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         scene.isVisible = true
+        scene.outlives = true
         findViewById<View>(R.id.level).doOnLayout { lay() }
     }
 
@@ -90,19 +95,18 @@ class Melody : Level(R.layout.melody) {
             return
         }
         val square = squares.indexOf(view)
-        flash(square)
         if (square != melody[played]) {
-            view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
-            play(Sound.FAIL)
             choir.suffer()
             if (isHard) return fall()
+            shake()
             play()
             return
         }
+        flash(square)
         played++
         if (played == melody.size) {
             filled += STEP
-            play()
+            if (filled < FULL) play()
         }
     }
 

@@ -1,6 +1,7 @@
 package com.bastlast.progressbar.levels
 
 import android.os.Bundle
+import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
@@ -55,6 +56,8 @@ class MissingPiece : Level(R.layout.level37_piece) {
         bar.isInvisible = true
         listOf(R.id.level, R.id.controls).forEach { findViewById<ViewGroup>(it).clipChildren = false }
         scene.isVisible = true
+        // The splash
+        scene.outlives = true
     }
 
     /** Pressed like any button, it jumps towards its place and falls back. */
@@ -62,7 +65,8 @@ class MissingPiece : Level(R.layout.level37_piece) {
         if (dragged || fitted) {
             return
         }
-        chosen = true
+        // In the hard version it has to be let go of in the hole
+        chosen = !isHard
         bridge.glow = 1f
         piece.animate().translationY(rise * 0.4f).setDuration(140).withEndAction {
             piece.animate().translationY(0f).setInterpolator(BounceInterpolator()).setDuration(420).withEndAction(null)
@@ -129,6 +133,7 @@ class MissingPiece : Level(R.layout.level37_piece) {
             return
         }
         fitted = true
+        piece.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
         piece.text = ""
         piece.animate().translationX(swing * scene.unit).translationY(rise).setInterpolator(null).setDuration(120).withEndAction {
             running = true

@@ -9,7 +9,9 @@ import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.drawable.IconCompat
+import com.bastlast.progressbar.Hard
 import com.bastlast.progressbar.MainActivity
+import com.bastlast.progressbar.Mode
 import com.bastlast.progressbar.Progress
 import com.bastlast.progressbar.R
 import kotlin.math.PI
@@ -47,8 +49,13 @@ class AppShortcut : Level() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         scene
-        if (isFromShortcut && !isHard && !Progress.isOpen(this, javaClass)) {
-            // Kept from before the player started over: this level is not for now
+        // Kept from before the player started over, or from another climb: this level is not for now
+        val isForNow = when (mode) {
+            Mode.BASE -> !isFromShortcut || Progress.isOpen(this, javaClass)
+            Mode.CLIMB -> Hard.next(this) == javaClass
+            Mode.PRACTICE -> true
+        }
+        if (!isForNow) {
             removeShortcut()
             finish()
         }

@@ -94,16 +94,25 @@ class GameAsleep : Level() {
                 slept = if (isRight) 10 else whole
                 if (isRight) {
                     // Told once its screen is there again
-                    after(200) { filled = FULL }
+                    tell(0.2f) { filled = FULL }
                 } else {
                     // The time to read how long it was
                     filled = whole.coerceAtMost(9) * FULL / 10
-                    after(1_500) { fall() }
+                    tell(1.5f) { fall() }
                 }
             } else {
                 filled = (nap * FULL / NAP_MS).coerceIn(0, FULL.toLong()).toInt()
             }
         }
+    }
+
+    /** What is to be told once it has been looked at for so long: who leaves again before finds it when they come back. */
+    private var verdict: (() -> Unit)? = null
+    private var untold = 0f
+
+    private fun tell(seconds: Float, verdict: () -> Unit) {
+        untold = seconds
+        this.verdict = verdict
     }
 
     private fun touch(action: Int, place: PointF) {
@@ -123,6 +132,8 @@ class GameAsleep : Level() {
     }
 
     private fun step(seconds: Float) {
+        untold -= seconds
+        if (untold <= 0) verdict?.let { verdict = null; it() }
         light = light.towards(if (isLampOn) 1f else 0f, 14f, seconds)
         asleep = max(0f, asleep - seconds)
         startled = max(0f, startled - seconds)

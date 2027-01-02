@@ -15,6 +15,8 @@ import androidx.annotation.VisibleForTesting
 import androidx.core.graphics.withRotation
 import androidx.core.view.doOnLayout
 import com.bastlast.progressbar.R
+import com.bastlast.progressbar.Sound
+import kotlin.math.PI
 import kotlin.math.acos
 import kotlin.math.hypot
 import kotlin.math.sin
@@ -96,6 +98,7 @@ class GreasyPattern : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     }
 
     private fun touch(action: Int, at: PointF) {
+        if (opened > 0) return
         when (action) {
             MotionEvent.ACTION_DOWN -> {
                 drawn.clear()
@@ -126,10 +129,16 @@ class GreasyPattern : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         }
     }
 
+    /** Seconds since the right pattern was drawn, which is seen for an instant. */
+    private var opened = 0f
+
     private fun letGo() {
         finger = null
         if (drawn == path || drawn == path.reversed()) {
-            filled = FULL
+            play(Sound.CLICK)
+            scene.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+            isSettled = true
+            opened = 0.001f
             return
         }
         if (drawn.size > 1) {
@@ -142,6 +151,8 @@ class GreasyPattern : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private fun step(seconds: Float) {
         trembling = (trembling - seconds * 2.5f).coerceAtLeast(0f)
         awake += seconds
+        if (opened > 0) opened += seconds
+        if (opened > OPENS_SECONDS) filled = FULL
         if (light > 0.5f) seen += seconds
         val up = up
         if (up == null) {
@@ -162,7 +173,7 @@ class GreasyPattern : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private fun Canvas.paint() {
         crayon.run {
             canvas = this@paint
-            val isOpen = if (filled == FULL) 1f else 0f
+            val isOpen = if (opened > 0) 1f else 0f
             crumbs(FRIES, TABLE)
             fries(FRIES, TABLE, trembling, isOpen)
             lockedPhone(dotX(4), dotY(4), 150f, 150f, isOpen)
@@ -170,7 +181,7 @@ class GreasyPattern : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         smear()
         val shaken = sin(trembling * 40) * trembling * 7
         for (dot in 0..8) {
-            drawCircle(dotX(dot) + shaken, dotY(dot), if (dot in drawn) 13f else 9f, scene.solid(if (dot in drawn) scene.fill else scene.ink))
+            drawCircle(dotX(dot) + shaken, dotY(dot), if (dot in drawn) 13f + 5 * sin((opened / OPENS_SECONDS).coerceAtMost(1f) * PI.toFloat()) else 9f, scene.solid(if (dot in drawn) scene.fill else scene.ink))
         }
         if (drawn.isNotEmpty()) {
             val line = Path().apply {
@@ -217,6 +228,8 @@ class GreasyPattern : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     }
 
     internal companion object {
+        const val OPENS_SECONDS = 0.35f
+
         /** Six dots each, every one next to the one before. */
         val PATTERNS = listOf("012467", "210345", "048763", "630148", "134576", "254367", "852146", "034125", "741036", "678540")
 

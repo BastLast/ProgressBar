@@ -1,6 +1,5 @@
 package com.bastlast.progressbar.levels
 
-import android.os.Bundle
 import android.os.SystemClock
 import android.view.View
 import android.widget.Button
@@ -23,8 +22,9 @@ class OneButton : Level(R.layout.one_button) {
     private var turns = 0
     private var turnedAt = 0L
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+    /** What waits is forgotten when the level is left: the sign starts turning again. */
+    override fun onResume() {
+        super.onResume()
         if (isHard) turnOver(true)
     }
 

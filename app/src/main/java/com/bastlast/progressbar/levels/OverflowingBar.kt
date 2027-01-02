@@ -41,6 +41,11 @@ class OverflowingBar : Level() {
     /** Where the finger is, from the edge it took, and on which side. */
     private var grip: Float? = null
     private var way = 1
+    private var startX = 0f
+    private var isAskew = false
+
+    /** How far it was open when it was taken: it goes on from there. */
+    private var opened = 0f
 
     private val thin get() = scene.dp(8)
     override val fuse = 20
@@ -71,12 +76,26 @@ class OverflowingBar : Level() {
                 pop()
                 if (abs(finger.y) < half + scene.dp(GRIP_DP)) {
                     grip = finger.y
+                    startX = finger.x
+                    isAskew = false
+                    opened = if (isHard) 0f else grown
                     // Swollen by any touch: this is the way it gives
                     half = max(half, thin * 4)
                 }
             }
-            MotionEvent.ACTION_MOVE -> grip?.let { pull(finger.y, it) }
-            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> grip = null
+            MotionEvent.ACTION_MOVE -> grip?.let {
+                // It is long enough already: pulled that way, it does not give
+                if (!isAskew && abs(finger.x - startX) > 60 && abs(finger.y - it) < 24) {
+                    isAskew = true
+                    shake()
+                }
+                pull(finger.y, it)
+            }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                // So far open, it goes on by itself
+                if (!isHard && grip != null && action == MotionEvent.ACTION_UP && grown > GOES_ON) isOverflowing = true
+                grip = null
+            }
         }
     }
 
@@ -93,7 +112,7 @@ class OverflowingBar : Level() {
         }
         val start = thin * 4
         val share = (abs(y - from) / (limit() - abs(from).coerceAtMost(start))).coerceAtMost(1f)
-        half = max(half.coerceAtMost(start), start + (scene.edges.bottom - scene.dp(EDGE_DP) - start) * share)
+        half = max(start, start + (scene.edges.bottom - scene.dp(EDGE_DP) - start) * (opened + (1 - opened) * share))
         if (share > ENOUGH) {
             isOverflowing = true
             grip = null
@@ -109,12 +128,15 @@ class OverflowingBar : Level() {
         sides[side] = 1f
         grip = null
         play(Sound.PRESS)
-        if (sides[1 - side] > LEFT) isOverflowing = true
+        if (sides[1 - side] > LEFT) {
+            isOverflowing = true
+            isSettled = true
+        }
     }
 
     /** How far it is open at most, from 0 to 1. */
     private val grown get() = ((half - thin * 2) / (scene.edges.bottom - thin * 2)).coerceIn(0f, 1f)
-    private val isTwoSided get() = isHard && !isOverflowing
+    private val isTwoSided get() = isHard
     private val up get() = if (isTwoSided) sides[0] else grown
     private val low get() = if (isTwoSided) sides[1] else grown
 
@@ -129,7 +151,11 @@ class OverflowingBar : Level() {
         if (isHard && !isOverflowing) {
             for (side in sides.indices) if (grip == null || (way > 0) != (side == 1)) sides[side] = (sides[side] - seconds / SHRINKS).coerceAtLeast(0f)
         }
-        if (isOverflowing) {
+        if (isOverflowing && isHard) {
+            // The jaws open from where they are
+            for (side in sides.indices) sides[side] = (sides[side] + seconds * 4).coerceAtMost(1f)
+            if (sides.all { it == 1f }) filled = FULL
+        } else if (isOverflowing) {
             half += scene.edges.bottom * seconds * 4
             if (half >= scene.edges.bottom) filled = FULL
         } else if (grip == null) {
@@ -161,6 +187,9 @@ class OverflowingBar : Level() {
         const val EDGE_DP = 48
         const val GRIP_DP = 44
         const val ENOUGH = 0.96f
+
+        /** From where it goes on by itself once let go. */
+        const val GOES_ON = 0.72f
 
         /** How far it opens before it yawns. */
         const val YAWNS = 0.1f

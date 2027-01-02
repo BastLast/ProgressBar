@@ -2,6 +2,7 @@ package com.bastlast.progressbar.levels
 
 import android.graphics.PointF
 import android.os.Bundle
+import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import androidx.annotation.VisibleForTesting
 import androidx.core.view.isInvisible
@@ -43,25 +44,42 @@ class TapeMeasure : Level() {
         super.onCreate(savedInstanceState)
         bar.isInvisible = true
         scene.isVisible = true
+        scene.outlives = true
         if (isHard) snake.marks = marks
+    }
+
+    /** The tape is not the bar yet: it says nothing until it holds. */
+    override fun play(sound: Sound, speed: Float, share: Float) {
+        if (isHard || sound != Sound.STEP) super.play(sound, speed, share)
     }
 
     private fun touch(action: Int, finger: PointF) {
         when (action) {
-            MotionEvent.ACTION_DOWN -> if (finger.x < mouth - 12 && finger.y < CASE_TOP + 30 && finger.y > CASE_TOP - 65) {
-                braked = !braked
-                play(Sound.PRESS)
-                if (!braked) winding = out / length
-            } else if (abs(finger.x - mouth - out) < REACH && abs(finger.y) < REACH) {
+            MotionEvent.ACTION_DOWN -> if (isOnTheBrake(finger)) brake() else if (abs(finger.x - mouth - out) < REACH && abs(finger.y) < REACH) {
                 grip = finger.x - out
             }
             MotionEvent.ACTION_MOVE -> grip?.let { out = (finger.x - it).coerceIn(0f, length) }
-            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> if (grip != null) {
-                grip = null
-                winding = out / length
-                if (isHard && braked) read()
-            }
+            // The other hand may push it
+            MotionEvent.ACTION_POINTER_DOWN -> if (isOnTheBrake(scene.another)) brake()
+            MotionEvent.ACTION_POINTER_UP -> if (scene.lifted == 0) letGo()
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> letGo()
         }
+    }
+
+    private fun isOnTheBrake(finger: PointF) = finger.x < mouth - 12 && finger.y < CASE_TOP + 30 && finger.y > CASE_TOP - 65
+
+    private fun brake() {
+        braked = !braked
+        play(Sound.CLICK)
+        scene.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+        if (!braked) winding = out / length
+    }
+
+    private fun letGo() {
+        if (grip == null) return
+        grip = null
+        winding = out / length
+        if (isHard && braked) read()
     }
 
     /** Let go on the mark that is asked for: it is read, and the next one is lit. */
@@ -84,6 +102,7 @@ class TapeMeasure : Level() {
             if (out == 0f && winding > 0.15f) {
                 snake.slap(winding)
                 play(Sound.CLICK)
+                if (!isHard) shake()
             }
         }
         if (!isHard) filled = (out / length * FULL).toInt().coerceAtMost(FULL - 1)

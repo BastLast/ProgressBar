@@ -135,10 +135,6 @@ class FarAwayBar : Level() {
         drawPath(slab(HALF_FAR, 0f, HALF_FAR + (scene.reach + SHOULDER) * nearest, nearest), scene.solid(scene.shade(0.17f)))
         marks(nearest)
         for (tree in 0..TREES) tree(tree)
-        hedgehog?.let {
-            val size = 1 / max(0.5f, it.away - way)
-            it.draw(this, it.across * (HALF_FAR + (scene.reach + SHOULDER + 10) * size), y(size), size * 1.5f)
-        }
         place()
         val half = max(20f, scene.reach * size)
         val thick = 5 + (scene.dp(16) - 5) * size
@@ -148,6 +144,11 @@ class FarAwayBar : Level() {
         // A thin blank all around, against the marks of the road
         drawRoundRect(x - half - 3, y - thick / 2 - 3, x + half + 3, y + thick / 2 + 3, thick, thick, scene.solid(scene.shade(0.17f)))
         drawRoundRect(x - half, y - thick / 2, x + half, y + thick / 2, thick / 2, thick / 2, scene.solid(scene.fill))
+        // Always nearer than the bar
+        hedgehog?.let {
+            val size = 1 / max(0.5f, it.away - way)
+            it.draw(this, it.across * (HALF_FAR + (scene.reach + SHOULDER + 10) * size), y(size), size * 1.5f)
+        }
     }
 
     /** What lies on the road around its middle, from a size to a nearer one. */

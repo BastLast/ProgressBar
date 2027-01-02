@@ -35,6 +35,7 @@ class Rhythm : Level(R.layout.rhythm) {
             findViewById<View>(R.id.third).isVisible = true
         }
         scene.isVisible = true
+        scene.outlives = true
         findViewById<View>(R.id.level).doOnLayout { lay() }
     }
 
@@ -73,7 +74,7 @@ class Rhythm : Level(R.layout.rhythm) {
     }
 
     private fun step(seconds: Float) {
-        if (isHard && played.isNotEmpty() && filled < FULL) {
+        if (isHard && !isFallen && played.isNotEmpty() && filled < FULL) {
             since += seconds
             stand.doubt = ((since - 0.4f) / (LATE - 0.4f)).coerceIn(0f, 1f)
             if (since > LATE) fall()

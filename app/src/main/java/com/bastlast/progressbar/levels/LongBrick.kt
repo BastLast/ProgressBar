@@ -7,6 +7,7 @@ import android.view.MotionEvent
 import androidx.annotation.VisibleForTesting
 import androidx.core.view.doOnLayout
 import com.bastlast.progressbar.R
+import com.bastlast.progressbar.Sound
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.min
@@ -116,7 +117,7 @@ class LongBrick : Level() {
     private fun next(state: State) {
         this.state = state
         since = 0f
-        speed = 0f
+        speed = THROWN
     }
 
     private fun step(seconds: Float) {
@@ -180,6 +181,7 @@ class LongBrick : Level() {
     }
 
     private fun land() {
+        play(Sound.KNOCK)
         scene.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
         if (isOverTheGap) {
             next(State.CLEARING)
@@ -208,7 +210,10 @@ class LongBrick : Level() {
         const val HOVER = -44f
         private const val AROUND = 34f
         private const val SLACK = 12f
-        private const val GRAVITY = 2600f
+
+        /** Let go of, it is already on its way. */
+        private const val GRAVITY = 5200f
+        private const val THROWN = 300f
         private const val STUCK_SECONDS = 0.55f
         private const val BETWEEN_FLOORS = 0.28f
 

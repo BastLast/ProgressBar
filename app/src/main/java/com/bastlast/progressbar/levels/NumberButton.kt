@@ -52,6 +52,11 @@ class NumberButton : Level() {
         }
         val screen = number.parent as ViewGroup
         screen.addView(this, screen.indexOfChild(number), place)
+        // It comes in as the true one does, which would be known by it
+        if (!startsOver) {
+            alpha = 0f
+            animate().alpha(1f).duration = ENTERS_MS
+        }
     }
 
     private fun deal() {
@@ -68,5 +73,6 @@ class NumberButton : Level() {
 
     private companion object {
         const val APART_DP = 190
+        const val ENTERS_MS = 320L
     }
 }
