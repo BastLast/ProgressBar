@@ -1,6 +1,6 @@
 """Draws the emojis of the Discord server: python3 store/discord/emojis.py [chrome]
 Drawn as the store images and the achievements: flat colours on the night of the game, thick ink, the letters of the
-store, and what is written changes colour where the bar stops. Those to talk with are round and have no tile. 128 by 128, readable at 22."""
+store, and what is written changes colour where the bar stops. No faces. 128 by 128, readable at 22."""
 import base64, os, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 CHROME = sys.argv[1] if len(sys.argv) > 1 else '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
@@ -26,14 +26,6 @@ def split(area, colour, word):
                      f'{word(PAPER)}<g clip-path="url(#f)">{word(INK)}</g>')
 def upto(x): return f'0,0 {x},0 {x},128 0,128'
 
-# The ones to talk with: no tile, to sit in a sentence as the usual emojis do
-def face(inside, colour=YELLOW): return dot(64, 64, 62, colour) + inside
-def eyes(y=50, r=9): return dot(43, y, r) + dot(85, y, r)
-def arcs(y=54, up=True): return ''.join(line(f'M{x - 13} {y}q13 {-18 if up else 18} 26 0', 9) for x in (42, 86))
-def tear(x, y, s): return shape('M0-16C7-6 12 0 12 7a12 12 0 0 1-24 0C-12 0-7-6 0-16Z', BLUE, f'transform="translate({x} {y}) scale({s})"')
-def heart(x, y, s, c): return shape('M0 22C-18 10-25 1-25-9a13 13 0 0 1 25-6 13 13 0 0 1 25 6c0 10-7 19-25 31Z', c, f'transform="translate({x} {y}) scale({s})"')
-GRIN = shape('M30 70h68q-3 38-34 38T30 70Z') + shape('M45 99q19-15 38 0-8 9-19 9t-19-9Z', CORAL)
-
 EMOJIS = {
     'barre_vide': level(0, CORAL),
     'barre_debut': level(.25, CORAL),
@@ -53,22 +45,19 @@ EMOJIS = {
     'chouette': tile(BLUE, shape('M21 25q-2-17 14-10l29 7 29-7q16-7 14 10v52q0 39-43 39T21 77Z') + ''.join(dot(x, 58, 18, BLUE) + dot(x, 58, 8) for x in (43, 85)) + shape('M53 79h22l-11 17Z', BLUE)),
     'secoue': tile(PINK, f'<g transform="rotate(14 64 64)">' + box(37, 13, 54, 102, 13) + box(46, 57, 36, 14, 7, '#5c3348') + box(46, 57, 23, 14, 7, PINK) + '</g>' + line('M18 40q-9 22 0 44M110 44q9 22 0 44', 9)),
     'dodo': tile(BLUE, line('M22 74h34l-34 34h34', 14) + line('M62 44h25l-25 25h25', 11) + line('M91 18h17l-17 17h17', 8)),
-    'sourire': face(eyes() + line('M38 79q26 27 52 0', 10)),
-    'mdr': face(arcs() + GRIN + tear(18, 74, 1.2) + tear(110, 74, 1.2)),
-    'pleure': face(arcs(52, False) + line('M46 96q18-16 36 0', 10) + ''.join(box(x, 60, 19, 60, 9.5, BLUE) for x in (32, 77))),
-    'triste': face(eyes(54) + line('M42 97q22-21 44 0', 10) + tear(98, 78, 1)),
-    'colere': face(line('M27 35l29 13M101 35L72 48', 10) + eyes(62, 8) + line('M44 98q20-17 40 0', 10), CORAL),
-    'hmm': face(eyes(48) + line('M30 28q13-9 26-2', 8) + line('M48 82l34-7', 10) + shape('M28 125q-9-13 3-22l24-5V83q12-7 13 8v9h11q10 4 5 16-7 14-27 14Z', ORANGE, f'stroke="{INK}" stroke-width="6" stroke-linejoin="round"')),
-    'clin': face(dot(43, 50, 9) + line('M72 52q13-14 27 0', 9) + line('M38 79q26 27 52 0', 10)),
-    'choque': face(dot(43, 46, 11) + dot(85, 46, 11) + '<ellipse cx="64" cy="92" rx="17" ry="21" fill="' + INK + '"/>'),
-    'amour': face(heart(40, 50, .95, CORAL) + heart(88, 50, .95, CORAL) + GRIN),
-    'gene': face(eyes(50, 8) + ''.join(dot(x, 76, 13, CORAL) for x in (25, 103)) + line('M47 90q8-8 17 0t17 0', 8)),
-    'cool': face(line('M4 46h120', 7) + ''.join(shape(f'M{x} 40h44v10q-2 22-22 22T{x} 50Z') for x in (15, 69)) + line('M42 90q24 15 46-5', 10)),
-    'blase': face(line('M29 48h30M69 48h30', 8) + dot(48, 55, 8) + dot(88, 55, 8) + line('M44 91h40', 10)),
-    'pouce': shape('M4 58h26v64H4Z', BLUE) + shape('M38 59l20-48q21-6 21 16l-5 24h32q18 3 14 22l-11 40q-4 11-17 11H38Z', YELLOW, f'stroke="{INK}" stroke-width="6" stroke-linejoin="round"'),
-    'coeur': heart(64, 58, 2.45, CORAL),
-    'feu': shape('M68 3c5 28 46 40 46 78a50 45 0 0 1-100 0c0-20 11-33 22-42 0 15 7 23 16 23-8-26 1-45 16-59Z', ORANGE) + shape('M66 62c4 17 24 22 24 42a24 23 0 0 1-48 0c0-17 17-23 24-42Z', YELLOW),
-    'yeux': ''.join(f'<ellipse cx="{x}" cy="64" rx="27" ry="42" fill="{PAPER}" stroke="{INK}" stroke-width="6"/>' + dot(x + 9, 72, 15) for x in (34, 94)),
+    # To react and to talk
+    'oui': tile(GREEN, line('M28 67l24 25 48-53', 18)),
+    'non': tile(CORAL, line('M37 37l54 54M91 37L37 91', 18)),
+    'coeur': tile(PINK, shape('M64 108C30 85 17 67 17 48a25 25 0 0 1 47-12 25 25 0 0 1 47 12c0 19-13 37-47 60Z')),
+    'pouce': tile(BLUE, box(20, 58, 22, 50, 7) + shape('M49 59l18-40q17-4 17 14l-4 19h22q13 2 10 16l-9 33q-3 8-12 8H49Z', INK, f'stroke="{INK}" stroke-width="6" stroke-linejoin="round"')),
+    'mdr': tile(YELLOW, f'<g transform="rotate(-11 64 64)">' + text('MDR', 64, 80, 47) + '</g>'),
+    'wow': tile(ORANGE, box(54, 18, 20, 62, 10) + dot(64, 103, 12)),
+    'rip': tile(INK, shape('M31 106V52a33 33 0 0 1 66 0v54Z', PAPER) + text('RIP', 64, 75, 27) + box(17, 103, 94, 11, 5.5, TRACK)),
+    'feu': tile(INK, shape('M66 13c4 22 35 34 35 64a37 37 0 0 1-74 0c0-16 8-26 16-33 0 12 5 18 12 18-6-20 1-37 11-49Z', ORANGE) + shape('M65 66c3 13 17 18 17 32a18 18 0 0 1-36 0c0-13 13-18 19-32Z', YELLOW)),
+    'yeux': tile(VIOLET, ''.join(f'<ellipse cx="{x}" cy="64" rx="23" ry="34" fill="{PAPER}"/>' + dot(x + 8, 70, 13) for x in (38, 90))),
+    'bug': tile(GREEN, line('M44 60L20 46M42 76H17M45 90L24 107M84 60l24-14M86 76h25M83 90l21 17M53 30L43 17M75 30l10-13', 8) + dot(64, 40, 17) + box(38, 48, 52, 66, 26) + line('M64 62v48', 5, GREEN)),
+    'trophee': tile(YELLOW, line('M38 31H20q0 31 27 33M90 31h18q0 31-27 33', 9) + shape('M35 18h58v32a29 29 0 0 1-58 0Z') + box(57, 74, 14, 24, 2) + box(38, 95, 52, 17, 6)),
+    'chargement': split(upto(64), BLUE, lambda c: ''.join(dot(x, 64, 12, c) for x in (30, 64, 98))),
 }
 
 def draw(name, size=128):
