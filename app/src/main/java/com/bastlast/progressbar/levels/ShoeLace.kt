@@ -180,7 +180,7 @@ class ShoeLace : Level() {
         const val KNOT_Y = 92f
         const val END_X = 205f
         const val END_Y = 152f
-        const val END_GRIP = 74f
+        const val END_GRIP = 84f
         const val UNDOING = 60f
         const val TIGHTENING = 40f
     }

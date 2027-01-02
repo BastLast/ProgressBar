@@ -16,6 +16,7 @@ import kotlin.math.asin
 import kotlin.math.atan2
 import kotlin.math.exp
 import kotlin.math.hypot
+import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sin
 
@@ -128,7 +129,7 @@ class CameraHole : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         if (ballY < edges.top + RADIUS || ballY > edges.bottom - RADIUS) speedY *= -bounce
         ballX = ballX.coerceIn(edges.left + RADIUS, edges.right - RADIUS)
         ballY = ballY.coerceIn(edges.top + RADIUS, edges.bottom - RADIUS)
-        if (hypot(ballX - hole.centerX(), ballY - hole.centerY()) < min(hole.width(), hole.height()) / 2 + CAUGHT) falling = 0f
+        if (hypot(ballX - hole.centerX(), ballY - hole.centerY()) < max(CAUGHT, min(hole.width(), hole.height()) / 2 + AROUND)) falling = 0f
     }
 
     private fun putBack() {
@@ -169,7 +170,10 @@ class CameraHole : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
 
     private companion object {
         const val RADIUS = 17f
-        const val CAUGHT = 10f
+
+        /** How near the middle of the hole the ball falls in, or how far from the edge of a larger one. */
+        const val CAUGHT = 26f
+        const val AROUND = 7f
         const val FIRST_READINGS = 10
         const val PULL = 1_100f
         const val SLOWING = 0.9f
