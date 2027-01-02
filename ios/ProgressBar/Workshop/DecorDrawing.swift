@@ -109,11 +109,11 @@ extension Crayon {
     /// The roofs around the sign of neon, seen from the pavement.
     private func streetDecor(_ right: CGFloat, _ low: CGFloat) {
         stars(26, right, -low + 10, low * 0.1)
-        disc(-right + 92, -low + 62, 42, shade(0.05))
-        disc(-right + 92, -low + 62, 29, shade(0.3))
-        disc(-right + 82, -low + 53, 7, shade(0.24))
-        disc(-right + 103, -low + 67, 5.5, shade(0.24))
-        disc(-right + 88, -low + 76, 4, shade(0.24))
+        disc(-right + 152, -low + 62, 42, shade(0.05))
+        disc(-right + 152, -low + 62, 29, shade(0.3))
+        disc(-right + 142, -low + 53, 7, shade(0.24))
+        disc(-right + 163, -low + 67, 5.5, shade(0.24))
+        disc(-right + 148, -low + 76, 4, shade(0.24))
         let pavement = low - 40
         // Far roofs, then near ones, and who is still up
         each(16) { house in

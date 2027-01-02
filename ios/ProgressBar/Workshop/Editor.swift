@@ -51,6 +51,14 @@ final class Draft {
         change { recipe in recipe.things.firstIndex { $0.id == id }.map { how(&recipe.things[$0]) } }
     }
 
+    /// One more character, which becomes the one selected.
+    func add(actor name: String) {
+        change { recipe in
+            selected = recipe.add(.actor)
+            recipe.things[recipe.things.count - 1].words = name
+        }
+    }
+
     /// What is asked for most often, whole: it goes about, and sends home what the player brings.
     func addEnemy() {
         change { recipe in
@@ -76,9 +84,9 @@ final class Draft {
         guard let thing = recipe.thing(id) else { return "?" }
         // A number may have a name, which only its maker reads
         if thing.kind == .number, !thing.words.isEmpty { return Words.read(thing.words) }
-        if thing.kind == .sign {
-            let alike = recipe.things.filter { $0.kind == .sign && $0.words == thing.words }, rank = (alike.firstIndex { $0.id == thing.id } ?? 0) + 1
-            return text("w_sign_\(thing.words)") + (alike.count > 1 ? " \(rank)" : "")
+        if thing.kind == .sign || thing.kind == .actor {
+            let alike = recipe.things.filter { $0.kind == thing.kind && $0.words == thing.words }, rank = (alike.firstIndex { $0.id == thing.id } ?? 0) + 1
+            return text("w_\(thing.kind.rawValue)_\(thing.words)") + (alike.count > 1 ? " \(rank)" : "")
         }
         // Told by what is written on them, as the player sees them
         if [.button, .words].contains(thing.kind), !thing.words.isEmpty, recipe.things.filter({ $0.kind == thing.kind && $0.words == thing.words }).count == 1 {
@@ -123,7 +131,9 @@ final class Editor: Screen {
     func refresh() {
         stage.refresh()
         tools.forEach { $0.removeFromSuperview() }
-        let add = UIMenu(children: Thing.Kind.allCases.map { kind -> UIMenuElement in
+        // The characters first: a list may be longer than a phone is high
+        let actor = Choose.item(text("w_actor") + "…", sign: Editor.sign(.actor)) { [unowned self] in self.pickActor(nil) }
+        let add = UIMenu(children: [Choose.apart([actor])] + Thing.Kind.allCases.filter { $0 != .actor }.map { kind -> UIMenuElement in
             Choose.item(text("w_\(kind.rawValue)"), sign: Editor.sign(kind)) { [unowned self] in
                 self.draft.change { self.draft.selected = $0.add(kind) }
                 self.refresh()
@@ -166,6 +176,28 @@ final class Editor: Screen {
         case .box: return "square.fill"
         case .disc: return "circle.fill"
         case .sign: return "star.fill"
+        case .actor: return "pawprint.fill"
+        }
+    }
+
+    /// What a thing looks like, where its name alone would not tell.
+    static func portrait(of thing: Thing?, _ paint: Paint, _ mood: Thing.Mood? = nil) -> UIImage? {
+        thing.flatMap { $0.kind == .actor ? Thing.portrait($0.words, mood ?? $0.mood, paint) : nil }
+    }
+
+    /// Each with its picture, and the word for it.
+    static func moods(_ now: Thing.Mood?, of thing: Thing?, _ paint: Paint, _ name: (Thing.Mood) -> String, _ done: @escaping (Thing.Mood) -> Void) -> [UIAction] {
+        Thing.Mood.allCases.map { mood in
+            Choose.item(name(mood), picture: Thing.portrait(thing?.words ?? Thing.actors[0], mood, paint), isOn: mood == now) { done(mood) }
+        }
+    }
+
+    /// Chosen by its picture, for a new one or in the place of another.
+    private func pickActor(_ id: Int?) {
+        Gallery.actors(on: self, draft.recipe.colour, now: draft.recipe.thing(id)?.words) { [unowned self] name in
+            if let id { self.draft.change(thing: id) { $0.words = name } } else { self.draft.add(actor: name) }
+            self.refresh()
+            self.stage.arrive()
         }
     }
 
@@ -222,6 +254,9 @@ final class Editor: Screen {
             }
         })
         let clue = Choose.item(text("w_clue"), sign: "questionmark", subtitle: recipe.clue.isEmpty ? text("w_no_clue") : Words.read(recipe.clue)) { [unowned self] in self.writeClue() }
+        let decor = Choose.item(text("w_decor") + "…", sign: "photo", subtitle: text("w_decor_\(recipe.decor.isEmpty ? "none" : recipe.decor)")) { [unowned self] in
+            Gallery.decors(on: self, recipe) { [unowned self] name in self.draft.change { $0.decor = name }; self.refresh() }
+        }
         let delete = Choose.item(text("w_delete_level"), sign: "trash", isBad: true) { [unowned self] in
             self.ask(text("w_delete_sure"), [
                 self.key(text("back"), "stay") { [unowned self] in self.dismissQuestion() },
@@ -229,7 +264,7 @@ final class Editor: Screen {
             ])
         }
         let share = Post.shared == nil ? [] : [Choose.item(text("w_share"), sign: "square.and.arrow.up", subtitle: draft.item.isWon ? nil : text("w_not_won")) { [unowned self] in self.share(self.draft.item) }]
-        return UIMenu(children: [clue, colours] + share + [Choose.apart([delete])])
+        return UIMenu(children: [clue, colours, decor] + share + [Choose.apart([delete])])
     }
 
     // MARK: What is selected
@@ -286,6 +321,10 @@ final class Editor: Screen {
                 Choose.item(text("w_sign_\(sign)"), sign: Editor.sign(named: sign), isOn: sign == thing.words) { change { $0.words = sign } }
             })).named("sign"))
         }
+        if thing.kind == .actor {
+            put(Chip(text("w_sign_which"), paint, picture: Editor.portrait(of: thing, paint)) { [unowned self] in self.pickActor(id) }.named("actor"))
+            put(Chip(text("w_mood_\(thing.mood.rawValue)"), paint, sign: "theatermasks", isStrong: thing.mood != .calm, menu: UIMenu(title: text("w_mood"), children: Editor.moods(thing.mood, of: thing, paint, { text("w_mood_\($0.rawValue)") }) { mood in change { $0.mood = mood } })).named("mood"))
+        }
         let hide = Chip("", paint, sign: thing.isHidden ? "eye.slash.fill" : "eye", isStrong: thing.isHidden) { change { $0.isHidden.toggle() } }.named("hidden")
         hide.accessibilityLabel = text("w_hidden")
         hide.accessibilityTraits = thing.isHidden ? [.button, .selected] : .button
@@ -295,7 +334,7 @@ final class Editor: Screen {
                 let new = recipe.add(thing.kind)
                 var copy = Thing(id: new, kind: thing.kind)
                 (copy.x, copy.y, copy.w, copy.h) = (min(1000, thing.x + 30), min(1000, thing.y + 50), thing.w, thing.h)
-                (copy.turn, copy.value, copy.words, copy.tint) = (thing.turn, thing.value, thing.words, thing.tint)
+                (copy.turn, copy.value, copy.words, copy.tint, copy.mood) = (thing.turn, thing.value, thing.words, thing.tint, thing.mood)
                 (copy.isHidden, copy.loose, copy.isMirrored, copy.roam, copy.pace) = (thing.isHidden, thing.loose, thing.isMirrored, thing.roam, thing.pace)
                 recipe.things[recipe.things.count - 1] = copy
                 self.draft.selected = new
@@ -322,7 +361,8 @@ final class Editor: Screen {
         let roams = Thing.Roam.allCases.map { way in Choose.item(text("w_roam_\(way.rawValue)"), isOn: way == thing.roam) { change { $0.roam = way } } }
         let paces = [(100, "small"), (250, "middle"), (500, "large")].map { pace, name in Choose.item(text("w_pace_\(name)"), isOn: pace == thing.pace, isOff: thing.roam == .no) { change { $0.pace = pace } } }
         put(Chip(text("w_roam_\(thing.roam.rawValue)"), paint, sign: "wind", isStrong: thing.roam != .no, menu: UIMenu(children: [Choose.apart(roams), Choose.apart(paces)])).named("roam"))
-        put(Chip(text("w_colour"), paint, menu: Editor.tints(thing.tint) { tint in change { $0.tint = tint } }).named("tint"))
+        // A character has colours of its own
+        if thing.kind != .actor { put(Chip(text("w_colour"), paint, menu: Editor.tints(thing.tint) { tint in change { $0.tint = tint } }).named("tint")) }
         put(Chip("\(thing.turn)°", paint, sign: "rotate.right", menu: UIMenu(children: [0, 15, 30, 45, 90, 135, 180, 270].map { turn in
             Choose.item("\(turn)°", isOn: turn == thing.turn) { change { $0.turn = turn } }
         })).named("turn"))
@@ -349,6 +389,7 @@ final class EditorStage: UIView {
     var onClue: (() -> Void)?
     private let draft: Draft, paint: Paint, canvas: CGSize
     private var views: [ThingView] = []
+    private var backdrop: (name: String, view: UIView?) = ("", nil)
     private let frameSign = UIView(), corner = UIView(), middle = UIView()
     private enum Hold { case moving(CGPoint), sizing(CGPoint) }
     private var hold: Hold?
@@ -387,6 +428,11 @@ final class EditorStage: UIView {
     func refresh() {
         views.forEach { $0.removeFromSuperview() }
         var recipe = draft.recipe
+        if backdrop.name != recipe.decor {
+            backdrop.view?.removeFromSuperview()
+            backdrop = (recipe.decor, recipe.backdrop(paint, canvas))
+            backdrop.view.map { insertSubview($0, at: 0) }
+        }
         if let live, let index = recipe.things.firstIndex(where: { $0.id == live.id }) { recipe.things[index] = live }
         views = ThingView.picture(recipe, paint, canvas, ghost: true)
         views.forEach(addSubview)
@@ -489,7 +535,7 @@ final class EditorStage: UIView {
             if isMiddle { thing.x = 500 }
             // Felt, when it falls into place
             if isMiddle && live?.x != 500 { UISelectionFeedbackGenerator().selectionChanged() }
-            if isMiddle { if middle.superview == nil { insertSubview(middle, at: 0) } } else { middle.removeFromSuperview() }
+            if isMiddle { if middle.superview == nil { insertSubview(middle, at: backdrop.view == nil ? 0 : 1) } } else { middle.removeFromSuperview() }
         case .sizing(let grip):
             let from = p - grip - centre(thing), turn = -CGFloat(thing.turn) * .pi / 180
             let x = from.x * cos(turn) - from.y * sin(turn), y = from.x * sin(turn) + from.y * cos(turn)

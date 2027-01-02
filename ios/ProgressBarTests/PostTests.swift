@@ -41,13 +41,25 @@ final class PostTests: XCTestCase {
         XCTAssertTrue(good.isReceived)
         XCTAssertFalse(good.isWon)
         XCTAssertEqual(good.code, "K7QM2X")
-        for body in [#"{"recipes":[],"chain":true}"#, #"{"recipes":[\#(sound),\#(sound)],"chain":false}"#, "<html>",
-                     #"{"recipes":[{"format":1,"clue":"call me"}],"chain":false}"#, #"{"recipes":[{"format":2}],"chain":false}"#] {
-            do { _ = try await post(200, body).fetch("K7QM2X"); XCTFail(body) } catch { XCTAssertEqual(error as? Post.Trouble, .tooNew, body) }
+        // No level at all: whoever answered is not the server
+        for body in [#"{"recipes":[],"chain":true}"#, #"{"recipes":[\#(sound),\#(sound)],"chain":false}"#, #"{"recipes":[{"clue":"hello"}],"chain":false}"#, "<html>"] {
+            do { _ = try await post(200, body).fetch("K7QM2X"); XCTFail(body) } catch { XCTAssertEqual(error as? Post.Trouble, .offline, body) }
+        }
+        // One that the server took, and that this version cannot play: of another format, or with more than it knows in the same
+        for recipe in [#"{"format":2}"#, #"{"format":2,"scenes":[{"things":{}}]}"#, #"{"format":1,"clue":"dragon"}"#, #"{"format":1,"decor":"moon"}"#, #"{"format":1,"weather":"rain"}"#,
+                       #"{"format":1,"things":[{"id":1,"kind":"actor","words":"dragon"}]}"#, #"{"format":1,"things":[{"id":1,"kind":"cloud"}]}"#,
+                       #"{"format":1,"rules":[{"when":{"kind":"tap"},"then":[{"kind":"fly"}]}]}"#] {
+            for body in [#"{"recipes":[\#(recipe)],"chain":false}"#, #"{"recipes":[\#(sound),\#(recipe)],"chain":true}"#] {
+                do { _ = try await post(200, body).fetch("K7QM2X"); XCTFail(body) } catch { XCTAssertEqual(error as? Post.Trouble, .newer, body) }
+            }
         }
         for (status, trouble) in [(404, Post.Trouble.unknown), (410, .gone), (429, .tooMany), (400, .tooNew), (503, .offline)] {
             do { _ = try await post(status).fetch("K7QM2X"); XCTFail("\(status)") } catch { XCTAssertEqual(error as? Post.Trouble, trouble) }
         }
+    }
+
+    func testEveryTroubleIsTold() {
+        for trouble in [Post.Trouble.unknown, .gone, .tooMany, .tooNew, .newer, .offline] { XCTAssertNotEqual(text("w_trouble_\(trouble.rawValue)"), "w_trouble_\(trouble.rawValue)") }
     }
 
     /// One edits one's level, not a copy: only its code is no longer the right one.

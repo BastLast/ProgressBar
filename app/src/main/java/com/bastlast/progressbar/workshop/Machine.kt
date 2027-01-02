@@ -52,7 +52,12 @@ class Machine(val recipe: Recipe, val width: Double, val height: Double, private
         var h: Double,
         /** In points per second, for what slides. */
         var vx: Double = 0.0,
-        var vy: Double = 0.0
+        var vy: Double = 0.0,
+        /** How a character feels, and since when. */
+        var mood: Thing.Mood = Thing.Mood.CALM,
+        var moodSince: Double = 0.0,
+        /** The one it was last sent to, which it looks at. */
+        var goal: Int? = null
     )
 
     /** How the phone is, as long as it is so. */
@@ -147,7 +152,7 @@ class Machine(val recipe: Recipe, val width: Double, val height: Double, private
         for (thing in recipe.things) {
             now[thing.id] = State(
                 thing.x.toDouble(), thing.y.toDouble(), thing.value.toDouble(), thing.words, thing.tint, thing.isHidden,
-                thing.turn.toDouble(), thing.w.toDouble(), thing.h.toDouble()
+                thing.turn.toDouble(), thing.w.toDouble(), thing.h.toDouble(), mood = thing.mood, moodSince = time - SETTLED
             )
         }
         for (thing in recipe.things) {
@@ -334,6 +339,7 @@ class Machine(val recipe: Recipe, val width: Double, val height: Double, private
             When.Kind.AT_MOST -> value(on.thing)?.let { it <= amount + 0.001 } ?: false
             When.Kind.SAME -> compare(on) { one, other -> abs(other - one) < 0.5 }
             When.Kind.VISIBLE -> now[on.thing]?.isHidden == false
+            When.Kind.MOOD -> now[on.thing]?.mood == on.mood
             When.Kind.TOUCHING -> now[on.thing]?.isHidden == false && now[on.other]?.isHidden == false && meet(outline(on.thing!!), outline(on.other!!))
             else -> false
         }
@@ -406,7 +412,10 @@ class Machine(val recipe: Recipe, val width: Double, val height: Double, private
             Step.Kind.DOWN -> shift(id, 0.0, amount)
             Step.Kind.NOTHING -> Unit
             Step.Kind.HOME -> things[id]?.let { own ->
-                change(id) { place(own.x.toDouble(), own.y.toDouble()) }
+                change(id) {
+                    place(own.x.toDouble(), own.y.toDouble())
+                    goal = null
+                }
                 dropped += own.id
             }
             Step.Kind.GO_TO -> {
@@ -441,6 +450,12 @@ class Machine(val recipe: Recipe, val width: Double, val height: Double, private
             Step.Kind.HIDE -> change(id) { isHidden = true }
             Step.Kind.WRITE -> change(id) { words = step.words }
             Step.Kind.PAINT -> change(id) { tint = step.tint }
+            Step.Kind.MOOD -> change(id) {
+                if (step.mood != null && mood != step.mood) {
+                    mood = step.mood
+                    moodSince = time
+                }
+            }
             Step.Kind.FAIL -> if (isBeat) effect(Effect(Effect.Kind.FAIL))
             Step.Kind.SOUND -> if (isBeat) effect(Effect(Effect.Kind.SOUND, step.tune))
             Step.Kind.BUZZ -> if (isBeat) effect(Effect(Effect.Kind.BUZZ))
@@ -522,6 +537,7 @@ class Machine(val recipe: Recipe, val width: Double, val height: Double, private
     /** Straight to another one, or away from it, stopping on it. */
     private fun head(id: Int?, other: Int?, amount: Double) {
         if (now[id] == null || now[other] == null) return
+        change(id) { goal = other }
         val (x, y) = frame(other!!).middle - frame(id!!).middle
         val far = hypot(x, y)
         if (far <= 0.01) return
@@ -594,8 +610,10 @@ class Machine(val recipe: Recipe, val width: Double, val height: Double, private
         this.y = (this.y + y / height * 1000).coerceIn(0.0, 1000.0)
     }
 
-    private companion object {
-        val CORNERS = listOf(Spot(-1.0, -1.0), Spot(1.0, -1.0), Spot(1.0, 1.0), Spot(-1.0, 1.0))
-        val ROUND = List(12) { Spot(cos(it * PI / 6), sin(it * PI / 6)) }
+    companion object {
+        /** How long after it began a mood no longer changes what it looks like, in seconds. */
+        const val SETTLED = 10.0
+        private val CORNERS = listOf(Spot(-1.0, -1.0), Spot(1.0, -1.0), Spot(1.0, 1.0), Spot(-1.0, 1.0))
+        private val ROUND = List(12) { Spot(cos(it * PI / 6), sin(it * PI / 6)) }
     }
 }

@@ -3,6 +3,7 @@ package com.bastlast.progressbar.workshop
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
+import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.RectF
 import android.media.AudioAttributes
@@ -176,6 +177,8 @@ class MadeLevel : LevelPage() {
         if (game.isOver) {
             val before = wonFor
             wonFor += seconds
+            // The joy of a character goes on meanwhile
+            stage.invalidate()
             if (before < OVERFLOW_AFTER && wonFor >= OVERFLOW_AFTER) overflow()
             if (before < END_AFTER && wonFor >= END_AFTER) end()
             return
@@ -369,8 +372,14 @@ class MadeLevel : LevelPage() {
 @SuppressLint("ViewConstructor")
 class LevelStage(context: Context, private val play: Play, board: Board, inks: Inks) : Stage(context, board, inks) {
     init {
+        decor = play.recipe.decor
         show(play.recipe.things, play.machine.states)
     }
+
+    override val life get() = play.machine
+
+    /** Up to the very edges of the screen. */
+    override fun drawBackdrop(canvas: Canvas) = drawBackdrop(canvas, width / zoom, height / zoom)
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent): Boolean {

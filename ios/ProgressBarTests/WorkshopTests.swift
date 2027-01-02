@@ -212,7 +212,7 @@ final class WorkshopTests: XCTestCase {
 
     /// A trap takes the thing out of the finger that holds it.
     func testATrapTearsAwayWhatIsHeld() {
-        var recipe = Templates.all.first { $0.name == "drag" }!.recipe
+        var recipe = Templates.all.first { $0.name == "heart" }!.recipe
         let trap = recipe.add(.disc)
         (recipe.things[2].x, recipe.things[2].y) = (500, 500)
         recipe.rules.append(Rule(when: When(kind: .touching, thing: 1, other: trap), then: [Step(kind: .home, thing: 1)]))
@@ -324,20 +324,27 @@ final class WorkshopTests: XCTestCase {
     /// Each one is whole: whoever changes nothing already has a level.
     func testTheTemplatesCanBeWon() {
         let ways: [String: (Hand) -> Void] = [
-            "button": { for _ in 0..<10 { $0.play([.init(press: 2)]) } }, "shake": { for _ in 0..<13 { $0.play([.init(event: "shake")]) } },
-            "hold": { $0.play([.init(hold: 2), .init(wait: 4)]) }, "runaway": { for _ in 0..<5 { $0.play([.init(press: 2)]) } },
-            "still": { $0.pass(9) }, "marble": { hand in
-                // Steered as a hand would: towards the hole, and not too fast
+            "button": { for _ in 0..<10 { $0.play([.init(press: 2)]) } }, "cat": { for _ in 0..<13 { $0.play([.init(event: "shake")]) } },
+            "crab": { for _ in 0..<5 { $0.play([.init(press: 2)]) } }, "heart": { $0.play([.init(drag: 1, to: [790, 660])]) },
+            // The finger stays on it as it runs
+            "mouse": { hand in for _ in 0..<400 { hand.machine.world.over = [1]; hand.pass(1 / 60) } },
+            "mule": { $0.play([.init(hold: 2), .init(wait: 4)]) }, "snail": { $0.pass(9) }, "bear": { for _ in 0..<4 { $0.play([.init(press: 2)]) } },
+            "penguins": { hand in
+                // Steered as a hand would: towards the other one, and not too fast
                 for _ in 0..<600 where !hand.machine.isWon {
-                    let hole = hand.machine.states[1]!, ball = hand.machine.states[2]!
-                    let x = ((hole.x - ball.x) * 0.002 - ball.vx * 0.003).clamped(-0.5, 0.5), y = ((hole.y - ball.y) * 0.002 - ball.vy * 0.003).clamped(-0.5, 0.5)
+                    let goal = hand.machine.states[1]!, one = hand.machine.states[2]!
+                    let x = ((goal.x - one.x) * 0.002 - one.vx * 0.003).clamped(-0.5, 0.5), y = ((goal.y - one.y) * 0.002 - one.vy * 0.003).clamped(-0.5, 0.5)
                     hand.machine.world.up = [-x, y, 0.85]
                     hand.pass(1 / 60)
                 }
             },
-            "drag": { $0.play([.init(drag: 1, to: [800, 400])]) }, "flip": { $0.play([.init(wait: 3, up: [0, 0, -1])]) },
-            "count": { for _ in 0..<5 { $0.play([.init(press: 2)]) } }, "trap": { for _ in 0..<4 { $0.play([.init(press: 3)]) } },
-            "charger": { $0.play([.init(wait: 3, plugged: true)]) }
+            "fox": { $0.play([.init(wait: 3, up: [0, 0, -1])]) }, "mole": { $0.play([.init(press: 1), .init(brightness: 0.1), .init(press: 1)]) }
+        ]
+        // The obvious wrong way
+        let wrong: [String: (Hand) -> Void] = [
+            "cat": { $0.pass(20) }, "mouse": { $0.pass(20) }, "mule": { $0.play([.init(hold: 2), .init(wait: 2), .init(release: 2), .init(hold: 2), .init(wait: 2), .init(release: 2)]) },
+            "snail": { for _ in 0..<10 { $0.pass(3); $0.play([.init(press: 1)]) } }, "bear": { for _ in 0..<8 { $0.play([.init(press: 2), .init(press: 3)]) } },
+            "fox": { $0.pass(20) }, "mole": { for _ in 0..<20 { $0.play([.init(press: 1)]) } }
         ]
         for (name, recipe) in Templates.all {
             XCTAssertTrue(recipe.isSound, name)
@@ -346,7 +353,12 @@ final class WorkshopTests: XCTestCase {
             let hand = Hand(recipe, CGSize(width: 867, height: 400))
             XCTAssertFalse(hand.machine.isWon, name)
             way(hand)
+            // Its joy is seen first
+            hand.pass(1)
             XCTAssertTrue(hand.machine.isWon, "\(name) \(hand.values) \(hand.machine.states.mapValues { [Int($0.x), Int($0.y)] })")
+            let other = Hand(recipe, CGSize(width: 867, height: 400))
+            wrong[name]?(other)
+            XCTAssertFalse(other.machine.isWon, name)
         }
     }
 
@@ -381,7 +393,7 @@ final class WorkshopTests: XCTestCase {
         for recipe in Samples.all + [Recipe.first()] {
             XCTAssertTrue(recipe.isSound)
             let data = try JSONEncoder().encode(recipe)
-            XCTAssertLessThan(data.count, 2_000)
+            XCTAssertLessThan(data.count, 2_500)
             XCTAssertEqual(try JSONDecoder().decode(Recipe.self, from: data), recipe)
         }
     }
@@ -399,15 +411,138 @@ final class WorkshopTests: XCTestCase {
         XCTAssertTrue(spoilt { $0.rules = Array(repeating: $0.rules[0], count: 61) })
         XCTAssertTrue(spoilt { $0.format = 2 })
         XCTAssertTrue(spoilt { $0.things[0].value = 9999 })
+        XCTAssertTrue(spoilt { $0.decor = "moon" })
+        XCTAssertTrue(spoilt { let id = $0.add(.actor); $0.things[id - 1].words = "dragon" })
+        XCTAssertTrue(spoilt { let id = $0.add(.actor); $0.things[id - 1].words = "hello" })
+        XCTAssertTrue(spoilt { $0.things[1].words = "penguin" })
+        XCTAssertTrue(spoilt { $0.rules[0].then = [Step(kind: .mood, thing: 1)] })
+        XCTAssertTrue(spoilt { $0.rules[0].when = When(kind: .mood, thing: 1) })
+        XCTAssertTrue(spoilt { $0.rules[0].then = [Step(kind: .mood, mood: .happy)] })
         XCTAssertTrue(spoilt { $0.clue = "hello" + String(repeating: " ", count: 500) })
         XCTAssertTrue(spoilt { recipe in for _ in 0..<20 { let id = recipe.add(.words); recipe.things[id - 1].w = 1000; recipe.things[id - 1].h = 1000 } })
     }
 
+    /// What a later version adds: a name, or a field that says something. One that says nothing stops nobody.
+    func testWhatALaterVersionAddsIsNotPassedOver() {
+        func reads(_ json: String) -> Bool { (try? JSONDecoder().decode(Recipe.self, from: Data(json.utf8)))?.isSound == true }
+        for blank in ["null", "false", "0", "\"\"", "[]"] {
+            XCTAssertTrue(reads("{\"format\":1,\"weather\":\(blank),\"things\":[{\"id\":1,\"kind\":\"bar\",\"glow\":\(blank)}]}"), blank)
+        }
+        for json in [#"{"format":1,"weather":"rain"}"#, #"{"format":1,"things":[{"id":1,"kind":"bar","glow":3}]}"#, #"{"format":1,"things":[{"id":1,"kind":"bar","glow":{"a":1}}]}"#,
+                     #"{"format":1,"things":[{"id":1,"kind":"cloud"}]}"#, #"{"format":1,"things":[{"id":1,"kind":"actor","mood":"angry"}]}"#,
+                     #"{"format":1,"rules":[{"when":{"kind":"tap"},"then":[{"kind":"win","loud":true}]}]}"#, #"{"format":1,"rules":[{"when":{"kind":"tap","twice":true},"then":[{"kind":"win"}]}]}"#] {
+            XCTAssertFalse(reads(json), json)
+        }
+    }
+
+    /// With all that there is of them.
+    static let company: Recipe = {
+        var recipe = Recipe()
+        (recipe.decor, recipe.colour) = ("circus", 4)
+        for (index, name) in Thing.actors.enumerated() {
+            recipe.add(.actor)
+            recipe.things[index].be(name, 80 + index * 90, 500, 64)
+            (recipe.things[index].mood, recipe.things[index].isMirrored) = (Thing.Mood.allCases[index % 4], index % 2 == 1)
+        }
+        recipe.rules = Thing.Mood.allCases.enumerated().map { index, mood in
+            Rule(when: When(kind: .mood, thing: index + 1, mood: mood), ifs: [Condition(when: When(kind: .mood, thing: 10, mood: mood), isNot: true)], wait: 0.5,
+                 then: [Step(kind: .mood, thing: index + 1, mood: .happy), Step(kind: .win, after: 8)])
+        }
+        return recipe
+    }()
+
+    /// Both games read and write this file the same: the Android one has the same test (FormatTest). When a level of ours
+    /// changes, delete the file, and run this twice.
+    func testLevelsAreWrittenAsOnAndroid() throws {
+        let file = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Written.txt")
+        let all = Templates.all.map(\.recipe) + Samples.all + [Self.company], encoder = JSONEncoder()
+        encoder.outputFormatting = .sortedKeys
+        let lines = try all.map { String(decoding: try encoder.encode($0), as: UTF8.self) }
+        guard let written = try? String(contentsOf: file, encoding: .utf8) else {
+            try (lines.joined(separator: "\n") + "\n").write(to: file, atomically: true, encoding: .utf8)
+            return XCTFail("written anew")
+        }
+        let before = written.split(separator: "\n").map(String.init)
+        XCTAssertEqual(before, lines)
+        XCTAssertEqual(try before.map { try JSONDecoder().decode(Recipe.self, from: Data($0.utf8)) }, all)
+        XCTAssertTrue(all.allSatisfy(\.isSound))
+    }
+
+    // MARK: Characters
+
+    func testACharacterFeelsAndIsAsked() {
+        let machine = machine([
+            Rule(when: When(kind: .tap), ifs: [Condition(when: When(kind: .mood, thing: 2, mood: .asleep), isNot: true)], then: [Step(kind: .win)]),
+            Rule(when: When(kind: .shake), then: [Step(kind: .mood, thing: 2, mood: .asleep)]),
+            Rule(when: When(kind: .mood, thing: 2, mood: .asleep), then: [Step(kind: .add, thing: 1, amount: 10)]),
+            Rule(when: When(kind: .turnLeft), then: [Step(kind: .reset)])
+        ], [.bar, .actor])
+        XCTAssertEqual(machine.states[2]!.mood, .calm)
+        wait(machine, 1)
+        for _ in 0..<2 { machine.post(.shake); wait(machine, 0.5) }
+        // Since it fell asleep, not since it was told to again; and once
+        XCTAssertEqual(machine.time - machine.states[2]!.moodSince, 1, accuracy: 0.05)
+        XCTAssertEqual(machine.states[1]!.value, 10)
+        machine.post(.tap)
+        machine.tick(1 / 60)
+        XCTAssertFalse(machine.isWon)
+        machine.post(.turnLeft)
+        machine.tick(1 / 60)
+        XCTAssertEqual(machine.states[2]!.mood, .calm)
+        machine.post(.tap)
+        machine.tick(1 / 60)
+        XCTAssertTrue(machine.isWon)
+    }
+
+    func testACharacterWalksTurnsAndLooks() {
+        let state = Machine(Self.company, canvas: canvas).states[1]!
+        var gait = Gait(), x = 400.0
+        func go(_ speed: Double, _ seconds: Double, looking: CGPoint? = nil, isMirrored: Bool = false) {
+            for _ in 0..<Int(seconds * 60) { x += speed / 60; gait.follow(state, at: CGPoint(x: x, y: 200), isMirrored: isMirrored, to: looking, now: 0, 1 / 60) }
+        }
+        go(0, 1)
+        XCTAssertEqual(gait.walk, 0)
+        XCTAssertEqual(gait.facing, 1)
+        go(-60, 1)
+        XCTAssertEqual(gait.facing, -1)
+        // 64 points wide, told as if it were 100
+        XCTAssertEqual(gait.walk, 60 * 100 / 64, accuracy: 2)
+        // What is before it is ahead, whichever way it faces
+        go(-60, 1, looking: CGPoint(x: -500, y: 200))
+        XCTAssertGreaterThan(gait.gaze.x, 0.9)
+        // Put elsewhere, it has not walked there, nor turned
+        let walked = gait.walk
+        x += 300
+        go(0, 0.5)
+        XCTAssertEqual(gait.walk, walked)
+        XCTAssertEqual(gait.facing, -1)
+        // Drawn the other way round, it goes left without turning
+        gait = Gait()
+        go(-60, 1, isMirrored: true)
+        XCTAssertEqual(gait.facing, 1)
+    }
+
+    func testEveryCharacterAndBackdropIsDrawn() {
+        let paint = Look.colour.paint(2)
+        let nobody = Thing.portrait("", .calm, paint).pngData()
+        var seen: Set<Data> = []
+        for name in Thing.actors { for mood in Thing.Mood.allCases { Thing.portrait(name, mood, paint, 60).pngData().map { seen.insert($0) } } }
+        XCTAssertEqual(seen.count, Thing.actors.count * 4)
+        XCTAssertNotNil(nobody)
+        for decor in Recipe.decors {
+            var recipe = Recipe()
+            recipe.decor = decor
+            XCTAssertNotNil(recipe.backdrop(paint, canvas), decor)
+        }
+        XCTAssertNil(Recipe().backdrop(paint, canvas))
+    }
+
     func testEveryNameHasItsText() {
         var keys = Words.groups.dropLast().flatMap(\.keys).map { "word_\($0)" } + Words.groups.map { "w_words_\($0.name)" }
-        keys += When.Kind.allCases.map { "w_when_\($0.rawValue)" } + Step.Kind.allCases.map { "w_do_\($0.rawValue)" }
+        keys += When.Kind.allCases.filter { $0 != .mood }.map { "w_when_\($0.rawValue)" } + Step.Kind.allCases.filter { $0 != .mood }.map { "w_do_\($0.rawValue)" }
+        keys += Thing.Mood.allCases.flatMap { ["w_mood_\($0.rawValue)", "w_when_mood_\($0.rawValue)", "w_do_mood_\($0.rawValue)"] } + Thing.actors.map { "w_actor_\($0)" } + (["none"] + Recipe.decors).map { "w_decor_\($0)" }
         keys += Thing.Kind.allCases.map { "w_\($0.rawValue)" } + Thing.Tint.allCases.map { "w_tint_\($0.rawValue)" } + Thing.Loose.allCases.map { "w_loose_\($0.rawValue)" } + Thing.Roam.allCases.map { "w_roam_\($0.rawValue)" } + Thing.signs.map { "w_sign_\($0)" } + When.groups.map { "w_group_\($0.name)" }
-        keys += Step.Tune.allCases.map { "w_tune_\($0.rawValue)" } + ["count", "read", "move", "look", "feel"].map { "w_steps_\($0)" }
+        keys += Step.Tune.allCases.map { "w_tune_\($0.rawValue)" } + ["count", "read", "move", "look", "feel", "actor"].map { "w_steps_\($0)" }
         keys += When.rare.map { "w_rare_\($0.rawValue)" }
         for key in keys { XCTAssertNotEqual(text(key), key) }
         for sign in Thing.signs { XCTAssertNotNil(Thing.image(sign), sign) }
@@ -550,7 +685,9 @@ final class WorkshopTests: XCTestCase {
         // The screen goes off, then on again
         level.slept()
         level.woke(after: 3)
-        pass(1, level)
+        pass(0.2, level)
+        XCTAssertEqual(level.machine.states[2]!.mood, .asleep)
+        pass(1.5, level)
         XCTAssertEqual(ended(), true)
 
         (level, ended) = play(Samples.all[1])
@@ -566,11 +703,20 @@ final class WorkshopTests: XCTestCase {
 
         (level, ended) = play(Samples.all[2])
         pass(0.1, level)
-        // Only one of the two can be taken along
-        level.drag(2, to: CGPoint(x: 100, y: 100))
-        XCTAssertEqual(level.machine.states[2]!.x, 800)
-        level.drag(1, to: CGPoint(x: level.W * 0.8, y: level.H / 2))
-        pass(1, level)
+        // Only the mouse can be taken along
+        level.drag(3, to: CGPoint(x: 100, y: 100))
+        XCTAssertEqual(level.machine.states[3]!.x, 500)
+        // Into the cat, which sends it home
+        level.drag(1, to: CGPoint(x: level.W * 0.5, y: level.machine.frame(3).midY))
+        pass(0.1, level)
+        XCTAssertEqual(level.machine.states[1]!.x, 150)
+        // Then past it, once it is away
+        for _ in 0..<300 where level.machine.states[3]!.y < 800 { pass(1.1 / 60, level) }
+        for step in 1...20 {
+            level.drag(1, to: CGPoint(x: level.W * (0.15 + 0.7 * CGFloat(step) / 20), y: level.H / 2))
+            pass(1.1 / 60, level)
+        }
+        pass(1.5, level)
         XCTAssertEqual(ended(), true)
     }
 
@@ -629,13 +775,13 @@ final class WorkshopTests: XCTestCase {
         draft.change { recipe in
             if half == 0 { Thing.Kind.allCases.forEach { recipe.add($0) } }
             recipe.rules = half == 1 ? [] : When.Kind.allCases.map { kind in
-                Rule(when: When(kind: kind, thing: kind.takesThing ? 1 : nil, other: kind.takesOther ? 2 : nil, amount: 5),
-                     ifs: kind.isState ? [Condition(when: When(kind: kind, thing: kind.takesThing ? 1 : nil, other: kind.takesOther ? 2 : nil, amount: 5), isNot: true)] : [],
+                Rule(when: When(kind: kind, thing: kind.takesThing ? 1 : nil, other: kind.takesOther ? 2 : nil, amount: 5, mood: kind.takesMood ? .happy : nil),
+                     ifs: kind.isState ? [Condition(when: When(kind: kind, thing: kind.takesThing ? 1 : nil, other: kind.takesOther ? 2 : nil, amount: 5, mood: kind.takesMood ? .happy : nil), isNot: true)] : [],
                      then: [Step(kind: .add, thing: 1, amount: 5), Step(kind: .win)])
             }
             if half == 1 {
                 recipe.rules = Step.Kind.allCases.map { kind in
-                    Rule(when: When(kind: .tap), then: [Step(kind: kind, thing: kind.takesThing ? 1 : nil, other: kind.takesOther ? 2 : nil, amount: 5)])
+                    Rule(when: When(kind: .tap), then: [Step(kind: kind, thing: kind.takesThing ? 1 : nil, other: kind.takesOther ? 2 : nil, amount: 5, mood: kind.takesMood ? .happy : nil)])
                 }
             }
         }

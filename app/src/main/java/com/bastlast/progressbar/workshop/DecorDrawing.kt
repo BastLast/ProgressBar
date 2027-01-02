@@ -130,11 +130,11 @@ private fun Crayon.seaDecor(right: Float, low: Float) {
 /** The roofs around the sign of neon, seen from the pavement. */
 private fun Crayon.streetDecor(right: Float, low: Float) {
     stars(26, right, -low + 10f, low * 0.1f)
-    disc(-right + 92f, -low + 62f, 42f, shade(0.05f))
-    disc(-right + 92f, -low + 62f, 29f, shade(0.3f))
-    disc(-right + 82f, -low + 53f, 7f, shade(0.24f))
-    disc(-right + 103f, -low + 67f, 5.5f, shade(0.24f))
-    disc(-right + 88f, -low + 76f, 4f, shade(0.24f))
+    disc(-right + 152f, -low + 62f, 42f, shade(0.05f))
+    disc(-right + 152f, -low + 62f, 29f, shade(0.3f))
+    disc(-right + 142f, -low + 53f, 7f, shade(0.24f))
+    disc(-right + 163f, -low + 67f, 5.5f, shade(0.24f))
+    disc(-right + 148f, -low + 76f, 4f, shade(0.24f))
     val pavement = low - 40f
     // Far roofs, then near ones, and who is still up
     each(16) { house ->

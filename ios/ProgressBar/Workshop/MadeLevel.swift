@@ -22,6 +22,7 @@ final class ThingView: UIView {
     private let paint: Paint
     private var content: UIView?
     private var shown: Machine.State?
+    private var gait = Gait(), age = Crayon.awake
     var onActivate: (() -> Void)?
 
     init(_ thing: Thing, _ paint: Paint) {
@@ -31,7 +32,7 @@ final class ThingView: UIView {
         sized(CGFloat(thing.w), CGFloat(thing.h))
         isUserInteractionEnabled = false
         isAccessibilityElement = true
-        accessibilityTraits = thing.kind == .button ? .button : thing.kind == .sign ? .image : .staticText
+        accessibilityTraits = thing.kind == .button ? .button : [.sign, .actor].contains(thing.kind) ? .image : .staticText
         named("thing\(thing.id)")
         switch thing.kind {
         case .bar: content = Bar(paint)
@@ -46,6 +47,11 @@ final class ThingView: UIView {
             let image = UIImageView()
             image.contentMode = .scaleAspectFit
             content = image
+        case .actor:
+            content = Picture(paint, .zero) { [unowned self] in
+                guard let now = self.shown else { return }
+                Crayon(on: $0, time: self.age).actor(thing.words, now.mood, size: CGFloat(min(now.w, now.h)), self.gait)
+            }
         case .box, .disc: break
         }
         if let content { content.isAccessibilityElement = false; addSubview(content) }
@@ -65,6 +71,11 @@ final class ThingView: UIView {
             let least = CGFloat(min(state.w, state.h))
             layer.cornerRadius = thing.kind == .button ? min(20, least / 2) : thing.kind == .box ? min(8, least / 2) : thing.kind == .disc ? least / 2 : 0
             if let label = content as? Text { label.font = label.font.withSize(CGFloat(state.h) * (thing.kind == .button ? 0.36 : 0.86)) }
+            if let picture = content as? Picture {
+                // An ear may stick out
+                picture.area = CGRect(x: -least * 0.6, y: -least * 0.6, width: least * 1.2, height: least * 1.2)
+                picture.sized(picture.area.width, picture.area.height).at(bounds.midX, bounds.midY)
+            }
             (content as? UIImageView)?.preferredSymbolConfiguration = .init(pointSize: CGFloat(state.h) * 0.8, weight: .bold)
         }
         transform = CGAffineTransform(rotationAngle: CGFloat(state.turn) * .pi / 180).scaledBy(x: thing.isMirrored ? -1 : 1, y: 1)
@@ -89,10 +100,22 @@ final class ThingView: UIView {
             image?.image = Thing.image(thing.words)
             image?.tintColor = colour
             accessibilityLabel = text("w_sign")
+        case .actor:
+            (content as? Picture)?.setNeedsDisplay()
+            accessibilityLabel = text("w_actor_\(thing.words)") + ", " + text("w_mood_\(state.mood.rawValue)").lowercased()
         case .box, .disc:
             backgroundColor = colour
             accessibilityLabel = text("w_\(thing.kind.rawValue)")
         }
+    }
+
+    /// A character breathes, walks and looks around, one more instant.
+    func live(_ machine: Machine, _ dt: Double) {
+        guard thing.kind == .actor, let state = machine.states[thing.id], !state.isHidden else { return }
+        func middle(_ id: Int) -> CGPoint { let frame = machine.frame(id); return CGPoint(x: frame.midX, y: frame.midY) }
+        age += CGFloat(dt)
+        gait.follow(state, at: middle(thing.id), isMirrored: thing.isMirrored, to: machine.world.finger ?? state.goal.map(middle), now: machine.time, dt)
+        (content as? Picture)?.setNeedsDisplay()
     }
 
     /// A whole level, still, at the size of the canvas.
@@ -168,6 +191,7 @@ final class MadeLevel: Screen {
     }
 
     override func opened() {
+        if let backdrop = recipe.backdrop(paint, CGSize(width: W, height: H)) { addSubview(backdrop) }
         views = ThingView.picture(recipe, paint, CGSize(width: W, height: H))
         for view in views {
             addSubview(view)
@@ -254,6 +278,8 @@ final class MadeLevel: Screen {
         if isOver {
             let before = wonFor
             wonFor += dt
+            // The joy of a character goes on meanwhile
+            for view in views { view.live(machine, dt) }
             if before < 0.26 && wonFor >= 0.26 { overflow() }
             if before < 0.58 && wonFor >= 0.58 { onEnd(true) }
             return
@@ -286,7 +312,7 @@ final class MadeLevel: Screen {
         torn = machine.dropped
         machine.dropped = []
         let canvas = CGSize(width: W, height: H)
-        for view in views { machine.states[view.thing.id].map { view.show($0, on: canvas) } }
+        for view in views { machine.states[view.thing.id].map { view.show($0, on: canvas) }; view.live(machine, dt) }
         if machine.isWon { win() }
     }
 

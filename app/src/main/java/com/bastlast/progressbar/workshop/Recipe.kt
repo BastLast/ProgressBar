@@ -9,6 +9,10 @@ import kotlin.math.min
  * A level made by a player: what lies on the screen, and what makes it move. Nothing in it is code, so that one
  * received from somebody else can do no more than what is written here. It is saved and shared as JSON: a name
  * written there is for ever, and the iPhone game reads the same ones (ios/ProgressBar/Workshop/Recipe.swift).
+ *
+ * What a later version adds within the same format is a new name, which this one does not know, or a new field. That
+ * field has to be false, 0 or empty where it says nothing: a level without anything new can then be read by all, and
+ * one that this version would spoil is refused, as coming from a newer one.
  */
 data class Recipe(
     val format: Int = FORMAT,
@@ -16,6 +20,8 @@ data class Recipe(
     val clue: String = "",
     /** The place of the level whose colour it wears. */
     val colour: Int = 1,
+    /** What is behind everything, one of [DECORS]; empty for none. */
+    val decor: String = "",
     val things: List<Thing> = emptyList(),
     val rules: List<Rule> = emptyList()
 ) {
@@ -49,22 +55,21 @@ data class Recipe(
         get() {
             val ids = things.map { it.id }.toSet()
             fun knows(id: Int?, isNeeded: Boolean) = if (id == null) !isNeeded else id in ids
-            fun holds(on: When) = knows(on.thing, on.kind.takesThing) && knows(on.other, on.kind.takesOther) &&
+            fun holds(on: When) = knows(on.thing, on.kind.takesThing) && knows(on.other, on.kind.takesOther) && (on.mood != null || !on.kind.takesMood) &&
                 on.amount in (if (on.kind.isInSeconds) 0..1000 else COUNTS)
             return format == FORMAT && ids.size == things.size && things.size <= MOST_THINGS && rules.size <= MOST_RULES &&
-                Words.areKnown(clue) && colour in 0..1000 && ids.all { it in 1..9999 } &&
+                Words.areKnown(clue) && colour in 0..1000 && (decor.isEmpty() || decor in DECORS) && ids.all { it in 1..9999 } &&
                 // Text as large as the screen, forty times over, would take all the memory
                 things.sumOf { it.w.coerceIn(0, 1000).toLong() * it.h.coerceIn(0, 1000) } <= MOST_ROOM &&
                 things.all { thing ->
                     thing.x in 0..1000 && thing.y in 0..1000 && thing.w in 8..1000 && thing.h in 8..1000 &&
-                        (if (thing.kind == Thing.Kind.SIGN) thing.words in Thing.SIGNS else Words.areKnown(thing.words)) &&
-                        thing.value in (if (thing.kind == Thing.Kind.BAR) 0..100 else COUNTS) && thing.turn in 0..359 && thing.pace in 0..2000
+                        thing.hasKnownWords && thing.value in (if (thing.kind == Thing.Kind.BAR) 0..100 else COUNTS) && thing.turn in 0..359 && thing.pace in 0..2000
                 } &&
                 rules.all { rule ->
                     holds(rule.on) && rule.ifs.size <= MOST_STEPS && rule.ifs.all { it.on.kind.isState && holds(it.on) } &&
                         rule.then.size in 1..MOST_STEPS && rule.orElse.size <= MOST_STEPS && rule.wait in 0.0..60.0 && rule.nth in 1..100 &&
                         rule.steps.all {
-                            knows(it.thing, it.kind.takesThing) && knows(it.other, it.kind.takesOther) && it.amount in COUNTS &&
+                            knows(it.thing, it.kind.takesThing) && knows(it.other, it.kind.takesOther) && (it.mood != null || !it.kind.takesMood) && it.amount in COUNTS &&
                                 Words.areKnown(it.words) && it.after in 0..600
                         }
                 }
@@ -97,7 +102,7 @@ data class Recipe(
             "android".takeIf { uses(When.ONLY_ANDROID - When.Kind.NEAR) }
         )
 
-    fun toJson(): Map<String, Any?> = mapOf("format" to format, "clue" to clue, "colour" to colour, "things" to things.map(Thing::toJson), "rules" to rules.map(Rule::toJson))
+    fun toJson(): Map<String, Any?> = mapOf("format" to format, "clue" to clue, "colour" to colour, "decor" to decor, "things" to things.map(Thing::toJson), "rules" to rules.map(Rule::toJson))
 
     companion object {
         const val FORMAT = 1
@@ -106,6 +111,7 @@ data class Recipe(
         const val MOST_STEPS = 8
         const val MOST_ROOM = 1_500_000
         private val COUNTS = -9999..9999
+        val DECORS = listOf("meadow", "sea", "street", "circus", "ice", "bedroom")
 
         /** Where a new thing may lie, its own height first. */
         private val ROWS = { y: Int -> listOf(y, 720, 250, 560, 880).asSequence().flatMap { row -> listOf(500, 300, 700, 150, 850).map { it to row } } }
@@ -118,8 +124,8 @@ data class Recipe(
             )
         )
 
-        fun of(json: Any?): Recipe = Fields(json).run {
-            Recipe(int("format"), string("clue"), int("colour", 1), list("things", Thing::of), list("rules", Rule::of))
+        fun of(json: Any?): Recipe = Fields(json, "format", "clue", "colour", "decor", "things", "rules").run {
+            Recipe(int("format"), string("clue"), int("colour", 1), string("decor"), list("things", Thing::of), list("rules", Rule::of))
         }
     }
 }
@@ -136,8 +142,11 @@ data class Thing(
     val turn: Int = 0,
     /** How full a bar is, or what a number says. */
     val value: Int = 0,
+    /** What is written on it; which one it is, for a sign or a character. */
     val words: String = "",
     val tint: Tint = Tint.FILL,
+    /** How a character feels at first. */
+    val mood: Mood = Mood.CALM,
     val isHidden: Boolean = false,
     /** Whether the finger can take it along, and which way. */
     val loose: Loose = Loose.NO,
@@ -147,12 +156,15 @@ data class Thing(
     /** Drawn back to front. */
     val isMirrored: Boolean = false
 ) {
-    enum class Kind : Named { BAR, NUMBER, WORDS, BUTTON, BOX, DISC, SIGN }
+    enum class Kind : Named { BAR, NUMBER, WORDS, BUTTON, BOX, DISC, SIGN, ACTOR }
 
     /** How it goes about by itself. */
     enum class Roam : Named { NO, ACROSS, UP_AND_DOWN, ROUND }
     enum class Loose : Named { NO, FREE, ACROSS, UP_AND_DOWN }
     enum class Tint : Named { FILL, INK, MID, LINE, GROUND }
+
+    /** How a character feels. */
+    enum class Mood : Named { CALM, HAPPY, SURPRISED, ASLEEP }
 
     /** How far it goes from its place by itself, in points of the canvas: as asked, or as far as the screen lets it. */
     fun reach(width: Double, height: Double): Double {
@@ -171,10 +183,18 @@ data class Thing(
     val counts: Boolean get() = kind == Kind.BAR || kind == Kind.NUMBER
 
     /** Whether its height follows its width. */
-    val isSquare: Boolean get() = kind == Kind.DISC || kind == Kind.SIGN
+    val isSquare: Boolean get() = kind == Kind.DISC || kind == Kind.SIGN || kind == Kind.ACTOR
+
+    /** Whether it says nothing but what a level may say. */
+    val hasKnownWords: Boolean
+        get() = when (kind) {
+            Kind.SIGN -> words in SIGNS
+            Kind.ACTOR -> words in ACTORS
+            else -> Words.areKnown(words)
+        }
 
     fun toJson(): Map<String, Any?> = mapOf(
-        "id" to id, "kind" to kind.key, "x" to x, "y" to y, "w" to w, "h" to h, "turn" to turn, "value" to value, "words" to words, "tint" to tint.key,
+        "id" to id, "kind" to kind.key, "x" to x, "y" to y, "w" to w, "h" to h, "turn" to turn, "value" to value, "words" to words, "tint" to tint.key, "mood" to mood.key,
         "isHidden" to isHidden, "loose" to loose.key, "roam" to roam.key, "pace" to pace, "isMirrored" to isMirrored
     )
 
@@ -185,6 +205,9 @@ data class Thing(
             "pawprint", "camera", "ladybug", "hare", "tortoise", "ant", "face.smiling", "crown"
         )
 
+        /** The characters, drawn on both games too (ActorDrawing). */
+        val ACTORS = listOf("cat", "mouse", "snail", "penguin", "crab", "mole", "fox", "mule", "bear", "puppet")
+
         /** As it is when it is added. */
         fun of(id: Int, kind: Kind): Thing = when (kind) {
             Kind.BAR -> Thing(id, kind)
@@ -194,13 +217,14 @@ data class Thing(
             Kind.BOX -> Thing(id, kind, w = 80, h = 80, y = 700)
             Kind.DISC -> Thing(id, kind, w = 64, h = 64, y = 700)
             Kind.SIGN -> Thing(id, kind, w = 64, h = 64, y = 700, words = SIGNS[0])
+            Kind.ACTOR -> Thing(id, kind, w = 90, h = 90, y = 680, words = ACTORS[0])
         }
 
-        fun of(json: Any?): Thing = Fields(json).run {
+        fun of(json: Any?): Thing = Fields(json, "id", "kind", "x", "y", "w", "h", "turn", "value", "words", "tint", "mood", "isHidden", "loose", "roam", "pace", "isMirrored").run {
             val usual = of(int("id"), oneOf("kind", Kind.entries) ?: throw Json.Broken("kind"))
             usual.copy(
                 x = int("x", usual.x), y = int("y", usual.y), w = int("w", usual.w), h = int("h", usual.h), turn = int("turn", 0), value = int("value", 0),
-                words = string("words", usual.words), tint = oneOf("tint", Tint.entries) ?: usual.tint, isHidden = flag("isHidden"),
+                words = string("words", usual.words), tint = oneOf("tint", Tint.entries) ?: usual.tint, mood = oneOf("mood", Mood.entries) ?: Mood.CALM, isHidden = flag("isHidden"),
                 loose = oneOf("loose", Loose.entries) ?: Loose.NO, roam = oneOf("roam", Roam.entries) ?: Roam.NO, pace = int("pace", 250), isMirrored = flag("isMirrored")
             )
         }
@@ -213,7 +237,8 @@ data class When(
     val thing: Int? = null,
     val other: Int? = null,
     /** A count, or tenths of a second. */
-    val amount: Int = 0
+    val amount: Int = 0,
+    val mood: Thing.Mood? = null
 ) {
     enum class Kind : Named {
         // The finger
@@ -232,7 +257,7 @@ data class When(
         START, ALWAYS, EVERY, AFTER, STILL, MINUTE,
 
         // The screen
-        AT_LEAST, AT_MOST, SAME, MORE, TOUCHING, VISIBLE;
+        AT_LEAST, AT_MOST, SAME, MORE, TOUCHING, VISIBLE, MOOD;
 
         /** Kept, as names are asked for over and over. */
         override val key: String = keyOf(name)
@@ -247,18 +272,23 @@ data class When(
 
         /** Whether it is about a finger on one thing. */
         val isTouch: Boolean get() = this == PRESS || this == RELEASE || this == ELSEWHERE || this == HELD || this == OVER
-        val takesThing: Boolean get() = isTouch || needsCount || this == TOUCHING || this == VISIBLE
+        val takesThing: Boolean get() = isTouch || needsCount || this == TOUCHING || this == VISIBLE || takesMood
         val takesOther: Boolean get() = this == TOUCHING || this == SAME || this == MORE
 
         /** Whether what it speaks of has to count something. */
         val needsCount: Boolean get() = this == AT_LEAST || this == AT_MOST || this == SAME || this == MORE
+
+        /** Whether it is about a character, and how it feels. */
+        val takesMood: Boolean get() = this == MOOD
         val takesAmount: Boolean get() = this == AT_LEAST || this == AT_MOST || isInSeconds
         val isInSeconds: Boolean get() = this == EVERY || this == AFTER || this == STILL
+
+        fun suits(thing: Thing): Boolean = if (needsCount) thing.counts else !takesMood || thing.kind == Thing.Kind.ACTOR
     }
 
     fun names(id: Int): Boolean = thing == id || other == id
 
-    fun toJson(): Map<String, Any?> = listOf("kind" to kind.key, "thing" to thing, "other" to other, "amount" to amount).filter { it.second != null }.toMap()
+    fun toJson(): Map<String, Any?> = listOf("kind" to kind.key, "thing" to thing, "other" to other, "amount" to amount, "mood" to mood?.key).filter { it.second != null }.toMap()
 
     companion object {
         val GROUPS: List<Pair<String, List<Kind>>> = listOf(
@@ -275,7 +305,8 @@ data class When(
                 Kind.AIRPLANE, Kind.LAMP, Kind.NIGHT
             ),
             "time" to listOf(Kind.START, Kind.ALWAYS, Kind.EVERY, Kind.AFTER, Kind.STILL, Kind.MINUTE),
-            "screen" to listOf(Kind.AT_LEAST, Kind.AT_MOST, Kind.SAME, Kind.MORE, Kind.TOUCHING, Kind.VISIBLE)
+            "screen" to listOf(Kind.AT_LEAST, Kind.AT_MOST, Kind.SAME, Kind.MORE, Kind.TOUCHING, Kind.VISIBLE),
+            "actor" to listOf(Kind.MOOD)
         )
 
         /**
@@ -291,8 +322,8 @@ data class When(
             Kind.UPRIGHT, Kind.ON_END, Kind.UPSIDE_DOWN, Kind.NORTH, Kind.STILL
         )
 
-        fun of(json: Any?): When = Fields(json).run {
-            When(oneOf("kind", Kind.entries) ?: throw Json.Broken("kind"), intOrNull("thing"), intOrNull("other"), int("amount", 0))
+        fun of(json: Any?): When = Fields(json, "kind", "thing", "other", "amount", "mood").run {
+            When(oneOf("kind", Kind.entries) ?: throw Json.Broken("kind"), intOrNull("thing"), intOrNull("other"), int("amount", 0), oneOf("mood", Thing.Mood.entries))
         }
     }
 }
@@ -301,7 +332,7 @@ data class Condition(val on: When, val isNot: Boolean = false) {
     fun toJson(): Map<String, Any?> = mapOf("when" to on.toJson(), "isNot" to isNot)
 
     companion object {
-        fun of(json: Any?): Condition = Fields(json).run { Condition(When.of(get("when")), flag("isNot")) }
+        fun of(json: Any?): Condition = Fields(json, "when", "isNot").run { Condition(When.of(get("when")), flag("isNot")) }
     }
 }
 
@@ -314,6 +345,7 @@ data class Step(
     val words: String = "",
     val tint: Thing.Tint = Thing.Tint.FILL,
     val tune: Tune = Tune.HINT,
+    val mood: Thing.Mood? = null,
     /** How long after the step before, in tenths of a second. */
     val after: Int = 0
 ) {
@@ -329,7 +361,7 @@ data class Step(
 
         /** Not chosen yet. */
         NOTHING,
-        WRITE, PAINT, FAIL, SOUND, BUZZ, RESET, WIN;
+        WRITE, PAINT, MOOD, FAIL, SOUND, BUZZ, RESET, WIN;
 
         override val key: String = keyOf(name)
 
@@ -340,6 +372,8 @@ data class Step(
         val comesAfter: Boolean get() = takesOther
         val needsCount: Boolean get() = this == ADD || this == TAKE || this == SET || this == COPY || this == MEASURE || this == RANDOM || isReading
 
+        val takesMood: Boolean get() = this == MOOD
+
         /** What the other one has to be able to say. */
         val otherCounts: Boolean get() = this == COPY || this == TURN_TO
         val isReading: Boolean get() = this in READ_LIGHT..READ_AWAY
@@ -349,12 +383,15 @@ data class Step(
                 ADD, TAKE, SET, RANDOM, LEFT, RIGHT, UP, DOWN, TOWARD, DRIFT, ROLL, SLIDE, LEAN, TURN, WIDEN, HEIGHTEN -> true
                 else -> false
             }
+
+        /** A character has colours of its own. */
+        fun suits(thing: Thing): Boolean = if (needsCount) thing.counts else if (takesMood) thing.kind == Thing.Kind.ACTOR else this != PAINT || thing.kind != Thing.Kind.ACTOR
     }
 
     fun names(id: Int): Boolean = thing == id || other == id
 
     fun toJson(): Map<String, Any?> = listOf(
-        "kind" to kind.key, "thing" to thing, "other" to other, "amount" to amount, "words" to words, "tint" to tint.key, "tune" to tune.key, "after" to after
+        "kind" to kind.key, "thing" to thing, "other" to other, "amount" to amount, "words" to words, "tint" to tint.key, "tune" to tune.key, "mood" to mood?.key, "after" to after
     ).filter { it.second != null }.toMap()
 
     companion object {
@@ -368,14 +405,15 @@ data class Step(
                 Kind.ROLL, Kind.SLIDE, Kind.LEAN
             ),
             "look" to listOf(Kind.SHOW, Kind.HIDE, Kind.TOGGLE, Kind.WRITE, Kind.PAINT, Kind.TURN, Kind.TURN_TO, Kind.WIDEN, Kind.HEIGHTEN),
+            "actor" to listOf(Kind.MOOD),
             "read" to listOf(Kind.READ_LIGHT, Kind.READ_TILT, Kind.READ_NORTH, Kind.READ_TURN, Kind.READ_SECONDS, Kind.READ_AWAY),
             "feel" to listOf(Kind.FAIL, Kind.SOUND, Kind.BUZZ)
         )
 
-        fun of(json: Any?): Step = Fields(json).run {
+        fun of(json: Any?): Step = Fields(json, "kind", "thing", "other", "amount", "words", "tint", "tune", "mood", "after").run {
             Step(
                 oneOf("kind", Kind.entries) ?: throw Json.Broken("kind"), intOrNull("thing"), intOrNull("other"), int("amount", 0), string("words"),
-                oneOf("tint", Thing.Tint.entries) ?: Thing.Tint.FILL, oneOf("tune", Tune.entries) ?: Tune.HINT, int("after", 0)
+                oneOf("tint", Thing.Tint.entries) ?: Thing.Tint.FILL, oneOf("tune", Tune.entries) ?: Tune.HINT, oneOf("mood", Thing.Mood.entries), int("after", 0)
             )
         }
     }
@@ -406,7 +444,7 @@ data class Rule(
     )
 
     companion object {
-        fun of(json: Any?): Rule = Fields(json).run {
+        fun of(json: Any?): Rule = Fields(json, "when", "goesOn", "nth", "isSingle", "isLucky", "ifs", "wait", "then", "orElse").run {
             Rule(
                 When.of(get("when")), flag("goesOn"), int("nth", 1), flag("isSingle"), flag("isLucky"), list("ifs", Condition::of), double("wait", 0.0),
                 listOrNull("then", Step::of) ?: throw Json.Broken("then"), list("orElse", Step::of)

@@ -15,6 +15,10 @@ final class Machine {
         var turn: Double, w: Double, h: Double
         /// In points per second, for what slides.
         var vx = 0.0, vy = 0.0
+        /// How a character feels, and since when.
+        var mood = Thing.Mood.calm, moodSince = 0.0
+        /// The one it was last sent to, which it looks at.
+        var goal: Int?
     }
 
     /// How the phone is, as long as it is so.
@@ -75,10 +79,13 @@ final class Machine {
         layOut()
     }
 
+    /// How long after it began a mood no longer changes what it looks like, in seconds.
+    static let settled = 10.0
+
     private func layOut() {
         states = Dictionary(uniqueKeysWithValues: recipe.things.map {
             ($0.id, State(x: Double($0.x), y: Double($0.y), value: Double($0.value), words: $0.words, tint: $0.tint, isHidden: $0.isHidden,
-                             turn: Double($0.turn), w: Double($0.w), h: Double($0.h)))
+                             turn: Double($0.turn), w: Double($0.w), h: Double($0.h), mood: $0.mood, moodSince: time - Machine.settled))
         })
         for thing in recipe.things where thing.roam == .round { shift(thing.id, 0, -thing.reach(on: (canvas.width, canvas.height))) }
     }
@@ -224,6 +231,7 @@ final class Machine {
         case .atMost: return value(when.thing).map { $0 <= amount + 0.001 } ?? false
         case .same: return value(when.thing).flatMap { one in value(when.other).map { abs($0 - one) < 0.5 } } ?? false
         case .visible: return when.thing.flatMap { states[$0] }.map { !$0.isHidden } ?? false
+        case .mood: return when.thing.flatMap { states[$0] }.map { $0.mood == when.mood } ?? false
         case .touching:
             guard let one = when.thing, let other = when.other, states[one]?.isHidden == false, states[other]?.isHidden == false else { return false }
             return Machine.meet(outline(one), outline(other))
@@ -280,7 +288,7 @@ final class Machine {
             case .up: shift(step.thing, 0, -amount)
             case .down: shift(step.thing, 0, amount)
             case .nothing: break
-            case .home: if let id = step.thing, let own = recipe.thing(id) { change(id) { $0.x = Double(own.x); $0.y = Double(own.y); $0.vx = 0; $0.vy = 0 }; dropped.insert(id) }
+            case .home: if let id = step.thing, let own = recipe.thing(id) { change(id) { $0.x = Double(own.x); $0.y = Double(own.y); $0.vx = 0; $0.vy = 0; $0.goal = nil }; dropped.insert(id) }
             case .goTo: if share == 1, let id = step.thing { dropped.insert(id) }
                 if let to = step.other.flatMap({ states[$0] }) { change(step.thing) { $0.x = to.x; $0.y = to.y; $0.vx = 0; $0.vy = 0 } }
             case .stick: stick(step.thing, step.other)
@@ -302,6 +310,7 @@ final class Machine {
             case .hide: change(step.thing) { $0.isHidden = true }
             case .write: change(step.thing) { $0.words = step.words }
             case .paint: change(step.thing) { $0.tint = step.tint }
+            case .mood: if let mood = step.mood { change(step.thing) { if $0.mood != mood { $0.mood = mood; $0.moodSince = time } } }
             case .fail: if isBeat { effect(.fail) }
             case .sound: if isBeat { effect(.sound(step.tune)) }
             case .buzz: if isBeat { effect(.buzz) }
@@ -372,6 +381,7 @@ final class Machine {
     /// Straight to another one, or away from it, stopping on it.
     private func head(_ id: Int?, _ other: Int?, _ amount: Double) {
         guard let id, let other, states[id] != nil, states[other] != nil else { return }
+        change(id) { $0.goal = other }
         let from = frame(id), to = frame(other), x = Double(to.midX - from.midX), y = Double(to.midY - from.midY), far = hypot(x, y)
         guard far > 0.01 else { return }
         let step = min(amount, far)

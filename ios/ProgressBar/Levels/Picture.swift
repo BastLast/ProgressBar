@@ -4,7 +4,8 @@ import UIKit
 /// of a bar is, and only what moves is drawn again, so the smaller its area the better.
 final class Picture: UIView {
     let paint: Paint
-    private let area: CGRect
+    /// What it covers, where it is drawn.
+    var area: CGRect { didSet { if area != oldValue { bounds.size = area.size; redraw() } } }
     private let build: (Picture) -> Void
 
     convenience init(_ level: Level, _ area: CGRect, behind: Bool = false, _ build: @escaping (Picture) -> Void) {
@@ -25,6 +26,9 @@ final class Picture: UIView {
     }
 
     required init?(coder: NSCoder) { nil }
+
+    /// Once, in what is being drawn now rather than on the screen.
+    func print() { build(self) }
 
     /// The screen may have been enlarged differently since.
     func redraw() {
