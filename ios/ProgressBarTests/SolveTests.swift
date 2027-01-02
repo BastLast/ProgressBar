@@ -401,6 +401,8 @@ final class SolveTests: XCTestCase {
         open(43)
         let x = level.barLeft + level.barWidth * 0.8
         drag([at(x, level.barY - 60), at(x, level.barY + 60)])
+        wait(0.7)
+        XCTAssertEqual((level as! SliceBar).content, 0.77, accuracy: 0.02, "shorter, so fuller")
         solve(43)
         XCTAssertTrue(isWon)
         XCTAssertFalse(has(.steadyHand))

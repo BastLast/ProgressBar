@@ -7,6 +7,7 @@ import android.view.MotionEvent
 import android.view.View
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.levels.GreasyPattern
+import com.bastlast.progressbar.levels.SliceBar
 import com.bastlast.progressbar.levels.PiggyBank
 import com.bastlast.progressbar.levels.ZeroBasket
 import com.bastlast.progressbar.levels.id
@@ -80,10 +81,12 @@ class StrokeLevelsTest : LevelPlayer() {
         fun slice(place: Float) = (bar.left + bar.width * place).let { swipe(it to bar.top - 40 * dp, it to bar.bottom + 40 * dp) }
         slice(0.85f)
         assertNotWonYet(43)
+        rest(1_200)
+        assertTrue("shorter, so fuller", filled() in 69..75)
         slice(0.3f)
         assertNotWonYet(43)
         rest(1_200)
-        slice(0.63f)
+        slice(onScreen { (this as SliceBar).content } + 0.02f)
         rest(800)
     }
 

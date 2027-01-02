@@ -1,12 +1,14 @@
 import UIKit
 
-/// The bar is not too empty, it is too long: slice off what is empty. See `CrabCut`. In the hard version there is only
+/// The bar is not too empty, it is too long: slice off what is empty. What is left stretches back to its length, fuller each
+/// time. See `CrabCut`. In the hard version there is only
 /// one cut, as near again, and what fills the bar comes and goes.
 final class SliceBar: Level {
     private lazy var crab = CrabCut(self)
-    private static let filled: CGFloat = 0.61
-    /// Where the bar ends, and where it is growing back to, as parts of its first length.
-    private var end: CGFloat = 1, longest: CGFloat = 1
+    /// How full it is, and where it ends while it grows back, as parts of its length.
+    private var full: CGFloat = 0.61, end: CGFloat = 1
+    /// Whether it stretches, after a cut in what was empty, rather than grows again.
+    private var isStretching = false
     private var from: CGPoint?
     private var rest = 0.0, clock = 0.0, cuts = 0, isSolved = false
     override var fuse: Double { 15 }
@@ -14,11 +16,13 @@ final class SliceBar: Level {
 
     /// What fills the bar pushes against the void in jolts; in the hard version it goes and comes back.
     var content: CGFloat {
-        min(end, SliceBar.filled + (isHard ? 0.09 * CGFloat(1 + cos(clock * 1.7)) / 2 : CGFloat(max(0, sin(clock * 4))) * 0.012))
+        if isStretching { return full * end }
+        return min(end, full + (isHard ? 0.09 * CGFloat(1 + cos(clock * 1.7)) / 2 : CGFloat(max(0, sin(clock * 4))) * 0.012))
     }
 
     override func build() {
         bar.isHidden = true
+        filled = Double(full) * 100
         crab.full = content
         crab.step(0)
     }
@@ -31,8 +35,9 @@ final class SliceBar: Level {
         if isSolved && rest < 0 {
             // Once what was cut off is out of the way, it takes the longest place
             end += CGFloat(dt) * 2
-        } else if !isSolved && end < longest && rest < 0 {
-            end = min(longest, end + CGFloat(dt))
+        } else if !isSolved && end < 1 && rest < 0 {
+            end = min(1, end + CGFloat(dt) * (isStretching ? 1.6 : 1))
+            if end == 1 { isStretching = false }
         }
         crab.end = min(1, end)
         crab.full = isSolved ? crab.end : content
@@ -61,19 +66,19 @@ final class SliceBar: Level {
     }
 
     /// Not while it grows back.
-    private var isReady: Bool { !isSolved && end >= longest }
+    private var isReady: Bool { !isSolved && end >= 1 }
 
     private func cut(_ x: CGFloat) {
-        let place = (x - barLeft) / barWidth, full = content
+        let place = (x - barLeft) / barWidth, edge = content
         guard isReady, place > 0.03, place < end - 0.01 else { return }
         cuts += 1
         Sounds.shared.play(.slice)
         tap(.medium)
-        guard place >= full - 0.03 else {
+        guard place >= edge - 0.03 else {
             // What is cut off the full part falls with the rest, then grows again
             if isHard { fall(); return }
             crab.drop(place, end, false)
-            crab.drop(place, full, true)
+            crab.drop(place, edge, true)
             end = place
             rest = 0.6
             shake()
@@ -81,10 +86,13 @@ final class SliceBar: Level {
         }
         crab.drop(place, end, false)
         end = place
-        longest = place
-        isSolved = place - full < hard(0.06, 0.05)
+        isSolved = place - edge < hard(0.06, 0.05)
         rest = 0.25
         if isHard && !isSolved { fall(); return }
         if isSolved && cuts == 1 { earn(.steadyHand) }
+        guard !isSolved else { return }
+        isStretching = true
+        full = edge / place
+        filled = Double(full) * 100
     }
 }

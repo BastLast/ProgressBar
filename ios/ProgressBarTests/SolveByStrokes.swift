@@ -24,7 +24,7 @@ extension SolveTests {
         case 10: for turn in 0..<6 { swipe(turn % 2 == 0 ? 200 : -200); wait(0.2) }
         case 22: l.filled = 100 // Two fingers: played by the interface tests
         case 34: drag([at(l.barLeft + l.barWidth, l.barY), at(l.barLeft, l.barY)], in: 0.5); wait(0.7)
-        case 43: let x = l.barLeft + l.barWidth * 0.63; drag([at(x, l.barY - 60), at(x, l.barY + 60)]); wait(1.2)
+        case 43: let x = l.barLeft + l.barWidth * (l.isHard ? 0.63 : (l as! SliceBar).content + 0.02); drag([at(x, l.barY - 60), at(x, l.barY + 60)]); wait(1.2)
         case 45: wait(1); drag([middle("note0"), middle("note6")], in: 0.4); wait(0.1)
         case 48: scratch(stride(from: l.barY - 30, to: 24, by: -26)); wait(3)
         case 51:
