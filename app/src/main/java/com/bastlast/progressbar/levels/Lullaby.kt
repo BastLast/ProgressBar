@@ -14,15 +14,17 @@ import kotlin.math.sqrt
 
 /**
  * The bar is a hammock, and its sloth cannot sleep: rock the phone from side to side, as slowly as the lantern. Shaking
- * wakes it up. In the hard version it takes longer, sleeps lightly, and whoever wakes it falls.
+ * wakes it up. In the hard version it takes longer, and whoever wakes it falls.
  */
 class Lullaby : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private val scene: Scene by lazy { Scene(this, R.string.scene46, step = ::step, draw = { sloth.draw(this) }) }
     private val sloth by lazy { Sloth(scene) }
     override val fuse = 45
     private val swings get() = hard(SWINGS, HARD_SWINGS)
-    private val shaken get() = hard(SHAKEN, HARD_SHAKEN)
     private var lastEvent = 0L
+
+    /** For how long it has been shaken, in milliseconds, in the hard version: a single jolt does not wake it. */
+    private var shaken = 0L
 
     /** How far the phone leans to its side, in degrees, and the end of the swing going on. */
     private var lean: Float? = null
@@ -50,7 +52,12 @@ class Lullaby : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         val (right, up) = event.onScreen(this)
         val z = event.values[2]
         val now = event.timestamp / 1_000_000
-        if (abs(sqrt(right * right + up * up + z * z) - GRAVITY) > shaken) {
+        val strength = sqrt(right * right + up * up + z * z)
+        if (isHard) {
+            val passed = (now - lastEvent).coerceAtMost(SHAKEN_MS)
+            shaken = if (strength > HARD_MOST || strength < HARD_LEAST) shaken + passed else (shaken - passed).coerceAtLeast(0)
+            if (shaken > SHAKEN_MS) return fall()
+        } else if (abs(strength - GRAVITY) > SHAKEN) {
             wake()
         }
         val angle = Math.toDegrees(atan2(right, hypot(up, z)).toDouble()).toFloat()
@@ -90,7 +97,6 @@ class Lullaby : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
 
     private fun wake() {
         val now = SystemClock.uptimeMillis()
-        if (isHard) return fall()
         if (now > awakeUntil) {
             asleep = (asleep - 1f / 3).coerceAtLeast(0f)
             if (filled > 0) {
@@ -104,7 +110,7 @@ class Lullaby : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private fun step(seconds: Float) {
         sloth.sleep = filled / FULL.toFloat()
         sloth.lean = (-(lean ?: 0f) / 30).coerceIn(-1f, 1f)
-        sloth.isStartled = isFallen || SystemClock.uptimeMillis() < awakeUntil
+        sloth.isStartled = isFallen || shaken > 0 || SystemClock.uptimeMillis() < awakeUntil
         sloth.isDone = filled == FULL
         sloth.step(seconds)
     }
@@ -122,7 +128,11 @@ class Lullaby : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         const val TURNED_BACK = 3f
         const val SWINGS = 6
         const val HARD_SWINGS = 14
-        const val HARD_SHAKEN = 4.5f
+
+        /** In the hard version: the least and the most it sleeps through, and how long a jolt may last. */
+        const val HARD_LEAST = 0.4f * GRAVITY
+        const val HARD_MOST = 1.4f * GRAVITY
+        const val SHAKEN_MS = 50L
         const val AWAKE_MS = 1_300L
     }
 }

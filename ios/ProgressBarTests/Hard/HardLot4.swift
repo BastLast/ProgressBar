@@ -120,6 +120,25 @@ extension SolveTests {
         XCTAssertGreaterThan(level.filled, 1, "and it has come along")
     }
 
+    /// The phone is put down, or hits something: that is over at once.
+    func testAJoltDoesNotWakeTheSloth() {
+        openHard(46)
+        wait(1.6)
+        for _ in 0..<3 { wait(0.03) { _ in Motion(force: [0, 2, 1]) }; wait(0.3) }
+        XCTAssertEqual(falls, 0)
+    }
+
+    /// A hand on the window before theirs waits for it; once theirs has gone, it is too late.
+    func testTheHandThatComesFirst() {
+        openHard(21)
+        let train = level as! WavingHand
+        level.down(train.pane(0))
+        waitFor { train.isAwaited }
+        XCTAssertEqual(falls, 0)
+        wait(0.9)
+        XCTAssertEqual(level.filled, 20)
+    }
+
     func testHardLot4() { check(hardLot4, old: SolveTests.oldStillWinsLot4) }
 
     /// Tapped one by one, at the pace of a hand, the first ones are back before the last one is flat.

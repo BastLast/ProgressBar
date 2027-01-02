@@ -203,6 +203,15 @@ class HardLot4Test : HardPlayer() {
         assertEquals(1, falls)
     }
 
+    /** The phone is put down, or hits something: that is over at once. */
+    @Test fun aJoltDoesNotWakeTheSloth() {
+        openHard(46).run {
+            waitUntil(30) { onScreen { (this as Level).lived } > Hardcore.GRACE_MS }
+            repeat(3) { feel(0f, 22f, 9f); repeat(10) { feel(0f, 4.6f, 8.6f); rest(20) } }
+        }
+        assertEquals(0, falls)
+    }
+
     @Test fun theSlothIsWoken() {
         openHard(46).run {
             // The first moments forgive, by the time of the level

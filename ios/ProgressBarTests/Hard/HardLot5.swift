@@ -130,6 +130,19 @@ extension SolveTests {
     /// How far a hand of flesh is from what it means to do, from -1 to 1; 0 for the sure one.
     private var trembles: Double { Double(near(.zero).x) / 6 }
 
+    /// A whole turn is no fault: it is further than what is enough.
+    func testAWholeTurnOfTheRecord() {
+        openHard(25)
+        let table = level as! SpinPhone
+        wait(1.5)
+        hold.spin = -2.6
+        wait(2 * .pi / 2.6 + 0.15)
+        XCTAssertTrue(table.isComingBack)
+        XCTAssertEqual(falls, 0)
+        wait(1.2)
+        XCTAssertEqual(falls, 1, "still the same way")
+    }
+
     /// When the minute is half over, and hardly before it strikes: too early both times.
     func testTheBellIsRungTooSoon() {
         for second in [10, 19.6] as [Double] {

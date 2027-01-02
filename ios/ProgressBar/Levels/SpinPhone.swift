@@ -47,7 +47,7 @@ final class SpinPhone: Level {
     }
 
     /// What is enough of a turn in the HARDCORE mode, and how much further it may go: a hand does not stop at once.
-    private static let aTurn = Double.pi * 1.75, tooFar = Double.pi * 0.4
+    private static let aTurn = Double.pi * 1.75, tooFar = Double.pi * 0.75
     /// Whether it has made its turn, and has to come back.
     private(set) var isComingBack = false
     override var fuse: Double { 40 }

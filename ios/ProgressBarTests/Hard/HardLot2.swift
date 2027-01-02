@@ -111,6 +111,27 @@ extension SolveTests {
 
     func testHardLot2() { check(hardLot2, old: SolveTests.oldStillWinsLot2) }
 
+    /// A button held down repeats: it was pressed once.
+    func testAVolumeButtonHeldDown() {
+        openHard(17)
+        wait(1.6)
+        let way = (level as! VolumeUp).isUp ? 1 : -1
+        for _ in 0..<12 { sensors.onVolume?(way, false); wait(0.1) }
+        XCTAssertEqual(falls, 0)
+        XCTAssertEqual(level.filled, 100 / 7, accuracy: 0.1)
+    }
+
+    /// A hand takes its time to stop.
+    func testTheShakingThatStopsLate() {
+        openHard(18)
+        let level = level as! ShakePhone
+        wait(1.6)
+        waitFor { !level.isTrembling }
+        wait(0.6) { t in Motion(up: [0, 0.5, 0.87], force: SIMD3(0, 0.5, 0.87) * (Int(t * 10) % 2 == 0 ? 2.4 : 0.8)) }
+        wait(0.3)
+        XCTAssertEqual(falls, 0)
+    }
+
     /// Each of these is told before, and costs a fall.
     func testWhatIsAFallInLot2() {
         func lose(_ id: Int, _ why: String, _ play: () -> Void) {
