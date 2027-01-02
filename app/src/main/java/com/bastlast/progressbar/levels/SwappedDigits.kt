@@ -18,8 +18,7 @@ import kotlin.math.sin
  * dragging one onto the other or touching them in turn: what is still missing is the last digit, to be dropped into
  * the bar. The number is that of the place of the level: only 95 lacks its own units to reach 100.
  *
- * HARDCORE: they cannot stay in place, and swap by themselves, over and over: the digit has to fall into the bar while
- * the number is right. Too soon, or too late, is a fall.
+ * HARDCORE: the bar sways, and the digit has to fall right into what is still empty. Anywhere else on it is a fall.
  */
 class SwappedDigits : Level() {
     private inner class Digit(val text: String, var place: Int) {
@@ -54,13 +53,14 @@ class SwappedDigits : Level() {
     private var moved = false
     private var quiet = 0f
 
-    /** In the HARDCORE mode, since when they have not swapped. */
-    private var since = 0f
     override val fuse = 30
 
-    /** Whether the number reads as it should. */
+    /** How far the bar has swayed in the HARDCORE mode, now or in so many seconds. */
+    private fun swayed(seconds: Float = 0f) = if (isHard) SWAY * sin((scene.time + seconds) * 1.7f) else 0f
+
+    /** The middle of the last twentieth of the bar. */
     @VisibleForTesting
-    internal val isInOrder get() = isRight
+    internal fun hole(seconds: Float = 0f) = scene.reach * 0.95f + swayed(seconds)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -113,13 +113,12 @@ class SwappedDigits : Level() {
         when {
             moved && isInBar(digit) -> {
                 chosen = null
-                if (written + digit.text.toInt() == FULL) drunk = digit else if (isHard) fall() else shake()
+                if (written + digit.text.toInt() == FULL && (!isHard || abs(digit.x - hole()) < NEAR)) drunk = digit else if (isHard) fall() else shake()
             }
             moved -> {
                 chosen = null
-                if (!isHard && abs(digit.x - other) < abs(digit.x - places[digit.place])) swap()
+                if (abs(digit.x - other) < abs(digit.x - places[digit.place])) swap()
             }
-            isHard -> digit.hop = 1f
             chosen != null && chosen != digit -> swap()
             else -> {
                 digit.hop = 1f
@@ -128,7 +127,7 @@ class SwappedDigits : Level() {
         }
     }
 
-    private fun isInBar(digit: Digit) = scene.baseline + digit.y > -TOUCHING && middle + digit.y < scene.dp(56) && abs(digit.x) < scene.reach + scene.dp(28)
+    private fun isInBar(digit: Digit) = scene.baseline + digit.y > -TOUCHING && middle + digit.y < scene.dp(56) && abs(digit.x - swayed()) < scene.reach + scene.dp(28)
 
     private fun swap() {
         digits.forEach { it.place = 1 - it.place }
@@ -139,13 +138,7 @@ class SwappedDigits : Level() {
 
     private fun step(seconds: Float) {
         quiet += seconds
-        if (isHard && drunk == null) {
-            since += seconds
-            if (since > PACE_SECONDS) {
-                since = 0f
-                swap()
-            }
-        }
+        if (isHard && drunk == null) bar.translationX = swayed() * scene.unit
         digits.forEach {
             it.hop = (it.hop - seconds * 2.6f).coerceAtLeast(0f)
             if (it != dragged && it != drunk) {
@@ -158,7 +151,7 @@ class SwappedDigits : Level() {
         }
         drunk?.let {
             // Into what is still empty
-            it.x = it.x.towards(scene.reach * written / FULL, 14f, seconds)
+            it.x = it.x.towards(scene.reach * written / FULL + bar.translationX / scene.unit, 14f, seconds)
             it.y = it.y.towards(-middle, 14f, seconds)
             gone = (gone + seconds / DRINK_SECONDS).coerceAtMost(1f)
             if (gone == 1f) filled = FULL
@@ -174,10 +167,7 @@ class SwappedDigits : Level() {
         val y = digit.y + crossing - sin(digit.hop * PI.toFloat()) * 20
         val size = if (digit == drunk) 1 - gone * gone else 1f
         val isChosen = digit == chosen || digit == dragged || digit == drunk
-        // They cannot wait
-        val trembles = if (isHard && drunk == null) ((since - PACE_SECONDS) / TREMBLING_SECONDS + 1).coerceIn(0f, 1f) else 0f
         withScale(size, size, digit.x, middle + y) {
-            rotate(trembles * 6 * sin(since * 46 + digit.place * 2), digit.x, middle + y)
             drawText(digit.text, digit.x, scene.baseline + y, scene.lettering(if (isChosen) scene.fill else scene.ink))
         }
         if (digit == chosen) {
@@ -191,9 +181,9 @@ class SwappedDigits : Level() {
         const val CHOICE_SECONDS = 3f
         const val DRINK_SECONDS = 0.3f
 
-        /** In the HARDCORE mode: how often they swap, and how long they tremble before. */
-        const val PACE_SECONDS = 2f
-        const val TREMBLING_SECONDS = 0.5f
+        /** In the HARDCORE mode: how far the bar sways, and how far from the middle of the hole is still in it. */
+        const val SWAY = 44f
+        const val NEAR = 20f
 
         /** Half the bar, and a little more. */
         const val TOUCHING = 10f

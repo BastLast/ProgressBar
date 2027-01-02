@@ -4,8 +4,8 @@ import UIKit
 /// The third padlock with a code has none, on a gate that stands alone in a meadow: it was never locked, and its shackle comes when pulled. It looks closed,
 /// but each digit turned makes the shackle jump, as only a loose one would.
 ///
-/// HARDCORE: this one is locked. Nothing jumps any more, whoever pulls falls, and the code is the number of the level,
-/// which nods once its two digits are there.
+/// HARDCORE: it locks itself again and again. It is only to be pulled while its shackle is up: pulled while it is locked, it
+/// is a fall.
 final class UnlockedPadlock: Level {
     /// From the middle of the shackle to each of its legs.
     private static let leg: CGFloat = 58
@@ -23,9 +23,10 @@ final class UnlockedPadlock: Level {
     private static let out: CGFloat = 26
 
     override var fuse: Double { 40 }
-    /// How long the code has been the right one.
-    private var rightFor = 0.0
-    private var code: [Int] { String(format: "%04d", place).compactMap(\.wholeNumberValue) }
+    /// Whether it is unlocked for now, and for how many seconds more it stays as it is.
+    private(set) var isLoose = false
+    private var stays = 1.6
+    private static let loose = 0.75, locked = 0.9...1.8
 
     override func build() {
         // Higher than usual, for a padlock this large
@@ -91,10 +92,8 @@ final class UnlockedPadlock: Level {
     /// The number of the level opened the padlock before: not this one, it says so, once.
     private func refuse() {
         hasRefused = true
-        // Downwards: a nod
-        if isHard { number.hop(-10, 0.5); return }
         number.shakeSideways(18)
-        jump(UnlockedPadlock.highest)
+        if !isHard { jump(UnlockedPadlock.highest) }
     }
 
     private func wheel() -> Key {
@@ -128,7 +127,7 @@ final class UnlockedPadlock: Level {
     private func pull(_ by: CGFloat) {
         guard !isOpen else { return }
         pulled = (by / 56).clamped(0, 1)
-        if isHard { resist(); return }
+        if isHard && !isLoose { resist(); return }
         guard pulled == 1 else { return }
         release()
     }
@@ -143,9 +142,8 @@ final class UnlockedPadlock: Level {
         after(0.45) { [unowned self] in self.filled = 100 }
     }
 
-    /// It gives a little, then it is too late.
+    /// It does not give, then it is too late.
     private func resist() {
-        lift = pulled * 5
         guard pulled > 0.35 else { return }
         pulled = 0
         Sounds.shared.play(.knock)
@@ -153,13 +151,23 @@ final class UnlockedPadlock: Level {
         fall()
     }
 
+    private func turnTheKey(_ dt: Double) {
+        stays -= dt
+        if stays < 0 {
+            isLoose.toggle()
+            stays = isLoose ? UnlockedPadlock.loose : .random(in: UnlockedPadlock.locked)
+            Sounds.shared.play(isLoose ? .click : .knock, share: isLoose ? 1 : 0.5)
+            tap(isLoose ? .light : .medium)
+        }
+        // Loose, it rattles: daylight shows under it
+        lift = lift.towards(isLoose ? 11 + 3 * abs(CGFloat(sin(time * 16))) + pulled * 12 : 0, isLoose ? 18 : 40, dt)
+    }
+
     override func tick(_ dt: Double) {
         if isOpen {
             open = min(1, open + CGFloat(dt) / 0.45)
         } else if isHard {
-            rightFor = values == code ? rightFor + dt : 0
-            if pulled == 0 { lift = 0 }
-            if rightFor > 0.2 { release() }
+            turnTheKey(dt)
         } else {
             speed -= UnlockedPadlock.gravity * CGFloat(dt)
             lift += speed * CGFloat(dt)

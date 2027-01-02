@@ -633,6 +633,10 @@ class Level: Screen {
         dismissQuestion()
         bar.drain()
         guard counts else { return }
+        let sign = BreakSign(paint, over: whole, at: CGPoint(x: W / 2, y: barY))
+        sign.layer.zPosition = 58
+        addSubview(sign)
+        sign.snap()
         Sounds.shared.playFall()
         if isFallFelt { tap(.heavy) }
         let sink = CAKeyframeAnimation(keyPath: "transform.translation.y")

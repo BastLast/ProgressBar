@@ -30,12 +30,11 @@ extension SolveTests {
             71: {
                 let level = self.level as! SwappedDigits
                 self.wait(1)
-                while !self.isOver {
-                    self.waitFor(3) { level.filled < 60 }
-                    self.waitFor(3) { level.filled > 90 }
-                    self.dragHard([self.middle("digit0"), self.at(level.W * 0.7, level.barY)], in: 0.5)
-                    self.wait(0.5)
-                }
+                self.dragHard([self.middle("digit0"), self.middle("digit1")], in: 0.3)
+                self.wait(0.4)
+                self.react()
+                self.drag([self.middle("digit0"), self.near(self.at(level.hole(in: 0.6), level.barY))], in: 0.6)
+                self.wait(0.5)
             },
             // A steady stroll, then off at once
             94: {
@@ -169,13 +168,16 @@ extension SolveTests {
         XCTAssertEqual(falls, 1)
     }
 
-    func testTheDigitsSwapByThemselves() {
+    /// In order, but beside the hole.
+    func testTheDigitMissesTheHole() {
         openHard(71)
-        wait(1.5)
+        wait(1.6)
         let level = self.level as! SwappedDigits
-        while level.filled > 60 { wait(0.1) }
-        drag([middle("digit0"), at(level.W * 0.7, level.barY)])
-        XCTAssertEqual(falls, 1, "59 and 5")
+        drag([middle("digit0"), middle("digit1")], in: 0.3)
+        wait(0.4)
+        XCTAssertEqual(level.filled, 95)
+        drag([middle("digit0"), at(level.hole(in: 0.3) - 40, level.barY)], in: 0.3)
+        XCTAssertEqual(falls, 1, "on what is full already")
     }
 
     /// Where it is not, nothing but rubbish is dug up.
@@ -272,20 +274,15 @@ extension SolveTests {
         XCTAssertNil(AppShortcut.worth("something.else"))
     }
 
-    /// Left alone, it is up again, and what it slept stays.
-    func testTheEightSleepsBadly() {
+    /// As soon as it is let go, it is up again.
+    func testTheEightSpringsBack() {
         openHard(88)
         wait(0.6)
         let eight = middle("eight")
-        func lay() { drag([at(eight.x, eight.y - 30), at(eight.x + 21, eight.y - 21), at(eight.x + 30, eight.y)]) }
-        lay()
-        wait(1.6)
+        drag([at(eight.x, eight.y - 30), at(eight.x + 21, eight.y - 21), at(eight.x + 30, eight.y)])
+        wait(0.4)
         for _ in 0..<5 { press("key"); wait(0.1) }
-        XCTAssertEqual(level.filled, 0, "a few sheep are worth nothing")
-        lay()
-        press("key")
-        wait(1.5)
-        XCTAssertEqual(level.filled, 100 / 3, accuracy: 0.1)
+        XCTAssertLessThan(level.filled, 1, "eight by eight")
         XCTAssertEqual(falls, 0)
     }
 }

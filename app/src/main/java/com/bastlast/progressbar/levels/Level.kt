@@ -35,6 +35,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnLayout
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
+import com.bastlast.progressbar.BreakSign
 import com.bastlast.progressbar.Achievement
 import com.bastlast.progressbar.Achievements
 import com.bastlast.progressbar.Hard
@@ -748,6 +749,9 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         question.isVisible = false
         drain()
         if (counts) {
+            val sign = BreakSign(this)
+            findViewById<ViewGroup>(android.R.id.content).addView(sign)
+            sign.snap()
             Sounds.playShort(this, Sound.FAIL, Hardcore.fallLower, Hardcore.FALL_LASTS_MS)
             if (isFallFelt) bar.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
             val low = SINK_DP * resources.displayMetrics.density

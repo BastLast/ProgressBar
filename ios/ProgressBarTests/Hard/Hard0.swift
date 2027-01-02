@@ -16,8 +16,11 @@ extension SolveTests {
             },
             5: { while !self.isOver { self.pressHard("key"); self.wait(.random(in: 0.13...0.17, using: &SolveTests.dice)) } },
             76: {
-                self.wait(1.5)
-                for (digit, presses) in [(2, 9), (3, 1)] { for _ in 0..<presses { self.pressHard("digit\(digit)"); self.wait(0.2); self.react() } }
+                let lock = self.level as! UnlockedPadlock
+                self.waitFor { !lock.isLoose }
+                self.waitFor { lock.isLoose }
+                let shackle = self.middle("shackle")
+                self.dragHard([shackle, self.at(shackle.x, shackle.y - 80)], in: 0.15)
                 self.wait(1)
             },
             86: {
@@ -64,13 +67,15 @@ extension SolveTests {
 
     func testTheLockedPadlock() {
         openHard(76)
-        wait(2)
+        let lock = level as! UnlockedPadlock
+        waitFor { lock.isLoose }
+        waitFor { !lock.isLoose }
         drag([middle("shackle"), at(middle("shackle").x, middle("shackle").y - 80)])
         XCTAssertEqual(falls, 1, "whoever pulls falls")
-        // The same padlock, 91 written at the wrong end: the number says nothing, and it stays shut
+        // No code opens it
         openHard(76)
-        wait(2)
-        for (digit, presses) in [(0, 9), (1, 1)] { for _ in 0..<presses { press("digit\(digit)"); wait(0.1) } }
+        wait(0.5)
+        for (digit, presses) in [(2, 9), (3, 1)] { for _ in 0..<presses { press("digit\(digit)"); wait(0.1) } }
         wait(2)
         XCTAssertFalse(isWon)
         XCTAssertEqual(falls, 0)

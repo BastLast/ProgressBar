@@ -96,13 +96,13 @@ final class HardTests: XCTestCase {
         let first = level
         pass(1)
         first.fall()
-        pass(0.7)
+        pass(Hardcore.rest + 0.1)
         XCTAssertFalse(level === first, "it starts again")
         XCTAssertEqual(game.hard.total, 0, "nothing counts so soon")
         pass(2)
         level.fall()
         XCTAssertEqual(game.hard.falls, [3: 1])
-        pass(0.7)
+        pass(Hardcore.rest + 0.1)
         XCTAssertEqual(level.id, 3)
         pass(1)
         level.filled = 100
@@ -153,7 +153,7 @@ final class HardTests: XCTestCase {
         level.leftAlone()
         XCTAssertEqual(game.hard.total, 3)
         level.cameBack()
-        pass(0.7)
+        pass(Hardcore.rest + 0.1)
         XCTAssertEqual(game.hard.total, 3)
         XCTAssertEqual(level.time, 0, accuracy: 0.2)
     }
@@ -165,7 +165,7 @@ final class HardTests: XCTestCase {
             XCTAssertEqual(find("skip") != nil, fall > 10)
             level.fall()
             XCTAssertEqual(game.hard.total, min(10, fall), "never more than ten for a level")
-            pass(0.7)
+            pass(Hardcore.rest + 0.1)
         }
         pass(1)
         press("skip")
@@ -249,7 +249,7 @@ final class HardTests: XCTestCase {
         pass(2)
         level.filled = 20
         level.fall()
-        pass(0.7)
+        pass(Hardcore.rest + 0.1)
         XCTAssertEqual(level.mode, .practice)
         pass(1)
         level.filled = 100
@@ -273,7 +273,7 @@ final class HardTests: XCTestCase {
         pass(1)
         level.fall()
         XCTAssertEqual(earned, [], "nothing counts so soon")
-        pass(0.7)
+        pass(Hardcore.rest + 0.1)
         pass(2)
         level.fall()
         XCTAssertEqual(earned, [.ouch])
@@ -390,12 +390,12 @@ final class HardTests: XCTestCase {
             pass(2)
             guard game.screen is Level else { continue }
             level.fail()
-            pass(0.7)
+            pass(Hardcore.rest + 0.1)
             level.filled = 100
             guard game.screen is Level else { continue }
             level.leftAlone()
             level.slept()
-            pass(0.7)
+            pass(Hardcore.rest + 0.1)
         }
         game.hard.isOn = true
         game.menu()

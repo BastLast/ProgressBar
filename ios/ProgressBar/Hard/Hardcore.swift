@@ -14,7 +14,7 @@ enum Hardcore {
     /// How many times longer fuses are for who hears the screen, or plays with a switch.
     static let patient = 2.0
     /// From a fall to the next try.
-    static let rest = 0.6
+    static let rest = 0.85
     /// Falls after which a level may be passed over. It never costs more than that, passed over or won later.
     static let cap = 10
     /// What a level costs when the device cannot play it, or when what it needs is not at hand.

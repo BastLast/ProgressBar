@@ -6,6 +6,7 @@ import android.view.View
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.levels.PiggyBank
+import com.bastlast.progressbar.levels.UnlockedPadlock
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -31,12 +32,11 @@ class Hard0Test : HardPlayer() {
             }
         },
         76 to {
-            rest(1_500)
-            for ((digit, presses) in listOf(2 to 9, 3 to 1)) repeat(presses) {
-                tapHard(on((digit - 1.5f) * 76, 186f))
-                rest(80)
-                react()
-            }
+            val lock = this as UnlockedPadlock
+            waitFor { !lock.isLoose }
+            waitFor { lock.isLoose }
+            react()
+            if (!isOver) glide(0f to 60f, 0f to -30f, during = 120)
             rest(1_000)
         },
         86 to {
@@ -108,14 +108,17 @@ class Hard0Test : HardPlayer() {
 
     @Test fun thePadlockIsLocked() {
         openHard(76).run {
-            rest(1_500)
+            val lock = this as UnlockedPadlock
+            waitFor { lock.isLoose }
+            waitFor { !lock.isLoose }
+            rest(100)
             glide(0f to 60f, 0f to -20f)
         }
         assertEquals("whoever pulls falls", 1, falls)
         openHard(76).run {
             rest(1_500)
-            // 91 at the wrong end
-            for ((digit, presses) in listOf(0 to 9, 1 to 1)) repeat(presses) { press(on((digit - 1.5f) * 76, 186f)) }
+            // No code opens it
+            for ((digit, presses) in listOf(2 to 9, 3 to 1)) repeat(presses) { press(on((digit - 1.5f) * 76, 186f)) }
             rest(1_000)
         }
         assertEquals(0, falls)

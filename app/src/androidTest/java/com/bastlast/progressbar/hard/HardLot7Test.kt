@@ -57,13 +57,23 @@ class HardLot7Test : HardPlayer() {
         // As it reads 95, and not before
         71 to {
             val digits = this as SwappedDigits
-            while (!isOver) {
-                waitFor(8) { !digits.isInOrder }
-                waitFor(8) { digits.isInOrder }
-                val (x, y) = onScreen { scene().digit(1).let { it.centerX() to it.centerY() } }
-                glide(x to y, reach * 0.4f to -10f, during = 250)
-                rest(600)
+            val (left, right) = onScreen { scene().digit(0).centerX() to scene().digit(1).centerX() }
+            val y = onScreen { scene().digit(0).centerY() }
+            glide(left to y, right + 10 to y)
+            rest(400)
+            react()
+            // It waits for the hole to come under it
+            val down = SystemClock.uptimeMillis()
+            val goal = near(on(reach * 0.95f, -6f))
+            send(MotionEvent.ACTION_DOWN, down, on(right, y))
+            for (step in 1..10) {
+                val (x, from) = on(right, y)
+                send(MotionEvent.ACTION_MOVE, down, x + (goal.first - x) * step / 10 to from + (goal.second - from) * step / 10)
+                rest(15)
             }
+            waitFor(8) { abs(digits.hole(0.03f) - reach * 0.95f) < 6 }
+            send(MotionEvent.ACTION_UP, down, goal)
+            rest(600)
         },
         // No further as long as a hedgehog is there
         82 to {

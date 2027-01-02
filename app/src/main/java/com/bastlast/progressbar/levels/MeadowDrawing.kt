@@ -10,7 +10,7 @@ internal fun Crayon.meadow(reach: Float, right: Float, low: Float) {
     disc(reach - 56, 55f, 18f, ground)
     each(11) { star -> disc((mod(star * 0.5698f + 0.3f, 1f) * 2 - 1) * reach, 32 + mod(star * 0.7549f, 1f) * 84, 1.7f, shade(0.5f)) }
     oval(-right - 120, 158f, -10f, 330f, shade(0.1f))
-    oval(-70f, 172f, right + 130, 340f, shade(0.13f))
+    oval(-190f, 166f, right + 190, 340f, shade(0.13f))
     box(-right, 214f, right, low + 4, 0f, shade(0.2f))
     line(-right, 176f, right, 176f, shade(0.33f), 7f)
     line(-right, 197f, right, 197f, shade(0.33f), 7f)

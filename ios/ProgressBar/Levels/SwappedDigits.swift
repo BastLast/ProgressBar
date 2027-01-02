@@ -3,17 +3,15 @@ import UIKit
 /// The two digits of the number have swapped places, and the bar is as full as the number says. Put them back: what
 /// is still missing is the last digit, to be dropped into the bar. Only the place 95 lacks its own units to reach 100.
 ///
-/// HARDCORE: they cannot stay in place, and swap by themselves, over and over: the digit has to fall into the bar while the
-/// number is right. Too soon, or too late, is a fall.
+/// HARDCORE: the bar sways, and the digit has to fall right into what is still empty. Anywhere else on it is a fall.
 final class SwappedDigits: Level {
     private struct Digit { let value: Int, grip: Grip, label: Text }
     /// As they are written, from left to right.
     private var digits: [Digit] = []
     private var picked: Grip?, isDrunk = false
     override var fuse: Double { 30 }
-    /// In the HARDCORE mode: how often they swap, how long they tremble before, and since when they have not.
-    private static let pace = 2.0, trembling = 0.5
-    private var since = 0.0
+    /// In the HARDCORE mode: how far the bar sways, and how far from the middle of the hole is still in it.
+    private static let sway: CGFloat = 44, near: CGFloat = 20
     private var y: CGFloat { barY / 2 + 2 }
     private var written: Int { digits[0].value * 10 + digits[1].value }
 
@@ -40,16 +38,14 @@ final class SwappedDigits: Level {
         let digit = digits[index], other = home(1 - index).x
         if moved {
             if isInBar(centre) {
-                if written + digit.value == 100 { drink(digit); return }
+                if written + digit.value == 100 && (!isHard || abs(centre.x - hole()) < SwappedDigits.near) { drink(digit); return }
                 if isHard { fall(); return }
                 shake()
-            } else if !isHard, abs(centre.x - other) < abs(centre.x - home(index).x) {
+            } else if abs(centre.x - other) < abs(centre.x - home(index).x) {
                 swap()
                 return
             }
             settle()
-        } else if isHard {
-            digit.grip.hop(12, 0.3)
         } else if let picked, picked !== digit.grip {
             swap()
         } else {
@@ -66,8 +62,12 @@ final class SwappedDigits: Level {
 
     /// Once the digit touches the bar, or a little under it.
     private func isInBar(_ centre: CGPoint) -> Bool {
-        centre.y + 36 > barY - 10 && centre.y < barY + 56 && centre.x > barLeft - 28 && centre.x < barLeft + barWidth + 28
+        centre.y + 36 > barY - 10 && centre.y < barY + 56 && abs(centre.x - bar.center.x) < barWidth / 2 + 28
     }
+
+    private func swayed(in seconds: Double) -> CGFloat { SwappedDigits.sway * CGFloat(sin((time + seconds) * 1.7)) }
+    /// The middle of the last twentieth of the bar, now or in so many seconds.
+    func hole(in seconds: Double = 0) -> CGFloat { W / 2 + barWidth * 0.475 + swayed(in: seconds) }
 
     /// Each digit where it is written.
     private func settle() {
@@ -85,15 +85,7 @@ final class SwappedDigits: Level {
     }
 
     override func tick(_ dt: Double) {
-        guard isHard, !isDrunk else { return }
-        since += dt
-        // They cannot wait
-        let left = SwappedDigits.pace - since, share = CGFloat(1 - left / SwappedDigits.trembling).clamped(0, 1)
-        for (index, digit) in digits.enumerated() { digit.label.transform = .init(rotationAngle: CGFloat(sin(since * 46 + Double(index) * 2)) * 0.1 * share) }
-        if left <= 0 {
-            since = 0
-            swap()
-        }
+        if isHard && !isDrunk { bar.center.x = W / 2 + swayed(in: 0) }
     }
 
     /// Into what is still empty.
@@ -102,7 +94,7 @@ final class SwappedDigits: Level {
         digits.forEach { $0.grip.isUserInteractionEnabled = false }
         digit.label.textColor = paint.fill
         UIView.animate(withDuration: 0.3, delay: 0, options: .curveEaseIn) {
-            digit.grip.center = CGPoint(x: self.barLeft + self.barWidth * CGFloat(100 + self.written) / 200, y: self.barY)
+            digit.grip.center = CGPoint(x: self.bar.frame.minX + self.barWidth * CGFloat(100 + self.written) / 200, y: self.barY)
             digit.grip.transform = .init(scaleX: 0.1, y: 0.1)
         }
         after(0.3) { [unowned self] in

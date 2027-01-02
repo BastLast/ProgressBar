@@ -8,7 +8,7 @@ extension Crayon {
         disc(reach - 56, 55, 18, ground)
         each(11) { star in disc((mod(star * 0.5698 + 0.3, 1) * 2 - 1) * reach, 32 + mod(star * 0.7549, 1) * 84, 1.7, shade(0.5)) }
         oval(-right - 120, 158, -10, 330, shade(0.1))
-        oval(-70, 172, right + 130, 340, shade(0.13))
+        oval(-190, 166, right + 190, 340, shade(0.13))
         box(-right, 214, right, low + 4, 0, shade(0.2))
         line(-right, 176, right, 176, shade(0.33), 7)
         line(-right, 197, right, 197, shade(0.33), 7)

@@ -9,6 +9,7 @@ import android.graphics.RectF
 import android.os.Bundle
 import android.view.MotionEvent
 import android.view.View
+import androidx.annotation.VisibleForTesting
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.graphics.withClip
 import androidx.core.graphics.withRotation
@@ -16,14 +17,16 @@ import androidx.core.view.updateLayoutParams
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.Sound
 import kotlin.math.abs
+import kotlin.math.sin
 import kotlin.math.sqrt
+import kotlin.random.Random
 
 /**
  * A third padlock, larger still, on a gate that stands alone in a meadow. Its code opens nothing: it was never locked, and its shackle comes when pulled.
  * It looks closed, but each digit turned makes the shackle jump, as only a loose one would.
  *
- * HARDCORE: this one is locked. Nothing jumps any more, whoever pulls falls, and the code is the number of the level,
- * which nods once its two digits are there.
+ * HARDCORE: it locks itself again and again. It is only to be pulled while its shackle is up: pulled while it is locked,
+ * it is a fall.
  */
 class UnlockedPadlock : Level() {
     private val scene: Scene by lazy { Scene(this, R.string.scene76, behind = true, step = ::step, draw = { paint() }, touch = ::touch) }
@@ -47,8 +50,11 @@ class UnlockedPadlock : Level() {
 
     override val fuse = 40
 
-    /** How long the code has been the right one. */
-    private var rightFor = 0f
+    /** Whether it is unlocked for now, and for how many seconds more it stays as it is. */
+    @VisibleForTesting
+    internal var isLoose = false
+        private set
+    private var stays = 1.6f
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -78,7 +84,7 @@ class UnlockedPadlock : Level() {
             }
             MotionEvent.ACTION_MOVE -> from?.let {
                 pulled = ((it - finger.y) / PULL).coerceIn(0f, 1f)
-                if (isHard) {
+                if (isHard && !isLoose) {
                     resist()
                 } else if (pulled == 1f) {
                     isOpen = true
@@ -96,18 +102,12 @@ class UnlockedPadlock : Level() {
     /** The number of the level opened the padlock before: not this one, it says so, once. */
     private fun refuse() {
         hasRefused = true
-        if (isHard) {
-            // Downwards: a nod
-            ObjectAnimator.ofFloat(number, View.TRANSLATION_Y, 0f, NOD * scene.unit, 0f, NOD / 3 * scene.unit, 0f).setDuration(500).start()
-            return
-        }
         ObjectAnimator.ofFloat(number, View.TRANSLATION_X, 0f, -40f, 40f, -26f, 26f, 0f).setDuration(450).start()
-        jump(HIGHEST)
+        if (!isHard) jump(HIGHEST)
     }
 
-    /** It gives a little, then it is too late. */
+    /** It does not give, then it is too late. */
     private fun resist() {
-        lift = pulled * 5
         if (pulled <= 0.35f) return
         from = null
         pulled = 0f
@@ -128,13 +128,7 @@ class UnlockedPadlock : Level() {
             return
         }
         if (isHard) {
-            rightFor = if (digits.joinToString("") == number.text.toString().padStart(digits.size, '0')) rightFor + seconds else 0f
-            if (from == null) lift = 0f
-            if (rightFor > 0.2f) {
-                isOpen = true
-                lift = LIFT
-                play(Sound.CLICK)
-            }
+            turnTheKey(seconds)
             return
         }
         speed -= GRAVITY * seconds
@@ -145,6 +139,17 @@ class UnlockedPadlock : Level() {
             lift = rest
             speed = 0f
         }
+    }
+
+    private fun turnTheKey(seconds: Float) {
+        stays -= seconds
+        if (stays < 0) {
+            isLoose = !isLoose
+            stays = if (isLoose) LOOSE_SECONDS else 0.9f + Random.nextFloat() * 0.9f
+            if (isLoose) play(Sound.CLICK) else play(Sound.KNOCK, 1f, 0.5f)
+        }
+        // Loose, it rattles: daylight shows under it
+        lift = lift.towards(if (isLoose) 11 + 3 * abs(sin(scene.time * 16)) + pulled * 12 else 0f, if (isLoose) 18f else 40f, seconds)
     }
 
     private fun digitX(index: Int) = (index - 1.5f) * SPACING
@@ -206,7 +211,7 @@ class UnlockedPadlock : Level() {
         /** Falling slower than this makes no noise. */
         const val KNOCKING = 30f
         const val PULL = 56f
-        const val NOD = 12f
+        const val LOOSE_SECONDS = 0.75f
         const val LIFT = 26f
         const val OPEN_DEGREES = -38f
         const val OPENING_SECONDS = 0.45f

@@ -24,7 +24,7 @@ object Hardcore {
     const val PATIENT = 2
 
     /** From a fall to the next try. */
-    const val REST_MS = 600L
+    const val REST_MS = 850L
 
     /** Falls after which a level may be passed over. It never costs more than that, passed over or won later. */
     const val CAP = 10
