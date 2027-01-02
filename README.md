@@ -9,9 +9,14 @@
 </p>
 
 <p align="center">
-  <a href="https://play.google.com/store/apps/details?id=com.bastlast.progressbar"><b>Google Play</b></a> ·
-  <a href="https://apps.apple.com/app/id6853058383"><b>App Store</b></a> ·
-  <a href="https://progressbar.bastlast.com"><b>progressbar.bastlast.com</b></a>
+  <a href="https://play.google.com/store/apps/details?id=com.bastlast.progressbar"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="60" align="middle"></a>
+  <a href="https://apps.apple.com/app/id6853058383"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" height="40" align="middle"></a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.bastlast.progressbar%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FBastLast%2FProgressBar%22%2C%22author%22%3A%22BastLast%22%2C%22name%22%3A%22ProgressBar%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%20%5C%22-foss%5C%5C%5C%5C.apk%24%5C%22%7D%22%7D"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="60" align="middle"></a>
+</p>
+
+<p align="center">
+  <a href="https://progressbar.bastlast.com"><b>progressbar.bastlast.com</b></a> ·
+  <a href="https://bastlast.itch.io/progressbar"><b>itch.io</b></a>
 </p>
 
 <p align="center">
