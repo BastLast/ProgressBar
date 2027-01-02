@@ -3,7 +3,7 @@ fiche.txt holds the title, the short description and the long one, separated by 
 import os,re,struct,sys
 STORE=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLAY='fr-FR en-US de-DE es-ES pt-BR it-IT nl-NL pl-PL tr-TR ru-RU id ja-JP ko-KR zh-CN'.split()
-APPLE='en-US fr-FR es-ES pt-BR de-DE it nl-NL pl tr ru id ja ko zh-Hans'.split()
+APPLE='fr-FR en-US de-DE es-ES pt-BR it nl-NL pl tr ru id ja ko zh-Hans'.split()
 APPLE_FILES={'name.txt':30,'subtitle.txt':30,'promo.txt':170,'keywords.txt':100,'description.txt':4000,'whatsnew.txt':4000}
 faults=[]
 def fault(where,what): faults.append(f'{where}: {what}')
@@ -19,7 +19,9 @@ def limit(where,text,most,size=len):
 def octets(text): return len(text.encode())
 def image(path,sizes):
     """Neither store wants transparency."""
-    with open(f'{STORE}/{path}','rb') as file: head=file.read(26)
+    try:
+        with open(f'{STORE}/{path}','rb') as file: head=file.read(26)
+    except FileNotFoundError: fault(path,'missing'); return
     size=struct.unpack('>II',head[16:24])
     if head[:4]!=b'\x89PNG' or size not in sizes: fault(path,f'size {size}')
     if head[25]!=2: fault(path,'must be a PNG without transparency')
@@ -56,12 +58,13 @@ for l in APPLE:
 notes=read('appstore/review-notes.txt')
 print('Apple review notes',limit('review notes',notes,4000,octets))
 
-for l,name,feature in(('fr-FR','capture','presentation'),('en-US','screenshot','feature')):
+for l,apple in zip(PLAY,APPLE):
+    name,feature=('capture','presentation') if l=='fr-FR' else ('screenshot','feature')
     image(f'{l}/{feature}.png',[(1024,500)])
     for i in range(1,9):
         image(f'{l}/{name}-{i}.png',[(1920,1080)])
-        image(f'appstore/images/{l}/iphone-{i}.png',[(2868,1320)])
-        image(f'appstore/images/{l}/ipad-{i}.png',[(2752,2064)])
+        image(f'appstore/images/{apple}/iphone-{i}.png',[(2868,1320)])
+        image(f'appstore/images/{apple}/ipad-{i}.png',[(2752,2064)])
 
 print(*faults or ['Everything fits.'],sep='\n')
 sys.exit(bool(faults))
