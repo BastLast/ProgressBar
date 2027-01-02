@@ -47,6 +47,8 @@ class HardDTest : HardPlayer() {
         assertEquals(0, onScreen { filling })
         assertEquals(0, falls)
         face(40_000)
+        // It is over an instant before it is counted
+        waitUntil(5) { falls > 0 }
         assertEquals("stolen", 1, falls)
     }
 }

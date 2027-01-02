@@ -33,7 +33,6 @@ class HardLot8Test : HardPlayer() {
     override val ways = mapOf<Int, Activity.() -> Unit>(
         // The only way in five pours
         96 to {
-            live(1_500)
             for ((from, to) in listOf(big to tube, small to big, tube to small, small to big, big to tube)) {
                 react()
                 tapHard(on(from.first, from.second))
@@ -45,7 +44,6 @@ class HardLot8Test : HardPlayer() {
         // The cap off, the tube from its very end, and the cap back on
         95 to {
             val paste = this as Toothpaste
-            live(1_500)
             drag(170f to 118f, 260f to 60f)
             live(1_000)
             drag(-285f to 118f, 145f to 118f, steps = 30, settle = 900)
@@ -55,14 +53,12 @@ class HardLot8Test : HardPlayer() {
         },
         // Drawn; what the light shows is not played here
         93 to {
-            live(1_500)
             react()
             drag(*onScreen { (this as GreasyPattern).path }.map { GreasyPattern.dotX(it) to GreasyPattern.dotY(it) }.toTypedArray(), steps = 8)
             rest(600)
         },
         // One side, then at once the other
         87 to {
-            live(1_500)
             for (share in listOf(-0.97f, 0.97f)) {
                 if (!isOver) drag(20f to 0f, 20f to bottom * share, steps = 14)
                 react()

@@ -349,13 +349,20 @@ class PhoneLevelsTest : LevelPlayer() {
         }
     }
 
-    @Test fun sixFaces_flatOnly() = mistake(66, highest = 20) { lay(4_000, 0f, 0f, 9.8f) }
+    /** The phone itself may have stood on a face while the level opened: that one is not for who lays it flat. */
+    @Test fun sixFaces_flatOnly() = open(66).run {
+        lay(200, 0f, 0f, 9.8f)
+        val before = filled()
+        lay(4_000, 0f, 0f, 9.8f)
+        assertTrue("$before, then ${filled()}", before <= 33 && filled() <= before + 17)
+        assertFalse(hasWon(66))
+    }
 
-    /** Lifted to the ear, held there, then taken away. */
+    /** Lifted to the ear, held there, then taken away. Not as the emulator stands by itself: it would not have turned. */
     @Test fun phoneCall() = play(61) {
         lay(1_000, 0f, 5f, 8f)
         feel(0f, 0f, 0f, Sensor.TYPE_PROXIMITY)
-        lay(9_000, -9f, 1f, 3f)
+        lay(9_000, 1f, 9.6f, -1f)
         feel(0f, 8f, 0f, Sensor.TYPE_PROXIMITY)
     }
 

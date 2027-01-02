@@ -13,7 +13,6 @@ class HardATest : HardPlayer() {
     override val ways = mapOf<Int, Activity.() -> Unit>(
         // The sums first, all of them; then everybody in before the lamps are out
         7 to {
-            rest(1_500)
             val right = onScreen { (this as ExactSum).riders.let { all -> Load.exact(all.dropLast(1).map { it.weight }, all.last().weight)[0].map { weight -> all.first { it.weight == weight }.kind } } }
             for (kind in right) {
                 react()

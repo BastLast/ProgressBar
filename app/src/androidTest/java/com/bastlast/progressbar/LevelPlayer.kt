@@ -60,7 +60,8 @@ abstract class LevelPlayer : Player() {
         sensors.unregisterListener(this as SensorEventListener)
         val event = SensorEvent::class.java.getDeclaredConstructor(Int::class.javaPrimitiveType).apply { isAccessible = true }.newInstance(3)
         val isOnItsLeft = @Suppress("DEPRECATION") windowManager.defaultDisplay.rotation != Surface.ROTATION_270
-        event.values[0] = if (isOnItsLeft) y else -y
+        // What is near, or bright, is no axis: it is told as it is, whichever way the phone is held
+        event.values[0] = if (isOnItsLeft || type == Sensor.TYPE_PROXIMITY || type == Sensor.TYPE_LIGHT) y else -y
         event.values[1] = if (isOnItsLeft) -x else x
         event.values[2] = z
         event.sensor = sensors.getDefaultSensor(type)
@@ -135,10 +136,11 @@ abstract class LevelPlayer : Player() {
     /** Waits for the drawing to have lived so long: on a busy machine it lives more slowly than the clock. */
     protected fun Activity.live(milliseconds: Long) {
         val screen = findViewById<ViewGroup>(R.id.level)
-        val scene = onScreen { screen.children.filterIsInstance<Scene>().first() }
+        // A level of plain buttons goes by the clock
+        val scene = onScreen { screen.children.filterIsInstance<Scene>().firstOrNull() } ?: return rest(milliseconds)
         val end = onScreen { scene.time } + milliseconds / 1_000f
         val limit = SystemClock.uptimeMillis() + 30_000
-        while (onScreen { scene.time } < end && !isDestroyed && SystemClock.uptimeMillis() < limit) rest(10)
+        while (onScreen { scene.time } < end && !isFinishing && !isDestroyed && SystemClock.uptimeMillis() < limit) rest(10)
     }
 
     protected fun start(id: Int) = open(id).also { it.live(300) }

@@ -49,6 +49,7 @@ class InfinityEight : Level() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        scene
         show()
     }
 

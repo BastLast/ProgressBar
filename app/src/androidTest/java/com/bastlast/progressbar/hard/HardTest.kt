@@ -97,7 +97,7 @@ class HardTest : LevelPlayer() {
         open(Intent(context, MainActivity::class.java)).press(R.id.play)
         assertEquals("untouched, it can be left", 0, Hard.total(context))
         val level = waitFor(FastButton::class.java)
-        rest(1_700)
+        waitUntil(60) { onScreen { level.lived } > Hardcore.GRACE_MS }
         tap(level.at(R.id.button))
         level.sleep(1_000)
         assertTrue(waitUntil { Hard.total(context) == 1 })
