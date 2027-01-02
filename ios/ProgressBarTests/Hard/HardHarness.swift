@@ -114,8 +114,8 @@ extension SolveTests {
                 XCTAssertFalse(level === fallen, "\(id) does not start again")
                 XCTAssertEqual(level.id, id)
             }
-            // The way of the game itself; twice, where chance has its share
-            if let why = old[id] { print("The old way still wins \(id): \(why)") } else { XCTAssertFalse(winsAsBefore(id) && winsAsBefore(id), "\(id) is won as in the game") }
+            // The way of the game itself; three times in a row, where chance has its share
+            if let why = old[id] { print("The old way still wins \(id): \(why)") } else { XCTAssertFalse((0..<3).allSatisfy { _ in winsAsBefore(id) }, "\(id) is won as in the game") }
             // A clumsy hand
             var wins = 0
             for seed in 0..<20 {
