@@ -213,6 +213,16 @@ def level_66_spark():
     return hiss(0.15, 1500, 6000, 66) * (cracks + 0.15 * hum * (1 - t / 0.15)) * rise(t, 0.002)
 
 
+def level_78_bray():
+    """In, high and squeaky, then out, low and hoarse."""
+    def breath(seconds, low, high, seed):
+        t = moments(seconds)
+        throat = 0.55 + 0.45 * np.sin(2 * np.pi * 62 * t)
+        note = reed(low + (high - low) * t / seconds, seconds, (0.5, 1, 0.9, 0.8, 0.5, 0.35, 0.2), 0.01, 0.03)
+        return note * throat + 0.5 * hiss(seconds, 900, 3000, seed) * throat * rise(t, 0.01) * rise(seconds - t, 0.03)
+    return mix(0.25, (0, 0.8, breath(0.09, 480, 700, 78)), (0.1, 1, breath(0.15, 330, 215, 79)))
+
+
 def level_84_tune():
     t = moments(0.42)
     pitch = np.where(t < 0.2, 1175 + 225 * rise(t, 0.08), 1400 - 153 * rise(t - 0.2, 0.06)) + 12 * np.sin(2 * np.pi * 6 * t)
@@ -256,6 +266,7 @@ SOUNDS = [
     (level_52_parrot, 0.45, "52 : le perroquet dit le nombre"),
     (level_58_cuckoo, 0.55, "58 : le coucou chante la bonne heure"),
     (level_66_spark, 0.3, "66 : l'enseigne grésille"),
+    (level_78_bray, 0.4, "78 : la mule brait, quand on la touche ou qu'elle recule"),
     (level_84_tune, 0.3, "84 : le naufragé sifflote"),
 ]
 

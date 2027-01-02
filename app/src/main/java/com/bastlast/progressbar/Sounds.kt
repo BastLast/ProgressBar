@@ -41,6 +41,7 @@ enum class Sound(@param:RawRes val file: Int, val volume: Float) {
     PARROT(R.raw.level_52_parrot, 0.45f),
     CUCKOO(R.raw.level_58_cuckoo, 0.55f),
     SPARK(R.raw.level_66_spark, 0.3f),
+    BRAY(R.raw.level_78_bray, 0.4f),
     TUNE(R.raw.level_84_tune, 0.3f)
 }
 
