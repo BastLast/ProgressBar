@@ -187,6 +187,9 @@ class Draft(item: Shelf.Item, private val shelf: Shelf) {
         }
     }
 
+    /** One more character, which becomes the one selected. */
+    fun addActor(name: String) = add(Thing.Kind.ACTOR) { it.copy(words = name) }
+
     /** The same again, a little further. */
     fun double(thing: Thing) = add(thing.kind) { new -> thing.copy(id = new.id, x = minOf(1000, thing.x + 30), y = minOf(1000, thing.y + 50)) }
 
@@ -216,7 +219,7 @@ class Draft(item: Shelf.Item, private val shelf: Shelf) {
         val kind = text("w_${thing.kind.key}")
         val alike = recipe.things.filter { it.kind == thing.kind }
         val same = alike.filter { it.words == thing.words }
-        if (thing.kind == Thing.Kind.SIGN) return ranked(text("w_sign_${thing.words}"), same)
+        if (thing.kind == Thing.Kind.SIGN || thing.kind == Thing.Kind.ACTOR) return ranked(text("w_${thing.kind.key}_${thing.words}"), same)
         // Told by what is written on them, as the player sees them
         if ((thing.kind == Thing.Kind.BUTTON || thing.kind == Thing.Kind.WORDS) && thing.words.isNotEmpty() && same.size == 1) {
             return kind + " " + text("w_quote").format(Words.read(thing.words, text))

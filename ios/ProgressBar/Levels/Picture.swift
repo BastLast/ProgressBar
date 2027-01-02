@@ -4,21 +4,31 @@ import UIKit
 /// of a bar is, and only what moves is drawn again, so the smaller its area the better.
 final class Picture: UIView {
     let paint: Paint
-    private let area: CGRect
+    /// What it covers, where it is drawn.
+    var area: CGRect { didSet { if area != oldValue { bounds.size = area.size; redraw() } } }
     private let build: (Picture) -> Void
 
-    init(_ level: Level, _ area: CGRect, behind: Bool = false, _ build: @escaping (Picture) -> Void) {
-        paint = level.paint
-        self.area = area
-        self.build = build
-        super.init(frame: area.offsetBy(dx: level.W / 2, dy: level.barY))
-        backgroundColor = .clear
-        isOpaque = false
-        isUserInteractionEnabled = false
+    convenience init(_ level: Level, _ area: CGRect, behind: Bool = false, _ build: @escaping (Picture) -> Void) {
+        self.init(level.paint, area, build)
+        frame = area.offsetBy(dx: level.W / 2, dy: level.barY)
         if behind { level.insertSubview(self, belowSubview: level.bar) } else { level.addSubview(self) }
     }
 
+    /// On its own, for who puts it where it goes: what is drawn at the origin is there only where the area has it.
+    init(_ paint: Paint, _ area: CGRect, _ build: @escaping (Picture) -> Void) {
+        self.paint = paint
+        self.area = area
+        self.build = build
+        super.init(frame: area)
+        backgroundColor = .clear
+        isOpaque = false
+        isUserInteractionEnabled = false
+    }
+
     required init?(coder: NSCoder) { nil }
+
+    /// Once, in what is being drawn now rather than on the screen.
+    func print() { build(self) }
 
     /// The screen may have been enlarged differently since.
     func redraw() {

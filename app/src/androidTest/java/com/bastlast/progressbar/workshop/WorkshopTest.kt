@@ -31,7 +31,8 @@ class WorkshopTest : WorkshopPlayer() {
     /** Every name the format knows is told in the language of the player, and every sign is drawn. */
     @Test fun everyNameHasItsText() {
         val keys = Words.GROUPS.dropLast(1).flatMap { it.second }.map { "word_$it" } + Words.GROUPS.map { "w_words_${it.first}" } +
-            When.Kind.entries.map { "w_when_${it.key}" } + Step.Kind.entries.map { "w_do_${it.key}" } + Thing.Kind.entries.map { "w_${it.key}" } +
+            (When.Kind.entries - When.Kind.MOOD).map { "w_when_${it.key}" } + (Step.Kind.entries - Step.Kind.MOOD).map { "w_do_${it.key}" } +
+            Thing.Mood.entries.flatMap { listOf("w_mood_${it.key}", "w_when_mood_${it.key}", "w_do_mood_${it.key}") } + Thing.ACTORS.map { "w_actor_$it" } + (Recipe.DECORS + "none").map { "w_decor_$it" } + Thing.Kind.entries.map { "w_${it.key}" } +
             Thing.Tint.entries.map { "w_tint_${it.key}" } + Thing.Loose.entries.map { "w_loose_${it.key}" } + Thing.Roam.entries.map { "w_roam_${it.key}" } +
             Thing.SIGNS.map { "w_sign_$it" } + When.GROUPS.map { "w_group_${it.first}" } + Step.Tune.entries.map { "w_tune_${it.key}" } + Step.GROUPS.map { "w_steps_${it.first}" } +
             When.RARE.map { "w_rare_${it.key}" } + Templates.ALL.map { "w_from_${it.first}" } + Post.Trouble.Kind.entries.map { "w_trouble_${it.key}" } + (1..7).map { "w_colour_$it" }
@@ -91,6 +92,31 @@ class WorkshopTest : WorkshopPlayer() {
         shell("input keyevent BACK")
         waitFor(Editor::class.java).press("back")
         assertNotNull(waitFor(Workshop::class.java).key("mine1"))
+    }
+
+    /** Chosen by its picture, then asked to be happy; the backdrop too. */
+    @Test fun aCharacterIsAddedAndFeels() {
+        val (editor, draft) = edit(Recipe())
+        editor.choose("add", words("w_actor") + "…")
+        editor.press("pick_fox")
+        assertEquals(listOf("fox"), draft.recipe.things.map { it.words })
+        editor.choose("mood", words("w_mood_asleep"))
+        assertEquals(Thing.Mood.ASLEEP, draft.recipe.things[0].mood)
+        editor.press("actor")
+        editor.press("pick_bear")
+        assertEquals("bear" to Thing.Mood.ASLEEP, draft.recipe.things[0].run { words to mood })
+        editor.choose("level", words("w_decor") + "…")
+        editor.press("close_gallery")
+        assertEquals("", draft.recipe.decor)
+        editor.choose("level", words("w_decor") + "…")
+        editor.press("pick_sea")
+        assertEquals("sea", draft.recipe.decor)
+        editor.choose("thing_rule", "${words("w_when_press")} ${words("w_actor_bear")}")
+        waitFor(RulesPage::class.java).run {
+            choose("step", words("w_steps_actor"), words("w_do_mood_happy"))
+            assertEquals(words("w_do_mood_happy"), reads("step"))
+        }
+        assertEquals(Step(Step.Kind.MOOD, 1, mood = Thing.Mood.HAPPY), draft.recipe.rules.single().then.single())
     }
 
     @Test fun leavingOnesOwnLevelIsATrap() {
@@ -414,7 +440,11 @@ class WorkshopTest : WorkshopPlayer() {
 
     @Test fun theSamplesAreWon() {
         open(Workshop::class.java).press("example3")
-        waitFor(MadeLevel::class.java).run { drag(stage.middle(1), stage.middle(2)) }
+        waitFor(MadeLevel::class.java).run {
+            // Past the cat, once it is away
+            assertTrue(waitUntil(8) { onScreen { stage.state(3)!!.y > 750 } })
+            drag(stage.middle(1), stage.middle(2))
+        }
         waitFor(Workshop::class.java)
         assertTrue(waitUntil(5) { kept().received[2].isWon })
         assertFalse("an example is nobody's", hasEarned(Achievement.HOME_MADE))

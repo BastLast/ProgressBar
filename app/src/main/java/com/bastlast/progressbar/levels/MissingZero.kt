@@ -131,14 +131,14 @@ class MissingZero : Level() {
         canvas = this@paint
         val lit = flickering(1 - 0.5f * trouble)
         val whole = flickering(min(1f, all * 3))
-        nightStreet(scene.edges.right + 4, scene.reach, scene.edges.bottom)
-        signBoard(scene.reach, middle, BOARD, max(0.1f, whole), isHard)
+        nightStreet(street.edges.right + 4, street.reach, street.edges.bottom)
+        signBoard(street.reach, middle, BOARD, max(0.1f, whole), isHard)
         neon("1", middle + ONE, ROW, lit, ink)
         neon("0", middle + ZERO, ROW, lit, ink)
         neon("%", middle + PERCENT, ROW, max(0.55f * lit, whole), ink)
         emptySocket(middle + GAP, ROW)
         if (spark > 0) spark(middle + GAP, ROW + if (isSparkLow) 27 else -27, spark)
-        moth(moth.x, moth.y, 24 * sin(scene.time * 1.9f + 1.2f))
+        moth(moth.x, moth.y, 24 * sin(street.time * 1.9f + 1.2f))
     }
 
     private fun Canvas.paintMoon() = over.run {

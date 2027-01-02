@@ -223,8 +223,8 @@ final class RulesPage: Screen {
     // MARK: Menus
 
     /// What is meant, when nothing says it. `about` is the trigger of the rule, where there is one already.
-    private func guess(needsCount: Bool = false, isTouched: Bool = false, isMoved: Bool = false, isHidden: Bool? = nil, _ about: When? = nil) -> Int? {
-        let things = draft.recipe.things.filter { !needsCount || $0.counts }
+    private func guess(_ suits: (Thing) -> Bool, isTouched: Bool = false, isMoved: Bool = false, isHidden: Bool? = nil, _ about: When? = nil) -> Int? {
+        let things = draft.recipe.things.filter(suits)
         func first(_ fits: (Thing) -> Bool) -> Int? { things.first { fits($0) && $0.id == draft.selected }?.id ?? things.first(where: fits)?.id }
         let spoken = [about?.thing, about?.other].compactMap { $0 }
         if let isHidden, let id = first({ $0.isHidden == isHidden && !(isHidden == false && $0.counts) }) { return id }
@@ -238,6 +238,20 @@ final class RulesPage: Screen {
                 ?? first { $0.loose != .no } ?? first { !$0.counts && $0.kind != .words } ?? things.first?.id
         }
         return things.first { spoken.contains($0.id) }?.id ?? first { _ in true }
+    }
+
+    /// A new one, which can be placed later; a character is chosen by its picture first.
+    private func make(_ kind: Thing.Kind, _ done: @escaping (Int) -> Void) {
+        guard kind == .actor else {
+            var id: Int?
+            draft.change { id = $0.add(kind) }
+            id.map(done)
+            return
+        }
+        Gallery.actors(on: self, draft.recipe.colour) { [unowned self] name in
+            self.draft.add(actor: name)
+            self.draft.selected.map(done)
+        }
     }
 
     private func other(than id: Int?, needsCount: Bool) -> Int? { draft.recipe.things.first { $0.id != id && (!needsCount || $0.counts) }?.id ?? id }
@@ -254,21 +268,17 @@ final class RulesPage: Screen {
         }
     }
 
-    private func things(_ now: Int?, needsCount: Bool, _ done: @escaping (Int) -> Void) -> Chip {
-        let known = draft.recipe.things.filter { !needsCount || $0.counts }.map { thing in
-            Choose.item(draft.name(thing.id), sign: Editor.sign(of: thing), isOn: thing.id == now) { done(thing.id) }
+    private func things(_ now: Int?, _ suits: (Thing) -> Bool, _ done: @escaping (Int) -> Void) -> Chip {
+        let known = draft.recipe.things.filter(suits).map { thing in
+            Choose.item(draft.name(thing.id), sign: Editor.sign(of: thing), picture: Editor.portrait(of: thing, paint), isOn: thing.id == now) { done(thing.id) }
         }
         // What is missing is made from here, and can be placed later
-        let kinds: [Thing.Kind] = needsCount ? [.bar, .number] : Thing.Kind.allCases
+        let kinds = Thing.Kind.allCases.filter { suits(Thing(id: 0, kind: $0)) }
         let new = UIMenu(title: text("w_add"), image: UIImage(systemName: "plus"), children: draft.recipe.things.count >= Recipe.mostThings ? [] : kinds.map { kind in
-            Choose.item(text("w_\(kind.rawValue)"), sign: Editor.sign(kind)) { [unowned self] in
-                var id: Int?
-                self.draft.change { id = $0.add(kind) }
-                id.map(done)
-            }
+            Choose.item(text("w_\(kind.rawValue)") + (kind == .actor ? "…" : ""), sign: Editor.sign(kind)) { [unowned self] in self.make(kind, done) }
         })
         let current = draft.recipe.thing(now)
-        return Chip(draft.name(now), paint, sign: current?.kind == .sign ? Editor.sign(of: current) : nil, menu: UIMenu(children: [Choose.apart(known), new]))
+        return Chip(draft.name(now), paint, sign: current?.kind == .sign ? Editor.sign(of: current) : nil, picture: Editor.portrait(of: current, paint), menu: UIMenu(children: [Choose.apart(known), new]))
     }
 
     /// What most levels are made of comes first, all the rest one step further.
@@ -277,11 +287,18 @@ final class RulesPage: Screen {
     static func pick(_ kind: Step.Kind) -> String { other("w_pick_do_\(kind.rawValue)", "w_do_\(kind.rawValue)") }
     /// "Every 2 s" begins its sentence, where the others follow "when".
     private static func start(_ kind: When.Kind) -> String { let words = text("w_when_\(kind.rawValue)"); return kind == .every ? words.prefix(1).uppercased() + words.dropFirst() : words }
+    /// A mood is a word of its own: "sleeps", "put to sleep".
+    private static func feels(_ mood: Thing.Mood?) -> String { text("w_when_mood_\((mood ?? .calm).rawValue)") }
+    private static func makes(_ mood: Thing.Mood?) -> String { text("w_do_mood_\((mood ?? .calm).rawValue)") }
     private static func other(_ key: String, _ usual: String) -> String { let words = text(key); return words == key ? text(usual) : words }
 
     private func whens(_ now: When?, onlyStates: Bool, about: When? = nil, orNot: ((When) -> Void)? = nil, _ done: @escaping (When) -> Void) -> UIMenu {
+        func moods(_ done: @escaping (When) -> Void) -> [UIAction] {
+            guard let id = now?.kind == .mood ? now?.thing : guess(When.Kind.mood.suits, about) else { return [] }
+            return Editor.moods(now?.mood, of: draft.recipe.thing(id), paint, { text("w_mood_\($0.rawValue)") }) { mood in done(When(kind: .mood, thing: id, mood: mood)) }
+        }
         func one(_ kind: When.Kind, _ done: @escaping (When) -> Void) -> UIAction {
-            let isTouched = [.press, .release, .elsewhere, .held, .over].contains(kind), thing = guess(needsCount: kind.needsCount, isTouched: isTouched, about)
+            let isTouched = [.press, .release, .elsewhere, .held, .over].contains(kind), thing = guess(kind.suits, isTouched: isTouched, about)
             return Choose.item(Self.pick(kind), subtitle: When.onlyAndroid.contains(kind) ? text("w_only_android") : When.rare.contains(kind) ? text("w_not_all") : nil, isOn: kind == now?.kind, isOff: kind.takesThing && thing == nil || When.onlyAndroid.contains(kind)) { [unowned self] in
                 var new = When(kind: kind)
                 if kind.takesThing {
@@ -294,32 +311,31 @@ final class RulesPage: Screen {
                 done(new)
             }
         }
-        let all = When.groups.compactMap { group -> UIMenuElement? in
-            let kinds = group.kinds.filter { $0.isState || !onlyStates }
-            return kinds.isEmpty ? nil : UIMenu(title: text("w_group_\(group.name)"), children: kinds.map { one($0, done) })
+        func groups(onlyStates: Bool, _ done: @escaping (When) -> Void) -> [UIMenuElement] {
+            When.groups.compactMap { group in
+                let kinds = group.kinds.filter { $0.isState || !onlyStates }, items = group.name == "actor" ? moods(done) : kinds.map { one($0, done) }
+                return items.isEmpty ? nil : UIMenu(title: text("w_group_\(group.name)"), children: items)
+            }
         }
         // No more than a phone shows at once: what most levels need, then everything, by sort
         let usual: [When.Kind] = onlyStates ? [.atLeast] : [.press, .atLeast]
-        var menu: [UIMenuElement] = usual.map { one($0, done) } + all
+        var menu: [UIMenuElement] = (now?.kind == .mood ? [Choose.apart(moods(done))] : []) + usual.map { one($0, done) } + groups(onlyStates: onlyStates, done)
         if let orNot {
-            let nots = When.groups.compactMap { group -> UIMenuElement? in
-                let kinds = group.kinds.filter(\.isState)
-                return kinds.isEmpty ? nil : UIMenu(title: text("w_group_\(group.name)"), children: kinds.map { one($0, orNot) })
-            }
-            menu.append(UIMenu(title: text("w_if_not"), image: UIImage(systemName: "nosign"), children: nots))
+            menu.append(UIMenu(title: text("w_if_not"), image: UIImage(systemName: "nosign"), children: groups(onlyStates: true, orNot)))
         }
         return UIMenu(children: menu)
     }
 
     private func chips(_ when: When, onlyStates: Bool, goesOn: Bool = false, about: When? = nil, _ done: @escaping (When) -> Void) -> [UIView] {
         func set(_ how: (inout When) -> Void) { var new = when; how(&new); done(new) }
-        var all: [UIView] = [Chip(onlyStates || goesOn ? Self.other("w_if_\(when.kind.rawValue)", "w_when_\(when.kind.rawValue)") : Self.start(when.kind), paint, widest: 330, menu: whens(when, onlyStates: onlyStates, about: about, done))]
+        let feeler = when.kind.takesMood ? Editor.portrait(of: draft.recipe.thing(when.thing), paint, when.mood) : nil
+        var all: [UIView] = [Chip(when.kind.takesMood ? Self.feels(when.mood) : onlyStates || goesOn ? Self.other("w_if_\(when.kind.rawValue)", "w_when_\(when.kind.rawValue)") : Self.start(when.kind), paint, picture: feeler, widest: 330, menu: whens(when, onlyStates: onlyStates, about: about, done))]
         if when.kind.takesThing {
             // "The bar reaches", but "the finger presses the button"
-            let thing = things(when.thing, needsCount: when.kind.needsCount) { id in set { $0.thing = id } }
+            let thing = things(when.thing, when.kind.suits) { id in set { $0.thing = id } }
             all.insert(thing, at: [.press, .release, .elsewhere, .held, .over].contains(when.kind) ? 1 : 0)
         }
-        if when.kind.takesOther { all.append(things(when.other, needsCount: when.kind.needsCount) { id in set { $0.other = id } }) }
+        if when.kind.takesOther { all.append(things(when.other, when.kind.suits) { id in set { $0.other = id } }) }
         if when.kind.isInSeconds {
             all.append(Chip(Choose.write(when.amount, " s", true), paint, menu: Choose.amount(when.amount, [5, 10, 20, 30, 50, 100], unit: " s", tenths: true, on: game) { new in set { $0.amount = new.clamped(0, 1000) } }))
         } else if when.kind.takesAmount {
@@ -333,18 +349,19 @@ final class RulesPage: Screen {
             ("count", [.add, .take, .set, .copy, .measure, .random]),
             ("move", [.home, .jump, .left, .right, .up, .down, .goTo, .toward, .stick, .follow, .drift, .roll, .slide, .lean]),
             ("look", [.show, .hide, .toggle, .write, .paint, .turn, .turnTo, .widen, .heighten]),
+            ("actor", [.mood]),
             ("read", [.readLight, .readTilt, .readNorth, .readTurn, .readSeconds, .readAway]),
             ("feel", [.fail, .sound, .buzz])
         ]
         func one(_ kind: Step.Kind) -> UIAction {
             let isMove = [.home, .left, .right, .up, .down, .jump, .goTo, .toward, .stick, .follow, .drift, .roll, .slide, .lean].contains(kind)
-            let writes = kind == .write, thing = writes ? draft.recipe.things.first { $0.kind == .words || $0.kind == .button }?.id : guess(needsCount: kind.needsCount, isMoved: isMove, isHidden: kind == .show ? true : nil, about)
+            let writes = kind == .write, thing = writes ? draft.recipe.things.first { $0.kind == .words || $0.kind == .button }?.id : guess(kind.suits, isMoved: isMove, isHidden: kind == .show ? true : nil, about)
             return Choose.item(Self.pick(kind), isOn: kind == now?.kind, isOff: kind.takesThing && thing == nil) { [unowned self] in
                 var new = Step(kind: kind)
                 if kind.takesThing {
                     // From counting to moving, it is rarely the same thing
                     let isAlike = now.map { $0.kind.takesThing && kind != .show && $0.kind.needsCount == kind.needsCount } ?? false, kept = isAlike ? now?.thing.flatMap(self.draft.recipe.thing) : nil
-                    new.thing = !writes && kept.map { $0.counts || !kind.needsCount } == true ? kept?.id : thing
+                    new.thing = !writes && kept.map(kind.suits) == true ? kept?.id : thing
                 }
                 if kind.takesOther { new.other = self.other(than: new.thing, needsCount: kind.otherCounts) }
                 if kind.takesAmount { new.amount = [.add, .take].contains(kind) && self.draft.recipe.thing(new.thing)?.kind == .number ? 1 : Self.usual(kind) }
@@ -352,10 +369,15 @@ final class RulesPage: Screen {
                 done(new)
             }
         }
+        func moods() -> [UIAction] {
+            guard let id = now?.kind == .mood ? now?.thing : guess(Step.Kind.mood.suits, about) else { return [] }
+            return Editor.moods(now?.mood, of: draft.recipe.thing(id), paint, { Self.makes($0).trimmingCharacters(in: [":", "："]) }) { mood in done(Step(kind: .mood, thing: id, mood: mood)) }
+        }
         // Nobody thinks of setting to nothing what is to be emptied
-        let empty = guess(needsCount: true, about).map { id in Choose.item(text("w_pick_empty")) { done(Step(kind: .set, thing: id)) } }
-        let all: [UIMenuElement] = [one(.win), one(.reset)] + groups.map { group in
-            UIMenu(title: text("w_steps_\(group.name)"), children: (group.name == "count" ? empty.map { [$0] } ?? [] : []) + group.kinds.map(one))
+        let empty = guess(\.counts, about).map { id in Choose.item(text("w_pick_empty")) { done(Step(kind: .set, thing: id)) } }
+        let all: [UIMenuElement] = (now?.kind == .mood ? [Choose.apart(moods())] : []) + [one(.win), one(.reset)] + groups.compactMap { group in
+            let items = group.name == "actor" ? moods() : (group.name == "count" ? empty.map { [$0] } ?? [] : []) + group.kinds.map(one)
+            return items.isEmpty ? nil : UIMenu(title: text("w_steps_\(group.name)"), children: items)
         }
         return UIMenu(children: all)
     }
@@ -363,9 +385,10 @@ final class RulesPage: Screen {
     private func chips(_ step: Step, goesOn: Bool, about: When?, remove: (() -> Void)?, _ done: @escaping (Step) -> Void) -> [UIView] {
         func set(_ how: (inout Step) -> Void) { var new = step; how(&new); done(new) }
         let isBar = draft.recipe.thing(step.thing)?.kind == .bar, isEmptying = step.kind == .set && step.amount == 0
-        var all: [UIView] = [Chip(isEmptying ? text(isBar ? "w_empty_bar" : "w_empty") : text("w_do_\(step.kind.rawValue)"), paint, isStrong: step.kind == .nothing, menu: steps(step, about: about, done))]
-        if step.kind.takesThing { all.insert(things(step.thing, needsCount: step.kind.needsCount) { id in set { $0.thing = id } }, at: step.kind.comesAfter ? 0 : 1) }
-        if step.kind.takesOther { all.append(things(step.other, needsCount: step.kind.otherCounts) { id in set { $0.other = id } }) }
+        let feeler = step.kind.takesMood ? Editor.portrait(of: draft.recipe.thing(step.thing), paint, step.mood) : nil
+        var all: [UIView] = [Chip(isEmptying ? text(isBar ? "w_empty_bar" : "w_empty") : step.kind.takesMood ? Self.makes(step.mood) : text("w_do_\(step.kind.rawValue)"), paint, picture: feeler, isStrong: step.kind == .nothing, menu: steps(step, about: about, done))]
+        if step.kind.takesThing { all.insert(things(step.thing, step.kind.suits) { id in set { $0.thing = id } }, at: step.kind.comesAfter ? 0 : 1) }
+        if step.kind.takesOther { all.append(things(step.other, { !step.kind.otherCounts || $0.counts }) { id in set { $0.other = id } }) }
         if step.kind.takesAmount && !isEmptying {
             let moves = [.left, .right, .up, .down, .toward, .widen, .heighten].contains(step.kind), unit = (moves ? " px" : "") + (goesOn && ![.set, .random, .drift, .lean].contains(step.kind) ? " /s" : ""), some = step.kind.needsCount ? [0, 1, 2, 5, 10, 20, 50, 100] : [10, 20, 50, 100, 200, 400]
             let sign = step.kind == .add && step.amount >= 0 ? "+" : step.kind == .take ? "−" : ""

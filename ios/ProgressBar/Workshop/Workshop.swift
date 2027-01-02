@@ -236,12 +236,14 @@ final class TileGrid {
         view.addSubview(words)
         words.at(left + words.bounds.width / 2, y + 16)
         y += 40
+        // Those of a section are all alike
+        let high = tiles.first?.bounds.height ?? size.height
         for (index, tile) in tiles.enumerated() {
             view.addSubview(tile)
             if pops { tile.pop(after: Double(min(popped, 16)) * 0.015); popped += 1 }
-            tile.at(left + size.width / 2 + CGFloat(index % columns) * (size.width + gap), y + size.height / 2 + CGFloat(index / columns) * (size.height + gap))
+            tile.at(left + size.width / 2 + CGFloat(index % columns) * (size.width + gap), y + tile.bounds.height / 2 + CGFloat(index / columns) * (high + gap))
         }
-        y += CGFloat((tiles.count + columns - 1) / columns) * (size.height + gap) + (tiles.isEmpty ? 0 : 14)
+        y += CGFloat((tiles.count + columns - 1) / columns) * (high + gap) + (tiles.isEmpty ? 0 : 14)
     }
 
     func note(_ string: String, on view: UIView) {
@@ -258,6 +260,9 @@ final class LevelTile: UIButton {
     var onPress: (() -> Void)?
     private(set) var id: UUID?
     private var tick: UIView?
+    /// What has an edge: a name may stand below it.
+    private let board = UIView()
+    private static let caption: CGFloat = 21
 
     /// Jumps, and its tick with it.
     func cheer() {
@@ -269,23 +274,26 @@ final class LevelTile: UIButton {
     private init(_ screen: Screen, _ size: CGSize) {
         super.init(frame: .zero)
         sized(size.width, size.height)
-        layer.cornerRadius = 14
-        layer.borderWidth = 1
-        layer.borderColor = screen.paint.line.cgColor
-        clipsToBounds = true
+        board.frame = bounds
+        board.isUserInteractionEnabled = false
+        board.layer.cornerRadius = 14
+        board.layer.borderWidth = 1
+        board.layer.borderColor = screen.paint.line.cgColor
+        board.clipsToBounds = true
+        addSubview(board)
         addAction(UIAction { [unowned self] _ in self.onPress?() }, for: .touchUpInside)
         addTarget(Sounds.shared, action: #selector(Sounds.touched), for: .touchDown)
     }
 
     convenience init(sign: String, _ name: String, _ screen: Screen, _ size: CGSize) {
         self.init(screen, size)
-        backgroundColor = screen.paint.fill
+        board.backgroundColor = screen.paint.fill
         let image = symbol(sign, 26, screen.paint.onFill), words = Text(name, Fonts.heavy(13), screen.paint.onFill)
         words.numberOfLines = 1
         words.adjustsFontSizeToFitWidth = true
         words.fit(size.width - 16)
-        addSubview(image)
-        addSubview(words)
+        board.addSubview(image)
+        board.addSubview(words)
         image.at(size.width / 2, size.height / 2 - 11)
         words.at(size.width / 2, size.height - 16)
         accessibilityLabel = name
@@ -317,11 +325,17 @@ final class LevelTile: UIButton {
     convenience init(_ recipe: Recipe?, _ screen: Screen, _ size: CGSize, rank: Int? = nil, caption: String? = nil) {
         self.init(screen, size)
         let paint = Look.colour.paint(recipe?.colour ?? 1)
-        backgroundColor = paint.ground
+        board.backgroundColor = paint.ground
         if let recipe {
             let canvas = CGSize(width: screen.W, height: screen.H), scale = size.width / canvas.width
             let picture = UIGraphicsImageRenderer(size: size).image { context in
                 context.cgContext.scaleBy(x: scale, y: scale)
+                if let backdrop = recipe.backdrop(paint, canvas) {
+                    context.cgContext.saveGState()
+                    context.cgContext.translateBy(x: canvas.width / 2, y: canvas.height / 2)
+                    backdrop.print()
+                    context.cgContext.restoreGState()
+                }
                 for view in ThingView.picture(recipe, paint, canvas) where !view.isHidden {
                     context.cgContext.saveGState()
                     context.cgContext.translateBy(x: view.center.x, y: view.center.y)
@@ -333,21 +347,29 @@ final class LevelTile: UIButton {
                 }
             }
             let image = UIImageView(image: picture)
-            // A little higher and smaller where there is a name to read below
-            image.frame = caption == nil ? CGRect(origin: .zero, size: size) : CGRect(x: size.width * 0.12, y: 2, width: size.width * 0.76, height: size.height * 0.76)
-            addSubview(image)
+            image.frame = CGRect(origin: .zero, size: size)
+            board.addSubview(image)
         }
         if let caption {
+            sized(size.width, size.height + LevelTile.caption)
+            board.frame = CGRect(origin: .zero, size: size)
             let words = Text(caption, Fonts.heavy(13), paint.ink)
             words.numberOfLines = 1
             words.adjustsFontSizeToFitWidth = true
             words.minimumScaleFactor = 0.6
             words.fit(size.width - 12)
             addSubview(words)
-            words.at(size.width / 2, size.height - 12)
+            words.at(size.width / 2, size.height + LevelTile.caption / 2 + 1)
         }
         if let rank { badge("\(rank)", nil, paint) }
         accessibilityLabel = caption ?? (rank.map { "\($0). " } ?? "") + (recipe.map { $0.clue.isEmpty ? text("w_one_level") : Words.read($0.clue) } ?? text("w_one_level"))
+    }
+
+    /// The one chosen now, among others.
+    func mark(_ colour: UIColor) {
+        board.layer.borderColor = colour.cgColor
+        board.layer.borderWidth = 3
+        accessibilityTraits.insert(.selected)
     }
 
     private func badge(_ words: String, _ sign: String?, _ paint: Paint) {

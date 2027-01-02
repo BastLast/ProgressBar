@@ -323,24 +323,88 @@ class MachineTest {
         }
     }
 
+    @Test fun aCharacterFeelsAndIsAsked() {
+        val asleep = Thing.Mood.ASLEEP
+        val machine = machine(
+            rule(on(When.Kind.TAP), win).copy(ifs = listOf(Condition(When(When.Kind.MOOD, 2, mood = asleep), isNot = true))),
+            rule(on(When.Kind.SHAKE), Step(Step.Kind.MOOD, 2, mood = asleep)),
+            rule(When(When.Kind.MOOD, 2, mood = asleep), add(10)),
+            rule(on(When.Kind.TURN_LEFT), Step(Step.Kind.RESET)),
+            kinds = listOf(Thing.Kind.BAR, Thing.Kind.ACTOR)
+        )
+        fun mood() = machine.states.getValue(2).mood
+        assertEquals(Thing.Mood.CALM, mood())
+        machine.wait(1.0)
+        repeat(2) {
+            machine.post(When.Kind.SHAKE)
+            machine.wait(0.5)
+        }
+        // Since it fell asleep, not since it was told to again; and once
+        assertEquals(1.0, machine.time - machine.states.getValue(2).moodSince, 0.05)
+        assertEquals(10.0, machine.value(1), 0.0)
+        machine.does(When.Kind.TAP)
+        assertFalse(machine.isWon)
+        machine.does(When.Kind.TURN_LEFT)
+        assertEquals(Thing.Mood.CALM, mood())
+        machine.does(When.Kind.TAP)
+        assertTrue(machine.isWon)
+    }
+
+    @Test fun aCharacterWalksTurnsAndLooks() {
+        val state = Machine(Recipe().plus(Thing.Kind.ACTOR).change(1) { it.copy(w = 64, h = 64) }, 800.0, 400.0).states.getValue(1)
+        var gait = Gait()
+        var x = 400.0
+        fun go(speed: Double, seconds: Double, looking: Spot? = null, isMirrored: Boolean = false) = repeat((seconds * 60).toInt()) {
+            x += speed / 60
+            gait.follow(state, Spot(x, 200.0), isMirrored, looking, 0.0, FRAME)
+        }
+        go(0.0, 1.0)
+        assertEquals(0.0, gait.walk, 0.0)
+        assertEquals(1.0, gait.facing, 0.0)
+        go(-60.0, 1.0)
+        assertEquals(-1.0, gait.facing, 0.0)
+        // 64 points wide, told as if it were 100
+        assertEquals(60 * 100 / 64.0, gait.walk, 2.0)
+        // What is before it is ahead, whichever way it faces
+        go(-60.0, 1.0, looking = Spot(-500.0, 200.0))
+        assertTrue(gait.gaze.x > 0.9)
+        // Put elsewhere, it has not walked there, nor turned
+        val walked = gait.walk
+        x += 300
+        go(0.0, 0.5)
+        assertEquals(walked, gait.walk, 0.0)
+        assertEquals(-1.0, gait.facing, 0.0)
+        // Drawn the other way round, it goes left without turning
+        gait = Gait()
+        go(-60.0, 1.0, isMirrored = true)
+        assertEquals(1.0, gait.facing, 0.0)
+    }
+
     /** Each one is whole: whoever changes nothing already has a level. */
     @Test fun theTemplatesCanBeWon() {
         val ways: Map<String, Hand.() -> Unit> = mapOf(
-            "button" to { repeat(10) { play("press" to 2) } }, "shake" to { repeat(13) { play("event" to "shake") } },
-            "hold" to { play("hold" to 2); play("wait" to 4) }, "runaway" to { repeat(5) { play("press" to 2) } },
-            "still" to { pass(9.0) }, "marble" to {
-                // Steered as a hand would: towards the hole, and not too fast
+            "button" to { repeat(10) { play("press" to 2) } }, "cat" to { repeat(13) { play("event" to "shake") } }, "crab" to { repeat(5) { play("press" to 2) } },
+            "heart" to { play("drag" to 1, "to" to listOf(790, 660)) },
+            // The finger stays on it as it runs
+            "mouse" to { repeat(400) { machine.world.over = setOf(1); pass(FRAME) } },
+            "mule" to { play("hold" to 2); play("wait" to 4) }, "snail" to { pass(9.0) }, "bear" to { repeat(4) { play("press" to 2) } },
+            "penguins" to {
+                // Steered as a hand would: towards the other one, and not too fast
                 repeat(600) {
-                    val hole = machine.states.getValue(1)
-                    val ball = machine.states.getValue(2)
+                    val goal = machine.states.getValue(1)
+                    val one = machine.states.getValue(2)
                     fun steer(from: Double, to: Double, speed: Double) = ((to - from) * 0.002 - speed * 0.003).coerceIn(-0.5, 0.5)
-                    machine.world.up = doubleArrayOf(-steer(ball.x, hole.x, ball.vx), steer(ball.y, hole.y, ball.vy), 0.85)
+                    machine.world.up = doubleArrayOf(-steer(one.x, goal.x, one.vx), steer(one.y, goal.y, one.vy), 0.85)
                     pass(FRAME)
                 }
             },
-            "drag" to { play("drag" to 1, "to" to listOf(800, 400)) }, "flip" to { play("wait" to 3, "up" to listOf(0, 0, -1)) },
-            "count" to { repeat(5) { play("press" to 2) } }, "trap" to { repeat(4) { play("press" to 3) } },
-            "charger" to { play("wait" to 3, "plugged" to true) }
+            "fox" to { play("wait" to 3, "up" to listOf(0, 0, -1)) }, "mole" to { play("press" to 1); play("brightness" to 0.1); play("press" to 1) }
+        )
+        // The obvious wrong way
+        val wrong: Map<String, Hand.() -> Unit> = mapOf(
+            "cat" to { pass(20.0) }, "mouse" to { pass(20.0) }, "mule" to { repeat(2) { play("hold" to 2); play("wait" to 2); play("release" to 2) } },
+            "snail" to { repeat(10) { pass(3.0); play("press" to 1) } }, "bear" to { repeat(8) { play("press" to 2); play("press" to 3) } },
+            "fox" to { pass(20.0) }, "mole" to { repeat(20) { play("press" to 1) } }
         )
         for ((name, recipe) in Templates.ALL) {
             assertTrue(name, recipe.isSound)
@@ -348,7 +412,12 @@ class MachineTest {
             val hand = Hand(recipe, 867.0, 400.0)
             assertFalse(name, hand.machine.isWon)
             hand.way()
+            // Its joy is seen first
+            hand.pass(1.0)
             assertTrue("$name ${hand.values}", hand.machine.isWon)
+            val other = Hand(recipe, 867.0, 400.0)
+            wrong[name]?.invoke(other)
+            assertFalse(name, other.machine.isWon)
         }
     }
 }
@@ -399,12 +468,14 @@ class PlayTest {
     }
 
     @Test fun theSamplesCanBeWon() {
-        val (shaken, runaway, pair) = Samples.ALL.map(::play)
+        val (shaken, runaway, cheese) = Samples.ALL.map(::play)
         shaken.pass(8.0, gesture("shake"))
         assertFalse(shaken.isOver)
         // The screen goes off, then on again
         shaken.comeBack(3.0)
-        shaken.pass(0.1)
+        shaken.pass(0.2)
+        assertEquals(Thing.Mood.ASLEEP, shaken.machine.states.getValue(2).mood)
+        shaken.pass(1.0)
         assertTrue(shaken.isOver)
 
         repeat(12) {
@@ -418,21 +489,34 @@ class PlayTest {
         }
         assertTrue(runaway.isOver)
 
-        pair.pass(0.1)
-        // Only one of the two can be taken along
-        pair.down(0, Spot(0.8 * 867, 200.0))
-        pair.move(0, Spot(100.0, 100.0))
-        pair.up(0, Spot(100.0, 100.0))
-        assertEquals(800.0, pair.machine.states.getValue(2).x, 0.0)
-        pair.down(0, Spot(0.2 * 867, 200.0))
-        pair.move(0, Spot(0.8 * 867, 200.0))
-        pair.pass(0.1)
-        assertTrue(pair.isOver)
+        cheese.pass(0.1)
+        fun place(id: Int) = cheese.machine.frame(id).middle
+        fun carry(id: Int, to: Spot) {
+            val from = place(id)
+            cheese.down(0, from)
+            for (step in 1..20) {
+                cheese.move(0, Spot(from.x + (to.x - from.x) * step / 20, from.y + (to.y - from.y) * step / 20))
+                cheese.pass(FRAME)
+            }
+            cheese.up(0, to)
+        }
+        // Only the mouse can be taken along
+        carry(2, Spot(100.0, 100.0))
+        assertEquals(850.0, cheese.machine.states.getValue(2).x, 0.0)
+        // Into the cat, which sends it home
+        carry(1, place(3))
+        cheese.pass(0.1)
+        assertEquals(150.0, cheese.machine.states.getValue(1).x, 0.0)
+        // Then past it, once it is away
+        repeat(300) { if (cheese.machine.states.getValue(3).y < 800) cheese.pass(FRAME) }
+        carry(1, place(2))
+        cheese.pass(1.2)
+        assertTrue(cheese.isOver)
     }
 
     /** A trap takes the thing out of the finger that holds it. */
     @Test fun aTrapTearsAwayWhatIsHeld() {
-        val recipe = Templates.ALL.first { it.first == "drag" }.second.plus(Thing.Kind.DISC).change(3) { it.copy(x = 500, y = 500) }
+        val recipe = Templates.ALL.first { it.first == "heart" }.second.plus(Thing.Kind.DISC).change(3) { it.copy(x = 500, y = 500) }
         val play = play(recipe.copy(rules = recipe.rules + Rule(When(When.Kind.TOUCHING, 1, 3), then = listOf(Step(Step.Kind.HOME, 1)))))
         play.pass(0.2)
         play.down(0, Spot(0.2 * 867, 240.0))
@@ -491,7 +575,7 @@ class PlayTest {
 
     /** While a clue is read nothing goes on, and what is let go meanwhile is let go. */
     @Test fun aQuestionHoldsTheLevelStill() {
-        val play = play(Templates.ALL.first { it.first == "hold" }.second)
+        val play = play(Templates.ALL.first { it.first == "mule" }.second)
         play.down(0, play.machine.frame(2).middle)
         play.pass(1.0)
         val value = play.machine.states.getValue(1).value
@@ -514,7 +598,7 @@ class PlayTest {
         val recipe = Recipe.first().run { copy(rules = rules + listOf(When.Kind.NEAR, When.Kind.LAMP, When.Kind.TAP).map { Rule(When(it), then = listOf(Step(Step.Kind.BUZZ))) }) }
         assertEquals(emptySet<When.Kind>(), Play.lacks(recipe) { true })
         assertEquals(setOf(When.Kind.NEAR, When.Kind.LAMP), Play.lacks(recipe) { it == When.Kind.TAP || !recipe.uses(it) || it == When.Kind.PRESS || it == When.Kind.AT_LEAST })
-        val rolling = Templates.ALL.first { it.first == "marble" }.second
+        val rolling = Templates.ALL.first { it.first == "penguins" }.second
         assertEquals(setOf(When.Kind.TILT_LEFT), Play.lacks(rolling) { it !in When.OF_MOTION })
     }
 }

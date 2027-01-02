@@ -34,7 +34,8 @@ class RemakeTest {
             .split(Regex("\\bcase\\b|,")).map(String::trim).filter(String::isNotEmpty)
         for ((names, all) in listOf(
             ("When" to "Kind") to When.Kind.entries, ("Step" to "Kind") to Step.Kind.entries, ("Step" to "Tune") to Step.Tune.entries, ("Thing" to "Kind") to Thing.Kind.entries,
-            ("Thing" to "Roam") to Thing.Roam.entries, ("Thing" to "Loose") to Thing.Loose.entries, ("Thing" to "Tint") to Thing.Tint.entries
+            ("Thing" to "Roam") to Thing.Roam.entries, ("Thing" to "Loose") to Thing.Loose.entries, ("Thing" to "Tint") to Thing.Tint.entries,
+            ("Thing" to "Mood") to Thing.Mood.entries
         )) assertEquals("$names", cases(names.first, names.second), all.map { it.key })
         // And what each of them says the other one lacks
         fun listed(name: String) = code.substringAfter("static let $name: Set<Kind> = [").substringBefore("]").split(',').map { it.trim().removePrefix(".") }.toSet()
@@ -42,6 +43,9 @@ class RemakeTest {
         assertEquals(listed("rare"), When.RARE.map { it.key }.toSet())
         val quoted = Regex("\"([^\"]+)\"")
         assertEquals(quoted.findAll(code.substringAfter("static let signs = [").substringBefore("]")).map { it.groupValues[1] }.toList(), Thing.SIGNS)
+        for ((name, all) in listOf("actors" to Thing.ACTORS, "decors" to Recipe.DECORS)) {
+            assertEquals(name, quoted.findAll(code.substringAfter("static let $name = [").substringBefore("]")).map { it.groupValues[1] }.toList(), all)
+        }
         val words = File(ROOT, "ios/ProgressBar/Workshop/Words.swift").readText().substringAfter("let groups").substringBefore("\n    ]")
         assertEquals(quoted.findAll(words).map { it.groupValues[1] }.toList(), Words.GROUPS.flatMap { (name, keys) -> listOf(name) + keys })
     }
