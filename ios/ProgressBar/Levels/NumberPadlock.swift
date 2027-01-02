@@ -78,7 +78,6 @@ final class NumberPadlock: Level {
         }
         if !isRight && time - changed > 1.5 {
             isWaiting = false
-            if isHard { fall(); return }
             // The shackle holds
             chest.resist()
             shake()

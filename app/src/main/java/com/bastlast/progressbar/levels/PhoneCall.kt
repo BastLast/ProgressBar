@@ -31,7 +31,7 @@ import kotlin.math.sqrt
  * The phone rings: answer it. A hand over the sensor is not an ear, so the phone also has to have turned since
  * the level opened, and not to lie flat. The next level waits for the phone to come back in front of the eyes.
  *
- * HARDCORE: nobody is there between two calls; and once they have said all they had to, hang up at once.
+ * HARDCORE: it does not always ring, and nobody is there between two calls.
  */
 class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) {
     private val vibrator by lazy { getSystemService<Vibrator>() }
@@ -46,22 +46,20 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
     private var readings = 0
     private var atFirst: FloatArray? = null
 
-    private var ring = 0f
+    private var ring = RING_EVERY
 
     /** How loud it rings, from 0 to 1, for who has to live beside it. */
     private var noise = 0f
 
-    /** In the hard version: whether the call was taken, and seconds away from the ear, or too long at it. */
+    /** In the hard version: whether the last call was taken. */
     private var isTaken = false
-    private var away = 0f
 
-    /** Whether somebody is calling, or has only just given up. */
-    @VisibleForTesting
-    internal val isCalling get() = !isHard || scene.time % (CALL + SILENCE) in 0.3f..CALL
+    /** Seconds since the last call, in the hard version, where a silence comes before the first one. */
+    private val sinceCall get() = (scene.time - SILENCE).let { if (it < 0) Float.MAX_VALUE else it % (CALL + SILENCE) }
 
-    /** Whether the other one has hung up. */
+    /** Whether somebody is calling. */
     @VisibleForTesting
-    internal val isOver get() = answered
+    internal val isCalling get() = !isHard || sinceCall < CALL
 
     override val fuse = 40
     private var lifted = 0f
@@ -95,7 +93,8 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
         } else {
             val kept = if (readings++ == 0) 0f else SMOOTHING
             gravity.indices.forEach { gravity[it] = gravity[it] * kept + event.values[it] * (1 - kept) }
-            if (readings == SETTLED) {
+            // Not at the ear, as after a fall: it could never be brought back there
+            if (atFirst == null && readings >= SETTLED && !covered) {
                 atFirst = gravity.clone()
             }
         }
@@ -126,7 +125,7 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
 
     private fun step(seconds: Float) {
         noise = noise.towards(if (ringing) 1f else 0f, 14f, seconds)
-        if (isHard && !mind(seconds)) return
+        if (isHard && !mind()) return
         if (answered) {
             if (!covered) {
                 filled = FULL
@@ -149,13 +148,16 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
         ringOn(seconds)
     }
 
-    /** Picked up while it rings, listened to until the end, then put down: whether all goes well so far. */
-    private fun mind(seconds: Float): Boolean {
-        if (!isTaken && atTheEar) {
-            if (isCalling || scene.time % (CALL + SILENCE) < CALL + LATE) isTaken = true else return false.also { fall() }
-        } else if (isTaken) {
-            away = if (answered == atTheEar) away + seconds else 0f
-            if (away > if (answered) HANG_UP else LOST) return false.also { fall() }
+    /**
+     * Picked up while it rings, or hardly later: whether all goes well so far. A call taken stays so until the next one,
+     * even where the ear is lost.
+     */
+    private fun mind(): Boolean {
+        if (isCalling) {
+            isTaken = atTheEar
+        } else if (atTheEar && !isTaken) {
+            if (sinceCall > CALL + LATE) return false.also { fall() }
+            isTaken = true
         }
         return true
     }
@@ -278,12 +280,10 @@ class PhoneCall : SensorLevel(Sensor.TYPE_PROXIMITY, Sensor.TYPE_ACCELEROMETER) 
         /** From the place of a bar, down to the one that is the table. */
         const val TABLE = 168f
 
-        /** In the hard version, in seconds: how long it rings and is silent, how often; how late one may be, how long off the ear, and how long until one hangs up. */
-        const val CALL = 4.6f
+        /** In the hard version, in seconds: how long it rings and is silent, how often; and how late one may be. */
+        const val CALL = 4.5f
         const val SILENCE = 2.8f
         const val RING_OFTEN = 1.5f
         const val LATE = 0.8f
-        const val LOST = 0.4f
-        const val HANG_UP = 2.5f
     }
 }

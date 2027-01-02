@@ -5,11 +5,15 @@ import UIKit
 /// the phone is told neither to fill it in nor to correct it, and it is forgotten with the level. The padlock works out as
 /// the word gets stronger, and the bar is its barbell.
 ///
-/// HARDCORE: no sign may be used twice. Those already typed are written on the bar; one of them again is a fall.
+/// HARDCORE: no sign may be used twice. Those already typed are written on the bar; one of them again
+/// lights up wherever it is, then is a fall.
 final class PasswordStrength: Level, UITextFieldDelegate {
     private let field = UITextField(), box = UIView(), used = Text("", Fonts.heavy(12), .white)
     private var athlete: Picture!, weights: Picture!
     private var isStrong = false
+    /// Whether a sign came twice: it is shown for a while, and nothing more is typed.
+    private var isCaught = false
+    private static let shown = 0.9
     /// How strong the padlock feels, how much it still says no, how far it has lifted its shackle.
     private var muscle: CGFloat = 0, no: CGFloat = 0, open: CGFloat = 0, age: CGFloat = 0
     private static let wide: CGFloat = 340, room: CGFloat = 88
@@ -74,14 +78,14 @@ final class PasswordStrength: Level, UITextFieldDelegate {
     }
 
     @objc private func changed() {
-        guard !isStrong else { return }
+        guard !isStrong, !isCaught else { return }
         let typed = field.text ?? "", new = strength(typed)
         if isHard {
             // Written on the bar: never again
-            var once = ""
-            for sign in typed where !once.contains(sign) { once.append(sign) }
+            var once = "", twice: Character?
+            for sign in typed { if once.contains(sign) { twice = twice ?? sign } else { once.append(sign) } }
             used.set(once.map(String.init).joined(separator: " "))
-            if once.count < typed.count { fall(); return }
+            if let twice { expose(twice); return }
         }
         if new < 100 {
             if typed.count > 5 && new < 60 && new < filled + 3 { refuse() }
@@ -94,6 +98,22 @@ final class PasswordStrength: Level, UITextFieldDelegate {
         tap(.medium)
         athlete.hop(8)
         after(0.4) { [unowned self] in self.filled = 100 }
+    }
+
+    /// Lit in the field and on the bar, for long enough to be seen.
+    private func expose(_ sign: Character) {
+        isCaught = true
+        func lit(_ words: String?, _ font: UIFont?, _ colour: UIColor) -> NSAttributedString {
+            let all = NSMutableAttributedString()
+            for one in words ?? "" {
+                let colours: [NSAttributedString.Key: Any] = one == sign ? [.foregroundColor: paint.ground, .backgroundColor: paint.ink] : [.foregroundColor: colour]
+                all.append(NSAttributedString(string: String(one), attributes: colours.merging([.font: font ?? used.font!]) { $1 }))
+            }
+            return all
+        }
+        field.attributedText = lit(field.text, field.font, paint.ink)
+        used.attributedText = lit(used.text, used.font, paint.onFill)
+        after(PasswordStrength.shown) { [unowned self] in self.fall() }
     }
 
     func textFieldShouldReturn(_ textField: UITextField) -> Bool { if !isStrong { refuse() }; return false }

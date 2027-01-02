@@ -4,14 +4,14 @@ import UIKit
 /// for who it is.
 ///
 /// In the hard version they knock two to five times: as many are to be given back, then silence. Twice. One too many is a
-/// fall; one that was not heard is not, as it may be the phone's fault.
+/// fall; one that was not heard is not, as it may be the phone's fault, nor is the rebound of one.
 final class KnockKnock: Level {
     override var isStepFelt: Bool { false }
 
     /// What the speaker plays, the phone would feel as a knock.
     override func loudness(of sound: Sounds.Name) -> Float { isWon ? 1 : 0 }
 
-    private static let period = 6.0
+    private static let period = 6.0, rebound = 0.15
     private var knocks: [Double] = []
     private var quiet = 0.0
     private var ear = KnockEar()
@@ -71,6 +71,7 @@ final class KnockKnock: Level {
     }
 
     private func heard(_ knock: Double) {
+        if isHard, let last = knocks.last, knock - last < KnockKnock.rebound { return }
         knocks.append(knock)
         guest.knock(false)
         nextKnock = max(nextKnock, time + hard(1.4, 2.5))

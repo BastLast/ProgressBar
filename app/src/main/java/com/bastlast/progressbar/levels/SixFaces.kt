@@ -29,7 +29,8 @@ import kotlin.math.sqrt
  * The phone is a die: hold each of its six faces upwards for a moment. A small phone with pips turns as the real
  * one does, and an acrobat runs to stay on top of it; the bar is its six faces, and the one looking up fills there.
  *
- * HARDCORE: one face at a time, the one that jumps in the bar. Held on another, the acrobat falls.
+ * HARDCORE: one face at a time, the one that jumps in the bar. Held on another, the acrobat falls; but for the two that
+ * let it be read, the screen and the top.
  */
 class SixFaces : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     override val isStepFelt = false
@@ -147,7 +148,8 @@ class SixFaces : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
             isMoved = facing != excused
         }
         if (facing != excused && facing != null) excused = null
-        wrong = if (facing != null && facing !== order.first() && facing !== excused && !facing.isDone) wrong + seconds else 0f
+        val isReadable = facing?.out === FRONT || facing?.out === TOP
+        wrong = if (facing != null && facing !== order.first() && facing !== excused && !isReadable && !facing.isDone) wrong + seconds else 0f
         if (wrong > WRONG_SECONDS) fall()
     }
 
@@ -279,9 +281,9 @@ class SixFaces : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         const val SHAKEN = 2.5f
         const val SMOOTHING = 0.8f
 
-        /** The cosine of 25 degrees. */
-        const val UPWARDS = 0.906f
-        const val HOLD_SECONDS = 0.5f
+        /** The cosine of 30 degrees. */
+        const val UPWARDS = 0.866f
+        const val HOLD_SECONDS = 0.4f
 
         /** From the place of a bar, down to the one they all stand on, and how thick it is. */
         const val FLOOR = 188f

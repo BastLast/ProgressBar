@@ -196,6 +196,30 @@ final class HardTests: XCTestCase {
         XCTAssertNil(game.hard.left, "only once")
     }
 
+    /// Killed each time it jams, as the level suggests, the game remembers how many times it did; a fall forgets it.
+    func testTheJammedBarOutlivesTheGame() {
+        func kill() { level.leftAlone(); start(); game.climb() }
+        climb(to: 99)
+        pass(4)
+        XCTAssertEqual(reads("reading"), "99 %")
+        XCTAssertEqual(own.integer(forKey: "jams"), 1, "on the disk: a killed game keeps nothing else")
+        kill()
+        pass(0.1)
+        XCTAssertTrue((50...60).contains(level.filled), "it starts again from the middle: \(level.filled)")
+        pass(4)
+        XCTAssertEqual(reads("reading"), "99 %", "and jams once more")
+        level.fall()
+        pass(Hardcore.rest + 0.1)
+        XCTAssertLessThan(level.filled, 30)
+        pass(4)
+        kill()
+        pass(4)
+        kill()
+        pass(2)
+        XCTAssertEqual(game.hard.next, 100)
+        XCTAssertEqual(game.hard.total, 1)
+    }
+
     func testTheEndKeepsTheBestClimb() {
         XCTAssertNil(game.hard.best)
         climb(to: 100)

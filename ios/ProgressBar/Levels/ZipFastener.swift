@@ -3,7 +3,7 @@ import UIKit
 /// The bar is the zip of a suitcase much too full, to be closed. It bites what hangs out on the way, twice: pulling harder
 /// does nothing, it has to go back a little first, as on a coat.
 ///
-/// HARDCORE: twice as many clothes, no forcing at all, and the suitcase opens again as soon as it is let go.
+/// HARDCORE: twice as many clothes, no forcing them, and the suitcase opens again as soon as it is let go.
 final class ZipFastener: Level {
     /// Where what hangs out is.
     var threads: [CGFloat] { hard([0.47, 0.8], [0.25, 0.45, 0.65, 0.85]) }
@@ -75,7 +75,7 @@ final class ZipFastener: Level {
                 Sounds.shared.play(.knock)
                 tap(.medium)
             }
-            strain = ((goal - limit) / hard(0.12, 0.06)).clamped(0, 1)
+            strain = ((goal - limit) / 0.12).clamped(0, 1)
             if strain == 1 && !isHurt {
                 isHurt = true
                 shake(zip)

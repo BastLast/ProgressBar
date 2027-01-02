@@ -31,7 +31,7 @@ import kotlin.random.Random
  * [DoorGuest] for who it is.
  *
  * In the hard version they knock two to five times: as many are to be given back, then silence. Twice. One too many is a
- * fall; one that was not heard is not, as it may be the phone's fault.
+ * fall; one that was not heard is not, as it may be the phone's fault, nor is the rebound of one.
  */
 class KnockKnock : Level(), SensorEventListener {
     override val isStepFelt = false
@@ -160,6 +160,7 @@ class KnockKnock : Level(), SensorEventListener {
     }
 
     private fun knocked(time: Long) {
+        if (isHard && time - lastKnock < REBOUND_MS) return
         knocks = if (time - lastKnock > BETWEEN_KNOCKS_MS) 1 else knocks + 1
         lastKnock = time
         guest.knock(false)
@@ -256,6 +257,7 @@ class KnockKnock : Level(), SensorEventListener {
         const val STRAIGHT = 0.5
 
         const val BETWEEN_KNOCKS_MS = 1_500L
+        const val REBOUND_MS = 150L
 
         const val KNOCK_MS = 35L
         const val RHYTHM_MS = 280L

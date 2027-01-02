@@ -128,9 +128,7 @@ extension SolveTests {
                 self.wait(1)
                 self.waitFor { phone.isCalling }
                 self.hold = self.held(-0.9, 0.1, 0.35)
-                self.waitFor { phone.isOver }
-                self.hold = Motion()
-                self.wait(1)
+                self.wait(3)
             },
             98: {
                 let robot = self.level as! StuckButton
@@ -159,5 +157,63 @@ extension SolveTests {
                 }
             }
         ]
+    }
+
+    /// Between two calls there is nobody; and a sensor that blinks loses neither the call nor what was heard.
+    func testThePhoneIsAnsweredWhileItRings() {
+        for isCalled in [true, false] {
+            openHard(61)
+            let phone = level as! PhoneCall
+            waitFor { phone.isCalling }
+            if !isCalled { waitFor { !phone.isCalling }; wait(1) }
+            hold = held(-0.9, 0.1, 0.35)
+            for _ in 0..<8 where !isOver { sensors.near = true; wait(0.35); sensors.near = false; wait(0.05) }
+            XCTAssertEqual(isWon, isCalled)
+            XCTAssertEqual(falls, isCalled ? 0 : 1)
+            hold = Motion()
+        }
+    }
+
+    /// The face asked is read on the screen, flat or upright: neither is ever a wrong one.
+    func testTheFacesThatLetTheOthersBeRead() {
+        openHard(66)
+        let die = level as! SixFaces
+        let faces = [[0, 0, 1], [0, 1, 0], [1, 0, 0]] as [SIMD3<Double>]
+        func show(_ face: SIMD3<Double>, _ seconds: Double) { hold = held(face.x, face.y, face.z); wait(seconds) }
+        for face in faces.prefix(2) + faces.prefix(2) { show(face, 3) }
+        XCTAssertEqual(falls, 0)
+        show(die.asked == faces[2] ? -faces[2] : faces[2], 2)
+        XCTAssertEqual(falls, 1, "on its side, which nobody asked for")
+        hold = Motion()
+    }
+
+    /// The bar says that it goes, and a finger already on its way is not to blame; any later, it is.
+    func testTheShortBarGoes() {
+        for (late, cost) in [(0.2, 0), (0.5, 1)] as [(Double, Int)] {
+            openHard(75)
+            wait(2.8)
+            let bar = find("stuck"), place = middle("stuck")
+            waitFor { bar.transform != .identity }
+            XCTAssertTrue(find("stuck") === bar, "it trembles before it goes")
+            waitFor { self.find("stuck") !== bar }
+            wait(late)
+            tap(place)
+            wait(0.1)
+            // The new one may be just beside
+            if level.isWon || middle("stuck").distance(to: place) < 70 { continue }
+            XCTAssertEqual(falls, cost, "\(late) s late")
+        }
+    }
+
+    /// The bite is felt well before pulling harder is a fall.
+    func testTheZipIsForced() {
+        for (further, cost) in [(0.1, 0), (0.14, 1)] as [(CGFloat, Int)] {
+            openHard(78)
+            wait(1.6)
+            let zip = level as! ZipFastener, from = zip.slider
+            drag([from, at(level.barLeft + (zip.threads[0] + further) * level.barWidth, from.y)], in: 0.5, up: false)
+            XCTAssertTrue(zip.isStuck)
+            XCTAssertEqual(falls, cost)
+        }
     }
 }

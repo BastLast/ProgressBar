@@ -42,11 +42,19 @@ extension SolveTests {
             wait(1.6)
             waitFor { !cat.isWatched }
             waitFor { cat.isWatched }
-            if !isRash { waitFor { !cat.isWatched } }
+            if isRash { wait(0.6) } else { waitFor { !cat.isWatched } }
             runMouse(way)
             wait(1.5)
             XCTAssertEqual(falls, 1, isRash ? "it was about to look" : "into the cat")
         }
+        // Begun while it still snored, or hardly later
+        openHard(90)
+        let cat = level as! AroundTheScreen
+        waitFor { cat.isWatched }
+        runMouse(-200)
+        wait(2)
+        XCTAssertEqual(falls, 0, "a run already begun has the time to end")
+        XCTAssertEqual(level.filled, 25)
     }
 
     /// Smoke says it well before, and letting go in time costs nothing.

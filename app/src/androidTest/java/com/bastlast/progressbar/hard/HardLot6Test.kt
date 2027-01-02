@@ -4,6 +4,7 @@ import android.app.Activity
 import android.hardware.Sensor
 import android.os.SystemClock
 import android.view.MotionEvent
+import android.widget.ProgressBar
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bastlast.progressbar.R
 import com.bastlast.progressbar.levels.FakeEnding
@@ -21,6 +22,8 @@ import kotlin.math.PI
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.sin
+import org.junit.Assert.assertEquals
+import org.junit.Test
 import org.junit.runner.RunWith
 
 /** Places 64, 70 to 81. See [HardPlayer], and [Hard0Test] for examples. */
@@ -125,7 +128,7 @@ class HardLot6Test : HardPlayer() {
             val phone = this as PhoneCall
             held(800, 0f, 5f, 8f)
             waitFor { phone.isCalling }
-            answer(atMost = 25_000) { phone.isOver }
+            answer { findViewById<ProgressBar>(R.id.bar).progress >= 99 }
             react()
             // Back in front of the eyes
             feel(0f, 8f, 0f, Sensor.TYPE_PROXIMITY)
@@ -191,6 +194,28 @@ class HardLot6Test : HardPlayer() {
         60 to "a good throw stays one: the basket only has to be followed, and a miss costs"
     )
 
+    @Test fun theFacesThatLetTheOthersBeRead() {
+        openHard(66).run {
+            for (turn in 0..3) if (turn % 2 == 0) held(2_500, 0f, 0f, 9.8f) else held(2_500, 0f, 9.8f, 0f)
+            assertEquals(0, falls)
+            val side = if (onScreen { (this as SixFaces).asked }?.x == 1f) -9.8f else 9.8f
+            held(4_000, side, 0f, 0f)
+        }
+        assertEquals("on its side, which nobody asked for", 1, falls)
+    }
+
+    @Test fun nobodyIsThereBetweenTwoCalls() {
+        openHard(61).run {
+            val phone = this as PhoneCall
+            held(800, 0f, 5f, 8f)
+            waitFor { phone.isCalling }
+            waitFor { !phone.isCalling }
+            rest(1_000)
+            answer { false }
+        }
+        assertEquals(1, falls)
+    }
+
     /** In a tenth of a second, as the events say it even where they come late. */
     private fun Activity.toss(from: Pair<Float, Float>, goal: Pair<Float, Float>) {
         val down = SystemClock.uptimeMillis()
@@ -222,10 +247,10 @@ class HardLot6Test : HardPlayer() {
         send(MotionEvent.ACTION_UP, down, far)
     }
 
-    /** Held at the ear, for as long as there is something to hear, and that long at most. */
-    private fun Activity.answer(atMost: Long = 6_000, isOverThere: () -> Boolean) {
+    /** Held at the ear, for as long as there is something to hear. */
+    private fun Activity.answer(isOverThere: () -> Boolean) {
         feel(0f, 0f, 0f, Sensor.TYPE_PROXIMITY)
-        val limit = SystemClock.uptimeMillis() + atMost
+        val limit = SystemClock.uptimeMillis() + 6_000
         while (!isOver && !onScreen(isOverThere) && SystemClock.uptimeMillis() < limit) held(50, -9f, 1f, 3f)
     }
 

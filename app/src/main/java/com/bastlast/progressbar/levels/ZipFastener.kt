@@ -23,7 +23,7 @@ import kotlin.math.sin
  * The bar is the zip of a suitcase much too full, to be closed. It bites what hangs out on the way, twice: pulling harder
  * does nothing, it has to go back a little first, as on a coat.
  *
- * HARDCORE: twice as many clothes, no forcing at all, and the suitcase opens again as soon as it is let go.
+ * HARDCORE: twice as many clothes, no forcing them, and the suitcase opens again as soon as it is let go.
  */
 class ZipFastener : Level() {
     @VisibleForTesting
@@ -118,7 +118,7 @@ class ZipFastener : Level() {
                 play(Sound.KNOCK, 1.5f)
                 scene.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
             }
-            strain = ((goal - limit) / hard(FORCED, FORCED_HARD)).coerceIn(0f, 1f)
+            strain = ((goal - limit) / FORCED).coerceIn(0f, 1f)
             if (strain == 1f && !isHurt) {
                 isHurt = true
                 shake()
@@ -223,9 +223,8 @@ class ZipFastener : Level() {
         const val BACK = 0.08f
         private const val FORCED = 0.12f
 
-        /** In the hard version: what hangs out, how little it may be forced, and how fast it opens again. */
+        /** In the hard version: what hangs out, and how fast it opens again. */
         val THREADS_HARD = listOf(0.25f, 0.45f, 0.65f, 0.85f)
-        private const val FORCED_HARD = 0.06f
         private const val PUSHED = 0.12f
 
         private const val WIDE = 16f
