@@ -16,6 +16,7 @@ import com.bastlast.progressbar.levels.NumberPadlock
 import com.bastlast.progressbar.levels.SliceBar
 import com.bastlast.progressbar.levels.SlowSnail
 import com.bastlast.progressbar.levels.TapeMeasure
+import com.bastlast.progressbar.levels.WavingHand
 import kotlin.math.PI
 import kotlin.math.hypot
 import kotlin.math.sin
@@ -27,12 +28,20 @@ import org.junit.runner.RunWith
 /**
  * The great redraw, lot 4: 68 46 52 39 54 43 38, and 74 21 57 33 6. See [HardPlayer], and [Hard0Test] for examples.
  *
- * Not played here, for want of what they feel: the knocks (38), a hand over the phone (21), the
- * light of the room (6). Their twins on iPhone are, and scripts/play-sensors.sh plays the game itself.
+ * Not played here, for want of what they feel: the knocks (38), the light of the room (6). Their twins on iPhone are, and scripts/play-sensors.sh plays the game itself.
  */
 @RunWith(AndroidJUnit4::class)
 class HardLot4Test : HardPlayer() {
     override val ways = mapOf<Int, Activity.() -> Unit>(
+        // A hand on theirs while it is there
+        21 to {
+            val train = this as WavingHand
+            for (window in 0..4) {
+                waitFor { train.isAwaited }
+                press(near(onScreen { train.pane(window) }.let { on(it.x, it.y) }), heldFor = 950)
+                rest(100)
+            }
+        },
         // A slide along each row, then the one of the number
         68 to {
             react()
