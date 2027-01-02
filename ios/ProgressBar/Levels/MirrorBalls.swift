@@ -3,7 +3,8 @@ import UIKit
 /// Two penguins that mirror each other on the ice, and two fishing holes that only take them together: a wall of snow sets
 /// them right.
 ///
-/// HARDCORE: the holes are never at the same place, and ask for a better aim.
+/// HARDCORE: the holes do not face each other. On the left a block of ice holds one penguin back while the other slides on:
+/// that is what sets how far apart they are, where the walls only bring them together.
 final class MirrorBalls: Level {
     static let radius: CGFloat = 17
     /// Where it is, how fast it slides, and which way it looks.
@@ -20,9 +21,17 @@ final class MirrorBalls: Level {
     private var last: CGPoint?
     private var side = 0
     private var isIn: Bool { dived != nil }
-    private lazy var spot = isHard ? CGPoint(x: .random(in: 0.2...0.48), y: .random(in: 0.28...0.72)) : CGPoint(x: 0.6, y: 0.42)
-    var hole: CGPoint { CGPoint(x: room.width * spot.x, y: room.height * spot.y) }
-    override var fuse: Double { 45 }
+    /// Where the hole of each side is, as shares of its ice.
+    private lazy var spots: [CGPoint] = {
+        guard isHard else { return [CGPoint(x: 0.6, y: 0.42), CGPoint(x: 0.6, y: 0.42)] }
+        let left = CGPoint(x: .random(in: 0.68...0.84), y: .random(in: 0.24...0.4))
+        return [left, CGPoint(x: .random(in: 0.24...0.48), y: left.y + .random(in: 0.2...0.36))]
+    }()
+    func hole(_ side: Int) -> CGPoint { CGPoint(x: room.width * spots[side].x, y: room.height * spots[side].y) }
+    /// The middle of the block of ice, and half its side.
+    static let block: CGFloat = 24
+    var blockAt: CGPoint? { isHard ? CGPoint(x: room.width * 0.42, y: room.height * 0.5) : nil }
+    override var fuse: Double { 60 }
 
     override func build() {
         top = barY + 34
@@ -50,17 +59,30 @@ final class MirrorBalls: Level {
         guard let last, !isIn else { return }
         self.last = p
         let away = (p.x - last.x) * (side == 0 ? -1 : 1), edge = MirrorBalls.radius + 3
+        // Little by little, or a quick hand would go through the block
+        let steps = max(1, (max(abs(away), abs(p.y - last.y)) / 2).rounded(.up))
         for index in balls.indices {
-            balls[index].at.x = (balls[index].at.x + away).clamped(edge, room.width - edge)
-            balls[index].at.y = (balls[index].at.y + p.y - last.y).clamped(edge, room.height - edge)
+            for _ in 0..<Int(steps) {
+                let from = balls[index].at
+                balls[index].at.x = stopped(CGPoint(x: (from.x + away / steps).clamped(edge, room.width - edge), y: from.y), index)
+                    ? from.x : (from.x + away / steps).clamped(edge, room.width - edge)
+                let x = balls[index].at.x, y = (from.y + (p.y - last.y) / steps).clamped(edge, room.height - edge)
+                if !stopped(CGPoint(x: x, y: y), index) { balls[index].at.y = y }
+            }
             balls[index].view.center = place(balls[index].at, index)
         }
-        near = balls.map { $0.at.distance(to: hole) < hard(15, 9) }
+        near = balls.enumerated().map { $1.at.distance(to: hole($0)) < 15 }
         filled = near.contains(true) ? 50 : 0
         guard near == [true, true] else { return }
         dived = 0
         tap(.medium)
         after(0.45) { [unowned self] in self.filled = 100 }
+    }
+
+    /// By the block, which is on the left.
+    private func stopped(_ p: CGPoint, _ side: Int) -> Bool {
+        guard side == 0, let block = blockAt else { return false }
+        return abs(p.x - block.x) < MirrorBalls.block + MirrorBalls.radius && abs(p.y - block.y) < MirrorBalls.block + MirrorBalls.radius
     }
 
     override func up(_ p: CGPoint) { last = nil }

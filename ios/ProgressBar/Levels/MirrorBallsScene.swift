@@ -27,12 +27,13 @@ extension MirrorBalls {
                 on.circle(inner + side * self.room.width * (1 - x), high - 1, size * 0.8, wall)
             }
             // The fishing hole, as deep as it is dark
-            let x = side * (gap + hole.x), y = high + hole.y
+            let hole = self.hole(side < 0 ? 0 : 1), x = side * (gap + hole.x), y = high + hole.y
             on.oval(x - 31, y - 20, x + 31, y + 23, on.shade(0.5))
             on.oval(x - 26, y - 16, x + 26, y + 17, paint.ground)
             on.oval(x - 26, y - 9, x + 26, y + 17, on.shade(0.2))
             on.stroke(.from(x - 12, y + 5) { $0.bend(x - 6, y + 1, x, y + 5); $0.bend(x + 6, y + 9, x + 12, y + 5) }, on.shade(0.5), 2.5)
         }
+        if let block = blockAt { self.block(on, -gap - block.x, high + block.y) }
         // The crack is the mirror
         var crack: [CGPoint] = [CGPoint(x: 0, y: high - 6)]
         while crack.last!.y < low + 20 { crack.append(CGPoint(x: crack.count % 2 == 0 ? -5 : 5, y: crack.last!.y + 17)) }
@@ -41,6 +42,16 @@ extension MirrorBalls {
         crack.dropFirst().forEach { path.addLine(to: $0) }
         on.stroke(path, on.shade(0.4), 3)
         far(on)
+    }
+
+    /// Cut out of the ice, and left there.
+    private func block(_ on: Picture, _ x: CGFloat, _ y: CGFloat) {
+        let half = MirrorBalls.block
+        on.box(x - half - 2, y - half + 6, x + half + 2, y + half + 9, 8, paint.ground)
+        on.box(x - half, y - half + 8, x + half, y + half + 6, 7, on.shade(0.42))
+        on.box(x - half, y - half - 4, x + half, y + half - 8, 7, on.shade(0.66))
+        on.stroke(x - half + 9, y + half - 17, x - 2, y - half + 6, on.shade(0.85), 4)
+        on.stroke(x + 4, y + half - 17, x + 12, y, on.shade(0.85), 3)
     }
 
     /// The land of ice, beyond the bar, and the igloo they come from.
@@ -63,7 +74,7 @@ extension MirrorBalls {
     func penguins(_ on: Picture) {
         let high = top - barY
         for (index, ball) in balls.enumerated() {
-            let side: CGFloat = index == 0 ? -1 : 1, place = dived == nil ? ball.at : hole, x = side * (gap + place.x), y = high + place.y
+            let side: CGFloat = index == 0 ? -1 : 1, hole = self.hole(index), place = dived == nil ? ball.at : hole, x = side * (gap + place.x), y = high + place.y
             if near[index] && dived == nil { on.stroke(.init(ovalIn: CGRect(x: side * (gap + hole.x) - 34, y: high + hole.y - 23, width: 68, height: 49)), paint.fill, 5) }
             guard let since = dived.map({ CGFloat($0) }) else {
                 let fast = ball.speed.x * side

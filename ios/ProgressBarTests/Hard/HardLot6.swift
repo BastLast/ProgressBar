@@ -15,15 +15,28 @@ extension SolveTests {
     var hardLot6: [Int: () -> Void] {
         [
             101: {
-                // Both into the lower outer corners, then to the holes, until the eye is pleased
-                let rink = self.level as! MirrorBalls, a = self.near(self.at(self.level.W * 0.25, self.level.barY + 60))
-                self.wait(0.4)
-                self.react()
-                self.drag([a, self.at(a.x - 400, a.y + 400)], in: 0.5)
-                for _ in 0..<12 where !self.isOver {
+                let rink = self.level as! MirrorBalls, high = rink.room.height, half = MirrorBalls.block + MirrorBalls.radius, block = rink.blockAt!
+                // So far from the mirror, and so far down, as any hand would: both follow
+                func slide(_ x: CGFloat, _ y: CGFloat) {
+                    guard !self.isOver else { return }
+                    let from = self.near(self.at(self.level.W * 0.25, self.level.barY + 120))
                     self.react()
-                    let ball = self.middle("ball0"), goal = self.near(rink.place(rink.hole, 0))
-                    self.drag([ball, goal], in: 0.5)
+                    self.drag([from, self.at(from.x - x, from.y + y)], in: 0.3 + Double(max(abs(x), abs(y))) / 700)
+                }
+                self.wait(0.4)
+                for _ in 0..<4 where !self.isOver {
+                    // Both in the corner by the mirror
+                    slide(0, -400); slide(-400, 0)
+                    let apart = CGPoint(x: rink.hole(0).x - rink.hole(1).x, y: rink.hole(1).y - rink.hole(0).y)
+                    // Over the block, then down: the left one is held back
+                    slide(block.x - rink.balls[0].at.x, 0)
+                    slide(0, block.y - half - rink.balls[0].at.y + apart.y)
+                    slide(0, -3)
+                    // Round it, beside it, then towards the mirror: held back again
+                    slide(block.x + half + 12 - rink.balls[0].at.x, 0)
+                    slide(0, min(block.y, high) - rink.balls[0].at.y)
+                    slide(-(rink.balls[0].at.x - block.x - half) - (apart.x - (rink.balls[0].at.x - rink.balls[1].at.x)), 0)
+                    for _ in 0..<5 where !self.isOver { slide(rink.hole(0).x - rink.balls[0].at.x, rink.hole(0).y - rink.balls[0].at.y) }
                 }
             },
             80: {
