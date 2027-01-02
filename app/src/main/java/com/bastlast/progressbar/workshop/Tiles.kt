@@ -92,7 +92,8 @@ class Tile(private val page: Page, private val wide: Int, private val high: Int)
         }
         if (caption != null) {
             layoutParams.height = high + page.dp(CAPTION)
-            addView(caption(caption, inks.ink), LayoutParams(LayoutParams.MATCH_PARENT, page.dp(CAPTION), Gravity.BOTTOM))
+            // On the page, and not on the level
+            addView(caption(caption, page.paint(R.attr.ink)), LayoutParams(LayoutParams.MATCH_PARENT, page.dp(CAPTION), Gravity.BOTTOM))
         }
         if (rank != null) badge("$rank", null, inks)
         contentDescription = caption ?: ((if (rank == null) "" else "$rank. ") + (recipe?.clue?.takeIf { it.isNotEmpty() }?.let(page::read) ?: page.words("w_one_level")))

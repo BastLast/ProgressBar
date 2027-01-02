@@ -338,6 +338,8 @@ internal class LostGuest(private val level: Level, private val tells: () -> Unit
         }
         x = bar.right - (AWAY + WIDE / 2) * unit
         y = bar.top - ABOVE * unit
+        // The clues are about it: they stay beside it, or a finger that goes for it would pass over the level
+        level.findViewById<View>(R.id.hints).translationX = -(AWAY + BESIDE) * unit
     }
 
     /** Well around it: it is much smaller than a finger. */
@@ -383,6 +385,9 @@ internal class LostGuest(private val level: Level, private val tells: () -> Unit
 
         /** From its middle to the end of the bar. */
         private const val AWAY = 36f
+
+        /** From its middle to the clues. */
+        private const val BESIDE = 50f
 
         /** It jumps, then gives up: how much of each, so many seconds after the finger. */
         fun fright(since: Float) = max(0f, min(1f, since * 12) - max(0f, since - 0.35f) * 5)

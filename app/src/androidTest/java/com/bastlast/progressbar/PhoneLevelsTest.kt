@@ -649,6 +649,8 @@ class PhoneLevelsTest : LevelPlayer() {
 
     /** By the list of levels, as anyone goes there. */
     @Test fun ninetyNine_throughLevelOne() {
+        // Another test may have left this level without winning it
+        context.getSharedPreferences("achievements", Context.MODE_PRIVATE).edit(commit = true) { clear() }
         fled().run { onScreen { finish() } }
         open(Intent(context, LevelChoice::class.java)).let { list -> onScreen { list.findViewById<ViewGroup>(R.id.levels).getChildAt(0).performClick() } }
         assertTrue(waitUntil { shown() is OneButton })
@@ -694,7 +696,7 @@ class PhoneLevelsTest : LevelPlayer() {
         shown()!!.let { again -> onScreen { again.recreate() } }
         rest(2_500)
         Look.choose(context, Look.COLOUR)
-        assertEquals(NinetyNine.Phase.GONE, onScreen { (shown() as NinetyNine).phase })
+        assertEquals(NinetyNine.Phase.GONE, (shown() as NinetyNine).let { level -> onScreen { level.phase } })
         assertEquals(99, shown()!!.filled())
         assertFalse(hasWon(99))
     }
@@ -709,5 +711,19 @@ class PhoneLevelsTest : LevelPlayer() {
         assertFalse(hasWon(1))
         assertEquals("it is still there", LostPercent.FLED, LostPercent.of(context))
         assertNull("not in the HARDCORE mode", (open(Mode.PRACTICE.open(context, OneButton::class.java)) as OneButton).let { onScreen { it.guest } })
+    }
+
+    /** The finger that goes for it must not find "Skip this level" there. */
+    @Test fun ninetyNine_theCluesLeaveRoomForIt() {
+        LostPercent.write(context, LostPercent.FLED)
+        open(1).run {
+            repeat(2) { onScreen { (this as OneButton).help(findViewById(R.id.help)); findViewById<android.view.View>(R.id.yes).performClick() } }
+            rest(700)
+            val (clues, its) = onScreen { listOf<android.view.View>(findViewById(R.id.hints), (this as OneButton).guest!!).map { view -> android.graphics.Rect().also(view::getGlobalVisibleRect) } }
+            assertTrue("$clues and $its", clues.right <= its.centerX() - its.width() / 3)
+            (this as OneButton).touchTheGuest()
+        }
+        assertTrue("it is caught, and no level passed over", waitUntil { LostPercent.of(context) != LostPercent.FLED })
+        assertWon(99)
     }
 }
