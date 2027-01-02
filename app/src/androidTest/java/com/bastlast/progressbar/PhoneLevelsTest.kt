@@ -386,7 +386,8 @@ class PhoneLevelsTest : LevelPlayer() {
     /** Where the sensor feels nothing, the way it is held is enough; where it always feels something, so is bringing it back. */
     @Test fun phoneCall_withoutTheSensor() = play(61) {
         lay(1_000, 0f, 5f, 8f)
-        lay(9_000, 1f, 9.6f, -1f)
+        // On its end, as at the ear, and not on its side as one plays
+        lay(9_000, 9.6f, 1f, -1f)
         lay(1_500, 0f, 5f, 8f)
     }
 

@@ -79,8 +79,14 @@ class CameraHole : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     }
 
     override fun onResume() {
-        readings = 0
+        forget()
         super.onResume()
+    }
+
+    /** How the phone is held is taken anew. */
+    @VisibleForTesting
+    internal fun forget() {
+        readings = 0
     }
 
     override fun onSensorChanged(event: SensorEvent) {

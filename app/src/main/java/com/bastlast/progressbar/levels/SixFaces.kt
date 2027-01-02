@@ -82,6 +82,13 @@ class SixFaces : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private var excused: Face? = null
     private var isMoved = false
 
+    /** As if nobody had held the phone yet: that of the tests stands on a side by itself. */
+    @VisibleForTesting
+    internal fun forget() {
+        excused = null
+        isMoved = false
+    }
+
     /** Where the sky has to be, seen from the phone, along the axes of the screen. */
     @VisibleForTesting
     internal val asked get() = order.firstOrNull()?.out
