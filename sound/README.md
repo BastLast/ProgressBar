@@ -28,6 +28,7 @@ Il faut `numpy`. Le script refuse un son trop fort, trop faible, décalé ou qui
 | `level_61_ring` | 61 : le téléphone sonne ; coupé dès que le capteur est couvert | 0.45 | 280 ms | -11.5 dB |
 | `level_63_peel` | 63 : l'autocollant se décolle | 0.45 | 170 ms | -7.3 dB |
 | `level_65_click` | 65 : la souris clique | 0.5 | 45 ms | -6.5 dB |
+| `level_12_pop` | 12 : le bouchon saute | 0.6 | 240 ms | -6.2 dB |
 | `level_13_whistle` | 13 : la bouilloire siffle | 0.4 | 850 ms | -16.1 dB |
 | `level_15_drum` | 15 : le tambour ; 17 : les haut-parleurs de la radio | 0.6 | 200 ms | -3.3 dB |
 | `level_15_cymbal` | 15 : la cymbale | 0.4 | 400 ms | -8.1 dB |

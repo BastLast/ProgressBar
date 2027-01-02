@@ -154,6 +154,13 @@ def reed(pitch, seconds, levels, attack=0.02, release=0.05, rate=RATE):
     return note * rise(t, attack) * rise(seconds - t, release)
 
 
+def level_12_pop():
+    # The cork, then all that was behind it
+    t = moments(0.24)
+    cork = bell(430, 0.1, 0.022, 0.002, ((1, 1.0), (2.1, 0.3)), glide=0.9)
+    return mix(0.24, (0, 1, cork), (0.012, 0.35, hiss(0.228, 2500, 8000, 12) * np.exp(-t[:int(0.228 * RATE)] / 0.09)))
+
+
 def level_13_whistle():
     t = moments(0.85)
     pitch = 1500 + 900 * rise(t, 0.3) + 40 * np.sin(2 * np.pi * 19 * t)
@@ -247,6 +254,7 @@ SOUNDS = [
     (level_61_ring, 0.45, "61 : le téléphone sonne ; coupé dès que le capteur est couvert"),
     (level_63_peel, 0.45, "63 : l'autocollant se décolle"),
     (level_65_click, 0.5, "65 : la souris clique"),
+    (level_12_pop, 0.6, "12 : le bouchon saute"),
     (level_13_whistle, 0.4, "13 : la bouilloire siffle"),
     (level_15_drum, 0.6, "15 : le tambour ; 17 : les haut-parleurs de la radio"),
     (level_15_cymbal, 0.4, "15 : la cymbale"),

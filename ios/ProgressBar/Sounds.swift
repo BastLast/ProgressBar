@@ -27,7 +27,7 @@ final class Sounds {
         case purr = "level_97_purr_sleepy", purrActive = "level_97_purr_active"
         /// Goes round too, as high as its slide is short.
         case trombone = "level_8_trombone"
-        case whistle = "level_13_whistle", drum = "level_15_drum", cymbal = "level_15_cymbal", accordion = "level_22_accordion"
+        case pop = "level_12_pop", whistle = "level_13_whistle", drum = "level_15_drum", cymbal = "level_15_cymbal", accordion = "level_22_accordion"
         case bell = "level_32_bell", horn = "level_37_horn", parrot = "level_52_parrot", cuckoo = "level_58_cuckoo"
         case spark = "level_66_spark", tune = "level_84_tune"
 
@@ -41,7 +41,7 @@ final class Sounds {
             case .purr: return 1
             case .purrActive, .bell: return 0.7
             case .trombone, .whistle, .cymbal, .horn: return 0.4
-            case .drum: return 0.6
+            case .drum, .pop: return 0.6
             case .accordion: return 0.35
             case .parrot: return 0.45
             case .cuckoo: return 0.55
