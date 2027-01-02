@@ -253,10 +253,14 @@ final class LostGuest {
     var isCaught: Bool { caughtFor >= 0 }
     /// Seconds from the finger to the way back.
     static let surprise: CGFloat = 1.1
+    /// Where it stops the bar, in percent, and seconds since it last did.
+    let stop: Double
+    private var bumpedFor: CGFloat = 1
 
     init(_ level: Level) {
         x = level.W / 2 + level.barWidth / 2 - 36
         y = level.barY - 8
+        stop = Double((1 - 58 / level.barWidth) * 100)
         picture = Picture(level, CGRect(x: level.barWidth / 2 - 86, y: -120, width: 100, height: 150)) { [unowned self] in self.draw(Crayon(on: $0, time: self.age)) }
         picture.named("lost")
         picture.isAccessibilityElement = true
@@ -268,11 +272,12 @@ final class LostGuest {
         var pose = PercentPose()
         let since = max(0, caughtFor)
         pose.x = x - picture.superview!.bounds.width / 2
-        pose.y = -8
+        let laugh = isCaught ? 0 : max(0, 1 - bumpedFor)
+        pose.y = -8 - 9 * laugh * abs(sin(bumpedFor * 16))
         pose.isSeated = true
         pose.fright = isCaught ? LostGuest.fright(since) : 0
         pose.sad = LostGuest.regret(since)
-        pose.gazeX = isCaught ? 0 : sin(age * 1.1)
+        pose.gazeX = isCaught ? 0 : laugh > 0 ? -0.8 : sin(age * 1.1)
         pose.gazeY = isCaught ? 0 : 0.3 * sin(age * 0.7)
         crayon.percent(pose, crayon.fill, crayon.onFill)
     }
@@ -285,9 +290,11 @@ final class LostGuest {
     func isUnder(_ p: CGPoint) -> Bool { !isCaught && abs(p.x - x) < 48 && p.y > y - 84 && p.y < y + 46 }
 
     func startle() { caughtFor = 0 }
+    func bump() { bumpedFor = 0 }
 
     func live(_ dt: Double) {
         age += CGFloat(dt)
+        bumpedFor = min(1, bumpedFor + CGFloat(dt) * 1.1)
         if isCaught { caughtFor += CGFloat(dt) }
         picture.redraw()
     }

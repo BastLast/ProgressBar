@@ -356,9 +356,12 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         moved?.let { getSystemService<SensorManager>()?.unregisterListener(it) }
     }
 
+    /** What is told of this level, from where to look to what to think of. */
+    protected open fun clues(): List<String> = javaClass.hints(this)
+
     /** A player who has searched for a while is offered a clue, then a plainer one, and the way out. */
     open fun help(view: View) {
-        if (won || asking || clues >= javaClass.hints(this).size) {
+        if (won || asking || clues >= clues().size) {
             return
         }
         // One read already is shown again at once
@@ -376,7 +379,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
             Achievements.readHint(this)
             TheShop.count(this)
         }
-        val hints = javaClass.hints(this)
+        val hints = clues()
         // The bar of a few levels is higher than elsewhere: less is written, side by side
         val isCramped = bar.top < findViewById<View>(R.id.level).height / 3
         findViewById<LinearLayout>(R.id.ways).run {
@@ -410,7 +413,7 @@ abstract class Level(@param:LayoutRes private val controls: Int = 0, @param:Stri
         if (won || inRun || clues > 0 || read == 0 || freeClues > 0 || javaClass.id in Progress.won(this)) {
             return
         }
-        clues = read.coerceAtMost(javaClass.hints(this).size) - 1
+        clues = read.coerceAtMost(clues().size) - 1
         showHint(isHeard = false)
     }
 

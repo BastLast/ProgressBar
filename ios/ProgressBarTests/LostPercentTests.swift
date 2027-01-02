@@ -47,6 +47,36 @@ extension SolveTests {
         game.view.layoutIfNeeded()
     }
 
+    func testLevelOneIsAsAlwaysWithoutIt() {
+        open(1)
+        wait(0.5)
+        XCTAssertNil((level as! OneButton).guest)
+        touchTheGuest()
+        wait(2)
+        XCTAssertEqual(level.id, 1)
+        game.progress.lostPercent = .fled
+        game.play(1, mode: .practice)
+        XCTAssertNil((level as! OneButton).guest, "not in the HARDCORE mode")
+    }
+
+    /// It sits at the end of the bar, which cannot be full as long as it is there.
+    func testLevelOneIsNotWonWithTheLostPercentInTheWay() {
+        open(99)
+        letItFlee()
+        game.play(1)
+        wait(0.5)
+        XCTAssertEqual(level.hint(1), "lost_hint_1")
+        for _ in 0..<9 { press("key"); wait(0.3) }
+        XCTAssertFalse(isWon)
+        XCTAssertEqual(level.filled, (level as! OneButton).guest!.stop, accuracy: 0.1)
+        XCTAssertEqual(game.progress.lostPercent, .fled)
+        game.show(Menu(game))
+        fetchItInLevelOne()
+        XCTAssertTrue(isWon)
+        game.play(1)
+        XCTAssertEqual(level.hint(1), "hint_1_1")
+    }
+
     func testTheLostPercentIsFetchedInLevelOne() {
         open(99)
         letItFlee()
@@ -88,24 +118,6 @@ extension SolveTests {
         XCTAssertEqual(game.progress.lostPercent, .home)
     }
 
-    func testLevelOneIsPlayedAsAlwaysAroundIt() {
-        open(1)
-        wait(0.5)
-        XCTAssertNil((level as! OneButton).guest)
-        touchTheGuest()
-        wait(2)
-        XCTAssertEqual(level.id, 1)
-        game.progress.lostPercent = .fled
-        game.play(1, mode: .practice)
-        XCTAssertNil((level as! OneButton).guest, "not in the HARDCORE mode")
-        game.play(1)
-        sensors.stopMotion()
-        XCTAssertNotNil((level as! OneButton).guest)
-        for _ in 0..<5 { press("key"); wait(0.1) }
-        XCTAssertTrue(isWon)
-        XCTAssertTrue(level.isWon && level.id == 1)
-        XCTAssertEqual(game.progress.lostPercent, .fled, "it is still there")
-    }
 
     /// Leaving 99, or level 1 with it, is no defeat to come back from.
     func testFetchingItIsNoDefeat() {

@@ -237,6 +237,8 @@
 "look_colour" = "Satu warna per level";
 "look_full" = "Penuh warna";
 "look_mono" = "Hitam putih";
+"lost_hint_1" = "Lihat, ada yang duduk di atas bar.";
+"lost_hint_2" = "Itu satu persen yang hilang dari level 99. Tangkap dia!";
 "more_help" = "Petunjuk lain ›";
 "no_token" = "Token habis! Menangkan level yang dilewati: tokennya akan kembali.";
 "play" = "Main";

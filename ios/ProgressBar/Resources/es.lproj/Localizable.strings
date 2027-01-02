@@ -237,6 +237,8 @@
 "look_colour" = "Un color por nivel";
 "look_full" = "A todo color";
 "look_mono" = "Blanco y negro";
+"lost_hint_1" = "Mira, hay alguien sentado en la barra.";
+"lost_hint_2" = "Es el uno por ciento que falta en el nivel 99. ¡Atrápalo!";
 "more_help" = "Otra pista ›";
 "no_token" = "¡No quedan fichas! Vuelve y gana un nivel saltado: te devolverá la suya.";
 "play" = "Jugar";

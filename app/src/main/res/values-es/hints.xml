@@ -402,4 +402,6 @@
         <item>Ya lo sabes todo.</item>
         <item>Repite el gesto de entonces.</item>
     </string-array>
+    <string name="lost_hint_1">Mira, hay alguien sentado en la barra.</string>
+    <string name="lost_hint_2">Es el uno por ciento que falta en el nivel 99. ¡Atrápalo!</string>
 </resources>

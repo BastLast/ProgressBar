@@ -432,6 +432,6 @@ class NinetyNine : Level() {
 
         /** In semitones. */
         private val HUM = listOf(7, 4, 9, 5)
-        private val GIGGLE = listOf(9, 11, 7, 11, 9)
+        val GIGGLE = listOf(9, 11, 7, 11, 9)
     }
 }

@@ -237,6 +237,8 @@
 "look_colour" = "Uma cor por nível";
 "look_full" = "Cor total";
 "look_mono" = "Preto e branco";
+"lost_hint_1" = "Olha só, tem alguém sentado na barra.";
+"lost_hint_2" = "É o um por cento que falta no nível 99. Pegue-o!";
 "more_help" = "Outra dica ›";
 "no_token" = "Acabaram as fichas! Volte e vença um nível pulado: ele devolve a dele.";
 "play" = "Jogar";

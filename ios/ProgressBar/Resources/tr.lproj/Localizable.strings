@@ -237,6 +237,8 @@
 "look_colour" = "Her bölüme bir renk";
 "look_full" = "Tam renk";
 "look_mono" = "Siyah beyaz";
+"lost_hint_1" = "Bak, çubuğun üstünde biri oturuyor.";
+"lost_hint_2" = "Bu, 99. bölümde eksik olan yüzde bir. Yakala onu!";
 "more_help" = "Bir ipucu daha ›";
 "no_token" = "Jeton kalmadı! Atladığın bir bölümü kazan, jetonunu geri versin.";
 "play" = "Oyna";
