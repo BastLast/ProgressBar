@@ -61,9 +61,10 @@ class Hard0Test : HardPlayer() {
         5 to {
             val button = at(R.id.button)
             val start = SystemClock.uptimeMillis()
+            // Fast enough there, and far from it here: what leaks does so more slowly on a busy machine
             for (turn in 1..40) {
                 if (!isOver) tap(button)
-                rest((start + turn * 294 - SystemClock.uptimeMillis()).coerceAtLeast(0))
+                rest((start + turn * 400 - SystemClock.uptimeMillis()).coerceAtLeast(0))
             }
         },
         76 to { glide(0f to 60f, 0f to -20f) },
