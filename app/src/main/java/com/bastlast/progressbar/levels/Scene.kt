@@ -90,6 +90,9 @@ class Scene(
             return rootWindowInsets?.displayCutout?.let { max(it.safeInsetLeft, it.safeInsetRight) / unit } ?: 0f
         }
 
+    /** A screen that turns may be laid out once with no size at all: nothing can be drawn nor placed then. */
+    private val isMeasured get() = isLaidOut && width > 0 && height > 0 && bar.width > 0
+
     /** Before the view is added below: when a screen is made again, its window is there at once. */
     private val tick = object : Runnable {
         override fun run() {
@@ -97,7 +100,7 @@ class Scene(
             val seconds = ((now - last) / 1e9f).coerceAtMost(LONGEST_STEP)
             last = now
             // While the player is being asked something, it holds its breath
-            if (isLaidOut && !level.asking) {
+            if (isMeasured && !level.asking) {
                 time += seconds
                 // Lost, all stands still until it starts again, but for what tells how it was
                 if (!level.isFallen || outlives) step(seconds)

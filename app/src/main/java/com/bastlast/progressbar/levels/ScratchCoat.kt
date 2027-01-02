@@ -204,6 +204,8 @@ class ScratchCoat : Level() {
 
     private fun step(seconds: Float) {
         if (coat == null) prepare()
+        // Too soon: the next time
+        if (coat == null) return
         crumbs.forEach {
             it.speedY += GRAVITY * seconds
             it.x += it.speedX * seconds
@@ -267,6 +269,7 @@ class ScratchCoat : Level() {
     private fun prepare() {
         val edges = scene.edges
         area = RectF(edges.left + MARGIN, edges.top + MARGIN, edges.right - MARGIN, edges.bottom - UNDER)
+        if (area.width() < CELL || area.height() < CELL) return
         across = (area.width() / CELL).toInt()
         cells = BooleanArray(across * (area.height() / CELL).toInt()) { true }
         if (isHard) stones = STONES.map { (x, y) -> PointF(x * half + Random.nextInt(-20, 21), area.top + (-HIGH / 2 - area.top) * y) }
