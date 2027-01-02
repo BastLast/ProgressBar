@@ -142,8 +142,7 @@ class GameTest : LevelPlayer() {
         Tokens.spend(context)
         context.getSharedPreferences("patience", 0).edit().putInt("20", Patience.LIMIT_SECONDS).commit()
         open(20).run {
-            rest(5_000)
-            assertTrue("the game asks", onScreen { findViewById<View>(R.id.question).isShown })
+            assertTrue("the game asks", waitUntil { onScreen { findViewById<View>(R.id.question).isShown } })
             val before = filled()
             tap(at(R.id.no))
             assertTrue("the answer is not a move of the level", filled() >= before)
