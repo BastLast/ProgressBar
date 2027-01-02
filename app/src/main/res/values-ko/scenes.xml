@@ -23,6 +23,7 @@
     <string name="scene36">숫자가 떠 있다. 그 아래, 착륙선에 묶인 우주비행사는 막대 위에서 깡충 뛰기만 한다</string>
     <string name="scene31">막대 아래의 복사기. 유리 위에 막대 조각이 놓여 있고 빈 종이가 나옴</string>
     <string name="scene33">막대로 된 길 끝에서 벽에 코를 댄 자동차. 표지판에는 되돌아가는 화살표</string>
+    <string name="scene34">통나무에 앉아 딴 데를 보는 나무 인형. 코가 바로 막대이고, 끝까지 가득 차 있다. 코 위에는 새가 앉았고, 작업대에서 덜 만든 머리 세 개가 지켜본다</string>
     <string name="scene35">막대가 전선인 전신기. 버튼이 전건이고 종이 띠는 비어 있음</string>
     <string name="scene37">막대인 다리 위에서 승합차가 구멍 앞에 멈춰 있습니다. 아래 바지선에는 구멍만 한 버튼이 있습니다</string>
     <string name="scene38">닫힌 나무 문, 아래로 빛과 두 발이 보임. 안에서 누군가 세 번 노크함</string>
@@ -95,6 +96,7 @@
     <string name="scene14">케이블 끝의 플러그가 벽의 콘센트를 찾고 있음. 케이블 반대쪽에는 배터리가 있고, 그것이 막대</string>
     <string name="scene16">막대가 수평선인 풍경. 그 뒤에서 물과 작은 배 위로 해가 떠오름</string>
     <string name="scene17">막대가 눈금판인 오래된 라디오. 스피커 두 개, 카세트, 손잡이가 있고 음표가 튀어나옴</string>
+    <string name="scene18">숫자가 떨린다. 그 아래 탁자에 탄산음료 병이 누워 있고, 그것이 막대다. 잠잠하고 거품이 조금 있으며, 병목에는 코르크가 꽂혀 있다. 파티 모자를 쓴 손님 셋이 올려다본다</string>
     <string name="scene23">막대가 축척인 지도 위의 나침반. 판에는 큰 글자, 케이스 위쪽에는 표시가 있음</string>
     <string name="scene6">초승달, 그리고 나무 구멍에서 잠든 올빼미. 막대는 그 나무의 가지</string>
     <string name="scene11">옆으로 누운 풍경. 발사대 위의 로켓, 그리고 막대로 된 탑</string>

@@ -10,6 +10,7 @@ import com.bastlast.progressbar.R
 import com.bastlast.progressbar.levels.Compass
 import com.bastlast.progressbar.levels.Hourglass
 import com.bastlast.progressbar.levels.Level
+import com.bastlast.progressbar.levels.LyingBar
 import com.bastlast.progressbar.levels.MarbleHerding
 import com.bastlast.progressbar.levels.PondReflection
 import com.bastlast.progressbar.levels.RubberBand
@@ -135,12 +136,25 @@ class HardLot3Test : HardPlayer() {
             }
         },
         34 to {
+            val level = this as LyingBar
+            var x = reach - 4
             rest(500)
-            for (side in listOf(1, -1)) {
-                react()
-                if (!isOver) glide(side * reach to 0f, side * -reach to 0f, during = 500)
-                rest(400)
+            val down = SystemClock.uptimeMillis()
+            fun move() {
+                send(MotionEvent.ACTION_MOVE, down, near(on(x, 0f)))
+                rest(15)
             }
+            send(MotionEvent.ACTION_DOWN, down, near(on(x, 0f)))
+            while (!isOver && !level.isHonest) {
+                while (!isOver && !level.isHonest && !level.isBreathing) {
+                    x -= 4
+                    move()
+                }
+                react()
+                while (!isOver && (level.isBreathing || level.isSpeaking)) move()
+                react()
+            }
+            rest(900)
         }
     ).mapValues<Int, Activity.() -> Unit, Activity.() -> Unit> { (_, way) ->
         {

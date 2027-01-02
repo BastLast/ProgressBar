@@ -23,6 +23,7 @@
     <string name="scene36">Liczba się unosi; pod nią astronauta przywiązany do lądownika potrafi tylko podskakiwać na pasku</string>
     <string name="scene31">Kserokopiarka pod paskiem: na szybie leży kawałek paska, a z maszyny wychodzi pusta kartka</string>
     <string name="scene33">Samochód z maską przy murze, na końcu drogi, którą jest pasek; na znaku strzałka zawracająca</string>
+    <string name="scene34">Drewniana kukiełka siedzi na pniaku i odwraca wzrok; jej nos to pasek, pełny aż po sam koniec. Usiadł na nim ptak, a z warsztatu przyglądają się trzy niedokończone głowy</string>
     <string name="scene35">Telegraf, którego drutem jest pasek: przycisk to jego klucz, a taśma papieru jest pusta</string>
     <string name="scene37">Furgonetka czeka na moście, czyli pasku, przed dziurą; niżej na barce leży przycisk wielkości dziury</string>
     <string name="scene38">Zamknięte drewniane drzwi, pod nimi światło i dwie stopy; ktoś w środku puka trzy razy</string>
@@ -95,6 +96,7 @@
     <string name="scene14">Wtyczka na końcu kabla szuka gniazdka w ścianie; na drugim końcu kabla jest bateria, czyli pasek</string>
     <string name="scene16">Krajobraz, którego horyzontem jest pasek: słońce wschodzi zza niego, nad wodą i małą łódką</string>
     <string name="scene17">Stare radio, którego skalą jest pasek, z dwoma głośnikami, kasetą i pokrętłem; wyskakuje z niego nuta</string>
+    <string name="scene18">Liczba drży. Pod nią na stole leży butelka gazowanego napoju, i to ona jest paskiem: spokojna, z kilkoma bąbelkami i korkiem w szyjce. Trzech gości w czapeczkach urodzinowych patrzy na nią z dołu</string>
     <string name="scene23">Kompas na mapie, której podziałką jest pasek; duża litera na tarczy i znak u góry obudowy</string>
     <string name="scene6">Sierp księżyca i sowa śpiąca w dziupli drzewa; pasek jest jego gałęzią</string>
     <string name="scene11">Cała scena leżąca na boku: rakieta na wyrzutni i wieża, która jest paskiem</string>

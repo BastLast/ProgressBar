@@ -24,6 +24,7 @@
     <string name="scene36">The number floats; under it, an astronaut tied to a lander only manages to hop on the bar</string>
     <string name="scene31">A photocopier under the bar: a piece of bar lies on its glass, and an empty sheet comes out of it</string>
     <string name="scene33">A car with its nose against a wall, at the end of a road that is the bar; on a road sign, an arrow that turns back</string>
+    <string name="scene34">A wooden puppet sits on a log and looks away; its nose is the bar, full to the very end. A bird has settled on it, and three heads still to be finished watch from a workbench</string>
     <string name="scene35">A telegraph whose wire is the bar: the button is its key, and its strip of paper is blank</string>
     <string name="scene37">A van waits on a bridge, which is the bar, before a hole; on a barge below, a button as large as the hole</string>
     <string name="scene38">A closed wooden door, light and two feet under it; someone inside knocks three times</string>
@@ -96,6 +97,7 @@
     <string name="scene14">A plug at the end of a cable, looking for a wall socket; the other end of the cable holds a battery, which is the bar</string>
     <string name="scene16">A landscape whose horizon is the bar: the sun comes up from behind it, above the water and a small boat</string>
     <string name="scene17">An old radio whose dial is the bar, with two loudspeakers, a cassette and a knob; a note jumps out of it</string>
+    <string name="scene18">The number trembles. Under it, a bottle of fizzy drink lies on a table, and it is the bar: calm, a few bubbles in it, a cork in its neck. Three guests in party hats look up at it</string>
     <string name="scene23">A compass lying on a map whose scale is the bar; a large letter on its dial, and a mark at the top of its case</string>
     <string name="scene6">A crescent moon, and an owl asleep in the hollow of a tree; the bar is a branch of it</string>
     <string name="scene11">A whole scene lying on its side: a rocket on its launch pad, and a tower that is the bar</string>

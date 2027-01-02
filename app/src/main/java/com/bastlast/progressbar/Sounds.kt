@@ -32,6 +32,7 @@ enum class Sound(@param:RawRes val file: Int, val volume: Float) {
     PURR(R.raw.level_97_purr_sleepy, 1.0f),
     PURR_ACTIVE(R.raw.level_97_purr_active, 0.7f),
     TROMBONE(R.raw.level_8_trombone, 0.4f),
+    POP(R.raw.level_12_pop, 0.6f),
     WHISTLE(R.raw.level_13_whistle, 0.4f),
     DRUM(R.raw.level_15_drum, 0.6f),
     CYMBAL(R.raw.level_15_cymbal, 0.4f),
