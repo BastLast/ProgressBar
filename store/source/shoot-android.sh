@@ -10,20 +10,19 @@ restore() {
 	busy && { echo "busy: the shelf and the language are to be put back, by running this again"; return; }
 	$ADB shell "am force-stop $PKG; cmd locale set-app-locales $PKG --locales ''; run-as $PKG sh -c '[ -f $SHELF.kept ] && mv $SHELF.kept $SHELF || rm -f $SHELF'"
 }
-busy() { $ADB shell ps -A -o ARGS | grep -q "[i]nstrument -w"; }
+# An emulator that does not answer is no more free than one where tests run
+busy() { local all; all=$($ADB shell ps -A -o ARGS 2> /dev/null) && [ -n "$all" ] || return 0; grep -q "[i]nstrument -w" <<< "$all"; }
 shot() { # name, activity and its extras
 	[ -s "$out/$1.png" ] && return
-	busy && { echo "$1: tests are running"; exit 1; }
+	busy && { echo "$1: tests are running, or the emulator is off"; exit 1; }
 	$ADB shell "am force-stop $PKG; su 0 am start -n $PKG/$2" > /dev/null 2>&1; sleep 4
 	[ -n "$3" ] && { $ADB shell input tap $3; sleep 1; }
-	busy && { echo "$1: tests are running"; exit 1; }
+	busy && { echo "$1: tests are running, or the emulator is off"; exit 1; }
 	$ADB shell dumpsys activity activities | grep -q "ResumedActivity.*$PKG" || { echo "$1 did not open"; return; }
 	$ADB exec-out screencap -p > "$out/$1.png"
 }
 for id in 18 34 52 71 73 84 87 90; do shot $id "$(activity $id)"; done
 shot hard-7 "$(activity 7) --es mode PRACTICE"
-missing=; for l in fr en de es pt it nl pl tr ru id ja ko zh; do [ -s "$out/workshop-$l.png" ] || missing=1; done
-[ -z "$missing" ] && exit 0
 busy && exit 1
 trap restore EXIT
 printf '[{"id":"%s","recipes":[%s]}]' $ID "$(cat "$here/workshop.json")" | $ADB shell "run-as $PKG sh -c 'mkdir -p files; [ -f $SHELF ] && [ ! -f $SHELF.kept ] && cp $SHELF $SHELF.kept; cat > $SHELF'"
@@ -34,3 +33,5 @@ for l in fr en de es pt-BR it nl pl tr ru id ja ko zh-CN; do
 	# A touch on the hare, for its tools to show
 	shot "workshop-${l%%-*}" ".workshop.Editor --es draft $ID" "$((long * 59 / 100)) $((low * 46 / 100))"
 done
+for name in 18 34 52 71 73 84 87 90 hard-7 workshop-{fr,en,de,es,pt,it,nl,pl,tr,ru,id,ja,ko,zh}; do [ -s "$out/$name.png" ] || { echo "$name is missing"; lacking=1; }; done
+exit ${lacking:-0}
