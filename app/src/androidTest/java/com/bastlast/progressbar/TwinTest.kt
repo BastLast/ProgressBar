@@ -9,13 +9,8 @@ import android.view.View
 import android.view.WindowManager
 import android.widget.ProgressBar
 import android.widget.TextView
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.children
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import androidx.test.runner.lifecycle.ActivityLifecycleCallback
-import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
-import androidx.test.runner.lifecycle.Stage
 import com.bastlast.progressbar.levels.AppShortcut
 import com.bastlast.progressbar.levels.CeilingButton
 import com.bastlast.progressbar.levels.HiddenBar
@@ -71,18 +66,19 @@ class TwinTest : LevelPlayer() {
 
     private fun Activity.filledNow() = findViewById<ProgressBar>(R.id.bar).progress
 
-    /** As Android does now and then, between two screens without its bars. */
-    @Test fun theBarsSeenWhileALevelOpensAreNoAnswer() {
-        fun bars(areShown: Boolean) = WindowInsetsCompat.Builder().setVisible(WindowInsetsCompat.Type.statusBars(), areShown).build()
-        val flash = ActivityLifecycleCallback { activity, stage ->
-            if (activity is HiddenBar && stage == Stage.RESUMED) listOf(false, true, false).forEach { ViewCompat.dispatchApplyWindowInsets(activity.findViewById(R.id.level), bars(it)) }
-        }
-        onScreen { ActivityLifecycleMonitorRegistry.getInstance().addLifecycleCallback(flash) }
-        try {
-            open(42).live(1_500)
-            assertFalse(hasWon(42))
-        } finally {
-            onScreen { ActivityLifecycleMonitorRegistry.getInstance().removeLifecycleCallback(flash) }
+    /** From the level before, whose screen has no bars either, and from the list. */
+    @Test fun theHiddenBarWaitsForThePlayerWhereverTheyComeFrom() {
+        for (from in listOf(LEVELS[29], LevelChoice::class.java, MainActivity::class.java)) for (mode in listOf(Mode.BASE, Mode.PRACTICE)) repeat(2) {
+            reach(LEVELS.first { it.id == 42 })
+            val before = open(Intent(context, from))
+            onScreen {
+                before.startActivity(mode.open(before, HiddenBar::class.java))
+                before.finish()
+            }
+            assertTrue(waitUntil { shown() is HiddenBar })
+            val level = shown()!!
+            level.live(1_600)
+            assertTrue("${from.simpleName} $mode", shown() === level && level.filled() == 0 && !(level as Level).isFallen)
         }
     }
 

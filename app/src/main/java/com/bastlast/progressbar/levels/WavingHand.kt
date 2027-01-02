@@ -32,7 +32,8 @@ class WavingHand : SensorLevel(Sensor.TYPE_PROXIMITY) {
     private val scene: Scene by lazy { Scene(this, R.string.scene21, behind = true, step = ::step, draw = { paint() }, touch = ::touch) }
 
     /** Whether a hand is over the phone; unknown until the sensor tells, and some only ever tell of a hand that is not there. */
-    private var covered: Boolean? = null
+    @VisibleForTesting
+    internal var covered: Boolean? = null
     override val fuse = 40
 
     private val passengers = List(WINDOWS) { Passenger() }
