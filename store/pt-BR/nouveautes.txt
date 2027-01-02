@@ -1,2 +1,7 @@
-O nível 80 enfim é divertido
-• Mire no zero e a bola entra: não é mais preciso medir a força
+Agora é você quem faz os níveis
+• A oficina abre depois de um speedrun: crie níveis e jogue em sequência. Basta um código para compartilhar
+• O modo HARDCORE abre quando o jogo termina: os mesmos 100 níveis, cada um com uma regra cruel. Um erro e a barra quebra
+• Quase 80 níveis redesenhados e vários enigmas revistos
+• O cuco, o papagaio, o acordeão: o que faz barulho agora se ouve
+• Duas dicas em cada nível
+• Mais 19 conquistas

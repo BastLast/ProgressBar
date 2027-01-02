@@ -10,9 +10,11 @@ Será preciso apertar, claro. Mas também sacudir, inclinar, virar, apagar, cone
 • Enigmas que usam a bússola, o giroscópio, a luz ou a bateria
 • Dicas quando você trava, e fichas para pular um nível
 • Todos os seus níveis favoritos para jogar de novo
+• Um modo HARDCORE depois de terminar o jogo: os mesmos 100 níveis, cada um com uma regra cruel
+• Uma oficina, depois de um speedrun, para criar seus níveis e jogá-los em sequência. Basta um código de seis caracteres para compartilhar
 • Três estilos visuais à escolha
 • Sem anúncios. O menu só tem um link para Crownicles, o outro jogo do autor
-• Sem conta, sem conexão e sem permissões para conceder. Nada é enviado enquanto você não ativar as conquistas do Google Play Games, opcionais e desligadas no início
+• Sem conta, sem permissões para conceder, e dá para jogar offline. A internet só serve para trocar níveis, quando você pede, e para as conquistas do Google Play Games, opcionais e desligadas no início
 
 Se faltar um sensor no seu celular, o nível que precisa dele é pulado.
 

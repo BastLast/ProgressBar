@@ -1,3 +1,7 @@
-Gotowe na składanego iPhone’a
-• Złóż go lub rozłóż w trakcie poziomu: gra toczy się dalej
-• Poziom 56 znajduje aparat
+Teraz ty tworzysz poziomy
+• Warsztat otwiera się po speedrunie: twórz poziomy i graj w nie po kolei. Wystarczy kod, żeby je udostępnić
+• Tryb HARDCORE otwiera się po ukończeniu gry: te same 100 poziomów, każdy z jedną okrutną zasadą. Jeden błąd i pasek pęka
+• Prawie 80 poziomów narysowanych od nowa, kilka zagadek poprawionych
+• Kukułka, papuga, akordeon: co hałasuje, to teraz słychać
+• Dwie wskazówki na każdy poziom
+• 19 nowych osiągnięć

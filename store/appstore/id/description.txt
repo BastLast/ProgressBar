@@ -6,7 +6,9 @@ Tentu kamu harus menekan. Tapi juga mengguncang, memiringkan, membalik, mengunci
 • Teka-teki dengan kompas, sensor gerak, tombol volume, atau baterai
 • Petunjuk saat kamu buntu, dan token untuk melewati level
 • Semua level favoritmu bisa dimainkan lagi
+• Mode HARDCORE setelah game tamat: 100 level yang sama, masing-masing dengan satu aturan kejam
+• Setelah satu speedrun, ada bengkel untuk membuat level sendiri dan memainkannya berurutan. Cukup kode enam karakter untuk membagikannya
 • Tiga gaya visual untuk dipilih
-• Tanpa akun, tanpa koneksi, dan tanpa izin yang harus diberikan. Tidak ada yang dikirim selama kamu tidak mengaktifkan pencapaian Game Center, yang opsional dan awalnya mati
+• Tanpa akun, tanpa izin yang harus diberikan, dan bisa dimainkan offline. Internet hanya dipakai untuk bertukar level, saat kamu memintanya, dan untuk pencapaian Game Center, yang opsional dan awalnya mati
 
 Punya ide level? Bagikan di Discord: discord.gg/UTjWH8NRvH

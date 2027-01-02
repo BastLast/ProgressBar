@@ -6,7 +6,9 @@ Je moet drukken, natuurlijk. Maar ook schudden, kantelen, omdraaien, vergrendele
 • Puzzels met het kompas, de bewegingssensoren, de volumeknoppen of de batterij
 • Hints als je vastzit, en munten om een level over te slaan
 • Al je favoriete levels opnieuw spelen
+• Een HARDCORE-modus zodra het spel uit is: dezelfde 100 levels, elk met één wrede regel
+• Na een speedrun een werkplaats om je eigen levels te maken en achter elkaar te spelen. Een code van zes tekens is genoeg om ze te delen
 • Drie grafische stijlen om uit te kiezen
-• Geen account, geen verbinding en geen toestemmingen. Er wordt niets verstuurd zolang je de prestaties van Game Center niet aanzet: ze zijn optioneel en staan in het begin uit
+• Geen account, geen toestemmingen, en offline te spelen. Internet is alleen nodig om levels te ruilen, als jij dat vraagt, en voor de prestaties van Game Center: ze zijn optioneel en staan in het begin uit
 
 Een idee voor een level? Deel het op Discord: discord.gg/UTjWH8NRvH

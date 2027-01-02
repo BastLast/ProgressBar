@@ -6,9 +6,11 @@ Habrá que pulsar, claro. Pero también agitar, inclinar, dar la vuelta, apagar,
 • Enigmas que usan la brújula, el giroscopio, la luz o la batería
 • Pistas cuando te atascas, y fichas para saltar un nivel
 • Todos tus niveles favoritos para repetir
+• Un modo HARDCORE al terminar el juego: los mismos 100 niveles, cada uno con una regla cruel
+• Un taller, tras un speedrun, para crear tus niveles y jugarlos seguidos
 • Tres estilos gráficos a elegir
 • Sin anuncios. El menú solo tiene un enlace a Crownicles, el otro juego del autor
-• Sin cuenta, sin conexión y sin permisos que conceder
+• Sin cuenta, sin permisos que conceder, y se puede jugar sin conexión
 
 Si a tu teléfono le falta un sensor, se salta el nivel que lo necesita.
 
