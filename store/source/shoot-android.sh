@@ -5,10 +5,10 @@
 here=$(cd "$(dirname "$0")" && pwd); out=$here/android; mkdir -p "$out"
 source "$here/../../scripts/level.sh"
 ADB="${ANDROID_HOME:-$HOME/Library/Android/sdk}/platform-tools/adb -s ${1:-emulator-5554}"
-PKG=com.bastlast.progressbar; ID=00000000-0000-4000-8000-000000000001; SHELF=files/levels.json
+PKG=com.bastlast.progressbar; ID=00000000-0000-4000-8000-000000000001; SHELF=files/levels.json SPOKEN=/data/local/tmp/progressbar-language
 restore() {
 	busy && { echo "busy: the shelf and the language are to be put back, by running this again"; return; }
-	$ADB shell "am force-stop $PKG; cmd locale set-app-locales $PKG --locales ''; run-as $PKG sh -c '[ -f $SHELF.kept ] && mv $SHELF.kept $SHELF || rm -f $SHELF'"
+	$ADB shell "am force-stop $PKG; cmd locale set-app-locales $PKG --locales \"\$(cat $SPOKEN)\"; rm -f $SPOKEN; run-as $PKG sh -c '[ -f $SHELF.kept ] && mv $SHELF.kept $SHELF || rm -f $SHELF'"
 }
 # An emulator that does not answer is no more free than one where tests run
 busy() { local all; all=$($ADB shell ps -A -o ARGS 2> /dev/null) && [ -n "$all" ] || return 0; grep -q "[i]nstrument -w" <<< "$all"; }
@@ -25,6 +25,8 @@ for id in 18 34 52 71 73 84 87 90; do shot $id "$(activity $id)"; done
 shot hard-7 "$(activity 7) --es mode PRACTICE"
 busy && exit 1
 trap restore EXIT
+# The language the game was in, unless an earlier go already wrote it down
+$ADB shell "[ -f $SPOKEN ] || cmd locale get-app-locales $PKG | sed -n 's/.*\[\(.*\)\].*/\1/p' > $SPOKEN"
 printf '[{"id":"%s","recipes":[%s]}]' $ID "$(cat "$here/workshop.json")" | $ADB shell "run-as $PKG sh -c 'mkdir -p files; [ -f $SHELF ] && [ ! -f $SHELF.kept ] && cp $SHELF $SHELF.kept; cat > $SHELF'"
 size=$($ADB shell wm size | tail -1 | grep -oE '[0-9]+x[0-9]+'); low=${size%x*} long=${size#*x}
 for l in fr en de es pt-BR it nl pl tr ru id ja ko zh-CN; do
