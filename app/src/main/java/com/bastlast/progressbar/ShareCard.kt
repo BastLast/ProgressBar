@@ -84,7 +84,7 @@ internal class ShareCard(private val screen: Screen, private val kind: String?, 
         canvas.drawRect(0f, 579f, WIDE.toFloat(), HIGH.toFloat(), paint.apply { color = fill })
         write(SITE, R.font.inter_heavy, 36f, onFill, 60f, 627f, Paint.Align.LEFT)
         var x = 1_140f
-        for ((name, logo) in listOf("Google Play" to R.drawable.google_play, "App Store" to R.drawable.app_store)) {
+        for ((name, logo) in listOf(TheShop.sign, "App Store" to R.drawable.app_store)) {
             val wide = write(name, R.font.inter_medium, 26f, onFill, x, 627f, Paint.Align.RIGHT)
             ContextCompat.getDrawable(screen, logo)?.mutate()?.run {
                 setTint(onFill)

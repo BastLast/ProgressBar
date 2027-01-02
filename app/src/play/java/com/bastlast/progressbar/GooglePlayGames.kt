@@ -81,7 +81,7 @@ object GooglePlayGames : Games {
 
     override fun rank(activity: Activity, time: Long, answer: (Boolean) -> Unit) = submit(activity, activity.getString(R.string.leaderboard_speedrun), time, answer)
 
-    override fun rankClimb(activity: Activity, climb: Long, answer: (Boolean) -> Unit) = submit(activity, Hardcore.RANKING, climb, answer)
+    override fun rankClimb(activity: Activity, climb: Long, answer: (Boolean) -> Unit) = submit(activity, activity.getString(R.string.leaderboard_hardcore), climb, answer)
 
     private fun submit(activity: Activity, id: String, time: Long, answer: (Boolean) -> Unit) {
         if (id.isEmpty()) {
@@ -93,7 +93,7 @@ object GooglePlayGames : Games {
 
     override fun ranking(activity: Activity, answer: (Intent?) -> Unit) = show(activity, activity.getString(R.string.leaderboard_speedrun), answer)
 
-    override fun rankingOfClimbs(activity: Activity, answer: (Intent?) -> Unit) = show(activity, Hardcore.RANKING, answer)
+    override fun rankingOfClimbs(activity: Activity, answer: (Intent?) -> Unit) = show(activity, activity.getString(R.string.leaderboard_hardcore), answer)
 
     private fun show(activity: Activity, id: String, answer: (Intent?) -> Unit) {
         if (id.isEmpty()) {

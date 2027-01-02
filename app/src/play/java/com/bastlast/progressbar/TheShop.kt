@@ -17,6 +17,8 @@ import androidx.core.view.isVisible
 object TheShop : Shop {
     private const val ASKED = "asked_for_stars"
 
+    override val sign = "Google Play" to R.drawable.google_play
+
     /** What was achieved on the screen before is sent from here. */
     override fun show(screen: Screen) {
         Sharing.send(screen)
@@ -27,7 +29,7 @@ object TheShop : Shop {
             setOnClickListener { open(screen, it, Sharing::ranking) }
         }
         screen.findViewById<View>(R.id.ranking_hard)?.apply {
-            isVisible = Hardcore.RANKING.isNotEmpty() && Sharing.canBeOn(screen)
+            isVisible = Sharing.canBeOn(screen)
             setOnClickListener { open(screen, it, Sharing::rankingOfClimbs) }
         }
         screen.findViewById<View>(R.id.rate)?.setOnClickListener { rate(screen) }

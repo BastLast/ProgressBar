@@ -42,4 +42,6 @@
     <string name="achievement_in_good_company" translatable="false">CgkI14yi64wTEAIQCQ</string>
     <!-- The best times of the run -->
     <string name="leaderboard_speedrun" translatable="false">CgkI14yi64wTEAIQFA</string>
+    <!-- The best HARDCORE runs: numbers with three decimals, the lowest first -->
+    <string name="leaderboard_hardcore" translatable="false">CgkI14yi64wTEAIQHw</string>
 </resources>
