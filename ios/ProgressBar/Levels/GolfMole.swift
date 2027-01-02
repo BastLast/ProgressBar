@@ -10,6 +10,13 @@ final class GolfMole: Chalk {
     var holeHigh: CGFloat = 20
     var isReal = false
 
+    /// In the hard version, the mole has dug holes of its own, all along the way but for a path.
+    var isDug = false
+    var traps: [CGPoint] {
+        let side: CGFloat = pick(holeX < 0, -1, 1)
+        return isDug ? [(0.42, 62), (0.66, 106), (-0.22, 92), (0.32, -62), (-0.6, -56)].map { CGPoint(x: side * reach * $0.0, y: $0.1) } : []
+    }
+
     /// The ball, how large it still is from 1 to 0 as it falls in, and how many were.
     var ballX: CGFloat = 0
     var ballY: CGFloat = 0
@@ -60,6 +67,9 @@ final class GolfMole: Chalk {
     override func picture() {
         grass()
         club()
+        for (index, trap) in traps.enumerated() {
+            burrow(trap.x, trap.y, f(index))
+        }
         hole()
         mole()
         if isBallOut {
@@ -105,6 +115,16 @@ final class GolfMole: Chalk {
         for groove in 0..<3 {
             line(reach - 26 - f(groove) * 2, 32 + f(groove) * 8, reach + 10, 30 + f(groove) * 8, shade(0.4), 2.4)
         }
+    }
+
+    /// A hole in its heap of earth: nothing like that of the flag.
+    private func burrow(_ x: CGFloat, _ y: CGFloat, _ index: CGFloat) {
+        for clod in 0..<11 {
+            let way = f(clod) / 11 * 2 * pi + index
+            circle(x + cos(way) * 27, y + sin(way) * 23, 7 + 2.5 * sin(f(clod) * 5 + index), shade(pick(clod % 2 == 0, 0.3, 0.38)))
+        }
+        oval(x, y, 24, 20, shade(0.24))
+        oval(x, y + 1, 19, 15, ground)
     }
 
     private func hole() {

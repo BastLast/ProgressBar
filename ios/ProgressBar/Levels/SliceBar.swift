@@ -44,24 +44,32 @@ final class SliceBar: Level {
     override func down(_ p: CGPoint) { from = p }
 
     override func move(_ p: CGPoint) {
-        guard let a = from, min(a.y, p.y) < barY - 17, max(a.y, p.y) > barY + 17 else { return }
+        guard isReady, let a = from, min(a.y, p.y) < barY - 17, max(a.y, p.y) > barY + 17 else { return }
         from = nil
         cut(a.x + (p.x - a.x) * (barY - a.y) / (p.y - a.y))
     }
 
-    /// A mere touch on the bar cuts it too, for who does not slice well.
+    /// A stroke that began or ended in the bar cuts it all the same, and so does a mere touch, for who does not slice well.
     override func up(_ p: CGPoint) {
-        if let a = from, abs(p.y - barY) < 30, p.distance(to: a) < 12 { cut(p.x) }
-        from = nil
+        defer { from = nil }
+        guard let a = from else { return }
+        if abs(p.y - a.y) > 20, min(a.y, p.y) < barY + 17, max(a.y, p.y) > barY - 17 {
+            cut(a.x + (p.x - a.x) * ((barY - a.y) / (p.y - a.y)).clamped(0, 1))
+        } else if abs(p.y - barY) < 30, p.distance(to: a) < 24 {
+            cut(p.x)
+        }
     }
+
+    /// Not while it grows back.
+    private var isReady: Bool { !isSolved && end >= longest }
 
     private func cut(_ x: CGFloat) {
         let place = (x - barLeft) / barWidth, full = content
-        guard !isSolved, end >= longest, place > 0.03, place < end - 0.01 else { return }
+        guard isReady, place > 0.03, place < end - 0.01 else { return }
         cuts += 1
         Sounds.shared.play(.slice)
         tap(.medium)
-        guard place >= full - 0.02 else {
+        guard place >= full - 0.03 else {
             // What is cut off the full part falls with the rest, then grows again
             if isHard { fall(); return }
             crab.drop(place, end, false)
@@ -74,7 +82,7 @@ final class SliceBar: Level {
         crab.drop(place, end, false)
         end = place
         longest = place
-        isSolved = place - full < hard(0.044, 0.025)
+        isSolved = place - full < hard(0.06, 0.05)
         rest = 0.25
         if isHard && !isSolved { fall(); return }
         if isSolved && cuts == 1 { earn(.steadyHand) }

@@ -80,7 +80,7 @@ final class SlowSnail: Level {
     override func tick(_ dt: Double) {
         guard dt > 0 else { return }
         // Shares of the bar, so that it is as slow on every screen
-        let fastest = barWidth * hard(0.33, 0.235), crawl = barWidth * hard(0.29, 0.16),
+        let fastest = barWidth * hard(0.43, 0.235), crawl = barWidth * hard(0.29, 0.16),
             went = snail.isHeld ? finger - before : 0
         before = finger
         held += dt

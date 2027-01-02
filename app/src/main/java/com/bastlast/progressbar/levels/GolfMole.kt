@@ -18,6 +18,14 @@ internal class GolfMole(scene: Scene) : Chalk(scene) {
     var holeHigh = 20f
     var isReal = false
 
+    /** In the hard version, the mole has dug holes of its own, all along the way but for a path. */
+    var isDug = false
+    val traps: List<Pair<Float, Float>>
+        get() {
+            val side = pick(holeX < 0f, -1f, 1f)
+            return if (isDug) listOf(0.42f to 62f, 0.66f to 106f, -0.22f to 92f, 0.32f to -62f, -0.6f to -56f).map { (x, y) -> side * reach * x to y } else emptyList()
+        }
+
     /** The ball, how large it still is from 1 to 0 as it falls in, and how many were. */
     var ballX = 0f
     var ballY = 0f
@@ -68,6 +76,7 @@ internal class GolfMole(scene: Scene) : Chalk(scene) {
     override fun picture() {
         grass()
         club()
+        traps.forEachIndexed { index, (x, y) -> burrow(x, y, f(index)) }
         hole()
         mole()
         if (isBallOut) {
@@ -76,6 +85,16 @@ internal class GolfMole(scene: Scene) : Chalk(scene) {
         for (scrap in bits) {
             at(scrap.x, scrap.y, scrap.gone * 400f) { box(-scrap.size, -2f, scrap.size, 2f, 1f, faded(fill, 1.5f * (1f - scrap.gone))) }
         }
+    }
+
+    /** A hole in its heap of earth: nothing like that of the flag. */
+    private fun burrow(x: Float, y: Float, index: Float) {
+        for (clod in 0 until 11) {
+            val way = f(clod) / 11f * 2f * pi + index
+            circle(x + cos(way) * 27f, y + sin(way) * 23f, 7f + 2.5f * sin(f(clod) * 5f + index), shade(pick(clod % 2 == 0, 0.3f, 0.38f)))
+        }
+        oval(x, y, 24f, 20f, shade(0.24f))
+        oval(x, y + 1f, 19f, 15f, ground)
     }
 
     private fun grass() {

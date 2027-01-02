@@ -7,7 +7,7 @@ extension SolveTests {
     static let oldStillWinsLot4: [Int: String] = [
         68: "the hand of the tests taps nineteen bubbles in a second: that of a player has to slide",
         6: "nothing harder there, on purpose: twice into the settings of the phone would be a chore",
-        54: "a ball more, which bounces more: the hand of the tests always knows the slope it takes"
+        54: "the slope the tests are told goes round the holes of the mole: testTheMoleHasDugOtherHoles goes straight"
     ]
 
     var hardLot4: [Int: () -> Void] {
@@ -137,6 +137,18 @@ extension SolveTests {
         XCTAssertEqual(falls, 0)
         wait(0.9)
         XCTAssertEqual(level.filled, 20)
+    }
+
+    /// Straight to the flag, there is a hole of the mole.
+    func testTheMoleHasDugOtherHoles() {
+        openHard(54)
+        wait(1.6)
+        let golf = level as! CameraHole
+        wait(20) { _ in
+            let to = golf.straight
+            return self.held(-to.x * 0.4, to.y * 0.4, 0.8)
+        }
+        XCTAssertGreaterThan(falls, 0)
     }
 
     func testHardLot4() { check(hardLot4, old: SolveTests.oldStillWinsLot4) }

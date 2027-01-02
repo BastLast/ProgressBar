@@ -110,7 +110,7 @@ class HardLot4Test : HardPlayer() {
 
     override val old = mapOf<Int, Activity.() -> Unit>(
         46 to { rock(7_500) },
-        54 to { steer(9_000) },
+        54 to { steer(9_000, isStraight = true) },
         // The place of the level: that is not what the number says any more
         52 to {
             for ((id, presses) in listOf(R.id.digit1 to 5, R.id.digit2 to 4)) repeat(presses) { if (!isOver) press(at(id)) }
@@ -134,8 +134,7 @@ class HardLot4Test : HardPlayer() {
     )
 
     override val oldStillWins = mapOf(
-        68 to "the hand of the tests taps nineteen bubbles in a second: that of a player has to slide",
-        54 to "a ball more, which bounces more: the hand of the tests always knows the slope it takes"
+        68 to "the hand of the tests taps nineteen bubbles in a second: that of a player has to slide"
     )
 
     private fun goBack() = instrumentation.uiAutomation.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)
@@ -150,15 +149,15 @@ class HardLot4Test : HardPlayer() {
         }
     }
 
-    /** The ball always leans towards the hole. */
-    private fun Activity.steer(milliseconds: Long) {
+    /** The ball always leans towards the hole: by the path between those of the mole, or straight into them. */
+    private fun Activity.steer(milliseconds: Long, isStraight: Boolean = false) {
         // Flat at first, as the emulator is
         repeat(12) { feel(0f, 0f, 9.81f); rest(20) }
         // By the time of the level, which a busy machine lets go more slowly
         val limit = SystemClock.uptimeMillis() + 8 * milliseconds
         val end = (this as Level).lived + milliseconds
         while (lived < end && SystemClock.uptimeMillis() < limit && !isOver) {
-            val way = onScreen { (this as CameraHole).toHole }
+            val way = onScreen { (this as CameraHole).run { if (isStraight) straight else toHole } }
             val far = hypot(way.x, way.y).coerceAtLeast(1f)
             feel(-3f * way.x / far, 3f * way.y / far, 9f)
             rest(20)

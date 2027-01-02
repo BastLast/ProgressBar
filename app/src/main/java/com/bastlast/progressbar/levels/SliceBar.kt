@@ -12,6 +12,7 @@ import com.bastlast.progressbar.R
 import com.bastlast.progressbar.Sound
 import kotlin.math.abs
 import kotlin.math.cos
+import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sin
@@ -48,19 +49,29 @@ class SliceBar : Level() {
     private fun touch(action: Int, finger: PointF) {
         when (action) {
             MotionEvent.ACTION_DOWN -> start = PointF(finger.x, finger.y)
-            MotionEvent.ACTION_MOVE -> start?.let {
+            MotionEvent.ACTION_MOVE -> start?.takeIf { isReady }?.let {
                 if (min(it.y, finger.y) < -HALF && max(it.y, finger.y) > HALF) cut(it.x - (finger.x - it.x) * it.y / (finger.y - it.y))
             }
-            // Touching the bar cuts it too, for who cannot draw the line
-            MotionEvent.ACTION_UP -> start?.let { if (abs(it.y) < REACH && abs(finger.x - it.x) < REACH) cut(it.x) }
+            // A stroke that began or ended in the bar cuts it all the same, and so does a mere touch, for who does not slice well
+            MotionEvent.ACTION_UP -> start?.let {
+                if (abs(finger.y - it.y) > 20 && min(it.y, finger.y) < HALF && max(it.y, finger.y) > -HALF) {
+                    cut(it.x + (finger.x - it.x) * (-it.y / (finger.y - it.y)).coerceIn(0f, 1f))
+                } else if (abs(finger.y) < REACH && hypot(finger.x - it.x, finger.y - it.y) < 24) {
+                    cut(finger.x)
+                }
+                start = null
+            }
         }
     }
+
+    /** Not while it grows back. */
+    private val isReady get() = !solved && end >= whole
 
     private fun cut(x: Float) {
         start = null
         val place = (x / scene.reach + 1) / 2
         val content = content
-        if (solved || end < whole || place < 0.03f || place > end - 0.01f) {
+        if (!isReady || place < 0.03f || place > end - 0.01f) {
             return
         }
         cuts++
@@ -108,11 +119,11 @@ class SliceBar : Level() {
         const val REACH = 32f
         const val FILLED = 0.61f
         const val PUSH = 0.012f
-        const val CLOSE_ENOUGH = 0.04f
-        const val TOO_SHORT = 0.02f
+        const val CLOSE_ENOUGH = 0.06f
+        const val TOO_SHORT = 0.03f
         const val REST_S = 0.6f
         const val GONE_SECONDS = 0.25f
         const val HARD_PUSH = 0.09f
-        const val HARD_CLOSE = 0.025f
+        const val HARD_CLOSE = 0.05f
     }
 }

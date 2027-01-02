@@ -12,6 +12,8 @@ import android.view.Surface
 import android.view.WindowManager
 import androidx.annotation.VisibleForTesting
 import com.bastlast.progressbar.R
+import com.bastlast.progressbar.Sound
+import kotlin.math.abs
 import kotlin.math.asin
 import kotlin.math.atan2
 import kotlin.math.exp
@@ -21,8 +23,9 @@ import kotlin.math.min
 import kotlin.math.sin
 
 /**
- * Roll the ball into a true hole of the screen, that of the camera: see [GolfMole] for the course around it. Twice; three
- * times in the hard version, with a ball that rolls more freely.
+ * Roll the ball into a true hole of the screen, that of the camera: see [GolfMole] for the course around it. Twice.
+ *
+ * HARDCORE: the mole has dug other holes on the way. A ball that falls into one of them is a fall.
  */
 class CameraHole : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     private val scene: Scene by lazy { Scene(this, R.string.scene54, step = ::step, draw = { golf.draw(this) }, touch = ::touch) }
@@ -44,12 +47,24 @@ class CameraHole : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
     /** From 0, about to fall, to 1, gone. */
     private var falling: Float? = null
 
+    /** The hole of the mole it falls into, if it does. */
+    private var trapped: Pair<Float, Float>? = null
+
     /** The hole of the camera, or one drawn where it could be. */
     private var hole: RectF? = null
 
-    /** The way from the ball to the hole, for who plays it in the tests. */
+    /** The way from the ball to the hole, by the path between those of the mole, for who plays it in the tests. */
     @VisibleForTesting
-    internal val toHole get() = PointF((hole?.centerX() ?: ballX) - ballX, (hole?.centerY() ?: ballY) - ballY)
+    internal val toHole: PointF
+        get() {
+            val hole = hole ?: return PointF()
+            val isOffThePath = isHard && ballY > 26 && abs(ballX - hole.centerX()) > 130
+            return if (isOffThePath) PointF(0f, 8 - ballY) else PointF(hole.centerX() - ballX, hole.centerY() - ballY)
+        }
+
+    /** The same, whatever is on the way. */
+    @VisibleForTesting
+    internal val straight get() = PointF((hole?.centerX() ?: ballX) - ballX, (hole?.centerY() ?: ballY) - ballY)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -60,6 +75,7 @@ class CameraHole : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
             }
         }
         scene.keepScreenOn = true
+        golf.isDug = isHard
     }
 
     override fun onResume() {
@@ -106,30 +122,38 @@ class CameraHole : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
 
     private fun fallIn(hole: RectF, elapsed: Float) {
         val next = (falling ?: 0f) + elapsed / FALL_S
+        val (x, y) = trapped ?: (hole.centerX() to hole.centerY())
         falling = next
-        ballX += (hole.centerX() - ballX) * 0.3f
-        ballY += (hole.centerY() - ballY) * 0.3f
-        if (next >= 1f) {
+        ballX += (x - ballX) * 0.3f
+        ballY += (y - ballY) * 0.3f
+        if (next >= 1f && trapped != null) {
+            fall()
+        } else if (next >= 1f) {
             falling = null
             putBack()
             golf.holed++
-            filled = golf.holed * FULL / hard(FALLS, HARD_FALLS)
+            filled = golf.holed * FULL / FALLS
         }
     }
 
     private fun roll(hole: RectF, elapsed: Float) {
         val edges = scene.edges
-        val slowing = exp(-hard(SLOWING, HARD_SLOWING) * elapsed)
+        val slowing = exp(-SLOWING * elapsed)
         speedX = (speedX + leanX * PULL * elapsed) * slowing
         speedY = (speedY + leanY * PULL * elapsed) * slowing
         ballX += speedX * elapsed
         ballY += speedY * elapsed
-        val bounce = hard(BOUNCE, HARD_BOUNCE)
-        if (ballX < edges.left + RADIUS || ballX > edges.right - RADIUS) speedX *= -bounce
-        if (ballY < edges.top + RADIUS || ballY > edges.bottom - RADIUS) speedY *= -bounce
+        if (ballX < edges.left + RADIUS || ballX > edges.right - RADIUS) speedX *= -BOUNCE
+        if (ballY < edges.top + RADIUS || ballY > edges.bottom - RADIUS) speedY *= -BOUNCE
         ballX = ballX.coerceIn(edges.left + RADIUS, edges.right - RADIUS)
         ballY = ballY.coerceIn(edges.top + RADIUS, edges.bottom - RADIUS)
-        if (hypot(ballX - hole.centerX(), ballY - hole.centerY()) < max(CAUGHT, min(hole.width(), hole.height()) / 2 + AROUND)) falling = 0f
+        if (hypot(ballX - hole.centerX(), ballY - hole.centerY()) < max(CAUGHT, min(hole.width(), hole.height()) / 2 + AROUND)) {
+            falling = 0f
+            return
+        }
+        trapped = golf.traps.firstOrNull { (x, y) -> hypot(ballX - x, ballY - y) < TRAPPING } ?: return
+        falling = 0f
+        play(Sound.DROP)
     }
 
     private fun putBack() {
@@ -180,9 +204,9 @@ class CameraHole : SensorLevel(Sensor.TYPE_ACCELEROMETER) {
         const val BOUNCE = 0.45f
         const val FALL_S = 0.3f
         const val FALLS = 2
-        const val HARD_FALLS = 3
-        const val HARD_SLOWING = 0.5f
-        const val HARD_BOUNCE = 0.65f
+
+        /** How near the middle of a hole of the mole the ball falls in. */
+        const val TRAPPING = 19f
     }
 }
 

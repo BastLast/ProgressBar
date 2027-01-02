@@ -810,4 +810,16 @@ final class SolveTests: XCTestCase {
             XCTAssertEqual(isWon, isEnough)
         }
     }
+
+    /// A stroke need not go from one side of the bar to the other.
+    func testAShortStrokeCutsTheBar() {
+        for (top, bottom) in [(-40, 5), (-5, 50), (30, -8)] as [(CGFloat, CGFloat)] {
+            open(43)
+            wait(0.3)
+            let x = level.barLeft + level.barWidth * 0.63
+            drag([at(x, level.barY + top), at(x, level.barY + bottom)], in: 0.1)
+            wait(1.2)
+            XCTAssertTrue(isWon, "\(top) to \(bottom)")
+        }
+    }
 }

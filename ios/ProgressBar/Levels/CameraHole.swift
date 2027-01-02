@@ -1,18 +1,23 @@
 import UIKit
 
-/// The hole the ball has to fall into is a real one: that of the camera. See `GolfMole` for the course around it. Twice;
-/// three times in the hard version, with a ball that rolls more freely.
+/// The hole the ball has to fall into is a real one: that of the camera. See `GolfMole` for the course around it. Twice.
+///
+/// HARDCORE: the mole has dug other holes on the way. A ball that falls into one of them is a fall.
 final class CameraHole: Level {
     private lazy var golf = GolfMole(self)
     private var speed = SIMD2<Double>(), at = SIMD2<Double>()
     private var hole = CGPoint.zero, radius: CGFloat = 24
     /// From 0, about to fall, to 1, gone.
     private var falling: CGFloat?
+    /// The hole of the mole it falls into, if it does.
+    private var trapped: CGPoint?
+    private static let trapping: CGFloat = 19
     private var bumped = 0.0
     override var fuse: Double { 60 }
     override var usesMotion: Bool { true }
 
     override func build() {
+        golf.isDug = isHard
         findCamera()
         at = [Double(W / 2), Double(below)]
         lay(0)
@@ -74,22 +79,34 @@ final class CameraHole: Level {
     /// Pushed with a finger, it only trembles.
     override func down(_ p: CGPoint) { if p.distance(to: middle) < 60 { golf.refuse() } }
 
+    #if DEBUG
+    /// The way to the flag, whatever is on it.
+    var straight: SIMD2<Double> { ((SIMD2(Double(hole.x), Double(hole.y)) - at) / 120 - speed / 160).clamped(lowerBound: [-1, -1], upperBound: [1, 1]) }
+    #endif
+
     private var middle: CGPoint { CGPoint(x: at.x, y: at.y) }
 
     override func moved(_ motion: Motion, _ dt: Double) {
         guard falling == nil, dt > 0 else { return }
         #if DEBUG
-        let to = SIMD2(Double(hole.x), Double(hole.y)) - at
+        // Up to the path between the holes of the mole, then along it
+        let isOffThePath = isHard && at.y > Double(barY) + 26 && abs(at.x - Double(hole.x)) > 130
+        let to = (isOffThePath ? SIMD2(at.x, Double(barY) + 8) : SIMD2(Double(hole.x), Double(hole.y))) - at
         FakeSensors.wanted = (to / 120 - speed / 160).clamped(lowerBound: [-1, -1], upperBound: [1, 1])
         #endif
         speed += SIMD2(-motion.up.x, motion.up.y) * 1500 * dt
-        speed *= exp(-dt * hard(0.9, 0.5))
+        speed *= exp(-dt * 0.9)
         at += speed * dt
         let edge = 19.0, right = Double(W) - edge, bottom = Double(H) - edge
         // It bounces on the sides, so it is never lost
-        if at.x < edge || at.x > right { bump(speed.x); speed.x *= -hard(0.45, 0.65); at.x = at.x.clamped(edge, right) }
-        if at.y < edge || at.y > bottom { bump(speed.y); speed.y *= -hard(0.45, 0.65); at.y = at.y.clamped(edge, bottom) }
+        if at.x < edge || at.x > right { bump(speed.x); speed.x *= -0.45; at.x = at.x.clamped(edge, right) }
+        if at.y < edge || at.y > bottom { bump(speed.y); speed.y *= -0.45; at.y = at.y.clamped(edge, bottom) }
         if middle.distance(to: hole) < max(26, radius) { falling = 0; tap(.medium) }
+        else if let trap = golf.traps.map({ CGPoint(x: $0.x + W / 2, y: $0.y + barY) }).first(where: { $0.distance(to: middle) < CameraHole.trapping }) {
+            trapped = trap
+            falling = 0
+            Sounds.shared.play(.drop)
+        }
     }
 
     private func bump(_ speed: Double) {
@@ -100,11 +117,13 @@ final class CameraHole: Level {
 
     private func fallIn(_ gone: CGFloat) {
         falling = gone
+        let hole = trapped ?? self.hole
         at += (SIMD2(Double(hole.x), Double(hole.y)) - at) * 0.3
         guard gone >= 1 else { return }
+        if trapped != nil { fall(); return }
         falling = nil
         golf.holed += 1
-        filled = Double(golf.holed) * 100 / hard(2, 3)
+        filled = Double(golf.holed) * 50
         at = [Double(hole.x < W / 2 ? W * 0.75 : W * 0.25), Double(below)]
         speed = .zero
     }
